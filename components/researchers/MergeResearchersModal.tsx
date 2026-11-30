@@ -93,6 +93,7 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
   const reasonLabel = (r: string): string => {
     switch (r) {
       case 'validated': return t`the manually validated row wins`;
+      case 'ldap_active': return t`active LDAP account (the other one is closing)`;
       case 'validation_date': return t`most recent validation`;
       case 'ldap_date': return t`most recent LDAP update`;
       case 'ldap_name': return t`civil-status spelling (LDAP row)`;

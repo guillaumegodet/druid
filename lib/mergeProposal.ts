@@ -13,8 +13,9 @@
  *    readable in the merge note (Commentaires);
  * 5. validation block (validated, validated_status, validation_*) → handled as a
  *    whole: the validated row wins, otherwise the most recent validation;
- * 6. other conflict → the validated row wins, then the most recent validation, then
- *    the most recent LDAP update, then the retained row.
+ * 6. other conflict → the validated row wins, then the row whose LDAP account is active when the
+ *    other one is closing, then the most recent validation, then the most recent LDAP update, then
+ *    the retained row.
  */
 
 import { isValidatedCell, normStatus } from './validation';
@@ -149,11 +150,22 @@ export function pickDefaultKeep(a: MergeRow, b: MergeRow): { keep: MergeRow; dro
   return a.rowId <= b.rowId ? { keep: a, drop: b, reason: 'rowid' } : { keep: b, drop: a, reason: 'rowid' };
 }
 
+/** LDAP account of a row from its `statut_dyna` label (lib/ldapCodes.ts): NORMAL = active, DEPART = closing. */
+const ldapAccountActivity = (v: unknown): 'active' | 'closing' | undefined => {
+  const c = String(v ?? '').trim().toUpperCase().charAt(0);
+  return c === 'N' ? 'active' : c === 'D' ? 'closing' : undefined;
+};
+
 /** Compares two validated rows: which one "wins" a conflict? ('keep' | 'drop') + reason. */
 function conflictWinner(keep: Record<string, any>, drop: Record<string, any>): { choice: MergeChoice; reason: string } {
   const vk = isValidatedCell(keep['validated']);
   const vd = isValidatedCell(drop['validated']);
   if (vk !== vd) return { choice: vk ? 'keep' : 'drop', reason: 'validated' };
+  // A former student or post-doc account (LDAP state D) merged into the staff record of the same person: the
+  // departure validation of the old account is often the most recent one, yet it describes the past situation.
+  const ak = ldapAccountActivity(keep['statut_dyna']);
+  const ad = ldapAccountActivity(drop['statut_dyna']);
+  if (ak && ad && ak !== ad) return { choice: ak === 'active' ? 'keep' : 'drop', reason: 'ldap_active' };
   const dk = dateSortKey(keep['validation_date']);
   const dd = dateSortKey(drop['validation_date']);
   if (dk !== dd) return { choice: dk > dd ? 'keep' : 'drop', reason: 'validation_date' };
