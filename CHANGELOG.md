@@ -13,6 +13,8 @@ données à exécuter au déploiement).
 ## [Non publié]
 
 ### Corrigé
+- **Fiche chercheur — « Sources » des identifiants** : la liste s'ouvre dans une fenêtre centrée ; la pop-up ancrée
+  dans la colonne des identifiants débordait, était rognée et pouvait passer sous les blocs voisins.
 - **Script de release `deploy.sh prod`** : il sortait en erreur (code 141) juste après la bascule, en lisant la
   rubrique « Migration » du CHANGELOG (`git show | awk` interrompu, SIGPIPE sous `pipefail`) ; le rappel des opérations
   de données et le ménage des anciennes images ne tournaient donc jamais. Le ménage ne casse plus non plus s'il n'y a
