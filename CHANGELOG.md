@@ -17,6 +17,10 @@ données à exécuter au déploiement).
   rubrique « Migration » du CHANGELOG (`git show | awk` interrompu, SIGPIPE sous `pipefail`) ; le rappel des opérations
   de données et le ménage des anciennes images ne tournaient donc jamais. Le ménage ne casse plus non plus s'il n'y a
   aucune image versionnée.
+- **Fusion de deux fiches** : quand un seul des deux comptes LDAP est actif (l'autre en fermeture, par exemple
+  l'ancien compte étudiant ou post-doc d'une personne devenue personnel), la fusion propose par défaut les valeurs de
+  la fiche au compte actif, validation comprise. Avant, la validation la plus récente l'emportait, souvent le
+  « Départ » posé sur l'ancien compte, qui écrasait aussi le type d'emploi et la fin d'emploi.
 
 ## [2.25.1] — 2026-11-28
 

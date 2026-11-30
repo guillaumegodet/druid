@@ -13487,6 +13487,10 @@ msgid "the manually validated row wins"
 msgstr "the manually validated row wins"
 
 #: components/researchers/MergeResearchersModal.tsx:96
+msgid "active LDAP account (the other one is closing)"
+msgstr "active LDAP account (the other one is closing)"
+
+#: components/researchers/MergeResearchersModal.tsx:97
 msgid "most recent validation"
 msgstr "most recent validation"
 
