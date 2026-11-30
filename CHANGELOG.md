@@ -12,6 +12,10 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Modifié
+- **À traiter › Conflits d'annuaire** : le nom du chercheur ouvre sa fiche dans un nouvel onglet ; les conflits restent
+  à l'écran.
+
 ### Corrigé
 - **Fiche chercheur — « Sources » des identifiants** : la liste s'ouvre dans une fenêtre centrée ; la pop-up ancrée
   dans la colonne des identifiants débordait, était rognée et pouvait passer sous les blocs voisins.

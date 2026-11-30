@@ -12916,10 +12916,6 @@ msgstr "No conflict left to settle."
 msgid "Nothing to show with these filters."
 msgstr "Nothing to show with these filters."
 
-#: components/researchers/ImportConflictsPage.tsx:173
-msgid "Open the record"
-msgstr "Open the record"
-
 #: components/researchers/ImportConflictsPage.tsx:180
 msgid "Take {source} for this record"
 msgstr "Take {source} for this record"
