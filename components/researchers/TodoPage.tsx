@@ -104,7 +104,7 @@ export const TodoPage: React.FC<Props> = ({ tab: requestedTab, onTabChange, task
         ? <div className="flex-1 overflow-auto px-4 md:px-7 pb-6" data-page-scroll><MergeLogPanel defaultOpen onRestored={merges.onRestored} refreshKey={merges.refreshKey} /></div>
         : tab === 'taches' ? <TasksPage {...tasks} />
           : tab === 'sources' ? <FieldConflictsPage items={fieldConflicts.items} identifiers={fieldConflicts.identifiers} onReload={fieldConflicts.reload} onOpenResearcher={onOpenConflictRecord} onResolved={onConflictsResolved} />
-          : <ImportConflictsPage tables={conflictTables} onOpenResearcher={onOpenConflictRecord} onResolved={onConflictsResolved} />}
+          : <ImportConflictsPage tables={conflictTables} onResolved={onConflictsResolved} />}
     </div>
   );
 };

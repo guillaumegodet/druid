@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { RefreshCw, RotateCw, Check, Undo2, PenLine, User, AlertTriangle } from 'lucide-react';
+import { RefreshCw, RotateCw, Check, Undo2, PenLine, User, AlertTriangle, ExternalLink } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import {
   ImportConflictsApi, FIELD_LABELS, FAMILY_LABELS, RESOLVE_BATCH, isDateField,
@@ -10,8 +10,6 @@ import { StatCard, PixelBtn } from './alignAtoms';
 
 interface Props {
   tables: ConflictTable[];
-  /** Opens the Druid record (Annuaire row id, uid_dyna fallback). */
-  onOpenResearcher: (record: number, uid: string) => void;
   /** Called after each resolution (refreshes the tab counter and the researchers). */
   onResolved: () => void;
 }
@@ -24,7 +22,7 @@ const MAX_PEOPLE = 80;
  * value, taking the imported one, or typing another; the bulk bar applies one choice to every
  * displayed line (after an inline confirmation). Only open, still diverging lines are listed.
  */
-export const ImportConflictsPage: React.FC<Props> = ({ tables, onOpenResearcher, onResolved }) => {
+export const ImportConflictsPage: React.FC<Props> = ({ tables, onResolved }) => {
   const { t, i18n } = useLingui();
   const [table, setTable] = useState(() => (tables.find((x) => x.open > 0) ?? tables[0])?.id ?? '');
   const [items, setItems] = useState<ImportConflict[] | null>(null);
@@ -170,9 +168,14 @@ export const ImportConflictsPage: React.FC<Props> = ({ tables, onOpenResearcher,
                 return (
                   <div key={head.record} className="rounded-2xl border border-ink/10 dark:border-white/10 overflow-hidden bg-white/40 dark:bg-white/[.04]">
                     <div className="flex flex-wrap items-center gap-2 px-3 py-2 bg-white/60 dark:bg-white/5">
-                      <button type="button" onClick={() => onOpenResearcher(head.record, head.uid)} className="inline-flex items-center gap-1.5 font-semibold text-ink dark:text-[#f5f2ea] hover:underline" title={t`Open the record`}>
+                      {/* Opens the record in a new tab, the conflicts staying on screen. Same lookup as
+                          App.openConflictRecord: the record row first (?id=G-<row>, resolved by App.tsx), then the uid. */}
+                      <a href={`${window.location.pathname}?page=RESEARCHER_DETAIL&id=${encodeURIComponent(head.record ? `G-${head.record}` : head.uid)}`}
+                        target="_blank" rel="noreferrer" title={t`Open the researcher record in a new tab`}
+                        className="group/name inline-flex items-center gap-1.5 font-semibold text-ink dark:text-[#f5f2ea] hover:underline">
                         <User className="w-3.5 h-3.5" /> {head.person}
-                      </button>
+                        <ExternalLink className="w-3.5 h-3.5 text-muted-faint opacity-60 group-hover/name:opacity-100 transition-opacity" />
+                      </a>
                       {head.lab && <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-ink/5 dark:bg-white/10 text-muted dark:text-[#8f897c]">{head.lab}</span>}
                       <div className="flex-1" />
                       {group.length > 1 && (

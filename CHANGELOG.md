@@ -12,6 +12,10 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Modifié
+- **À traiter › Conflits d'annuaire** : le nom du chercheur ouvre sa fiche dans un nouvel onglet ; les conflits restent
+  à l'écran.
+
 ### Corrigé
 - **Script de release `deploy.sh prod`** : il sortait en erreur (code 141) juste après la bascule, en lisant la
   rubrique « Migration » du CHANGELOG (`git show | awk` interrompu, SIGPIPE sous `pipefail`) ; le rappel des opérations

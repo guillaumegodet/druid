@@ -12916,10 +12916,6 @@ msgstr "Plus aucun conflit à arbitrer."
 msgid "Nothing to show with these filters."
 msgstr "Rien à afficher avec ces filtres."
 
-#: components/researchers/ImportConflictsPage.tsx:173
-msgid "Open the record"
-msgstr "Ouvrir la fiche"
-
 #: components/researchers/ImportConflictsPage.tsx:180
 msgid "Take {source} for this record"
 msgstr "Tout prendre de {source} pour cette fiche"
