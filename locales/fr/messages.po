@@ -198,7 +198,7 @@ msgstr "Chargement du tableau de bord…"
 #: components/reports/ReportsPage.tsx:134
 #: components/researchers/AffiliationHistorySection.tsx:211
 #: components/researchers/GeneralTab.tsx:87
-#: components/researchers/IdentifierSourcesPanel.tsx:50
+#: components/researchers/IdentifierSourcesPanel.tsx:74
 #: components/researchers/MergeLogPanel.tsx:66
 #: components/researchers/TasksPage.tsx:465
 #: components/structures/IdentifiersTab.tsx:52
@@ -230,7 +230,7 @@ msgid "Unknown"
 msgstr "Inconnu"
 
 #: components/AccountMenu.tsx:100
-#: components/admin/AdminPage.tsx:112
+#: components/admin/AdminPage.tsx:113
 msgid "Administration"
 msgstr "Administration"
 
@@ -589,9 +589,9 @@ msgid "The group will be kept as soon as it has at least one member."
 msgstr "Le groupe sera conservé dès qu'il comptera au moins un membre."
 
 #: components/GroupList.tsx:167
-#: components/ResearcherDetail.tsx:316
-#: components/ResearcherDetail.tsx:496
-#: components/ResearcherDetail.tsx:599
+#: components/ResearcherDetail.tsx:320
+#: components/ResearcherDetail.tsx:500
+#: components/ResearcherDetail.tsx:603
 #: components/admin/InstitutionsAdmin.tsx:223
 #: components/admin/ManualCallsAdmin.tsx:328
 #: components/admin/SourcePrioritiesAdmin.tsx:136
@@ -606,9 +606,9 @@ msgstr "Le groupe sera conservé dès qu'il comptera au moins un membre."
 #: components/researchers/FieldConflictsPage.tsx:199
 #: components/researchers/FieldConflictsPage.tsx:240
 #: components/researchers/GroupModal.tsx:64
-#: components/researchers/ImportConflictsPage.tsx:151
-#: components/researchers/ImportConflictsPage.tsx:217
-#: components/researchers/MergeResearchersModal.tsx:301
+#: components/researchers/ImportConflictsPage.tsx:149
+#: components/researchers/ImportConflictsPage.tsx:220
+#: components/researchers/MergeResearchersModal.tsx:302
 #: components/researchers/PeopleFileImport.tsx:299
 #: components/researchers/SiteImportReview.tsx:323
 #: components/researchers/SuggestionsSection.tsx:189
@@ -711,91 +711,91 @@ msgstr "Aucun membre dans ce groupe"
 msgid "Help for this page (opens the help centre in a new tab)"
 msgstr "Aide sur cette page (ouvre le centre d'aide dans un nouvel onglet)"
 
-#: components/ResearcherDetail.tsx:124
+#: components/ResearcherDetail.tsx:127
 msgid "Manual validation (Druid)"
 msgstr "Validation manuelle (Druid)"
 
 #. placeholder {0}: next.displayName
-#: components/ResearcherDetail.tsx:208
+#: components/ResearcherDetail.tsx:211
 msgid "Filled from LDAP: {0}."
 msgstr "Rempli depuis le LDAP : {0}."
 
-#: components/ResearcherDetail.tsx:211
+#: components/ResearcherDetail.tsx:214
 msgid "Employer not deducible from LDAP (hosted account, ambiguous corps): choose it under Employment & contract."
 msgstr "Employeur non déductible du LDAP (compte hébergé, corps ambigu) : choisissez-le dans « Emploi & contrat »."
 
-#: components/ResearcherDetail.tsx:220
+#: components/ResearcherDetail.tsx:223
 msgid "Lab: {lab}."
 msgstr "Labo : {lab}."
 
 #. placeholder {0}: otherLabs.join(', ')
-#: components/ResearcherDetail.tsx:222
+#: components/ResearcherDetail.tsx:225
 msgid "Other labs in LDAP: {0} — add them as memberships if relevant."
 msgstr "Autres labos dans le LDAP : {0} — à ajouter en appartenances si pertinent."
 
-#: components/ResearcherDetail.tsx:224
+#: components/ResearcherDetail.tsx:227
 #: components/researchers/AlignLaunchModal.tsx:153
 msgid "none"
 msgstr "aucune"
 
-#: components/ResearcherDetail.tsx:225
+#: components/ResearcherDetail.tsx:228
 msgid "No known lab among the LDAP affectations (principal: {affectation}): choose it in Memberships."
 msgstr "Aucun labo connu parmi les affectations LDAP (principale : {affectation}) : choisissez-le dans Appartenances."
 
-#: components/ResearcherDetail.tsx:231
+#: components/ResearcherDetail.tsx:234
 msgid "This uid already has a directory record ({labs}): check it before creating a duplicate."
 msgstr "Cet uid a déjà une fiche dans l'annuaire ({labs}) : vérifiez-la avant de créer un doublon."
 
-#: components/ResearcherDetail.tsx:256
+#: components/ResearcherDetail.tsx:260
 msgid "Back to the list"
 msgstr "Retour à la liste"
 
-#: components/ResearcherDetail.tsx:262
+#: components/ResearcherDetail.tsx:266
 #: components/Sidebar.tsx:158
 #: components/reports/ShareDialog.tsx:106
 #: components/researchers/UnifiedAlignPage.tsx:605
 msgid "People"
 msgstr "Personnel"
 
-#: components/ResearcherDetail.tsx:274
+#: components/ResearcherDetail.tsx:278
 #: components/dashboard/dashboardNav.ts:97
 msgid "Directory"
 msgstr "Annuaire"
 
-#: components/ResearcherDetail.tsx:284
+#: components/ResearcherDetail.tsx:288
 msgid "Open the Grist document (Annuaire table)"
 msgstr "Ouvrir le document Grist (table Annuaire)"
 
-#: components/ResearcherDetail.tsx:293
+#: components/ResearcherDetail.tsx:297
 msgid "Validated record — click to review / unvalidate"
 msgstr "Fiche fiabilisée — cliquer pour revoir / dévalider"
 
-#: components/ResearcherDetail.tsx:293
+#: components/ResearcherDetail.tsx:297
 msgid "Validate this record"
 msgstr "Fiabiliser cette fiche"
 
-#: components/ResearcherDetail.tsx:296
+#: components/ResearcherDetail.tsx:300
 msgid "Validated record"
 msgstr "Fiche validée"
 
-#: components/ResearcherDetail.tsx:296
-#: components/ResearcherDetail.tsx:515
+#: components/ResearcherDetail.tsx:300
+#: components/ResearcherDetail.tsx:519
 msgid "Validate the record"
 msgstr "Valider la fiche"
 
-#: components/ResearcherDetail.tsx:302
+#: components/ResearcherDetail.tsx:306
 msgid "Create a task to carry out outside Druid for this researcher (IdRef, ORCID, HAL…)"
 msgstr "Créer une tâche à réaliser hors Druid pour ce chercheur (IdRef, ORCID, HAL…)"
 
-#: components/ResearcherDetail.tsx:305
+#: components/ResearcherDetail.tsx:309
 msgid "Report a correction"
 msgstr "Signaler une correction"
 
-#: components/ResearcherDetail.tsx:313
+#: components/ResearcherDetail.tsx:317
 msgid "Export PDF"
 msgstr "Export PDF"
 
-#: components/ResearcherDetail.tsx:321
+#: components/ResearcherDetail.tsx:325
 #: components/StructureDetail.tsx:139
 #: components/admin/EstablishmentAdmin.tsx:275
 #: components/admin/InstitutionsAdmin.tsx:219
@@ -806,62 +806,62 @@ msgstr "Export PDF"
 msgid "Save"
 msgstr "Enregistrer"
 
-#: components/ResearcherDetail.tsx:321
+#: components/ResearcherDetail.tsx:325
 msgid "Create the record"
 msgstr "Créer la fiche"
 
-#: components/ResearcherDetail.tsx:353
-#: components/ResearcherDetail.tsx:354
+#: components/ResearcherDetail.tsx:357
+#: components/ResearcherDetail.tsx:358
 msgid "Edit photo (URL)"
 msgstr "Modifier la photo (URL)"
 
-#: components/ResearcherDetail.tsx:361
+#: components/ResearcherDetail.tsx:365
 msgid "Photo unavailable"
 msgstr "Photo inaccessible"
 
 #. placeholder {0}: researcher.uid || t`not provided`
 #. placeholder {1}: researcher.lastSync
-#: components/ResearcherDetail.tsx:379
+#: components/ResearcherDetail.tsx:383
 msgid "UID: {0} · Last sync: {1}"
 msgstr "UID : {0} · Dernière synchro : {1}"
 
-#: components/ResearcherDetail.tsx:379
+#: components/ResearcherDetail.tsx:383
 msgid "not provided"
 msgstr "non renseigné"
 
-#: components/ResearcherDetail.tsx:447
+#: components/ResearcherDetail.tsx:451
 msgid "Profile photo"
 msgstr "Photo de profil"
 
-#: components/ResearcherDetail.tsx:462
+#: components/ResearcherDetail.tsx:466
 msgid "Enter the address (http/https) of a public image: lab page, directory, HAL… Leave empty to fall back to the initials."
 msgstr "Indiquez l'adresse (http/https) d'une image publique : page du labo, annuaire, HAL… Laissez vide pour revenir aux initiales."
 
-#: components/ResearcherDetail.tsx:467
+#: components/ResearcherDetail.tsx:471
 msgid "Photo URL"
 msgstr "URL de la photo"
 
-#: components/ResearcherDetail.tsx:478
+#: components/ResearcherDetail.tsx:482
 msgid "The URL must start with http:// or https://."
 msgstr "L'URL doit commencer par http:// ou https://."
 
-#: components/ResearcherDetail.tsx:482
+#: components/ResearcherDetail.tsx:486
 msgid "The change will be saved (photo_url field) when you click “Save”."
 msgstr "La modification sera enregistrée (champ photo_url) au clic sur « Enregistrer »."
 
-#: components/ResearcherDetail.tsx:492
+#: components/ResearcherDetail.tsx:496
 msgid "Remove photo"
 msgstr "Retirer la photo"
 
-#: components/ResearcherDetail.tsx:498
+#: components/ResearcherDetail.tsx:502
 msgid "Apply"
 msgstr "Appliquer"
 
-#: components/ResearcherDetail.tsx:527
+#: components/ResearcherDetail.tsx:531
 msgid "Validated presence"
 msgstr "Présence validée"
 
-#: components/ResearcherDetail.tsx:541
+#: components/ResearcherDetail.tsx:545
 #: components/dashboard/MediaSourcesAdmin.tsx:217
 #: components/dashboard/PairSuggestionsSection.tsx:298
 #: components/dashboard/PairsSection.tsx:218
@@ -869,7 +869,7 @@ msgstr "Présence validée"
 msgid "Scope"
 msgstr "Portée"
 
-#: components/ResearcherDetail.tsx:554
+#: components/ResearcherDetail.tsx:558
 #: components/admin/CallsProgrammesAdmin.tsx:107
 #: components/admin/CallsProgrammesAdmin.tsx:155
 #: components/researchers/AlignLaunchModal.tsx:128
@@ -877,38 +877,38 @@ msgstr "Portée"
 msgid "Source"
 msgstr "Source"
 
-#: components/ResearcherDetail.tsx:559
+#: components/ResearcherDetail.tsx:563
 msgid "E.g. 2026 lab survey, HR list…"
 msgstr "Ex. Enquête labo 2026, liste RH…"
 
-#: components/ResearcherDetail.tsx:567
+#: components/ResearcherDetail.tsx:571
 msgid "Date (auto)"
 msgstr "Date (auto)"
 
-#: components/ResearcherDetail.tsx:571
+#: components/ResearcherDetail.tsx:575
 msgid "Validated by (auto)"
 msgstr "Validé par (auto)"
 
 #. placeholder {0}: existingValidation.validationDate
 #. placeholder {1}: existingValidation.validatedBy
-#: components/ResearcherDetail.tsx:579
+#: components/ResearcherDetail.tsx:583
 msgid "Already validated on {0} by {1}."
 msgstr "Déjà validée le {0} par {1}."
 
 #. placeholder {0}: existingValidation.validationDate
-#: components/ResearcherDetail.tsx:580
+#: components/ResearcherDetail.tsx:584
 msgid "Already validated on {0}."
 msgstr "Déjà validée le {0}."
 
-#: components/ResearcherDetail.tsx:591
+#: components/ResearcherDetail.tsx:595
 msgid "Unvalidate"
 msgstr "Dévalider"
 
-#: components/ResearcherDetail.tsx:607
+#: components/ResearcherDetail.tsx:611
 msgid "Revalidate"
 msgstr "Revalider"
 
-#: components/ResearcherDetail.tsx:607
+#: components/ResearcherDetail.tsx:611
 #: components/admin/ManualCallsAdmin.tsx:636
 #: components/dashboard/MediaMentionsPanel.tsx:317
 #: components/dashboard/NewsletterPanel.tsx:388
@@ -1192,70 +1192,70 @@ msgstr "Précédent"
 msgid "Next"
 msgstr "Suivant"
 
-#: components/admin/AdminPage.tsx:84
+#: components/admin/AdminPage.tsx:85
 msgid "My institution"
 msgstr "Mon établissement"
 
-#: components/admin/AdminPage.tsx:85
+#: components/admin/AdminPage.tsx:86
 msgid "ETL console"
 msgstr "Console ETL"
 
-#: components/admin/AdminPage.tsx:86
+#: components/admin/AdminPage.tsx:87
 msgid "Access rights"
 msgstr "Gestion des droits"
 
-#: components/admin/AdminPage.tsx:87
+#: components/admin/AdminPage.tsx:88
 msgid "Media sources"
 msgstr "Sources médias"
 
-#: components/admin/AdminPage.tsx:88
+#: components/admin/AdminPage.tsx:89
 msgid "Institutions"
 msgstr "Établissements"
 
-#: components/admin/AdminPage.tsx:89
+#: components/admin/AdminPage.tsx:90
 #: components/dashboard/dashboardNav.ts:111
 #: components/researchers/CallsSection.tsx:99
 #: components/saas/PlanOffer.tsx:37
 msgid "Calls for proposals"
 msgstr "Appels à projets"
 
-#: components/admin/AdminPage.tsx:90
+#: components/admin/AdminPage.tsx:91
 msgid "Record sources"
 msgstr "Sources des fiches"
 
-#: components/admin/AdminPage.tsx:102
+#: components/admin/AdminPage.tsx:103
 msgid "Section reserved for administrators."
 msgstr "Rubrique réservée aux administrateurs."
 
-#: components/admin/AdminPage.tsx:124
+#: components/admin/AdminPage.tsx:125
 msgid "Regenerates structures.csv (from the Directory) then people.csv for cdb / SoVisu+ — outbound flow, nothing written to the Directory"
 msgstr "Régénère structures.csv (depuis l'Annuaire) puis people.csv pour cdb / SoVisu+ — flux sortant, aucune écriture dans l'Annuaire"
 
-#: components/admin/AdminPage.tsx:127
+#: components/admin/AdminPage.tsx:128
 msgid "Synchronise with SoVisu+"
 msgstr "Synchroniser avec SoVisu+"
 
-#: components/admin/AdminPage.tsx:134
+#: components/admin/AdminPage.tsx:135
 msgid "Last export to SoVisu+:"
 msgstr "Dernier export vers SoVisu+ :"
 
 #. placeholder {0}: exportStatus.structures.count
 #. placeholder {1}: formatStatusDate(exportStatus.structures.updatedAt)
-#: components/admin/AdminPage.tsx:136
+#: components/admin/AdminPage.tsx:137
 msgid "structures.csv — {0} structures, {1}"
 msgstr "structures.csv — {0} structures, {1}"
 
-#: components/admin/AdminPage.tsx:137
+#: components/admin/AdminPage.tsx:138
 msgid "structures.csv — never generated"
 msgstr "structures.csv — jamais généré"
 
 #. placeholder {0}: exportStatus.people.count
 #. placeholder {1}: formatStatusDate(exportStatus.people.updatedAt)
-#: components/admin/AdminPage.tsx:140
+#: components/admin/AdminPage.tsx:141
 msgid "people.csv — {0} people, {1}"
 msgstr "people.csv — {0} personnes, {1}"
 
-#: components/admin/AdminPage.tsx:141
+#: components/admin/AdminPage.tsx:142
 msgid "people.csv — never generated"
 msgstr "people.csv — jamais généré"
 
@@ -1305,7 +1305,7 @@ msgstr "Programmes de financement connus de cette instance. Un programme actif v
 #: components/dashboard/MediaSourcesAdmin.tsx:197
 #: components/researchers/AffiliationHistorySection.tsx:204
 #: components/researchers/FieldConflictsPage.tsx:106
-#: components/researchers/ImportConflictsPage.tsx:117
+#: components/researchers/ImportConflictsPage.tsx:115
 #: components/researchers/LdapMovesPanel.tsx:124
 #: components/researchers/TasksPage.tsx:174
 msgid "Refresh"
@@ -1400,6 +1400,7 @@ msgid "running"
 msgstr "en cours"
 
 #: components/admin/CallsProgrammesAdmin.tsx:176
+#: components/admin/InboundActionsPanel.tsx:52
 msgid "failed"
 msgstr "échouée"
 
@@ -1836,6 +1837,7 @@ msgstr "{0} bloqués"
 
 #. placeholder {0}: status.failed.length
 #: components/admin/GraphActionsPanel.tsx:88
+#: components/admin/InboundActionsPanel.tsx:79
 msgid "{0} failed"
 msgstr "{0} en échec"
 
@@ -1845,10 +1847,12 @@ msgid "{0} values to correct"
 msgstr "{0} valeurs à corriger"
 
 #: components/admin/GraphActionsPanel.tsx:92
+#: components/admin/InboundActionsPanel.tsx:81
 msgid "Details"
 msgstr "Détail"
 
 #: components/admin/GraphActionsPanel.tsx:93
+#: components/admin/InboundActionsPanel.tsx:82
 #: components/researchers/SuggestionsSection.tsx:181
 msgid "Hide"
 msgstr "Masquer"
@@ -1867,12 +1871,16 @@ msgstr "État connu du graphe : {0} identifiants issus de l'export people.csv du
 
 #. placeholder {0}: status.failed.length
 #: components/admin/GraphActionsPanel.tsx:111
+#: components/admin/InboundActionsPanel.tsx:99
 msgid "Failed ({0})"
 msgstr "En échec ({0})"
 
 #. placeholder {0}: a.attempts
+#. placeholder {0}: f.attempts
 #. placeholder {1}: formatDate(a.updated_at)
+#. placeholder {1}: formatDate(f.updatedAt)
 #: components/admin/GraphActionsPanel.tsx:114
+#: components/admin/InboundActionsPanel.tsx:103
 msgid "({0} attempts, last on {1})"
 msgstr "({0} tentatives, dernière le {1})"
 
@@ -1925,6 +1933,77 @@ msgstr "Personnes du graphe sans fiche ({0})"
 #: components/admin/GraphActionsPanel.tsx:133
 msgid "Merged, renamed or deleted records: their identifiers stay in the graph, to settle by hand."
 msgstr "Fiches fusionnées, renommées ou supprimées : leurs identifiants restent dans le graphe, à régler à la main."
+
+#: components/admin/InboundActionsPanel.tsx:52
+msgid "dry run"
+msgstr "essai"
+
+#: components/admin/InboundActionsPanel.tsx:52
+msgid "applied"
+msgstr "appliquée"
+
+#: components/admin/InboundActionsPanel.tsx:52
+msgid "to decide"
+msgstr "à trancher"
+
+#: components/admin/InboundActionsPanel.tsx:52
+msgid "ignored"
+msgstr "ignorée"
+
+#: components/admin/InboundActionsPanel.tsx:72
+msgid "Identifiers changed in SoVisu+"
+msgstr "Identifiants modifiés dans SoVisu+"
+
+#. placeholder {0}: status.counts.planned
+#: components/admin/InboundActionsPanel.tsx:75
+msgid "dry run: {0} read, nothing applied"
+msgstr "essai : {0} lues, rien d’appliqué"
+
+#. placeholder {0}: status.counts.applied
+#: components/admin/InboundActionsPanel.tsx:77
+msgid "{0} applied"
+msgstr "{0} appliquées"
+
+#. placeholder {0}: status.openTasks
+#: components/admin/InboundActionsPanel.tsx:78
+msgid "{0} tasks to do"
+msgstr "{0} tâches à faire"
+
+#. placeholder {0}: formatDate(status.lastReceivedAt)
+#: components/admin/InboundActionsPanel.tsx:80
+msgid "last received {0}"
+msgstr "dernière reçue {0}"
+
+#: components/admin/InboundActionsPanel.tsx:86
+msgid "Researchers and library staff add and remove identifiers in SoVisu+. Druid receives these actions from the CRISalid bus and takes them over in the record: a removal is applied and set aside, an authenticated identifier becomes the primary one, an addition never replaces another value. The cases to settle become tasks « To process ». Every night, the actions the bus did not deliver are read again from SoVisu+."
+msgstr "Les chercheurs et la bibliothèque ajoutent et retirent des identifiants dans SoVisu+. Druid reçoit ces actions par le bus CRISalid et les reprend dans la fiche : un retrait est appliqué et écarté, un identifiant authentifié devient le principal, un ajout ne remplace jamais une autre valeur. Les cas à trancher deviennent des tâches « À traiter ». Chaque nuit, les actions que le bus n’a pas livrées sont relues depuis SoVisu+."
+
+#. placeholder {0}: status.channels.bus
+#. placeholder {1}: status.channels.reconcile
+#: components/admin/InboundActionsPanel.tsx:94
+msgid "Received from the bus: {0}; replayed from SoVisu+ at night: {1}. Many replays mean that messages are lost on the bus."
+msgstr "Reçues par le bus : {0} ; rejouées la nuit depuis SoVisu+ : {1}. Beaucoup de rejeux signalent des messages perdus sur le bus."
+
+#: components/admin/InboundActionsPanel.tsx:105
+msgid "Tried again by the night reconciliation."
+msgstr "Réessayé par le rapprochement de nuit."
+
+#. placeholder {0}: status.recent.length
+#: components/admin/InboundActionsPanel.tsx:106
+msgid "Recently received ({0})"
+msgstr "Reçues récemment ({0})"
+
+#: components/admin/InboundActionsPanel.tsx:110
+msgid "added"
+msgstr "ajout"
+
+#: components/admin/InboundActionsPanel.tsx:110
+msgid "removed"
+msgstr "retrait"
+
+#: components/admin/InboundActionsPanel.tsx:115
+msgid "replayed at night"
+msgstr "rejouée la nuit"
 
 #: components/admin/InstitutionsAdmin.tsx:91
 msgid "“{name}” added: it is now offered in the employing institution dropdown of the record form."
@@ -2053,7 +2132,8 @@ msgstr "Ajouter un appel"
 #: components/researchers/BulkDepartureModal.tsx:113
 #: components/researchers/BulkDepartureModal.tsx:165
 #: components/researchers/GeneralTab.tsx:84
-#: components/researchers/IdentifierSourcesPanel.tsx:47
+#: components/researchers/IdentifierSourcesPanel.tsx:29
+#: components/researchers/IdentifierSourcesPanel.tsx:29
 #: components/researchers/PeopleFileImport.tsx:160
 #: components/researchers/PeopleFileImport.tsx:299
 #: components/researchers/SiteImportReview.tsx:117
@@ -2309,7 +2389,7 @@ msgstr "Ligne"
 #: components/dashboard/NewsTab.tsx:681
 #: components/dashboard/PublicationsListTab.tsx:438
 #: components/dashboard/report/reportTables.ts:57
-#: lib/fieldConflicts.ts:68
+#: lib/fieldConflicts.ts:87
 #: lib/importConflicts.ts:62
 msgid "Title"
 msgstr "Titre"
@@ -2325,7 +2405,7 @@ msgstr "{valid, plural, one {Importer # appel} other {Importer # appels}}"
 
 #: components/admin/ManualCallsAdmin.tsx:548
 #: components/dashboard/MediaMentionsPanel.tsx:555
-#: components/researchers/MergeResearchersModal.tsx:191
+#: components/researchers/MergeResearchersModal.tsx:192
 #: components/researchers/SiteImportReview.tsx:312
 msgid "validated"
 msgstr "validée"
@@ -3063,7 +3143,7 @@ msgid "Automatic axis"
 msgstr "Axe automatique"
 
 #: components/dashboard/AxisReviewTable.tsx:203
-#: components/researchers/ImportConflictsPage.tsx:190
+#: components/researchers/ImportConflictsPage.tsx:193
 msgid "Decision"
 msgstr "Décision"
 
@@ -3102,7 +3182,7 @@ msgstr "L'axe automatique est juste"
 #: components/dashboard/AxisReviewTable.tsx:271
 #: components/dashboard/MediaSourcesAdmin.tsx:251
 #: components/researchers/FieldConflictsPage.tsx:238
-#: components/researchers/ImportConflictsPage.tsx:149
+#: components/researchers/ImportConflictsPage.tsx:147
 #: components/researchers/alignAtoms.tsx:178
 msgid "Confirm"
 msgstr "Confirmer"
@@ -3776,7 +3856,7 @@ msgstr "À vérifier"
 #: components/dashboard/CallCandidates.tsx:147
 #: components/dashboard/CallCandidates.tsx:177
 #: components/researchers/FilterPanel.tsx:272
-#: lib/fieldConflicts.ts:67
+#: lib/fieldConflicts.ts:86
 #: lib/importConflicts.ts:63
 msgid "Grade"
 msgstr "Corps-grade"
@@ -5220,7 +5300,7 @@ msgstr "Audition"
 #: components/dashboard/NewsTab.tsx:127
 #: components/dashboard/StaffTab.tsx:151
 #: components/dashboard/fundersAggregates.ts:42
-#: lib/tasks.ts:73
+#: lib/tasks.ts:76
 msgid "Other"
 msgstr "Autre"
 
@@ -6758,8 +6838,8 @@ msgstr "Laboratoire"
 #: components/dashboard/PublicationsListTab.tsx:339
 #: components/researchers/FilterPanel.tsx:183
 #: components/researchers/FilterPanel.tsx:335
-#: components/researchers/GeneralTab.tsx:501
-#: lib/fieldConflicts.ts:69
+#: components/researchers/GeneralTab.tsx:503
+#: lib/fieldConflicts.ts:88
 #: lib/importConflicts.ts:64
 msgid "Employment type"
 msgstr "Type d'emploi"
@@ -6863,7 +6943,7 @@ msgstr "Aucune"
 #: components/researchers/FilterPanel.tsx:266
 #: components/researchers/PeopleFileImport.tsx:14
 #: components/researchers/ResearcherTable.tsx:88
-#: lib/fieldConflicts.ts:70
+#: lib/fieldConflicts.ts:89
 #: lib/importConflicts.ts:73
 msgid "Employer"
 msgstr "Employeur"
@@ -7324,7 +7404,7 @@ msgstr "Population"
 
 #: components/dashboard/StaffSection.tsx:295
 #: components/dashboard/StaffSection.tsx:311
-#: components/researchers/GeneralTab.tsx:571
+#: components/researchers/GeneralTab.tsx:573
 msgid "Research FTE"
 msgstr "ETP recherche"
 
@@ -8287,7 +8367,7 @@ msgstr "Toutes les publications, filtrables et exportables en CSV."
 
 #: components/dashboard/dashboardNav.ts:71
 #: components/dashboard/report/reportCatalog.ts:121
-#: components/researchers/IdentifierSourcesPanel.tsx:40
+#: components/researchers/IdentifierSourcesPanel.tsx:66
 msgid "Sources"
 msgstr "Sources"
 
@@ -11584,7 +11664,7 @@ msgid "Person"
 msgstr "Personne"
 
 #: components/researchers/AbesExportModal.tsx:231
-#: lib/tasks.ts:115
+#: lib/tasks.ts:118
 msgid "Comment"
 msgstr "Commentaire"
 
@@ -11836,7 +11916,7 @@ msgid "Concurrent affiliation (directory row qualified SECONDAIRE)"
 msgstr "Rattachement concomitant (ligne Annuaire qualifiée SECONDAIRE)"
 
 #: components/researchers/AffiliationsTable.tsx:133
-#: components/researchers/IdentifierSourcesPanel.tsx:62
+#: components/researchers/IdentifierSourcesPanel.tsx:86
 #: components/researchers/UnifiedAlignPage.tsx:77
 msgid "secondary"
 msgstr "secondaire"
@@ -12331,7 +12411,7 @@ msgid "To review"
 msgstr "À revoir"
 
 #: components/researchers/FieldConflictsPage.tsx:43
-#: components/researchers/IdentifierSourcesPanel.tsx:26
+#: components/researchers/IdentifierSourcesPanel.tsx:50
 msgid "Alignment {name}"
 msgstr "Alignement {name}"
 
@@ -12497,7 +12577,7 @@ msgstr "Validation"
 
 #: components/researchers/FilterPanel.tsx:184
 #: components/researchers/FilterPanel.tsx:325
-#: components/researchers/GeneralTab.tsx:608
+#: components/researchers/GeneralTab.tsx:610
 msgid "Cluster"
 msgstr "Pôle"
 
@@ -12627,176 +12707,176 @@ msgstr "Sources de la valeur"
 msgid "No source recorded yet."
 msgstr "Aucune source enregistrée pour l’instant."
 
-#: components/researchers/GeneralTab.tsx:212
+#: components/researchers/GeneralTab.tsx:214
 msgid "Researcher identifiers"
 msgstr "Identifiants chercheur"
 
-#: components/researchers/GeneralTab.tsx:266
+#: components/researchers/GeneralTab.tsx:268
 msgid "HAL numeric identifier (idHal_i)"
 msgstr "Identifiant numérique HAL (idHal_i)"
 
-#: components/researchers/GeneralTab.tsx:277
+#: components/researchers/GeneralTab.tsx:279
 msgid "Digits only, e.g. 123456"
 msgstr "Numérique, ex. 123456"
 
-#: components/researchers/GeneralTab.tsx:284
+#: components/researchers/GeneralTab.tsx:286
 msgid "Only the primary IdHAL_i is sent to CRISalid and harvested"
 msgstr "Seul l’IdHAL_i principal est transmis à CRISalid et moissonné"
 
-#: components/researchers/GeneralTab.tsx:285
+#: components/researchers/GeneralTab.tsx:287
 msgid "Other IdHAL_i (not harvested)"
 msgstr "Autres IdHAL_i (non moissonnés)"
 
-#: components/researchers/GeneralTab.tsx:289
+#: components/researchers/GeneralTab.tsx:291
 msgid "e.g. 123456|654321"
 msgstr "ex. 123456|654321"
 
-#: components/researchers/GeneralTab.tsx:305
+#: components/researchers/GeneralTab.tsx:307
 msgid "Make it the primary IdHAL_i (the one harvested by CRISalid)"
 msgstr "En faire l’IdHAL_i principal (celui que CRISalid moissonne)"
 
-#: components/researchers/GeneralTab.tsx:307
+#: components/researchers/GeneralTab.tsx:309
 #: components/structures/IdentifiersTab.tsx:76
 #: components/structures/StructureAlignPanel.tsx:178
 msgid "make primary"
 msgstr "définir comme principal"
 
-#: components/researchers/GeneralTab.tsx:337
+#: components/researchers/GeneralTab.tsx:339
 msgid "Read-only: maintained by the OpenAlex alignment"
 msgstr "Lecture seule : tenu à jour par l’alignement OpenAlex"
 
-#: components/researchers/GeneralTab.tsx:352
+#: components/researchers/GeneralTab.tsx:354
 msgid "Author ID confirmed by hand (group dashboards)"
 msgstr "Identifiant auteur confirmé à la main (tableaux de bord de groupe)"
 
-#: components/researchers/GeneralTab.tsx:360
+#: components/researchers/GeneralTab.tsx:362
 msgid "No OpenAlex author ID"
 msgstr "Aucun identifiant auteur OpenAlex"
 
-#: components/researchers/GeneralTab.tsx:388
+#: components/researchers/GeneralTab.tsx:390
 msgid "Personal details"
 msgstr "État civil"
 
-#: components/researchers/GeneralTab.tsx:394
+#: components/researchers/GeneralTab.tsx:396
 msgctxt "honorific"
 msgid "Title"
 msgstr "Civilité"
 
-#: components/researchers/GeneralTab.tsx:407
+#: components/researchers/GeneralTab.tsx:409
 #: components/researchers/PeopleFileImport.tsx:14
 msgid "Last name"
 msgstr "Nom d'usage"
 
-#: components/researchers/GeneralTab.tsx:411
+#: components/researchers/GeneralTab.tsx:413
 #: components/researchers/PeopleFileImport.tsx:14
 msgid "First name"
 msgstr "Prénom"
 
-#: components/researchers/GeneralTab.tsx:415
+#: components/researchers/GeneralTab.tsx:417
 #: lib/importConflicts.ts:66
 msgid "Nationality"
 msgstr "Nationalité"
 
-#: components/researchers/GeneralTab.tsx:419
-#: lib/fieldConflicts.ts:66
+#: components/researchers/GeneralTab.tsx:421
+#: lib/fieldConflicts.ts:85
 #: lib/importConflicts.ts:65
 msgid "Date of birth"
 msgstr "Date de naissance"
 
-#: components/researchers/GeneralTab.tsx:430
+#: components/researchers/GeneralTab.tsx:432
 msgid "Date of birth: YYYY-MM-DD, or YYYY-MM / YYYY when only the month or the year is known."
 msgstr "Date de naissance : AAAA-MM-JJ, ou AAAA-MM / AAAA si seuls le mois ou l’année sont connus."
 
-#: components/researchers/GeneralTab.tsx:437
+#: components/researchers/GeneralTab.tsx:439
 #: components/researchers/LdapUidLookup.tsx:49
 msgid "UID (Dyna)"
 msgstr "UID (Dyna)"
 
-#: components/researchers/GeneralTab.tsx:450
+#: components/researchers/GeneralTab.tsx:452
 msgid "HR staff number (Mangue), from LDAP or the HR lists — read-only"
 msgstr "Numéro d'agent RH (Mangue), issu du LDAP ou des listes RH — non modifiable"
 
-#: components/researchers/GeneralTab.tsx:450
+#: components/researchers/GeneralTab.tsx:452
 msgid "Staff number"
 msgstr "N° agent"
 
-#: components/researchers/GeneralTab.tsx:459
+#: components/researchers/GeneralTab.tsx:461
 msgid "Employment & contract"
 msgstr "Emploi & contrat"
 
-#: components/researchers/GeneralTab.tsx:463
+#: components/researchers/GeneralTab.tsx:465
 msgid "Employing institution"
 msgstr "Établissement employeur"
 
-#: components/researchers/GeneralTab.tsx:477
+#: components/researchers/GeneralTab.tsx:479
 msgid "— None —"
 msgstr "— Aucun —"
 
 #. placeholder {0}: researcher.employment.employer
-#: components/researchers/GeneralTab.tsx:479
+#: components/researchers/GeneralTab.tsx:481
 msgid "{0} (not in list)"
 msgstr "{0} (hors liste)"
 
-#: components/researchers/GeneralTab.tsx:487
+#: components/researchers/GeneralTab.tsx:489
 msgid "Grade / Rank"
 msgstr "Grade / Corps"
 
-#: components/researchers/GeneralTab.tsx:513
+#: components/researchers/GeneralTab.tsx:515
 #: components/researchers/GradeSelect.tsx:23
 msgid "— Undefined —"
 msgstr "— Non défini —"
 
-#: components/researchers/GeneralTab.tsx:539
-#: lib/fieldConflicts.ts:71
+#: components/researchers/GeneralTab.tsx:541
+#: lib/fieldConflicts.ts:90
 #: lib/importConflicts.ts:71
 msgid "Employment start"
 msgstr "Début d'emploi"
 
-#: components/researchers/GeneralTab.tsx:539
+#: components/researchers/GeneralTab.tsx:541
 msgid "Contract / employment dates (employment_* fields), distinct from the lab membership dates entered in the Memberships card. Imprecise dates accepted: YYYY or YYYY-MM."
 msgstr "Dates du contrat / de l'emploi (champs employment_*), distinctes des dates d'appartenance au labo saisies dans la carte Appartenances. Date imprécise acceptée : AAAA ou AAAA-MM."
 
-#: components/researchers/GeneralTab.tsx:552
-#: lib/fieldConflicts.ts:72
+#: components/researchers/GeneralTab.tsx:554
+#: lib/fieldConflicts.ts:91
 #: lib/importConflicts.ts:72
 msgid "Employment end"
 msgstr "Fin d'emploi"
 
-#: components/researchers/GeneralTab.tsx:552
+#: components/researchers/GeneralTab.tsx:554
 msgid "Contract / employment end (YYYY, YYYY-MM or YYYY-MM-DD). For an external record (no LDAP state), a past date switches the status to « Left »; with a past membership end as well, « Left » applies even to a validated record."
 msgstr "Fin de contrat / d'emploi (AAAA, AAAA-MM ou AAAA-MM-JJ). Pour une fiche externe (sans état LDAP), une date passée fait passer le statut à « Parti » ; avec une fin d'appartenance passée aussi, « Parti » s'applique même à une fiche validée."
 
-#: components/researchers/GeneralTab.tsx:567
+#: components/researchers/GeneralTab.tsx:569
 msgid "Share of a full-time position (0 to 1, e.g. 0.5). Empty = not provided."
 msgstr "Part d'un temps plein (0 à 1, ex. 0,5). Vide = non renseigné."
 
-#: components/researchers/GeneralTab.tsx:567
+#: components/researchers/GeneralTab.tsx:569
 msgid "FTE (working time)"
 msgstr "ETP (quotité)"
 
-#: components/researchers/GeneralTab.tsx:571
+#: components/researchers/GeneralTab.tsx:573
 msgid "Research full-time equivalent (0 to 1): usually 0.5 for a teacher-researcher, 1 for a full-time researcher. Empty = not provided (a default from the grade will be used in the dashboard); 0 = no research time."
 msgstr "Équivalent temps plein recherche (0 à 1) : en général 0,5 pour un enseignant-chercheur, 1 pour un chercheur à temps plein. Vide = non renseigné (le tableau de bord appliquera une valeur par défaut selon le grade) ; 0 = aucun temps de recherche."
 
-#: components/researchers/GeneralTab.tsx:585
+#: components/researchers/GeneralTab.tsx:587
 msgid "Accredited to supervise research (HDR)"
 msgstr "Habilité à diriger des recherches (HDR)"
 
-#: components/researchers/GeneralTab.tsx:590
+#: components/researchers/GeneralTab.tsx:592
 #: lib/importConflicts.ts:68
 msgid "HDR year"
 msgstr "Année HDR"
 
-#: components/researchers/GeneralTab.tsx:612
+#: components/researchers/GeneralTab.tsx:614
 msgid "Faculty"
 msgstr "Composante"
 
-#: components/researchers/GeneralTab.tsx:616
+#: components/researchers/GeneralTab.tsx:618
 #: lib/importConflicts.ts:70
 msgid "Doctoral school"
 msgstr "ED de rattachement"
 
-#: components/researchers/GeneralTab.tsx:620
+#: components/researchers/GeneralTab.tsx:622
 msgid "Location (site)"
 msgstr "Localisation (site)"
 
@@ -12820,145 +12900,186 @@ msgstr "Sélectionnez ou créez…"
 msgid "{selectedCount, plural, one {# researcher selected} other {# researchers selected}}"
 msgstr "{selectedCount, plural, one {# chercheur sélectionné} other {# chercheurs sélectionnés}}"
 
-#: components/researchers/IdentifierSourcesPanel.tsx:27
-msgid "Automatic job"
-msgstr "Traitement automatique"
-
-#: components/researchers/IdentifierSourcesPanel.tsx:39
-msgid "Where each identifier comes from"
-msgstr "D’où vient chaque identifiant"
-
-#: components/researchers/IdentifierSourcesPanel.tsx:43
-#: components/researchers/IdentifierSourcesPanel.tsx:46
+#: components/researchers/IdentifierSourcesPanel.tsx:25
+#: components/researchers/IdentifierSourcesPanel.tsx:28
 msgid "Sources of the identifiers"
 msgstr "Sources des identifiants"
 
 #: components/researchers/IdentifierSourcesPanel.tsx:51
+msgid "Automatic job"
+msgstr "Traitement automatique"
+
+#: components/researchers/IdentifierSourcesPanel.tsx:52
+msgid "SoVisu+, authenticated by the researcher"
+msgstr "SoVisu+, authentifié par le chercheur"
+
+#: components/researchers/IdentifierSourcesPanel.tsx:53
+msgid "SoVisu+, typed by library staff"
+msgstr "SoVisu+, saisi par la bibliothèque"
+
+#: components/researchers/IdentifierSourcesPanel.tsx:65
+msgid "Where each identifier comes from"
+msgstr "D’où vient chaque identifiant"
+
+#: components/researchers/IdentifierSourcesPanel.tsx:75
 msgid "No identifier recorded yet."
 msgstr "Aucun identifiant enregistré pour l’instant."
 
-#: components/researchers/IdentifierSourcesPanel.tsx:62
+#: components/researchers/IdentifierSourcesPanel.tsx:81
+msgid "the researcher in SoVisu+"
+msgstr "le chercheur dans SoVisu+"
+
+#: components/researchers/IdentifierSourcesPanel.tsx:86
 #: components/researchers/UnifiedAlignPage.tsx:76
 #: components/structures/IdentifiersTab.tsx:71
 #: components/structures/StructureAlignPanel.tsx:169
 msgid "primary"
 msgstr "principal"
 
-#: components/researchers/IdentifierSourcesPanel.tsx:71
+#: components/researchers/IdentifierSourcesPanel.tsx:95
 msgid "set aside by {by} on {on}: no longer proposed nor written back"
 msgstr "écarté par {by} le {on} : plus proposé ni réécrit"
 
-#: components/researchers/IdentifierSourcesPanel.tsx:72
+#: components/researchers/IdentifierSourcesPanel.tsx:96
 msgid "mixed identity, reported by {by} on {on}"
 msgstr "identité mêlée, signalée par {by} le {on}"
 
-#: components/researchers/ImportConflictsPage.tsx:107
+#: components/researchers/IdentifierSourcesPanel.tsx:136
+msgid "Authenticated by the researcher in SoVisu+ on {on}: the researcher proved this identifier is theirs."
+msgstr "Authentifié par le chercheur dans SoVisu+ le {on} : le chercheur a prouvé que cet identifiant est le sien."
+
+#: components/researchers/IdentifierSourcesPanel.tsx:138
+msgid "Typed in SoVisu+ by library staff on {on}."
+msgstr "Saisi dans SoVisu+ par la bibliothèque le {on}."
+
+#: components/researchers/IdentifierSourcesPanel.tsx:139
+msgid "{value} removed by the researcher in SoVisu+ on {on}: set aside, no longer proposed by the alignments."
+msgstr "{value} retiré par le chercheur dans SoVisu+ le {on} : écarté, plus proposé par les alignements."
+
+#: components/researchers/IdentifierSourcesPanel.tsx:140
+msgid "authenticated in SoVisu+"
+msgstr "authentifié dans SoVisu+"
+
+#: components/researchers/IdentifierSourcesPanel.tsx:140
+msgid "from SoVisu+"
+msgstr "de SoVisu+"
+
+#: components/researchers/IdentifierSourcesPanel.tsx:140
+msgid "removed in SoVisu+"
+msgstr "retiré dans SoVisu+"
+
+#: components/researchers/ImportConflictsPage.tsx:105
 msgid "All kinds"
 msgstr "Tous les types"
 
-#: components/researchers/ImportConflictsPage.tsx:111
+#: components/researchers/ImportConflictsPage.tsx:109
 msgid "All fields"
 msgstr "Tous les champs"
 
-#: components/researchers/ImportConflictsPage.tsx:114
+#: components/researchers/ImportConflictsPage.tsx:112
 msgid "Search (name, lab, value…)"
 msgstr "Rechercher (nom, labo, valeur…)"
 
-#: components/researchers/ImportConflictsPage.tsx:116
+#: components/researchers/ImportConflictsPage.tsx:114
 msgid "Re-reads the arbitration table and the directory"
 msgstr "Relit la table d'arbitrage et l'annuaire"
 
-#: components/researchers/ImportConflictsPage.tsx:130
+#: components/researchers/ImportConflictsPage.tsx:128
 msgid "Conflicts to settle"
 msgstr "Conflits à arbitrer"
 
-#: components/researchers/ImportConflictsPage.tsx:131
+#: components/researchers/ImportConflictsPage.tsx:129
 msgid "Records concerned"
 msgstr "Fiches concernées"
 
-#: components/researchers/ImportConflictsPage.tsx:132
+#: components/researchers/ImportConflictsPage.tsx:130
 msgid "Edited since the import"
 msgstr "Modifiées depuis l'import"
 
-#: components/researchers/ImportConflictsPage.tsx:135
+#: components/researchers/ImportConflictsPage.tsx:133
 msgid "Values of the {source} directory that differ from Druid. The empty cells have already been filled by the import; here, choose for each line which value to keep. The choice is written to the record at once, with a line in its comments."
 msgstr "Valeurs de l'annuaire {source} qui diffèrent de Druid. Les cases vides ont déjà été complétées par l'import ; ici, choisissez pour chaque ligne la valeur à garder. Le choix est écrit aussitôt dans la fiche, avec une ligne dans ses commentaires."
 
 #. placeholder {0}: rows.length
-#: components/researchers/ImportConflictsPage.tsx:145
+#: components/researchers/ImportConflictsPage.tsx:143
 msgid "Take the {source} value for the {0} displayed conflicts?"
 msgstr "Prendre la valeur {source} pour les {0} conflits affichés ?"
 
 #. placeholder {0}: rows.length
-#: components/researchers/ImportConflictsPage.tsx:146
+#: components/researchers/ImportConflictsPage.tsx:144
 msgid "Keep the current value for the {0} displayed conflicts?"
 msgstr "Garder la valeur actuelle pour les {0} conflits affichés ?"
 
 #. placeholder {0}: rows.length
-#: components/researchers/ImportConflictsPage.tsx:155
+#: components/researchers/ImportConflictsPage.tsx:153
 msgid "For the {0} displayed conflicts:"
 msgstr "Pour les {0} conflits affichés :"
 
-#: components/researchers/ImportConflictsPage.tsx:156
-#: components/researchers/ImportConflictsPage.tsx:222
+#: components/researchers/ImportConflictsPage.tsx:154
+#: components/researchers/ImportConflictsPage.tsx:225
 msgid "Take {source}"
 msgstr "Prendre {source}"
 
-#: components/researchers/ImportConflictsPage.tsx:157
+#: components/researchers/ImportConflictsPage.tsx:155
 msgid "Keep current"
 msgstr "Garder l'actuelle"
 
-#: components/researchers/ImportConflictsPage.tsx:165
+#: components/researchers/ImportConflictsPage.tsx:163
 msgid "No conflict left to settle."
 msgstr "Plus aucun conflit à arbitrer."
 
-#: components/researchers/ImportConflictsPage.tsx:165
+#: components/researchers/ImportConflictsPage.tsx:163
 msgid "Nothing to show with these filters."
 msgstr "Rien à afficher avec ces filtres."
 
-#: components/researchers/ImportConflictsPage.tsx:180
+#: components/researchers/ImportConflictsPage.tsx:174
+#: components/researchers/UnifiedAlignPage.tsx:757
+msgid "Open the researcher record in a new tab"
+msgstr "Ouvrir la fiche du chercheur dans un nouvel onglet"
+
+#: components/researchers/ImportConflictsPage.tsx:183
 msgid "Take {source} for this record"
 msgstr "Tout prendre de {source} pour cette fiche"
 
-#: components/researchers/ImportConflictsPage.tsx:187
-#: components/researchers/MergeResearchersModal.tsx:223
+#: components/researchers/ImportConflictsPage.tsx:190
+#: components/researchers/MergeResearchersModal.tsx:224
 msgid "Field"
 msgstr "Champ"
 
-#: components/researchers/ImportConflictsPage.tsx:188
+#: components/researchers/ImportConflictsPage.tsx:191
 msgid "Current value"
 msgstr "Valeur actuelle"
 
-#: components/researchers/ImportConflictsPage.tsx:189
+#: components/researchers/ImportConflictsPage.tsx:192
 msgid "{source} value"
 msgstr "Valeur {source}"
 
-#: components/researchers/ImportConflictsPage.tsx:199
+#: components/researchers/ImportConflictsPage.tsx:202
 msgid "edited since the import"
 msgstr "modifiée depuis l'import"
 
-#: components/researchers/ImportConflictsPage.tsx:213
+#: components/researchers/ImportConflictsPage.tsx:216
 msgid "dd/mm/yyyy, mm/yyyy or yyyy"
 msgstr "jj/mm/aaaa, mm/aaaa ou aaaa"
 
-#: components/researchers/ImportConflictsPage.tsx:221
+#: components/researchers/ImportConflictsPage.tsx:224
 msgid "Keep the current value"
 msgstr "Garder la valeur actuelle"
 
-#: components/researchers/ImportConflictsPage.tsx:221
+#: components/researchers/ImportConflictsPage.tsx:224
 msgid "Keep"
 msgstr "Garder"
 
-#: components/researchers/ImportConflictsPage.tsx:222
+#: components/researchers/ImportConflictsPage.tsx:225
 msgid "Write the {source} value in the record"
 msgstr "Écrire la valeur {source} dans la fiche"
 
-#: components/researchers/ImportConflictsPage.tsx:223
+#: components/researchers/ImportConflictsPage.tsx:226
 msgid "Type another value"
 msgstr "Saisir une autre valeur"
 
 #. placeholder {0}: people.length
-#: components/researchers/ImportConflictsPage.tsx:236
+#: components/researchers/ImportConflictsPage.tsx:239
 msgid "First {MAX_PEOPLE} records out of {0} — narrow with the filters."
 msgstr "{MAX_PEOPLE} premières fiches sur {0} — affinez avec les filtres."
 
@@ -13151,7 +13272,7 @@ msgid "duplicate of {0}"
 msgstr "doublon de {0}"
 
 #: components/researchers/LdapCandidatesPage.tsx:223
-#: components/researchers/MergeResearchersModal.tsx:309
+#: components/researchers/MergeResearchersModal.tsx:310
 msgid "Merge"
 msgstr "Fusionner"
 
@@ -13490,126 +13611,126 @@ msgstr "compte LDAP actif (l’autre est en cours de fermeture)"
 msgid "most recent validation"
 msgstr "validation la plus récente"
 
-#: components/researchers/MergeResearchersModal.tsx:97
+#: components/researchers/MergeResearchersModal.tsx:98
 msgid "most recent LDAP update"
 msgstr "mise à jour LDAP la plus récente"
 
-#: components/researchers/MergeResearchersModal.tsx:98
+#: components/researchers/MergeResearchersModal.tsx:99
 msgid "civil-status spelling (LDAP row)"
 msgstr "graphie de l'état civil (ligne LDAP)"
 
-#: components/researchers/MergeResearchersModal.tsx:99
+#: components/researchers/MergeResearchersModal.tsx:100
 msgid "fills an empty field"
 msgstr "complète un champ vide"
 
-#: components/researchers/MergeResearchersModal.tsx:100
+#: components/researchers/MergeResearchersModal.tsx:101
 msgid "most recent date"
 msgstr "date la plus récente"
 
-#: components/researchers/MergeResearchersModal.tsx:101
+#: components/researchers/MergeResearchersModal.tsx:102
 msgid "union of both values"
 msgstr "union des deux valeurs"
 
-#: components/researchers/MergeResearchersModal.tsx:102
+#: components/researchers/MergeResearchersModal.tsx:103
 msgid "default: kept row"
 msgstr "par défaut : ligne conservée"
 
-#: components/researchers/MergeResearchersModal.tsx:148
+#: components/researchers/MergeResearchersModal.tsx:149
 msgid "Merge two records"
 msgstr "Fusionner deux fiches"
 
 #. placeholder {0}: series.position
 #. placeholder {1}: series.total
-#: components/researchers/MergeResearchersModal.tsx:149
+#: components/researchers/MergeResearchersModal.tsx:150
 msgid "pair {0} of {1}"
 msgstr "paire {0} sur {1}"
 
-#: components/researchers/MergeResearchersModal.tsx:151
+#: components/researchers/MergeResearchersModal.tsx:152
 msgid "The kept row is completed, then the other one is deleted. The operation is logged in the merge log and can be restored."
 msgstr "La ligne conservée est complétée puis l'autre est supprimée. L'opération est consignée dans le journal des fusions et restaurable."
 
-#: components/researchers/MergeResearchersModal.tsx:163
+#: components/researchers/MergeResearchersModal.tsx:164
 msgid "Loading both rows…"
 msgstr "Chargement des deux lignes…"
 
-#: components/researchers/MergeResearchersModal.tsx:184
-#: components/researchers/MergeResearchersModal.tsx:224
+#: components/researchers/MergeResearchersModal.tsx:185
+#: components/researchers/MergeResearchersModal.tsx:225
 msgid "Kept"
 msgstr "Conservée"
 
-#: components/researchers/MergeResearchersModal.tsx:184
-#: components/researchers/MergeResearchersModal.tsx:225
+#: components/researchers/MergeResearchersModal.tsx:185
+#: components/researchers/MergeResearchersModal.tsx:226
 msgid "Absorbed"
 msgstr "Absorbée"
 
-#: components/researchers/MergeResearchersModal.tsx:200
+#: components/researchers/MergeResearchersModal.tsx:201
 msgid "Click a record to make it the kept row (suggested: outside the holding area, then validated, then the most complete)."
 msgstr "Cliquez sur une fiche pour en faire la ligne conservée (proposée : hors parking, puis validée, puis la plus renseignée)."
 
-#: components/researchers/MergeResearchersModal.tsx:206
+#: components/researchers/MergeResearchersModal.tsx:207
 msgid "The two rows do not share the same uid_dyna. I confirm they are the same person."
 msgstr "Les deux lignes n'ont pas le même uid_dyna. Je confirme qu'il s'agit bien de la même personne."
 
 #. placeholder {0}: decisions.length
-#: components/researchers/MergeResearchersModal.tsx:213
+#: components/researchers/MergeResearchersModal.tsx:214
 msgid "Fields to decide ({0})"
 msgstr "Champs à arbitrer ({0})"
 
-#: components/researchers/MergeResearchersModal.tsx:214
+#: components/researchers/MergeResearchersModal.tsx:215
 msgid "Suggested value pre-selected — change it if needed."
 msgstr "Valeur proposée pré-cochée — modifiez au besoin."
 
-#: components/researchers/MergeResearchersModal.tsx:217
+#: components/researchers/MergeResearchersModal.tsx:218
 msgid "No difference: the absorbed row adds nothing and will simply be deleted."
 msgstr "Aucune divergence : la ligne absorbée n'apporte rien, elle sera simplement supprimée."
 
 #. placeholder {0}: fmt('validation_source', (side === 'keep' ? effective.keep : effective.drop).fields['validation_source']) || '—'
 #. placeholder {1}: fmt('validation_date', (side === 'keep' ? effective.keep : effective.drop).fields['validation_date']) || '—'
-#: components/researchers/MergeResearchersModal.tsx:235
+#: components/researchers/MergeResearchersModal.tsx:236
 msgid "validated ({0}, {1})"
 msgstr "validée ({0}, {1})"
 
-#: components/researchers/MergeResearchersModal.tsx:236
+#: components/researchers/MergeResearchersModal.tsx:237
 msgid "not validated"
 msgstr "non validée"
 
-#: components/researchers/MergeResearchersModal.tsx:244
+#: components/researchers/MergeResearchersModal.tsx:245
 msgid "empty"
 msgstr "vide"
 
-#: components/researchers/MergeResearchersModal.tsx:254
+#: components/researchers/MergeResearchersModal.tsx:255
 msgid "fill-in"
 msgstr "complément"
 
-#: components/researchers/MergeResearchersModal.tsx:255
+#: components/researchers/MergeResearchersModal.tsx:256
 msgid "union"
 msgstr "union"
 
-#: components/researchers/MergeResearchersModal.tsx:256
+#: components/researchers/MergeResearchersModal.tsx:257
 #: components/structures/StructureAlignPanel.tsx:107
 msgid "conflict"
 msgstr "conflit"
 
 #. placeholder {0}: sameFields.length
-#: components/researchers/MergeResearchersModal.tsx:274
+#: components/researchers/MergeResearchersModal.tsx:275
 msgid "Fields without decision ({0}) — identical, or filled only on the kept row"
 msgstr "Champs sans décision ({0}) — identiques, ou renseignés seulement sur la ligne conservée"
 
 #. placeholder {0}: effective.drop.rowId
 #. placeholder {1}: effective.keep.rowId
-#: components/researchers/MergeResearchersModal.tsx:292
+#: components/researchers/MergeResearchersModal.tsx:293
 msgid "Will be deleted: G-{0}. A trace is added to Data_source and Commentaires of G-{1}."
 msgstr "Sera supprimée : G-{0}. Trace ajoutée dans Data_source et Commentaires de G-{1}."
 
-#: components/researchers/MergeResearchersModal.tsx:296
+#: components/researchers/MergeResearchersModal.tsx:297
 msgid "Leaves this pair as it is and opens the next one"
 msgstr "Laisse cette paire en l’état et ouvre la suivante"
 
-#: components/researchers/MergeResearchersModal.tsx:297
+#: components/researchers/MergeResearchersModal.tsx:298
 msgid "Skip"
 msgstr "Passer"
 
-#: components/researchers/MergeResearchersModal.tsx:309
+#: components/researchers/MergeResearchersModal.tsx:310
 msgid "Merging…"
 msgstr "Fusion…"
 
@@ -13623,6 +13744,7 @@ msgid "Clear selection"
 msgstr "Effacer la sélection"
 
 #: components/researchers/PeopleFileImport.tsx:15
+#: lib/fieldConflicts.ts:63
 #: lib/importConflicts.ts:81
 msgid "IdRef"
 msgstr "IdRef"
@@ -14469,6 +14591,14 @@ msgstr "Tous les canaux"
 msgid "Task type"
 msgstr "Type de tâche"
 
+#: components/researchers/TasksPage.tsx:171
+msgid "All labs"
+msgstr "Tous les labos"
+
+#: components/researchers/TasksPage.tsx:173
+msgid "No lab"
+msgstr "Sans labo"
+
 #: components/researchers/TasksPage.tsx:162
 msgid "All types"
 msgstr "Tous les types"
@@ -14544,7 +14674,7 @@ msgid "Assigned"
 msgstr "Assigné"
 
 #: components/researchers/TasksPage.tsx:230
-#: lib/tasks.ts:106
+#: lib/tasks.ts:109
 msgid "Created"
 msgstr "Créée"
 
@@ -14577,7 +14707,7 @@ msgid "Resume"
 msgstr "Reprendre"
 
 #: components/researchers/TasksPage.tsx:331
-#: lib/tasks.ts:109
+#: lib/tasks.ts:112
 msgid "Put on hold"
 msgstr "Mettre en attente"
 
@@ -14699,7 +14829,7 @@ msgid "Add a comment…"
 msgstr "Ajouter un commentaire…"
 
 #: components/researchers/TasksPage.tsx:518
-#: lib/tasks.ts:85
+#: lib/tasks.ts:88
 msgid "Email to the researcher"
 msgstr "Email au chercheur"
 
@@ -14717,7 +14847,7 @@ msgid "Defended {0}"
 msgstr "Soutenue {0}"
 
 #: components/researchers/ThesisInfo.tsx:57
-#: lib/tasks.ts:92
+#: lib/tasks.ts:95
 msgid "In progress"
 msgstr "En cours"
 
@@ -15145,10 +15275,6 @@ msgstr "Ouvrir le détail"
 #: components/researchers/alignAtoms.tsx:197
 msgid "Identifier already shared by the record and the profile — near certainty"
 msgstr "Identifiant déjà commun entre la fiche et le profil — quasi-certitude"
-
-#: components/researchers/UnifiedAlignPage.tsx:757
-msgid "Open the researcher record in a new tab"
-msgstr "Ouvrir la fiche du chercheur dans un nouvel onglet"
 
 #: components/researchers/ValidationImportReview.tsx:62
 msgid "Verified list"
@@ -15812,13 +15938,18 @@ msgid "Cluster (derived — read only)"
 msgstr "Pôle (dérivé — lecture seule)"
 
 #: components/structures/IdentifiersTab.tsx:72
+msgid "Source of the value"
+msgstr "Source de la valeur"
+
+#: components/structures/IdentifiersTab.tsx:72
 #: components/structures/StructureAlignPanel.tsx:170
 msgid "checked on"
 msgstr "vérifié le"
 
-#: components/structures/IdentifiersTab.tsx:72
-msgid "Source of the value"
-msgstr "Source de la valeur"
+#: components/structures/IdentifiersTab.tsx:73
+#: components/structures/StructureAlignPanel.tsx:173
+msgid "record not found"
+msgstr "notice introuvable"
 
 #: components/structures/IdentifiersTab.tsx:73
 #: components/structures/StructureAlignPanel.tsx:37
@@ -15827,23 +15958,18 @@ msgid "closed record"
 msgstr "notice fermée"
 
 #: components/structures/IdentifiersTab.tsx:73
-#: components/structures/StructureAlignPanel.tsx:173
-msgid "record not found"
-msgstr "notice introuvable"
-
-#: components/structures/IdentifiersTab.tsx:73
 msgid "record names something else"
 msgstr "la notice désigne autre chose"
-
-#: components/structures/IdentifiersTab.tsx:77
-#: components/structures/StructureAlignPanel.tsx:179
-msgid "remove"
-msgstr "retirer"
 
 #. placeholder {0}: i.value
 #: components/structures/IdentifiersTab.tsx:77
 msgid "Remove {0}? It will not be suggested again by the alignment."
 msgstr "Retirer {0} ? L’alignement ne le proposera plus."
+
+#: components/structures/IdentifiersTab.tsx:77
+#: components/structures/StructureAlignPanel.tsx:179
+msgid "remove"
+msgstr "retirer"
 
 #: components/structures/IdentifiersTab.tsx:85
 msgid "Identifier or URL"
@@ -17234,266 +17360,270 @@ msgid "Cannot read the removals sent to the CRISalid graph"
 msgstr "Impossible de lire les retraits envoyés au graphe CRISalid"
 
 #: lib/apiErrors.ts:239
+msgid "Cannot read the identifier actions received from SoVisu+"
+msgstr "Impossible de lire les actions sur les identifiants reçues de SoVisu+"
+
+#: lib/apiErrors.ts:240
 msgid "Keycloak admin API unreachable"
 msgstr "API d'administration Keycloak injoignable"
 
-#: lib/apiErrors.ts:240
+#: lib/apiErrors.ts:241
 msgid "ETL API (druid-etl-api) unreachable"
 msgstr "API ETL (druid-etl-api) injoignable"
 
-#: lib/apiErrors.ts:242
+#: lib/apiErrors.ts:243
 msgid "Grist path not allowed by the proxy"
 msgstr "Chemin Grist non autorisé par le proxy"
 
-#: lib/apiErrors.ts:243
+#: lib/apiErrors.ts:244
 msgid "Writing to the document root is refused"
 msgstr "Écriture sur la racine du document refusée"
 
-#: lib/apiErrors.ts:244
+#: lib/apiErrors.ts:245
 msgid "Writing to the table definition is refused"
 msgstr "Écriture sur la définition de la table refusée"
 
-#: lib/apiErrors.ts:245
+#: lib/apiErrors.ts:246
 msgid "Method not relayed"
 msgstr "Méthode non relayée"
 
-#: lib/apiErrors.ts:246
+#: lib/apiErrors.ts:247
 msgid "Method not relayed on /tables"
 msgstr "Méthode non relayée sur /tables"
 
-#: lib/apiErrors.ts:247
+#: lib/apiErrors.ts:248
 msgid "Table creation not allowed"
 msgstr "Création de table non autorisée"
 
-#: lib/apiErrors.ts:248
+#: lib/apiErrors.ts:249
 msgid "Table not writable through the proxy"
 msgstr "Table non modifiable via le proxy"
 
-#: lib/apiErrors.ts:249
+#: lib/apiErrors.ts:250
 msgid "Write outside scope"
 msgstr "Écriture hors périmètre"
 
-#: lib/apiErrors.ts:250
+#: lib/apiErrors.ts:251
 msgid "Creation outside scope"
 msgstr "Création hors périmètre"
 
-#: lib/apiErrors.ts:251
+#: lib/apiErrors.ts:252
 msgid "Rows outside scope or unknown"
 msgstr "Ligne(s) hors périmètre ou inconnue(s)"
 
-#: lib/apiErrors.ts:252
+#: lib/apiErrors.ts:253
 msgid "Scope check failed"
 msgstr "Vérification du périmètre impossible"
 
-#: lib/apiErrors.ts:253
+#: lib/apiErrors.ts:254
 msgid "Directory writes require the institution right"
 msgstr "Écriture dans l'Annuaire réservée au droit établissement"
 
-#: lib/apiErrors.ts:254
+#: lib/apiErrors.ts:255
 msgid "Writes require an authenticated user (Cloudflare Access)"
 msgstr "Écriture réservée aux utilisateurs identifiés (Cloudflare Access)"
 
-#: lib/apiErrors.ts:255
+#: lib/apiErrors.ts:256
 msgid "Read-only instance: writes are disabled"
 msgstr "Instance en lecture seule : les modifications sont désactivées"
 
-#: lib/apiErrors.ts:256
+#: lib/apiErrors.ts:257
 msgid "Newsletter not available on this instance"
 msgstr "Newsletter indisponible sur cette instance"
 
-#: lib/apiErrors.ts:257
+#: lib/apiErrors.ts:258
 msgid "Missing id for PATCH"
 msgstr "id manquant pour PATCH"
 
-#: lib/apiErrors.ts:258
+#: lib/apiErrors.ts:259
 msgid "Invalid record identifiers"
 msgstr "Identifiants de fiche invalides"
 
-#: lib/apiErrors.ts:259
+#: lib/apiErrors.ts:260
 msgid "Body with a records array expected"
 msgstr "Corps avec un tableau records attendu"
 
-#: lib/apiErrors.ts:261
+#: lib/apiErrors.ts:262
 msgid "An LDAP synchronization is already running"
 msgstr "Une synchronisation LDAP est déjà en cours"
 
-#: lib/apiErrors.ts:262
+#: lib/apiErrors.ts:263
 msgid "An LDAP structures synchronization is already running"
 msgstr "Une synchronisation LDAP structures est déjà en cours"
 
-#: lib/apiErrors.ts:263
+#: lib/apiErrors.ts:264
 msgid "An LDAP search is already running"
 msgstr "Une recherche LDAP est déjà en cours"
 
-#: lib/apiErrors.ts:264
+#: lib/apiErrors.ts:265
 msgid "An IdRef alignment is already running"
 msgstr "Un alignement IdRef est déjà en cours"
 
-#: lib/apiErrors.ts:265
+#: lib/apiErrors.ts:266
 msgid "Alignment already running"
 msgstr "Un alignement est déjà en cours"
 
-#: lib/apiErrors.ts:266
+#: lib/apiErrors.ts:267
 msgid "Unknown alignment source"
 msgstr "Source d'alignement inconnue"
 
-#: lib/apiErrors.ts:267
+#: lib/apiErrors.ts:268
 msgid "No alignment running"
 msgstr "Aucun alignement en cours"
 
-#: lib/apiErrors.ts:269
+#: lib/apiErrors.ts:270
 msgid "Owner right required"
 msgstr "Droit de propriétaire requis"
 
-#: lib/apiErrors.ts:270
+#: lib/apiErrors.ts:271
 msgid "Unknown role"
 msgstr "Rôle inconnu"
 
-#: lib/apiErrors.ts:271
+#: lib/apiErrors.ts:272
 msgid "A lab account needs at least one lab"
 msgstr "Un compte laboratoire demande au moins un laboratoire"
 
-#: lib/apiErrors.ts:272
+#: lib/apiErrors.ts:273
 msgid "This address is already a member"
 msgstr "Cette adresse est déjà membre"
 
-#: lib/apiErrors.ts:273
+#: lib/apiErrors.ts:274
 msgid "Account limit of the plan reached"
 msgstr "Limite de comptes de l'offre atteinte"
 
-#: lib/apiErrors.ts:274
+#: lib/apiErrors.ts:275
 msgid "Member not found"
 msgstr "Membre introuvable"
 
-#: lib/apiErrors.ts:275
+#: lib/apiErrors.ts:276
 msgid "The last owner of a Druid keeps the role"
 msgstr "Le dernier propriétaire d'un Druid garde ce rôle"
 
-#: lib/apiErrors.ts:276
+#: lib/apiErrors.ts:277
 msgid "The last owner of a Druid cannot be removed"
 msgstr "Le dernier propriétaire d'un Druid ne peut pas être retiré"
 
-#: lib/apiErrors.ts:277
+#: lib/apiErrors.ts:278
 msgid "Access request not found"
 msgstr "Demande d'accès introuvable"
 
-#: lib/apiErrors.ts:278
+#: lib/apiErrors.ts:279
 msgid "Too many mail domains"
 msgstr "Trop de domaines mail"
 
-#: lib/apiErrors.ts:279
+#: lib/apiErrors.ts:280
 msgid "Invalid mail domain"
 msgstr "Domaine mail invalide"
 
-#: lib/apiErrors.ts:281
+#: lib/apiErrors.ts:282
 msgid "Not included in the plan of this Druid"
 msgstr "Non compris dans l'offre de ce Druid"
 
-#: lib/apiErrors.ts:282
+#: lib/apiErrors.ts:283
 msgid "Too many quote requests today"
 msgstr "Trop de demandes de devis aujourd'hui"
 
-#: lib/apiErrors.ts:284
+#: lib/apiErrors.ts:285
 msgid "Structure alignment already running"
 msgstr "Un alignement des structures est déjà en cours"
 
-#: lib/apiErrors.ts:286
+#: lib/apiErrors.ts:287
 msgid "Institution right required"
 msgstr "Droit établissement requis"
 
-#: lib/apiErrors.ts:287
+#: lib/apiErrors.ts:288
 msgid "Job already finished"
 msgstr "Tâche déjà terminée"
 
-#: lib/apiErrors.ts:288
+#: lib/apiErrors.ts:289
 msgid "Job already running"
 msgstr "Tâche déjà en cours"
 
-#: lib/apiErrors.ts:289
+#: lib/apiErrors.ts:290
 msgid "Dashboard build already running"
 msgstr "Construction des tableaux de bord déjà en cours"
 
-#: lib/apiErrors.ts:290
+#: lib/apiErrors.ts:291
 msgid "Unknown job type"
 msgstr "Type de tâche inconnu"
 
-#: lib/apiErrors.ts:291
+#: lib/apiErrors.ts:292
 msgid "Method not allowed"
 msgstr "Méthode non autorisée"
 
-#: lib/apiErrors.ts:292
+#: lib/apiErrors.ts:293
 msgid "Structure alignment needs the PostgreSQL storage"
 msgstr "L’alignement des structures nécessite le stockage PostgreSQL"
 
-#: lib/apiErrors.ts:293
+#: lib/apiErrors.ts:294
 msgid "Unknown identifier type"
 msgstr "Type d’identifiant inconnu"
 
-#: lib/apiErrors.ts:294
+#: lib/apiErrors.ts:295
 msgid "Invalid identifier"
 msgstr "Identifiant invalide"
 
-#: lib/apiErrors.ts:295
+#: lib/apiErrors.ts:296
 msgid "Candidate not found"
 msgstr "Candidat introuvable"
 
-#: lib/apiErrors.ts:296
+#: lib/apiErrors.ts:297
 msgid "Identifier not found"
 msgstr "Identifiant introuvable"
 
-#: lib/apiErrors.ts:297
+#: lib/apiErrors.ts:298
 msgid "Structure not found"
 msgstr "Structure introuvable"
 
-#: lib/apiErrors.ts:298
+#: lib/apiErrors.ts:299
 msgid "No run yet"
 msgstr "Aucun run encore effectué"
 
-#: lib/apiErrors.ts:300
+#: lib/apiErrors.ts:301
 msgid "LDAP not configured on this instance"
 msgstr "LDAP non configuré sur cette instance"
 
-#: lib/apiErrors.ts:301
+#: lib/apiErrors.ts:302
 msgid "Invalid uid"
 msgstr "uid invalide"
 
-#: lib/apiErrors.ts:302
+#: lib/apiErrors.ts:303
 msgid "No LDAP entry for this uid"
 msgstr "Aucune entrée LDAP pour cet uid"
 
-#: lib/apiErrors.ts:303
+#: lib/apiErrors.ts:304
 msgid "LDAP directory unreachable"
 msgstr "Annuaire LDAP injoignable"
 
-#: lib/apiErrors.ts:305
+#: lib/apiErrors.ts:306
 msgid "Invalid date"
 msgstr "Date invalide"
 
-#: lib/apiErrors.ts:307
+#: lib/apiErrors.ts:308
 msgid "No network data"
 msgstr "Pas de données de réseau"
 
-#: lib/apiErrors.ts:308
+#: lib/apiErrors.ts:309
 msgid "Unreadable network data"
 msgstr "Données de réseau illisibles"
 
-#: lib/apiErrors.ts:309
+#: lib/apiErrors.ts:310
 msgid "Structure not in the university network"
 msgstr "Structure absente du réseau de l'université"
 
-#: lib/apiErrors.ts:310
+#: lib/apiErrors.ts:311
 msgid "Invalid node ids"
 msgstr "Identifiants de nœuds invalides"
 
-#: lib/apiErrors.ts:312
+#: lib/apiErrors.ts:313
 msgid "Failed to fetch"
 msgstr "Serveur injoignable (réseau)"
 
-#: lib/apiErrors.ts:313
+#: lib/apiErrors.ts:314
 msgid "NetworkError when attempting to fetch resource."
 msgstr "Erreur réseau lors de l'appel au serveur."
 
-#: lib/apiErrors.ts:314
+#: lib/apiErrors.ts:315
 msgid "Load failed"
 msgstr "Chargement impossible (réseau)"
 
@@ -17590,6 +17720,10 @@ msgstr "Avant suivi"
 #: lib/fieldConflicts.ts:62
 msgid "Merged record"
 msgstr "Fiche fusionnée"
+
+#: lib/fieldConflicts.ts:75
+msgid "Grist copy of {month}/{year}"
+msgstr "Copie Grist de {month}/{year}"
 
 #: lib/gristService.ts:236
 msgid "Invalid ID"
@@ -17879,97 +18013,97 @@ msgstr "SoVisu+ — identifiant remplacé par le chercheur : vérifier"
 msgid "SoVisu+ — identifier different from the record: choose"
 msgstr "SoVisu+ — identifiant différent de la fiche : choisir"
 
-#: lib/tasks.ts:68
+#: lib/tasks.ts:71
 msgid "Directory — employer to enter (record validated « external »)"
 msgstr "Annuaire — employeur à renseigner (fiche validée « externe »)"
 
-#: lib/tasks.ts:69
+#: lib/tasks.ts:72
 msgid "Directory — hosted LDAP account closing: probable departure?"
 msgstr "Annuaire — compte LDAP hébergé en fermeture : départ probable ?"
 
-#: lib/tasks.ts:70
+#: lib/tasks.ts:73
 msgid "Directory — PhD student who defended the thesis: update the status"
 msgstr "Annuaire — doctorant ayant soutenu sa thèse : mettre à jour le statut"
 
-#: lib/tasks.ts:71
+#: lib/tasks.ts:74
 msgid "Directory — PhD student with an old thesis on the IdRef: namesake?"
 msgstr "Annuaire — doctorant avec une thèse ancienne sur son IdRef : homonyme ?"
 
-#: lib/tasks.ts:72
+#: lib/tasks.ts:75
 msgid "Directory — affiliations to qualify (main row, concurrent or successive)"
 msgstr "Annuaire — appartenances à qualifier (ligne principale, simultanées ou successives)"
 
-#: lib/tasks.ts:83
+#: lib/tasks.ts:86
 msgid "Authorities correspondent (IdRef)"
 msgstr "Correspondante autorités (IdRef)"
 
-#: lib/tasks.ts:84
+#: lib/tasks.ts:87
 msgid "ABES batch (export)"
 msgstr "Lot ABES (export)"
 
-#: lib/tasks.ts:86
+#: lib/tasks.ts:89
 msgid "External support (provider)"
 msgstr "Support externe (fournisseur)"
 
-#: lib/tasks.ts:87
+#: lib/tasks.ts:90
 msgid "Internal (Druid)"
 msgstr "Interne (Druid)"
 
-#: lib/tasks.ts:91
+#: lib/tasks.ts:94
 msgid "To do"
 msgstr "À faire"
 
-#: lib/tasks.ts:93
+#: lib/tasks.ts:96
 msgid "Waiting"
 msgstr "En attente"
 
-#: lib/tasks.ts:94
-#: lib/tasks.ts:110
+#: lib/tasks.ts:97
+#: lib/tasks.ts:113
 msgid "Done"
 msgstr "Fait"
 
-#: lib/tasks.ts:95
-#: lib/tasks.ts:111
+#: lib/tasks.ts:98
+#: lib/tasks.ts:114
 msgid "Dropped"
 msgstr "Abandonnée"
 
-#: lib/tasks.ts:96
+#: lib/tasks.ts:99
 msgid "Resolved (verified)"
 msgstr "Résolue (vérifiée)"
 
-#: lib/tasks.ts:100
+#: lib/tasks.ts:103
 msgid "Low"
 msgstr "Basse"
 
-#: lib/tasks.ts:101
+#: lib/tasks.ts:104
 msgid "Normal"
 msgstr "Normale"
 
-#: lib/tasks.ts:102
+#: lib/tasks.ts:105
 msgid "High"
 msgstr "Haute"
 
-#: lib/tasks.ts:107
+#: lib/tasks.ts:110
 msgid "Taken over"
 msgstr "Prise en charge"
 
-#: lib/tasks.ts:108
+#: lib/tasks.ts:111
 msgid "Email prepared"
 msgstr "Email préparé"
 
-#: lib/tasks.ts:112
+#: lib/tasks.ts:115
 msgid "Reopened"
 msgstr "Réouverte"
 
-#: lib/tasks.ts:113
+#: lib/tasks.ts:116
 msgid "Reassigned"
 msgstr "Réassignée"
 
-#: lib/tasks.ts:114
+#: lib/tasks.ts:117
 msgid "Edited"
 msgstr "Modifiée"
 
-#: lib/tasks.ts:116
+#: lib/tasks.ts:119
 msgid "Resolved automatically"
 msgstr "Résolue automatiquement"
 
@@ -17997,114 +18131,3 @@ msgstr "Erreur lors de l'alignement {lbl}"
 #: lib/unifiedAlignRuns.ts:153
 msgid "Estimate failed: {0}"
 msgstr "Échec de l’estimation : {0}"
-
-#: components/admin/InboundActionsPanel.tsx:52
-msgid "dry run"
-msgstr "essai"
-
-#: components/admin/InboundActionsPanel.tsx:52
-msgid "applied"
-msgstr "appliquée"
-
-#: components/admin/InboundActionsPanel.tsx:52
-msgid "to decide"
-msgstr "à trancher"
-
-#: components/admin/InboundActionsPanel.tsx:52
-msgid "ignored"
-msgstr "ignorée"
-
-#: components/admin/InboundActionsPanel.tsx:72
-msgid "Identifiers changed in SoVisu+"
-msgstr "Identifiants modifiés dans SoVisu+"
-
-#. placeholder {0}: status.counts.planned
-#: components/admin/InboundActionsPanel.tsx:75
-msgid "dry run: {0} read, nothing applied"
-msgstr "essai : {0} lues, rien d’appliqué"
-
-#. placeholder {0}: status.counts.applied
-#: components/admin/InboundActionsPanel.tsx:77
-msgid "{0} applied"
-msgstr "{0} appliquées"
-
-#. placeholder {0}: status.openTasks
-#: components/admin/InboundActionsPanel.tsx:78
-msgid "{0} tasks to do"
-msgstr "{0} tâches à faire"
-
-#. placeholder {0}: formatDate(status.lastReceivedAt)
-#: components/admin/InboundActionsPanel.tsx:80
-msgid "last received {0}"
-msgstr "dernière reçue {0}"
-
-#: components/admin/InboundActionsPanel.tsx:86
-msgid "Researchers and library staff add and remove identifiers in SoVisu+. Druid receives these actions from the CRISalid bus and takes them over in the record: a removal is applied and set aside, an authenticated identifier becomes the primary one, an addition never replaces another value. The cases to settle become tasks « To process ». Every night, the actions the bus did not deliver are read again from SoVisu+."
-msgstr "Les chercheurs et la bibliothèque ajoutent et retirent des identifiants dans SoVisu+. Druid reçoit ces actions par le bus CRISalid et les reprend dans la fiche : un retrait est appliqué et écarté, un identifiant authentifié devient le principal, un ajout ne remplace jamais une autre valeur. Les cas à trancher deviennent des tâches « À traiter ». Chaque nuit, les actions que le bus n’a pas livrées sont relues depuis SoVisu+."
-
-#. placeholder {0}: status.channels.bus
-#. placeholder {1}: status.channels.reconcile
-#: components/admin/InboundActionsPanel.tsx:94
-msgid "Received from the bus: {0}; replayed from SoVisu+ at night: {1}. Many replays mean that messages are lost on the bus."
-msgstr "Reçues par le bus : {0} ; rejouées la nuit depuis SoVisu+ : {1}. Beaucoup de rejeux signalent des messages perdus sur le bus."
-
-#: components/admin/InboundActionsPanel.tsx:105
-msgid "Tried again by the night reconciliation."
-msgstr "Réessayé par le rapprochement de nuit."
-
-#. placeholder {0}: status.recent.length
-#: components/admin/InboundActionsPanel.tsx:106
-msgid "Recently received ({0})"
-msgstr "Reçues récemment ({0})"
-
-#: components/admin/InboundActionsPanel.tsx:110
-msgid "added"
-msgstr "ajout"
-
-#: components/admin/InboundActionsPanel.tsx:110
-msgid "removed"
-msgstr "retrait"
-
-#: components/admin/InboundActionsPanel.tsx:115
-msgid "replayed at night"
-msgstr "rejouée la nuit"
-
-#: components/researchers/IdentifierSourcesPanel.tsx:29
-msgid "SoVisu+, authenticated by the researcher"
-msgstr "SoVisu+, authentifié par le chercheur"
-
-#: components/researchers/IdentifierSourcesPanel.tsx:30
-msgid "SoVisu+, typed by library staff"
-msgstr "SoVisu+, saisi par la bibliothèque"
-
-#: components/researchers/IdentifierSourcesPanel.tsx:60
-msgid "the researcher in SoVisu+"
-msgstr "le chercheur dans SoVisu+"
-
-#: components/researchers/IdentifierSourcesPanel.tsx:114
-msgid "Authenticated by the researcher in SoVisu+ on {on}: the researcher proved this identifier is theirs."
-msgstr "Authentifié par le chercheur dans SoVisu+ le {on} : le chercheur a prouvé que cet identifiant est le sien."
-
-#: components/researchers/IdentifierSourcesPanel.tsx:116
-msgid "Typed in SoVisu+ by library staff on {on}."
-msgstr "Saisi dans SoVisu+ par la bibliothèque le {on}."
-
-#: components/researchers/IdentifierSourcesPanel.tsx:117
-msgid "{value} removed by the researcher in SoVisu+ on {on}: set aside, no longer proposed by the alignments."
-msgstr "{value} retiré par le chercheur dans SoVisu+ le {on} : écarté, plus proposé par les alignements."
-
-#: components/researchers/IdentifierSourcesPanel.tsx:118
-msgid "authenticated in SoVisu+"
-msgstr "authentifié dans SoVisu+"
-
-#: components/researchers/IdentifierSourcesPanel.tsx:118
-msgid "from SoVisu+"
-msgstr "de SoVisu+"
-
-#: components/researchers/IdentifierSourcesPanel.tsx:118
-msgid "removed in SoVisu+"
-msgstr "retiré dans SoVisu+"
-
-#: lib/apiErrors.ts:239
-msgid "Cannot read the identifier actions received from SoVisu+"
-msgstr "Impossible de lire les actions sur les identifiants reçues de SoVisu+"

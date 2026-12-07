@@ -2,7 +2,7 @@ import React from 'react';
 import { Lock, ExternalLink, AlertTriangle, Undo2, X } from 'lucide-react';
 import { Researcher, Affiliation, type FieldProvenance, type FieldSourceDetail } from '../../types';
 import { DirectoryApi } from '../../lib/directoryApi';
-import { SOURCE_LABELS } from '../../lib/fieldConflicts';
+import { sourceName } from '../../lib/fieldConflicts';
 import { IdentifierSourcesButton, SovisuplusPill, useSovisuplusMarks } from './IdentifierSourcesPanel';
 import { AffiliationsTable, TeamOption } from './AffiliationsTable';
 import { GradeSelect } from './GradeSelect';
@@ -33,7 +33,7 @@ const ProvenanceBadge: React.FC<{
   const [error, setError] = React.useState('');
   const [busy, setBusy] = React.useState(false);
   if (!provenance.source) return null;
-  const nameOf = (code: string) => (SOURCE_LABELS[code] ? i18n._(SOURCE_LABELS[code]) : code);
+  const nameOf = (code: string) => sourceName(i18n, code);
   const label = nameOf(provenance.source);
   const by = provenance.correctedBy ?? '';
   const on = provenance.correctedAt ? provenance.correctedAt.slice(0, 10) : '';

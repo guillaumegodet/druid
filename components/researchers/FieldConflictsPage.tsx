@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Check, FileX2, PencilLine, RefreshCw, RotateCw, Undo2 } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { FieldConflictsApi, MERGED_FIELD_LABELS, SOURCE_LABELS, type FieldConflict, type FieldConflictAction, type FieldImport, type IdentifierConflict } from '../../lib/fieldConflicts';
+import { FieldConflictsApi, MERGED_FIELD_LABELS, sourceName as fieldSourceName, type FieldConflict, type FieldConflictAction, type FieldImport, type IdentifierConflict } from '../../lib/fieldConflicts';
 
 interface Props {
   items: FieldConflict[];
@@ -38,7 +38,7 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
   useEffect(() => { loadImports(); }, [loadImports]);
   const SCHEME_LABELS: Record<string, string> = { orcid: 'ORCID', idref: 'IdRef', idhal: 'IdHAL', idhal_i: 'IdHAL_i', scopus: 'Scopus', openalex: 'OpenAlex' };
   const sourceName = (code: string) => {
-    if (!code.startsWith('align:')) return label(SOURCE_LABELS, code);
+    if (!code.startsWith('align:')) return fieldSourceName(i18n, code);
     const name = code.slice(6);
     return t`Alignment ${name}`;
   };
@@ -168,7 +168,7 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
               <div className="mt-2 grid gap-1">
                 <div><Trans>Correction: <strong>{shown}</strong> (by {by} on {on})</Trans></div>
                 {c.conflicts.map((d) => {
-                  const source = label(SOURCE_LABELS, d.source);
+                  const source = fieldSourceName(i18n, d.source);
                   const since = day(d.observedAt);
                   const value = d.value;
                   return (
@@ -224,8 +224,8 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
                 const undoneBy = imp.undoneBy ?? '';
                 return (
                   <div key={imp.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-ink/10 dark:border-white/10 bg-white/40 dark:bg-white/[.04] px-3 py-2 text-[12px]">
-                    <span className="font-semibold text-ink dark:text-[#f5f2ea]">{imp.label || label(SOURCE_LABELS, imp.source)}</span>
-                    <span className="px-1.5 py-0.5 rounded text-[11px] bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light">{label(SOURCE_LABELS, imp.source)}</span>
+                    <span className="font-semibold text-ink dark:text-[#f5f2ea]">{imp.label || fieldSourceName(i18n, imp.source)}</span>
+                    <span className="px-1.5 py-0.5 rounded text-[11px] bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light">{fieldSourceName(i18n, imp.source)}</span>
                     <span className="text-muted dark:text-[#8f897c]"><Trans>{when} by {who}</Trans></span>
                     {imp.undoneAt
                       ? <span className="text-muted dark:text-[#8f897c] italic"><Trans>cancelled on {undoneOn} by {undoneBy}</Trans></span>

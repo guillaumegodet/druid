@@ -260,6 +260,27 @@ export type TaskPatchInput = Partial<Pick<Task, 'assignee' | 'priorite' | 'canal
 
 export const countOpenTasks = (tasks: Task[]): number => tasks.filter((x) => isOpenStatus(x.statut)).length;
 
+/** Lab filter value of the tasks without a real lab: empty, or the « zzz » parking lab of the Annuaire. */
+export const NO_TASK_LAB = '-';
+/** Lab filter value of a task (the lab acronym, or NO_TASK_LAB). */
+export const taskLabKey = (labo: string | null | undefined): string => {
+  const lab = String(labo ?? '').trim();
+  return !lab || lab.toLowerCase() === 'zzz' ? NO_TASK_LAB : lab;
+};
+/** Labs offered by the « À traiter › Tâches » lab filter: every lab that has a task (closed ones too,
+ * so that a selection survives the status filter), alphabetical, with its open-task count; the
+ * tasks without a lab last. */
+export const taskLabOptions = (tasks: Task[]): { lab: string; open: number }[] => {
+  const open = new Map<string, number>();
+  for (const x of tasks) {
+    const lab = taskLabKey(x.labo);
+    open.set(lab, (open.get(lab) ?? 0) + (isOpenStatus(x.statut) ? 1 : 0));
+  }
+  return [...open.entries()]
+    .map(([lab, n]) => ({ lab, open: n }))
+    .sort((a, b) => (a.lab === NO_TASK_LAB ? 1 : b.lab === NO_TASK_LAB ? -1 : a.lab.localeCompare(b.lab, 'fr', { sensitivity: 'base' })));
+};
+
 /** One exported ABES row, as sent to /api/tasks/abes-sent (lib/abesExport.ts abesTaskTypes). */
 interface AbesSentItem { rowId: number; uid: string; types: string[] }
 
