@@ -14591,6 +14591,14 @@ msgstr "Tous les canaux"
 msgid "Task type"
 msgstr "Type de tâche"
 
+#: components/researchers/TasksPage.tsx:171
+msgid "All labs"
+msgstr "Tous les labos"
+
+#: components/researchers/TasksPage.tsx:173
+msgid "No lab"
+msgstr "Sans labo"
+
 #: components/researchers/TasksPage.tsx:162
 msgid "All types"
 msgstr "Tous les types"
