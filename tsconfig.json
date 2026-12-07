@@ -10,7 +10,7 @@
       "DOM.Iterable"
     ],
     "skipLibCheck": true,
-    "strictNullChecks": true,
+    "strict": true,
     "types": [
       "node"
     ],

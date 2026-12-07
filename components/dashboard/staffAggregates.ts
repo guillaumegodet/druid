@@ -401,7 +401,7 @@ interface PublicationsDistribution {
 export function publicationsDistribution(perMember: MemberPublications[]): PublicationsDistribution {
   const matched = perMember.filter((m) => m.matched);
   const categories = CATEGORY_KEYS.filter((c) => matched.some((m) => m.category === c));
-  const stepOf = (n: number) => PUBLICATION_STEPS.reduce((acc, lo, i) => (n >= lo ? i : acc), 0);
+  const stepOf = (n: number) => PUBLICATION_STEPS.reduce<number>((acc, lo, i) => (n >= lo ? i : acc), 0);
   const members = PUBLICATION_STEPS.map(() => categories.map(() => 0));
   for (const m of matched) members[stepOf(m.count)][categories.indexOf(m.category)]++;
   return {

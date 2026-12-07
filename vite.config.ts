@@ -73,7 +73,7 @@ export default defineConfig(({ mode }) => {
                 } catch (err) {
                   console.error('[Proxy Artisanal Error]', err);
                   res.statusCode = 500;
-                  res.end(JSON.stringify({ error: err.message }));
+                  res.end(JSON.stringify({ error: err instanceof Error ? err.message : String(err) }));
                 }
                 return;
               }
@@ -95,7 +95,7 @@ export default defineConfig(({ mode }) => {
                   res.end(JSON.stringify({ success: true }));
                 } catch (err) {
                   res.statusCode = 500;
-                  res.end(JSON.stringify({ error: err.message }));
+                  res.end(JSON.stringify({ error: err instanceof Error ? err.message : String(err) }));
                 }
                 return;
               }

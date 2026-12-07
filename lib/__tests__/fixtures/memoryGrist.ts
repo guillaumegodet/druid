@@ -35,7 +35,7 @@ export const memoryGrist = (initial: Record<string, GristRecord[]>): GristClient
       const id = nextId(t);
       // The FTE columns have a « None » trigger formula (scripts/add_fte_columns.cjs): null, not 0, on a new row.
       const defaults = t === 'Annuaire' ? Object.fromEntries(annuaireColumns.map((c) => [c,
-        c.startsWith('etp_') ? null : { Date: null, Numeric: 0, Bool: false }[typeOf(c)] ?? ''])) : {};
+        c.startsWith('etp_') ? null : ({ Date: null, Numeric: 0, Bool: false } as Record<string, unknown>)[typeOf(c)] ?? ''])) : {};
       (tables[t] ??= []).push({ id, fields: { ...defaults, Employeur: t === 'Annuaire' ? 0 : undefined, ...r.fields } });
       return id;
     }),

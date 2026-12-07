@@ -20,10 +20,11 @@ const b64encode = (bytes: Uint8Array): string => {
   for (const b of bytes) s += String.fromCharCode(b);
   return btoa(s);
 };
-const b64decode = (s: string): Uint8Array => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+// Uint8Array<ArrayBuffer>, not the default ArrayBufferLike: WebCrypto only takes a BufferSource (TypeScript ≥ 5.9 lib).
+const b64decode = (s: string): Uint8Array<ArrayBuffer> => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
 const importKey = async (keyB64: string): Promise<CryptoKey> => {
-  let raw: Uint8Array;
+  let raw: Uint8Array<ArrayBuffer>;
   try { raw = b64decode(keyB64); } catch { raw = new Uint8Array(0); }
   if (raw.length !== 32) throw new Error('SAAS_SECRETS_KEY must be 32 bytes (base64)');
   return crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);

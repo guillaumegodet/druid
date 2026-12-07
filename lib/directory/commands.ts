@@ -429,10 +429,10 @@ export const createGristDirectoryCommands = ({ grist, repository, today }: Grist
       const wctx = await writeContext();
       const encodeDate = fuzzyDateEncoderFor(wctx.columns);
       const fields = researcherUpdateFields(researcher, plan, wctx);
-      const patches = plan.patches.map((p) => ({
+      const patches = plan.patches.map((p): { id: number; fields: Record<string, any> } => ({
         id: p.rowId, fields: { ...membershipFieldsOf(encodeDate, p.affiliation), [RATTACHEMENT_COL]: p.role },
       }));
-      const creates = plan.creates.map((c) => ({
+      const creates = plan.creates.map((c): { fields: Record<string, any> } => ({
         fields: { ...secondaryRowIdentity(researcher, uid), ...membershipFieldsOf(encodeDate, c.affiliation), [RATTACHEMENT_COL]: c.role },
       }));
 
