@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [2.26.0] — 2026-12-07
+
 ### Ajouté
 - **À traiter › Tâches — filtre par labo** : liste des labos qui ont des tâches, avec le nombre de tâches ouvertes de
   chacun ; « Sans labo » regroupe les fiches sans labo (ou au labo `zzz`). Les compteurs, le filtre par type et les
