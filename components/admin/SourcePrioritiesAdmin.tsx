@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUp, Check, Download, Eye, Plus, RefreshCw } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { DirectoryApi } from '../../lib/directoryApi';
-import { MERGED_FIELD_LABELS, SOURCE_LABELS } from '../../lib/fieldConflicts';
+import { MERGED_FIELD_LABELS, sourceName } from '../../lib/fieldConflicts';
 import type { SourceOrderEffectView, SourceOrders } from '../../lib/directory/commands';
 
 /**
@@ -31,7 +31,7 @@ export const SourcePrioritiesAdmin: React.FC = () => {
   };
   useEffect(() => { load(); }, []);
 
-  const sourceName = (code: string) => (SOURCE_LABELS[code] ? i18n._(SOURCE_LABELS[code]) : code);
+  const nameOfSource = (code: string) => sourceName(i18n, code);
   const fieldName = (code: string) => (MERGED_FIELD_LABELS[code] ? i18n._(MERGED_FIELD_LABELS[code]) : code);
   const setDraft = (field: string, order: string[]) => {
     setDrafts((d) => ({ ...d, [field]: order }));
@@ -112,7 +112,7 @@ export const SourcePrioritiesAdmin: React.FC = () => {
                 {order.map((s, i) => (
                   <li key={s} className="flex items-center gap-2">
                     <span className="w-5 text-right text-muted">{i + 1}.</span>
-                    <span className="flex-1">{sourceName(s)}</span>
+                    <span className="flex-1">{nameOfSource(s)}</span>
                     <button type="button" onClick={() => move(f.field, i, -1)} disabled={i === 0} aria-label={t`Move up`} className="p-1 rounded hover:bg-white/60 disabled:opacity-30"><ArrowUp className="w-3.5 h-3.5" /></button>
                     <button type="button" onClick={() => move(f.field, i, 1)} disabled={i === order.length - 1} aria-label={t`Move down`} className="p-1 rounded hover:bg-white/60 disabled:opacity-30"><ArrowDown className="w-3.5 h-3.5" /></button>
                   </li>
@@ -122,7 +122,7 @@ export const SourcePrioritiesAdmin: React.FC = () => {
                 <div className="mt-2 flex flex-wrap items-center gap-1 text-[12px] text-muted dark:text-[#8f897c]">
                   <Trans>Not ranked (come last):</Trans>
                   {unranked.map((s) => (
-                    <button key={s} type="button" onClick={() => setDraft(f.field, [...order, s])} className="btn-pill h-6 text-[11px]"><Plus className="w-3 h-3" /> {sourceName(s)}</button>
+                    <button key={s} type="button" onClick={() => setDraft(f.field, [...order, s])} className="btn-pill h-6 text-[11px]"><Plus className="w-3 h-3" /> {nameOfSource(s)}</button>
                   ))}
                 </div>
               )}
