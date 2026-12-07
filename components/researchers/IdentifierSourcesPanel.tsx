@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { BadgeCheck, History, X } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { DirectoryApi } from '../../lib/directoryApi';
-import { SOURCE_LABELS } from '../../lib/fieldConflicts';
+import { sourceName as fieldSourceName } from '../../lib/fieldConflicts';
 import { isSovisuplusAuthor, sovisuplusMarks, type SovisuplusMark } from '../../lib/identifierMarks';
 import type { IdentifierSourceDetail } from '../../types';
 
@@ -51,7 +51,7 @@ export const IdentifierSourcesButton: React.FC<{ recordId?: number }> = ({ recor
     if (code === 'job') return t`Automatic job`;
     if (code === 'sovisuplus:auth') return t`SoVisu+, authenticated by the researcher`;
     if (code === 'sovisuplus') return t`SoVisu+, typed by library staff`;
-    return SOURCE_LABELS[code] ? i18n._(SOURCE_LABELS[code]) : code;
+    return fieldSourceName(i18n, code);
   };
   const toggle = async () => {
     const next = !open;

@@ -13,6 +13,9 @@ données à exécuter au déploiement).
 ## [Non publié]
 
 ### Modifié
+- **Sources des champs fusionnés** (fiche, À traiter › Conflits de sources, Administration › Sources des fiches) :
+  les sources « IdRef » et « Copie Grist de MM/AAAA » (copie datée de l'ancien annuaire Grist, code `grist_AAAA_MM`)
+  ont un libellé ; elles s'affichaient sous leur code.
 - **À traiter › Conflits d'annuaire** : le nom du chercheur ouvre sa fiche dans un nouvel onglet ; les conflits restent
   à l'écran.
 

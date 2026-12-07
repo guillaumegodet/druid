@@ -60,6 +60,25 @@ export const SOURCE_LABELS: Record<string, MessageDescriptor> = {
   partner_directory: msg`Partner directory`,
   legacy: msg`Before tracking`,
   merged_record: msg`Merged record`,
+  idref: msg`IdRef`,
+};
+
+/** Dated copy of the former Grist directory restored as a source (`grist_YYYY_MM`, e.g. a snapshot taken before a bad edit). */
+const GRIST_COPY = /^grist_(\d{4})_(\d{2})$/;
+
+/** Label of a source code, or null when the code has none (it is then shown as is). */
+export const sourceDescriptor = (code: string): MessageDescriptor | null => {
+  if (Object.prototype.hasOwnProperty.call(SOURCE_LABELS, code)) return SOURCE_LABELS[code];
+  const m = GRIST_COPY.exec(code);
+  if (!m) return null;
+  const [, year, month] = m;
+  return msg`Grist copy of ${month}/${year}`;
+};
+
+/** Readable name of a source code in the current language (fallback: the code). */
+export const sourceName = (i18n: { _: (d: MessageDescriptor) => string }, code: string): string => {
+  const d = sourceDescriptor(code);
+  return d ? i18n._(d) : code;
 };
 
 export const MERGED_FIELD_LABELS: Record<string, MessageDescriptor> = {
