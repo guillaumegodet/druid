@@ -12,6 +12,12 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Ajouté
+- **À traiter › Tâches — filtre par labo** : liste des labos qui ont des tâches, avec le nombre de tâches ouvertes de
+  chacun ; « Sans labo » regroupe les fiches sans labo (ou au labo `zzz`). Les compteurs, le filtre par type et les
+  actions en lot (départs, fusions en série) suivent le labo choisi. Le filtre est gardé dans l'URL (`taskLab=`) pour
+  partager la liste d'un labo.
+
 ### Modifié
 - **À traiter › Conflits d'annuaire** : le nom du chercheur ouvre sa fiche dans un nouvel onglet ; les conflits restent
   à l'écran.

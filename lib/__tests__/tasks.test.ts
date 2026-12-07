@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
 import { abesTaskTypes, type AbesRow } from '../abesExport';
-import { TASK_TYPES, TASK_TYPE_IDS, TRANSITIONS, TASK_STATUSES, TASK_BASES, CANAL_LABELS, EVENT_ACTION_LABELS, nextStatuses, taskKey, countOpenTasks, sharedIdTaskUids, mergePairsOf, mergeSeriesOf, BATCH_DEPARTURE_TYPES, uidSwitchOf, type Task } from '../tasks';
+import { TASK_TYPES, TASK_TYPE_IDS, TRANSITIONS, TASK_STATUSES, TASK_BASES, CANAL_LABELS, EVENT_ACTION_LABELS, nextStatuses, taskKey, countOpenTasks, sharedIdTaskUids, mergePairsOf, mergeSeriesOf, BATCH_DEPARTURE_TYPES, uidSwitchOf, NO_TASK_LAB, taskLabKey, taskLabOptions, type Task } from '../tasks';
 
 // The server validates with the CommonJS schema; the UI labels with the TS twin.
 const schema = createRequire(import.meta.url)('../../scripts/lib/tasks_schema.cjs');
@@ -160,5 +160,22 @@ describe('uidSwitchOf (annuaire_uid_ldap tasks)', () => {
     expect(uidSwitchOf({ type: 'annuaire_doublon', cle: 'annuaire_doublon:a+b' })).toBeNull();
     expect(uidSwitchOf({ type: 'annuaire_uid_ldap', cle: 'annuaire_uid_ldap:ext_x' })).toBeNull();
     expect(uidSwitchOf({ type: 'annuaire_uid_ldap', cle: '' })).toBeNull();
+  });
+});
+
+describe('lab filter of the tasks', () => {
+  const mk = (labo: string, statut: Task['statut'] = 'a_faire') => ({ labo, statut } as Task);
+  it('groups the empty and « zzz » labs as « no lab »', () => {
+    expect(taskLabKey('LS2N')).toBe('LS2N');
+    expect(taskLabKey(' IMN ')).toBe('IMN');
+    expect(taskLabKey('')).toBe(NO_TASK_LAB);
+    expect(taskLabKey('ZZZ')).toBe(NO_TASK_LAB);
+    expect(taskLabKey(null)).toBe(NO_TASK_LAB);
+  });
+  it('lists every lab with a task, alphabetical, open counts, « no lab » last', () => {
+    const opts = taskLabOptions([mk('zzz'), mk('LS2N'), mk('aau', 'fait'), mk('LS2N', 'en_attente'), mk('LS2N', 'fait'), mk(''), mk('IMN', 'abandonnee')]);
+    expect(opts).toEqual([
+      { lab: 'aau', open: 0 }, { lab: 'IMN', open: 0 }, { lab: 'LS2N', open: 2 }, { lab: NO_TASK_LAB, open: 2 },
+    ]);
   });
 });

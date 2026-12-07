@@ -4,7 +4,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import type { Researcher } from '../../types';
 import {
   TASK_TYPES, TASK_BASES, CANAL_LABELS, STATUS_LABELS, PRIORITY_LABELS, EVENT_ACTION_LABELS, TASK_STATUSES,
-  isTaskType, isOpenStatus, nextStatuses, mergePairsOf, mergeSeriesOf, uidSwitchOf, TasksApi, BATCH_DEPARTURE_TYPES, TASK_TYPE_IDS,
+  isTaskType, isOpenStatus, nextStatuses, mergePairsOf, mergeSeriesOf, uidSwitchOf, TasksApi, BATCH_DEPARTURE_TYPES, TASK_TYPE_IDS, NO_TASK_LAB, taskLabKey, taskLabOptions,
   type Task, type TaskEvent, type TaskStatus, type TaskCanal, type TaskBase, type TaskEventAction,
 } from '../../lib/tasks';
 import type { TasksState } from '../../hooks/useTasks';
@@ -44,6 +44,7 @@ type QualifyHandler = (args: { rowIds: number[]; principalRowId?: number; mode: 
 type QualifyRow = { gristRowId: number; name: string; labo: string; validated: boolean };
 
 type StatusFilter = 'open' | 'all' | TaskStatus;
+const TASK_LAB_URL_KEY = 'taskLab';
 
 const STATUS_TONE: Record<TaskStatus, string> = {
   a_faire: 'bg-[rgba(231,111,154,.2)] text-[#b23b3b] dark:text-[#f08c8c]',
@@ -66,6 +67,15 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
   const [baseFilter, setBaseFilter] = useState<'' | TaskBase>('');
   const [canalFilter, setCanalFilter] = useState<'' | TaskCanal>('');
   const [typeFilter, setTypeFilter] = useState('');
+  // Lab filter, kept in the URL (?taskLab=) so that a link to one lab's tasks can be shared. Not the `lab`
+  // key of the People filters: URL keys survive navigation, the People lab would filter the tasks too.
+  const [labFilter, setLabFilterState] = useState(() => new URLSearchParams(window.location.search).get(TASK_LAB_URL_KEY) ?? '');
+  const setLabFilter = (lab: string) => {
+    setLabFilterState(lab);
+    const p = new URLSearchParams(window.location.search);
+    if (lab) p.set(TASK_LAB_URL_KEY, lab); else p.delete(TASK_LAB_URL_KEY);
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}?${p.toString()}`);
+  };
   const [bulkDepartures, setBulkDepartures] = useState<Task[] | null>(null);
   const [mine, setMine] = useState(false);
   const [query, setQuery] = useState('');
@@ -97,9 +107,16 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
     }
   };
 
+  /** Tasks of the selected lab: the base of the list, of the counters and of the batch actions. */
+  const labTasks = useMemo(() => (tasks ?? []).filter((x) => !labFilter || taskLabKey(x.labo) === labFilter), [tasks, labFilter]);
+  const labOptions = useMemo(() => {
+    const opts = taskLabOptions(tasks ?? []);
+    return labFilter && !opts.some((o) => o.lab === labFilter) ? [...opts, { lab: labFilter, open: 0 }] : opts;
+  }, [tasks, labFilter]);
+
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return (tasks ?? [])
+    return labTasks
       .filter((x) => (statusFilter === 'all' ? true : statusFilter === 'open' ? isOpenStatus(x.statut) : x.statut === statusFilter))
       .filter((x) => !baseFilter || x.base === baseFilter)
       .filter((x) => !canalFilter || x.canal === canalFilter)
@@ -107,7 +124,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
       .filter((x) => !mine || x.assignee === me || x.pris_par === me)
       .filter((x) => !q || `${x.titre} ${x.nom} ${x.labo} ${x.description} ${x.uid_dyna}`.toLowerCase().includes(q))
       .sort((a, b) => (isOpenStatus(a.statut) === isOpenStatus(b.statut) ? String(b.cree_le).localeCompare(String(a.cree_le)) : isOpenStatus(a.statut) ? -1 : 1));
-  }, [tasks, statusFilter, baseFilter, canalFilter, typeFilter, mine, me, query]);
+  }, [labTasks, statusFilter, baseFilter, canalFilter, typeFilter, mine, me, query]);
 
   /** Directory record of a task (Grist row id first, uid_dyna fallback) — email, identifiers. */
   const resolveResearcher = (x: Task): Researcher | undefined =>
@@ -126,20 +143,20 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
   /** Open tasks per type, for the type filter (types without an open task are left out). */
   const openByType = useMemo(() => {
     const c: Record<string, number> = {};
-    for (const x of tasks ?? []) if (isOpenStatus(x.statut)) c[x.type] = (c[x.type] || 0) + 1;
+    for (const x of labTasks) if (isOpenStatus(x.statut)) c[x.type] = (c[x.type] || 0) + 1;
     return c;
-  }, [tasks]);
+  }, [labTasks]);
   const typeLabel = (type: string) => (isTaskType(type) ? i18n._(TASK_TYPES[type].label) : type);
-  const batchDepartures = useMemo(() => (tasks ?? []).filter((x) => BATCH_DEPARTURE_TYPES.has(x.type) && isOpenStatus(x.statut)), [tasks]);
-  const mergeSeries = useMemo(() => (onMergeSeries ? mergeSeriesOf(tasks ?? [], rowIdOfUid) : []),
+  const batchDepartures = useMemo(() => labTasks.filter((x) => BATCH_DEPARTURE_TYPES.has(x.type) && isOpenStatus(x.statut)), [labTasks]);
+  const mergeSeries = useMemo(() => (onMergeSeries ? mergeSeriesOf(labTasks, rowIdOfUid) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- rowIdOfUid only reads researchers
-    [tasks, researchers, onMergeSeries]);
+    [labTasks, researchers, onMergeSeries]);
 
   const counts = useMemo(() => {
     const c: Record<TaskStatus, number> = { a_faire: 0, en_cours: 0, en_attente: 0, fait: 0, abandonnee: 0, resolue_auto: 0 };
-    for (const x of tasks ?? []) c[x.statut] = (c[x.statut] || 0) + 1;
+    for (const x of labTasks) c[x.statut] = (c[x.statut] || 0) + 1;
     return c;
-  }, [tasks]);
+  }, [labTasks]);
 
   const selectCls = 'input-soft !h-9 !py-1 text-[13px] w-auto';
   return (
@@ -149,6 +166,12 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
           <option value="open">{t`Open`}</option>
           <option value="all">{t`All statuses`}</option>
           {TASK_STATUSES.map((s) => <option key={s} value={s}>{i18n._(STATUS_LABELS[s])}</option>)}
+        </select>
+        <select value={labFilter} onChange={(e) => setLabFilter(e.target.value)} className={`${selectCls} max-w-[14rem]`} aria-label={t`Lab`}>
+          <option value="">{t`All labs`}</option>
+          {labOptions.map(({ lab, open }) => (
+            <option key={lab} value={lab}>{lab === NO_TASK_LAB ? t`No lab` : lab} ({open})</option>
+          ))}
         </select>
         <select value={baseFilter} onChange={(e) => setBaseFilter(e.target.value as '' | TaskBase)} className={selectCls}>
           <option value="">{t`All bases`}</option>
