@@ -25,6 +25,9 @@ données à exécuter au déploiement).
   validé » dans Synchroniser › LDAP disparaissent : il n'y a plus de fiche à revalider comme partie. La pastille
   **Validation dépassée** signale ces fiches (survol : présence validée et source). Les tâches automatiques suivent
   la même règle.
+- **Personnels internes** : le raccourci de la liste (et le préréglage de l'export ABES) compte aussi les personnes
+  **sur le départ** de l'établissement, encore dans l'unité ; le chiffre clé **Présents** (Personnel, tableau de bord ›
+  Effectifs › Annuaire) les inclut aussi (« dont N en départ »).
 
 ## [2.26.0] — 2026-12-07
 

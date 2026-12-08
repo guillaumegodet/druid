@@ -18,8 +18,8 @@ Terms are grouped by theme. Each definition links to the page that explains it i
 - **Presence**: *Present*, *Leaving* (end announced) or *Left* (no longer here). Calculated
   automatically, unless validated by hand. In October 2026 it replaced the *Internal /
   External* status, which mixed up presence and employer. → [Statuses of people](/en/donnees/statuts-des-personnes/)
-- **Internal staff**: a shortcut of the list, people who are present and employed by the
-  institution. → [Statuses of people](/en/donnees/statuts-des-personnes/)
+- **Internal staff**: a shortcut of the list, people still in the unit (present or
+  leaving) and employed by the institution. → [Statuses of people](/en/donnees/statuts-des-personnes/)
 - **LDAP account**: the person's account in the institution's directory (active, closing,
   none); it only decides the presence for the institution's staff.
 - **Validation**: manual confirmation of the presence and/or the affiliation of a record, with

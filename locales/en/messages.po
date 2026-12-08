@@ -7577,6 +7577,12 @@ msgstr "61 and over"
 msgid "{0} leaving · {1} left"
 msgstr "{0} leaving · {1} left"
 
+#. placeholder {0}: fmt(k.leaving)
+#. placeholder {1}: fmt(k.left)
+#: components/researchers/KeyFiguresStrip.tsx:25
+msgid "incl. {0} leaving · {1} left"
+msgstr "incl. {0} leaving · {1} left"
+
 #. placeholder {0}: new Date().toLocaleDateString(i18n.locale)
 #. placeholder {1}: fmt(researchers.length)
 #: components/dashboard/StaffTab.tsx:216

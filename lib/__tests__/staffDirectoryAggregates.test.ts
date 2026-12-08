@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Presence, Researcher, Structure } from '../../types';
 import {
   ageGroups, directoryKpis, genderBreakdown, genderOf, identifierCoverage, presenceBreakdown,
-  researchersOfSlug, topCounts,
+  researchersOfSlug, stillPresentByEmployer, topCounts,
 } from '../staffDirectoryAggregates';
 
 const mk = (over: Partial<Researcher> & { id: string }): Researcher => ({
@@ -36,6 +36,16 @@ describe('presenceBreakdown / genderBreakdown / ageGroups', () => {
       mk({ id: 'e', presence: Presence.PARTI, employerKind: 'external' }),
     ];
     expect(presenceBreakdown(rows)).toEqual({ home: 1, external: 1, unknown: 1, depart: 1, parti: 1 });
+  });
+
+  it('counts the leaving people among those still in the unit, by employer kind', () => {
+    const rows = [
+      mk({ id: 'a' }),
+      mk({ id: 'b', employerKind: 'external' }),
+      mk({ id: 'd', presence: Presence.DEPART }),
+      mk({ id: 'e', presence: Presence.PARTI }),
+    ];
+    expect(stillPresentByEmployer(rows)).toEqual({ home: 2, external: 1, unknown: 0 });
   });
 
   it('reads the gender from the civility, tolerant to the input variants', () => {
@@ -92,7 +102,7 @@ describe('topCounts / identifierCoverage / directoryKpis', () => {
       mk({ id: 'd', presence: Presence.DEPART }),
     ];
     const k = directoryKpis(rows);
-    expect(k).toMatchObject({ total: 4, present: 2, leaving: 1, left: 1, hdr: 1, hdrRate: 25, women: 1, men: 1, womenShare: 50, orcid: 1, orcidRate: 25 });
+    expect(k).toMatchObject({ total: 4, present: 3, leaving: 1, left: 1, hdr: 1, hdrRate: 25, women: 1, men: 1, womenShare: 50, orcid: 1, orcidRate: 25 });
     expect(directoryKpis([]).hdrRate).toBeNull();
   });
 });

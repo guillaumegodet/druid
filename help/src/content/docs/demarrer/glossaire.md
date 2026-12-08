@@ -19,8 +19,8 @@ détail.
 - **Présence** : *Présent*, *Départ* (fin annoncée) ou *Parti* (n'est plus là). Calculée
   automatiquement, sauf validation manuelle. Elle a remplacé en octobre 2026 le statut
   *Interne / Externe*, qui mélangeait présence et employeur. → [Statuts des personnes](/donnees/statuts-des-personnes/)
-- **Personnels internes** : raccourci de la liste, personnes présentes et employées par
-  l'établissement. → [Statuts des personnes](/donnees/statuts-des-personnes/)
+- **Personnels internes** : raccourci de la liste, personnes encore dans l'unité (présentes
+  ou sur le départ) et employées par l'établissement. → [Statuts des personnes](/donnees/statuts-des-personnes/)
 - **Compte LDAP** : compte de la personne dans l'annuaire de l'établissement (actif, en
   fermeture, aucun) ; il ne décide de la présence que pour le personnel de l'établissement.
 - **Validation, fiabilisation** : confirmation à la main de la présence et/ou du rattachement d'une fiche, avec une source et

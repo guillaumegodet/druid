@@ -21,8 +21,9 @@ Example: a CNRS researcher hosted in one of the university's laboratories is **P
 employer is **CNRS**, and she has an **active LDAP account**. These three pieces of
 information no longer contradict each other.
 
-The **Internal staff** shortcut of the list combines two of them: people who are **present**
-and **employed by the institution**.
+The **Internal staff** shortcut of the list combines two of them: people **still in the unit**
+(Present or Leaving) and **employed by the institution**. A person who is leaving is still
+there: they count among the internal staff until they have Left.
 
 :::note[Depending on your instance]
 Presence and validation depend on the “Statuses and manual validation” feature. On an

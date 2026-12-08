@@ -22,7 +22,9 @@ son employeur est le **CNRS**, et elle a un **compte LDAP actif**. Ces trois inf
 se contredisent plus.
 
 Le raccourci **Personnels internes** de la liste combine deux de ces informations :
-**présents** et **employés par l'établissement**.
+**encore dans l'unité** (Présent ou Départ) et **employés par l'établissement**. Une personne
+sur le départ est encore là : elle compte parmi les personnels internes jusqu'à ce qu'elle
+soit Partie.
 
 :::note[Selon votre instance]
 La présence et la validation dépendent de la fonction « Statuts et validation manuelle ».
