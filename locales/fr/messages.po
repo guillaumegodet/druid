@@ -13428,10 +13428,6 @@ msgstr "Chargement de la comparaison LDAP…"
 msgid "Only the checked records under “To update” will be written to the directory. No record is created (update only)."
 msgstr "Seules les fiches cochées de « À mettre à jour » seront écrites dans l'Annuaire. Aucune création de fiche (mise à jour uniquement)."
 
-#: components/researchers/LdapVerifyPanel.tsx:82
-msgid "{conflictCount, plural, one {# record has a manually validated status that LDAP contradicts — unchecked by default. Decide before overwriting.} other {# records have a manually validated status that LDAP contradicts — unchecked by default. Decide before overwriting.}}"
-msgstr "{conflictCount, plural, one {# fiche a un statut validé manuellement que le LDAP contredit — décochée par défaut. Arbitrez avant d'écraser.} other {# fiches ont un statut validé manuellement que le LDAP contredit — décochées par défaut. Arbitrez avant d'écraser.}}"
-
 #: components/researchers/LdapVerifyPanel.tsx:88
 msgid "{hrIdConflictCount, plural, one {# record holds another HR staff number than LDAP (two people mixed up, or a wrong uid?) — unchecked by default.} other {# records hold another HR staff number than LDAP (two people mixed up, or a wrong uid?) — unchecked by default.}}"
 msgstr "{hrIdConflictCount, plural, one {# fiche porte un autre n° agent que le LDAP (deux personnes confondues, ou uid erroné ?) — décochée par défaut.} other {# fiches portent un autre n° agent que le LDAP (deux personnes confondues, ou uid erroné ?) — décochées par défaut.}}"
@@ -13466,15 +13462,6 @@ msgstr "Inclure / exclure"
 #: components/researchers/LdapVerifyPanel.tsx:123
 msgid "Person present on several directory rows: row for this lab"
 msgstr "Personne présente sur plusieurs lignes Annuaire : ligne de ce labo"
-
-#: components/researchers/LdapVerifyPanel.tsx:127
-msgid "Manually validated status — LDAP contradicts it. Unchecked by default: decide before overwriting."
-msgstr "Statut validé manuellement — le LDAP le contredit. Décoché par défaut : arbitrer avant d'écraser."
-
-#: components/researchers/LdapVerifyPanel.tsx:128
-#: components/researchers/PresenceBadge.tsx:97
-msgid "Validated — conflict"
-msgstr "Validé — conflit"
 
 #: components/researchers/LdapVerifyPanel.tsx:131
 msgid "The record holds another HR staff number than LDAP. Unchecked by default: check that the uid is the right person before overwriting."
@@ -13982,13 +13969,17 @@ msgstr "Porte sur : {scope}"
 msgid "By {by}"
 msgstr "Par {by}"
 
-#: components/researchers/PresenceBadge.tsx:83
-msgid "⚠ Conflict: the source (LDAP / dates) says “{derivedLabel}”"
-msgstr "⚠ Conflit : la source (LDAP / dates) indique « {derivedLabel} »"
+#: components/researchers/PresenceBadge.tsx:77
+msgid "Validated as “{validatedLabel}”; the sources (LDAP / dates) have since reported “{presenceLabel}”, which the record shows."
+msgstr "Validé « {validatedLabel} » ; les sources (LDAP / dates) indiquent depuis « {presenceLabel} », que la fiche affiche."
 
 #: components/researchers/PresenceBadge.tsx:84
 msgid "⚠ Validation expired — to be rechecked"
 msgstr "⚠ Validation périmée — à revérifier"
+
+#: components/researchers/PresenceBadge.tsx:92
+msgid "Validation superseded"
+msgstr "Validation dépassée"
 
 #: components/researchers/PresenceBadge.tsx:97
 msgid "Expired"

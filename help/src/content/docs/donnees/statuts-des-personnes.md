@@ -84,7 +84,17 @@ entière écoulée, soit à partir du 1er janvier 2027.
 ### 2. La validation manuelle
 
 Si la fiche a été **validée** pour le statut, la présence validée l'emporte sur les règles
-suivantes. Voir [Validation manuelle](#validation-manuelle).
+suivantes, **sauf si un départ a été constaté depuis** :
+
+- une personne validée **Présente** passe en **Départ** ou en **Partie** dès que l'annuaire LDAP
+  ou sa fin d'emploi l'indiquent (règles 4 et 5) ;
+- une personne validée **sur le départ** passe en **Partie** de la même façon ;
+- une fin d'emploi **antérieure à la date de la validation** ne compte pas : la personne a été
+  vue présente après, son contrat a sans doute été prolongé.
+
+Une validation est une photographie à une date : elle ne retient pas une personne partie
+depuis. Il n'y a rien à arbitrer, la fiche suit d'elle-même. Voir
+[Validation manuelle](#validation-manuelle).
 
 ### 3. La retraite
 
@@ -165,7 +175,7 @@ Elle se fait fiche par fiche (**Valider la fiche** sur la fiche chercheur) ou en
 |---|---|
 | **Validé** | La fiche est validée ; la source et la date s'affichent au survol. |
 | **Périmé** | La validation a plus de **18 mois** : elle s'applique toujours, mais il faut la revoir. |
-| **Validé — conflit** | Le calcul automatique donne une autre présence que la présence validée (par exemple, l'annuaire LDAP annonce un départ). La présence affichée reste la présence validée : à vous d'arbitrer. |
+| **Validation dépassée** | Un départ a été constaté après la validation (annuaire LDAP, fin d'emploi) : la fiche affiche ce départ, sans action de votre part. Le survol rappelle la présence validée et sa source. |
 
 ### Pourquoi c'est important
 
@@ -190,9 +200,11 @@ renseigne sa fin d'emploi et sa fin d'appartenance, et elle passe en **Partie** 
   Pendant ce temps, la personne reste Présente, sauf validation ou dates de fin renseignées.
 - **Les personnes extérieures sans date de fin** restent Présentes indéfiniment : seule une
   date de fin d'emploi (ou une validation) les fait passer en Parti.
-- **Une validation ne se met pas à jour seule** : si la situation change, la fiche validée
-  garde sa présence jusqu'à ce qu'on la revoie. La pastille **Validé — conflit** signale les
-  cas où l'annuaire LDAP dit autre chose.
+- **Une validation « Présent » cède devant un départ constaté**, même si l'annuaire LDAP se
+  trompe (uid erroné, compte fermé par erreur) : corrigez l'uid ou signalez l'erreur aux
+  ressources humaines, une nouvelle validation n'y change rien.
+- **Une validation de départ ne cède pas** : une personne validée Partie le reste même si son
+  compte LDAP est encore actif. Pour un retour, validez-la à nouveau Présente.
 - **Les dates de fin passées l'emportent sur tout** : une fin d'emploi et une fin
   d'appartenance saisies par erreur dans le passé font passer la fiche en Parti, même validée.
 

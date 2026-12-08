@@ -32,11 +32,9 @@ export const LdapVerifyPanel: React.FC<Props> = ({ diff, progress, applying = fa
   const { t } = useLingui();
   const aMettreAJour = diff?.aMettreAJour ?? [];
   const orphelins = diff?.orphelins ?? [];
-  // On load, records in validation conflict are NOT checked: data made reliable
-  // by hand must not be overwritten by LDAP without arbitration. « Tout cocher », on the other
-  // hand, covers ALL records, validated ones included (user request 2026-09-09). Same for a record
-  // holding another HR staff number than LDAP (two people mixed up, or a wrong uid).
-  const defaultSelectable = aMettreAJour.filter((r) => !r.validationConflict && !r.hrIdConflict).map((r) => r.id);
+  // On load, a record holding another HR staff number than LDAP (two people mixed up, or a wrong uid)
+  // is NOT checked. « Tout cocher » covers ALL records (user request 2026-09-09).
+  const defaultSelectable = aMettreAJour.filter((r) => !r.hrIdConflict).map((r) => r.id);
   const allIds = aMettreAJour.map((r) => r.id);
   const [selected, setSelected] = useState<Set<string>>(() => new Set(defaultSelectable));
   // `diff` can be replaced without unmounting (e.g. after a duplicate qualification): the rows
@@ -53,7 +51,6 @@ export const LdapVerifyPanel: React.FC<Props> = ({ diff, progress, applying = fa
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [diff]);
   const allSelected = allIds.length > 0 && allIds.every((id) => selected.has(id));
-  const conflictCount = aMettreAJour.filter((r) => r.validationConflict).length;
   const hrIdConflictCount = aMettreAJour.filter((r) => r.hrIdConflict).length;
   const toggle = (id: string) => setSelected((prev) => { const next = new Set(prev); next.has(id) ? next.delete(id) : next.add(id); return next; });
   const toggleAll = () => setSelected(allSelected ? new Set() : new Set(allIds));
@@ -76,12 +73,6 @@ export const LdapVerifyPanel: React.FC<Props> = ({ diff, progress, applying = fa
           <AlertTriangle className="w-4 h-4 shrink-0" />
           <Trans>Only the checked records under “To update” will be written to the directory. No record is created (update only).</Trans>
         </div>
-        {conflictCount > 0 && (
-          <div className="flex items-center gap-3 px-4 py-3 rounded-card bg-[rgba(224,158,42,.18)] dark:bg-[rgba(224,158,42,.14)] border border-[rgba(224,158,42,.45)] text-[13px] font-semibold text-[#9a6a12] dark:text-[#f0c266]">
-            <ShieldAlert className="w-4 h-4 shrink-0" />
-            <Plural value={conflictCount} one="# record has a manually validated status that LDAP contradicts — unchecked by default. Decide before overwriting." other="# records have a manually validated status that LDAP contradicts — unchecked by default. Decide before overwriting." />
-          </div>
-        )}
         {hrIdConflictCount > 0 && (
           <div className="flex items-center gap-3 px-4 py-3 rounded-card bg-[rgba(224,158,42,.18)] dark:bg-[rgba(224,158,42,.14)] border border-[rgba(224,158,42,.45)] text-[13px] font-semibold text-[#9a6a12] dark:text-[#f0c266]">
             <ShieldAlert className="w-4 h-4 shrink-0" />
@@ -108,7 +99,7 @@ export const LdapVerifyPanel: React.FC<Props> = ({ diff, progress, applying = fa
             <div className="space-y-3 max-w-5xl">
               {aMettreAJour.map((r) => (
                 <div key={r.id} className={`rounded-card p-4 transition-colors ${
-                  r.validationConflict || r.hrIdConflict
+                  r.hrIdConflict
                     ? 'bg-[rgba(224,158,42,.18)] dark:bg-[rgba(224,158,42,.1)] border border-[rgba(224,158,42,.45)]'
                     : selected.has(r.id)
                       ? 'bg-white/70 dark:bg-white/10 backdrop-blur-xl border border-white/70 dark:border-white/10 shadow-soft'
@@ -123,11 +114,7 @@ export const LdapVerifyPanel: React.FC<Props> = ({ diff, progress, applying = fa
                       <span title={t`Person present on several directory rows: row for this lab`} className="px-2 py-0.5 rounded-full bg-white/60 dark:bg-white/5 border border-ink/10 dark:border-white/10 text-[11px] font-semibold text-muted dark:text-[#8f897c]">{r.labo || '∅'}</span>
                     )}
                     <span className="text-[11px] font-mono text-muted-faint">{r.uid} · {r.id}</span>
-                    {r.validationConflict ? (
-                      <span title={t`Manually validated status — LDAP contradicts it. Unchecked by default: decide before overwriting.`} className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[rgba(224,158,42,.25)] text-[#9a6a12] dark:bg-[rgba(224,158,42,.22)] dark:text-[#f0c266] text-[11px] font-semibold">
-                        <ShieldAlert className="w-3 h-3" /> <Trans>Validated — conflict</Trans>
-                      </span>
-                    ) : r.hrIdConflict ? (
+                    {r.hrIdConflict ? (
                       <span title={t`The record holds another HR staff number than LDAP. Unchecked by default: check that the uid is the right person before overwriting.`} className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[rgba(224,158,42,.25)] text-[#9a6a12] dark:bg-[rgba(224,158,42,.22)] dark:text-[#f0c266] text-[11px] font-semibold">
                         <ShieldAlert className="w-3 h-3" /> <Trans>Different staff number</Trans>
                       </span>

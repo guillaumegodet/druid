@@ -373,7 +373,7 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
                   {researcher.presence === Presence.DEPART && <span className={`${heroStatusPill} bg-[rgba(214,69,69,.85)]`}>● {t(PRESENCE_LABELS[researcher.presence])}</span>}
                   {researcher.presence === Presence.PARTI && <span className={`${heroStatusPill} bg-[rgba(59,91,219,.85)]`}>● {t(PRESENCE_LABELS[researcher.presence])}</span>}
                   <LdapAccountMark state={researcher.ldapAccount} onDark />
-                  <ValidationMark validation={researcher.validation} derivedPresence={researcher.derivedPresence} />
+                  <ValidationMark validation={researcher.validation} presence={researcher.presence} />
                 </div>
               )}
               <div className="font-disp text-[22px] leading-tight font-bold text-white tracking-tight">

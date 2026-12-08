@@ -397,7 +397,11 @@ describe('annuaire_ids_partages — records with different uid sharing an export
       expect(p({ uid_dyna: 'a-a' })).toBe('PRESENT');
       expect(p({ uid_dyna: 'z-z' })).toBe('PARTI');                                  // uid gone from LDAP
       expect(p({ uid_dyna: 'z-z', Employeur: 2 })).toBe('PRESENT');                  // hosted account says nothing
-      expect(p({ uid_dyna: 'z-z', validated: true, validation_scope: 'statut,rattachement', validated_status: 'INTERNE' })).toBe('PRESENT');
+      expect(p({ uid_dyna: 'a-a', validated: true, validation_scope: 'statut,rattachement', validated_status: 'INTERNE' })).toBe('PRESENT');
+      expect(p({ uid_dyna: 'z-z', validated: true, validation_scope: 'statut,rattachement', validated_status: 'INTERNE' })).toBe('PARTI');   // departure since the validation
+      expect(p({ uid_dyna: 'z-z', validated: true, validation_scope: 'statut', validated_status: 'PARTI' })).toBe('PARTI');
+      expect(p({ uid_dyna: 'ext_x', employment_end_date: '2020', validated: true, validation_scope: 'statut', validated_status: 'PRESENT', validation_date: '2021-03-01' })).toBe('PRESENT');   // end known to the validator
+      expect(p({ uid_dyna: 'ext_x', employment_end_date: '2020', validated: true, validation_scope: 'statut', validated_status: 'PRESENT', validation_date: '2019-03-01' })).toBe('PARTI');
       expect(p({ uid_dyna: 'z-z', validated: true, validation_scope: 'rattachement', validated_status: 'PRESENT' })).toBe('PARTI');   // scope without status
       expect(p({ uid_dyna: 'ext_x', employment_end_date: '2020' })).toBe('PARTI');
       expect(p({ uid_dyna: 'ext_x', employment_end_date: soon })).toBe('DEPART');

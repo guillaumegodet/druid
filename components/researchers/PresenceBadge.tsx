@@ -1,7 +1,7 @@
 import React from 'react';
 import { ShieldCheck, ShieldAlert, KeyRound } from 'lucide-react';
 import { ValidationInfo, isValidationStale } from '../../lib/validation';
-import { Presence, hasPresenceConflict, type LdapAccountState } from '../../lib/presence';
+import { Presence, isValidationSuperseded, type LdapAccountState } from '../../lib/presence';
 import { useLingui } from '@lingui/react/macro';
 import { LDAP_ACCOUNT_LABELS, PRESENCE_LABELS, VALIDATION_SCOPE_LABELS } from '../../lib/researcherLabels';
 import { hasCapability } from '../../lib/auth';
@@ -10,10 +10,8 @@ interface PresenceBadgeProps {
   presence?: Presence;
   /** Institution LDAP account — small marker, on the instances that read an LDAP. */
   ldapAccount?: LdapAccountState;
-  /** Manual validation layer — adds a « validé / périmé / conflit » decorator. */
+  /** Manual validation layer — adds a « validé / périmé / dépassé » decorator. */
   validation?: ValidationInfo;
-  /** Presence derived from the sources (LDAP / dates): if it contradicts the validated one, « conflit » decorator. */
-  derivedPresence?: Presence;
 }
 
 const PresenceChip: React.FC<{ presence?: Presence }> = ({ presence }) => {
@@ -56,53 +54,50 @@ export const LdapAccountMark: React.FC<{ state?: LdapAccountState; onDark?: bool
 
 /**
  * « validé » decorator: axis orthogonal to the status. Indicates that the row was
- * made reliable by hand (✓ + source/date in tooltip), or « périmé » if the
- * validation is too old (to re-check).
+ * made reliable by hand (✓ + source/date in tooltip), « périmé » if the validation
+ * is too old (to re-check), or « dépassé » when the sources have reported a departure
+ * since: the record shows the departure, nothing to arbitrate (lib/presence.ts rule 2).
  */
-export const ValidationMark: React.FC<{ validation?: ValidationInfo; derivedPresence?: Presence; now?: Date }> = ({
+export const ValidationMark: React.FC<{ validation?: ValidationInfo; presence?: Presence; now?: Date }> = ({
   validation,
-  derivedPresence,
+  presence,
   now = new Date(),
 }) => {
   const { t } = useLingui();
   if (!validation?.validated) return null;
-  const stale = isValidationStale(validation, now);
-  // Conflict: the source (LDAP / dates) says something else than the validated presence — the displayed
-  // presence is the validated one, so we flag that the derived one diverges (to arbitrate via the LDAP sync).
-  const conflict = hasPresenceConflict(validation, derivedPresence);
-  const derivedLabel = derivedPresence !== undefined ? t(PRESENCE_LABELS[derivedPresence]) : '';
+  const superseded = isValidationSuperseded(validation, presence);
+  const stale = !superseded && isValidationStale(validation, now);
+  const validatedLabel = validation.validatedStatus !== undefined ? t(PRESENCE_LABELS[validation.validatedStatus]) : '';
+  const presenceLabel = presence !== undefined ? t(PRESENCE_LABELS[presence]) : '';
   const source = validation.validationSource;
   const date = validation.validationDate;
   const scope = validation.validationScope.map((s) => t(VALIDATION_SCOPE_LABELS[s])).join(' + ');
   const by = validation.validatedBy;
   const tooltip = [
+    superseded ? t`Validated as “${validatedLabel}”; the sources (LDAP / dates) have since reported “${presenceLabel}”, which the record shows.` : null,
     source ? t`Source: ${source}` : null,
     date ? t`Validated on ${date}` : null,
     validation.validationScope.length ? t`Covers: ${scope}` : null,
     by ? t`By ${by}` : null,
-    conflict ? t`⚠ Conflict: the source (LDAP / dates) says “${derivedLabel}”` : null,
     stale ? t`⚠ Validation expired — to be rechecked` : null,
   ].filter(Boolean).join('\n');
-  const warn = stale || conflict;
+  const tone = superseded
+    ? 'bg-ink/5 text-muted dark:bg-white/5 dark:text-[#8f897c]'
+    : stale
+      ? 'bg-[rgba(224,158,42,.18)] text-[#9a6a12] dark:bg-[rgba(224,158,42,.22)] dark:text-[#f0c266]'
+      : 'bg-white border border-[rgba(46,160,102,.4)] text-[#1f7a4d] dark:bg-white/5 dark:border-[rgba(95,211,154,.35)] dark:text-[#5fd39a]';
   return (
-    <span
-      title={tooltip}
-      className={`inline-flex items-center gap-1 h-7 px-2.5 rounded-full text-xs font-semibold ${
-        warn
-          ? 'bg-[rgba(224,158,42,.18)] text-[#9a6a12] dark:bg-[rgba(224,158,42,.22)] dark:text-[#f0c266]'
-          : 'bg-white border border-[rgba(46,160,102,.4)] text-[#1f7a4d] dark:bg-white/5 dark:border-[rgba(95,211,154,.35)] dark:text-[#5fd39a]'
-      }`}
-    >
-      {warn ? <ShieldAlert className="w-3 h-3" /> : <ShieldCheck className="w-3 h-3" />}
-      {conflict ? t`Validated — conflict` : stale ? t`Expired` : t`Validated`}
+    <span title={tooltip} className={`inline-flex items-center gap-1 h-7 px-2.5 rounded-full text-xs font-semibold ${tone}`}>
+      {stale ? <ShieldAlert className="w-3 h-3" /> : <ShieldCheck className="w-3 h-3" />}
+      {superseded ? t`Validation superseded` : stale ? t`Expired` : t`Validated`}
     </span>
   );
 };
 
-export const PresenceBadge: React.FC<PresenceBadgeProps> = ({ presence, ldapAccount, validation, derivedPresence }) => (
+export const PresenceBadge: React.FC<PresenceBadgeProps> = ({ presence, ldapAccount, validation }) => (
   <span className="inline-flex flex-wrap items-center gap-1.5">
     <PresenceChip presence={presence} />
     <LdapAccountMark state={ldapAccount} />
-    <ValidationMark validation={validation} derivedPresence={derivedPresence} />
+    <ValidationMark validation={validation} presence={presence} />
   </span>
 );

@@ -432,24 +432,38 @@ const ldapStateOf = (f, ctx) => {
   if (etat === undefined || etat === null) return 'gone';
   return String(etat).trim().toUpperCase().startsWith('D') ? 'closing' : 'active';
 };
-/**
- * Presence of an Annuaire row as Druid computes it (same order as lib/presence.ts derivePresence, without the
- * « retired without emeritus » signal, which only makes this one see fewer departures): { presence, why }.
- */
-function presenceOf(f, ctx) {
+/** Departure the sources report (lib/presence.ts observedDeparture): { presence, why } or null. An employment end
+ * that ended before `endsAfter` (date of a validation that saw the person still there) is skipped. */
+function observedDepartureOf(f, ctx, endsAfter) {
   const uid = String(f.uid_dyna || '').trim();
-  if (isPastFuzzy(f.employment_end_date) && isPastFuzzy(f.affiliation_end_date)) return { presence: 'PARTI', why: 'fins d’emploi et d’appartenance passées' };
-  const validated = validatedPresenceOf(f);
-  if (validated) return { presence: validated, why: `présence validée${f.validation_source ? ` « ${f.validation_source} »` : ''}` };
   if (!isExternalEmployerRef(f.Employeur, ctx.etablissements)) {
     const l = ldapStateOf(f, ctx);
     if (l === 'gone') return { presence: 'PARTI', why: `compte LDAP ${uid} disparu` };
     if (l === 'closing') return { presence: 'DEPART', why: `compte LDAP ${uid} en fermeture` };
   }
-  if (isPastFuzzy(f.employment_end_date)) return { presence: 'PARTI', why: 'fin d’emploi passée' };
   const end = fuzzyUpper(f.employment_end_date);
-  if (end && end <= monthsFromToday(DEPARTURE_NOTICE_MONTHS)) return { presence: 'DEPART', why: 'fin d’emploi dans moins de 3 mois' };
-  return { presence: 'PRESENT', why: '' };
+  if (!end || (endsAfter && end < endsAfter)) return null;
+  if (end < today) return { presence: 'PARTI', why: 'fin d’emploi passée' };
+  if (end <= monthsFromToday(DEPARTURE_NOTICE_MONTHS)) return { presence: 'DEPART', why: 'fin d’emploi dans moins de 3 mois' };
+  return null;
+}
+
+/**
+ * Presence of an Annuaire row as Druid computes it (same order as lib/presence.ts derivePresence, without the
+ * « retired without emeritus » signal, which only makes this one see fewer departures): { presence, why }.
+ * A validated presence yields to a departure the sources report since (rule 2 of 2026-12-08).
+ */
+function presenceOf(f, ctx) {
+  if (isPastFuzzy(f.employment_end_date) && isPastFuzzy(f.affiliation_end_date)) return { presence: 'PARTI', why: 'fins d’emploi et d’appartenance passées' };
+  const validated = validatedPresenceOf(f);
+  if (validated) {
+    const observed = observedDepartureOf(f, ctx, fuzzyUpper(f.validation_date));
+    if (observed && (validated === 'PRESENT' || (validated === 'DEPART' && observed.presence === 'PARTI'))) {
+      return { presence: observed.presence, why: `${observed.why}, après la présence validée` };
+    }
+    return { presence: validated, why: `présence validée${f.validation_source ? ` « ${f.validation_source} »` : ''}` };
+  }
+  return observedDepartureOf(f, ctx, '') || { presence: 'PRESENT', why: '' };
 }
 
 // ── Rules: detect(ctx) → [{ key, rec, description, lien, type? }] ─────────────────
