@@ -258,6 +258,19 @@ export interface TaskCreateInput {
 
 export type TaskPatchInput = Partial<Pick<Task, 'assignee' | 'priorite' | 'canal' | 'description' | 'titre' | 'lien'>>;
 
+/** An administrator a task can be assigned to (member of the institution `admin` group, /api/tasks/assignees). */
+export interface TaskAssignee { username: string; name: string }
+
+/** Choices of the assignee picker: the administrators, plus the current value when it is not one of them
+ * (assignee typed freely before the picker) — flagged `stale` so that it is shown as such, not lost. */
+export const assigneeOptions = (assignees: TaskAssignee[], current: string): (TaskAssignee & { stale?: boolean })[] => {
+  const value = current.trim();
+  if (!value || assignees.some((a) => a.username === value)) return assignees;
+  return [...assignees, { username: value, name: '', stale: true }];
+};
+
+export const assigneeLabel = (a: TaskAssignee): string => (a.name ? `${a.name} (${a.username})` : a.username);
+
 export const countOpenTasks = (tasks: Task[]): number => tasks.filter((x) => isOpenStatus(x.statut)).length;
 
 /** Lab filter value of the tasks without a real lab: empty, or the « zzz » parking lab of the Annuaire. */
@@ -305,4 +318,13 @@ export const TasksApi = {
     request<{ closed: number }>('/api/tasks/abes-sent', { method: 'POST', body: JSON.stringify({ date, items }) }).then((d) => d.closed),
   addEvent: (id: number, action: 'commentaire' | 'email_prepare', detail: string) =>
     request<{ event: TaskEvent }>(`/api/tasks/${id}/events`, { method: 'POST', body: JSON.stringify({ action, detail }) }).then((d) => d.event),
+  /** null: the list is unavailable on this instance (no Keycloak admin account) → free username. */
+  assignees: () => request<{ assignees: TaskAssignee[] | null }>('/api/tasks/assignees').then((d) => d.assignees),
+};
+
+let assigneesLoad: Promise<TaskAssignee[] | null> | null = null;
+/** Administrators, fetched once per page load (shared by the form and every task detail); null on failure. */
+export const loadTaskAssignees = (): Promise<TaskAssignee[] | null> => {
+  assigneesLoad ??= TasksApi.assignees().catch(() => { assigneesLoad = null; return null; });
+  return assigneesLoad;
 };

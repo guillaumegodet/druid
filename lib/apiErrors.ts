@@ -225,6 +225,7 @@ export const API_ERRORS = [
   msg`Unknown status`,
   msg`Transition not allowed`,
   msg`Task detection already running`,
+  msg`Tasks can only be assigned to an administrator`,
   // groups, media
   msg`Name required`,
   msg`Empty list`,

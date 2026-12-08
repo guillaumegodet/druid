@@ -18,6 +18,7 @@ import { StatCard, PixelBtn } from './alignAtoms';
 import { GristService } from '../../lib/gristService';
 import { BulkDepartureModal } from './BulkDepartureModal';
 import { DuplicateQualifyPanel, type QualifyMode } from './DuplicateQualifyPanel';
+import { AssigneeSelect } from './AssigneeSelect';
 
 interface Props {
   state: TasksState;
@@ -466,7 +467,7 @@ const TaskDetail: React.FC<{
           </div>
         )}
         <div className="flex flex-wrap items-center gap-2">
-          <input type="text" value={assignee} onChange={(e) => setAssignee(e.target.value)} placeholder={t`Assign to (username)`} className="input-soft !h-8 !py-1 text-[12px] w-48" />
+          <AssigneeSelect value={assignee} onChange={setAssignee} className="input-soft !h-8 !py-1 text-[12px] w-56" />
           <button className="btn-pill h-8 text-[12px]" disabled={busy || assignee.trim() === (task.assignee || '')} onClick={() => run(() => onPatch(task.id, { assignee: assignee.trim() }))}><Trans>Reassign</Trans></button>
           {me && assignee.trim() !== me && <button className="btn-pill h-8 text-[12px]" disabled={busy} onClick={() => { setAssignee(me); run(() => onPatch(task.id, { assignee: me })); }}><Trans>Assign to me</Trans></button>}
         </div>

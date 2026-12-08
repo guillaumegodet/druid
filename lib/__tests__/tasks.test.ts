@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
 import { abesTaskTypes, type AbesRow } from '../abesExport';
-import { TASK_TYPES, TASK_TYPE_IDS, TRANSITIONS, TASK_STATUSES, TASK_BASES, CANAL_LABELS, EVENT_ACTION_LABELS, nextStatuses, taskKey, countOpenTasks, sharedIdTaskUids, mergePairsOf, mergeSeriesOf, BATCH_DEPARTURE_TYPES, uidSwitchOf, NO_TASK_LAB, taskLabKey, taskLabOptions, type Task } from '../tasks';
+import { TASK_TYPES, TASK_TYPE_IDS, TRANSITIONS, TASK_STATUSES, TASK_BASES, CANAL_LABELS, EVENT_ACTION_LABELS, nextStatuses, taskKey, countOpenTasks, sharedIdTaskUids, mergePairsOf, mergeSeriesOf, BATCH_DEPARTURE_TYPES, uidSwitchOf, NO_TASK_LAB, taskLabKey, taskLabOptions, assigneeOptions, assigneeLabel, type Task } from '../tasks';
 
 // The server validates with the CommonJS schema; the UI labels with the TS twin.
 const schema = createRequire(import.meta.url)('../../scripts/lib/tasks_schema.cjs');
@@ -177,5 +177,20 @@ describe('lab filter of the tasks', () => {
     expect(opts).toEqual([
       { lab: 'aau', open: 0 }, { lab: 'IMN', open: 0 }, { lab: 'LS2N', open: 2 }, { lab: NO_TASK_LAB, open: 2 },
     ]);
+  });
+});
+
+describe('assignee picker', () => {
+  const admins = [{ username: 'admin-a', name: 'Alice Admin' }, { username: 'admin-b', name: '' }];
+  it('offers the administrators only', () => {
+    expect(assigneeOptions(admins, '')).toEqual(admins);
+    expect(assigneeOptions(admins, 'admin-b')).toEqual(admins);
+  });
+  it('keeps a former free-text assignee, flagged as stale', () => {
+    expect(assigneeOptions(admins, ' someone ')).toEqual([...admins, { username: 'someone', name: '', stale: true }]);
+  });
+  it('labels with the name when Keycloak has one', () => {
+    expect(assigneeLabel(admins[0])).toBe('Alice Admin (admin-a)');
+    expect(assigneeLabel(admins[1])).toBe('admin-b');
   });
 });
