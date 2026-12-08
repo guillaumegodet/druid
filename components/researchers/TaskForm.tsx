@@ -7,6 +7,7 @@ import {
   type TaskCanal, type TaskCreateInput, type TaskPriority, type TaskType,
 } from '../../lib/tasks';
 import { apiErrorText } from '../../lib/apiErrors';
+import { AssigneeSelect } from './AssigneeSelect';
 
 interface Props {
   researchers: Researcher[];
@@ -152,8 +153,8 @@ export const TaskForm: React.FC<Props> = ({ researchers, initialResearcher = nul
               <input type="url" value={lien} onChange={(e) => setLien(e.target.value)} className="input-soft" placeholder="https://" />
             </div>
             <div>
-              <label className={labelCls}><Trans>Assigned to (username)</Trans></label>
-              <input type="text" value={assignee} onChange={(e) => setAssignee(e.target.value)} className="input-soft" />
+              <label className={labelCls}><Trans>Assigned to</Trans></label>
+              <AssigneeSelect value={assignee} onChange={setAssignee} />
             </div>
           </div>
           {error && <p className="text-[13px] font-semibold text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}

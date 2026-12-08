@@ -12,6 +12,13 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Modifié
+- **À traiter › Tâches — assignation** : la personne assignée se choisit dans un menu déroulant limité aux
+  administrateurs (membres du groupe Keycloak `<établissement>/admin`, prénom, nom et identifiant), dans la création
+  comme dans le détail d'une tâche ; le serveur refuse une autre valeur. Une ancienne assignation à un non-admin reste
+  affichée, signalée « pas administrateur ». Sans compte de service Keycloak (ou Keycloak injoignable), le champ libre
+  revient.
+
 ## [2.26.0] — 2026-12-07
 
 ### Ajouté

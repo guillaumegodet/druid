@@ -2298,6 +2298,44 @@ const parseTaskId = (req, res) => {
   return id;
 };
 
+// People a task can be assigned to: the super admins, i.e. the enabled members of the
+// /<ESTABLISHMENT_GROUP>/admin group — the right the task routes require. Read through the rights
+// service account (getKeycloakAdminToken), cached a few minutes; null when that account is not
+// configured or Keycloak is unreachable: the front then falls back to a free username.
+const TASK_ASSIGNEES_TTL_MS = 5 * 60 * 1000;
+let taskAssigneesCache = { list: null, exp: 0 };
+const getTaskAssignees = async () => {
+  if (!CAPABILITIES.HAS_KEYCLOAK_ADMIN) return null;
+  if (taskAssigneesCache.list && Date.now() < taskAssigneesCache.exp) return taskAssigneesCache.list;
+  try {
+    const roots = await kcAdminFetch(`/groups?search=${encodeURIComponent(ESTABLISHMENT_GROUP)}`);
+    const root = roots.find((g) => g.name === ESTABLISHMENT_GROUP);
+    if (!root) throw new Error('Establishment group not found');
+    const adminGroup = (await kcAdminFetch(`/groups/${root.id}/children?max=1000`)).find((g) => g.name === 'admin');
+    const members = adminGroup
+      ? await kcAdminFetch(`/groups/${adminGroup.id}/members?briefRepresentation=true&max=1000`)
+      : [];
+    const list = members
+      .filter((m) => m.username && m.enabled !== false)
+      .map((m) => ({ username: m.username, name: [m.firstName, m.lastName].filter(Boolean).join(' ') }))
+      .sort((a, b) => (a.name || a.username).localeCompare(b.name || b.username, 'fr'));
+    taskAssigneesCache = { list, exp: Date.now() + TASK_ASSIGNEES_TTL_MS };
+    return list;
+  } catch (e) {
+    console.error('[Tasks] assignees:', e.message);
+    return null;
+  }
+};
+/** Refuses (400) an assignee who is not an administrator; empty value (unassign) and oneself always pass. */
+const checkTaskAssignee = async (req, res) => {
+  const assignee = typeof req.body?.assignee === 'string' ? req.body.assignee.trim() : '';
+  if (!assignee || assignee === taskAuthor(req)) return true;
+  const list = await getTaskAssignees();
+  if (!list || list.some((u) => u.username === assignee)) return true;
+  res.status(400).json({ error: 'Tasks can only be assigned to an administrator' });
+  return false;
+};
+
 // Saved Benchmark peer lists (Benchmark tab). Unlike the Euniwell group (a fixed institutional fact, hard-coded in
 // benchmarkAggregates.ts), a list is a *personal* preference tied to the Keycloak profile (owner =
 // req.session.user.preferred_username, never the request body — otherwise any caller could read or overwrite
@@ -2517,7 +2555,13 @@ app.get('/api/tasks/:id/events', requireSuperAdmin, withTasks(async (req, res, t
   res.json({ events: await tasks.events(id) });
 }));
 
+// Administrators a task can be assigned to (picker of the form and of the detail); null = free username.
+app.get('/api/tasks/assignees', requireSuperAdmin, async (req, res) => {
+  res.json({ assignees: await getTaskAssignees() });
+});
+
 app.post('/api/tasks', requireSuperAdmin, withTasks(async (req, res, tasks) => {
+  if (!(await checkTaskAssignee(req, res))) return;
   res.json({ task: await tasks.create(req.body, taskAuthor(req)) });
 }));
 
@@ -2525,6 +2569,7 @@ app.post('/api/tasks', requireSuperAdmin, withTasks(async (req, res, tasks) => {
 app.patch('/api/tasks/:id', requireSuperAdmin, withTasks(async (req, res, tasks) => {
   const id = parseTaskId(req, res);
   if (id === null) return;
+  if (!(await checkTaskAssignee(req, res))) return;
   res.json({ task: await tasks.patch(id, req.body, taskAuthor(req)) });
 }));
 

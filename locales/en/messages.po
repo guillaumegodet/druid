@@ -14562,9 +14562,13 @@ msgstr "What has to be done, and any useful detail (second identifier, date…)"
 msgid "Link (record / profile)"
 msgstr "Link (record / profile)"
 
-#: components/researchers/TaskForm.tsx:155
-msgid "Assigned to (username)"
-msgstr "Assigned to (username)"
+#: components/researchers/AssigneeSelect.tsx:25
+msgid "Assigned to"
+msgstr "Assigned to"
+
+#: components/researchers/AssigneeSelect.tsx:25
+msgid "Username"
+msgstr "Username"
 
 #: components/researchers/TaskForm.tsx:165
 msgid "Create the task"
@@ -14808,9 +14812,13 @@ msgstr "Waiting for what? (researcher's answer, ABES batch, external support…)
 msgid "Resolution (optional)"
 msgstr "Resolution (optional)"
 
-#: components/researchers/TasksPage.tsx:446
-msgid "Assign to (username)"
-msgstr "Assign to (username)"
+#: components/researchers/AssigneeSelect.tsx:37
+msgid "{username} (not an administrator)"
+msgstr "{username} (not an administrator)"
+
+#: lib/apiErrors.ts:228
+msgid "Tasks can only be assigned to an administrator"
+msgstr "Tasks can only be assigned to an administrator"
 
 #: components/researchers/TasksPage.tsx:447
 msgid "Reassign"
