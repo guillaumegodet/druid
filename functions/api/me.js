@@ -58,6 +58,8 @@ export const CAPABILITIES = {
   HAS_STRUCTURE_IDS: false,
   // Order of the sources of the fields merged by source: PostgreSQL storage (set per instance below).
   HAS_FIELD_SOURCES: false,
+  // Deletion of a record, restorable from the merge log: PostgreSQL storage (set per instance below).
+  HAS_RECORD_DELETE: false,
   // Calls for proposals, theses of the records (functions/api/calls, functions/api/researchers/*): PostgreSQL storage
   // (set per instance below). The « My project » assistant needs the LLM and embedding services of the Node server.
   HAS_CALLS: false,
@@ -74,6 +76,7 @@ export const capabilitiesFor = (instance) => ({
   HAS_STATUS_VALIDATION: instance.statusValidation,
   HAS_STRUCTURE_IDS: instance.storage === 'postgres',
   HAS_FIELD_SOURCES: instance.storage === 'postgres',
+  HAS_RECORD_DELETE: instance.storage === 'postgres',
   HAS_CALLS: instance.storage === 'postgres',
   HAS_NETWORK_API: !!instance.features?.network,
   READ_ONLY: instance.readOnly,

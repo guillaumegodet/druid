@@ -1,6 +1,6 @@
 ---
 title: "Traiter un doublon"
-description: "Fusionner deux fiches d'une même personne, qualifier ses appartenances multiples, restaurer une fusion."
+description: "Fusionner deux fiches d'une même personne, qualifier ses appartenances multiples, supprimer une fiche, restaurer une fusion ou une suppression."
 sidebar:
   order: 5
 ---
@@ -87,11 +87,28 @@ nocturne crée une tâche **Annuaire — appartenances à qualifier**.
 Si les deux lignes portent le même laboratoire, c'est en général la même appartenance
 saisie deux fois : cliquez plutôt sur **Ouvrir l'assistant de fusion**.
 
-## Restaurer une fusion
+## Supprimer une fiche
+
+Une fiche qui ne correspond à personne (ligne parasite, fiche créée par erreur par un import)
+se supprime depuis la fiche elle-même : bouton **Supprimer** en haut de la fiche, puis
+confirmation, avec un motif facultatif. La fiche disparaît avec **toutes ses appartenances**,
+ses identifiants et ses liens.
+
+Le bouton n'apparaît qu'aux administrateurs de l'établissement, sur une instance en base
+PostgreSQL. On ne supprime pas :
+
+- **un doublon** : fusionnez-le, pour garder ses identifiants sur la fiche conservée ;
+- **une personne partie** : validez sa fiche comme partie, son historique sert aux bilans.
+
+## Restaurer une fusion ou une suppression
 
 Chaque fusion est **journalisée**. L'onglet **À traiter › Fusions** liste les fusions faites,
 les plus récentes en premier ; le bouton **Restaurer** recrée la fiche absorbée et remet la
 fiche conservée dans son état d'avant la fusion.
+
+Une suppression y figure aussi, marquée **Fiche supprimée**, avec une ligne par appartenance :
+**Restaurer** recrée la fiche, et les appartenances restaurées ensuite reviennent sur la même
+fiche.
 
 ## Ce qui se passe ensuite
 
@@ -108,6 +125,8 @@ fiche conservée dans son état d'avant la fusion.
   sous deux orthographes) ne sont pas repérées.
 - **Restaurer une fusion remet la fiche conservée dans son état d'avant la fusion** : les
   modifications faites entre-temps sur cette fiche sont perdues.
+- **Restaurer une suppression ne rend que les champs de la fiche** : l'historique des valeurs
+  par source, les candidats d'alignement et le lien avec les tâches ne reviennent pas.
 - **Les tâches sont créées par la détection nocturne** : une situation apparue dans la
   journée n'est signalée que le lendemain (ou après **Lancer la détection**).
 

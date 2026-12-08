@@ -318,4 +318,63 @@ describe.skipIf(!url)('PostgreSQL commands: what differs from Grist by design', 
     expect(got.promoted).toEqual([{ value: '200003', is_primary: false }, { value: '300002', is_primary: true }, { value: '400004', is_primary: false }]);
     expect(got.untouched).toEqual(got.promoted);
   });
+
+  it('a deleted record leaves the directory, logged row by row, and comes back as one person with « Restore »', async () => {
+    const directory = transformDirectory(gristDirectoryFixture());
+    const got: Record<string, unknown> = {};
+    await expect(db!.transaction().execute(async (trx) => {
+      await sql`SELECT pg_advisory_xact_lock(726104)`.execute(trx);
+      await loadDirectory(trx, directory.rows, directory.report);
+      const repo = createPgDirectoryRepository({ db: trx });
+      const commands = createPgDirectoryCommands({ db: trx, repository: repo, today: TODAY });
+      // A lab right does not delete a record: it removes its membership instead.
+      got.labRight = await commands.deletePerson!(101, { author: 'lab' }, ctxOf({ all: false, labAnchors: ['lab1'] }))
+        .then(() => 'deleted', (e) => e.status);
+      const audits: unknown[] = [];
+      // Rows 101 (LAB1) and 102 (zzz) are one person, dupont-a: both memberships go.
+      got.result = await commands.deletePerson!(101, { author: 'admin', note: 'created by mistake' }, { ...ctxOf(), audit: (a) => audits.push(a) });
+      got.audits = audits;
+      got.left = (await sql`SELECT 1 FROM person WHERE lower(uid) = 'dupont-a'`.execute(trx)).rows.length;
+      got.people = (await repo.people(ALL)).items.filter((p) => p.uid === 'dupont-a').length;
+      const logs = (await repo.merges(50)).items.filter((e) => e.deleted);
+      got.logs = logs.map((e) => [e.dropped_rowid, e.kept_rowid, e.uid_dyna, e.Nom, e.auteur, e.note]).sort();
+      for (const e of logs) await commands.restoreMerge(e.id, ctxOf());
+      got.restored = (await sql<{ uid: string; last_name: string; labs: string }>`SELECT p.uid, p.last_name,
+        string_agg(m.lab_label, ',' ORDER BY m.lab_label) AS labs FROM person p JOIN membership m ON m.person_id = p.id
+        WHERE lower(p.uid) = 'dupont-a' GROUP BY p.id`.execute(trx)).rows;
+      throw new Rollback();
+    })).rejects.toBeInstanceOf(Rollback);
+    expect(got.labRight).toBe(403);
+    expect((got.result as any).deletedRows).toEqual([101, 102]);
+    expect((got.result as any).logIds).toHaveLength(2);
+    expect(got.audits).toEqual([{ table: 'Annuaire', kind: 'delete', rows: [101, 102], count: 2 }]);
+    expect(got.left).toBe(0);
+    expect(got.people).toBe(0);
+    expect(got.logs).toEqual([
+      [101, null, 'dupont-a', 'Dupont Alice', 'admin', 'created by mistake'],
+      [102, null, 'dupont-a', 'Dupont Alice', 'admin', 'created by mistake'],
+    ]);
+    // One person again, with its two memberships.
+    expect(got.restored).toEqual([{ uid: 'dupont-a', last_name: 'Dupont', labs: 'LAB1,zzz' }]);
+  });
+
+  it('the rows of a deleted record without uid come back to one person', async () => {
+    const directory = transformDirectory(gristDirectoryFixture());
+    const got: Record<string, unknown> = {};
+    await expect(db!.transaction().execute(async (trx) => {
+      await sql`SELECT pg_advisory_xact_lock(726104)`.execute(trx);
+      await loadDirectory(trx, directory.rows, directory.report);
+      const repo = createPgDirectoryRepository({ db: trx });
+      const commands = createPgDirectoryCommands({ db: trx, repository: repo, today: TODAY });
+      // Row 103 (Martin Bob, no uid) gets a second membership, then the record is deleted and restored.
+      const person = (await sql<{ person_id: string }>`SELECT person_id FROM membership WHERE id = 103`.execute(trx)).rows[0].person_id;
+      await sql`INSERT INTO membership (person_id, lab_label, role) VALUES (${person}, 'LAB2', 'SECONDAIRE')`.execute(trx);
+      await commands.deletePerson!(103, { author: 'admin' }, ctxOf());
+      for (const e of (await repo.merges(50)).items.filter((x) => x.deleted)) await commands.restoreMerge(e.id, ctxOf());
+      got.restored = (await sql<{ last_name: string; n: string }>`SELECT p.last_name, count(m.id)::text AS n FROM person p
+        JOIN membership m ON m.person_id = p.id WHERE p.last_name = 'Martin' GROUP BY p.id`.execute(trx)).rows;
+      throw new Rollback();
+    })).rejects.toBeInstanceOf(Rollback);
+    expect(got.restored).toEqual([{ last_name: 'Martin', n: '2' }]);
+  });
 });

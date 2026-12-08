@@ -151,6 +151,7 @@ export const API_ERRORS = [
   msg`This uid already has a directory record, merge the two records instead`,
   msg`Record not found in the directory`,
   msg`Merge: both rows are identical`,
+  msg`Deleting a record requires the institution right`,
   msg`Merge: one of the records no longer exists in the directory`,
   msg`Directory error (writing the kept row)`,
   msg`Directory error (deleting the absorbed row)`,

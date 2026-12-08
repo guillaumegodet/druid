@@ -36,7 +36,10 @@ export const MergeLogPanel: React.FC<MergeLogPanelProps> = ({ onRestored, refres
   }, [open, refreshKey]);
 
   const restore = async (entry: MergeLogEntry) => {
-    if (!window.confirm(t`Restore row G-${entry.dropped_rowid} (${entry.Nom})? The kept row gets its previous values back.`)) return;
+    const question = entry.deleted
+      ? t`Restore the deleted row G-${entry.dropped_rowid} (${entry.Nom})?`
+      : t`Restore row G-${entry.dropped_rowid} (${entry.Nom})? The kept row gets its previous values back.`;
+    if (!window.confirm(question)) return;
     try {
       setBusy(entry.id);
       setError('');
@@ -69,7 +72,9 @@ export const MergeLogPanel: React.FC<MergeLogPanelProps> = ({ onRestored, refres
             <div key={e.id} className={`rounded-card border px-4 py-2 text-[12.5px] flex flex-wrap items-center gap-x-3 gap-y-1 ${e.restaure ? 'border-ink/5 dark:border-white/5 bg-white/30 dark:bg-white/[.03] opacity-70' : 'border-ink/10 dark:border-white/10 bg-white/50 dark:bg-white/5'}`}>
               <span className="font-semibold text-ink dark:text-[#f5f2ea]">{e.Nom || '—'}</span>
               <span className="font-mono text-muted dark:text-[#8f897c]">{e.uid_dyna}</span>
-              <span className="text-muted-faint"><Trans>G-{e.dropped_rowid} → G-{e.kept_rowid}</Trans></span>
+              {e.deleted
+                ? <span className="text-[11px] font-semibold uppercase tracking-[.04em] text-[#b23b3b] dark:text-[#f08c8c]"><Trans>Deleted record (G-{e.dropped_rowid})</Trans></span>
+                : <span className="text-muted-faint"><Trans>G-{e.dropped_rowid} → G-{e.kept_rowid}</Trans></span>}
               <span className="text-muted-faint">{fmtDate(e.date)} · {e.auteur}</span>
               {e.note && <span className="text-muted-faint italic" title={e.note}>{e.note.slice(0, 60)}</span>}
               <span className="ml-auto">

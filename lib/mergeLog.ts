@@ -44,3 +44,23 @@ export function buildMergeLogRow(args: {
     kept_patch_json: JSON.stringify(patch), restaure: false, restored_rowid: null,
   };
 }
+
+/**
+ * Builds the log row written before a record is deleted (no kept row): same snapshot as a merge, so that « Restore »
+ * re-creates the row from it.
+ */
+export function buildDeletionLogRow(args: {
+  rowId: number;
+  fields: Record<string, any>;
+  author: string;
+  note?: string;
+  nowIso?: string;
+}): Record<string, any> {
+  const { rowId, fields, author, note = '', nowIso = new Date().toISOString() } = args;
+  return {
+    uid_dyna: String(fields['uid_dyna'] || ''),
+    Nom: `${String(fields['Nom'] ?? '')} ${String(fields['Prenom'] ?? '')}`.trim(),
+    kept_rowid: null, dropped_rowid: rowId, auteur: author, date: nowIso, note,
+    dropped_json: JSON.stringify(fields), kept_before_json: '{}', kept_patch_json: '{}', restaure: false, restored_rowid: null,
+  };
+}

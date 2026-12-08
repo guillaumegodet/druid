@@ -132,6 +132,8 @@ const CAPABILITIES = {
   HAS_STRUCTURE_IDS: STORAGE_KIND === 'postgres',
   // Order of the sources of the fields merged by source (Administration › Record sources): PostgreSQL storage.
   HAS_FIELD_SOURCES: STORAGE_KIND === 'postgres',
+  // Deletion of a record, restorable from the merge log (POST /api/v1/people/<id>/deletion): PostgreSQL storage.
+  HAS_RECORD_DELETE: STORAGE_KIND === 'postgres',
   // Public read-only instance: Cloudflare only (functions/api/me.js, READ_ONLY=true) — the write
   // routes of this server are not guarded by it.
   READ_ONLY: false,

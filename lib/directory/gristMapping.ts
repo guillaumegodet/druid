@@ -377,13 +377,16 @@ export interface MergeLogEntry {
   id: number;
   uid_dyna: string;
   Nom: string;
-  kept_rowid: number;
+  /** null for a deleted record (no kept row). */
+  kept_rowid: number | null;
   dropped_rowid: number;
   auteur: string;
   date: string;
   note: string;
   restaure: boolean;
   restored_rowid: number | null;
+  /** The row of a deleted record, not of a merge (PostgreSQL). */
+  deleted?: boolean;
 }
 
 /** Fusions_log rows → merge log, most recent first, `limit` entries (moved from GristService.listMerges). Pure. */

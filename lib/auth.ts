@@ -72,6 +72,9 @@ interface DruidCapabilities {
   /** Order of the sources of the fields merged by source (Administration › Record sources; druid-internal
    * `docs/plan-maj-chercheurs.md`, lot 5): PostgreSQL storage, every runtime. */
   HAS_FIELD_SOURCES: boolean;
+  /** « Delete the record » on the record of a researcher (institution right), restorable from the merge log:
+   * PostgreSQL storage, every runtime. */
+  HAS_RECORD_DELETE: boolean;
   /** Public read-only instance (demo on Cloudflare, docs/archive/plan-instance-demo-cloudflare.md):
    * the Grist proxy refuses every write and the UI hides editing. Unlike the HAS_* flags it
    * removes features; false everywhere except where READ_ONLY=true is configured. */
@@ -128,6 +131,7 @@ const EMPTY_CAPABILITIES: DruidCapabilities = {
   HAS_CALLS_CHAT: false,
   HAS_STRUCTURE_IDS: false,
   HAS_FIELD_SOURCES: false,
+  HAS_RECORD_DELETE: false,
   READ_ONLY: false,
 };
 
