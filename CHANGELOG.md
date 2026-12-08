@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [2.27.0] — 2026-12-08
+
 ### Modifié
 - **À traiter › Tâches — assignation** : la personne assignée se choisit dans un menu déroulant limité aux
   administrateurs (membres du groupe Keycloak `<établissement>/admin`, prénom, nom et identifiant), dans la création
