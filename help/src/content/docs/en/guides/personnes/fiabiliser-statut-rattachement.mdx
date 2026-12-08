@@ -77,9 +77,10 @@ Then handle the homonyms and the rows not found by hand, record by record.
 ## What happens next
 
 - The validation is written immediately to the directory, with its source, date and author.
-- During the following synchronisations with the LDAP directory, validated records are not
-  changed automatically; if the directory says otherwise, the badge becomes **Validated —
-  conflict** and the row is flagged for a decision.
+- The following synchronisations with the LDAP directory do not change the validation. If
+  the directory or the employment end later report a departure, the record moves to
+  **Leaving** or **Left** on its own and the badge becomes **Validation superseded**: nothing
+  to validate again.
 - Validated records become **members** of the structure for the dashboard (*Headcount*
   scope), at the next regeneration.
 - After **18 months**, the badge changes to **Expired**: the validation still applies, but
@@ -87,8 +88,9 @@ Then handle the homonyms and the rows not found by hand, record by record.
 
 ## Known limitations
 
-- **A past employment end and a past membership end prevail over the validation**: the
-  person is then Left, even if validated as Present (**Validated — conflict** badge).
+- **A departure observed after the validation prevails**: LDAP account closed or closing,
+  employment end past or near (**Validation superseded** badge). See
+  [Statuses of people](/en/donnees/statuts-des-personnes/#2-manual-validation).
 - **The import matches by name as a last resort**: two people with the same name are
   classified as homonyms, never validated at random. Prefer lists with e-mail or uid.
 - **A validation applies to one record**: a person with two records (two laboratories) must

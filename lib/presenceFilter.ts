@@ -36,11 +36,14 @@ export const matchesEmployerFilter = (r: Axes, selected: string[]): boolean => {
   });
 };
 
-/** « Internal staff » shortcut (D6): present and employed by the home institution. */
-export const INTERNAL_SHORTCUT = { presence: [Presence.PRESENT], employer: [EMPLOYER_HOME] } as const;
+/** « Internal staff » shortcut (D6): still in the unit and employed by the home institution. « Leaving » people are
+ * still there (departure announced), so they count (request of 2026-12-08). */
+export const INTERNAL_SHORTCUT = { presence: [Presence.PRESENT, Presence.DEPART], employer: [EMPLOYER_HOME] } as const;
 
 export const isInternalShortcut = (presence: string[], employer: string[]): boolean =>
-  presence.length === 1 && presence[0] === Presence.PRESENT && employer.length === 1 && employer[0] === EMPLOYER_HOME;
+  presence.length === INTERNAL_SHORTCUT.presence.length
+  && INTERNAL_SHORTCUT.presence.every((p) => presence.includes(p))
+  && employer.length === 1 && employer[0] === EMPLOYER_HOME;
 
 /**
  * Former `status` URL values → presence + employer filters. INTERNE = present, home employer;

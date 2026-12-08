@@ -24,6 +24,18 @@ export function presenceBreakdown(researchers: Researcher[]): Record<PresenceSli
   return out;
 }
 
+/** People still in the unit — present or leaving (departure announced) — by employer kind. */
+export function stillPresentByEmployer(researchers: Researcher[]): Record<'home' | 'external' | 'unknown', number> {
+  const out = { home: 0, external: 0, unknown: 0 };
+  for (const r of researchers) {
+    if (r.presence !== Presence.PRESENT && r.presence !== Presence.DEPART) continue;
+    if (r.employerKind === 'home') out.home++;
+    else if (r.employerKind === 'external') out.external++;
+    else out.unknown++;
+  }
+  return out;
+}
+
 type Gender = 'f' | 'm' | 'other' | null;
 
 /** Gender read from the civility (« Mme », « M. », « Madame »…); null when empty. */
@@ -105,6 +117,7 @@ export function identifierCoverage(researchers: Researcher[]): Record<Identifier
 
 interface DirectoryKpis {
   total: number;
+  /** Still in the unit: present or leaving (departure announced). */
   present: number;
   leaving: number;
   left: number;
@@ -130,7 +143,7 @@ export function directoryKpis(researchers: Researcher[]): DirectoryKpis {
   const genderKnown = gender.women + gender.men;
   return {
     total,
-    present: presence.home + presence.external + presence.unknown,
+    present: presence.home + presence.external + presence.unknown + presence.depart,
     leaving: presence.depart,
     left: presence.parti,
     hdr,

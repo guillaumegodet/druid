@@ -22,7 +22,7 @@ export const KeyFiguresStrip: React.FC<{
   const k = useMemo(() => directoryKpis(researchers), [researchers]);
   const tiles: { label: string; value: string; hint: string; Icon: React.FC<{ className?: string }> }[] = [
     { label: t`Records`, value: fmt(k.total), hint: t`in the current selection`, Icon: Users },
-    { label: t`Present`, value: fmt(k.present), hint: t`${fmt(k.leaving)} leaving · ${fmt(k.left)} left`, Icon: UserCheck },
+    { label: t`Present`, value: fmt(k.present), hint: t`incl. ${fmt(k.leaving)} leaving · ${fmt(k.left)} left`, Icon: UserCheck },
     { label: t`HDR holders`, value: fmt(k.hdr), hint: pctText(k.hdrRate), Icon: GraduationCap },
     { label: t`Women`, value: pctText(k.womenShare), hint: t`${fmt(k.women)} women · ${fmt(k.men)} men`, Icon: PersonStanding },
     { label: t`ORCID`, value: pctText(k.orcidRate), hint: t`${fmt(k.orcid)} records`, Icon: IdCard },

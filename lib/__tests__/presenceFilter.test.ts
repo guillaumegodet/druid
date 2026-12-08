@@ -34,8 +34,11 @@ describe('presence filters', () => {
   });
 
   it('internal shortcut and sort rank', () => {
-    expect(isInternalShortcut([Presence.PRESENT], [EMPLOYER_HOME])).toBe(true);
-    expect(isInternalShortcut([Presence.PRESENT], [EMPLOYER_HOME, 'CNRS'])).toBe(false);
+    // « Leaving » people are still there: they belong to the internal staff (2026-12-08).
+    expect(isInternalShortcut([Presence.PRESENT, Presence.DEPART], [EMPLOYER_HOME])).toBe(true);
+    expect(isInternalShortcut([Presence.DEPART, Presence.PRESENT], [EMPLOYER_HOME])).toBe(true);
+    expect(isInternalShortcut([Presence.PRESENT], [EMPLOYER_HOME])).toBe(false);
+    expect(isInternalShortcut([Presence.PRESENT, Presence.DEPART], [EMPLOYER_HOME, 'CNRS'])).toBe(false);
     expect(presenceRank(Presence.PRESENT)).toBeLessThan(presenceRank(Presence.PARTI));
     expect(presenceRank(undefined)).toBe(3);
   });

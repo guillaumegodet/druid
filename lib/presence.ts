@@ -60,35 +60,55 @@ export interface PresenceInput {
   membershipEnd?: string;
   /** Presence set by a reliable list (validation layer covering the status), if any. */
   validated?: Presence;
+  /** Date of that validation (YYYY-MM-DD): an employment end before it was known to the validator. */
+  validatedOn?: string;
   /** Retired without emeritus status (lib/emeritus.ts). */
   retireeWithoutEmeritus?: boolean;
   today?: string;
 }
 
 /**
- * Presence in the unit. Order (docs/archive/plan-statut-employeur-ldap.md § 2):
- * 1. employment end AND membership end past ⇒ PARTI, above everything (rule of 2026-09-22);
- * 2. validation by a reliable list ⇒ its value;
- * 3. retired without emeritus status ⇒ PARTI;
- * 4. home (or unknown) employer with a real uid: LDAP D ⇒ DEPART, uid gone from LDAP ⇒ PARTI —
- *    for another employer the LDAP account is a hosting one and says nothing (a task flags it, D3);
- * 5. employment end past ⇒ PARTI, within DEPARTURE_NOTICE_MONTHS ⇒ DEPART;
- * 6. otherwise PRESENT.
+ * Departure the sources report (LDAP account, employment end), undefined when none:
+ * - home (or unknown) employer with a real uid: uid gone from LDAP ⇒ PARTI, LDAP D ⇒ DEPART —
+ *   for another employer the LDAP account is a hosting one and says nothing (a task flags it, D3);
+ * - employment end past ⇒ PARTI, within DEPARTURE_NOTICE_MONTHS ⇒ DEPART. An end that ended before
+ *   `endsAfter` is skipped: a validation made after it saw the person still there (contract renewed).
  */
-export const derivePresence = (p: PresenceInput): Presence => {
-  const today = p.today ?? todayIso();
-  if (isFuzzyDatePast(p.employmentEnd, today) && isFuzzyDatePast(p.membershipEnd, today)) return Presence.PARTI;
-  if (p.validated) return p.validated;
-  if (p.retireeWithoutEmeritus) return Presence.PARTI;
+const observedDeparture = (p: PresenceInput, today: string, endsAfter?: string): Presence | undefined => {
   if (p.employer !== 'external' && p.hasRealUid) {
     if (p.ldapEtat === undefined) return Presence.PARTI;
     if (String(p.ldapEtat).trim().toUpperCase().startsWith('D')) return Presence.DEPART;
   }
-  if (isFuzzyDatePast(p.employmentEnd, today)) return Presence.PARTI;
   // Last day of a fuzzy end (« 2027 » → 2027-12-31): a year-only end is not announced in October 2026.
   const end = fuzzyDateUpperBound(p.employmentEnd);
-  if (end && end <= addMonths(today, DEPARTURE_NOTICE_MONTHS)) return Presence.DEPART;
-  return Presence.PRESENT;
+  if (!end || (endsAfter && end < endsAfter)) return undefined;
+  if (end < today) return Presence.PARTI;
+  if (end <= addMonths(today, DEPARTURE_NOTICE_MONTHS)) return Presence.DEPART;
+  return undefined;
+};
+
+/**
+ * Presence in the unit. Order (docs/archive/plan-statut-employeur-ldap.md § 2, revised 2026-12-08):
+ * 1. employment end AND membership end past ⇒ PARTI, above everything (rule of 2026-09-22);
+ * 2. validation by a reliable list ⇒ its value, unless the sources have reported a departure since:
+ *    a validated « present » yields to an observed departure (LDAP account closing or gone, employment
+ *    end past or announced, not before the validation date), a validated DEPART to an observed PARTI.
+ *    A validation is a snapshot: before, the departure stayed hidden behind a « conflict » to arbitrate;
+ * 3. retired without emeritus status ⇒ PARTI;
+ * 4. departure observed by the sources (observedDeparture);
+ * 5. otherwise PRESENT.
+ */
+export const derivePresence = (p: PresenceInput): Presence => {
+  const today = p.today ?? todayIso();
+  if (isFuzzyDatePast(p.employmentEnd, today) && isFuzzyDatePast(p.membershipEnd, today)) return Presence.PARTI;
+  if (p.validated) {
+    const observed = observedDeparture(p, today, p.validatedOn);
+    if (p.validated === Presence.PRESENT && observed) return observed;
+    if (p.validated === Presence.DEPART && observed === Presence.PARTI) return Presence.PARTI;
+    return p.validated;
+  }
+  if (p.retireeWithoutEmeritus) return Presence.PARTI;
+  return observedDeparture(p, today) ?? Presence.PRESENT;
 };
 
 /**
@@ -110,12 +130,11 @@ export const legacyStatus = (presence: Presence, employer: EmployerKind, ldapAcc
 };
 
 /**
- * A validation covering the status contradicts what the sources (LDAP, dates) say about the presence:
- * the displayed presence is the validated one, the badge flags the divergence. INTERNE vs EXTERNE is
- * no longer a conflict (both mean present; the employer is a separate axis).
+ * The presence shown is not the validated one: the sources have reported a departure since the validation
+ * (derivePresence rule 2), or both end dates are past. The record follows them; the validation mark says so.
  */
-export const hasPresenceConflict = (validation: ValidationInfo | undefined, derived: Presence | undefined): boolean => {
-  if (!derived || !validation?.validated || !validation.validationScope.includes('statut')) return false;
+export const isValidationSuperseded = (validation: ValidationInfo | undefined, presence: Presence | undefined): boolean => {
+  if (!presence || !validation?.validated || !validation.validationScope.includes('statut')) return false;
   const validated = presenceFromValidated(validation.validatedStatus);
-  return !!validated && validated !== derived;
+  return !!validated && validated !== presence;
 };

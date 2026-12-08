@@ -243,7 +243,8 @@ export function mapDirectoryRows(rows: DirectoryRow[], employers: EmployerIndex,
     const finalGrade = resolveGrade(baseGrade, emeritusSignals);
 
     // Reliability layer: a validation covering the status sets the presence (INTERNE / EXTERNE, written
-    // before 2026-10-07, read as PRESENT). `derivedPresence` = without it, to flag a conflict.
+    // before 2026-10-07, read as PRESENT), until the sources report a departure (lib/presence.ts rule 2).
+    // `derivedPresence` = without it.
     const validation = row.validation;
     const presenceInput: PresenceInput = {
       employer: employerKind, hasRealUid: hasRealUid && ldapAvailable, ldapEtat,
@@ -254,7 +255,7 @@ export function mapDirectoryRows(rows: DirectoryRow[], employers: EmployerIndex,
     const derivedPresence = derivePresence(presenceInput);
     const validatedPresence = validation.validated && validation.validationScope.includes('statut')
       ? presenceFromValidated(row.validatedStatus) : undefined;
-    const presence = derivePresence({ ...presenceInput, validated: validatedPresence });
+    const presence = derivePresence({ ...presenceInput, validated: validatedPresence, validatedOn: validation.validationDate });
 
     return {
       id: '',                 // filled after the map (real uid, otherwise ext_<name>-<initial>) — see assignPublicIds

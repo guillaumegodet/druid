@@ -18,6 +18,16 @@ données à exécuter au déploiement).
   comme dans le détail d'une tâche ; le serveur refuse une autre valeur. Une ancienne assignation à un non-admin reste
   affichée, signalée « pas administrateur ». Sans compte de service Keycloak (ou Keycloak injoignable), le champ libre
   revient.
+- **Présence des fiches validées** : une personne validée « Présent » passe d'elle-même en **Départ** ou **Parti**
+  quand un départ est constaté après la validation (compte LDAP en fermeture ou disparu, fin d'emploi passée ou dans
+  les 3 mois) ; une personne validée « Départ » passe en **Parti** de la même façon. Une fin d'emploi antérieure à la
+  date de validation ne compte pas (contrat prolongé). La pastille **Validé — conflit** et l'arbitrage du « Statut
+  validé » dans Synchroniser › LDAP disparaissent : il n'y a plus de fiche à revalider comme partie. La pastille
+  **Validation dépassée** signale ces fiches (survol : présence validée et source). Les tâches automatiques suivent
+  la même règle.
+- **Personnels internes** : le raccourci de la liste (et le préréglage de l'export ABES) compte aussi les personnes
+  **sur le départ** de l'établissement, encore dans l'unité ; le chiffre clé **Présents** (Personnel, tableau de bord ›
+  Effectifs › Annuaire) les inclut aussi (« dont N en départ »).
 
 ## [2.26.0] — 2026-12-07
 

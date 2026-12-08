@@ -38,9 +38,9 @@ export interface LdapDiff {
     ldapWithoutRecord: number;
   };
   /** Existing records (uid_dyna match) where ≥1 LDAP-authoritative field differs.
-   * `validated`: the record carries a manual validation; `validationConflict`:
-   * an LDAP change contradicts the validated status → to arbitrate, not to overwrite. */
-  aMettreAJour: { id: string; uid: string; displayName: string; labo?: string; changes: LdapFieldChange[]; validated?: boolean; validationConflict?: boolean;
+   * `validated`: the record carries a manual validation (shown, nothing to arbitrate: a departure the LDAP
+   * reports overrides a validated presence by itself, lib/presence.ts rule 2). */
+  aMettreAJour: { id: string; uid: string; displayName: string; labo?: string; changes: LdapFieldChange[]; validated?: boolean;
     /** The record holds another HR staff number than LDAP: unchecked by default (two people mixed up, or a wrong uid). */
     hrIdConflict?: boolean }[];
   /** Same uid_dyna on ≥2 Annuaire rows. `kind` classifies the group (see docs/archive/plan-fusion-doublons.md):
@@ -232,27 +232,12 @@ export function computeLdapDiffFrom(records: GristRecord[], etablissementsRows: 
           after: STATUT_DYNA_MAP[String(e.etat).toUpperCase()] || String(e.etat),
         });
       }
-      // Manually validated presence contradicted by LDAP (e.g. « present » from a lab website, but
-      // dynaEtat = D): the record displays the validated presence, so the departure stays invisible
-      // until the validation is aligned. Proposed as a change to arbitrate (conflict). For another
-      // employer the account is a hosted one and says nothing about the presence (D3).
       const v = parseValidation(f, fromGristDate);
-      if (e.etat && !externalEmployer && v.validated && v.validationScope.includes('statut') && v.validatedStatus) {
-        const derived = String(e.etat).trim().toUpperCase().startsWith('D') ? Presence.DEPART : Presence.PRESENT;
-        if (v.validatedStatus !== derived) {
-          changes.push({ field: 'validated_status', label: 'Statut validé', before: v.validatedStatus, after: derived });
-        }
-      }
       if (changes.length) {
-        // Validation guard: if the record is validated on the status, an LDAP status
-        // change becomes a conflict to arbitrate (LDAP must not overwrite).
-        const validationConflict =
-          v.validated && v.validationScope.includes('statut')
-          && changes.some((c) => c.field === 'statut_dyna' || c.field === 'validated_status');
         aMettreAJour.push({
           id: `G-${rec.id}`, uid, displayName: nameOf(f), changes,
           labo: recs.length > 1 ? String(f['LABO'] || '').trim() : undefined,
-          validated: v.validated, validationConflict,
+          validated: v.validated,
           hrIdConflict: hrId?.kind === 'conflict',
         });
       }
@@ -308,11 +293,6 @@ export function ldapUpdatePatches(entries: LdapDiff['aMettreAJour'], byId: Recor
         if (cell !== null) fields[c.field] = cell;
       } else if (c.field === HR_ID_COLUMN) {
         fields[c.field] = hrIdCell(c.after);   // Numeric column
-      } else if (c.field === 'validated_status') {
-        // Explicit arbitration (record checked despite the conflict): the validated status follows LDAP,
-        // the validation is re-dated; original source and author kept (traceability).
-        fields[c.field] = c.after;
-        fields['validation_date'] = toGristEpoch(today);
       } else {
         fields[c.field] = c.after; // Civilite/Corps_grade (Choice), TYPE_EMPLOI/statut_dyna (Text)
       }

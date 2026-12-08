@@ -12,7 +12,7 @@ import {
 import type { VizTheme } from './palette';
 import {
   AGE_GROUPS, AgeGroup, CountRow, IDENTIFIER_KEYS, IdentifierKey, PRESENCE_SLICES, PresenceSlice,
-  ageGroups, directoryKpis, genderBreakdown, identifierCoverage, presenceBreakdown, primaryLabOf, topCounts,
+  ageGroups, directoryKpis, genderBreakdown, identifierCoverage, presenceBreakdown, primaryLabOf, stillPresentByEmployer, topCounts,
 } from '../../lib/staffDirectoryAggregates';
 
 const fmt = (n: number) => n.toLocaleString(numberLocale());
@@ -125,6 +125,7 @@ export const StaffTab: React.FC<{
 
   const kpis = useMemo(() => directoryKpis(researchers), [researchers]);
   const presence = useMemo(() => presenceBreakdown(researchers), [researchers]);
+  const stillPresent = useMemo(() => stillPresentByEmployer(researchers), [researchers]);
   const gender = useMemo(() => genderBreakdown(researchers), [researchers]);
   const ids = useMemo(() => identifierCoverage(researchers), [researchers]);
   const employers = useMemo(() => topCounts(researchers, (r) => r.employment.employer, 8), [researchers]);
@@ -226,7 +227,7 @@ export const StaffTab: React.FC<{
 
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
         <KpiCard label={tr`Headcount`} value={fmt(kpis.total)} hint={presentHint} icon={<Users className="w-4 h-4" />} color={kpiColor(3)} />
-        <KpiCard label={tr`Present`} value={fmt(kpis.present)} hint={tr`${fmt(presence.home)} institution · ${fmt(presence.external)} other employer`} icon={<UserCheck className="w-4 h-4" />} color={kpiColor(2)} />
+        <KpiCard label={tr`Present`} value={fmt(kpis.present)} hint={tr`${fmt(stillPresent.home)} institution · ${fmt(stillPresent.external)} other employer`} icon={<UserCheck className="w-4 h-4" />} color={kpiColor(2)} />
         <KpiCard label={tr`HDR holders`} value={fmt(kpis.hdr)} hint={tr`${pctText(kpis.hdrRate)} of the headcount`} icon={<GraduationCap className="w-4 h-4" />} color={kpiColor(1)} />
         <KpiCard label={tr`Women`} value={pctText(kpis.womenShare)} hint={tr`${fmt(kpis.women)} women · ${fmt(kpis.men)} men`} icon={<PersonStanding className="w-4 h-4" />} color={kpiColor(6)} />
         <KpiCard label={tr`ORCID filled in`} value={pctText(kpis.orcidRate)} hint={tr`${fmt(kpis.orcid)} records`} icon={<IdCard className="w-4 h-4" />} color={kpiColor(0)} />

@@ -154,7 +154,7 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
           onApplyPreset={() => {
             // update* (not the raw setters): they also sync the URL — otherwise a reload or
             // a shared link after the ABES preset lost these filters (code review lot 7b).
-            filters.setInternalShortcut(true);   // present + home employer
+            filters.setInternalShortcut(true);   // present or leaving + home employer
             filters.updateValidation(['validated', 'stale']);
           }}
           onClose={() => setShowAbesExport(false)}

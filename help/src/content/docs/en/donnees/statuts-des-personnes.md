@@ -21,8 +21,9 @@ Example: a CNRS researcher hosted in one of the university's laboratories is **P
 employer is **CNRS**, and she has an **active LDAP account**. These three pieces of
 information no longer contradict each other.
 
-The **Internal staff** shortcut of the list combines two of them: people who are **present**
-and **employed by the institution**.
+The **Internal staff** shortcut of the list combines two of them: people **still in the unit**
+(Present or Leaving) and **employed by the institution**. A person who is leaving is still
+there: they count among the internal staff until they have Left.
 
 :::note[Depending on your instance]
 Presence and validation depend on the “Statuses and manual validation” feature. On an
@@ -83,7 +84,17 @@ over, i.e. from 1 January 2027.
 ### 2. Manual validation
 
 If the record has been **validated** for its status, the validated presence prevails over the
-following rules. See [Manual validation](#manual-validation).
+following rules, **unless a departure has been observed since**:
+
+- a person validated as **Present** becomes **Leaving** or **Left** as soon as the LDAP
+  directory or their employment end says so (rules 4 and 5);
+- a person validated as **Leaving** becomes **Left** in the same way;
+- an employment end **earlier than the validation date** does not count: the person was seen
+  present afterwards, their contract was probably extended.
+
+A validation is a snapshot at a given date: it does not hold back a person who has left since.
+There is nothing to decide, the record follows on its own. See
+[Manual validation](#manual-validation).
 
 ### 3. Retirement
 
@@ -163,7 +174,7 @@ It is done record by record (**Validate the record** on the researcher record) o
 |---|---|
 | **Validated** | The record is validated; the source and date appear on hover. |
 | **Expired** | The validation is more than **18 months** old: it still applies, but it needs reviewing. |
-| **Validated — conflict** | The automatic calculation gives a presence other than the validated one (for example, the LDAP directory announces a departure). The presence shown remains the validated one: it is up to you to decide. |
+| **Validation superseded** | A departure was observed after the validation (LDAP directory, employment end): the record shows this departure, with no action on your part. Hovering recalls the validated presence and its source. |
 
 ### Why it matters
 
@@ -189,9 +200,11 @@ employment end and end of membership are filled in, and she becomes **Left** (ru
   filled in.
 - **External people without an end date** stay Present indefinitely: only an employment end
   date (or a validation) makes them Left.
-- **A validation does not update itself**: if the situation changes, the validated record
-  keeps its presence until someone reviews it. The **Validated — conflict** badge flags the
-  cases where the LDAP directory says otherwise.
+- **A “Present” validation yields to an observed departure**, even when the LDAP directory is
+  wrong (wrong uid, account closed by mistake): correct the uid or report the error to human
+  resources, a new validation changes nothing.
+- **A departure validation does not yield**: a person validated as Left stays Left even if
+  their LDAP account is still active. For a return, validate them as Present again.
 - **Past end dates override everything**: an employment end and an end of membership entered
   in the past by mistake make the record Left, even when validated.
 

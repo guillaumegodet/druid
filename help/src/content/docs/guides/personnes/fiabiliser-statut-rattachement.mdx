@@ -79,9 +79,9 @@ Traitez ensuite les homonymes et les non-trouvés à la main, fiche par fiche.
 
 - La validation est écrite immédiatement dans l'annuaire, avec sa source, sa date et son
   auteur.
-- Lors des synchronisations suivantes avec l'annuaire LDAP, les fiches validées ne sont pas
-  modifiées automatiquement ; si l'annuaire dit autre chose, la pastille devient
-  **Validé — conflit** et la ligne est signalée à arbitrer.
+- Les synchronisations suivantes avec l'annuaire LDAP ne modifient pas la validation. Si
+  l'annuaire ou la fin d'emploi signalent ensuite un départ, la fiche passe d'elle-même en
+  **Départ** ou **Parti** et la pastille devient **Validation dépassée** : rien à revalider.
 - Les fiches validées deviennent des **membres** de la structure pour le tableau de bord
   (périmètre *Effectifs*), à la prochaine régénération.
 - Au bout de **18 mois**, la pastille passe à **Périmé** : la validation s'applique
@@ -89,8 +89,9 @@ Traitez ensuite les homonymes et les non-trouvés à la main, fiche par fiche.
 
 ## Limites connues
 
-- **Une fin d'emploi et une fin d'appartenance passées l'emportent sur la validation** : la
-  personne est alors Partie, même validée Présente (pastille **Validé — conflit**).
+- **Un départ constaté après la validation l'emporte** : compte LDAP fermé ou en fermeture,
+  fin d'emploi passée ou proche (pastille **Validation dépassée**). Voir
+  [Statuts des personnes](/donnees/statuts-des-personnes/#2-la-validation-manuelle).
 - **L'import apparie par nom en dernier recours** : deux personnes au même nom sont
   classées en homonymes, jamais validées au hasard. Préférez des listes avec e-mail ou uid.
 - **La validation porte sur une fiche** : une personne qui a deux fiches (deux
