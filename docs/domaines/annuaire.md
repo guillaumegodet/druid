@@ -1,0 +1,164 @@
+---
+title: Annuaire
+description: Personnes, appartenances, structures et établissements — comment Druid les lit et les écrit, et les règles que chaque écriture respecte.
+---
+
+L'annuaire est le cœur de Druid : les **personnes**, leurs **appartenances** aux labos et aux équipes, les
+**structures** et les **établissements** employeurs. Toutes les autres fonctions le lisent ; seules les commandes
+décrites ici l'écrivent, qu'elles soient appelées par le formulaire d'une fiche, un import, la revue LDAP ou un
+script. Les tables et leurs liens sont décrits dans le [modèle de données](../modele-donnees.md#lannuaire).
+
+## Fichiers et points d'entrée
+
+| Fichier | Rôle |
+|---|---|
+| `lib/directory/api.ts` | routes de l'API `/api/v1` (voir la [référence des routes](../reference/routes.md#api-apiv1)) |
+| `lib/directory/ports.ts` | interfaces du domaine : dépôt, commandes, revue LDAP, alignements |
+| `lib/directory/pg/repository.ts` | lectures : personnes, structures, établissements, avec leur cache |
+| `lib/directory/pg/commands.ts` | écritures : fiche, appartenances, structures, établissements, fusions, suppression |
+| `lib/directory/pg/directoryRows.ts`, `lib/directory/people.ts` | lignes de la base → fiches affichées (statut, regroupement, identifiant public) |
+| `lib/directory/annuaireWrite.ts` | répartition des appartenances d'une fiche sur ses lignes |
+| `lib/directory/pg/fieldValues.ts`, `lib/directory/fieldMerge.ts` | champs fusionnés par source |
+| `lib/directory/structureWrite.ts`, `lib/directory/pg/structures.ts` | contrôles et écriture des structures |
+| `lib/directory/institutionWrite.ts` | contrôles des établissements |
+| `lib/directory/siteImport.ts`, `lib/directory/peopleImport.ts` | import du site d'un labo, import d'un tableur |
+| `lib/presence.ts`, `lib/validation.ts`, `lib/emeritus.ts` | statut en trois axes, validation, éméritat |
+| `lib/directory/pg/storage.ts` | assemblage, commun au serveur Node et aux Pages Functions |
+
+À l'écran : l'onglet **Chercheurs** (liste et fiche), **Structures**, **Administration › Établissements** et
+**Administration › Sources des fiches**.
+
+## Données lues et écrites
+
+- **Écrit** : `person`, `membership`, `membership_team`, `person_identifier`, `person_identifier_source`,
+  `person_link`, `person_field_value`, `structure`, `structure_identifier`, `establishment`, `import_batch`, et
+  `merge_log` quand une appartenance est retirée.
+- **Lu en plus** : le cache de la synchronisation LDAP (`ldap_status_cache.json`) pour l'axe « compte LDAP » du statut,
+  `field_source_priority` pour l'ordre des sources.
+- Chaque écriture passe par le journal d'audit (`audit_log`) avec son auteur, voir
+  [Base de données](../exploitation/base-de-donnees.md#le-journal-daudit).
+
+## Règles
+
+### Lecture
+
+1. La base est lue **une ligne par appartenance**, les champs de la personne répétés sur chacune
+   (`directoryRows.ts`). Les lignes d'une même personne ne forment **une seule fiche** que si elles sont
+   **qualifiées** : exactement une ligne `PRINCIPAL`, un rôle sur chacune des autres (`SECONDAIRE` pour une
+   appartenance en cours, `HISTORIQUE` pour une appartenance terminée). Sinon la personne apparaît comme plusieurs
+   fiches, à qualifier (voir [Tâches et doublons](taches-doublons.md#doublons-et-qualification)).
+2. L'**identifiant public** d'une fiche, celui de son adresse, est son uid. Pour un uid porté par plusieurs fiches, la
+   première garde l'uid nu et les suivantes prennent `uid-<n° de ligne>`. Une fiche sans uid reçoit
+   `ext_<nom>-<initiale>`. Le numéro de ligne (`gristRowId`) reste la clé technique des écritures.
+3. Le **statut** se calcule à la lecture sur trois axes (employeur, présence, compte LDAP) ; voir
+   [le statut en trois axes](../modele-donnees.md#le-statut-en-trois-axes). Un grade d'émérite (`PREM`, `MCFEM`,
+   `DREM`, `CREM`) se déduit des traces d'éméritat même quand le grade stocké ne l'est pas encore (`lib/emeritus.ts`) ;
+   un retraité sans éméritat est `PARTI`.
+4. Sans cache LDAP (instance sans LDAP, synchronisation jamais lancée), l'absence d'un uid dans le cache ne prouve
+   rien : la présence ne vient alors que des dates et des validations.
+
+### Écriture d'une fiche
+
+5. **Périmètre.** Le droit établissement écrit partout. Un droit labo n'écrit que les appartenances de ses labos, comparés
+   sur le sigle normalisé (`lab_label`) ; un compte sans labo reçoit 403. Toutes les vérifications sont faites avant
+   la première écriture : une commande hors périmètre n'écrit rien.
+6. **Une commande, une transaction**, signée par son auteur (`druid.actor`) et rejouée en cas d'interblocage
+   (`lib/directory/pg/transaction.ts`). Le cache des lectures est vidé après chaque commande.
+7. **Créer une fiche avec un uid déjà présent** (comparé sans la casse) ajoute une appartenance à la personne existante
+   au lieu de créer une deuxième personne. Elle est qualifiée d'office quand c'est sans ambiguïté
+   (`qualifyAddedMembership`) :
+   - si les appartenances existantes sont déjà qualifiées, la nouvelle devient `SECONDAIRE`, ou `HISTORIQUE` si sa fin
+     est passée ;
+   - si la personne n'a qu'une appartenance sans rôle, dans le périmètre de l'auteur, celle-ci devient `PRINCIPAL` ;
+   - dans les autres cas rien n'est décidé, et la règle de détection `appartenance_a_qualifier` en fait une tâche.
+8. **Appartenances d'une fiche** (`planAffiliationRows`). L'appartenance principale s'écrit sur la ligne de la fiche ;
+   les autres réutilisent les lignes existantes avant d'en créer. Une appartenance retirée de la fiche est supprimée
+   après un instantané dans `merge_log`, donc restaurable comme une fusion. Ajouter ou retirer une appartenance est
+   refusé (409) tant que d'autres lignes de la personne ne sont pas qualifiées.
+9. **Équipes.** Le nom d'équipe saisi se lie à une équipe fille du labo de l'appartenance ; un nom sans équipe
+   correspondante reste un libellé (`team_labels`). Créer l'équipe plus tard rattache les membres déjà étiquetés.
+10. **Champs fusionnés par source** (naissance, civilité, grade, type d'emploi, employeur, dates d'emploi). Le
+    formulaire n'écrit jamais la colonne de `person` : il enregistre une valeur `manual`, et la colonne est recalculée
+    selon [les règles de provenance](../modele-donnees.md#la-provenance-par-champ). Le formulaire renvoie la valeur
+    qu'il a lue : si elle a changé entre-temps (autre utilisateur, synchronisation LDAP), un champ laissé tel quel garde
+    la nouvelle valeur, un champ retapé est refusé (409, « recharger la fiche »).
+11. **Employeur** : résolu par son libellé exact dans `establishment`. Un libellé vide retire l'employeur ; un libellé
+    inconnu le laisse tel quel. Une date illisible est refusée (400), elle n'efface pas le champ.
+12. **Identifiants** (`writeIdentifiers`) :
+    - chaque valeur est enregistrée avec sa source (`manual`, `job`, ou celle de l'import) ;
+    - retirer une valeur dans la fiche enregistre une décision « Rejeté » pour l'alignement de sa source, que les
+      scripts d'alignement respectent ensuite ;
+    - une valeur rejetée qu'un import ou un script ramène n'est pas écrite : elle devient un conflit à revoir
+      (À traiter › Conflits de sources) ;
+    - un import complète, il ne retire jamais ;
+    - un identifiant que la personne n'a pas touché, mais dont la valeur principale a changé pendant qu'elle éditait
+      (SoVisu+, un script, un autre gestionnaire), garde la nouvelle valeur ;
+    - `absent` dans le champ Scopus enregistre une vérification sans résultat, pas un identifiant.
+13. Le **n° agent** (`hr_id`) ne se saisit pas : il vient du LDAP ou des listes RH (`lib/hrId.ts`).
+
+### Structures et établissements
+
+14. **Créer une structure** (`structureCreateFields`) :
+    - le sigle est obligatoire, et une équipe doit être incluse dans un labo ;
+    - le sigle est unique à son niveau (dans son labo pour une équipe), le `local_id` unique partout ;
+    - le `local_id` est le code d'entité saisi, ou à défaut `T-<LABO>-<SIGLE>` pour une équipe et `D-<SIGLE>` sinon ;
+      il devient l'uid `local-<local_id>` dans le graphe CRISalid, d'où les caractères limités aux lettres, chiffres,
+      `-`, `_` et `.`.
+15. **Modifier une structure** n'écrit que les champs du format V2 de CRISalid (sigles, libellés, inclusions,
+    identifiants…), gardés dans `extra` ; les colonnes normalisées en sont recalculées. Les identifiants qu'elle porte
+    sont confirmés dans `structure_identifier`. Un droit labo ne modifie que ses structures.
+16. **Établissements** : droit établissement seulement. Nom obligatoire (200 caractères au plus), UAI de 7 chiffres et
+    une lettre, ROR, PPN IdRef ; nom (sans casse, accents ni ponctuation) et UAI uniques. Un établissement n'est jamais
+    supprimé depuis Druid : des personnes le référencent.
+
+### Imports
+
+17. **Import du site d'un labo** (`siteImport.ts`) et **import d'un tableur** (`peopleImport.ts`) suivent les mêmes
+    règles :
+    - rapprochement par uid puis e-mail (et, pour un tableur, ORCID, IdRef ou IdHAL), puis par nom et prénom, puis par
+      même nom avec un prénom compatible ; un nom porté par plusieurs membres sans prénom compatible est ambigu, laissé
+      de côté et listé ;
+    - dans un tableur, une personne listée dans deux labos donne **une** fiche avec deux appartenances ;
+    - une valeur que Druid n'a pas est un **complément** ; une valeur différente est un **écart**, jamais appliqué sans
+      être coché ; la photo n'est jamais remplacée ;
+    - une personne créée par l'import d'un site n'est jamais validée ; celle d'un tableur ne l'est que si l'option de validation
+      des fiches créées est choisie (la liste est alors la référence de l'établissement) ;
+    - les équipes inconnues du labo sont proposées à la création avant l'écriture des fiches.
+18. Chaque import appliqué ouvre un lot (`import_batch`). Les valeurs qu'il a apportées aux champs fusionnés en portent
+    le numéro, et **Annuler l'import** les retire puis recalcule les fiches ; les fiches, appartenances et identifiants
+    créés restent.
+
+## Tâches planifiées liées
+
+Aucune n'écrit l'annuaire directement. La synchronisation LDAP y dépose ses valeurs (voir [LDAP](ldap.md)) ;
+`sync_tasks.cjs` le lit pour ouvrir les tâches (voir [Tâches et doublons](taches-doublons.md)) ; les exports vers
+CRISalid le lisent chaque nuit (voir [Tâches planifiées](../exploitation/taches-planifiees.md)).
+
+## Tests
+
+- `lib/__tests__/pgCommands.integration.test.ts` : commandes de la fiche, des structures, des établissements ;
+- `pgRepository.integration.test.ts`, `pgFieldSources.integration.test.ts`, `pgIdentifierProvenance.integration.test.ts`,
+  `pgSourcePriorities.integration.test.ts`, `pgImportUndo.integration.test.ts` (base PostgreSQL, `npm run test:db`) ;
+- `fieldMerge.test.ts`, `presence.test.ts`, `validation.test.ts`, `dates.test.ts`, `institutionWrite.test.ts`,
+  `siteImport.test.ts`, `peopleImport.test.ts`, `resolveStructures.test.ts`, `structureHierarchy.test.ts`.
+
+## Pièges connus
+
+- **L'établissement « maison » est écrit en dur** : `HOME_EMPLOYER` dans `lib/validation.ts` (et sa copie dans
+  `scripts/sync_tasks.cjs`) désigne Nantes Université. L'axe employeur (`home` / `external`) et la lecture des comptes
+  LDAP hébergés en dépendent ; une autre instance doit le savoir.
+- Les noms des champs de la fiche (`Nom`, `LABO`, `uid_dyna`, `Corps_grade`…) sont ceux des anciennes colonnes Grist :
+  l'API, le journal des fusions et l'assistant de fusion parlent encore ce format (`lib/directory/pg/recordFields.ts`).
+- Une valeur que la migration depuis Grist n'a pas pu lire est restée dans `extra` sous son nom de colonne Grist ; elle
+  est relue telle quelle et disparaît dès que le champ est réécrit.
+- Les listes lues sont mises en cache sur le dernier numéro de `audit_log` et la version du cache LDAP. Toute écriture
+  dans une table journalisée les rafraîchit, même faite en SQL ; une écriture qui n'entre pas au journal ne les
+  rafraîchit pas.
+
+## Décisions
+
+- PostgreSQL est le seul stockage ; Grist ne reçoit plus qu'une copie nocturne en lecture.
+- Statut en trois axes ; un départ constaté par les sources l'emporte sur une validation antérieure.
+- Provenance par champ : une correction manuelle l'emporte, une source qui la contredit ensuite ouvre un conflit au lieu
+  de l'écraser.
+- Dates imprécises : `AAAA`, `AAAA-MM` ou `AAAA-MM-JJ`.

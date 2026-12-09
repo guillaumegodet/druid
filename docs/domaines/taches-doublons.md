@@ -1,0 +1,157 @@
+---
+title: Tâches et doublons
+description: La rubrique « À traiter » — tâches et règles de détection, doublons et qualification, fusion, suppression et restauration d'une fiche, conflits de sources et d'imports.
+---
+
+La rubrique **À traiter** rassemble ce qu'une personne doit décider ou faire, que Druid ne peut pas trancher seul. Elle
+a quatre onglets :
+
+- **Tâches** : ce qui se règle hors de Druid (corriger IdRef, écrire à un chercheur, vérifier un départ…), ouvertes à la
+  main ou par les règles de détection ;
+- **Conflits annuaire** : les écarts qu'un import de liste a laissés à arbitrer ;
+- **Conflits de sources** : les corrections manuelles qu'une source contredit depuis ;
+- **Fusions** : le journal des fusions et des suppressions, d'où l'on restaure.
+
+Les doublons n'ont plus d'onglet : un groupe à qualifier ou deux fiches à fusionner deviennent des tâches. Toute la
+rubrique est réservée aux administrateurs.
+
+## Fichiers et points d'entrée
+
+| Fichier | Rôle |
+|---|---|
+| `scripts/sync_tasks.cjs` | règles de détection : crée, vérifie, ferme les tâches |
+| `scripts/lib/tasks_schema.cjs`, `lib/tasks.ts` | types de tâche, statuts, transitions (les deux fichiers portent les mêmes identifiants) |
+| `scripts/lib/work_services.cjs` | ce que font les routes « À traiter » de `server.cjs` |
+| `lib/work/pg/workPorts.ts` | tâches, arbitrages et journaux sur PostgreSQL |
+| `lib/directory/duplicates.ts` | groupes de lignes qui partagent un uid |
+| `lib/mergeProposal.ts`, `lib/mergeLog.ts` | proposition de fusion, ligne du journal |
+| `lib/directory/pg/commands.ts` | qualification, changement d'uid, fusion, restauration, suppression |
+| `lib/directory/pg/fieldConflicts.ts` | conflits de sources, annulation d'un import |
+| `scripts/lib/import_conflicts.cjs` | arbitrage des conflits d'un import |
+| `components/researchers/TodoPage.tsx` | la rubrique |
+
+## Données lues et écrites
+
+`task`, `task_event` (fil de chaque tâche, en ajout seul), `merge_log`, `import_batch`, `import_row`,
+`person_field_value` et, pour les décisions, `person`, `membership`, `person_identifier`, `alignment_candidate`.
+Les règles de détection lisent aussi les caches des alignements et le cache LDAP.
+
+## Règles
+
+### Les tâches
+
+1. Une tâche a un **statut** parmi `a_faire`, `en_cours`, `en_attente`, `fait`, `abandonnee`, `resolue_auto`. Les
+   transitions sont vérifiées par le serveur ; une tâche fermée peut toujours être rouverte. `resolue_auto` est réservé
+   aux règles de détection.
+2. L'**auteur** d'une création, d'un changement ou d'un commentaire est l'utilisateur de la session, jamais une valeur
+   de la requête. Chaque changement laisse une ligne dans le fil (`task_event`).
+3. Une tâche nomme sa fiche par son appartenance ; si l'appartenance disparaît (fusion), elle la retrouve par la
+   personne. Une fiche supprimée laisse ses tâches sans personne.
+4. Marquer un export ABES comme envoyé ferme les tâches `lot_abes` des fiches exportées.
+
+### Les règles de détection
+
+5. `sync_tasks.cjs` tourne chaque nuit et à la demande. Il ne fait aucun appel extérieur : il lit l'annuaire et les
+   caches déjà produits par les alignements et le LDAP. Chaque situation a une **clé** (`<type>:<uid>`, ou les uid
+   d'un groupe) :
+   - une situation nouvelle crée une tâche, jamais deux pour la même clé ;
+   - une situation toujours présente met à jour la date de vérification et la description ;
+   - une situation disparue ferme la tâche en `resolue_auto`, sans intervention ;
+   - une situation revenue après une fermeture automatique rouvre la tâche ;
+   - une tâche fermée à la main (`fait`, `abandonnee`) n'est **jamais recréée**.
+6. Les règles, par famille :
+   - **identifiants en double** : deux profils ORCID, IdHAL ou Scopus pour un même nom, ou un identifiant de la fiche
+     différent de celui de la notice IdRef (`orcid_deux_ids`, `hal_deux_idhal`, `scopus_deux_ids`) ;
+   - **identifiants partagés** entre fiches d'uid différents (`annuaire_ids_partages`), typés par les noms : même
+     personne à fusionner, cas à vérifier (nom d'usage, homonymes), ou deux personnes dont l'une porte un identifiant
+     erroné. SoVisu+ refuse le second porteur d'un identifiant ;
+   - **compte LDAP** : `rh_depart`, `uid_ldap_disponible`, `hebergement_fin` (voir [LDAP](ldap.md#tâches-planifiées-liées)) ;
+   - **parcours** : départ probable d'une fiche sans date de fin, statut incohérent avec les publications, identifiant
+     dont les publications ne citent jamais l'établissement (`parcours_*`, d'après le job du parcours des chercheurs) ;
+   - **thèse** : doctorant dont la thèse est soutenue (`doctorant_these`) ;
+   - **qualification** : personne à plusieurs lignes non qualifiées (`appartenance_a_qualifier`) ;
+   - **ABES** : ORCID ou IdHAL de la fiche absent de la notice IdRef (`abes_orcid`, `abes_idhal`), hors du passage
+     par défaut, l'export ABES les traitant par lot.
+
+   La liste à jour, avec le détail de chaque règle, est l'en-tête de `scripts/sync_tasks.cjs`.
+
+### Doublons et qualification
+
+7. Un **groupe** est un ensemble de lignes de l'annuaire qui partagent un uid. Il est classé : même labo (doublon
+   probable, à fusionner), labo « parking » (à absorber dans la ligne du labo), labos différents (multi-appartenance
+   à qualifier).
+8. Un groupe est **qualifié** quand il a exactement une ligne `PRINCIPAL` et un rôle `SECONDAIRE` ou `HISTORIQUE` sur
+   chacune des autres, ou une décision « à revoir ». Seul un groupe qualifié devient une fiche unique
+   (voir [Annuaire](annuaire.md#lecture)).
+9. **Qualifier** se fait en trois modes, avec une trace `<MODE> <date> <auteur>` sur chaque ligne :
+   - **concomitant** : la ligne choisie devient `PRINCIPAL`, les autres `SECONDAIRE` ;
+   - **successif** : les autres deviennent `HISTORIQUE`, et reçoivent la date de fin donnée si aucune n'est connue ;
+   - **à revoir** : aucun rôle, la décision seule.
+
+   Retirer la qualification remet le groupe à traiter. Les lignes hors du périmètre de l'auteur sont laissées de côté.
+10. **Changer l'uid** d'une fiche (tâche `uid_ldap_disponible`) refuse un uid `ext_` et un uid déjà porté par une
+    autre personne : c'est alors une fusion. L'ancien uid est gardé dans une note datée de la fiche.
+
+### Fusion
+
+11. L'assistant de fusion **présélectionne** les valeurs (`lib/mergeProposal.ts`), dans cet ordre :
+    1. une valeur remplie l'emporte sur une valeur vide ;
+    2. les champs de trace (sources, commentaires, groupes) sont réunis ;
+    3. le nom et le prénom sont ceux de la ligne LDAP (état civil), l'autre graphie va dans la note ;
+    4. le bloc de validation se garde entier : la ligne validée, sinon la validation la plus récente ;
+    5. pour un autre conflit : la ligne validée, puis celle dont le compte LDAP est actif quand l'autre ferme, puis la
+       validation la plus récente, puis la mise à jour LDAP la plus récente, puis la ligne gardée.
+12. **Fusionner** (`mergeRows`) écrit d'abord le journal (`merge_log` : la ligne absorbée entière et l'état d'avant de
+    la ligne gardée), puis supprime l'appartenance absorbée, et sa personne si elle n'a plus d'autre appartenance — ses
+    valeurs par source, corrections comprises, passent alors à la personne gardée. Le correctif s'écrit en dernier :
+    la ligne gardée prend souvent l'uid ou un identifiant de l'autre, que deux personnes ne peuvent pas porter à la fois.
+13. **Restaurer** une fusion recrée l'appartenance absorbée (chez la personne de son uid si elle existe, sinon chez une
+    nouvelle personne) et remet les valeurs d'avant sur la ligne gardée. Une personne existante garde ses propres
+    champs ; une personne recréée reçoit la date de naissance et le grade de l'instantané comme valeurs `legacy`, pas
+    comme corrections. Une fusion ne se restaure qu'une fois (409 ensuite).
+
+### Suppression
+
+14. **Supprimer une fiche** demande le droit établissement ; un droit labo retire seulement l'appartenance de son labo
+    depuis la fiche. Chaque appartenance est d'abord inscrite au journal des fusions, sans ligne gardée, puis la
+    personne est supprimée avec, en cascade, ses appartenances, identifiants, liens et valeurs par source.
+15. **Restaurer** une suppression depuis l'onglet Fusions recrée la fiche depuis ses champs ; ses appartenances
+    suivantes reviennent sur la même personne. Les valeurs par source, les candidats d'alignement et les tâches ne
+    reviennent pas.
+
+### Conflits
+
+16. **Conflits de sources** : une correction manuelle d'un champ fusionné qu'une source contredit depuis. Trois
+    issues : garder la correction (le désaccord est noté comme connu), revenir aux sources (la correction est retirée),
+    ou saisir une autre valeur. Pour un identifiant écarté qu'une source ramène : garder le rejet ou accepter la valeur.
+17. **Conflits annuaire** : un écart entre une liste importée et l'annuaire (`import_row`), arbitré ligne à ligne —
+    valeur de l'import, valeur actuelle ou autre valeur, 500 décisions au plus par envoi. La fiche et la ligne
+    d'arbitrage s'écrivent dans la même transaction.
+18. **Annuler un import** retire les valeurs qu'il apporte encore aux champs fusionnés et recalcule les fiches ; un
+    import ne s'annule qu'une fois.
+
+## Tâches planifiées liées
+
+`sync_tasks.cjs --apply` chaque nuit, après les alignements dont il lit les caches. Relancé, il ne crée aucun doublon
+(voir [Tâches planifiées](../exploitation/taches-planifiees.md#le-calendrier)).
+
+## Tests
+
+`syncTasksRules.test.ts`, `tasks.test.ts`, `taskEmailTemplates.test.ts`, `mergeProposal.test.ts`,
+`pgWork.integration.test.ts` (tâches et arbitrages sur PostgreSQL), `pgCommands.integration.test.ts` (qualification,
+fusion, restauration, suppression), `pgImportUndo.integration.test.ts`.
+
+## Pièges connus
+
+- Les tâches et les arbitrages sont présentés aux modules partagés sous la forme des anciennes tables Grist
+  (`Taches`, `Arbitrage_*`, colonnes françaises) : `workPorts.ts` fait la traduction.
+- `sync_tasks.cjs` copie l'établissement « maison » de `lib/validation.ts` (il ne peut pas importer de TypeScript) :
+  les deux doivent rester identiques.
+- Une ligne de groupe hors du périmètre de l'auteur est ignorée sans erreur : un droit labo peut qualifier un groupe
+  sans voir toutes ses lignes.
+
+## Décisions
+
+- Une tâche fermée à la main n'est jamais recréée par une règle.
+- Les doublons se traitent comme des tâches, plus dans un onglet à part.
+- Le journal d'une fusion ou d'une suppression existe avant toute écriture destructive.

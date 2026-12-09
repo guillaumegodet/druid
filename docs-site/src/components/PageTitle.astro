@@ -1,12 +1,12 @@
 ---
 // Starlight override: default title + « Voir en Markdown » link (src/pages/[...slug].md.ts), as in the help centre.
 // Only pages of docs/ have a Markdown version: the pages starlight-openapi generates (reference/api/) do not.
-import { getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 import { markdownHref } from '../lib/markdown';
 
 const { entry } = Astro.locals.starlightRoute;
-const fromDocs = !entry.id || Boolean(await getEntry('docs', entry.id)); // '' is the index of docs/
+const fromDocs = !entry.id || (await getCollection('docs')).some((e) => e.id === entry.id); // '' is the index of docs/
 ---
 
 <Default />
