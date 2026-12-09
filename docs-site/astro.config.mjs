@@ -38,6 +38,16 @@ export default defineConfig({
 				{ label: 'Démarrer', items: ['demarrer'] },
 				{ label: 'Comprendre', items: ['architecture', 'glossaire'] },
 				{
+					label: 'Exploiter',
+					items: [
+						'exploitation/configuration',
+						'exploitation/deploiement',
+						'exploitation/taches-planifiees',
+						'exploitation/base-de-donnees',
+						'exploitation/incidents',
+					],
+				},
+				{
 					label: 'Ailleurs',
 					items: [
 						{ label: "Centre d'aide utilisateur", link: HELP_URL, attrs: { target: '_blank' } },
