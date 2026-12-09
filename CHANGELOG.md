@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.0.0] — 2026-12-10
+
 ### Retiré
 - **Stockage Grist de l'annuaire** : l'annuaire est stocké dans PostgreSQL uniquement (serveur, jobs, Cloudflare).
   `DRUID_STORAGE` n'accepte plus que `postgres` (le serveur et les jobs refusent `grist` au démarrage), le validateur
