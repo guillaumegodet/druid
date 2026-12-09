@@ -36,7 +36,7 @@ export default defineConfig({
 			},
 			sidebar: [
 				{ label: 'Démarrer', items: ['demarrer'] },
-				{ label: 'Comprendre', items: ['architecture', 'glossaire'] },
+				{ label: 'Comprendre', items: ['architecture', 'modele-donnees', 'glossaire'] },
 				{
 					label: 'Exploiter',
 					items: [
@@ -47,6 +47,7 @@ export default defineConfig({
 						'exploitation/incidents',
 					],
 				},
+				{ label: 'Référence', items: ['reference/schema'] },
 				{
 					label: 'Ailleurs',
 					items: [

@@ -16,12 +16,14 @@ const ORDER = [
 	'index',
 	'demarrer',
 	'architecture',
+	'modele-donnees',
 	'glossaire',
 	'exploitation/configuration',
 	'exploitation/deploiement',
 	'exploitation/taches-planifiees',
 	'exploitation/base-de-donnees',
 	'exploitation/incidents',
+	'reference/schema',
 ];
 export const inReadingOrder = (entries: CollectionEntry<'docs'>[]) =>
 	[...entries].sort((a, b) => {
