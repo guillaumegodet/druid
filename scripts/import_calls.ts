@@ -30,7 +30,7 @@
  * with NODE_USE_ENV_PROXY=1 when the outgoing calls go through a proxy (HTTPS_PROXY).
  */
 import { readFileSync } from 'fs';
-import { closeDatabases, databaseFromEnv, storageKindFromEnv } from '../lib/directory/jobStorage';
+import { checkStorageEnv, closeDatabases, databaseFromEnv } from '../lib/directory/jobStorage';
 import { createCallsStore } from '../lib/calls/pg';
 import { parseTrmReport } from '../lib/calls/trm';
 import { fetchPortalTopics } from '../lib/calls/portal';
@@ -53,7 +53,7 @@ const TRANSLATE_ONLY = args.includes('--translate-only');
 const SUBSET = option('subset') || option('cluster');
 
 async function main() {
-  if (storageKindFromEnv(process.env) !== 'postgres') throw new Error('DRUID_STORAGE is not postgres: the calls for proposals need the PostgreSQL storage');
+  checkStorageEnv(process.env);
   if (!FILES.length && !REFRESH && !TRANSLATE_ONLY) throw new Error('--file=<TRM report> is required (one or more), or --refresh-titles / --translate-only');
   const db = databaseFromEnv(process.env);
   const store = createCallsStore(db);

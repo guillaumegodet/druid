@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  applyAxisCorrections,
-  buildAxisCorrectionIndex,
-  effectiveAxe,
-} from '../../components/dashboard/axesCorrections';
-import {
   CHART_META,
   datasetFeatures,
   missingFeatures,
@@ -261,30 +256,6 @@ describe('/embed state (f and p parameters)', () => {
     expect(parseEmbedParams(encodeEmbedParam({ n: 99, x: 1 }), 'top-revues')).toEqual({ n: 50 });
     expect(parseEmbedParams(encodeEmbedParam([1, 2]), 'top-revues')).toEqual({});
     expect(embedStateParams({}, {})).toEqual([]);
-  });
-});
-
-describe('strategic axes corrections', () => {
-  const index = buildAxisCorrectionIndex(
-    [
-      { id: 1, fields: { doi: '10.1/X', Titre: 'Ignored', Axe_Retenu: 'Energy|Health' } },
-      { id: 2, fields: { doi: '', Titre: 'Héllo, World!', Axe_Retenu: 'Digital' } },
-      { id: 3, fields: { doi: '10.1/empty', Titre: 'No axis', Axe_Retenu: ' ' } },
-    ],
-    'Axe_Retenu',
-  );
-
-  it('matches by DOI, then by normalized title', () => {
-    expect(effectiveAxe(index, pub({ doi: '10.1/x', chosenAxe: 'Materials' }))).toBe('Energy');
-    expect(effectiveAxe(index, pub({ title: 'hello world', chosenAxe: 'Materials' }))).toBe('Digital');
-    expect(effectiveAxe(index, pub({ doi: '10.1/empty', chosenAxe: 'Materials|Energy' }))).toBe('Materials');
-  });
-
-  it('rewrites chosenAxe so that registry charts see the corrections', () => {
-    const ds = dataset([pub({ doi: '10.1/x', chosenAxe: 'Materials' }), pub({ doi: '10.1/other', chosenAxe: 'Materials' })]);
-    const out = applyAxisCorrections(ds, index);
-    expect(out.publications.map((p) => p.chosenAxe)).toEqual(['Energy|Health', 'Materials']);
-    expect(applyAxisCorrections(ds, buildAxisCorrectionIndex([], 'Axe_Retenu'))).toBe(ds);
   });
 });
 

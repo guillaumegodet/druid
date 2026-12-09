@@ -123,7 +123,7 @@ function definitionProblem(def) {
 // ── Grist client ─────────────────────────────────────────────────────────────
 
 /**
- * Grist access of the store over the storage client of the directory API (GristClient of lib/directory/repository.ts:
+ * Grist access of the store over the storage client of the directory API (TableClient of lib/directory/ports.ts:
  * server.cjs and functions/_lib/storage.js, druid-internal docs/plan-migration-postgresql.md, lot 3). `key` identifies
  * the document (tables check cache).
  */

@@ -14,7 +14,7 @@
  */
 import { mkdirSync, readFileSync, statSync, writeFileSync } from 'fs';
 import { join } from 'path';
-import { closeDatabases, databaseFromEnv, storageKindFromEnv } from '../lib/directory/jobStorage';
+import { checkStorageEnv, closeDatabases, databaseFromEnv } from '../lib/directory/jobStorage';
 import { comparableValue, isReadableValue, planGraphActions } from '../lib/graph/identifierActions';
 import { MAX_REMOVALS_PER_PASS, loadGraphPlanInput, removalsSentBefore, replaceGraphState } from '../lib/graph/pg';
 import { compareGraphStates, parseGraphSnapshot, unappliedRemovals } from '../lib/graph/snapshot';
@@ -28,7 +28,7 @@ const OUT = arg('out') || 'scripts/.build/graph_snapshot';
 const uidType = (a: { uid: string; type: string }) => `${a.uid} (${a.type})`;
 
 async function main() {
-  if (storageKindFromEnv(process.env) !== 'postgres') throw new Error('DRUID_STORAGE is not postgres: the graph actions need the PostgreSQL directory');
+  checkStorageEnv(process.env);
   if (!FILE) throw new Error('--file=<export of scripts/graph/export_graph_identifiers.sh> is required');
   const takenAt = new Date(arg('taken-at') || statSync(FILE).mtime).toISOString();
   const snapshot = parseGraphSnapshot(readFileSync(FILE, 'utf8'));

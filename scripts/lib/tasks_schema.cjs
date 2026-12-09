@@ -334,7 +334,7 @@ function missingChoicePatches(columns, current) {
 
 /**
  * Creates the two tables when missing and completes the choices of their Choice columns (idempotent), through a
- * storage client (`tableIds`, `columns`, `updateColumns`, `addTables`: the GristClient of the API,
+ * storage client (`tableIds`, `columns`, `updateColumns`, `addTables`: the TableClient of lib/directory/ports.ts,
  * scripts/lib/storage.cjs). Returns the list of created tables.
  */
 async function ensureTasksTablesWith(client, log = () => {}) {

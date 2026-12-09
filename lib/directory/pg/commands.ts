@@ -34,8 +34,8 @@ import { OPENALEX_AUTHOR_SOURCE, linkTeamLabels, loadPersonParts, readRecordFiel
 import { HAL_ID_NUM_SECONDARY_COLUMN, secondaryHalIdNums } from '../../halIds';
 import { insertStructure, writeStructure } from './structures';
 import { commandTransaction } from './transaction';
-import type { CommandContext, DirectoryCommands } from '../commands';
-import type { DirectoryRepository, DirectoryScope } from '../repository';
+import type { CommandContext, DirectoryCommands } from '../ports';
+import type { DirectoryRepository, DirectoryScope } from '../ports';
 
 interface PgDirectoryCommandsOptions {
   db: Db;

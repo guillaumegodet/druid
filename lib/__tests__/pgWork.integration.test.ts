@@ -1,14 +1,14 @@
-// Contract of the work tables (druid-internal docs/plan-migration-postgresql.md, lot 6 e): the services of the
-// « À traiter » routes (scripts/lib/work_services.cjs) and the reports store (scripts/lib/reports_store.cjs), run on
-// their Grist ports (scripts/lib/work_grist.cjs, in-memory Grist) and on their PostgreSQL ports (lib/work/pg, the same
-// fixture imported), give the same answers and leave the same tasks, arbitrations, records, peer lists and reports.
-// Needs DATABASE_URL (druid_owner: the import empties tables); run by the « database » CI job and `npm run test:db`.
-// Rolled back: nothing is left in the database.
+// Scenario of the work tables (druid-internal docs/plan-migration-postgresql.md, lot 6 e): the services of the
+// « À traiter » routes (scripts/lib/work_services.cjs) and the reports store (scripts/lib/reports_store.cjs) run on their
+// PostgreSQL ports (lib/work/pg) over the imported fixture; each step's answer and the tasks, arbitrations, records,
+// peer lists and reports read back after it are snapshotted. Until lot 2 of docs/plan-retrait-grist.md the same steps
+// ran on Grist ports (in-memory Grist): the snapshots hold the answers both gave. Needs DATABASE_URL (druid_owner: the
+// import empties tables); run by the « database » CI job and `npm run test:db`. Rolled back: nothing is left.
 import { createRequire } from 'node:module';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { sql } from 'kysely';
 import { createDb } from '../db/client';
-import { createGristDirectoryRepository, type DirectoryRepository } from '../directory/repository';
+import type { DirectoryRepository } from '../directory/ports';
 import { createPgDirectoryRepository } from '../directory/pg/repository';
 import { createPgWorkPorts } from '../work/pg/workPorts';
 import { transformDirectory } from '../migration/gristToPg';
@@ -16,11 +16,10 @@ import { transformWork } from '../migration/gristToPgWork';
 import { loadDirectory, loadWork } from '../migration/loadPg';
 import { gristDirectoryFixture, row } from './fixtures/gristDirectory';
 import { gristWorkFixture } from './fixtures/gristWork';
-import { memoryGrist } from './fixtures/memoryGrist';
+import { digest } from './fixtures/digest';
 
 const require = createRequire(import.meta.url);
 const { createTasksService, createConflictsService } = require('../../scripts/lib/work_services.cjs');
-const { gristWorkPorts } = require('../../scripts/lib/work_grist.cjs');
 const { createReportsStore, routeReports } = require('../../scripts/lib/reports_store.cjs');
 
 const url = process.env.DATABASE_URL;
@@ -29,15 +28,6 @@ afterAll(async () => { await db?.destroy(); });
 vi.setConfig({ testTimeout: 60000 });
 class Rollback extends Error {}
 
-/** Paths where two JSON values differ, to read a failed contract. */
-const differences = (a: unknown, b: unknown, path = ''): string[] => {
-  if (JSON.stringify(a) === JSON.stringify(b)) return [];
-  if (a && b && typeof a === 'object' && typeof b === 'object') {
-    const keys = [...new Set([...Object.keys(a as object), ...Object.keys(b as object)])];
-    return keys.flatMap((k) => differences((a as any)[k], (b as any)[k], `${path}${Array.isArray(a) ? `[${k}]` : `.${k}`}`));
-  }
-  return [`${path}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`];
-};
 /**
  * The representations that differ by nature are brought to the same form: an empty cell ('' / null / absent) and the
  * key order of a JSON value (PostgreSQL jsonb orders the keys).
@@ -218,8 +208,8 @@ const STEPS: [string, Step][] = [
   }],
 ];
 
-describe.skipIf(!url)('Work tables contract: Grist = PostgreSQL', () => {
-  it('the same services leave the same tasks, arbitrations, records, peer lists and reports', async () => {
+describe.skipIf(!url)('Work tables scenario', () => {
+  it('the services leave the expected tasks, arbitrations, records, peer lists and reports', async () => {
     const dir = gristDirectoryFixture();
     const work = WORK();
     const tables = {
@@ -227,7 +217,6 @@ describe.skipIf(!url)('Work tables contract: Grist = PostgreSQL', () => {
       Taches: work.Taches!, Taches_evenements: work.Taches_evenements!, Rapports: work.Rapports!, Rapports_partages: work.Rapports_partages!,
       Rapports_generations: work.Rapports_generations!, BenchmarkPeerGroups: work.BenchmarkPeerGroups!, ...work.arbitrations,
     };
-    const gristClient = memoryGrist(tables);
     const store = (ports: any, repo: DirectoryRepository): Store => {
       const now = clock();
       return {
@@ -235,7 +224,6 @@ describe.skipIf(!url)('Work tables contract: Grist = PostgreSQL', () => {
         peerGroups: ports.peerGroups, reports: createReportsStore(ports.reports, { now }), repo,
       };
     };
-    const grist = store(gristWorkPorts(gristClient, { key: 'contract', now: clock() }), createGristDirectoryRepository({ grist: gristClient }));
     const read = async (s: Store) => {
       const tasks = await s.tasks.list();
       const events: Record<number, unknown> = {};
@@ -256,7 +244,7 @@ describe.skipIf(!url)('Work tables contract: Grist = PostgreSQL', () => {
       });
     };
     const directory = transformDirectory(dir);
-    const results: { step: string; grist: unknown; pg: unknown; differences: string[] }[] = [];
+    const results: { step: string; result: unknown; state: unknown }[] = [];
     await expect(db!.transaction().execute(async (trx) => {
       await sql`SELECT pg_advisory_xact_lock(726104)`.execute(trx);
       await loadDirectory(trx, directory.rows, directory.report);
@@ -266,16 +254,16 @@ describe.skipIf(!url)('Work tables contract: Grist = PostgreSQL', () => {
       const pg = store(createPgWorkPorts({ db: trx, actor: 'contract', now: clock() }), createPgDirectoryRepository({ db: trx }));
       // The work tables of this test import without any issue (the other tables of the shared fixture have theirs).
       const ours = (t: string) => /^(Taches|Rapports|BenchmarkPeerGroups|Arbitrage_)/.test(t);
-      results.push({ step: 'import', grist: imported.issues.filter((i) => ours(i.table)), pg: [], differences: differences(await read(grist), await read(pg)) });
+      results.push({ step: 'import', result: imported.issues.filter((i) => ours(i.table)), state: await read(pg) });
       for (const [name, step] of STEPS) {
-        const run = (s: Store) => step(s).catch((e: any) => `${e.status ?? ''} ${e.message}`);
-        const [g, p] = [normalized(await run(grist)), normalized(await run(pg))];
-        results.push({ step: name, grist: g, pg: p, differences: differences(await read(grist), await read(pg)) });
+        const result = normalized(await step(pg).catch((e: any) => `${e.status ?? ''} ${e.message}`));
+        results.push({ step: name, result, state: await read(pg) });
       }
       throw new Rollback();
     })).rejects.toBeInstanceOf(Rollback);
 
-    if (process.env.CONTRACT_DEBUG) for (const r of results) console.log(JSON.stringify({ step: r.step, result: differences(r.grist, r.pg), differences: r.differences }));
-    for (const r of results) expect({ step: r.step, result: r.pg, differences: r.differences }).toEqual({ step: r.step, result: r.grist, differences: [] });
+    if (process.env.SCENARIO_DEBUG) for (const r of results) console.log(JSON.stringify(r));
+    expect(results.map((r) => ({ step: r.step, result: r.result, state: digest(r.state) }))).toMatchSnapshot();
+    expect(results.at(-1)!.state).toMatchSnapshot('work tables after the scenario');
   });
 });

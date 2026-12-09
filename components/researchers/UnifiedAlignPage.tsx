@@ -379,7 +379,7 @@ interface UnifiedAlignPageProps {
   /** « Identité mêlée »: ticket in the source's review table (neither validated nor rejected). */
   onMixedCandidate?: (src: UnifiedAlignSource, row: RowRef, candidate: Candidate, candidateCount?: number) => Promise<boolean>;
   /** The « Structures » tab (identifiers of the labs and teams, druid-internal docs/plan-druid-saas.md, lot 4) may
-   * write: PostgreSQL storage and a user allowed to write. Absent = tab hidden (Grist storage). */
+   * write: a user allowed to write. Absent = tab hidden (instance without the structure identifiers). */
   structuresWritable?: boolean | null;
 }
 

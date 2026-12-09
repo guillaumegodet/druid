@@ -19,7 +19,8 @@
  */
 import { mkdirSync, writeFileSync } from 'fs';
 import { join } from 'path';
-import { closeDatabases, databaseFromEnv, gristClientFromEnv, storageKindFromEnv } from '../lib/directory/jobStorage';
+import { checkStorageEnv, closeDatabases, databaseFromEnv } from '../lib/directory/jobStorage';
+import { gristClientFromEnv } from '../lib/gristCopy/client';
 import { createPgTableClient } from '../lib/directory/pg/tableClient';
 import { COPIED_TABLES, copyActions, copyTargetFromEnv, massRemoval, planTableCopy, type TableCopyPlan } from '../lib/directory/pg/gristCopy';
 
@@ -51,7 +52,7 @@ const summaryOf = (p: TableCopyPlan, skipped: boolean) => ({
 });
 
 async function main() {
-  if (storageKindFromEnv(process.env) !== 'postgres') throw new Error('DRUID_STORAGE is not postgres: the directory is in the Grist document, nothing to copy');
+  checkStorageEnv(process.env);
   const db = databaseFromEnv(process.env);
   const source = createPgTableClient({ db, actor: 'job:pg_to_grist' });
   if (!TARGET.docId || !TARGET.apiKey) throw new Error('GRIST_COPY_DOC_ID / GRIST_COPY_API_KEY not configured');

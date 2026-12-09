@@ -1,8 +1,5 @@
 const express = require('express');
 
-// Grist API key: server variable GRIST_API_KEY (no VITE_ prefix, which would send it to the browser bundle), read only
-// with DRUID_STORAGE=grist (druid-internal docs/plan-retrait-grist.md, lot 1). Deprecated fallback on the old name.
-const GRIST_API_KEY = process.env.GRIST_API_KEY || process.env.VITE_GRIST_API_KEY || '';
 // Directory storage shared by /api/v1 and the routes below (server/apiV1.ts createServerStorage, druid-internal
 // docs/plan-migration-postgresql.md, lot 3 c): set where /api/v1 is mounted. No route calls the Grist API itself.
 let serverStorage = null;
@@ -12,18 +9,9 @@ const storage = () => {
 };
 /** Tests only (scripts/tests/server-without-grist.cjs): the storage the routes use, without server-api.cjs. */
 const useServerStorage = (s) => { serverStorage = s; };
-const gristClient = () => storage().grist;
-// Tables of the directory read by the routes below (records of a key, labs, structures): the Grist document, or with
-// DRUID_STORAGE=postgres the migrated tables seen as that document (lot 6 f). The tables that are not migrated
-// (publications) stay read through gristClient(); the news items go through storage().publications (lot 14 a).
+// Tables of the directory read by the routes below (records of a key, labs, structures): the PostgreSQL tables seen as
+// the former Grist document (lib/directory/pg/tableClient.ts, lot 6 f); the news items go through storage().publications.
 const tables = () => storage().tables;
-// Same default as storageKindFromEnv (lib/directory/jobStorage.ts): PostgreSQL.
-const STORAGE_KIND = String(process.env.DRUID_STORAGE || 'postgres').trim().toLowerCase();
-if (STORAGE_KIND === 'grist' && !GRIST_API_KEY) {
-  console.error('[Druid] GRIST_API_KEY missing: set it in docker/druid/.env (no hard-coded fallback).');
-} else if (STORAGE_KIND === 'grist' && !process.env.GRIST_API_KEY) {
-  console.warn('[Druid] VITE_GRIST_API_KEY is deprecated: rename the variable to GRIST_API_KEY in .env and druid.yaml.');
-}
 const session = require('express-session');
 const http = require('http');
 const path = require('path');
@@ -122,21 +110,21 @@ const CAPABILITIES = {
   // Internal/external status + manual validation: enabled by default here (Nantes); an instance
   // that only manages its internal staff disables it with HIDE_STATUS_VALIDATION=true (see lib/auth.ts).
   HAS_STATUS_VALIDATION: process.env.HIDE_STATUS_VALIDATION !== 'true',
-  // « À traiter › Tâches » (docs/archive/plan-chantiers-taches.md): /api/tasks routes of this server,
-  // backed by Grist with the server key — absent on Cloudflare Functions (functions/api/me.js).
-  HAS_TASKS: STORAGE_KIND === 'postgres' || !!GRIST_API_KEY,
+  // « À traiter › Tâches » (docs/archive/plan-chantiers-taches.md): /api/tasks routes of this server — absent on
+  // Cloudflare Functions (functions/api/me.js).
+  HAS_TASKS: true,
   // « Calls for proposals » (docs/plan-funding-calls.md): PostgreSQL tables of the calls, their matches and the
-  // collectors — absent on Grist storage and on Cloudflare Functions.
-  HAS_CALLS: STORAGE_KIND === 'postgres',
+  // collectors — absent on Cloudflare Functions.
+  HAS_CALLS: true,
   // « My project » assistant of the calls (lot 7): the passages of the open calls compared with a project (embedding
   // service, scripts/embed_calls.ts), the answer written by ILAAS.
-  HAS_CALLS_CHAT: STORAGE_KIND === 'postgres' && !!process.env.ILAAS_API_KEY && !!process.env.EMBEDDING_API_URL && !!process.env.EMBEDDING_API_MODEL,
+  HAS_CALLS_CHAT: !!process.env.ILAAS_API_KEY && !!process.env.EMBEDDING_API_URL && !!process.env.EMBEDDING_API_MODEL,
   // Identifiers of the structures and their alignment (druid-internal docs/plan-druid-saas.md, lot 4): PostgreSQL tables.
-  HAS_STRUCTURE_IDS: STORAGE_KIND === 'postgres',
+  HAS_STRUCTURE_IDS: true,
   // Order of the sources of the fields merged by source (Administration › Record sources): PostgreSQL storage.
-  HAS_FIELD_SOURCES: STORAGE_KIND === 'postgres',
+  HAS_FIELD_SOURCES: true,
   // Deletion of a record, restorable from the merge log (POST /api/v1/people/<id>/deletion): PostgreSQL storage.
-  HAS_RECORD_DELETE: STORAGE_KIND === 'postgres',
+  HAS_RECORD_DELETE: true,
   // Public read-only instance: Cloudflare only (functions/api/me.js, READ_ONLY=true) — the write
   // routes of this server are not guarded by it.
   READ_ONLY: false,
@@ -149,10 +137,11 @@ const CAPABILITIES = {
 const INSTANCE_INFO = {
   slug: process.env.DRUID_INSTANCE || 'nantes',
   label: process.env.INSTANCE_LABEL || 'Nantes Université',
-  // No « open in Grist » link once the directory lives in PostgreSQL (the document is then an archive).
-  gristDocId: STORAGE_KIND === 'postgres' ? '' : process.env.VITE_GRIST_DOC_ID || '',
+  // No « open in Grist » link: the directory lives in PostgreSQL (fields removed from the front in lot 4 of
+  // druid-internal docs/plan-retrait-grist.md).
+  gristDocId: '',
   gristPublicBaseUrl: null,
-  storage: STORAGE_KIND,
+  storage: 'postgres',
   gristUiUrl: (process.env.VITE_GRIST_UI_URL || 'https://grist.numerique.gouv.fr').replace(/\/+$/, ''),
 };
 
@@ -1519,7 +1508,6 @@ app.get('/api/news/:slug', async (req, res) => {
 const ILAAS_API_KEY = process.env.ILAAS_API_KEY || '';
 const ILAAS_API_BASE = (process.env.ILAAS_API_BASE || 'https://llm.ilaas.fr/v1').replace(/\/$/, '');
 const ILAAS_MODEL = process.env.ILAAS_MODEL || 'mistral-small-4-119b';
-const GRIST_API_BASE = 'https://grist.numerique.gouv.fr/api';
 
 // ── « Aide Druid » assistant (docs/archive/plan-documentation-utilisateur.md, lot 8) ─────────────────
 // Retrieval over the help centre pages (scripts/lib/help_search.cjs, BM25 by section), then ILAAS
@@ -1758,7 +1746,7 @@ app.post('/api/newsletter/generate', async (req, res) => {
   const chars = Math.min(1000, Math.max(300, parseInt(body.chars, 10) || 300));
 
   try {
-    // News items: PostgreSQL table newsletter_item or Grist table Newsletter (publications store, lot 14 a).
+    // News items: PostgreSQL table newsletter_item (publications store, lot 14 a).
     const publications = storage().publications;
     const actor = req.session.user?.preferred_username || 'druid';
     // 1. Briefs already in the table (any status) → a work_id is never regenerated.
@@ -1785,7 +1773,8 @@ app.post('/api/newsletter/generate', async (req, res) => {
       ? null
       : [cfg.acronym.toUpperCase()];
     // An unreadable Annuaire leaves the briefs without researcher, as before.
-    const annuaireRows = await grist.records('Annuaire').catch(() => null);
+    // (Read through `grist` from lot 14 a on, a variable that no longer existed: the generation failed with a 500.)
+    const annuaireRows = await tables().records('Annuaire').catch(() => null);
     const byName = new Map();
     if (annuaireRows) {
       for (const r of annuaireRows) {
@@ -2273,17 +2262,14 @@ app.use('/api/etl/structures', etlStructures);
 
 // ── Work tables: tasks, import arbitrations, peer lists, reports ───────────
 // druid-internal docs/plan-migration-postgresql.md, lot 6 e: the « À traiter » routes go through the services of
-// scripts/lib/work_services.cjs, the peer lists and the reports through storage ports (Grist: work_grist.cjs;
-// PostgreSQL: lib/work/pg in server-api.cjs). Ports per request: the PostgreSQL writes are audited under the user.
+// scripts/lib/work_services.cjs, the peer lists and the reports through storage ports (lib/work/pg in server-api.cjs).
+// Ports per request: the PostgreSQL writes are audited under the user.
 const workServices = require('./scripts/lib/work_services.cjs');
-const { gristWorkPorts } = require('./scripts/lib/work_grist.cjs');
 const tasksSchema = require('./scripts/lib/tasks_schema.cjs');
 const importConflicts = require('./scripts/lib/import_conflicts.cjs');
 const taskAuthor = (req) => req.session.user.preferred_username || req.session.user.email || req.session.user.name || 'druid';
-/** Ports of the request: PostgreSQL (writes audited under the user) or the Grist document. */
-const workPorts = (req) => (storage().workPorts
-  ? storage().workPorts(taskAuthor(req))
-  : gristWorkPorts(gristClient(), { key: `${GRIST_API_BASE}/${process.env.VITE_GRIST_DOC_ID}`, log: console.log }));
+/** Ports of the request: PostgreSQL, writes audited under the user. */
+const workPorts = (req) => storage().workPorts(taskAuthor(req));
 /** Task routes: the service of the request's ports; errors answered with their status (input → 400, storage → 502). */
 const withTasks = (handler) => async (req, res) => {
   try {
@@ -2374,7 +2360,7 @@ app.delete('/api/benchmark/peer-groups/:id', async (req, res) => {
 });
 
 // ── « Mes rapports » (docs/plan-mes-rapports.md, lot 2) ──────────────────────
-// Reports, shares and generation history in the report tables (work ports: PostgreSQL, or the Grist doc). Routing,
+// Reports, shares and generation history in the report tables (work ports, PostgreSQL). Routing,
 // access control and validation live in scripts/lib/reports_store.cjs, shared with the
 // Cloudflare Pages Function functions/api/reports/[[path]].js. Every authenticated user may
 // create reports (decision R9); the rights on the data themselves stay those of each reader.
@@ -3155,7 +3141,7 @@ app.get('/api/graph-actions-status', requireEstablishmentScope, async (req, res)
 });
 
 // Identifier actions received from SoVisu+ (consumer and nightly reconciliation, druid-internal
-// docs/plan-retour-identifiants-sovisuplus.md lot 6): `available: false` on Grist or before any message.
+// docs/plan-retour-identifiants-sovisuplus.md lot 6): `available: false` before any message.
 app.get('/api/graph-inbound-status', requireEstablishmentScope, async (req, res) => {
   const overview = serverStorage?.inboundOverview || null;
   if (!overview) return res.json({ available: false });
@@ -3215,13 +3201,9 @@ app.get('/api/structures-hierarchy.html', (req, res) => {
 let apiV1Handler = null;
 try {
   const apiV1 = require('./server-api.cjs');
+  // Directory and work tables in PostgreSQL (druid-internal docs/plan-migration-postgresql.md, lot 6 f).
+  apiV1.checkStorageEnv(process.env);
   serverStorage = apiV1.createServerStorage({
-    gristApiBase: GRIST_API_BASE,
-    gristDocId: process.env.VITE_GRIST_DOC_ID || '',
-    gristApiKey: GRIST_API_KEY,
-    gristExtraDocIds: String(process.env.GRIST_EXTRA_DOC_IDS || '').split(',').map((s) => s.trim()).filter(Boolean),
-    // Directory and work tables in PostgreSQL (druid-internal docs/plan-migration-postgresql.md, lot 6 f).
-    storage: apiV1.storageKindFromEnv(process.env),
     databaseUrl: process.env.DRUID_DATABASE_URL || '',
     // Identifier removals sent to the CRISalid graph (lot 11 d): `on` makes the people.csv export send them first.
     graphActions: apiV1.graphActionsModeFromEnv(process.env),
@@ -3864,7 +3846,6 @@ app.get('/api/align/:source/progress', requireEstablishmentScope, (req, res) => 
 // docs/plan-druid-saas.md, lot 4 e.
 const STRUCTURES_ALIGN_PROGRESS_PATH = 'structures_align_progress.json';
 app.get('/api/structures-align/trigger', requireEstablishmentScope, (req, res) => {
-  if (process.env.DRUID_STORAGE !== 'postgres') return res.status(400).json({ error: 'Structure alignment needs the PostgreSQL storage' });
   const mode = req.query.mode === 'verify' ? 'verify' : 'search';
   const types = String(req.query.types || '').split(',').map((t) => t.trim()).filter((t) => /^[a-z_]+$/.test(t)).join(',');
   const only = String(req.query.only || '').split(',').map((t) => t.trim()).filter((t) => /^[A-Za-z0-9_.-]{1,64}$/.test(t)).join(',');

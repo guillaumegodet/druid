@@ -3,7 +3,7 @@ import { TRANSACTION_ATTEMPTS, isRetryableTransactionError, transactionWithRetry
 import { commandTransaction } from '../directory/pg/transaction';
 import { computeLdapCandidatesDiffFrom, ldapCandidatePatches } from '../directory/ldap';
 import { fuzzyDateEncoderFor } from '../directory/annuaireWrite';
-import type { WriteAudit } from '../directory/commands';
+import type { WriteAudit } from '../directory/ports';
 
 /** Database stub: each `execute` runs `fn` with a fake transaction, failing first with the given errors. */
 const stubDb = (failures: unknown[]) => {

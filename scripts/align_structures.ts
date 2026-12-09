@@ -10,7 +10,7 @@
  * cron. Outgoing calls go through the proxy of the instance when NODE_USE_ENV_PROXY=1 and HTTPS_PROXY are set.
  */
 import fs from 'node:fs';
-import { closeDatabases, databaseFromEnv, storageKindFromEnv } from '../lib/directory/jobStorage';
+import { checkStorageEnv, closeDatabases, databaseFromEnv } from '../lib/directory/jobStorage';
 import { ALIGNED_STRUCTURE_ID_TYPES, isStructureIdType, type StructureIdType } from '../lib/structures/identifiers';
 import { runStructureAlignment } from '../lib/structures/alignRun';
 import { createRegistryClient } from '../lib/structures/registryClient';
@@ -34,7 +34,7 @@ const writeProgress = (p: Record<string, unknown>) => {
 };
 
 async function main() {
-  if (storageKindFromEnv(process.env) !== 'postgres') throw new Error('DRUID_STORAGE is not postgres: the structure alignment needs the PostgreSQL storage');
+  checkStorageEnv(process.env);
   const db = databaseFromEnv(process.env);
   const registry = createRegistryClient({
     openalexApiKey: process.env.OPENALEX_API_KEY || null, openalexMailto: process.env.OPENALEX_MAILTO || process.env.OPENALEX_EMAIL || null,

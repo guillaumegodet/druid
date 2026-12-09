@@ -1,30 +1,18 @@
-// Datasets of every structure a report reads (reportSlugs), through the dashboard cache, with
-// the Grist corrections of the strategic axes applied (docs/plan-mes-rapports.md § 9.4: a report
-// shows what the Axes tab shows). A structure without data — or not readable by the viewer —
-// maps to null; its blocks say so instead of failing the whole report.
+// Datasets of every structure a report reads (reportSlugs), through the dashboard cache. A structure without data — or
+// not readable by the viewer — maps to null; its blocks say so instead of failing the whole report. (The Grist
+// corrections of the strategic axes applied here were removed with them, druid-internal docs/plan-retrait-grist.md D2.)
 
 import { useEffect, useMemo, useState } from 'react';
-import { applyAxisCorrections, AXES_GRIST, fetchAxisCorrections } from '../axesCorrections';
 import type { DashboardDataset } from '../types';
 import { loadDashboardDataset } from '../useDashboardData';
 import type { DatasetsBySlug } from './resolveReport';
 
-const corrected = new Map<string, DashboardDataset | null>();
+const loaded = new Map<string, DashboardDataset | null>();
 
 async function loadForReport(slug: string): Promise<DashboardDataset | null> {
-  if (corrected.has(slug)) return corrected.get(slug) ?? null;
-  const base = await loadDashboardDataset(slug);
-  let out = base;
-  if (base && AXES_GRIST[slug]) {
-    try {
-      const index = await fetchAxisCorrections(slug);
-      if (index) out = applyAxisCorrections(base, index);
-    } catch (e) {
-      // Same fallback as the Axes tab: the ETL classification.
-      console.warn(`Report: axis corrections of « ${slug} » unavailable`, e);
-    }
-  }
-  if (out) corrected.set(slug, out);
+  if (loaded.has(slug)) return loaded.get(slug) ?? null;
+  const out = await loadDashboardDataset(slug);
+  if (out) loaded.set(slug, out);
   return out;
 }
 

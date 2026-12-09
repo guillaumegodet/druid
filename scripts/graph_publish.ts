@@ -13,7 +13,7 @@
  * DRUID_GRAPH_ACCEPTED_TYPES]):
  *   node scripts/.build/graph_publish.cjs [--force] [--limit=<n>]
  */
-import { closeDatabases, databaseFromEnv, storageKindFromEnv } from '../lib/directory/jobStorage';
+import { checkStorageEnv, closeDatabases, databaseFromEnv } from '../lib/directory/jobStorage';
 import { connectGraphBus } from '../lib/graph/bus';
 import { GraphPlanRefused, MAX_REMOVALS_PER_PASS } from '../lib/graph/pg';
 import { acceptedTypesFromEnv, graphActionsModeFromEnv, runGraphPass } from '../lib/graph/publisher';
@@ -25,7 +25,7 @@ const LIMIT = Number((args.find((a) => a.startsWith('--limit=')) || '').slice(8)
 async function main() {
   const mode = graphActionsModeFromEnv(process.env);
   if (mode === 'off') { console.log('[graph_publish] DRUID_GRAPH_ACTIONS=off: nothing to do'); return; }
-  if (storageKindFromEnv(process.env) !== 'postgres') throw new Error('DRUID_STORAGE is not postgres: the graph actions need the PostgreSQL directory');
+  checkStorageEnv(process.env);
   const url = process.env.DRUID_AMQP_URL || '';
   if (mode === 'on' && !url) throw new Error('DRUID_AMQP_URL is not set');
   const exchange = process.env.DRUID_GRAPH_EXCHANGE || 'graph';

@@ -8,14 +8,14 @@
 //    instance (pages.dev, branch previews, custom domain); Pages variables still override the
 //    registry field by field when present and non-empty (transition of lot 5):
 //      DRUID_INSTANCE, INSTANCE_LABEL, READ_ONLY, SHOW_STATUS_VALIDATION, ADMIN_EMAILS,
-//      OPENALEX_MAILTO, DRUID_STORAGE;
+//      OPENALEX_MAILTO;
 //  - mode "multi" (one deployment for several instances, DRUID_DEPLOYMENT or DRUID_INSTANCES): the instance is the one
 //    declaring the request host in its `domains`; an unknown host gets no instance (404). No
 //    variable overrides an instance, and secrets are only read per instance (see secretOf).
 // Without registry nor variable, the defaults are the historical ones (Centrale).
 //
-// Storage: PostgreSQL only since lot 12 a of druid-internal docs/plan-migration-postgresql.md (2026-11-25). An instance
-// still declaring `storage: grist` resolves, and its directory routes answer 500 (functions/_lib/storage.js).
+// Storage: PostgreSQL only (lot 12 a of druid-internal docs/plan-migration-postgresql.md on Cloudflare; the Grist storage
+// was removed everywhere in lot 2 of druid-internal docs/plan-retrait-grist.md). DRUID_STORAGE is no longer read.
 //
 // No route: this module exports no onRequest handler, so Pages does not serve it.
 import registry from '../_generated/registry.js';
@@ -28,7 +28,6 @@ export const INSTANCE_SECRETS = ['ILAAS_API_KEY', 'OPENALEX_API_KEY'];
 // Hyperdrive binding of an instance on PostgreSQL (storage "postgres"): HYPERDRIVE, or HYPERDRIVE__<SLUG> on a shared
 // deployment — resolved like a secret (secretOf), never borrowed from another instance.
 export const HYPERDRIVE_BINDING = 'HYPERDRIVE';
-export const STORAGE_KINDS = ['grist', 'postgres'];
 
 const isSet = (v) => v !== undefined && v !== null && String(v).trim() !== '';
 const isTrue = (v) => String(v || '').trim().toLowerCase() === 'true';
@@ -47,16 +46,14 @@ export const resolveInstance = (env = {}, reg = null, { shared = false } = {}) =
   const e = shared ? {} : env;
   const slug = (isSet(e.DRUID_INSTANCE) ? String(e.DRUID_INSTANCE).trim() : reg?.slug) || DEFAULT_SLUG;
   const envBool = (name, fallback) => (isSet(e[name]) ? isTrue(e[name]) : fallback);
-  const storageRaw = String(isSet(e.DRUID_STORAGE) ? e.DRUID_STORAGE : (reg?.storage || 'postgres')).trim().toLowerCase();
-  const storage = STORAGE_KINDS.includes(storageRaw) ? storageRaw : 'postgres';
   return {
     slug,
     label: String([e.INSTANCE_LABEL, reg?.label].find(isSet) || 'Centrale Nantes'),
     readOnly: envBool('READ_ONLY', !!reg?.readOnly),
     statusValidation: envBool('SHOW_STATUS_VALIDATION', !!reg?.capabilities?.HAS_STATUS_VALIDATION),
-    storage,
+    storage: 'postgres',
     // Schema of the shared database of a multi-tenant deployment (instance.json `postgres.schema`), null otherwise.
-    postgres: { schema: storage === 'postgres' && reg?.postgres?.schema ? String(reg.postgres.schema) : null },
+    postgres: { schema: reg?.postgres?.schema ? String(reg.postgres.schema) : null },
     // Without registry, news and newsletter keep their historical rule: Centrale only.
     features: {
       news: reg ? !!reg.features?.news : slug === DEFAULT_SLUG,

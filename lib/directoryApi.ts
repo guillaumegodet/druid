@@ -3,7 +3,7 @@
 // Druid model and keeps only what the user's rights allow: the browser no longer reads the raw rows.
 import { t } from '@lingui/core/macro';
 import type { FieldProvenance, FieldSourceDetail, IdentifierSourceDetail, Researcher, Structure } from '../types';
-import type { SourceOrderEffectView, SourceOrders } from './directory/commands';
+import type { SourceOrderEffectView, SourceOrders } from './directory/ports';
 import type { ValidationInfo } from './validation';
 import type { AnnuaireColumnMeta } from './directory/annuaireWrite';
 import type { InstitutionInput } from './directory/institutionWrite';
@@ -13,7 +13,6 @@ import type { AlignCandidate, AlignMode, IdrefCandidate, ReviewDecision, Unified
 import type { AbesExportMark, Institution, MergeLogEntry } from './directory/gristMapping';
 import type { NewsletterItem } from './publications/newsletter';
 import type { NewsletterEditableField } from './publications/store';
-import type { AxisCorrectionRow } from './publications/axes';
 import type { AxisReview, AxisReviewInput } from './publications/axisReviews';
 import type { SiteImportPlan, SiteImportResult, SiteImportSelection } from './directory/siteImport';
 import type { PeopleImportInput, PeopleImportPlan, PeopleImportResult, PeopleImportSelection } from './directory/peopleImport';
@@ -64,8 +63,6 @@ export const DirectoryApi = {
   merges: (limit: number): Promise<MergeLogEntry[]> => fetchItems<MergeLogEntry>(`merges?limit=${limit}`),
   newsletter: (slug: string): Promise<NewsletterItem[]> =>
     fetchItems<NewsletterItem>(`newsletter?slug=${encodeURIComponent(slug)}`),
-  axisCorrections: (slug: string): Promise<AxisCorrectionRow[]> =>
-    fetchItems<AxisCorrectionRow>(`axis-corrections/${encodeURIComponent(slug)}`),
   /** Axis reviews of a structure (docs/plan-axes-embeddings.md lot 2); null on an instance without PostgreSQL (404). */
   axisReviews: async (slug: string): Promise<AxisReview[] | null> => {
     const resource = 'axis-reviews';
@@ -150,8 +147,6 @@ export const DirectoryApi = {
   }) => send<{ rejected: number; tableCreated: boolean }>('POST', 'alignments/reject', rejection),
   updateNewsletterItem: (id: number, fields: Partial<Record<NewsletterEditableField, string>>) =>
     send<{ ok: true }>('PATCH', `newsletter/${id}`, { fields }),
-  updateAxisCorrection: (slug: string, rowId: number, axe: string) =>
-    send<{ ok: true }>('PATCH', `axis-corrections/${encodeURIComponent(slug)}/${rowId}`, { axe }),
   /** Records the review of the current user on a publication (one per publication and structure). */
   saveAxisReview: async (slug: string, input: AxisReviewInput): Promise<AxisReview> =>
     (await send<{ item: AxisReview }>('PUT', `axis-reviews/${encodeURIComponent(slug)}`, input)).item,

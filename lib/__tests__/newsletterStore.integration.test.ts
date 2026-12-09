@@ -1,13 +1,12 @@
 // News items of the newsletter in PostgreSQL (lib/publications/pg.ts, lot 14 a of druid-internal
-// docs/plan-migration-postgresql.md), against a migrated database as the application role: same answers as the Grist
-// store (most recent publication first, ISO dates), writes signed in the audit log, axis corrections delegated.
+// docs/plan-migration-postgresql.md), against a migrated database as the application role: most recent publication first,
+// ISO dates, writes signed in the audit log.
 // Needs DATABASE_URL_APP: run by the « database » CI job and `npm run test:db`. Rolled back.
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { sql, Transaction } from 'kysely';
 import { createDb, type DB } from '../db/client';
 import { createPgPublicationsStore } from '../publications/pg';
 import type { NewsletterNewItem } from '../publications/newsletter';
-import type { PublicationsStore } from '../publications/store';
 
 const url = process.env.DATABASE_URL_APP;
 const db = url ? createDb({ connectionString: url, max: 1 }) : null;
@@ -24,16 +23,6 @@ const inRollback = async (fn: (trx: Transaction<DB>) => Promise<void>) => {
   })).rejects.toBeInstanceOf(Rollback);
 };
 
-const grist: PublicationsStore = {
-  newsletter: async () => [], newsletterSlugOf: async () => null, updateNewsletterItem: async () => {},
-  newsletterWorkIds: async () => new Set(), addNewsletterItem: async () => null,
-  axisCorrections: async (slug) => (slug === 'ec-nantes' ? [{ gristId: 7, doi: '10.1/x', title: 'T', axe: 'énergies' }] : null),
-  updateAxisCorrection: async () => ({ table: 'Publications_centrale_axes_strategiques2' }),
-  axisReviewsSupported: false,
-  axisReviews: async () => [],
-  saveAxisReview: async () => { throw new Error('unsupported'); },
-  deleteAxisReview: async () => false,
-};
 const item = (workId: string, over: Partial<NewsletterNewItem> = {}): NewsletterNewItem => ({
   work_id: workId, slug: 'zz-ls2n', numero: '2026-10', titre: `Titre ${workId}`, doi: '', date_publication: '2026-09-01',
   journal: '', auteurs: '', labs: '', accroche: '', resume: 'Résumé', resume_genere: '', statut: 'genere',
@@ -44,7 +33,7 @@ const item = (workId: string, over: Partial<NewsletterNewItem> = {}): Newsletter
 describe.skipIf(!url)('newsletter store (PostgreSQL)', () => {
   it('adds, lists most recent first, finds the structure of an item and the works already generated', async () => {
     await inRollback(async (trx) => {
-      const store = createPgPublicationsStore({ db: trx, grist });
+      const store = createPgPublicationsStore({ db: trx });
       const a = await store.addNewsletterItem(item('W1'), 'test:ada');
       const b = await store.addNewsletterItem(item('W2', { date_publication: '2026-09-20' }), 'test:ada');
       await store.addNewsletterItem(item('W1', { slug: 'zz-lppl' }));
@@ -61,7 +50,7 @@ describe.skipIf(!url)('newsletter store (PostgreSQL)', () => {
 
   it('updates the editorial fields under the actor, the validation date as a timestamp', async () => {
     await inRollback(async (trx) => {
-      const store = createPgPublicationsStore({ db: trx, grist });
+      const store = createPgPublicationsStore({ db: trx });
       const id = (await store.addNewsletterItem(item('W1'), 'test:ada'))!;
       await store.updateNewsletterItem(id, { statut: 'valide', valide_le: '2026-10-12T09:30:00.000Z', valide_par: 'bob-b', accroche: 'Accroche' }, 'test:bob');
       const [it1] = await store.newsletter('zz-ls2n');
@@ -75,14 +64,6 @@ describe.skipIf(!url)('newsletter store (PostgreSQL)', () => {
         .where('row_id', '=', String(id)).orderBy('at').orderBy('id').execute();
       expect(audit.map((x) => [x.action, x.actor])).toEqual([['insert', 'test:ada'], ['update', 'test:bob'], ['update', 'test:bob']]);
       await expect(store.updateNewsletterItem(id, { statut: 'brouillon' as never }, 'test:bob')).rejects.toThrow(/check constraint/);
-    });
-  });
-
-  it('delegates the axis corrections to the Grist store', async () => {
-    await inRollback(async (trx) => {
-      const store = createPgPublicationsStore({ db: trx, grist });
-      expect(await store.axisCorrections('ec-nantes')).toHaveLength(1);
-      expect(await store.updateAxisCorrection('ec-nantes', 7, 'santé')).toEqual({ table: 'Publications_centrale_axes_strategiques2' });
     });
   });
 });

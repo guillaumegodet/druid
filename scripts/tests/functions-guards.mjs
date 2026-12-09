@@ -85,9 +85,8 @@ check('registry only: capabilities', [capabilitiesFor(ecole).HAS_STATUS_VALIDATI
 check('registry only: calls without the network', [ecole.features.network, capabilitiesFor(ecole).HAS_NETWORK_API, capabilitiesFor(ecole).HAS_CALLS, capabilitiesFor(ecole).HAS_CALLS_CHAT], [false, false, true, false]);
 const pgNetwork = resolveInstance({}, parseInstanceConfig({ ...ecoleRaw, features: { news: false, newsletter: false, network: true } }).config);
 check('registry only: network and calls with the feature', [pgNetwork.features.network, capabilitiesFor(pgNetwork).HAS_NETWORK_API, capabilitiesFor(pgNetwork).HAS_CALLS, capabilitiesFor(pgNetwork).HAS_CALLS_CHAT], [true, true, true, false]);
-// A leftover `storage: grist` (no longer valid on Cloudflare) resolves, and its directory routes answer 500
-// (lib/__tests__/functionsApiV1.test.ts).
-check('a Grist instance still resolves', resolveInstance({ DRUID_STORAGE: 'grist' }).storage, 'grist');
+// PostgreSQL only (druid-internal docs/plan-retrait-grist.md, lot 2): a leftover DRUID_STORAGE variable is no longer read.
+check('DRUID_STORAGE no longer read', [resolveInstance({}).storage, resolveInstance({ DRUID_STORAGE: 'grist' }).storage], ['postgres', 'postgres']);
 
 // Registry + Pages variables: a present, non-empty variable overrides its field; the Grist variables of the former
 // Pages projects are no longer read.
@@ -107,10 +106,6 @@ check('buildUser carries the instance block (user and anonymous)',
   [buildUser('a@example.org', [], undefined, ecole).instance?.slug, buildUser(null, [], undefined, ecole).instance?.slug, Object.keys(buildUser(null, []).instance)],
   ['ecole', 'ecole', ['slug', 'label', 'gristDocId', 'gristPublicBaseUrl', 'gristUiUrl', 'storage']]);
 
-// Storage of the instance: registry, DRUID_STORAGE override on a single deployment only
-check('no registry: DRUID_STORAGE variable, unknown value ignored',
-  [resolveInstance({}).storage, resolveInstance({ DRUID_STORAGE: 'grist' }).storage, resolveInstance({ DRUID_STORAGE: 'sqlite' }).storage], ['postgres', 'grist', 'postgres']);
-check('shared: DRUID_STORAGE overrides nothing', resolveInstance({ DRUID_STORAGE: 'grist' }, demoReg, { shared: true }).storage, 'postgres');
 check('registry + variables: READ_ONLY=false overrides readOnly true', resolveInstance({ READ_ONLY: 'false' }, demoReg).readOnly, false);
 const blank = resolveInstance({ INSTANCE_LABEL: '', READ_ONLY: ' ', ADMIN_EMAILS: '' }, privReg);
 check('registry + empty variables: registry kept', [blank.label, blank.readOnly, blank.admins], ['École fictive', false, ['admin@example.org']]);

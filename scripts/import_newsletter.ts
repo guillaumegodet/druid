@@ -14,7 +14,8 @@
 import { mkdirSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { withActor } from '../lib/db/client';
-import { closeDatabases, databaseFromEnv, gristClientFromEnv, storageKindFromEnv } from '../lib/directory/jobStorage';
+import { checkStorageEnv, closeDatabases, databaseFromEnv } from '../lib/directory/jobStorage';
+import { gristClientFromEnv } from '../lib/gristCopy/client';
 import { planNewsletterImport } from '../lib/publications/newsletterImport';
 
 const args = process.argv.slice(2);
@@ -22,7 +23,7 @@ const APPLY = args.includes('--apply');
 const OUT = (args.find((a) => a.startsWith('--out=')) || '--out=scripts/.build/newsletter_import').slice(6);
 
 async function main() {
-  if (storageKindFromEnv(process.env) !== 'postgres') throw new Error('DRUID_STORAGE is not postgres: the news items stay in Grist');
+  checkStorageEnv(process.env);
   const grist = gristClientFromEnv(process.env, 'Druid-CRISalid-newsletter_import/1.0');
   const tables = await grist.tableIds();
   const records = tables.includes('Newsletter') ? await grist.records('Newsletter') : [];

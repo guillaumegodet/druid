@@ -7,11 +7,11 @@ import type { Transaction } from 'kysely';
 import type { DB } from '../../db/schema.gen';
 import type { Db } from '../../db/client';
 import { ApiError } from '../errors';
-import type { CommandContext } from '../commands';
+import type { CommandContext } from '../ports';
 import { fuzzyDateEncoderFor } from '../annuaireWrite';
-import type { DirectoryRepository } from '../repository';
+import type { DirectoryRepository } from '../ports';
 import type { GristRecord } from '../gristMapping';
-import type { LdapCommands, LdapSource } from '../ldapCommands';
+import type { LdapCommands, LdapSource } from '../ports';
 import {
   LdapResolved, RecordPatch, computeLdapCandidatesDiffFrom, computeLdapDiffFrom, computeStructuresLdapDiffFrom, ldapCandidatePatches,
   ldapUpdatePatches, markDepartedPatches, structuresLdapWrites,

@@ -13,7 +13,7 @@
  * First run: --since=2026-11-13 (move to CRISalid 1.7, when SoVisu+ started to publish these actions).
  */
 import { createDb } from '../lib/db/client';
-import { closeDatabases, databaseFromEnv, storageKindFromEnv } from '../lib/directory/jobStorage';
+import { checkStorageEnv, closeDatabases, databaseFromEnv } from '../lib/directory/jobStorage';
 import { inboundModeFromEnv } from '../lib/graph/inboundPg';
 import { runReconcile } from '../lib/graph/inboundReconcile';
 
@@ -31,7 +31,7 @@ const sinceArg = (args: string[], now = new Date()): string => {
 async function main() {
   const mode = inboundModeFromEnv(process.env);
   if (mode === 'off') { console.log('[graph_reconcile] DRUID_GRAPH_INBOUND=off: nothing to do'); return; }
-  if (storageKindFromEnv(process.env) !== 'postgres') throw new Error('DRUID_STORAGE is not postgres: the inbound actions need the PostgreSQL directory');
+  checkStorageEnv(process.env);
   const svpUrl = process.env.SOVISUPLUS_DATABASE_URL || '';
   if (!svpUrl) throw new Error('SOVISUPLUS_DATABASE_URL is not set');
   const since = sinceArg(process.argv.slice(2));

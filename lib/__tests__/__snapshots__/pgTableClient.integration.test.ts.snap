@@ -1,0 +1,326 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Table view scenario > the table operations give the expected answers and leave the expected tables 1`] = `
+[
+  {
+    "result": [
+      [
+        {
+          "fields": {
+            "Civilite": "Dr",
+            "Employeur": 999,
+            "Nom": "Durand",
+            "Prenom": "Chloé",
+            "uid_dyna": "ext_durand-c",
+            "validated_status": "NOPE",
+          },
+          "id": 104,
+        },
+      ],
+      [
+        {
+          "fields": {
+            "Civilite": "Dr",
+            "Employeur": 999,
+            "Nom": "Durand",
+            "Prenom": "Chloé",
+            "uid_dyna": "ext_durand-c",
+            "validated_status": "NOPE",
+          },
+          "id": 104,
+        },
+        {
+          "fields": {
+            "LABO": "LAB2",
+            "Nom": "Petit",
+            "team": "TEAMA",
+            "uid_dyna": "Petit-D",
+          },
+          "id": 105,
+        },
+      ],
+      [
+        [
+          1,
+          "NANTES UNIVERSITE",
+          "0442953W",
+          "Nantes Université",
+        ],
+        [
+          2,
+          "CNRS",
+          "0753639Y",
+          "",
+        ],
+        [
+          4,
+          "INSERM",
+          "0753639Y",
+          "",
+        ],
+      ],
+      [
+        {
+          "fields": {
+            "generic_type": "research_structure",
+            "idref": "   ",
+            "local_id": "U-LAB1",
+            "long_labels": "Laboratoire Un[fr]",
+            "nns": "200012345A",
+            "ror": "01abcde23",
+            "short_labels": "LAB1[fr]|LAB1[en]",
+            "type": "UMR",
+            "url": "https://lab1.example.org",
+          },
+          "id": 10,
+        },
+        {
+          "fields": {
+            "generic_type": "research_team",
+            "local_id": "U-TEAM1",
+            "long_labels": "Équipe A[fr]",
+            "parent_structure": "LAB1",
+            "short_labels": "TEAMA[fr]",
+            "type": "equipe",
+          },
+          "id": 11,
+        },
+        {
+          "fields": {
+            "local_id": "U-ORPHAN",
+            "parent_structure": "NOWHERE",
+            "short_labels": "ORPH[fr]",
+            "type": "equipe",
+          },
+          "id": 12,
+        },
+        {
+          "fields": {
+            "generic_type": "research_structure",
+            "local_id": "U-LAB2",
+            "short_labels": "LAB2[fr]",
+            "type": "UMR",
+          },
+          "id": 15,
+        },
+        {
+          "fields": {
+            "generic_type": "research_team",
+            "local_id": "U-LAB2-TEAMA",
+            "parent_structure": "LAB2",
+            "short_labels": "TEAMA[fr]",
+            "type": "equipe",
+          },
+          "id": 16,
+        },
+      ],
+      [],
+      [
+        {
+          "fields": {
+            "action": "creation",
+            "auteur": "job",
+            "date": "2026-10-01T05:00:00.000Z",
+            "detail": "Détectée",
+            "tache": 1,
+          },
+          "id": 10,
+        },
+      ],
+    ],
+    "step": "reads: filters on id and uid, the employers, the structures, the tasks",
+  },
+  {
+    "result": [
+      [
+        {
+          "v": "LAB2",
+        },
+      ],
+      [
+        {},
+      ],
+      [
+        {
+          "LABO": "LAB2",
+          "Nom": "Petit",
+          "id": 105,
+          "uid_dyna": "Petit-D",
+        },
+      ],
+      [
+        [
+          1,
+          "NANTES UNIVERSITE",
+          "Nantes Université",
+        ],
+        [
+          2,
+          "CNRS",
+          "",
+        ],
+        [
+          4,
+          "INSERM",
+          "",
+        ],
+      ],
+      [
+        {
+          "uid": "ext_durand-c",
+        },
+        {
+          "labo": "LAB2",
+          "uid": "Petit-D",
+        },
+      ],
+      [
+        {
+          "id": 104,
+        },
+        {
+          "id": 105,
+          "v": "LAB2",
+        },
+      ],
+      [
+        {
+          "cle": "idref_ajouter_orcid:ext_durand-c",
+          "id": 1,
+          "statut": "a_faire",
+          "type": "idref_ajouter_orcid",
+        },
+      ],
+    ],
+    "step": "read-only SQL of server.cjs and of the commands",
+  },
+  {
+    "result": [
+      {
+        "fields": {
+          "Civilite": "Dr",
+          "Commentaires": "[2026-10-09] MAJ HAL: IdHAL",
+          "Employeur": 999,
+          "HAL_champs_modifies": "IdHAL",
+          "HAL_derniere_maj": "2026-10-09",
+          "IdHAL": "chloe-durand",
+          "Nom": "Durand",
+          "Prenom": "Chloé",
+          "uid_dyna": "ext_durand-c",
+          "validated_status": "NOPE",
+        },
+        "id": 104,
+      },
+      {
+        "fields": {
+          "Commentaires": "[2026-10-09] MAJ ORCID: ORCID",
+          "Data_source": "ORCID",
+          "LABO": "LAB2",
+          "Nom": "Petit",
+          "ORCID": "0000-0003-0000-0001",
+          "ORCID_champs_modifies": "ORCID",
+          "ORCID_derniere_maj": "2026-10-09",
+          "team": "TEAMA",
+          "uid_dyna": "Petit-D",
+        },
+        "id": 105,
+      },
+    ],
+    "step": "a sync job writes a record with its traces",
+  },
+  {
+    "result": [
+      [
+        "Petit-D",
+        "0000-0003-0000-0028",
+        "Validé",
+        "ok",
+        true,
+        "fort",
+      ],
+    ],
+    "step": "a review pushed, decided, then purged",
+  },
+  {
+    "result": [
+      {
+        "generic_type": "research_structure",
+        "idref": "   ",
+        "local_id": "U-LAB1",
+        "long_labels": "Laboratoire Un[fr]",
+        "nns": "200012345A",
+        "ror": "01abcde23",
+        "short_labels": "LAB1[fr]|LAB1[en]",
+        "type": "UMR",
+        "url": "https://lab1.example.org/new",
+      },
+      {
+        "generic_type": "research_team",
+        "local_id": "U-NEW",
+        "long_labels": "Équipe renommée[fr]",
+        "parent_structure": "LAB1",
+        "short_labels": "NEW[fr]",
+        "supann_code_entite": "U-NEW",
+        "type": "ER",
+      },
+    ],
+    "step": "a structure added and patched (LDAP structures job)",
+  },
+  {
+    "result": [
+      [
+        {
+          "fields": {
+            "base": "IdRef",
+            "canal": "lot_abes",
+            "chercheur": 104,
+            "cle": "idref_ajouter_orcid:ext_durand-c",
+            "cree_le": "2026-10-01T05:00:00.000Z",
+            "cree_par": "job",
+            "origine": "regle:idref_ajouter_orcid",
+            "priorite": "normale",
+            "statut": "a_faire",
+            "titre": "Ajouter l’ORCID",
+            "type": "idref_ajouter_orcid",
+            "uid_dyna": "ext_durand-c",
+            "verifie_le": "2026-10-09T05:00:00.000Z",
+          },
+          "id": 1,
+        },
+        {
+          "fields": {
+            "base": "ORCID",
+            "canal": "email_chercheur",
+            "chercheur": 105,
+            "cle": "orcid_absent:Petit-D",
+            "cree_le": "2026-10-09T05:00:00.000Z",
+            "cree_par": "job",
+            "labo": "LAB2",
+            "nom": "PETIT",
+            "origine": "regle:orcid_absent",
+            "priorite": "normale",
+            "statut": "a_faire",
+            "titre": "ORCID absent",
+            "type": "orcid_absent",
+            "uid_dyna": "Petit-D",
+          },
+          "id": 2,
+        },
+      ],
+      [
+        {
+          "fields": {
+            "action": "creation",
+            "auteur": "job",
+            "date": "2026-10-09T05:00:00.000Z",
+            "detail": "Détectée",
+            "tache": 2,
+          },
+          "id": 11,
+        },
+      ],
+    ],
+    "step": "tasks created by the detection job, verified, with their events",
+  },
+]
+`;

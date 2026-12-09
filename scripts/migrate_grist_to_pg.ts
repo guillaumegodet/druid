@@ -16,7 +16,7 @@
 import { mkdirSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { createDb } from '../lib/db/client';
-import { gristClientFromEnv } from '../lib/directory/jobStorage';
+import { gristClientFromEnv } from '../lib/gristCopy/client';
 import { mergeReport, reportMarkdown, transformDirectory, type GristDirectoryInput } from '../lib/migration/gristToPg';
 import { WORK_TABLES, isArbitrationTable, transformWork, type GristWorkInput } from '../lib/migration/gristToPgWork';
 import { loadDirectory, loadWork } from '../lib/migration/loadPg';

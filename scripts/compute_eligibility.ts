@@ -9,14 +9,14 @@
  *   node scripts/.build/compute_eligibility.cjs [--dry-run]
  * Meant for a nightly job (ofelia), after the collection of the calls and the sync of the theses.
  */
-import { closeDatabases, databaseFromEnv, storageKindFromEnv } from '../lib/directory/jobStorage';
+import { checkStorageEnv, closeDatabases, databaseFromEnv } from '../lib/directory/jobStorage';
 import { evaluate, rulesFromCallText } from '../lib/calls/eligibility';
 import { createEligibilityStore } from '../lib/calls/eligibilityStore';
 
 const DRY_RUN = process.argv.slice(2).includes('--dry-run');
 
 async function main() {
-  if (storageKindFromEnv(process.env) !== 'postgres') throw new Error('DRUID_STORAGE is not postgres: the eligibility needs the PostgreSQL storage');
+  checkStorageEnv(process.env);
   const db = databaseFromEnv(process.env);
   const store = createEligibilityStore(db);
   const today = new Date().toISOString().slice(0, 10);

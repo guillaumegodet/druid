@@ -8,7 +8,7 @@
 import { z } from 'zod';
 import { StructureLevel, StructureMission, StructureNature, StructureStatus, type Structure } from '../../types';
 import type { Db } from '../db/core';
-import type { CommandContext } from '../directory/commands';
+import type { CommandContext } from '../directory/ports';
 import { ApiError } from '../directory/errors';
 import { createPgStorage } from '../directory/pg/storage';
 import { RESERVED_SLUGS, SLUG_RE } from './controlPlane';

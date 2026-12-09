@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { sql, Transaction } from 'kysely';
 import { createDb, withActor, type DB } from '../db/client';
-import type { CommandContext } from '../directory/commands';
+import type { CommandContext } from '../directory/ports';
 import { createPgDirectoryCommands } from '../directory/pg/commands';
 import { createPgDirectoryRepository } from '../directory/pg/repository';
 import { planAndRecordGraphActions } from '../graph/pg';

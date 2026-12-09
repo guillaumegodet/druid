@@ -10,7 +10,7 @@
  * Meant for a weekly job (ofelia); the outgoing calls go through the proxy of the instance when NODE_USE_ENV_PROXY=1
  * and HTTPS_PROXY are set. Two requests at a time, with a pause, to stay polite with the national portal.
  */
-import { closeDatabases, databaseFromEnv, storageKindFromEnv } from '../lib/directory/jobStorage';
+import { checkStorageEnv, closeDatabases, databaseFromEnv } from '../lib/directory/jobStorage';
 import { parseThesesPerson, phdOf, THESES_PERSON_API, type Thesis } from '../lib/thesis';
 import { createThesisStore, type ThesisCheckTarget } from '../lib/thesisStore';
 
@@ -39,7 +39,7 @@ async function fetchTheses(idref: string): Promise<Thesis[] | null> {
 }
 
 async function main() {
-  if (storageKindFromEnv(process.env) !== 'postgres') throw new Error('DRUID_STORAGE is not postgres: the theses need the PostgreSQL storage');
+  checkStorageEnv(process.env);
   const db = databaseFromEnv(process.env);
   const store = createThesisStore(db);
   const targets = await store.due({ limit: LIMIT, maxAgeDays: MAX_AGE_DAYS, uids: UIDS });

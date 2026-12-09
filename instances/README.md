@@ -27,10 +27,9 @@ enforced by `scripts/publication/check_public_tree.mjs`.
 
 ### Storage: PostgreSQL database
 
-`storage` says where the directory of the instance lives (druid-internal docs/plan-migration-postgresql.md, lots 10
-and 12 a). Target `cloudflare` serves **`postgres` only** since lot 12 a (2026-11-25): an instance still declaring
-`grist` fails validation, and its directory routes would answer 500. `postgres` is the default since lot 1 of
-druid-internal docs/plan-retrait-grist.md. The `grist` block (`docId`, `apiBase`, with the `GRIST_COPY_API_KEY`
+`storage` says where the directory of the instance lives: **`postgres` only**, the default (druid-internal
+docs/plan-migration-postgresql.md, lots 10 and 12 a). The Grist storage was removed in lot 2 of druid-internal
+docs/plan-retrait-grist.md: an instance still declaring `grist` fails validation. The `grist` block (`docId`, `apiBase`, with the `GRIST_COPY_API_KEY`
 secret, no `extraDocIds`) only remains on target `docker`, where it names the document of the nightly read-only copy
 of Nantes.
 - `postgres`: a PostgreSQL database (schema `db/migrations`, roles `db/roles.sql`) reached through a **Hyperdrive**
@@ -43,7 +42,7 @@ of Nantes.
   request (Hyperdrive keeps the pool) and need the Node.js compatibility of the project at runtime (`nodejs_compat`,
   Settings › Runtime, default for a compatibility date from 2026-08-04); the driver is bundled by the build with its
   Node built-ins as `node:*` (`functions/_generated/pg.js`), since the Pages build system compiles the Functions without
-  that flag. On target `docker` the server reads `DRUID_STORAGE` instead; the field only documents it.
+  that flag. On target `docker` the server reads `DRUID_DATABASE_URL`; the field only documents it.
 - `postgres.schema` (`i_<name>`, optional, with `storage: postgres`): the instance lives in that schema of the
   control-plane database of the druid-saas Worker (binding `SAAS_HYPERDRIVE`, the database of the tenants, whose
   schemas are `t_<slug>`). Used when the deployment has no `HYPERDRIVE`/`HYPERDRIVE__<SLUG>` binding for the instance:
