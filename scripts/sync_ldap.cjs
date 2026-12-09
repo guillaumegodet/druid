@@ -1,3 +1,11 @@
+// sync_ldap.cjs — reads the staff of the institution LDAP (supannPerson, population PERSONNEL) into
+// ldap_status_cache.json: for each uid, the account state (dynaEtat), category, corps, civility, birth date, eppn,
+// employment end (supannEmpProfil) and HR staff number. Read-only on the LDAP and the directory: the LDAP review
+// (Synchroniser › LDAP, lib/directory/ldap.ts) compares this cache with the records and proposes the changes.
+//
+// Launched by the server from the LDAP screen; by hand: node scripts/sync_ldap.cjs [--progress=<file>]
+// (progress file, default ldap_status_progress.json). Env: LDAP_URL, LDAP_BIND_DN, LDAP_BIND_PASSWORD.
+// The search base is hard-coded to the People branch of the original instance directory, see the search call.
 const fs = require('fs');
 const { BIND_DN, BIND_PW, createLdapClient, getArg, writeProgress, extractDateFin } = require('./lib/ldap_common.cjs');
 

@@ -1,8 +1,8 @@
 /**
  * Import of the news items of the newsletter from the instance's Grist document (table `Newsletter`) into PostgreSQL
- * (`newsletter_item`), lot 14 a of druid-internal docs/plan-migration-postgresql.md. The items get new ids: no id of a
- * news item is kept anywhere (the Newsletter panel reloads its list), and the application role may not move the
- * sequence. Idempotent: an item already in the table (same structure and OpenAlex work) is left as it is.
+ * (`newsletter_item`). The items get new ids: no id of a news item is kept anywhere (the Newsletter panel reloads its
+ * list), and the application role may not move the sequence. Idempotent: an item already in the table (same structure
+ * and OpenAlex work) is left as it is.
  *
  * DRY-RUN by default (plan and report only), `--apply` writes, in one transaction signed `import:newsletter`. Refused
  * unless the instance runs on PostgreSQL. The report (JSON + Markdown) gives counts by structure and status and the

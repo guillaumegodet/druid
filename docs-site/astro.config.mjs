@@ -4,9 +4,13 @@
 // (../help), which it links to.
 import { defineConfig, passthroughImageService } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import starlightOpenAPI, { createOpenAPISidebarGroup } from 'starlight-openapi';
 import { remarkMermaid } from './src/plugins/remarkMermaid.mjs';
 import { remarkRepoLinks } from './src/plugins/remarkRepoLinks.mjs';
 import { BASE, HELP_URL, REPO_URL, SITE } from './src/lib/repo.mjs';
+
+// Pages of the /api/v1 reference, generated from docs/reference/openapi.json (npm run docs:reference at the root).
+const apiGroup = createOpenAPISidebarGroup();
 
 export default defineConfig({
 	site: SITE,
@@ -22,6 +26,11 @@ export default defineConfig({
 				'Installer, comprendre, faire évoluer et exploiter Druid, annuaire de la recherche et outil de pilotage.',
 			logo: { src: '../help/src/assets/druid-logo.png', alt: 'Druid' },
 			favicon: '/favicon.png',
+			plugins: [
+				starlightOpenAPI([
+					{ base: 'reference/api', schema: '../docs/reference/openapi.json', sidebar: { label: 'API /api/v1', group: apiGroup } },
+				]),
+			],
 			defaultLocale: 'root',
 			locales: { root: { label: 'Français', lang: 'fr' } },
 			lastUpdated: true,
@@ -47,7 +56,10 @@ export default defineConfig({
 						'exploitation/incidents',
 					],
 				},
-				{ label: 'Référence', items: ['reference/schema'] },
+				{
+					label: 'Référence',
+					items: ['reference/schema', 'reference/variables', 'reference/routes', 'reference/scripts', apiGroup],
+				},
 				{
 					label: 'Ailleurs',
 					items: [

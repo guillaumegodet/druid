@@ -21,6 +21,7 @@
     "db:rollback": "dbmate --migrations-dir db/migrations --no-dump-schema rollback",
     "db:types": "kysely-codegen",
     "docs:schema": "node scripts/docs/schema.ts",
+    "docs:reference": "mkdir -p scripts/.build && esbuild scripts/docs/reference.ts --bundle --platform=node --format=cjs --external:pg-native --outfile=scripts/.build/docs_reference.cjs --log-level=warning && node scripts/.build/docs_reference.cjs",
     "db:saas:migrate": "node scripts/saas/control_plane_migrate.cjs up",
     "db:saas:rollback": "node scripts/saas/control_plane_migrate.cjs rollback",
     "build:structures-align": "mkdir -p scripts/.build && esbuild scripts/align_structures.ts --bundle --platform=node --format=cjs --external:pg-native --outfile=scripts/.build/align_structures.cjs --log-level=warning",
