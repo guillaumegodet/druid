@@ -11,6 +11,7 @@ l'écosystème [CRISalid](https://github.com/CRISalid-esr).
 
 - **Démo publique** (données fictives, lecture seule) : <https://druid-demo.pages.dev>
 - **Centre d'aide** : <https://druid-aide.guillaumegodet.workers.dev>
+- **Documentation technique** (installation, architecture, glossaire) : [`docs/`](docs/README.md)
 
 ![React](https://img.shields.io/badge/React-19-61dafb.svg)
 ![Vite](https://img.shields.io/badge/Vite-6-646cff.svg)
@@ -115,6 +116,8 @@ Les réglages des instances Cloudflare sont décrits dans [`instances/README.md`
 
 ## Développement
 
+L'installation pas à pas, avec PostgreSQL et les données de la démo, sans Keycloak : [`docs/demarrer.md`](docs/demarrer.md).
+
 ```bash
 npm install
 npm run dev          # front seul (Vite)
@@ -177,6 +180,8 @@ Cloudflare, schéma PostgreSQL), versions numérotées SemVer, environnement de 
 
 ## Structure du dépôt
 
+Le rôle de chaque partie et le parcours d'une requête sont décrits dans [`docs/architecture.md`](docs/architecture.md).
+
 | Dossier | Contenu |
 |---|---|
 | `server.cjs`, `server/` | serveur Express, point d'entrée du conteneur ; API métier `/api/v1` |
@@ -187,6 +192,7 @@ Cloudflare, schéma PostgreSQL), versions numérotées SemVer, environnement de 
 | `functions/` | Cloudflare Pages Functions (mêmes modules que le serveur) |
 | `instances/` | instances Cloudflare sans donnée personnelle (démos) : `instance.json`, données fictives |
 | `help/` | centre d'aide (Starlight) |
+| `docs/` | documentation technique |
 | `locales/` | catalogues de traduction |
 
 ## Données personnelles
