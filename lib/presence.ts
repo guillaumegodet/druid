@@ -91,8 +91,9 @@ const observedDeparture = (p: PresenceInput, today: string, endsAfter?: string):
  * Presence in the unit. Order (docs/decisions/0008-statut-en-trois-axes.md, revised 2026-12-08):
  * 1. employment end AND membership end past ⇒ PARTI, above everything (rule of 2026-09-22);
  * 2. validation by a reliable list ⇒ its value, unless the sources have reported a departure since:
- *    a validated « present » yields to an observed departure (LDAP account closing or gone, employment
- *    end past or announced, not before the validation date), a validated DEPART to an observed PARTI.
+ *    a validated « present » yields to an observed departure: LDAP account closing or gone (the account state
+ *    has no date, so it wins whatever the validation date), or employment end past or announced and not before
+ *    the validation date. A validated DEPART yields to an observed PARTI.
  *    A validation is a snapshot: before, the departure stayed hidden behind a « conflict » to arbitrate;
  * 3. retired without emeritus status ⇒ PARTI;
  * 4. departure observed by the sources (observedDeparture);

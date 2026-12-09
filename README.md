@@ -36,7 +36,8 @@ l'écosystème [CRISalid](https://github.com/CRISalid-esr).
   OpenAlex, IdRef, Wikidata, ISNI, UAI, SIRET…). Le labo de rattachement d'une personne se déduit de ses appartenances.
 - **Groupes** : listes de chercheurs à la demande, qui ont chacune leur tableau de bord.
 - **Synchronisation avec l'annuaire LDAP** : une revue des écarts avant toute mise à jour, par lots. Les statuts
-  validés à partir d'une liste fiable passent avant le LDAP et expirent au bout de 18 mois.
+  validés à partir d'une liste fiable donnent la présence, sauf départ constaté ensuite par les sources ; une
+  validation de plus de 18 mois est signalée « Périmé » (à revérifier) mais continue de s'appliquer.
 - **Import d'une liste de site** (annuaire d'un labo scrappé par le back-end) : écran de revue, créations et
   compléments appliqués en un clic.
 - **Rubrique « À traiter »** : les doublons à fusionner et les tâches à mener hors de Druid (doctorants ayant
