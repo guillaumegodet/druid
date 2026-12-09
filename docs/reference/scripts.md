@@ -55,6 +55,7 @@ lire alors l’en-tête.
 
 | Script | Rôle | Options | Effet | Lancement |
 |---|---|---|---|---|
+| `scripts/docs/check_doc_refs.mjs` | Documentation references of the repository: a comment, a message or a page that cites a document must cite one the repository holds, so that a reader without access to private plans can follow it. |  |  | `node scripts/docs/check_doc_refs.mjs` (npm run docs:refs) |
 | `scripts/docs/reference.ts` | Generates the reference pages of the technical documentation (environment variables, HTTP routes, scripts, OpenAPI document of /api/v1) from the code, so that they cannot drift from it. | `--check` |  | `node scripts/.build/docs_reference.cjs` (npm run docs:reference) |
 | `scripts/docs/schema.ts` | Generates docs/reference/schema.md, the reference of the database schema, from a migrated database: tables and views, their columns (type, null, default, keys) and the data dictionary of db/migrations (COMMENT ON). | `--check` |  | `node scripts/docs/schema.ts` (npm run docs:schema) |
 

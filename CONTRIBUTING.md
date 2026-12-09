@@ -92,10 +92,32 @@ configuration privé (`DRUID_DEPLOY_CONFIG`).
 
 ## Données
 
-Une évolution qui modifie la structure des données (colonnes ou tables Grist) ou qui doit corriger des
-données existantes fournit un script de migration idempotent, cité dans la rubrique **Migration** du
-CHANGELOG. Elle ajoute avant de retirer : la colonne remplacée reste en place pendant une version, pour
-qu'un retour à la version précédente reste possible.
+Une évolution qui modifie la structure de la base PostgreSQL ajoute une migration à `db/migrations/` (montée et
+descente, jamais de retouche d'une migration déjà appliquée ; règles dans
+[Base de données](docs/exploitation/base-de-donnees.md#les-migrations)). Une évolution qui doit corriger des données
+existantes fournit un script idempotent, cité dans la rubrique **Migration** du CHANGELOG. Toutes deux ajoutent avant
+de retirer : la colonne remplacée reste en place pendant une version, pour qu'un retour à la version précédente reste
+possible.
+
+## Documentation
+
+La documentation technique (`docs/`, en ligne sur <https://guillaumegodet.github.io/druid/>) décrit le code de
+`main` : une PR qui change un comportement décrit met la page à jour dans la même PR.
+
+| Ce qui change | Où l'écrire |
+|---|---|
+| variable d'environnement, route (`/api/v1`, serveur, Functions), script | dans le code : commentaire au-dessus de la route, en-tête du script ; `npm run docs:reference` régénère la [référence](docs/reference/), la CI échoue si elle n'est pas à jour. Une variable de réglage d'instance prend aussi sa place dans [Configuration](docs/exploitation/configuration.md) |
+| table ou colonne | `COMMENT ON` dans la migration ; `npm run docs:schema` régénère le [schéma](docs/reference/schema.md) |
+| tâche planifiée | [Tâches planifiées](docs/exploitation/taches-planifiees.md) et la rubrique « Tâches planifiées liées » de la fiche du domaine |
+| règle métier | la fiche du domaine, dans [`docs/domaines/`](docs/domaines/) |
+| choix d'architecture, option écartée | une nouvelle [décision](docs/decisions/README.md) ; celle qu'elle remplace passe en `status: superseded` |
+| panne rencontrée et sa réparation | [Incidents](docs/exploitation/incidents.md) |
+| écran, bouton, libellé visible | le centre d'aide (`help/`), voir les [conventions](docs/contribuer/conventions.md#centre-daide-utilisateur) |
+
+Un commentaire qui renvoie à un document cite une décision ou une fiche du dépôt, jamais un plan de travail privé :
+`npm run docs:refs`, lancé par la CI, échoue sur un chemin `docs/….md` absent du dépôt ou sur un plan cité par son
+nom. Le build du site (job `docs-site`) vérifie les liens entre pages et leurs ancres. Langue des commentaires et
+glossaire : [conventions de code](docs/contribuer/conventions.md).
 
 ## Dépendances
 

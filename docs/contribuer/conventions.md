@@ -96,8 +96,9 @@ de la documentation relie de son côté les termes de l'interface aux noms du co
 ## Renvois vers la documentation
 
 Un commentaire qui justifie un choix renvoie à une [décision](../decisions/README.md) ou à une fiche de domaine
-(`docs/domaines/…`), jamais à un document qui n'est pas dans le dépôt. S'il cite un plan de travail extérieur, il reste
-compréhensible sans lui.
+(`docs/domaines/…`), jamais à un document qui n'est pas dans le dépôt. `npm run docs:refs`, lancé par la CI, échoue
+sur un chemin `docs/….md` absent du dépôt, sur un plan de travail cité par son nom ou sur le nom du dépôt de
+documentation privé.
 
 ## Centre d'aide utilisateur
 

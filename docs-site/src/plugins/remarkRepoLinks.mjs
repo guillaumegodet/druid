@@ -1,5 +1,5 @@
 // Makes the links of docs/ work on the site as they do on GitHub:
-// - a relative link to another page of docs/ (`architecture.md`, `../docs/glossaire.md#statut`) becomes the URL of
+// - a relative link to another page of docs/ (`architecture.md`, `../glossaire.md#statut`) becomes the URL of
 //   that page on the site;
 // - a relative link to any other file of the repository (`../CONTRIBUTING.md`) becomes its GitHub URL at the commit
 //   of the build;

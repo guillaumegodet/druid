@@ -41,6 +41,8 @@ jobs:
         run: npm run lint:comments
       - name: Reference up to date (npm run docs:reference)
         run: npm run -s docs:reference -- --check
+      - name: Documentation references (npm run docs:refs)
+        run: npm run -s docs:refs
       - name: Release scripts
         run: shellcheck scripts/release/*.sh
 

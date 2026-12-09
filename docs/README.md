@@ -41,7 +41,8 @@ ajoute la recherche, les schémas, les liens vers le code et une version Markdow
 
 ## Règles de cette documentation
 
-- Elle décrit le code de la branche `main`. Une PR qui change un comportement décrit ici met la page à jour.
+- Elle décrit le code de la branche `main`. Une PR qui change un comportement décrit ici met la page à jour ; où
+  écrire quoi (référence générée, fiche de domaine, décision) : [CONTRIBUTING.md](../CONTRIBUTING.md#documentation).
 - Elle ne contient aucune donnée réelle : les exemples viennent de l'instance de démonstration.
 - Une décision d'architecture a sa fiche dans `decisions/` ; une fiche de domaine qui l'applique y renvoie.
 - Une page n'est publiée qu'une fois écrite : pas de page vide en attente. Une page en cours d'écriture porte
