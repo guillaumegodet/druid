@@ -1,7 +1,7 @@
 // Client of the native ETL console: /api/etl/structures/* endpoints of
 // server.cjs (admin role), relayed to the /api/structures routes of
-// druid-etl-api (biblio_etl/structures_api.py on the druid-biblio side). Contract and
-// lots: docs/archive/plan-console-etl-native.md. Keycloak session required — same
+// druid-etl-api (biblio_etl/structures_api.py on the druid-biblio side). See
+// docs/decisions/0014-tableau-de-bord-sur-exports.md. Keycloak session required — same
 // origin, the cookie is sent automatically.
 
 import { redirectToLogin } from '../../lib/auth';

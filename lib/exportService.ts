@@ -5,7 +5,7 @@ import { Researcher } from '../types';
 
 /**
  * Reports an export made in the browser to the server audit log (POST /api/audit/export,
- * plan-separation-test-prod-rssi.md lot 6): the file never goes through the server, so without this
+ * docs/exploitation/deploiement.md): the file never goes through the server, so without this
  * nobody could tell who took which list. Fire-and-forget: a failure (Cloudflare instance without the
  * route, network) never blocks the download.
  */

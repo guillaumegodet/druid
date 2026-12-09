@@ -1,5 +1,5 @@
-// Marks of the identifiers a researcher or a librarian changed in SoVisu+ (lot 6 of druid-internal
-// docs/plan-retour-identifiants-sovisuplus.md), read from the sources of the record's identifiers (the « Sources »
+// Marks of the identifiers a researcher or a librarian changed in SoVisu+ (lot 6 of
+// docs/domaines/graphe-crisalid.md), read from the sources of the record's identifiers (the « Sources »
 // panel, lib/directory/pg/identifierProvenance.ts readIdentifierSources). Pure: the record shows a pill next to the
 // identifier, so that a manager knows the value was chosen in SoVisu+ before changing it.
 import type { IdentifierSourceDetail } from '../types';

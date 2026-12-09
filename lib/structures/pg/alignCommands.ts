@@ -1,4 +1,4 @@
-// Structure alignment commands on PostgreSQL (druid-internal docs/plan-druid-saas.md, lot 4 a and d): the overview of
+// Structure alignment commands on PostgreSQL (docs/domaines/saas.md): the overview of
 // the « Structures » tab, the identifiers of one structure, the decisions (accept candidates, reject, add, remove,
 // primary) and the feed of the bibliometric ETL. Institution tools: the overview and the decisions on candidates
 // require the institution right; the identifiers of a structure follow the structure's rights (a lab manager edits

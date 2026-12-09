@@ -1,6 +1,6 @@
 // One access rule per structure (slug) for the whole server: canAccessSlug of server.cjs (routes not moved to the
 // domain API yet: dashboard, reports…) and scopeAllowsSlug of lib/directory/api.ts must agree — review of lot 2 b,
-// druid-internal docs/plan-migration-postgresql.md (2 g).
+// docs/decisions/0001-postgresql-seul-stockage.md.
 import { createRequire } from 'node:module';
 import { describe, it, expect } from 'vitest';
 import { scopeAllowsSlug } from '../directory/api';

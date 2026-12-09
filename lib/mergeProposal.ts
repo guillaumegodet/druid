@@ -1,6 +1,6 @@
 /**
  * Merge proposal for two Annuaire rows (same person) — PURE logic, no Grist
- * call, to stay testable (see docs/archive/plan-fusion-doublons.md, lot 2).
+ * call, to stay testable (see docs/domaines/taches-doublons.md).
  *
  * Vocabulary: `keep` = retained row (PATCH), `drop` = absorbed row (DELETE,
  * after logging in `Fusions_log`).
@@ -43,7 +43,7 @@ const LATEST_WINS_FIELDS: ReadonlySet<string> = new Set(['LDAP_derniere_maj', 'I
 /** Columns never copied (technical or derived). */
 const MERGE_SKIP_FIELDS: ReadonlySet<string> = new Set(['id', 'manualSort']);
 
-/** Class of a group of rows sharing a uid_dyna (see docs/archive/plan-fusion-doublons.md). */
+/** Class of a group of rows sharing a uid_dyna (see docs/domaines/taches-doublons.md). */
 export type LdapDuplicateKind = 'same_labo' | 'parking' | 'multi_labo';
 
 /**

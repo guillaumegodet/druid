@@ -1,5 +1,6 @@
-// Connection of the graph publisher to the CRISalid bus (RabbitMQ), lot 11 d of druid-internal
-// docs/plan-migration-postgresql.md. A message counts as sent only once the broker has confirmed it (confirm channel)
+// Connection of the graph publisher to the CRISalid bus (RabbitMQ),
+// docs/decisions/0001-postgresql-seul-stockage.md. A message counts as sent only once the broker has confirmed it
+// (confirm channel)
 // AND routed it to a queue: published `mandatory`, a message no queue is bound for comes back (basic.return, before its
 // confirmation) and is reported as a failure, instead of being dropped silently by the exchange.
 import { connect, type ChannelModel, type ConfirmChannel } from 'amqplib';

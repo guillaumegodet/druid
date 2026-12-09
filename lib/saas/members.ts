@@ -1,6 +1,6 @@
 /**
  * @file members.ts
- * @description Accounts of a tenant (druid-internal docs/plan-druid-saas.md, lot 6 a-1): the members and their roles,
+ * @description Accounts of a tenant (docs/domaines/saas.md): the members and their roles,
  * the invitations within the seats of the plan, the access requests of colleagues, the mail domains. The « My
  * institution » tab of the Administration page (functions/api/tenant) calls these; the rules live here so that the
  * DirlaData console (lot 6 c) reuses them.

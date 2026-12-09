@@ -11,7 +11,7 @@ const PREVIEW_ROWS = 40;
  * @component EffectifsPanel
  * @description State of effectifs.csv (local cache of the validated researchers
  * of the directory) and on-demand resync — port of section 5
- * of the Streamlit admin. Lot 3 of docs/archive/plan-console-etl-native.md.
+ * of the Streamlit admin. See docs/decisions/0014-tableau-de-bord-sur-exports.md.
  */
 export const EffectifsPanel: React.FC<{ slug: string; laboAcronym: string; disabled?: boolean; onSynced?: () => void }> = ({
   slug, laboAcronym, disabled, onSynced,

@@ -1,5 +1,5 @@
-// Key figures of a collaboration with a partner institution or group (docs/plan-mes-rapports.md
-// § 5.2, « Collaboration avec une université » template): computed on the co-publications (the
+// Key figures of a collaboration with a partner institution or group (docs/domaines/rapports.md, « Collaboration avec
+// une université » template): computed on the co-publications (the
 // block dataset restricted by partnerKeys) and compared with the whole corpus of the structure.
 //
 // Impact reference (archived plan-rapport-collaboration-partenaire § 0, point 4): co-publications

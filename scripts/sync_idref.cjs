@@ -20,7 +20,7 @@
  * Incremental: merges with the existing cache.
  *
  * The foundation (CLI, text, HTTP, pool, storage, cache/progress) lives in scripts/lib/align_common.cjs,
- * shared with the ORCID and HAL alignments (docs/archive/plan-alignement-orcid-hal.md).
+ * shared with the ORCID and HAL alignments (docs/domaines/alignements.md).
  */
 const { XMLParser } = require('fast-xml-parser');
 const common = require('./lib/align_common.cjs');
@@ -154,7 +154,7 @@ function getIdentifiers(fields) {
   }
   return ids;
 }
-/** All 035 fields typed by $2 (ORCID, HAL, SCOPUSID, RNSR, ROR, VIAF…) — ABES export (docs/plan-export-abes-idref.md). */
+/** All 035 fields typed by $2 (ORCID, HAL, SCOPUSID, RNSR, ROR, VIAF…) — ABES export (help/src/content/docs/guides/identifiants/export-abes.mdx). */
 function getExternalIds(fields) {
   const out = {};
   for (const df of fields.data) {
@@ -232,7 +232,7 @@ function buildCandidate(fields, { query = null, scientificFilter = false } = {})
     isni: ids.isni || '',
     sudoc: ids.sudoc || '',
     gender: getGender(fields),
-    // Additive fields for the ABES export (lot 1 of docs/plan-export-abes-idref.md):
+    // Additive fields for the ABES export (help/src/content/docs/guides/identifiants/export-abes.mdx):
     // form of the 200 heading, Scopus, all 035 fields, 510 affiliations, 340 notes.
     nameIdref: [name.last_name, name.first_name].filter(Boolean).join(', '),
     scopus: (externalIds.SCOPUSID || [])[0] || '',

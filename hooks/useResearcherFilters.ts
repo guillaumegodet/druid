@@ -38,7 +38,7 @@ const PAGE_SIZE = 50;
  *    exist on the Nantes side);
  *  - `matchesLab`/`labs` on the PRIMARY affiliation only, as the filter label announces
  *    (« AFFIL. PRINCIPALE ») — the demo matches on any affiliation, a regression fixed on
- *    the Nantes side in review lot 7b (docs/archive/plan-code-review.md).
+ *    the Nantes side during a later code review.
  */
 /** `parcoursSignals`: signals of the career-path job per record key (null = not available on this
  * instance, the « Career path » filter is hidden). */

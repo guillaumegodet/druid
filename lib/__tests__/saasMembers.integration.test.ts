@@ -1,4 +1,4 @@
-// Accounts of a tenant (druid-internal docs/plan-druid-saas.md, lot 6 a-1), end to end on a database: « My institution »
+// Accounts of a tenant (docs/domaines/saas.md), end to end on a database: « My institution »
 // API (functions/api/tenant) — seats of the plan, invitations, roles, the last owner, removal closing the sessions,
 // mail domains — and the access requests a colleague of a mail domain sends from the login page.
 import fs from 'node:fs';

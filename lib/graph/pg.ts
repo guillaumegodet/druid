@@ -1,5 +1,5 @@
-// PostgreSQL side of the corrections carried to the CRISalid knowledge graph (lot 11 of druid-internal
-// docs/plan-migration-postgresql.md): reads what planGraphActions compares, records its plan in the outbox
+// PostgreSQL side of the corrections carried to the CRISalid knowledge graph (lot 11 of
+// docs/decisions/0001-postgresql-seul-stockage.md): reads what planGraphActions compares, records its plan in the outbox
 // (graph_action) and keeps graph_identifier_state in step with what is actually sent. The publisher (lot 11 d) runs a
 // pass in one transaction (plan recorded), then publishes the pending actions one by one.
 import { sql, type Kysely, type Transaction } from 'kysely';
@@ -41,8 +41,8 @@ export const loadGraphPlanInput = async (db: Queryable) => {
       .where('pi.is_primary', '=', true).where('pi.scheme', 'in', SCHEMES).where('p.uid', 'is not', null).execute(),
     db.selectFrom('person').select('uid').where('uid', 'is not', null).execute(),
     // A value SoVisu+ added (origin `sovisuplus`, lib/graph/inboundPg.ts) is a researcher's or a librarian's choice:
-    // never planned for removal, even when the directory holds another value (lot 4 of druid-internal
-    // docs/plan-retour-identifiants-sovisuplus.md). The next people.csv export replaces it once the record is settled.
+    // never planned for removal, even when the directory holds another value (lot 4 of
+    // docs/domaines/graphe-crisalid.md). The next people.csv export replaces it once the record is settled.
     db.selectFrom('graph_identifier_state').select(['uid', 'type', 'value']).where('origin', '<>', 'sovisuplus').orderBy('uid').orderBy('type').execute(),
     db.selectFrom('graph_action').select(['id', 'uid', 'type', 'value', 'status'])
       .where('action_type', '=', 'REMOVE').where('status', 'in', OPEN_STATUSES).execute(),

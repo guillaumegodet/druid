@@ -7,7 +7,7 @@
 //   POST /api/network/:slug/suggestions/feedback { a, b, verdict, comment }   (PostgreSQL instance, not read-only)
 //   GET  /api/network/suggestions/feedback.csv                                 (PostgreSQL instance)
 // The pairs and the suggestions always come from the whole file (the institution), the structure only scopes them
-// (decision D2 of druid-internal `docs/archive/plan-binomes-chercheurs.md`). Opinions on the suggestions live in the
+// (docs/domaines/binomes-reseau.md). Opinions on the suggestions live in the
 // PostgreSQL database of the instance (lib/pairs/feedback.ts); a Grist instance answers 501 to them.
 import { createPairFeedbackStore } from '../../../lib/pairs/feedback.ts';
 import { identityOf } from '../../_lib/identity.js';

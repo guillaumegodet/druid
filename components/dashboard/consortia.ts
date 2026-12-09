@@ -3,7 +3,7 @@
 // mechanism. Shared between the Benchmark tab (Leiden peer groups, see
 // computeConsortiumPeerGroups in benchmarkAggregates.ts) and the partner
 // institution picker of the Collaborations tab (lot 1 of the plan
-// docs/archive/plan-collab-consortium.md, 2026-09-15). To add a consortium,
+// docs/domaines/tableau-de-bord.md, 2026-09-15). To add a consortium,
 // extend CONSORTIA below.
 
 import type { PartnerCatalogEntry } from './collabAggregates';

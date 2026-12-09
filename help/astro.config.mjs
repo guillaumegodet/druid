@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-// Public URL of the help centre (decision D1, docs/documentation-utilisateur-inventaire.md).
+// Public URL of the help centre.
 // Used for the sitemap and the absolute links of /llms.txt. Served by the Cloudflare Worker
 // « druid-aide » (wrangler.jsonc); override with HELP_SITE_URL once a custom domain is set.
 const site = process.env.HELP_SITE_URL || 'https://druid-aide.guillaumegodet.workers.dev';
@@ -21,7 +21,7 @@ export default defineConfig({
 				"Centre d'aide de Druid : annuaire des personnels et des structures de recherche, alignement des identifiants, tableau de bord bibliométrique.",
 			logo: { src: './src/assets/druid-logo.png', alt: 'Druid' },
 			favicon: '/favicon.png',
-			// French at the root, English under /en/ (docs/archive/plan-aide-anglais.md): translated pages live
+			// French at the root, English under /en/: translated pages live
 			// under src/content/docs/en/ with the same file paths; untranslated ones fall back to French.
 			defaultLocale: 'root',
 			locales: {

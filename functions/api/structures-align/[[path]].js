@@ -2,7 +2,7 @@
 //   GET  /api/structures-align/trigger?mode=&types=&only=&force=&limit=   queues a `structures.align` job
 //   GET  /api/structures-align/progress
 //   POST /api/structures-align/stop
-// druid-internal docs/plan-druid-saas.md, lots 3 a and 4 e.
+// docs/domaines/saas.md.
 import { structuresAlignParamsOfQuery } from '../../../lib/saas/jobs.ts';
 import { jobProgress, startJob, stopJob } from '../../_lib/jobs.js';
 import { json } from '../../_lib/saas.js';

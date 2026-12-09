@@ -1,4 +1,4 @@
-// Fictitious Grist directory for the import tests (druid-internal docs/plan-migration-postgresql.md, lot 5): each case
+// Fictitious Grist directory for the import tests (docs/decisions/0001-postgresql-seul-stockage.md): each case
 // of the lot 0 mapping and of the migration report. Shared by seedDirectory.test.ts and seedDirectory.integration.test.ts.
 import type { GristDirectoryInput } from '../../seed/directory';
 

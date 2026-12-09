@@ -1,6 +1,6 @@
 // Client of the embedding service of the instance (OpenAI-compatible /v1/embeddings, bge-m3 on the ILaaS RAG API, the
-// one the CRISalid agents use): vectors of the passages of the calls and of the project queries (druid-internal
-// docs/plan-funding-calls.md, lot 7). Env: EMBEDDING_API_URL, EMBEDDING_API_KEY, EMBEDDING_API_MODEL.
+// one the CRISalid agents use): vectors of the passages of the calls and of the project queries
+// (docs/domaines/appels-financement.md). Env: EMBEDDING_API_URL, EMBEDDING_API_KEY, EMBEDDING_API_MODEL.
 
 export interface Embedder {
   model: string;

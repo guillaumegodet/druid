@@ -6,7 +6,7 @@ import { MERGED_FIELD_LABELS, sourceName } from '../../lib/fieldConflicts';
 import type { SourceOrderEffectView, SourceOrders } from '../../lib/directory/ports';
 
 /**
- * Administration › Record sources (lot 5 of druid-internal `docs/plan-maj-chercheurs.md`, D6): the order in which the
+ * Administration › Record sources (docs/decisions/0010-provenance-par-champ.md): the order in which the
  * sources of each field merged by source are trusted. A manual correction always wins and is not part of the order.
  * Changing an order recomputes the records of the field: a preview (how many records would change, a few of them)
  * comes first, the change is logged.

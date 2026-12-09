@@ -1,7 +1,8 @@
-// Storage of the Node jobs and scripts (druid-internal docs/plan-migration-postgresql.md, lot 3): the same repository and
+// Storage of the Node jobs and scripts (docs/decisions/0001-postgresql-seul-stockage.md): the same repository and
 // domain commands as the API, on the PostgreSQL database of the instance (DRUID_DATABASE_URL, role druid_app). The
 // JavaScript jobs take it from the server bundle (scripts/lib/storage.cjs → server-api.cjs), the TypeScript scripts
-// import it directly (bundled by esbuild). The Grist storage was removed in lot 2 of docs/plan-retrait-grist.md.
+// import it directly (bundled by esbuild). The Grist storage was removed
+// (docs/decisions/0001-postgresql-seul-stockage.md).
 import { createDb, type Db } from '../db/client';
 import type { CommandContext, DirectoryCommands, DirectoryRepository, TableClient } from './ports';
 import { createPgDirectoryRepository } from './pg/repository';
@@ -21,8 +22,8 @@ export const checkStorageEnv = (env: Record<string, string | undefined>): void =
 const pools = new Map<string, Db>();
 export const databaseFromEnv = (env: Record<string, string | undefined>, max = 4, allowExitOnIdle = true): Db => {
   const url = env.DRUID_DATABASE_URL!;
-  // DRUID_DATABASE_SCHEMA: the schema of a tenant of a multi-tenant deployment (druid-internal docs/plan-druid-saas.md,
-  // lot 3 b — the runner sets it for the alignment scripts); unset = the public schema (Nantes).
+  // DRUID_DATABASE_SCHEMA: the schema of a tenant of a multi-tenant deployment (docs/domaines/saas.md — the runner
+  // sets it for the alignment scripts); unset = the public schema (Nantes).
   const schema = String(env.DRUID_DATABASE_SCHEMA || '').trim() || undefined;
   const key = `${url}#${schema || ''}`;
   if (!pools.has(key)) pools.set(key, createDb({ connectionString: url, max, allowExitOnIdle, schema }));

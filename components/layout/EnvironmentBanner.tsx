@@ -4,7 +4,7 @@ import { Trans } from '@lingui/react/macro';
 
 /**
  * Permanent notice of a non-production instance (server DRUID_ENV, e.g. `test` —
- * druid-internal/docs/plan-separation-test-prod-rssi.md, lot 1): the code there is not a release yet
+ * docs/exploitation/deploiement.md): the code there is not a release yet
  * and the data may be reset at any time, so nobody mistakes it for the production instance.
  */
 export const EnvironmentBanner: React.FC<{ environment: string }> = ({ environment }) => {

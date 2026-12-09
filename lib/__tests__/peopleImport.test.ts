@@ -1,4 +1,4 @@
-// Import of a spreadsheet of researchers (druid-internal docs/plan-druid-saas.md, lot 5 a): reading the sheet (headers
+// Import of a spreadsheet of researchers (docs/domaines/saas.md): reading the sheet (headers
 // in French or English, CSV with `;`), identifiers, grouping of a person's rows, matching, joins, teams, rejected rows.
 // Fictitious data only.
 import { describe, expect, it } from 'vitest';

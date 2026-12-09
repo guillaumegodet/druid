@@ -1,4 +1,4 @@
-# Dependency updates (druid-internal/docs/plan-separation-test-prod-rssi.md, lot 2).
+# Dependency updates (docs/exploitation/deploiement.md).
 # Security updates are separate: enabled in the repository settings, Dependabot opens one pull request
 # per advisory as soon as it is published. The version updates below are grouped and monthly, so that
 # they land on main (hence on the test instance) in a few pull requests, before the next release.

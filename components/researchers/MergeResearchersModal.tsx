@@ -23,7 +23,7 @@ const FIELD_ORDER = [
 ];
 
 /**
- * Merge assistant for two Annuaire rows (docs/archive/plan-fusion-doublons.md, lot 2).
+ * Merge assistant for two Annuaire rows (docs/domaines/taches-doublons.md).
  * Loads the two raw rows, proposes a row to keep and a value per diverging
  * field (lib/mergeProposal.ts), lets the user arbitrate, then writes via
  * GristService.mergeAnnuaireRows (logged in Fusions_log, restorable).

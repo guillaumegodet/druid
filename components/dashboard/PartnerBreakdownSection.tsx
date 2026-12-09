@@ -20,7 +20,7 @@ const RECENT_PUBLICATIONS_N = 10;
 
 /**
  * Lot 3 of the « collaborations par groupe d'universités » plan
- * (docs/archive/plan-collab-consortium.md, 2026-09-15): institution-by-institution
+ * (docs/domaines/tableau-de-bord.md, 2026-09-15): institution-by-institution
  * detail of a selection of ≥ 2 partners (typically a consortium chosen via
  * the picker chips). Overview (bars + stacked evolution, non-exclusive
  * counting) then panel of the current institution: internal researchers

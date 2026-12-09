@@ -67,7 +67,7 @@ grist_output.txt
 # Cache LDAP (scripts/sync_ldap.cjs génère à la racine, vite.config.ts/server.cjs
 # le déplacent dans public/ ou dist/ au build/runtime). Contient ~9000 agents
 # LDAP réels (nom, statut, corps...) → ne jamais versionner (retiré du suivi
-# le 2026-09-18, cf. docs/archive/plan-fusion-centrale-2026-09.md § 2).
+# le 2026-09-18, à la fusion du fork Centrale).
 ldap_status_cache.json
 ldap_status_cache.json.bak
 public/ldap_status_cache.json

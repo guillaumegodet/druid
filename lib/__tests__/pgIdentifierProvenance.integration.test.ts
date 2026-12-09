@@ -1,4 +1,4 @@
-// Provenance of the identifiers (lot 4 b of druid-internal `docs/plan-maj-chercheurs.md`): each write records the
+// Provenance of the identifiers (docs/decisions/0010-provenance-par-champ.md): each write records the
 // source of its values, a removal typed in the record is « Rejeté » for the alignments, an import or a batch of
 // alignment proposals never is. Needs DATABASE_URL_APP (role druid_app): `npm run test:db`; rolled back at the end.
 import { afterAll, describe, expect, it, vi } from 'vitest';

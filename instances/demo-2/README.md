@@ -1,7 +1,7 @@
 # Second demo instance `demo-2` (shared deployment prototype)
 
 Fictitious engineering school « EIDémo » (labs MécaDémo / SynDémo, teams Matériaux-Démo / Fluides-Démo),
-second tenant of the shared Cloudflare deployment (docs/plan-architecture-multi-instances.md, lot 6 c): one
+second tenant of the shared Cloudflare deployment (`../README.md`, « Shared deployment »): one
 Pages project (`DRUID_DEPLOYMENT=druid-saas`, which both `instance.json` declare), each instance chosen by request host. **Fictitious data only**,
 same rules as `../demo/` (whose generator it reuses): wrong check characters on ORCID and IdRef, IdHAL
 prefixed `demo2-`, e-mails under `example.org`, identifier numbers from 1001 (the demo uses 1-54, and 501-554
@@ -19,7 +19,7 @@ hosts of `demo-2` (`functions/_lib/instanceAssets.js`, see `../README.md`).
 
 ## Database
 
-Since lot 10 e of druid-internal docs/plan-migration-postgresql.md (2026-11-25), schema `i_demo_2` of the
+Since 2026-11-25 (docs/decisions/0001-postgresql-seul-stockage.md), schema `i_demo_2` of the
 control-plane database of the druid-saas Worker (`postgres.schema` of `instance.json`, read through
 `SAAS_HYPERDRIVE`). The Worker deployment (dirladata-instances) migrates it and reloads `demo-data.mjs` into it at
 every deployment (`scripts/seed_demo_pg.ts --instance demo-2 --schema i_demo_2 --apply`). Its former public Grist doc is

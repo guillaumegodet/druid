@@ -1,5 +1,5 @@
-// Record loader of the seeds, work tables (written for the Grist → PostgreSQL import, druid-internal
-// docs/plan-migration-postgresql.md, lot 5 b; kept for the seeds and the test fixtures): tasks and
+// Record loader of the seeds, work tables (written for the Grist → PostgreSQL import,
+// docs/decisions/0001-postgresql-seul-stockage.md; kept for the seeds and the test fixtures): tasks and
 // their events, merge log, alignment reviews, directory import arbitrations, reports (shares, generations), benchmark
 // peer lists. Pure, like directory.ts: the people are those of the directory transformation (stable ids), found again
 // through their Grist row (Ref:Annuaire / Annuaire_id) or their uid. Same rules: nothing dropped silently, every case
@@ -74,7 +74,7 @@ export const isArbitrationTable = (t: string) => /^Arbitrage_[A-Za-z0-9_]+$/.tes
 
 const ALIGNMENT_SOURCES: Record<string, { source: string; candidate: string }> = {
   Alignement_IdRef: { source: 'idref', candidate: 'PPN_candidat' },
-  Alignement_HAL: { source: 'hal', candidate: 'IdHAL_i_candidat' },   // the HAL person (docs/plan-alignement-idhal-i.md, D4)
+  Alignement_HAL: { source: 'hal', candidate: 'IdHAL_i_candidat' },   // the HAL person (docs/domaines/alignements.md)
   Alignement_ORCID: { source: 'orcid', candidate: 'ORCID_candidat' },
   Alignement_OpenAlex: { source: 'openalex', candidate: 'OpenAlex_candidat' },
   Alignement_Scopus: { source: 'scopus', candidate: 'Scopus_candidat' },

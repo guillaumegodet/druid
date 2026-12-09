@@ -2,7 +2,7 @@
 // cells of the table view (lib/directory/pg/tableClient.ts) and of the LDAP review.
 //
 // Pure module shared by the browser and the PostgreSQL commands of the domain API (lib/directory/pg/commands.ts). The
-// field builders of the Grist commands went with the Grist storage (druid-internal docs/plan-retrait-grist.md, lot 2).
+// field builders of the Grist commands went with the Grist storage (docs/decisions/0001-postgresql-seul-stockage.md).
 import type { Affiliation } from '../../types';
 import { normalizeFuzzyDate, fuzzyDateLowerBound, fuzzyDateUpperBound, isFuzzyDatePast } from '../dates';
 import {

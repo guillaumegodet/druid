@@ -1,7 +1,8 @@
-// Scenario of the directory commands (druid-internal docs/plan-migration-postgresql.md, lot 6 b): the commands run on
+// Scenario of the directory commands (docs/decisions/0001-postgresql-seul-stockage.md): the commands run on
 // the imported fixture; each step's result and the directory read back after it — records, structures, merge log, ABES
 // marks — are snapshotted. The scenario was a contract with the Grist implementation until lot 2 of
-// docs/plan-retrait-grist.md: the snapshots hold the results both gave. Needs DATABASE_URL (druid_owner: the import
+// docs/decisions/0001-postgresql-seul-stockage.md: the snapshots hold the results both gave. Needs DATABASE_URL
+// (druid_owner: the import
 // empties tables); run by the « database » CI job and `npm run test:db`. Rolled back: nothing is left in the database.
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { sql } from 'kysely';
@@ -184,7 +185,7 @@ describe.skipIf(!url)('DirectoryCommands scenario', () => {
     dir.Annuaire!.push(row(110, { ...twin, LABO: 'LAB1', team: '' }), row(111, { ...twin, LABO: 'zzz', team: '' }));
     const work = gristWorkFixture();
     const read = async (s: Store) => ({
-      // fieldProvenance: PostgreSQL only (fields merged by source, druid-internal `docs/plan-maj-chercheurs.md`) —
+      // fieldProvenance: PostgreSQL only (fields merged by source, docs/decisions/0010-provenance-par-champ.md) —
       // documented difference, as in the repository and LDAP contracts.
       people: (await s.repo.people(ALL)).items.map(({ fieldProvenance: _p, ...p }) => ({ ...p, lastSync: '' })),
       structures: (await s.repo.structures()).items.filter((x) => !['S-13', 'S-14'].includes(x.id)), // rows the import leaves out

@@ -1,6 +1,6 @@
 /**
  * @file planFeatures.ts
- * @description Features a plan may lock (druid-internal docs/plan-druid-saas.md, § 5.2 and lot 6 b): `plan.features.locked`
+ * @description Features a plan may lock (docs/domaines/saas.md): `plan.features.locked`
  * of the control plane lists them. Shared by the API middleware (functions/api/_middleware.js refuses the routes of a
  * locked feature) and the front (a locked entry stays visible with its upgrade note instead of disappearing).
  */

@@ -26,7 +26,7 @@ import { WorkTitle, fetchWorkTitle, openAlexWorkUrl } from '../../lib/pairs/open
 const PAGE = 50;
 
 /**
- * Shared references of a pair (cited works, lot 3 of druid-internal `docs/plan-binomes-citations.md`): the count,
+ * Shared references of a pair (cited works, docs/domaines/binomes-reseau.md): the count,
  * and on demand the rarest ones with their title fetched from OpenAlex, each linked to openalex.org.
  */
 export const SharedReferences: React.FC<{ s: PairSuggestion; className?: string }> = ({ s, className = '' }) => {
@@ -176,8 +176,8 @@ const FeedbackButtons: React.FC<{ s: PairSuggestion; busy: boolean; onFeedback: 
 };
 
 /**
- * « Suggested connections » of the Researcher pairs sub-tab (druid-internal `docs/archive/plan-binomes-chercheurs.md`,
- * lot 3): researchers of different labs who never co-signed, ranked by their common co-authors and their OpenAlex
+ * « Suggested connections » of the Researcher pairs sub-tab (docs/domaines/binomes-reseau.md): researchers of
+ * different labs who never co-signed, ranked by their common co-authors and their OpenAlex
  * topics (subfields for a network without topics) over the period, each row saying why.
  */
 export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }> = ({ slug, range }) => {

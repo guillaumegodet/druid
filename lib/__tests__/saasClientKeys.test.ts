@@ -1,4 +1,4 @@
-// API keys of the establishment (druid-internal docs/plan-druid-saas.md, lot 6 a-2): what is accepted as an address, a
+// API keys of the establishment (docs/domaines/saas.md): what is accepted as an address, a
 // model or a key, and how the answers of the services become a test outcome (never echoing the key).
 import { describe, expect, it } from 'vitest';
 import { checkLlm, checkScopus, llmEnvOf, normalizeKey, normalizeLlmBase, normalizeModel, DEFAULT_LLM_BASE } from '../saas/clientKeys';

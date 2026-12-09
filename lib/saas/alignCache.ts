@@ -1,7 +1,7 @@
 /**
  * @file alignCache.ts
  * @description Alignment caches of the people in the database of a tenant (table `align_cache` of its schema, migration
- * 20261021180000; druid-internal docs/plan-druid-saas.md, lot 3 b). On Nantes the scripts write
+ * 20261021180000; docs/domaines/saas.md). On Nantes the scripts write
  * `<source>_align_cache.json` next to the server, which serves and reads the files; on a multi-tenant deployment the
  * runner stores each file here after a run, and the Functions serve `/<name>.json` and read the review from it.
  */

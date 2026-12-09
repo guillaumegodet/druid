@@ -1,6 +1,6 @@
 /**
- * Nightly copy of the PostgreSQL directory into the instance's Grist document (druid-internal
- * docs/plan-migration-postgresql.md, lot 8 e): Etablissements, Structures, Annuaire, row by row with the same ids, so
+ * Nightly copy of the PostgreSQL directory into the instance's Grist document
+ * (docs/decisions/0001-postgresql-seul-stockage.md): Etablissements, Structures, Annuaire, row by row with the same ids, so
  * that the managers' work tables and their `Ref` columns keep pointing at the right rows (D4).
  *
  * DRY-RUN by default (plan and report only), `--apply` writes. A table whose copy would remove more
@@ -8,7 +8,7 @@
  * the document. Formula columns are never written. The report (JSON + Markdown) names tables, row ids and columns,
  * never a value.
  *
- * The only part of Druid that still needs Grist (druid-internal docs/plan-retrait-grist.md, D1): its own variables,
+ * The only part of Druid that still needs Grist (docs/decisions/0001-postgresql-seul-stockage.md): its own variables,
  * GRIST_COPY_DOC_ID and GRIST_COPY_API_KEY (D3), its own code in lib/gristCopy/ (plan + client), which nothing else
  * imports (lib/__tests__/gristCopyIsolation.test.ts). Ending the copy = this script, that folder and the ofelia job
  * druid-pg-to-grist.

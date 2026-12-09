@@ -1,4 +1,4 @@
-// Axis reviews of a structure in the Axes tab (druid-internal docs/plan-axes-embeddings.md, lot 3): loaded through the
+// Axis reviews of a structure in the Axes tab (docs/domaines/tableau-de-bord.md): loaded through the
 // domain API (/api/v1/axis-reviews, PostgreSQL instances), kept in a key index, written with an optimistic update.
 import { useCallback, useEffect, useState } from 'react';
 import { DirectoryApi } from '../../lib/directoryApi';

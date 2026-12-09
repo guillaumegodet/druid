@@ -57,7 +57,7 @@ export interface DashboardPublication {
     region?: string;
     /**
      * Parent university of a hospital or institute (never set on a university), only when
-     * known — exports since 2026-10-07 (docs/archive/plan-collaboration-pays.md, lot 1 a).
+     * known — exports since 2026-10-07 (docs/domaines/tableau-de-bord.md).
      */
     parent?: { ror: string | null; name: string };
   }[];
@@ -105,7 +105,7 @@ export interface DashboardPublication {
   /**
    * United Nations Sustainable Development Goals OpenAlex assigns to the work (number 1-17 and classifier score),
    * best score first; key absent when none, and from exports predating 2026-10-22
-   * (druid-internal docs/plan-odd-sdg.md).
+   * (docs/domaines/tableau-de-bord.md).
    */
   sdgs?: { id: number; score: number }[];
   // phase 4: Journals / Keywords / Axes / List / Charter
@@ -117,7 +117,7 @@ export interface DashboardPublication {
   chosenAxe: string | null;
   /** Rationale of the classification (triggering keywords, or the model's reason with the closest sub-theme). */
   axeMotivation: string | null;
-  /** Axes by embeddings (druid-biblio axes_embeddings, docs/plan-axes-embeddings.md): confidence in [0, 1], secondary
+  /** Axes by embeddings (druid-biblio axes_embeddings, docs/domaines/tableau-de-bord.md): confidence in [0, 1], secondary
    * axes, method (`embeddings+llm`, `embeddings`, `keywords`); absent from older exports. */
   axeConfidence?: number | null;
   axesSecondary?: string[];
@@ -181,7 +181,7 @@ export interface AuthorMeta {
    * headcounts (`Nantes Université`, `Pôle S&T`), these are the acronyms of its member
    * labs (`teamLabel` = « laboratoire »), resolved by the export from the labs'
    * headcounts and corpora — empty for ≈ 25 % of the signatures (abbreviated
-   * OpenAlex spellings). See docs/archive/plan-collab-consortium.md, lot 0.
+   * OpenAlex spellings). See docs/domaines/tableau-de-bord.md.
    */
   teams: string[];
   isPhd: boolean;

@@ -28,7 +28,7 @@ const RECORD_TYPES: Record<string, StructureIdType[]> = {
 };
 
 /**
- * Identifiers of an existing structure on PostgreSQL (druid-internal docs/plan-druid-saas.md, lot 4 d): the
+ * Identifiers of an existing structure on PostgreSQL (docs/domaines/saas.md): the
  * multi-valued list of structure_identifier — primary, source, date of the last check, link to the record — with
  * « add », « remove », « make primary ». The decisions on the alignment candidates stay on the alignment page.
  */

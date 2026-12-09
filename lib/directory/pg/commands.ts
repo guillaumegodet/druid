@@ -1,4 +1,4 @@
-// PostgreSQL implementation of the directory commands (druid-internal docs/plan-migration-postgresql.md, lot 6 b):
+// PostgreSQL implementation of the directory commands (docs/decisions/0001-postgresql-seul-stockage.md):
 // record (creation, update with its memberships, groups, OpenAlex author id, validations, ABES marks) and structures.
 // Same contract as the Grist commands (lib/directory/commands.ts): same checks, same errors, and the record read back
 // afterwards is the same (contract tests: lib/__tests__/pgCommands.integration.test.ts). Each command is one
@@ -236,7 +236,7 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
     return { values, replaced, extra, employer };
   };
   /**
-   * Fields merged by source (druid-internal `docs/plan-maj-chercheurs.md`): the record's values are a human choice
+   * Fields merged by source (docs/decisions/0010-provenance-par-champ.md): the record's values are a human choice
    * (form, import line kept); the values of an import are first stored under its source (ctx.fieldObservation).
    */
   const writeMerged = async (trx: Transaction<DB>, personId: string, r: Researcher, ctx: CommandContext, employer: { id: string | null } | undefined) => {
@@ -276,7 +276,7 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
         const id = await employerIdOf(observed.value);
         observed = id === undefined ? undefined : { ...observed, value: id };
       }
-      // D7 (druid-internal `docs/plan-maj-chercheurs.md`): the record sends back the stored value it was read with. If
+      // docs/decisions/0010-provenance-par-champ.md: the record sends back the stored value it was read with. If
       // it changed since (another user, the LDAP sync), a field left as it was keeps the new value instead of
       // reverting it as a « correction », and a field typed over is refused: two corrections never silently collide.
       const read = r.fieldProvenance?.[provenanceKey[field]];
@@ -322,7 +322,7 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
     return (id: string | null) => (id === null ? null : byId.get(String(id)) ?? id);
   };
   /**
-   * Primary identifiers of the record (and secondary IdHAL_i). Lot 4 b of druid-internal `docs/plan-maj-chercheurs.md`:
+   * Primary identifiers of the record (and secondary IdHAL_i), docs/decisions/0010-provenance-par-champ.md:
    * each value is recorded with its source (ctx.identifierSource for an import, else `manual` / `job` by author), and a
    * value a person removes from the record is « Rejeté » for the alignment of its source, so that sync_openalex /
    * sync_hal do not write it back. An import never removes (it only completes).
@@ -351,7 +351,7 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
     const rejected = typedInRecord ? new Set<string>() : await rejectedValues(trx, personId);
     // Three-way merge with the identifiers the form loaded (r.baseIdentifiers): a scheme the person left alone while
     // its primary value changed in the meantime (a researcher in SoVisu+, a job, another manager) keeps the new value
-    // (lot 4 of druid-internal docs/plan-retour-identifiants-sovisuplus.md: never write back what was just changed).
+    // (docs/domaines/graphe-crisalid.md: never write back what was just changed).
     const base = r.baseIdentifiers ? identifiersOf({ identifiers: r.baseIdentifiers } as Researcher) : null;
     const primaries = base
       ? new Map((await trx.selectFrom('person_identifier').select(['scheme', 'value']).where('person_id', '=', personId)
@@ -409,7 +409,7 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
   return {
     annuaireColumns: async () => RECORD_FIELDS,
 
-    // Order of the sources of the fields merged by source (lot 5 of druid-internal `docs/plan-maj-chercheurs.md`).
+    // Order of the sources of the fields merged by source (docs/decisions/0010-provenance-par-champ.md).
     sourceOrders: async (ctx) => {
       if (!ctx.scope.all) throw new ApiError(403, 'Forbidden');
       return { fields: await readSourceOrders(db), profiles: SOURCE_PROFILES };
@@ -425,12 +425,12 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
       return named(trx, effect, field);
     }),
 
-    // Batch of a file or site import (case 19 of druid-internal `docs/plan-maj-chercheurs.md`).
+    // Batch of a file or site import (docs/decisions/0010-provenance-par-champ.md).
     openImportBatch: (source, label, ctx) => writing(ctx, async (trx) =>
       String((await trx.insertInto('import_batch').values({ kind: 'import', source, label: label.slice(0, 300) || null, created_by: ctx.actor ?? null } as any)
         .returning('id').executeTakeFirstOrThrow()).id)),
 
-    // Fields merged by source (druid-internal `docs/plan-maj-chercheurs.md`): the record's « sources » panel.
+    // Fields merged by source (docs/decisions/0010-provenance-par-champ.md): the record's « sources » panel.
     fieldSources: async (recordId, ctx) => {
       if (!isRowId(recordId)) throw new ApiError(400, 'Invalid record identifier (row id missing)');
       const person = await personOfRecord(db as any, ctx.scope, recordId);
@@ -802,7 +802,7 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
       // An existing person keeps its own fields: only the membership comes back.
       const written = existing ? Object.fromEntries(Object.entries(fields).filter(([k]) => MEMBERSHIP_FIELDS.includes(k))) : fields;
       // A re-created person gets the snapshot's birth date and grade as `legacy` values, not as manual corrections (the
-      // values moved to the kept person at the merge stay there: druid-internal `docs/plan-maj-chercheurs.md`, case 20).
+      // values moved to the kept person at the merge stay there, docs/decisions/0010-provenance-par-champ.md).
       await writeRecordFields(trx, personId, membershipId, written, existing ? undefined : { source: 'legacy', explicit: false });
       const restoredRowId = Number(membershipId);
       await trx.updateTable('merge_log').set({ restored: true, restored_person_id: personId, legacy_restored_rowid: restoredRowId }).where('id', '=', String(logId)).execute();

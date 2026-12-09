@@ -1,5 +1,5 @@
-// Node host of the directory domain API (/api/v1) for server.cjs — druid-internal
-// docs/plan-migration-postgresql.md, lot 1 — and storage client of the Node jobs (lot 3: scripts/lib/storage.cjs).
+// Node host of the directory domain API (/api/v1) for server.cjs —
+// docs/decisions/0001-postgresql-seul-stockage.md — and storage client of the Node jobs (lot 3: scripts/lib/storage.cjs).
 //
 // Bundled by `npm run build:server` (esbuild) into server-api.cjs, which server.cjs requires: the
 // TypeScript domain code (lib/directory/*) then runs unchanged on Node and in the Cloudflare Functions.
@@ -154,8 +154,8 @@ const projectChatOf = (db: Parameters<typeof createCallPassageStore>[0]) => {
 
 /**
  * Directory storage of the server: repository, publications store, domain commands and work ports on the PostgreSQL
- * database of the instance, created once and shared by `/api/v1` and the other routes of server.cjs (druid-internal
- * docs/plan-migration-postgresql.md, lot 3 c; the Grist storage was removed in lot 2 of docs/plan-retrait-grist.md).
+ * database of the instance, created once and shared by `/api/v1` and the other routes of server.cjs (the Grist storage
+ * was removed: docs/decisions/0001-postgresql-seul-stockage.md).
  */
 export const createServerStorage = (options: ApiV1Options) => {
   if (!options.databaseUrl) throw new Error('The directory storage needs DRUID_DATABASE_URL');
@@ -183,13 +183,13 @@ export const createServerStorage = (options: ApiV1Options) => {
     publications, repository, commands, tables,
     ldap: options.hasLdap ? createPgLdapCommands({ db, repository, ldap: ldapSource }) : undefined,
     /** After each LDAP sync (server.cjs): LDAP values of the fields merged by source, stored as the `ldap` source
-     * (druid-internal `docs/plan-maj-chercheurs.md`, lot 2 a). */
+     * (docs/decisions/0010-provenance-par-champ.md). */
     observeLdapFields: options.hasLdap ? async () => {
       const summary = await observeLdapFields(db, (await ldapStatus()).data || {});
       repository.invalidate();
       return summary;
     } : null,
-    /** « To process › Source conflicts » (druid-internal `docs/plan-maj-chercheurs.md`, lot 2 d), PostgreSQL only. */
+    /** « To process › Source conflicts » (docs/decisions/0010-provenance-par-champ.md), PostgreSQL only. */
     fieldConflicts: createFieldConflictsStore(db),
     align: align!,
     structureAlign,
@@ -210,13 +210,13 @@ export const createServerStorage = (options: ApiV1Options) => {
     graphOverview: options.graphActions && options.graphActions !== 'off'
       ? () => graphActionsOverview(db, options.graphAcceptedTypes) : null,
     graphMode: options.graphActions || 'off',
-    /** Identifier actions received from SoVisu+ (Administration, lot 6 of druid-internal
-     * docs/plan-retour-identifiants-sovisuplus.md): null until the consumer received a message. */
+    /** Identifier actions received from SoVisu+ (Administration,
+     * docs/domaines/graphe-crisalid.md): null until the consumer received a message. */
     inboundOverview: () => inboundOverview(db),
-    /** « Calls for proposals » tab: calls of the funding programmes matched to the researchers (druid-internal
-     * docs/plan-funding-calls.md, lot 1), PostgreSQL only. */
+    /** « Calls for proposals » tab: calls of the funding programmes matched to the researchers
+     * (docs/domaines/appels-financement.md), PostgreSQL only. */
     calls: createCallsStore(db),
-    /** Opinions on the suggested connections between researchers (`docs/archive/plan-binomes-chercheurs.md` lot 4), PostgreSQL only. */
+    /** Opinions on the suggested connections between researchers (docs/domaines/binomes-reseau.md), PostgreSQL only. */
     pairFeedback: createPairFeedbackStore(db),
     /** Doctoral theses of the researchers, read from theses.fr (scripts/sync_theses.ts, plan-funding-calls lot 5). */
     theses: createThesisStore(db),

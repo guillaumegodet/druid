@@ -1,5 +1,5 @@
-// PostgreSQL people and memberships → directory rows (lib/directory/people.ts), druid-internal
-// docs/plan-migration-postgresql.md, lot 6 a. One row per membership, the person fields repeated on each (as the
+// PostgreSQL people and memberships → directory rows (lib/directory/people.ts),
+// docs/decisions/0001-postgresql-seul-stockage.md. One row per membership, the person fields repeated on each (as the
 // Grist Annuaire did), so that the business rules — grouping of qualified multi-row people included — give the
 // same researchers on both stores. Values the import could not normalize are read back from `extra`, where it kept
 // them under their Grist column id (lib/seed/directory.ts). Pure.

@@ -1,4 +1,4 @@
-// PDF of a saved report (docs/plan-mes-rapports.md § 4.4): cover with the report's own name,
+// PDF of a saved report (docs/domaines/rapports.md): cover with the report's own name,
 // description and scope, the global methodological note, then the visible blocks in order —
 // sections, text, key figures and the captured charts (with their notes, their scope when it
 // departs from the report context, and the /embed link of the interactive version).

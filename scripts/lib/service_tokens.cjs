@@ -1,5 +1,5 @@
 // Service tokens: machine clients (druid-biblio ETL, media_watch…) reading the directory through /api/v1 without a
-// Keycloak session (druid-internal docs/plan-migration-postgresql.md, lot 8 a).
+// Keycloak session (docs/decisions/0001-postgresql-seul-stockage.md).
 //
 // Configuration: DRUID_SERVICE_TOKENS = comma-separated `<name>:<sha256 hex of the token>` entries. Only the
 // fingerprint is stored on the server; the token itself goes to the client (its own secret store). A client sends

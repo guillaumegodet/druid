@@ -1,4 +1,4 @@
-// Pages of the portal « create my Druid » (druid-internal docs/plan-druid-saas.md, lot 2 a-e), server-rendered by
+// Pages of the portal « create my Druid » (docs/domaines/saas.md), server-rendered by
 // functions/start/[[path]].js: home (e-mail → magic link, list of one's Druids), the three-step assistant
 // (establishment, labs, confirmation — plain JavaScript on the relays /start/api/*), the construction page.
 // French and English side by side: the portal has no language setting.

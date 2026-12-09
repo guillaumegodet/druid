@@ -1,5 +1,6 @@
-// Directory storage on PostgreSQL, assembled once for every runtime (druid-internal docs/plan-migration-postgresql.md,
-// lot 10 a): the Node server (server/apiV1.ts createServerStorage) and the Cloudflare Functions (functions/_lib/storage.js,
+// Directory storage on PostgreSQL, assembled once for every runtime
+// (docs/decisions/0001-postgresql-seul-stockage.md): the Node server (server/apiV1.ts createServerStorage) and the
+// Cloudflare Functions (functions/_lib/storage.js,
 // one database client per request through Hyperdrive) build the same repository, domain commands, publications store
 // and « tables » view from a Kysely instance.
 import type { Db } from '../../db/client';
@@ -37,7 +38,7 @@ export const createPgStorage = ({ db, loadLdapCache, tablesActor = 'server', ali
     /** Migrated tables seen as the former Grist document (reads of server.cjs, jobs, reports): lib/directory/pg/tableClient.ts. */
     tables: createPgTableClient({ db, actor: tablesActor }),
     align: alignCommands,
-    /** Identifiers of the structures and their alignment (druid-internal docs/plan-druid-saas.md, lot 4). */
+    /** Identifiers of the structures and their alignment (docs/domaines/saas.md). */
     structureAlign: createPgStructureAlignCommands({ db, repository }),
   };
 };

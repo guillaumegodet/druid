@@ -1,5 +1,5 @@
 // Run: docker run --rm -v "$PWD":/app -w /app -e DRUID_ENV=test node:24-slim node scripts/tests/test-instance-guard.cjs
-// Non-production instance (plan-separation-test-prod-rssi.md, lot 3): reserved to super admins, nothing public.
+// Non-production instance (docs/exploitation/deploiement.md): reserved to super admins, nothing public.
 const path = require('path');
 
 if ((process.env.DRUID_ENV || 'production') === 'production') {

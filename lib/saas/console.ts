@@ -1,6 +1,6 @@
 /**
  * @file console.ts
- * @description DirlaData console (druid-internal docs/plan-druid-saas.md, lot 6 c): what the super-administration on
+ * @description DirlaData console (docs/domaines/saas.md): what the super-administration on
  * `SAAS_ADMIN_HOST` reads and changes in the control plane — the tenants and their activity, the plan and the status
  * of a tenant, the relaunch of a job, the journal of the console (`console_event`). Access: a console session
  * (`session.kind = 'console'`) of an address of `SAAS_SUPERADMIN_EMAILS` (functions/console).

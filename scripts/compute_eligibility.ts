@@ -1,6 +1,6 @@
 /**
  * Computes the eligibility of the researchers to the open and forthcoming calls reserved by career stage
- * (druid-internal docs/plan-funding-calls.md, lot 5): the rule of each call is read from its collected text
+ * (docs/domaines/appels-financement.md): the rule of each call is read from its collected text
  * (lib/calls/eligibility.ts, ERC Starting / Consolidator so far), every present researcher with a defended thesis
  * (scripts/sync_theses.ts) is evaluated, the eligible and those to check are kept for the view « Candidates ». A call
  * that is closed or no longer states a rule loses its candidates. Refused unless the instance runs on PostgreSQL.

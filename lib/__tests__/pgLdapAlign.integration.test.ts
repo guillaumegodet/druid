@@ -1,7 +1,8 @@
-// Scenario of the LDAP review and alignment commands (druid-internal docs/plan-migration-postgresql.md, lot 6 d): the
+// Scenario of the LDAP review and alignment commands (docs/decisions/0001-postgresql-seul-stockage.md): the
 // commands run on the imported fixture, with fixed LDAP and alignment caches; each step's result (diffs, writes,
 // refusals) and the directory and reviews read back after it are snapshotted. The scenario was a contract with the
-// Grist implementation until lot 2 of docs/plan-retrait-grist.md: the snapshots hold the results both gave. Needs
+// Grist implementation until its removal (docs/decisions/0001-postgresql-seul-stockage.md): the snapshots hold the
+// results both gave. Needs
 // DATABASE_URL (druid_owner: the import empties tables); run by the « database » CI job and `npm run test:db`. Rolled
 // back: nothing is left in the database.
 import { afterAll, describe, expect, it, vi } from 'vitest';
@@ -31,7 +32,7 @@ vi.setConfig({ testTimeout: 60000 });
 class Rollback extends Error {}
 
 /**
- * Fields merged by source (druid-internal `docs/plan-maj-chercheurs.md`): their provenance and LDAP marks are left out of
+ * Fields merged by source (docs/decisions/0010-provenance-par-champ.md): their provenance and LDAP marks are left out of
  * the state read back, as when the scenario was compared with Grist (which locked them as LDAP fields).
  */
 const withoutMergedMarks = (x: unknown) => JSON.parse(JSON.stringify(x ?? null), (_k, v) => {

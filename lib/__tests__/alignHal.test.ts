@@ -1,4 +1,4 @@
-// HAL in the unified alignment view (druid-internal docs/plan-alignement-idhal-i.md, lot 3): one researcher, several HAL
+// HAL in the unified alignment view (docs/domaines/alignements.md): one researcher, several HAL
 // persons — the first checked one is the primary IdHAL_i, the others secondary. Fictitious data.
 import { describe, it, expect } from 'vitest';
 import { tokenAlignTexts } from '../directory/alignTexts';

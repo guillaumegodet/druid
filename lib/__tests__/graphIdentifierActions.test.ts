@@ -1,5 +1,6 @@
-// Removals carried to the CRISalid knowledge graph (lib/graph/identifierActions.ts, lot 11 b of druid-internal
-// docs/plan-migration-postgresql.md): plan derived from the directory and the state of the graph, message format.
+// Removals carried to the CRISalid knowledge graph (lib/graph/identifierActions.ts,
+// docs/decisions/0001-postgresql-seul-stockage.md): plan derived from the directory and the state of the graph,
+// message format.
 import { describe, expect, it } from 'vitest';
 import {
   comparableValue, planGraphActions, removalMessage, removalRoutingKey,

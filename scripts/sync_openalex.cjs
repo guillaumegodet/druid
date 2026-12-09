@@ -3,7 +3,7 @@
  *
  * Goal: maintain `OpenAlex_ids`, the REVIEWED list of OpenAlex author profiles of a record
  * (A-ids separated by `|`), exported as is in the `openalex` column of people.csv.
- * Plan : docs/archive/plan-alignement-openalex.md. Socle : scripts/lib/align_common.cjs.
+ * Plan : docs/domaines/alignements.md. Socle : scripts/lib/align_common.cjs.
  * What differs from the IdRef / ORCID / HAL alignments:
  * - multi-valued: main profile + fragments (secondary profiles created by OpenAlex);
  * - unstable: a validated A-id can be merged or vanish → periodic `verify` mode;
@@ -109,8 +109,8 @@ const AUTHOR_SELECT = 'id,display_name,display_name_alternatives,works_count,orc
 const store = makeStore({ cachePath: 'openalex_align_cache.json', progressPath: 'openalex_align_progress.json' });
 /** `key::A-id` pairs flagged « Identité mêlée » in the review table (loaded by main, read by verifyPerson). */
 const MIXED_KEYS = new Set();
-// `uid::A-id` set aside by a person: « Rejeté » in the review, or removed from the record (lot 4 b of druid-internal
-// `docs/plan-maj-chercheurs.md`, written as « Rejeté »). Never written back to OpenAlex_ids.
+// `uid::A-id` set aside by a person: « Rejeté » in the review, or removed from the record (lot 4 b of
+// docs/decisions/0010-provenance-par-champ.md, written as « Rejeté »). Never written back to OpenAlex_ids.
 const REJECTED_KEYS = new Set();
 const setAside = (key, id) => MIXED_KEYS.has(`${key}::${id}`) || REJECTED_KEYS.has(`${key}::${id}`);
 const { loadCache, writeCache, writeProgress } = store;

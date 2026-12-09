@@ -1,6 +1,6 @@
 /**
  * align_targets.cjs — which Annuaire records an alignment run processes, per source
- * (docs/archive/plan-recherche-alignement-maitrisee.md, lot 2). One definition shared by the five scripts
+ * (docs/domaines/alignements.md). One definition shared by the five scripts
  * (sync_idref_qualinka, sync_orcid, sync_hal, sync_openalex, sync_scopus) and by the estimate
  * route of server.cjs (/api/align/estimate): the launch window counts exactly what a run does.
  *
@@ -55,7 +55,7 @@ const TARGET_SOURCES = {
   hal: {
     cachePath: 'hal_align_cache.json',
     modes: ['search', 'verify'],
-    // A record with an IdHAL_i only (HAL person without IdHAL) is verified, not searched (docs/plan-alignement-idhal-i.md).
+    // A record with an IdHAL_i only (HAL person without IdHAL) is verified, not searched (docs/domaines/alignements.md).
     eligible: (p, mode) => {
       const known = !!String(p.idhal || '').trim() || !!String(p.idhalI || '').trim();
       return mode === 'verify' ? known : !known;

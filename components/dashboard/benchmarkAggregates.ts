@@ -620,7 +620,7 @@ export function computePeerRelativeTopicSignature(
 }
 
 // --- Sustainable Development Goals vs the peer group (« Sustainable Development Goals » view,
-// druid-internal docs/plan-odd-sdg.md, lot 3): same mechanics as the Topic signature above, with
+// docs/domaines/tableau-de-bord.md): same mechanics as the Topic signature above, with
 // POST /api/benchmark/sdg-distribution (one OpenAlex group_by per institution, cached on the
 // druid-biblio side). Local shares come from DashboardPublication.sdgs (a publication counts in
 // each of its goals, as in sdgAggregates.ts); peer shares from the counts per goal of the group.

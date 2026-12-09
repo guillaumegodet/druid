@@ -1,4 +1,4 @@
-// « My project » assistant of the calls for proposals (druid-internal docs/plan-funding-calls.md, lot 7), server side:
+// « My project » assistant of the calls for proposals (docs/domaines/appels-financement.md), server side:
 // the language model writes a few search queries from the project, the queries and the project text are embedded, the
 // passages of the open calls are ranked (lib/calls/projectSearch.ts) and the system prompt of the answer is built from
 // the calls found. The answer itself is streamed by server.cjs (same SSE as the other assistants).

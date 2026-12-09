@@ -1,4 +1,4 @@
-// Grist → PostgreSQL import of the work tables (druid-internal docs/plan-migration-postgresql.md, lot 5 b), on the
+// Grist → PostgreSQL import of the work tables (docs/decisions/0001-postgresql-seul-stockage.md), on the
 // fictitious directory and work tables of fixtures/.
 import { describe, expect, it } from 'vitest';
 import { ISSUE_EXPLANATIONS, mergeReport, personUuid, transformDirectory } from '../seed/directory';

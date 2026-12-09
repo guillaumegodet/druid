@@ -1,5 +1,6 @@
-// Texts of the alignment diffs (reasons and details of the conflicts), druid-internal docs/plan-migration-postgresql.md,
-// lot 2 e. The diffs are computed by the server (lib/directory/alignments.ts), where the Lingui macros cannot run: the
+// Texts of the alignment diffs (reasons and details of the conflicts),
+// docs/decisions/0001-postgresql-seul-stockage.md. The diffs are computed by the server
+// (lib/directory/alignments.ts), where the Lingui macros cannot run: the
 // computation receives an AlignTexts. The server passes `tokenAlignTexts`, which writes each text as an invisible
 // token (key + arguments); the browser replaces the tokens of the diff it receives with `localizeAlignTokens` and its
 // own AlignTexts (lib/alignTextsI18n.ts), whose `t` messages are the ones the browser used before — same message ids,

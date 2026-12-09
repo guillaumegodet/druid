@@ -1,7 +1,7 @@
 // Record loader of the seeds, transformation part: directory rows in the record shape of the former Grist document
 // (the demo data, the test fixtures) in, rows of the schema out, plus a report. Written for the Grist → PostgreSQL
-// import (druid-internal docs/plan-migration-postgresql.md, lot 5; mapping of docs/migration-postgresql-mapping.md),
-// kept for the seeds when the import script went (druid-internal docs/plan-retrait-grist.md, lot 3), behaviour
+// import (docs/decisions/0001-postgresql-seul-stockage.md; mapping of docs/modele-donnees.md),
+// kept for the seeds when the import script went (docs/decisions/0001-postgresql-seul-stockage.md), behaviour
 // unchanged. No network, no database: the loader (load.ts) writes the rows. Nothing is dropped silently: every
 // Annuaire column has a destination, a value that cannot be normalized is kept in `extra` under its Grist column id,
 // and each such case is a report entry. The report names row ids and columns, never a value (no personal data in it).

@@ -27,7 +27,7 @@ import {
 import { visibleTabKeys } from '../../components/dashboard/tabAvailability';
 import type { DashboardDataset, DashboardPublication } from '../../components/dashboard/types';
 
-// Report scope and chart registry metadata (docs/plan-mes-rapports.md, lot 1).
+// Report scope and chart registry metadata (docs/domaines/rapports.md).
 // Fictitious corpus: 4 publications, 2 staff authors (ids 1 and 2).
 
 const pub = (over: Partial<DashboardPublication>): DashboardPublication => ({

@@ -1,4 +1,4 @@
-// In-page preview of a report (docs/plan-mes-rapports.md § 4.3): the resolved blocks rendered
+// In-page preview of a report (docs/domaines/rapports.md): the resolved blocks rendered
 // with the registry components — the same data, periods and parameters as the PDF (remote
 // payloads included, reportCharts.tsx).
 

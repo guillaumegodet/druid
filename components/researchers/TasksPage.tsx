@@ -58,7 +58,7 @@ const STATUS_TONE: Record<TaskStatus, string> = {
 
 const fmtDate = (iso: string): string => (iso ? new Date(iso).toLocaleString(numberLocale(), { dateStyle: 'short', timeStyle: 'short' }) : '');
 
-/** « À traiter › Tâches » tab (docs/archive/plan-chantiers-taches.md, lot 2): filters, table, inline detail
+/** « À traiter › Tâches » tab (docs/domaines/taches-doublons.md): filters, table, inline detail
  * with the event log and the workflow actions. Statuses come from lib/tasks (same table as the
  * server: a forbidden transition is refused there too). */
 export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, onOpenResearcher, onMerge, onUidSwitched, onMergeSeries, onResearchersChanged, onQualify }) => {
@@ -359,7 +359,7 @@ const TaskDetail: React.FC<{
     return i18n._(STATUS_LABELS[s]);
   };
   const needsText = (s: TaskStatus) => s === 'en_attente' || s === 'fait' || s === 'abandonnee';
-  // « Switch to the LDAP uid » (annuaire_uid_ldap, docs/archive/plan-statut-employeur-ldap.md, lot 2): rewrites
+  // « Switch to the LDAP uid » (annuaire_uid_ldap, docs/decisions/0008-statut-en-trois-axes.md): rewrites
   // uid_dyna on every row of the record, opens the SoVisu+ follow-up when the record had a former uid (ext_…
   // or student account E…U, both exported to SoVisu+), then closes the task.
   const uidSwitch = isOpenStatus(task.statut) ? uidSwitchOf(task) : null;

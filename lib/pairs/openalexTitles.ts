@@ -1,4 +1,4 @@
-// Titles of the references shared by a suggested pair (druid-internal docs/plan-binomes-citations.md, lot 3):
+// Titles of the references shared by a suggested pair (docs/domaines/binomes-reseau.md):
 // network.json only carries OpenAlex W-ids, the title, year and DOI are fetched from OpenAlex when a user asks for
 // them (a handful per opened row, within the anonymous budget of the viewer's IP), and cached for the session.
 

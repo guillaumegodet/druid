@@ -44,7 +44,7 @@ const TAB_LABELS: Record<Tab, MessageDescriptor> = {
   [Tab.CLASSIFICATION]: msg`Missions & topics`,
   [Tab.GOVERNANCE]: msg`Memberships`,
   // Ported from docker/druid-demo (lot 3) on 2026-09-18 — not connected to Grist, see
-  // LifecycleTab.tsx and docs/archive/plan-fusion-demo-2026-09.md.
+  // LifecycleTab.tsx.
   [Tab.LIFECYCLE]: msg`Lifecycle and lineage`,
 };
 

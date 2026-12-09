@@ -1,6 +1,6 @@
 /**
  * @file registryClient.ts
- * @description HTTP side of the registries of research structures (druid-internal docs/plan-druid-saas.md, § 4.2):
+ * @description HTTP side of the registries of research structures (docs/domaines/saas.md):
  * one `Registry` the alignment engine queries, built on `fetch` (injectable: the tests give it fixtures). Every call
  * is memoized for the run, retried once on a 429 / 5xx, and paced so that the open APIs are not hammered. The OpenAlex
  * key or mailto of the deployment goes on its calls (OPENALEX_API_KEY / OPENALEX_MAILTO).

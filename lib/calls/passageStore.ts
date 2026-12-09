@@ -1,5 +1,5 @@
-// PostgreSQL store of the passages of the open calls and their vectors (druid-internal docs/plan-funding-calls.md, lot
-// 7, « My project » assistant): written by scripts/embed_calls.ts, read by the server for the search. Server side only.
+// PostgreSQL store of the passages of the open calls and their vectors (docs/domaines/appels-financement.md,
+// « My project » assistant): written by scripts/embed_calls.ts, read by the server for the search. Server side only.
 import { sql, type Kysely } from 'kysely';
 import type { DB } from '../db/schema.gen';
 import type { CallText, PassageSection, ProjectHit, SearchablePassage } from './projectSearch';

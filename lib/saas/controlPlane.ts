@@ -1,6 +1,6 @@
 /**
  * @file controlPlane.ts
- * @description Control plane of a multi-tenant Druid deployment (druid-internal docs/plan-druid-saas.md, lot 1):
+ * @description Control plane of a multi-tenant Druid deployment (docs/domaines/saas.md):
  * the `saas` schema (db/saas/migrations) read by the Cloudflare Functions and by the jobs — tenants and their hosts,
  * plans, members, magic links and sessions. Pure helpers (host → schema name, member → rights, plan → capabilities)
  * live here too, so that the same rules apply to every runtime and can be unit-tested without a database.

@@ -1,4 +1,4 @@
-// Calls added by hand (druid-internal docs/plan-funding-calls.md, lot 6): the calls of the funders no collector reads
+// Calls added by hand (docs/domaines/appels-financement.md): the calls of the funders no collector reads
 // (Region, foundations, France 2030 calls of other operators, PHC, ADEME, internal calls…), added from the URL or the
 // PDF of the call — the server reads the text, the language model of the instance proposes the fields, a person reviews
 // them — or from the catalogue of the research office (CSV or spreadsheet). They live in programmes of the `manual`

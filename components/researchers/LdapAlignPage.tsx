@@ -15,7 +15,7 @@ import { VIEW_HELP } from '../../lib/helpLinks';
 import { ViewState, Researcher, Structure } from '../../types';
 
 /**
- * Two-tab LDAP alignment (docs/archive/plan-reorganisation-sync-ldap.md, lot 2), same template as
+ * Two-tab LDAP alignment (docs/domaines/ldap.md), same template as
  * the other alignment tools:
  * - « Rechercher manquants »: records without uid ↔ LDAP staff (LdapCandidatesPage) + LDAP uids
  * without Annuaire record (informative, creation planned in phase 2);

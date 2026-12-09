@@ -1,5 +1,5 @@
-// Restriction of a dashboard dataset to a report context (docs/plan-mes-rapports.md
-// § 4.1): headcount scope, publication filters, resolved period. Charts of the
+// Restriction of a dashboard dataset to a report context (docs/domaines/rapports.md): headcount scope, publication
+// filters, resolved period. Charts of the
 // registry are never filtered themselves — they receive the restricted dataset
 // and stay unchanged (lot 0 audit, § 9.1: all of them aggregate publication by
 // publication). Used by /embed, the report preview and the PDF.

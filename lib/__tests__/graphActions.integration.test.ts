@@ -1,5 +1,6 @@
-// Outbox of the corrections carried to the CRISalid knowledge graph (lib/graph/pg.ts, lot 11 b of druid-internal
-// docs/plan-migration-postgresql.md), against a migrated database as the application role: a pass reads the primary
+// Outbox of the corrections carried to the CRISalid knowledge graph (lib/graph/pg.ts,
+// docs/decisions/0001-postgresql-seul-stockage.md), against a migrated database as the application role: a pass reads
+// the primary
 // identifiers, records the removals with the author found in the audit log, refuses a mass removal; a sent action
 // updates the state. Needs DATABASE_URL_APP: run by the « database » CI job and `npm run test:db`. Rolled back.
 import { afterAll, describe, expect, it, vi } from 'vitest';

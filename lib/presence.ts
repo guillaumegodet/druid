@@ -1,7 +1,7 @@
 /**
  * @file presence.ts
  * @description The three axes that replace the INTERNE / EXTERNE / DEPART / PARTI status
- * (docs/archive/plan-statut-employeur-ldap.md, decisions of 2026-10-07):
+ * (docs/decisions/0008-statut-en-trois-axes.md):
  *
  * - **employer** — who pays: the home institution, another one, or not filled in (Grist `Employeur`);
  * - **presence** — is the person still in the unit: PRESENT, DEPART (end announced), PARTI;
@@ -88,7 +88,7 @@ const observedDeparture = (p: PresenceInput, today: string, endsAfter?: string):
 };
 
 /**
- * Presence in the unit. Order (docs/archive/plan-statut-employeur-ldap.md § 2, revised 2026-12-08):
+ * Presence in the unit. Order (docs/decisions/0008-statut-en-trois-axes.md, revised 2026-12-08):
  * 1. employment end AND membership end past ⇒ PARTI, above everything (rule of 2026-09-22);
  * 2. validation by a reliable list ⇒ its value, unless the sources have reported a departure since:
  *    a validated « present » yields to an observed departure (LDAP account closing or gone, employment

@@ -1,5 +1,5 @@
 // Run: docker run --rm -v "$PWD":/app -w /app node:24-slim node scripts/tests/server-without-grist.cjs
-// Lot 1 of druid-internal docs/plan-retrait-grist.md: on PostgreSQL, no route needs a Grist variable any more. Before
+// docs/decisions/0001-postgresql-seul-stockage.md: on PostgreSQL, no route needs a Grist variable any more. Before
 // it, removing VITE_GRIST_DOC_ID / GRIST_API_KEY emptied the scope of a lab account at login, hid « À traiter » and
 // answered 500 on the tasks, conflicts, peer lists, reports and structures.csv routes, although they read PostgreSQL.
 // The server is loaded without any Grist variable nor DRUID_STORAGE (PostgreSQL by default), with a fake storage.

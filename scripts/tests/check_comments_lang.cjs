@@ -15,8 +15,8 @@
 // Detection is a heuristic (accented letters, French quotes, or at least two
 // French function words on the same line). Quoted fragments (« … », “ … ”, "…")
 // are ignored so that data values such as the « Parti » status can stay in
-// French inside an English comment (see docs/conventions.md).
-// Context: docs/archive/plan-traduction-commentaires.md.
+// French inside an English comment (see docs/contribuer/conventions.md).
+// Context: docs/decisions/0006-langue-source-anglaise.md.
 
 const fs = require('fs');
 const path = require('path');
@@ -52,13 +52,16 @@ const DIRECTIVE = /^(eslint|@ts-|prettier|biome|noqa|type:|pylint|fmt:|istanbul|
 // Quoted fragments are data values, not prose to translate. A « … » quote may
 // span two comment lines: the opening or closing half is stripped on its own.
 const QUOTED = /«[^»]*»|“[^”]*”|"[^"]*"|`[^`]*`|«[^»]*$|^[^«]*»/g;
+// Repository paths are identifiers: the documentation pages have French names
+// (docs/domaines/appels-financement.md), which a comment cites as they are.
+const REPO_PATH = /(?:[\w.-]+\/)+[\w.-]+\.\w+/g;
 // Proper nouns and institutional names that legitimately keep their accents in
 // English prose, and the fictitious names of the demos and test fixtures (no \b: JavaScript word
 // boundaries are ASCII-only).
 const PROPER_NOUNS = /Conseil National des Universités|Nantes\s+Universit[ée]s?|Universit[ée]s?|Établissements?|HCÉRES|PÔLE|Prénom|École|Centrale|Référence|É[A-Z]{2,}|Chloé|[\wÀ-ÿ-]*Démo/g;
 
 function isFrench(text) {
-  const stripped = text.replace(QUOTED, ' ').replace(PROPER_NOUNS, ' ').trim();
+  const stripped = text.replace(QUOTED, ' ').replace(REPO_PATH, ' ').replace(PROPER_NOUNS, ' ').trim();
   if (!stripped) return false;
   if (ACCENTS.test(stripped)) return true;
   const words = (stripped.toLowerCase().match(/[a-zà-ÿ_']+/g) || []).filter((w) => !w.includes('_'));

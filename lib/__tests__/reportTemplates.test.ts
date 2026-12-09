@@ -11,7 +11,7 @@ import {
 } from '../../components/dashboard/report/templates';
 import type { DashboardDataset, DashboardPublication } from '../../components/dashboard/types';
 
-// Report templates (docs/plan-mes-rapports.md, lot 5). Fictitious lab dashboard: teams, no
+// Report templates (docs/domaines/rapports.md). Fictitious lab dashboard: teams, no
 // member labs (not composite), no strategic axis.
 const pub = (over: Partial<DashboardPublication>): DashboardPublication => ({
   year: 2023, title: 'T', doi: null, journal: null, pubType: 'Article de revue', teams: ['Team A'], sousStructures: [],

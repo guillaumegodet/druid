@@ -5,7 +5,7 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { numberLocale } from '../../lib/i18n';
 
 /**
- * « Data of the institution » card of « My institution » on a tenant (druid-internal docs/plan-druid-saas.md, lot 6 a-3),
+ * « Data of the institution » card of « My institution » on a tenant (docs/domaines/saas.md),
  * for the owners, also on a suspended tenant: the export of every data of the Druid (an archive prepared by the
  * runner, downloadable for 7 days) and its deletion (confirmed with its name, done 30 days later, cancellable until
  * then). API: functions/api/tenant (exports, deletion), rules in lib/saas/lifecycle.ts.

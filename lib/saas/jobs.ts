@@ -1,6 +1,6 @@
 /**
  * @file jobs.ts
- * @description Jobs a tenant asks for (druid-internal docs/plan-druid-saas.md, lot 3 a): the catalogue of the user
+ * @description Jobs a tenant asks for (docs/domaines/saas.md): the catalogue of the user
  * types with their parameters (zod), the key under which a live job excludes a second one (one alignment per source,
  * one ETL build at a time), the progress in the shape the alignment pages poll (the progress files of server.cjs,
  * lib/unifiedAlignRuns.ts), and the queries of the Functions: enqueue (the existing live job when there is one),

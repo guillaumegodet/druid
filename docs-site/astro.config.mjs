@@ -71,6 +71,7 @@ export default defineConfig({
 						'domaines/i18n',
 					],
 				},
+				{ label: 'Contribuer', items: ['contribuer/conventions'] },
 				{
 					label: 'Exploiter',
 					items: [

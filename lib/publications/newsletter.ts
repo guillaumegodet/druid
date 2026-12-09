@@ -1,5 +1,6 @@
-// News items of the general-public newsletter, publications side of the storage (D10 of druid-internal
-// docs/plan-migration-postgresql.md): PostgreSQL table `newsletter_item` on an instance on PostgreSQL (lot 14 a),
+// News items of the general-public newsletter, publications side of the storage (D10 of
+// docs/decisions/0001-postgresql-seul-stockage.md): PostgreSQL table `newsletter_item` on an instance on PostgreSQL
+// (lot 14 a),
 // Grist table `Newsletter` otherwise; Druid reads them through the PublicationsStore. Pure module, shared by the
 // browser and the API.
 import type { GristRecord } from '../directory/gristMapping';

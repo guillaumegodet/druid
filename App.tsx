@@ -120,7 +120,7 @@ function App() {
     }
   };
   const [structDiff, setStructDiff] = useState<StructuresLdapDiff | null>(null);
-  // Unified alignment page (docs/archive/plan-alignement-unifie.md): aggregates IdRef/ORCID/HAL/OpenAlex
+  // Unified alignment page (docs/domaines/alignements.md): aggregates IdRef/ORCID/HAL/OpenAlex
   // into one view per person — state separate from the 4 legacy pages (kept, see plan §5).
   const [unifiedDiff, setUnifiedDiff] = useState<UnifiedAlignDiff | null>(null);
   const [unifiedMode, setUnifiedMode] = useState<AlignMode>('search');
@@ -132,7 +132,7 @@ function App() {
   const [ldapCandDiff, setLdapCandDiff] = useState<LdapCandidatesDiff | null>(null);
   const [ldapCandProgress, setLdapCandProgress] = useState<LdapCandProgress | null>(null);
   const [ldapCandApplying, setLdapCandApplying] = useState(false);
-  // Two-tab LDAP alignment (docs/archive/plan-reorganisation-sync-ldap.md, lot 2): `ldapDiff`
+  // Two-tab LDAP alignment (docs/domaines/ldap.md): `ldapDiff`
   // (LDAP ↔ Annuaire comparison) feeds the « Vérifier les existants » tab.
   const [ldapMode, setLdapMode] = useState<LdapAlignMode>('search');
   /** Page the researcher form returns to (save or back): the LDAP page when « Create » of its
@@ -155,7 +155,7 @@ function App() {
     try { setLdapDiff(await GristService.computeLdapDiff()); }
     catch (err: any) { setError(apiErrorText(err) || t`Error computing the LDAP diff`); }
   };
-  // « À traiter » section (docs/archive/plan-chantiers-taches.md, lot 2): tasks, conflicts and merges tabs, admin-only.
+  // « À traiter » section (docs/domaines/taches-doublons.md): tasks, conflicts and merges tabs, admin-only.
   // The task list is loaded once for admins (the pill counts the open ones); `?tab=` in the URL.
   const tasksEnabled = isSuperAdmin() && hasCapability('HAS_TASKS');
   const tasksState = useTasks(tasksEnabled);
@@ -236,7 +236,7 @@ function App() {
 
   /** People › « All the headcount analyses »: Tableau de bord › People › Headcount on the lab of
    *  the filter when it has a dashboard, else the default structure (D4 of
-   *  docs/archive/plan-tableau-de-bord-familles.md). */
+   *  docs/domaines/tableau-de-bord.md). */
   const openStaffDashboard = (labAcronym: string | null) => {
     const slug = (labAcronym && dashboardSlugFor(labAcronym))
       || (dashboardSlugs.includes('univ-nantes') ? 'univ-nantes' : dashboardSlugs[0]);
@@ -517,7 +517,7 @@ function App() {
   };
 
   /** « Vérifier les existants » tab: regenerates the LDAP cache server-side (background job,
-   *  ~93,000 accounts, see docs/plan-architecture-multi-instances.md) then recomputes the diff. */
+   *  ~93,000 accounts, see docs/decisions/0013-configuration-par-instance-json.md) then recomputes the diff. */
   const rerunLdapVerify = async () => {
     if (!hasCapability('HAS_SERVER_JOBS')) {
       setError(t`LDAP synchronization: unavailable on this instance (no server job) — the comparison on the existing cache can still be viewed.`);
@@ -753,7 +753,7 @@ function App() {
   };
   /** « Rechercher partout »: runs runUnifiedAlign (lot 1) on the 4 sources in parallel, tracks
    *  the aggregated progress, reloads the diff at the end. `labo`/`group`: always provided by
-   *  UnifiedAlignPage (never a global run, see docs/archive/plan-alignement-unifie.md §5). */
+   *  UnifiedAlignPage (never a global run, see docs/domaines/alignements.md). */
   const rerunUnifiedAlign = async (mode: AlignMode, labo?: string, group?: AlignGroup, choice?: AlignLaunchChoice) => {
     if (!hasCapability('HAS_SERVER_JOBS')) {
       setError(t`Unified alignment: unavailable on this instance (no server job to launch a run) — the review of already computed candidates can still be viewed.`);

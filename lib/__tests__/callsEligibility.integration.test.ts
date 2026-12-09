@@ -1,4 +1,4 @@
-// Calls a person may apply to (lib/calls/eligibilityStore.ts ofPerson, druid-internal docs/plan-funding-calls.md lot 7,
+// Calls a person may apply to (lib/calls/eligibilityStore.ts ofPerson, docs/domaines/appels-financement.md,
 // block of the researcher record), against a migrated database as the application role: found by the uid, or by any
 // membership of a person without uid, deadline first, nobody else's. Needs DATABASE_URL_APP: run by the « database »
 // CI job and `npm run test:db`. Rolled back.

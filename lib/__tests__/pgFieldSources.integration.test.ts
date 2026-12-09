@@ -1,4 +1,4 @@
-// Record side of the fields merged by source (druid-internal `docs/plan-maj-chercheurs.md`, end of lot 2): the
+// Record side of the fields merged by source (docs/decisions/0010-provenance-par-champ.md, end of lot 2): the
 // « sources » panel, « back to the sources », and D7 — a record saved with a value read before a concurrent change
 // never reverts it, and a correction typed over a concurrent change is refused. Needs DATABASE_URL_APP (role
 // druid_app): run by `npm run test:db`; skipped otherwise. Each case runs in a transaction rolled back at the end.

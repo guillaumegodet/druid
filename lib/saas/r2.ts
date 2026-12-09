@@ -1,7 +1,7 @@
 /**
  * @file r2.ts
- * @description Private files of the tenants (the dashboards of druid-biblio; druid-internal docs/plan-druid-saas.md,
- * lot 3 c and decision D5): the runner writes them to an R2 bucket through its S3 API (Signature V4, Node crypto — no
+ * @description Private files of the tenants (the dashboards of druid-biblio; docs/domaines/saas.md): the runner
+ * writes them to an R2 bucket through its S3 API (Signature V4, Node crypto — no
  * SDK), the Functions read them through the R2 binding of the Worker (functions/_lib/instanceAssets.js). Keys are
  * `<tenant slug>/dashboard-data/<lab slug>/dashboard.json.gz`, `<tenant slug>/dashboard-data/index.json` and the
  * exports of the data, `<tenant slug>/exports/<file>.tar.gz` (lot 6 a-3); every key of a tenant starts with its slug,

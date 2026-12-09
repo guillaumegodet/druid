@@ -19,7 +19,7 @@ const json = (status, body) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
 /**
- * Tenant of the control plane (druid-internal docs/plan-druid-saas.md, lot 1 e): private — every request needs a
+ * Tenant of the control plane (docs/domaines/saas.md): private — every request needs a
  * session of a member; the scope and the right to write come from the member's role (lib/saas/controlPlane.ts).
  */
 const tenantContext = (context, instance) => {

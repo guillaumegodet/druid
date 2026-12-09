@@ -13,7 +13,7 @@ interface Props {
 }
 
 /**
- * « To process › Source conflicts » (druid-internal `docs/plan-maj-chercheurs.md`, lot 2 d): a manual correction
+ * « To process › Source conflicts » (docs/decisions/0010-provenance-par-champ.md): a manual correction
  * wins over the sources, but a source that changed its value since (or appeared since) is shown here. Three ways out:
  * keep the correction (it then acknowledges what the sources say), go back to the sources (the most trusted one
  * wins), or type another value. Nothing is ever overwritten without one of these choices.

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Reloads the database of a fictitious instance at each production build on Cloudflare Pages (druid-internal
-// docs/plan-migration-postgresql.md, lot 10 b): migrations (dbmate) then the seed (scripts/.build/seed_demo_pg.cjs,
+// Reloads the database of a fictitious instance at each production build on Cloudflare Pages
+// (docs/decisions/0001-postgresql-seul-stockage.md): migrations (dbmate) then the seed (scripts/.build/seed_demo_pg.cjs,
 // bundled by `npm run build:seed`), as the database owner. Last step of `npm run build`; does nothing unless:
 //  - CF_PAGES=1 and CF_PAGES_BRANCH is the production branch (`main`): a preview build never touches the database
 //    the production deployment reads — or DRUID_SEED_DEMO=1 (a deployment made elsewhere, e.g. GitHub Actions);

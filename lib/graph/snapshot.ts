@@ -1,5 +1,6 @@
-// Snapshot of the identifiers the CRISalid knowledge graph holds for the directory's persons (lot 11 c of druid-internal
-// docs/plan-migration-postgresql.md). Pure module: reads the export of scripts/graph/export_graph_identifiers.sh
+// Snapshot of the identifiers the CRISalid knowledge graph holds for the directory's persons (lot 11 c of
+// docs/decisions/0001-postgresql-seul-stockage.md). Pure module: reads the export of
+// scripts/graph/export_graph_identifiers.sh
 // (cypher-shell, plain format), compares it with the state Druid kept (graph_identifier_state) and finds the removals
 // sent that the graph still holds: the IKG acknowledges no identifier action, the next snapshot is the only check.
 import { GRAPH_TYPE_OF_SCHEME, comparableValue, type GraphIdentifier, type GraphIdentifierType } from './identifierActions';

@@ -1,5 +1,6 @@
-// Corrections of identifiers carried to the CRISalid knowledge graph (IKG), lot 11 of druid-internal
-// docs/plan-migration-postgresql.md (D12). Pure module: compares the primary identifiers of the directory with what
+// Corrections of identifiers carried to the CRISalid knowledge graph (IKG),
+// docs/decisions/0001-postgresql-seul-stockage.md (D12). Pure module: compares the primary identifiers of the
+// directory with what
 // Druid believes the graph holds (graph_identifier_state) and derives the user actions to send, in the format
 // SoVisu+ sends them (exchange `graph`). Only removals for now: additions still go through people.csv. A removal is
 // what makes the IKG clean up the publications harvested with a wrong identifier; people.csv only drops the
@@ -16,8 +17,8 @@ export const GRAPH_TYPE_OF_SCHEME = {
 
 export type GraphIdentifierType = (typeof GRAPH_TYPE_OF_SCHEME)[keyof typeof GRAPH_TYPE_OF_SCHEME];
 
-/** Types the IKG accepts in a user action (crisalid-ikg:dev, 2026-10-12): Scopus is refused, request 1 of
- * druid-internal docs/demandes-ikg-lot11.md. A removal of another type is kept `blocked` until the IKG accepts it. */
+/** Types the IKG accepts in a user action (crisalid-ikg:dev, 2026-10-12): Scopus is refused (change
+ * requested from the IKG). A removal of another type is kept `blocked` until the IKG accepts it. */
 export const IKG_ACCEPTED_TYPES: readonly GraphIdentifierType[] = ['orcid', 'idref', 'idhals', 'idhali'];
 
 export interface GraphIdentifier {

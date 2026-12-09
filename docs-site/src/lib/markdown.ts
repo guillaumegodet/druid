@@ -30,6 +30,7 @@ const ORDER = [
 	'domaines/binomes-reseau',
 	'domaines/saas',
 	'domaines/i18n',
+	'contribuer/conventions',
 	'exploitation/configuration',
 	'exploitation/deploiement',
 	'exploitation/taches-planifiees',

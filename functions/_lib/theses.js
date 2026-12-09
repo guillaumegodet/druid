@@ -1,4 +1,4 @@
-// Doctoral theses of a record (druid-internal docs/plan-funding-calls.md, lot 5), read from the PostgreSQL database of
+// Doctoral theses of a record (docs/domaines/appels-financement.md), read from the PostgreSQL database of
 // the instance (lib/thesisStore.ts) by functions/api/researchers/[key]/theses.js and by-row/[rowId]/theses.js — the
 // `sendTheses` routes of server.cjs. Every reader of the record reads them; 501 on a Grist instance. No route.
 import { createThesisStore } from '../../lib/thesisStore.ts';

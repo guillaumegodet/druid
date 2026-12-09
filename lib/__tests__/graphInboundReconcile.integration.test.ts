@@ -1,5 +1,5 @@
-// Reconciliation with the SoVisu+ action table (lib/graph/inboundReconcile.ts, lot 5 of druid-internal
-// docs/plan-retour-identifiants-sovisuplus.md), against a migrated database as the application role. A temporary table
+// Reconciliation with the SoVisu+ action table (lib/graph/inboundReconcile.ts,
+// docs/domaines/graphe-crisalid.md), against a migrated database as the application role. A temporary table
 // "Action" (same columns as SoVisu+ 1.7, enums as text) stands for the SoVisu+ database. Needs DATABASE_URL_APP: run by
 // the « database » CI job and `npm run test:db`. Rolled back. Identifiers are fictitious.
 import { afterAll, describe, expect, it, vi } from 'vitest';

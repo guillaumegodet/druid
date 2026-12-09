@@ -1,4 +1,4 @@
-// Multi-tenant control plane and tenant schemas (druid-internal docs/plan-druid-saas.md, lot 1 a-b): two tenants on the
+// Multi-tenant control plane and tenant schemas (docs/domaines/saas.md): two tenants on the
 // same database, each in its own schema, isolated from each other; magic links and sessions of the control plane.
 // Needs DATABASE_URL (owner role: creates and drops schemas) and dbmate; run by the « database » CI job and
 // `npm run test:db`. DATABASE_URL_APP (application role) checks the rows-only rights when set.

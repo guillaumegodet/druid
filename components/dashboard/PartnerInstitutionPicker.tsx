@@ -11,10 +11,9 @@ import { Trans, Plural, useLingui } from '@lingui/react/macro';
  * `buildPartnerCatalog` (collabAggregates.ts) rather than from the Leiden
  * Ranking Open Edition reference dataset: unlike bibliometric comparison
  * peers, a collaboration partner can be any co-signing organization
- * (hospital, company, institute…), not only a large university. Phase 2 of
- * the « sélecteur d'institutions » plan (cf.
- * work/druid/plan-action-collab-picker.md, 2026-09-03), mounted by
- * PartnerBilanSection. `predefinedGroups` (lot 1 of docs/archive/plan-collab-consortium.md,
+ * (hospital, company, institute…), not only a large university. Institution
+ * picker of the Collaborations tab (docs/domaines/tableau-de-bord.md), mounted by
+ * PartnerBilanSection. `predefinedGroups` (docs/domaines/tableau-de-bord.md,
  * 2026-09-15): consortium chips (consortia.ts) that replace the selection
  * in one click, like the predefined groups of the PeerGroupPicker.
  */

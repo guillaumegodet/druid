@@ -1,5 +1,5 @@
-// Cloudflare Pages Function — « Calls for proposals » card of a record (druid-internal docs/plan-funding-calls.md, lot
-// 7 a): `GET /api/researchers/:key/calls` of server.cjs — the matches of the person, the calls they point to, the
+// Cloudflare Pages Function — « Calls for proposals » card of a record (docs/domaines/appels-financement.md):
+// `GET /api/researchers/:key/calls` of server.cjs — the matches of the person, the calls they point to, the
 // programmes, and (institution right) the calls the person is eligible to by career stage. PostgreSQL instances only.
 import { createEligibilityStore } from '../../../../lib/calls/eligibilityStore.ts';
 import { createCallsStore } from '../../../../lib/calls/pg.ts';

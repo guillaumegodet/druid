@@ -1,5 +1,5 @@
 // Key figures of the « Analyse des financements » and « Analyse des revues » templates
-// (docs/plan-mes-rapports.md § 5.4 and § 5.5, lot 10). Same contract as partnerKpis.ts: computed
+// (docs/domaines/rapports.md). Same contract as partnerKpis.ts: computed
 // on the block dataset, compared when useful with the whole corpus of the structure (ctx.source).
 
 import { i18n } from '@lingui/core';

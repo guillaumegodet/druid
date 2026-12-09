@@ -1,6 +1,6 @@
 /**
- * Seed of a fictitious instance into its PostgreSQL database (druid-internal docs/plan-migration-postgresql.md,
- * lot 10 b): the rows of instances/<slug>/demo-data.mjs go through the same transformation and load as a Grist
+ * Seed of a fictitious instance into its PostgreSQL database (docs/decisions/0001-postgresql-seul-stockage.md): the
+ * rows of instances/<slug>/demo-data.mjs go through the same transformation and load as a Grist
  * document (lib/migration), in ONE transaction as the database owner. Replayable: the directory and work tables are
  * emptied first, which is the point — the demo is reloaded at each deployment (scripts/seed_demo_on_pages.cjs).
  * The public demo also gets the fictitious calls for proposals, theses, eligibility and lab identifiers (with the candidates of
@@ -13,7 +13,7 @@
  *   npm run seed:demo -- [--instance demo|demo-2] [--apply]
  *
  * `--schema i_<name>`: the instance lives in that schema of a shared database (instance.json `postgres.schema`, the
- * public demos on the druid-saas Worker, druid-internal docs/plan-migration-postgresql.md, lot 10 e). With `--apply`
+ * public demos on the druid-saas Worker, docs/decisions/0001-postgresql-seul-stockage.md). With `--apply`
  * the schema is created and migrated first (lib/saas/tenantDb.ts, dbmate of node_modules); the load then runs with
  * `search_path` set to it for the transaction, so the loaders keep their unqualified names.
  */

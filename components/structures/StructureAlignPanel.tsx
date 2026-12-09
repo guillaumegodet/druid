@@ -14,7 +14,7 @@ import { PixelBtn, StatCard } from '../researchers/alignAtoms';
 import { DashboardBuildBar } from './DashboardBuildBar';
 
 /**
- * « Structures » tab of the alignment page (druid-internal docs/plan-druid-saas.md, § 4.5): one row per lab (the only
+ * « Structures » tab of the alignment page (docs/domaines/saas.md): one row per lab (the only
  * level aligned: the harvesting uses the labs' identifiers), one column per identifier type, a badge per cell saying its state, a drawer to decide — accept a
  * candidate with its evidence (record label, acronym, city, supervising institutions, works count, the bridges that
  * reached it), refuse it with a note, type a value by hand. « Check all strong candidates » then Apply validates in

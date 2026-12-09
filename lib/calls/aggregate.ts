@@ -1,5 +1,5 @@
-// Client-side grouping of the matches of the « Calls for proposals » tab (druid-internal
-// docs/plan-funding-calls.md, lot 1): by call for the « Calls » view, by researcher for the « Researchers »
+// Client-side grouping of the matches of the « Calls for proposals » tab
+// (docs/domaines/appels-financement.md): by call for the « Calls » view, by researcher for the « Researchers »
 // view, filters by funder and programme. Pure, shared with the tests.
 import type { MatchOverall } from './trm';
 import type { CallStatus, FunderCategory, ProgrammeKind } from './programmes';

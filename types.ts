@@ -18,7 +18,7 @@ export enum ViewState {
    * Druid (?tab=doublons|taches). Replaces DUPLICATES (legacy URL redirected in App.tsx). */
   TASKS = 'TASKS',
   DASHBOARD = 'DASHBOARD',
-  /** « Mes rapports » (docs/plan-mes-rapports.md); ?id=<n> opens a report in the editor. */
+  /** « Mes rapports » (docs/domaines/rapports.md); ?id=<n> opens a report in the editor. */
   REPORTS = 'REPORTS',
   ADMIN = 'ADMIN',
 }
@@ -36,7 +36,7 @@ export enum ResearcherStatus {
 }
 
 /** Presence in the unit — with the employer and the LDAP account, replaces ResearcherStatus
- * (lib/presence.ts, docs/archive/plan-statut-employeur-ldap.md). Also the values of `validated_status`. */
+ * (lib/presence.ts, docs/decisions/0008-statut-en-trois-axes.md). Also the values of `validated_status`. */
 export enum Presence {
   PRESENT = 'PRESENT',
   DEPART = 'DEPART',   // end announced: LDAP account closing, or employment end within DEPARTURE_NOTICE_MONTHS
@@ -161,7 +161,7 @@ export interface Researcher {
   status: ResearcherStatus;
   /** Status derived from the sources (LDAP / dates), BEFORE the validation layer — used to flag a conflict. */
   derivedStatus?: ResearcherStatus;
-  /** Three axes replacing `status` (lib/presence.ts, docs/archive/plan-statut-employeur-ldap.md). `status` is
+  /** Three axes replacing `status` (lib/presence.ts, docs/decisions/0008-statut-en-trois-axes.md). `status` is
    * kept, computed from them, until every screen has moved. */
   presence?: Presence;
   /** Presence before the validation layer (conflict badge). */
@@ -215,7 +215,7 @@ export interface Researcher {
   };
   nuFields?: NURelated;    // Nantes Université-specific fields
   ldapFields?: string[];   // Root fields whose value comes from LDAP (not editable)
-  /** PostgreSQL: where the value of each field merged by source comes from (druid-internal `docs/plan-maj-chercheurs.md`).
+  /** PostgreSQL: where the value of each field merged by source comes from (docs/decisions/0010-provenance-par-champ.md).
    *  Such a field stays editable: a typed value is a manual correction that wins over the sources. */
   fieldProvenance?: {
     birthDate?: FieldProvenance; grade?: FieldProvenance; civility?: FieldProvenance; contractType?: FieldProvenance;

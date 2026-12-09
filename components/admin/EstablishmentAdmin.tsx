@@ -8,7 +8,7 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { numberLocale } from '../../lib/i18n';
 
 /**
- * « My institution » tab of the Administration page on a tenant (druid-internal docs/plan-druid-saas.md, lot 6 a-1):
+ * « My institution » tab of the Administration page on a tenant (docs/domaines/saas.md):
  * the plan and its seats, the members (invite, role, remove), the access requests of colleagues, the mail domains, the
  * API keys of the institution (lot 6 a-2, components/admin/ClientKeys.tsx), the export and the deletion of the data (lot 6 a-3,
  * components/admin/DataLifecycle.tsx — owners only, also on a suspended tenant).

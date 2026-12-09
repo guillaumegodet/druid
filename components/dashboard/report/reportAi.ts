@@ -1,4 +1,4 @@
-// AI blocks of the reports (docs/plan-mes-rapports.md § 4.5, lot 8), client side: the code
+// AI blocks of the reports (docs/domaines/rapports.md), client side: the code
 // computes every figure and picks the publications; ILAAS (POST /api/report-ai,
 // scripts/lib/reports_ai.cjs) only groups existing topic labels and writes. The result is Markdown
 // stored in the block, editable, and marked « reviewed » by a person before it is trusted.

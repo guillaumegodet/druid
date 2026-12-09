@@ -1,4 +1,4 @@
-// Report metadata of the embeddable charts (docs/plan-mes-rapports.md § 9.2):
+// Report metadata of the embeddable charts (docs/domaines/rapports.md):
 // for each id of EMBED_CHARTS, the dashboard tab it belongs to, the dataset
 // features it needs, the filters that make it degenerate, whether it names
 // people, and its own parameters. Kept apart from embedRegistry.tsx (which
@@ -177,7 +177,7 @@ export const CHART_META: Record<string, ChartMeta> = {
   // université » template): the institutions are read from the block filters (partnerKeys).
   'partner-breakdown-top': { tab: 'collaborations', requires: ['partnerGroup'] },
   'partner-breakdown-evolution': { tab: 'collaborations', requires: ['partnerGroup'] },
-  // One partner country (« By country » sub-tab, docs/archive/plan-collaboration-pays.md lot 5): the country
+  // One partner country (« By country » sub-tab, docs/domaines/tableau-de-bord.md): the country
   // is read from the block filters.
   'pays-evolution': country(),
   'pays-rang': country(),

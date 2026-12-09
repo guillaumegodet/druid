@@ -7,7 +7,7 @@ import type { StructureAlignOverview, StructureAlignRow } from '../../lib/struct
 import { PixelBtn } from '../researchers/alignAtoms';
 
 /**
- * First build of the dashboards of a tenant (druid-internal docs/plan-druid-saas.md, lot 3 c): the provisioning no
+ * First build of the dashboards of a tenant (docs/domaines/saas.md): the provisioning no
  * longer chains the ETL after the first alignment pass (its candidates are not confirmed yet, the ETL would harvest
  * nothing), the establishment starts it here once its labs carry a confirmed OpenAlex id or HAL collection. The
  * nightly refreshes of the runner take over after a first successful build. Job = `etl.build` through /api/jobs.

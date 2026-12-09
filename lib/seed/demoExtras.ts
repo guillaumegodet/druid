@@ -1,5 +1,5 @@
-// Fictitious data of the features a demo instance shows beyond its directory (druid-internal docs/plan-funding-calls.md,
-// docs/plan-binomes-citations.md): calls for proposals of the programmes followed by Druid with their matches to the
+// Fictitious data of the features a demo instance shows beyond its directory (docs/domaines/appels-financement.md,
+// docs/domaines/binomes-reseau.md): calls for proposals of the programmes followed by Druid with their matches to the
 // researchers, the rules of the calls reserved by career stage and the candidates they make eligible, the doctoral
 // theses of the researchers, the identifiers of the labs and the candidates of their alignment (demoStructureIds.ts). Pure:
 // everything is derived from the researchers of instances/<slug>/demo-data.mjs and,

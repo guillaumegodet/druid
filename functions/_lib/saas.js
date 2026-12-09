@@ -1,4 +1,4 @@
-// Multi-tenant deployment (druid-internal docs/plan-druid-saas.md, lot 1 c-e): tenants resolved at run time from the
+// Multi-tenant deployment (docs/domaines/saas.md): tenants resolved at run time from the
 // control plane (schema `saas` of the shared database, lib/saas/controlPlane.ts) instead of the registry written at
 // build time — adding an establishment is a row, not a build. Active on a deployment that binds the control-plane
 // database as `SAAS_HYPERDRIVE` (Hyperdrive); the hosts of the build-time registry (demos) are still served first

@@ -1,7 +1,7 @@
 /**
  * sync_orcid.cjs — Alignment of the Annuaire records on ORCID identifiers (public API).
  *
- * Plan: docs/archive/plan-alignement-orcid-hal.md (lot 3). Foundation: scripts/lib/align_common.cjs.
+ * Plan: docs/domaines/alignements.md (lot 3). Foundation: scripts/lib/align_common.cjs.
  * Same pattern as sync_hal.cjs (cache, scoring, Grist review table, Valider/Rejeter buttons).
  *
  * API (no authentication, tested on 2026-09-09; ~24 req/s max):
@@ -532,7 +532,7 @@ async function main() {
   let push = null;
   // Push into Alignement_ORCID only on explicit request (push mode): validation is done
   // in Druid, the table now only serves as a blacklist (« Rejeté » / « Identité mêlée ») — decision of
-  // 2026-09-21, see docs/archive/plan-alignement-unifie.md lot 6.
+  // 2026-09-21, see docs/domaines/alignements.md.
   if (MODE === 'push') {
     const rejected = await loadRejected(REVIEW_TABLE, 'ORCID_candidat', extractOrcid);
     const { desired, found, ambiguous } = buildReviewRows(cache, all, rejected);

@@ -1,4 +1,4 @@
-// Instance registry (docs/plan-architecture-multi-instances.md, lot 5): every instance is described
+// Instance registry (docs/decisions/0013-configuration-par-instance-json.md): every instance is described
 // by instances/<slug>/instance.json — never a secret, only the NAMES of the secrets it needs.
 // The folder lives in this repository for instances without personal data (demo), in the private
 // repository guillaumegodet/druid-instances otherwise (Centrale, Nantes).
@@ -29,7 +29,7 @@ const DEFAULT_GRIST_API_BASE = 'https://grist.numerique.gouv.fr/api';
 
 const capabilitiesSchema = z.strictObject(Object.fromEntries(ALL_CAPABILITIES.map((k) => [k, z.boolean().optional()])));
 
-// Career path (docs/archive/plan-parcours-affiliations.md, decision D2): which organizations count as the
+// Career path (docs/domaines/binomes-reseau.md): which organizations count as the
 // instance itself. Identifiers by type (openalex I…, ror, hal docid, scopus afid, ringgold, rnsr, grid)
 // and names; the Structures table of the instance is always added by the job.
 const ORG_ID_TYPES = ['openalex', 'ror', 'hal', 'scopus', 'ringgold', 'rnsr', 'grid'];
@@ -54,7 +54,7 @@ const instanceSchema = z.strictObject({
   readOnly: z.boolean(),
   // Storage of the directory: PostgreSQL only — through the Hyperdrive binding HYPERDRIVE (HYPERDRIVE__<SLUG> on a
   // shared deployment) on target "cloudflare", DRUID_DATABASE_URL on target "docker". The Grist storage was removed in
-  // lot 2 of druid-internal docs/plan-retrait-grist.md; the grist block only names the document of the nightly
+  // docs/decisions/0001-postgresql-seul-stockage.md; the grist block only names the document of the nightly
   // read-only copy of a docker instance.
   storage: z.literal('postgres', { error: 'expected "postgres" (the Grist storage was removed)' }).default('postgres'),
   // PostgreSQL instance hosted in a schema of the control-plane database of a multi-tenant deployment (the public
@@ -95,8 +95,8 @@ const crossFieldErrors = (c) => {
   const errors = [];
   if (c.access === 'public' && !c.readOnly) errors.push('access "public" requires readOnly: true (no authentication, no writes)');
   // No document is read (news items in newsletter_item, axis reviews in axis_review). The only Grist document left is
-  // the target of the nightly read-only copy of a docker instance (scripts/copy_pg_to_grist.ts, druid-internal
-  // docs/plan-retrait-grist.md D1), written with its own key (D3).
+  // the target of the nightly read-only copy of a docker instance (scripts/copy_pg_to_grist.ts,
+  // docs/decisions/0001-postgresql-seul-stockage.md), written with its own key (D3).
   if (c.grist && c.target !== 'docker') errors.push('the grist block only exists on target "docker" (target of the nightly copy)');
   if (c.grist && c.grist.extraDocIds.length) errors.push('no other Grist document is read: extraDocIds must be empty');
   if (c.grist && !c.secrets.includes('GRIST_COPY_API_KEY')) errors.push('the document of the nightly copy needs the GRIST_COPY_API_KEY secret');
@@ -134,7 +134,7 @@ const parseInstanceConfig = (raw, opts = {}) => {
 
 /**
  * Extra rules for an instance.json stored in the PUBLIC repository: nothing that identifies a real
- * person or a private doc may be published (docs/archive/plan-instance-demo-cloudflare.md, lot B2).
+ * person or a private doc may be published (docs/decisions/0005-depot-public-et-garde.md).
  */
 const publicRepoErrors = (raw) => {
   const errors = [];

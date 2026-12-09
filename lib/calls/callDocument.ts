@@ -1,4 +1,4 @@
-// Text of a call added by hand (druid-internal docs/plan-funding-calls.md, lot 6): the page or PDF at a URL given by a
+// Text of a call added by hand (docs/domaines/appels-financement.md): the page or PDF at a URL given by a
 // person of the research office, or a PDF they upload, then the fields proposed by the language model of the instance
 // (ILaaS, lib/calls/manual.ts EXTRACTION_SYSTEM). Server side only.
 //

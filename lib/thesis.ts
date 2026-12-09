@@ -1,4 +1,4 @@
-// Doctoral theses of a researcher from theses.fr (druid-internal docs/plan-funding-calls.md, lot 5, decision D5): the
+// Doctoral theses of a researcher from theses.fr (docs/domaines/appels-financement.md): the
 // public API of the national thesis portal describes a person by its IdRef (`/api/v1/personnes/personne/<idref>`):
 // the theses where it is author, supervisor, reviewer… The theses it authored give the date of its PhD, which drives
 // the eligibility to the young researcher schemes (ERC Starting / Consolidator, MSCA Postdoctoral Fellowships, ANR

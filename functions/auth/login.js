@@ -1,5 +1,5 @@
-// GET /auth/login[?next=…&sent=1&reason=…&email=…] — login page of a tenant of the control plane (druid-internal
-// docs/plan-druid-saas.md, lot 1 e): an e-mail address, a magic link (POST /api/auth/request). Outside /api, so the
+// GET /auth/login[?next=…&sent=1&reason=…&email=…] — login page of a tenant of the control plane
+// (docs/domaines/saas.md): an e-mail address, a magic link (POST /api/auth/request). Outside /api, so the
 // tenant is resolved here. On an instance of the build-time registry there is no login page (Cloudflare Access or a
 // public instance): back to the home page.
 import { instanceForRequestAnywhere, safeNextPath } from '../_lib/saas.js';

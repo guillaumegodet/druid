@@ -1,4 +1,4 @@
-// Portal « create my Druid » end to end (druid-internal docs/plan-druid-saas.md, lot 2): magic link of the portal,
+// Portal « create my Druid » end to end (docs/domaines/saas.md): magic link of the portal,
 // creation of a tenant (control-plane rows + job), the runner provisions it (schema, directory, status), the creator
 // opens it on its own host. Needs DATABASE_URL (owner) and dbmate; no network (the registries are not called here —
 // the relay of the ministry and ROR has its own optional test below, SAAS_NETWORK_TESTS=1).

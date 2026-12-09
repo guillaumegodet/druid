@@ -1,6 +1,7 @@
 // Cloudflare Functions of the Centrale-only routes (news, newsletter) and of « Mes rapports »: they reach the directory
-// through the storage of the instance (functions/_lib/storage.js, druid-internal docs/plan-migration-postgresql.md,
-// lot 3 d; PostgreSQL only since lot 12 a). Moved from scripts/tests/functions-guards.mjs, which runs in plain Node (no TypeScript import).
+// through the storage of the instance (functions/_lib/storage.js, docs/decisions/0001-postgresql-seul-stockage.md;
+// PostgreSQL only since lot 12 a). Moved from scripts/tests/functions-guards.mjs, which runs in plain Node (no
+// TypeScript import).
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { describe, it, expect, beforeEach } from 'vitest';

@@ -1,4 +1,4 @@
-// « My institution » of a tenant (druid-internal docs/plan-druid-saas.md, lot 6 a-1), for the owners — the admins read:
+// « My institution » of a tenant (docs/domaines/saas.md), for the owners — the admins read:
 //   GET    /api/tenant                              plan, seats, members, pending access requests, mail domains
 //   POST   /api/tenant/members { email, role, labScope? }   invites (within the seats of the plan) → 201 + e-mail
 //   PATCH  /api/tenant/members/:id { role, labScope? }      changes the role (the last owner keeps it)

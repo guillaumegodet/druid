@@ -58,7 +58,7 @@ interface ResearcherListProps {
  * docker/druid-demo/components/ResearcherList.tsx, adapted to the Nantes-specific
  * features: `PÔLE` filter instead of `LOCALISATION`, full Synchroniser menu (LDAP, IdRef
  * Qualinka, ORCID/HAL/OpenAlex, SoVisu+, validation import) under institution rights, ABES
- * export, assisted merge, avatars with photo — see docs/archive/plan-fusion-demo-2026-09.md § 2).
+ * export, assisted merge, avatars with photo — merged from the former demo fork on 2026-09-18).
  */
 export const ResearcherList: React.FC<ResearcherListProps> = ({
   researchers, setResearchers, onSelectResearcher, onNewResearcher,
@@ -66,7 +66,7 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
   onImportValidation, onImportSite, onImportFile, onMergeResearchers, onOpenStaffDashboard,
 }) => {
   const { t } = useLingui();
-  // Career-path signals (docs/archive/plan-parcours-affiliations.md, lot 4): server job only; a failure just
+  // Career-path signals (docs/domaines/binomes-reseau.md): server job only; a failure just
   // hides the « Career path » filter.
   const [parcoursSignals, setParcoursSignals] = useState<AhSignalsByKey | null>(null);
   useEffect(() => {
@@ -84,7 +84,7 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [isGroupModalOpen, setIsGroupModalOpen] = useState(false);
   const [showSyncMenu, setShowSyncMenu] = useState(false);
-  // ABES export / IdRef enrichment (docs/plan-export-abes-idref.md) — on the filtered list.
+  // ABES export / IdRef enrichment (help/src/content/docs/guides/identifiants/export-abes.mdx) — on the filtered list.
   const [showAbesExport, setShowAbesExport] = useState(false);
 
   const isAllSelected =

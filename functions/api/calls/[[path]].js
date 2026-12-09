@@ -1,4 +1,4 @@
-// Cloudflare Pages Function — « Calls for proposals » (druid-internal docs/plan-funding-calls.md): the read routes of
+// Cloudflare Pages Function — « Calls for proposals » (docs/domaines/appels-financement.md): the read routes of
 // server.cjs on the PostgreSQL database of the instance (lib/calls/pg.ts, lib/calls/eligibilityStore.ts), 501 on a
 // Grist instance.
 //   GET  /api/calls/overview | programmes | calls | matches[?call=]       every reader (lab right: its records only)

@@ -1,7 +1,7 @@
 // Cloudflare Function of the domain API (functions/api/v1/[[path]].js): the security cases of the former Grist proxy
-// (druid-internal docs/plan-migration-postgresql.md, lot 2 g) — database of the instance only, read-only instance,
+// (docs/decisions/0001-postgresql-seul-stockage.md) — database of the instance only, read-only instance,
 // Cloudflare Access identity required for a write, no anonymous write on a shared deployment. PostgreSQL only (lot 12 a;
-// druid-internal docs/plan-retrait-grist.md, lot 2).
+// docs/decisions/0001-postgresql-seul-stockage.md).
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { describe, it, expect, beforeEach } from 'vitest';

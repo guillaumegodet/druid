@@ -1,5 +1,5 @@
-// Marks of the identifiers changed in SoVisu+ (lib/identifierMarks.ts, lot 6 of druid-internal
-// docs/plan-retour-identifiants-sovisuplus.md). Identifiers are fictitious.
+// Marks of the identifiers changed in SoVisu+ (lib/identifierMarks.ts,
+// docs/domaines/graphe-crisalid.md). Identifiers are fictitious.
 import { describe, expect, it } from 'vitest';
 import { isSovisuplusAuthor, sovisuplusMarks } from '../identifierMarks';
 import type { IdentifierSourceDetail } from '../../types';

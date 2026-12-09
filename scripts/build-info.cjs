@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Build identity of Druid (druid-internal/docs/plan-separation-test-prod-rssi.md, lot 1): version,
+// Build identity of Druid (docs/exploitation/deploiement.md): version,
 // commit and date of the build, written to build-info.json at the app root before the Vite build
 // (`npm run build`). The same file feeds the bundle (vite.config.ts → __DRUID_BUILD__) and the
 // server (server.cjs → /api/me), so the version shown in the app is the one of the deployed image.

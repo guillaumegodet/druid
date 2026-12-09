@@ -1,4 +1,4 @@
-// Provenance of the identifiers (lot 4 b of druid-internal `docs/plan-maj-chercheurs.md`): which source brought each
+// Provenance of the identifiers (docs/decisions/0010-provenance-par-champ.md): which source brought each
 // value of person_identifier, and the « Rejeté » decision a removal typed in the record leaves for the alignments.
 // person_identifier stays the list the record shows; this module only records (person_identifier_source) and reads.
 import { sql, type Transaction } from 'kysely';

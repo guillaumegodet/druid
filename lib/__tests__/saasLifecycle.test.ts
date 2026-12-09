@@ -1,4 +1,4 @@
-// Export and deletion of a tenant, pure rules (druid-internal docs/plan-druid-saas.md, lot 6 a-3): names of the
+// Export and deletion of a tenant, pure rules (docs/domaines/saas.md): names of the
 // archives, what a job row says of its export, when a deletion is due, the tombstone, the R2 listing, the libpq
 // environment of pg_dump, the removal of a Workers route.
 import { describe, expect, it } from 'vitest';

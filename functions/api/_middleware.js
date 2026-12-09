@@ -1,5 +1,5 @@
-// Cloudflare Pages middleware of every /api route (docs/plan-architecture-multi-instances.md, lot 6 b; druid-internal
-// docs/plan-druid-saas.md, lot 1 c): resolves the instance serving the request host once and hands it to the handlers
+// Cloudflare Pages middleware of every /api route (docs/decisions/0013-configuration-par-instance-json.md;
+// docs/domaines/saas.md): resolves the instance serving the request host once and hands it to the handlers
 // in context.data.instance.
 //  - the registry written by the build (instance.json of the demos, Centrale…) is consulted first;
 //  - on a control-plane deployment (SAAS_HYPERDRIVE bound), a host that no instance.json declares is looked up in the

@@ -1,5 +1,5 @@
-// Website of the French national research agency (ANR) as a source of calls (druid-internal docs/plan-funding-calls.md,
-// lot 4). Two kinds of pages: the list of the calls open or announced (`/fr/appels/`: one card per call, with the
+// Website of the French national research agency (ANR) as a source of calls (docs/domaines/appels-financement.md).
+// Two kinds of pages: the list of the calls open or announced (`/fr/appels/`: one card per call, with the
 // stable identifier of the call in the ANR database, its type — specific call, France 2030 — and its title), and the
 // page of a call (title, state « Pré-annonce / Ouvert / Clos », dates of the timeline, text). The generic call (AAPG)
 // is a single call split into some fifty research axes, each one evaluated by its own committee: its axes are read

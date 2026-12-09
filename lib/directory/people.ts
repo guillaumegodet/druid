@@ -1,4 +1,4 @@
-// People of the directory, independent of the storage (druid-internal docs/plan-migration-postgresql.md, lot 6): the
+// People of the directory, independent of the storage (docs/decisions/0001-postgresql-seul-stockage.md): the
 // business rules that turn directory rows into Druid researchers — three-axis presence, emeritus status, LDAP
 // overrides, grouping of qualified multi-row people, public ids. Both stores feed them the same `DirectoryRow`
 // view: the Grist Annuaire rows (gristMapping.ts) and the PostgreSQL people and memberships (lib/directory/pg/).
@@ -179,7 +179,7 @@ export function mapDirectoryRows(rows: DirectoryRow[], employers: EmployerIndex,
       ? (employerId === 0 ? '' : (employers.get(employerId)?.name || `ID: ${employerId}`))
       : (employerId || '');
 
-    // Three axes (lib/presence.ts, docs/archive/plan-statut-employeur-ldap.md): employer, LDAP account and
+    // Three axes (lib/presence.ts, docs/decisions/0008-statut-en-trois-axes.md): employer, LDAP account and
     // presence. The uid only says whether there is an LDAP account to read (`ext_` = none).
     const employerUai = (typeof employerId === 'number') ? employers.get(employerId)?.uai : '';
     // Known employer ≠ Nantes Université (INSERM, CNRS, Centrale…): the LDAP account is a hosted one —
@@ -196,7 +196,7 @@ export function mapDirectoryRows(rows: DirectoryRow[], employers: EmployerIndex,
       ldapCiv = (ldapCache[uid] as any).civilite;
     }
 
-    // Fields merged by source (PostgreSQL, druid-internal `docs/plan-maj-chercheurs.md`): the stored values are already
+    // Fields merged by source (PostgreSQL, docs/decisions/0010-provenance-par-champ.md): the stored values are already
     // the merge of the LDAP and the other sources, no overlay. Otherwise (Grist): LDAP first, then the stored value.
     const merged = row.provenance;
     const researcherCivility = normalizeCivility(merged ? row.civility : (ldapCiv || row.civility));

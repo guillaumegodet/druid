@@ -1,4 +1,4 @@
-// PostgreSQL store of the eligibility engine (druid-internal docs/plan-funding-calls.md, lot 5): calls whose text may
+// PostgreSQL store of the eligibility engine (docs/domaines/appels-financement.md): calls whose text may
 // state a rule, people with a defended PhD, result of a computation, candidates of a call. Server side only.
 import { sql, type Kysely } from 'kysely';
 import type { DB } from '../db/schema.gen';

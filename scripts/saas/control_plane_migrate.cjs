@@ -1,6 +1,6 @@
 // Migrations of the control plane of a multi-tenant deployment (db/saas/migrations, schema `saas`): `npm run
 // db:saas:migrate` / `db:saas:rollback`. The URL gets `search_path=saas` whatever its existing query string, so that
-// dbmate creates the tables and its schema_migrations in that schema (druid-internal docs/plan-druid-saas.md, lot 1 a).
+// dbmate creates the tables and its schema_migrations in that schema (docs/domaines/saas.md).
 const { spawnSync } = require('node:child_process');
 const path = require('node:path');
 

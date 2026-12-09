@@ -1,5 +1,5 @@
-// View « Candidates » of the « Calls for proposals » tab (druid-internal docs/plan-funding-calls.md, lot 5, decision
-// D5): for a call reserved by career stage (ERC Starting / Consolidator…), the researchers its rule makes eligible
+// View « Candidates » of the « Calls for proposals » tab (docs/domaines/appels-financement.md):
+// for a call reserved by career stage (ERC Starting / Consolidator…), the researchers its rule makes eligible
 // or to check, from the date of their PhD (theses.fr), computed by scripts/compute_eligibility.cjs. Institution
 // right only (the server refuses the others); on the dashboard of a structure, its own directory records only.
 import React, { useEffect, useMemo, useState } from 'react';

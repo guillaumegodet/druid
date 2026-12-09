@@ -1,5 +1,5 @@
-// Identifier actions coming back from the CRISalid graph bus (lot 2 of druid-internal
-// docs/plan-retour-identifiants-sovisuplus.md). Since CRISalid 1.7, researchers and library staff manage identifiers in
+// Identifier actions coming back from the CRISalid graph bus (lot 2 of
+// docs/domaines/graphe-crisalid.md). Since CRISalid 1.7, researchers and library staff manage identifiers in
 // SoVisu+, which publishes `task.people.person.<add|remove>.interactive` on the exchange `graph`. Druid reads them from
 // its own queue (druid-person-actions) and takes the choice over, otherwise its next people.csv would revert it (the
 // IKG replaces every identifier of a person on an `updated` directory event).
@@ -122,7 +122,7 @@ export const parseInboundMessage = (raw: unknown): ParseResult => {
   };
 };
 
-// ── Primary identifier (decision D16 of the record provenance plan, druid-internal) ─────────────────────────────────
+// ── Primary identifier (docs/decisions/0010-provenance-par-champ.md) ────────────────────────────────────────────────
 
 /**
  * Rank of a source for the choice of the primary value, lower is stronger: a person's choice in the record, then an

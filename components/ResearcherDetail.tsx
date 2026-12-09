@@ -51,7 +51,7 @@ interface ResearcherDetailProps {
   /** « Ajouter une équipe… » in the Team menu: opens the creation of a team attached to this lab. */
   onCreateTeam?: (structureName: string) => void;
   /** « Report a correction »: opens the « À traiter › Tâches » form with this researcher
-   * prefilled (docs/archive/plan-chantiers-taches.md, lot 2). Admins only — undefined hides the button. */
+   * prefilled (docs/domaines/taches-doublons.md). Admins only — undefined hides the button. */
   onReportTask?: (researcher: Researcher) => void;
   /** Record opened by « Create » of the LDAP arrivals: « Fill from LDAP » runs once on opening. */
   autoLdapLookup?: boolean;
@@ -402,7 +402,7 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
             ldapAutoRun={autoLookup}
             canCorrect={!!onSave && !localResearcher.id.startsWith('NEW-')}
           />
-          {/* Career path (docs/archive/plan-parcours-affiliations.md, lot 3): affiliations of the publications,
+          {/* Career path (docs/domaines/binomes-reseau.md): affiliations of the publications,
               ORCID positions, Scopus profile — full width. Needs the server job (Docker instances). */}
           {/* « Suggestions de l'établissement » (lot 5): hidden when there is nothing to suggest. */}
           {hasCapability('HAS_SERVER_JOBS') && !researcher.id.startsWith('NEW-') && (
@@ -410,7 +410,7 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
               <SuggestionsSection researcher={localResearcher} />
             </div>
           )}
-          {/* « Calls for proposals » (docs/plan-funding-calls.md, lot 7): hidden when the person was never matched. */}
+          {/* « Calls for proposals » (docs/domaines/appels-financement.md): hidden when the person was never matched. */}
           {!researcher.id.startsWith('NEW-') && (
             <div className="mt-4 lg:col-span-2 lg:col-start-1 empty:hidden">
               <CallsSection researcher={localResearcher} />
@@ -430,7 +430,7 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
                 the current edit (code review lot 6b). */}
             <DigitalIdentitySection researcher={{ ...localResearcher, affiliations }} onUpdateField={updateField} />
           </div>
-          {/* « Research pairs » (druid-internal `docs/archive/plan-binomes-chercheurs.md`): frequent co-authors and suggested
+          {/* « Research pairs » (docs/domaines/binomes-reseau.md): frequent co-authors and suggested
               connections; hidden when the researcher is not in the university network. */}
           {!researcher.id.startsWith('NEW-') && (
             <div className="mt-4 lg:col-span-2 lg:col-start-1 empty:hidden">

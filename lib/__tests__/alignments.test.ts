@@ -1,4 +1,4 @@
-// Alignments through the domain API (druid-internal docs/plan-migration-postgresql.md, lot 2 e): texts computed on the
+// Alignments through the domain API (docs/decisions/0001-postgresql-seul-stockage.md): texts computed on the
 // server as tokens and localized by the browser (the commands are covered by pgLdapAlign.integration). Fictitious data.
 import { describe, it, expect } from 'vitest';
 import { tokenAlignTexts, localizeAlignTokens, AlignTexts } from '../directory/alignTexts';

@@ -1,5 +1,5 @@
-// Identity of the user of a Functions request, whatever the deployment (druid-internal docs/plan-druid-saas.md,
-// lot 1 e): on a tenant of the control plane, the e-mail of the session resolved once by functions/api/_middleware.js
+// Identity of the user of a Functions request, whatever the deployment (docs/domaines/saas.md): on a tenant of the
+// control plane, the e-mail of the session resolved once by functions/api/_middleware.js
 // (`context.data.identity`, null without a live session — the Access header is then IGNORED, a client could forge
 // it); elsewhere the Cloudflare Access header, as before.
 export const identityOf = (context) => {

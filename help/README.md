@@ -2,8 +2,9 @@
 
 Site statique [Starlight](https://starlight.astro.build) (Astro), indépendant de l'application :
 son propre `package.json`, exclu de l'image Docker (`.dockerignore`), de `tsc` et de Lingui.
-Plan : `../docs/archive/plan-documentation-utilisateur.md` ; profils, capacités, règles métier et
-glossaire à exploiter : `../docs/documentation-utilisateur-inventaire.md`.
+Les règles métier qu'elle explique sont décrites côté code dans les fiches de domaine de la
+documentation technique ([`../docs/domaines/`](../docs/domaines/)) ; termes de l'interface :
+[`../docs/glossaire.md`](../docs/glossaire.md).
 
 ## Arborescence
 
@@ -45,7 +46,8 @@ public/druid-aide-hero*.webp  visuel de l'accueil (design « Druid Aide Hero »,
   produit un brouillon à partir des commits `feat`/`fix` du mois, à réécrire en français pour
   les utilisateurs en tête de `src/content/docs/nouveautes.md`.
 - Règles complètes (aide mise à jour à chaque lot, liens d'aide contextuelle, relecture
-  annuelle) : section « User help centre » de `../docs/conventions.md`.
+  annuelle) : section « Centre d'aide utilisateur » de
+  [`../docs/contribuer/conventions.md`](../docs/contribuer/conventions.md#centre-daide-utilisateur).
 
 ## Construire et prévisualiser
 

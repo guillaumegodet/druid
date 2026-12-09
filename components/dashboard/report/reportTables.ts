@@ -1,4 +1,4 @@
-// Tables of report `table` blocks (docs/plan-mes-rapports.md § 2): plain rows computed from the
+// Tables of report `table` blocks (docs/domaines/rapports.md): plain rows computed from the
 // block dataset, shown in the preview and printed (paginated) in the PDF. First table: the list
 // of publications, annex of the « Collaboration avec une université » template (decision D6).
 // The researcher pairs table reads the block's remote payload (REMOTE_TABLES of chartMeta.ts).

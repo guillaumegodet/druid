@@ -1,6 +1,6 @@
 // Run: docker run --rm -v "$PWD":/app -w /app node:20-slim node scripts/tests/instance-config.cjs
 // Harness: validation of the instance registry instances/<slug>/instance.json
-// (scripts/instances/instanceConfig.cjs, docs/plan-architecture-multi-instances.md, lot 5 a).
+// (scripts/instances/instanceConfig.cjs, docs/decisions/0013-configuration-par-instance-json.md).
 const path = require('path');
 const { buildRegistry, parseInstanceConfig, publicRepoErrors, selectDeploymentInstances, compareEnvWithConfig, DEFAULT_GRIST_API_BASE } = require(path.join(__dirname, '../instances/instanceConfig.cjs'));
 
@@ -44,13 +44,13 @@ const docker = () => ({
   domains: ['druid.example.org'],
   access: 'keycloak',
   readOnly: false,
-  // PostgreSQL by default; the grist block names the document of the nightly read-only copy (druid-internal
-  // docs/plan-retrait-grist.md, D1 and D3).
+  // PostgreSQL by default; the grist block names the document of the nightly read-only copy
+  // (docs/decisions/0001-postgresql-seul-stockage.md).
   grist: { docId: 'CCCCCCCCCCCCCCCCCCCCCC' },
   capabilities: { HAS_LDAP: true, HAS_BENCHMARK: false },
   secrets: ['GRIST_COPY_API_KEY', 'LDAP_BIND_PASSWORD'],
 });
-// Cloudflare instances are on PostgreSQL only (druid-internal docs/plan-migration-postgresql.md, lot 12 a); a Grist
+// Cloudflare instances are on PostgreSQL only (docs/decisions/0001-postgresql-seul-stockage.md); a Grist
 // document only remains on target "docker" (the nightly read-only copy of Nantes).
 const postgresDemo = publicDemo;
 
@@ -175,7 +175,7 @@ check('public repo: non-object refused', publicRepoErrors(null), ['not a JSON ob
   check('deployment: non-object instance.json ignored', selectDeploymentInstances([saas('demo'), { folder: 'y', source: 'instances/', raw: null }], 'druid-saas').slugs, ['demo']);
 }
 
-// ── career path (affiliationHistory, docs/archive/plan-parcours-affiliations.md D2) ──────
+// ── career path (affiliationHistory, docs/domaines/binomes-reseau.md) ──────
 {
   check('affiliationHistory: null by default', parseInstanceConfig(docker()).config.affiliationHistory, null);
   const ah = { local: { ids: { openalex: ['I100'], ror: ['0abcdef00'] }, names: ['University'] }, site: { names: ['University Hospital'] }, area: { cities: ['Univtown'] } };

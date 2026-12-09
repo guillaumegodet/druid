@@ -98,8 +98,8 @@ const NewStructureIcon = Plus;
  * config.yaml), saving, full regeneration tracked live
  * (polled status), Grist teams and file state; maintenance block
  * (Grist staff) in EtlMaintenancePanels. The OpenAlex affiliation check (keywords, detection,
- * corrections in Grist) was dropped on 2026-10-12 (druid-internal plan-migration-postgresql.md,
- * lot 14 b); the keywords saved in config.yaml are kept by druid-biblio. Lots 2-3 of the plan docs/archive/plan-console-etl-native.md.
+ * corrections in Grist) was dropped on 2026-10-12 (docs/decisions/0001-postgresql-seul-stockage.md); the keywords saved
+ * in config.yaml are kept by druid-biblio. See docs/decisions/0014-tableau-de-bord-sur-exports.md.
  */
 export const EtlConsolePage: React.FC<{
   /** Structure of the current dashboard: preselected if it exists. */

@@ -261,7 +261,7 @@ const useLabRanking = ({ dataset, range }: EmbedChartProps) =>
   }, [dataset, range]);
 
 /**
- * Chart of the « By country » sub-tab (docs/archive/plan-collaboration-pays.md, lot 5): the country comes from
+ * Chart of the « By country » sub-tab (docs/domaines/tableau-de-bord.md): the country comes from
  * the `country` filter, the « group affiliates » option from the `group` parameter.
  */
 const countryEntry = (label: MessageDescriptor, C: React.FC<CountryChartProps>): Entry => ({
@@ -693,7 +693,7 @@ export const EMBED_CHARTS: Record<string, Entry> = {
       );
     },
   },
-  // Sustainable Development Goals (druid-internal docs/plan-odd-sdg.md, lot 1)
+  // Sustainable Development Goals (docs/domaines/tableau-de-bord.md)
   'sdg-repartition': {
     label: msg`Publications by Sustainable Development Goal`,
     Chart: (p) => <SdgBarChart agg={useSdgs(p)} />,

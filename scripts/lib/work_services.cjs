@@ -1,7 +1,7 @@
 'use strict';
 /**
- * work_services.cjs — what the « À traiter » routes of server.cjs do with the work tables (druid-internal
- * docs/plan-migration-postgresql.md, lot 6 e): tasks and their events, arbitration of the directory imports, Benchmark
+ * work_services.cjs — what the « À traiter » routes of server.cjs do with the work tables
+ * (docs/decisions/0001-postgresql-seul-stockage.md): tasks and their events, arbitration of the directory imports, Benchmark
  * peer lists. The rules are those of tasks_schema.cjs and import_conflicts.cjs; the storage is a port, implemented on
  * PostgreSQL (lib/work/pg, server-api.cjs bundle; lib/__tests__/pgWork.integration.test.ts).
  *

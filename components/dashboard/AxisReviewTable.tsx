@@ -1,4 +1,4 @@
-// Curation view of the strategic axes on the axis reviews (druid-internal docs/plan-axes-embeddings.md, lot 3): every
+// Curation view of the strategic axes on the axis reviews (docs/domaines/tableau-de-bord.md): every
 // publication of the period with its automatic axis (embeddings + model, or keywords), its confidence and rationale,
 // and the decision of the reviewers — confirm, correct (one or several axes), outside the axes, unsure — with filters,
 // progress per axis and a review sample. The decisions apply at once to the charts of the tab (AxesTab axeOf).

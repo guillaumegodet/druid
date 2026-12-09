@@ -1,4 +1,4 @@
-// Identifiers of the structures on PostgreSQL (druid-internal docs/plan-druid-saas.md, lot 4 a): reads and decisions
+// Identifiers of the structures on PostgreSQL (docs/domaines/saas.md): reads and decisions
 // on structure_identifier, and the two-way link with the V2 fields of `structure.extra` — the confirmed primaries are
 // projected to the fields the exports and the record read (`ror`, `nns`, `idref`, `hal_collection`, `uai`, `isni`,
 // `wikidata`, `scopus`, and the lists `hal_struct_ids` / `openalex_ids`), and a V2 write of one of these fields

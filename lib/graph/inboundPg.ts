@@ -1,5 +1,5 @@
-// PostgreSQL side of the identifier actions coming back from SoVisu+ (lot 3 of druid-internal
-// docs/plan-retour-identifiants-sovisuplus.md). For each message of the queue druid-person-actions: load the state of
+// PostgreSQL side of the identifier actions coming back from SoVisu+ (lot 3 of
+// docs/domaines/graphe-crisalid.md). For each message of the queue druid-person-actions: load the state of
 // the record for the scheme of the action, derive the effects (lib/graph/inboundActions.ts), apply them through the
 // provenance functions of the record, keep the known state of the graph in step and journal the message
 // (inbound_graph_action), all in one transaction whose writes the audit log attributes to `sovisuplus:<person>`.

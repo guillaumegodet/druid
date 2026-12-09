@@ -1,7 +1,7 @@
 // Alignment of the researcher identifiers (IdRef, ORCID, HAL, OpenAlex, Scopus) and its unified view
-// (druid-internal docs/archive/plan-alignement-unifie.md). Pure module: the domain API reads the caches of the
+// (docs/domaines/alignements.md). Pure module: the domain API reads the caches of the
 // alignment scripts, the Annuaire and the review tables (Alignement_*), then runs these computations on the server
-// (docs/plan-migration-postgresql.md, lot 2 e). Types, helpers and computations moved verbatim out of
+// (docs/decisions/0001-postgresql-seul-stockage.md). Types, helpers and computations moved verbatim out of
 // lib/gristService.ts; the network reads became `AlignInputs`, the translated texts an `AlignTexts`
 // (lib/directory/alignTexts.ts).
 import type { AlignTexts } from './alignTexts';
@@ -23,7 +23,7 @@ export interface IdrefCandidate {
   idhal?: string;
   isni?: string;
   gender?: string | null;
-  /** Additive fields (ABES export, docs/plan-export-abes-idref.md) — missing from caches older than 2026-09-11. */
+  /** Additive fields (ABES export, help/src/content/docs/guides/identifiants/export-abes.mdx) — missing from caches older than 2026-09-11. */
   nameIdref?: string;
   scopus?: string;
   externalIds?: Record<string, string[]>;
@@ -82,12 +82,12 @@ export interface IdrefDiff {
 
 
 // --- ORCID / HAL / OpenAlex alignments (<source>_align_cache.json caches produced by
-// scripts/sync_orcid.cjs, sync_hal.cjs, sync_openalex.cjs; see docs/archive/plan-alignement-orcid-hal.md and
-// docs/archive/plan-alignement-openalex.md) ---------------------------------------------------------------
+// scripts/sync_orcid.cjs, sync_hal.cjs, sync_openalex.cjs; see docs/domaines/alignements.md and
+// docs/domaines/alignements.md) ---------------------------------------------------------------
 // OpenAlex differs: MULTI-VALUED target (OpenAlex_ids, pipe-separated A-ids) → a non-empty target is not
 // a conflict, we ADD; a profile already in the list is never proposed again.
 
-// Scopus (docs/archive/plan-alignement-scopus.md): single-valued Numeric target `ID_SCOPUS`, same contract as
+// Scopus (docs/domaines/alignements.md): single-valued Numeric target `ID_SCOPUS`, same contract as
 // ORCID (filled only when empty; an explicit text such as « absent » counts as filled).
 
 export type AlignSource = 'orcid' | 'hal' | 'openalex' | 'scopus';
@@ -144,7 +144,7 @@ export interface AlignDiff {
 /** Grist review table and identifier column per source (same names as in the scripts). */
 export const ALIGN_SOURCE_META: Record<AlignSource, { label: string; table: string; idColumn: string; targetField: 'ORCID' | 'IdHAL' | 'OpenAlex_ids' | 'ID_SCOPUS'; multi?: boolean; cache: string; url: (id: string) => string }> = {
   orcid: { label: 'ORCID', table: 'Alignement_ORCID', idColumn: 'ORCID_candidat', targetField: 'ORCID', cache: '/orcid_align_cache.json', url: (id) => `https://orcid.org/${id}` },
-  // A HAL candidate is a person, IdHAL or not: its id is the idHal_i (blacklist key, decision D4 of docs/plan-alignement-idhal-i.md).
+  // A HAL candidate is a person, IdHAL or not: its id is the idHal_i (blacklist key, docs/domaines/alignements.md).
   // Multi-valued: one researcher, several HAL persons — the first checked one is the primary IdHAL_i, the others secondary.
   hal: { label: 'HAL', table: 'Alignement_HAL', idColumn: 'IdHAL_i_candidat', targetField: 'IdHAL', multi: true, cache: '/hal_align_cache.json', url: (id) => halIdNumSearchUrl(id) },   // not cv.hal.science: only authors who created a HAL CV have a page there
   openalex: { label: 'OpenAlex', table: 'Alignement_OpenAlex', idColumn: 'OpenAlex_candidat', targetField: 'OpenAlex_ids', multi: true, cache: '/openalex_align_cache.json', url: (id) => `https://openalex.org/${id}` },
@@ -167,7 +167,7 @@ export const parseOpenalexIds = (v: any): string[] => {
   return out;
 };
 
-// --- Unified alignment view (docs/archive/plan-alignement-unifie.md, lot 0) ------------------------------
+// --- Unified alignment view (docs/domaines/alignements.md) ------------------------------
 // Pivots the per-source diffs (IdRef/ORCID/HAL/OpenAlex, each keyed on the same Annuaire record)
 // into one row per person. Does not touch the scoring engines (sync_*.cjs): only aggregates
 // what computeAlignDiff / computeIdrefAlignDiff already produce. IdRef is only covered in
@@ -451,7 +451,7 @@ export function buildUnifiedUpdates(
 }
 
 /**
- * HAL fields of the persons checked for one record (docs/plan-alignement-idhal-i.md, lot 3), in display order: strong
+ * HAL fields of the persons checked for one record (docs/domaines/alignements.md), in display order: strong
  * persons (primary first, D1), then the arbitrated ones. The first person with an IdHAL_i proposal gives every field
  * (IdHAL_i, its IdHAL, ORCID, IdRef); the next ones only become secondary IdHAL_i — their IdHAL is another person's.
  * Secondaries proposed by the verification are added as they are. The current record is taken into account at write
@@ -1239,7 +1239,7 @@ export function computeAlignDiffFrom(source: AlignSource, mode: AlignMode, input
       const cands: any[] = (entry.candidates || []).filter((c: any) => !rejected.has(`${key}::${normId(candId(c))}`));
       if (entry.status === 'error') { conflits.push({ id, uid, displayName, labo, group, reason: texts.searchError(), detail: texts.apiUnreachable() }); continue; }
       if (!cands.length) { nonTrouves.push({ uid, displayName, labo, group }); continue; }
-      // HAL: every strong person of the researcher (primary first, docs/plan-alignement-idhal-i.md D1) is checkable — one
+      // HAL: every strong person of the researcher (primary first, docs/domaines/alignements.md) is checkable — one
       // row per person, id `G-<row>#<idHal_i>` like OpenAlex; the other candidates are arbitrated with checkboxes.
       if (source === 'hal') {
         const strongIds = entry.status === 'found' ? [String(entry.best), ...(entry.others || []).map(String)] : [];

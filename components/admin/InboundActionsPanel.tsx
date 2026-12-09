@@ -24,8 +24,8 @@ const formatDate = (iso: string | null) =>
 
 /**
  * @component InboundActionsPanel
- * @description Follow-up of the identifier actions coming back from SoVisu+ (Administration, lot 6 of druid-internal
- * docs/plan-retour-identifiants-sovisuplus.md): researchers and library staff add and remove identifiers in SoVisu+;
+ * @description Follow-up of the identifier actions coming back from SoVisu+ (Administration,
+ * docs/domaines/graphe-crisalid.md): researchers and library staff add and remove identifiers in SoVisu+;
  * Druid reads them from the CRISalid bus (and replays at night those the bus did not deliver) and takes them over in the
  * record. Shows what was applied, what waits for a decision (tasks « To process »), what failed, and the messages read
  * in dry-run mode. Hidden before the first message and on instances without the CRISalid bus.

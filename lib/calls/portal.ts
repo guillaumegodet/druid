@@ -1,6 +1,6 @@
 // A topic of the Funding & Tenders portal from its public JSON (`…/data/topicDetails/<id>.json`): official title,
 // call, dates, description split into objectives and scope, budget — the text of a call for the thematic matching
-// (druid-internal docs/plan-funding-calls.md, lot 2). Also used after a TRM import to replace the titles parsed from
+// (docs/domaines/appels-financement.md). Also used after a TRM import to replace the titles parsed from
 // the work programme PDFs, which carry word splits (« Ne xt generation »). Parsing kept pure for the tests.
 import { dateOfMs, datesOfMs, htmlToText, portalStatus, splitDescription } from './ftPortal';
 import type { CallStatus } from './programmes';

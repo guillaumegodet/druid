@@ -1,4 +1,4 @@
-// Curation view of the strategic axes (druid-internal docs/plan-axes-embeddings.md, lot 3): pure helpers over the
+// Curation view of the strategic axes (docs/domaines/tableau-de-bord.md): pure helpers over the
 // reviews of a structure — index by publication key, progress, agreement with the automatic classification, review
 // sample. Shared by the tab and its tests.
 import { workKeyOf, type AxisReview, type AxisReviewDecision } from './axisReviews';

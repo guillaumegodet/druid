@@ -1,4 +1,4 @@
-// Tenants of a multi-tenant deployment (druid-internal docs/plan-druid-saas.md, lot 1 b). Bundled to
+// Tenants of a multi-tenant deployment (docs/domaines/saas.md). Bundled to
 // scripts/.build/tenant_db.cjs (`npm run build:saas`), run with the OWNER connection string:
 //
 //   DATABASE_URL=postgres://druid_owner:…/druid node scripts/.build/tenant_db.cjs create <slug> --label "…" \

@@ -142,7 +142,7 @@ if [ -n "$BACKUP_DIR" ]; then
     say "database saved: $OUT ($(du -h "$OUT" | cut -f1))"
   fi
   if [ -n "$GRIST_ENV_FILE" ]; then
-    # Document of the nightly copy and its key (druid-internal docs/plan-retrait-grist.md, D3). The copy keeps the
+    # Document of the nightly copy and its key (docs/decisions/0001-postgresql-seul-stockage.md). The copy keeps the
     # managers' work tables: they are saved with the database.
     DOC=$(sed -n 's/^GRIST_COPY_DOC_ID=//p' "$GRIST_ENV_FILE" | tail -1)
     KEY=$(sed -n 's/^GRIST_COPY_API_KEY=//p' "$GRIST_ENV_FILE" | tail -1)

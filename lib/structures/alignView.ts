@@ -1,7 +1,7 @@
 /**
  * @file alignView.ts
- * @description The « Structures » tab of the alignment page as the API serves it (druid-internal
- * docs/plan-druid-saas.md, § 4.3 and 4.5): one row per structure, one cell per identifier type, with a state — present,
+ * @description The « Structures » tab of the alignment page as the API serves it
+ * (docs/domaines/saas.md and 4.5): one row per structure, one cell per identifier type, with a state — present,
  * conflict, strong, ambiguous, arbitrate, absent, none — computed from the confirmed identifiers, the pending
  * candidates and what the job searched. Pure: shared by the server (lib/structures/pg/alignCommands.ts) and the
  * browser (components/structures/StructureAlignPanel.tsx).

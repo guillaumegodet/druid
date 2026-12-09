@@ -1,6 +1,6 @@
 /**
  * @file alignEngine.ts
- * @description Alignment of the identifiers of one structure (druid-internal docs/plan-druid-saas.md, § 4.4): bridges
+ * @description Alignment of the identifiers of one structure (docs/domaines/saas.md): bridges
  * first (from every confirmed identifier, read its record and derive the others through the links the registries
  * carry; a value reached by two independent paths is strong), then a search by name, acronym, unit label, city and
  * supervising institutions for the types still empty, with a score; `verify` re-reads the confirmed identifiers and

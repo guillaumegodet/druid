@@ -7,7 +7,7 @@ import {
 } from '../../components/dashboard/report/reportsApi';
 import type { ReportDefinition } from '../../components/dashboard/report/definition';
 
-// « Mes rapports » storage (docs/plan-mes-rapports.md, lot 2): scripts/lib/reports_store.cjs
+// « Mes rapports » storage (docs/domaines/rapports.md): scripts/lib/reports_store.cjs
 // on an in-memory Grist, and the two client backends. Users and reports are fictitious.
 const store = createRequire(import.meta.url)('../../scripts/lib/reports_store.cjs');
 
@@ -301,7 +301,7 @@ describe('fsBlobs (Nantes PDF archive)', () => {
   });
 });
 
-describe('storageClient (druid-internal docs/plan-migration-postgresql.md, lot 3)', () => {
+describe('storageClient', () => {
   it('maps the store methods onto the TableClient of the directory API', async () => {
     const seen: string[] = [];
     const log = (name: string) => async (...args: unknown[]) => { seen.push(`${name} ${JSON.stringify(args)}`); };

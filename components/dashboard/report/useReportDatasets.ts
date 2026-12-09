@@ -1,6 +1,6 @@
 // Datasets of every structure a report reads (reportSlugs), through the dashboard cache. A structure without data — or
 // not readable by the viewer — maps to null; its blocks say so instead of failing the whole report. (The Grist
-// corrections of the strategic axes applied here were removed with them, druid-internal docs/plan-retrait-grist.md D2.)
+// corrections of the strategic axes applied here were removed with them, docs/decisions/0001-postgresql-seul-stockage.md.)
 
 import { useEffect, useMemo, useState } from 'react';
 import type { DashboardDataset } from '../types';

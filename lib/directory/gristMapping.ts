@@ -3,7 +3,7 @@
 //
 // Pure module, runnable in the browser, in Node (server.cjs, through the server-api.cjs bundle) and in the
 // Cloudflare Functions: no network, no DOM, no Lingui macro. The readers of the Grist Annuaire, Etablissements,
-// Fusions_log rows went with the Grist storage (druid-internal docs/plan-retrait-grist.md, lot 2).
+// Fusions_log rows went with the Grist storage (docs/decisions/0001-postgresql-seul-stockage.md).
 import { Structure, Membership } from '../../types';
 import { getPoleFromLab } from '../mappings';
 import { StructureListSchema } from '../schemas';
@@ -237,11 +237,11 @@ export function mapStructureRecords(records: GristRecord[]): Structure[] {
       rorId: String(fields['ror'] || ''),
       halCollectionUrl: fields['hal_collection'] || '',
       identifiers: {
-        // Projections of structure_identifier (druid-internal docs/plan-druid-saas.md, lot 4 a), pipe-separated.
+        // Projections of structure_identifier (docs/domaines/saas.md), pipe-separated.
         halStructIds: String(fields['hal_struct_ids'] || '').split('|').map((v: string) => v.trim()).filter(Boolean),
         openalexIds: String(fields['openalex_ids'] || '').split('|').map((v: string) => v.trim()).filter(Boolean),
         // `idref` column (PPN of the corporate body record, created on 2026-09-11 for
-        // l'export ABES — docs/plan-export-abes-idref.md, lot 0).
+        // l'export ABES — help/src/content/docs/guides/identifiants/export-abes.mdx).
         idrefId: String(fields['idref'] || ''),
         scopusId: String(fields['scopus'] || ''),
         uai: String(fields['uai'] || ''),
@@ -283,7 +283,7 @@ export interface MergeLogEntry {
   deleted?: boolean;
 }
 
-/** ABES export fingerprint of a record already sent (druid-internal docs/plan-export-abes-idref.md). */
+/** ABES export fingerprint of a record already sent (help/src/content/docs/guides/identifiants/export-abes.mdx). */
 export interface AbesExportMark {
   /** uid_dyna, or `g<rowId>` for a row without uid. */
   key: string;

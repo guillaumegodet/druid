@@ -1,4 +1,4 @@
-// Pages of the DirlaData console (druid-internal docs/plan-druid-saas.md, lot 6 c), served by functions/console on
+// Pages of the DirlaData console (docs/domaines/saas.md), served by functions/console on
 // SAAS_ADMIN_HOST: plain HTML and a little JavaScript over the JSON routes /console/api/*. French only: a tool for
 // DirlaData, not for the establishments.
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

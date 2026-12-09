@@ -1,5 +1,5 @@
-// The nightly copy to Grist is the last use of Grist and must stay removable in one go (druid-internal
-// docs/plan-retrait-grist.md, lot 6): nothing but its script (and its tests) imports lib/gristCopy/.
+// The nightly copy to Grist is the last use of Grist and must stay removable in one go
+// (docs/decisions/0001-postgresql-seul-stockage.md): nothing but its script (and its tests) imports lib/gristCopy/.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, it, expect } from 'vitest';

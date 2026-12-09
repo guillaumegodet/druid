@@ -1,6 +1,6 @@
 // Key figures of the dashboard as plain values (label, value, hint), shared by
 // the KPI cards of the tabs and by the `kpis` blocks of the reports
-// (docs/plan-mes-rapports.md § 2): the PDF prints them as a grid, the preview
+// (docs/domaines/rapports.md): the PDF prints them as a grid, the preview
 // renders them as cards. Icons and colors stay in the card components.
 
 import { i18n, type MessageDescriptor } from '@lingui/core';

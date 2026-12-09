@@ -1,4 +1,4 @@
-// Magic link of a tenant (druid-internal docs/plan-druid-saas.md, lot 1 e), safe against the link scanners of the
+// Magic link of a tenant (docs/domaines/saas.md), safe against the link scanners of the
 // mail providers (a GET must not consume the link):
 //   GET  /api/auth/verify?token=…  → page that submits the token by POST (JavaScript, or a button without it);
 //   POST /api/auth/verify (form)   → consumes the link once (atomic UPDATE), opens the session, sets the cookie and

@@ -1,4 +1,4 @@
-// Calls added by hand in PostgreSQL (lib/calls/manualStore.ts, druid-internal docs/plan-funding-calls.md lot 6), against
+// Calls added by hand in PostgreSQL (lib/calls/manualStore.ts, docs/domaines/appels-financement.md), against
 // a migrated database as the application role: funders and programmes created on the fly and reused by name, review
 // queue, duplicates by URL, programmes of the collectors refused, catalogue previewed then imported, only validated
 // calls in the tab. Needs DATABASE_URL_APP: run by the « database » CI job and `npm run test:db`. Rolled back.

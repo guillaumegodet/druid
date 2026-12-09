@@ -5,7 +5,7 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { numberLocale } from '../../lib/i18n';
 
 /**
- * « API keys » card of « My institution » on a tenant (druid-internal docs/plan-druid-saas.md, decision D7 and lot 6 a-2):
+ * « API keys » card of « My institution » on a tenant (docs/domaines/saas.md):
  * the language model of the establishment (any OpenAI-compatible service) and its Elsevier keys, tested at entry,
  * stored encrypted. The keys are never shown back — only whether they are set and the outcome of the last test.
  * API: functions/api/tenant (keys), rules in lib/saas/clientKeys.ts.

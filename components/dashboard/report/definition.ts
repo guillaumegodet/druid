@@ -1,5 +1,5 @@
 // Saved definition of a report of the « Mes rapports » space
-// (docs/plan-mes-rapports.md § 2): global context (structure, period, scope,
+// (docs/domaines/rapports.md): global context (structure, period, scope,
 // filters) + ordered blocks. A report is recomputed from this definition each
 // time it is opened; a PDF is one generation of it.
 // The zod schemas are the single validation point: report storage (lot 2),

@@ -1,4 +1,4 @@
-// « Ajouter à un rapport » (docs/plan-mes-rapports.md, lot 4): adds the clicked dashboard chart to
+// « Ajouter à un rapport » (docs/domaines/rapports.md): adds the clicked dashboard chart to
 // one of the reports the user may edit, or to a new report. When the report scope differs from
 // the dashboard view, the user chooses whether the chart follows the report or keeps the view.
 

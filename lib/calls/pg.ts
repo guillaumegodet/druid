@@ -1,4 +1,4 @@
-// PostgreSQL store of the « Calls for proposals » tab (druid-internal docs/plan-funding-calls.md, lot 1):
+// PostgreSQL store of the « Calls for proposals » tab (docs/domaines/appels-financement.md):
 // funders and programmes, import of a Topic-to-Researcher Match report (one run per programme, subset and engine, the
 // previous run being replaced), reads of the tab, feedback of the users on the pairs. Server side only.
 import { sql, type Kysely, type Transaction } from 'kysely';

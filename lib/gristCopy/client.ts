@@ -1,6 +1,7 @@
 // Grist REST client of the nightly copy of the directory into the Grist document of the managers (ofelia job
-// druid-pg-to-grist, scripts/copy_pg_to_grist.ts) — the last use of Grist (druid-internal docs/plan-retrait-grist.md,
-// D1). Reduced to what the copy uses (lot 6): read the rows and the columns of a table, apply user actions.
+// druid-pg-to-grist, scripts/copy_pg_to_grist.ts) — the last use of Grist
+// (docs/decisions/0001-postgresql-seul-stockage.md). Reduced to what the copy uses (lot 6): read the rows and the
+// columns of a table, apply user actions.
 import type { GristRecord } from '../directory/gristMapping';
 import type { GristColumn } from './plan';
 

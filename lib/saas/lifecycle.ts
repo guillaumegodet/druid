@@ -1,6 +1,6 @@
 /**
  * @file lifecycle.ts
- * @description Export and deletion of a tenant (druid-internal docs/plan-druid-saas.md, lot 6 a-3), the rules shared
+ * @description Export and deletion of a tenant (docs/domaines/saas.md), the rules shared
  * by the Functions (functions/api/tenant: the owner asks), the console of lot 6 c (cancels) and the runner (runs):
  *  - export: a `tenant.export` job (one at a time) writes an archive to the asset store; it can be downloaded for
  *    `EXPORT_TTL_DAYS` days from « My institution », then the runner removes it;

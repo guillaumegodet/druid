@@ -208,7 +208,7 @@ export function hasSubStructures(pubs: DashboardPublication[]): boolean {
  * - lab: its teams;
  * - institution (univ-nantes): neither is filled on the publications — the labs come from the
  *   authors (AuthorMeta.teams = labs of the author in an institution export, lot 0 of
- *   docs/archive/plan-collab-consortium.md).
+ *   docs/domaines/tableau-de-bord.md).
  * `kind` says how to call them ('labs' or 'teams'); null when nothing is known.
  */
 export function unitsOfDataset(dataset: { publications: DashboardPublication[]; authors: AuthorMeta[] }): {
@@ -323,8 +323,7 @@ export function buildPartnerCatalog(pubs: DashboardPublication[]): PartnerCatalo
 }
 
 // ── Breakdown per selected partner institution(s) ─────────────────────────────
-// Phase 1 of the « sélecteur d'institutions » plan (see work/druid/
-// plan-action-collab-picker.md, 2026-09-03): generalization of the logic of
+// Institution picker of the Collaborations tab (docs/domaines/tableau-de-bord.md): generalization of the logic of
 // aggregateInternalCollab (topics/subfields/domains/byYear) to a free
 // selection of partner institutions (national and/or international), rather
 // than to internal labs only. The picker (phase 2) will provide the predicate via
@@ -379,7 +378,7 @@ const TEAM_UNKNOWN = 'Non identifié';
 /**
  * « Nom (LABO1, LABO2) » label of an internal researcher — the author's teams
  * are their labs for an institution export (see AuthorMeta.teams, lot 0 of
- * docs/archive/plan-collab-consortium.md), their teams for a lab. Without a known
+ * docs/domaines/tableau-de-bord.md), their teams for a lab. Without a known
  * affiliation: the name alone, never « (Non identifié) ».
  */
 export function researcherLabel(author: Pick<AuthorMeta, 'label' | 'teams'>): string {
@@ -453,7 +452,7 @@ export function aggregatePartnerBilan(
   };
 }
 
-// ── Detail per partner institution (lot 2, docs/archive/plan-collab-consortium.md) ────
+// ── Detail per partner institution (docs/domaines/tableau-de-bord.md) ────
 // For a selection of several institutions (typically a consortium,
 // see consortia.ts), the global breakdown above does not say "with whom": this
 // block re-aggregates, institution by institution, the same dimensions as

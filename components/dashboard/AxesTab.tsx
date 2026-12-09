@@ -37,7 +37,7 @@ export const AxesTab: React.FC<{
   const axes = useMemo(() => dataset.strategicAxes.map((a) => a.name), [dataset.strategicAxes]);
   const hasAxes = axes.length > 0 && dataset.publications.some((p) => p.chosenAxe);
   const [teamMode, setTeamMode] = useState<'count' | 'share'>('count');
-  // Axis reviews (docs/plan-axes-embeddings.md lot 3): the curation of the automatic classification; a review takes
+  // Axis reviews (docs/domaines/tableau-de-bord.md): the curation of the automatic classification; a review takes
   // precedence over the ETL.
   const reviews = useAxisReviews(dataset.slug, hasAxes);
   const byEmbeddings = useMemo(() => dataset.publications.some((p) => p.axeMethod && p.axeMethod !== 'keywords'), [dataset.publications]);

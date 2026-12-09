@@ -286,7 +286,7 @@ interface AxesAggregates {
   byYear: StackedByYear;
   byType: StackedByCategory;
   /** Teams as categories (most publications first, « Non identifié » last), series = axes; a publication signed by
-   * several teams counts once in each (docs/plan-axes-embeddings.md, request of 2026-10-14). */
+   * several teams counts once in each (docs/domaines/tableau-de-bord.md, request of 2026-10-14). */
   byTeam: StackedByCategory;
   total: number;
 }

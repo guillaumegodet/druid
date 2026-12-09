@@ -1,10 +1,10 @@
-// The work tables on PostgreSQL (druid-internal docs/plan-migration-postgresql.md, lot 6 e): the ports of
+// The work tables on PostgreSQL (docs/decisions/0001-postgresql-seul-stockage.md): the ports of
 // scripts/lib/work_services.cjs (tasks, import arbitrations, Benchmark peer lists) and the storage client of the
 // reports (scripts/lib/reports_store.cjs), over task / task_event, import_batch / import_row, benchmark_peer_group and
 // report / report_share / report_generation. The rules stay in those shared modules: each port presents the rows as
 // the Grist tables they were imported from (columns of Taches, Arbitrage_*, Rapports…) and writes their changes back
-// (scenario of pgWork.integration.test.ts, first checked against the Grist ports removed in lot 2 of druid-internal
-// docs/plan-retrait-grist.md).
+// (scenario of pgWork.integration.test.ts, first checked against the Grist ports removed in
+// docs/decisions/0001-postgresql-seul-stockage.md).
 //
 // A write is one transaction (the arbitration of a conflict writes the record and marks the row resolved together); a
 // task or an arbitration names its record through its membership, and through the person when that membership is gone

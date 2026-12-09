@@ -1,5 +1,5 @@
-// Nightly reconciliation of the identifier actions with the SoVisu+ action table (lot 5 of druid-internal
-// docs/plan-retour-identifiants-sovisuplus.md). SoVisu+ journals every action in its table `Action` (same transaction as
+// Nightly reconciliation of the identifier actions with the SoVisu+ action table (lot 5 of
+// docs/domaines/graphe-crisalid.md). SoVisu+ journals every action in its table `Action` (same transaction as
 // the change) before publishing it, but a message can still be lost: SoVisu+ keeps undelivered messages in memory and
 // drops them past 100 while marking the action `dispatched`, and the consumer may be down. The reconciliation reads the
 // table (read-only role), rebuilds the messages Druid never received and hands them to the consumer's own code

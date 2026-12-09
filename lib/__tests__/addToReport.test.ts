@@ -10,7 +10,7 @@ import {
 import { parseReportDefinition, REPORT_LIMITS, type ReportDefinition } from '../../components/dashboard/report/definition';
 import { scopeOf } from '../../components/dashboard/report/resolveReport';
 
-// « Ajouter à un rapport » (docs/plan-mes-rapports.md, lot 4).
+// « Ajouter à un rapport » (docs/domaines/rapports.md).
 const at = new Date('2026-09-28T12:00:00Z');
 const capture: ChartCapture = {
   chartId: 'charte-scores',

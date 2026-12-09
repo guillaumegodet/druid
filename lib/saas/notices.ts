@@ -1,6 +1,6 @@
 /**
  * @file notices.ts
- * @description Lifecycle e-mails of the runner (druid-internal docs/plan-druid-saas.md, lot 6 d). The jobs already tell
+ * @description Lifecycle e-mails of the runner (docs/domaines/saas.md). The jobs already tell
  * the establishment when its Druid is ready, its export available or its deletion done, and the Functions send the
  * invitations and the access requests. These rules add:
  *  - a failed job, told to the member who started it (to the owners when the scheduler did), once per series:

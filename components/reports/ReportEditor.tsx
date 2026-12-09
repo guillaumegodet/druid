@@ -1,4 +1,4 @@
-// Report editor (docs/plan-mes-rapports.md § 4.3): context bar (structure, period, scope,
+// Report editor (docs/domaines/rapports.md): context bar (structure, period, scope,
 // filters), block list with per-block settings, in-page preview, autosave with conflict
 // detection, and PDF generation (off-screen capture by batches, then composition). Readers
 // who may not edit see the same page read-only and can duplicate the report.

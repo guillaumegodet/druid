@@ -13,7 +13,7 @@ const nf = (v: number) => v.toLocaleString(numberLocale());
 
 /**
  * @component CallsProgrammesAdmin
- * @description « Administration › Calls for proposals » (docs/plan-funding-calls.md, lot 2): the funding programmes
+ * @description « Administration › Calls for proposals » (docs/domaines/appels-financement.md): the funding programmes
  * known to the instance, by funder — which ones are collected (active) and matched, how many calls each one holds, when
  * it was last collected — and the log of the collections (nightly job `collect_calls.cjs`). Activating a programme
  * makes the next collection import its calls; deactivating hides its calls from the tab without deleting them.

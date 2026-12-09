@@ -49,7 +49,7 @@ const csrf = (method, p, headers = {}) => new Promise((resolve) => {
   for (const bad of ['//evil.example', '/\\evil.example', 'https://evil.example', '/auth/callback?code=x', undefined, ['/x']]) {
     check(`returnTo rejects ${JSON.stringify(bad)}`, safeReturnTo(bad), '/');
   }
-  // Liveness probe (plan-separation-test-prod-rssi lot 1): public, and says nothing about the build.
+  // Liveness probe (docs/exploitation/deploiement.md): public, and says nothing about the build.
   const health = await fetch(base + '/api/health');
   check('health without session', health.status, 200);
   check('health body', await health.json(), { status: 'ok' });

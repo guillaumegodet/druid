@@ -1,6 +1,6 @@
 /**
  * Exports the calls of a programme as topics files of the Topic-to-Researcher Match batch of crisalid-agents
- * (druid-internal docs/plan-funding-calls.md, lot 3): one file per subset (cluster, scheme, mission…), to run with
+ * (docs/domaines/appels-financement.md): one file per subset (cluster, scheme, mission…), to run with
  * `topic_researcher_match.py --topics-file <file>`, the reports being imported back with
  * `import_calls.cjs --programme=<id> --file=<report>`. Only the calls collected with a text are exported
  * (lib/calls/trmExport.ts); by default the open and forthcoming ones.

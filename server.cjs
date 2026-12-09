@@ -1,7 +1,7 @@
 const express = require('express');
 
-// Directory storage shared by /api/v1 and the routes below (server/apiV1.ts createServerStorage, druid-internal
-// docs/plan-migration-postgresql.md, lot 3 c): set where /api/v1 is mounted. No route calls the Grist API itself.
+// Directory storage shared by /api/v1 and the routes below (server/apiV1.ts createServerStorage,
+// docs/decisions/0001-postgresql-seul-stockage.md): set where /api/v1 is mounted. No route calls the Grist API itself.
 let serverStorage = null;
 const storage = () => {
   if (!serverStorage) throw new Error('Directory storage unavailable (server-api.cjs, DRUID_DATABASE_URL)');
@@ -23,19 +23,20 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Build identity (version, commit, date — scripts/build-info.cjs) and deployment environment
-// (druid-internal/docs/plan-separation-test-prod-rssi.md, lot 1): `production` unless DRUID_ENV says
+// (docs/exploitation/deploiement.md): `production` unless DRUID_ENV says
 // otherwise (`test` for the test instance, which then shows a banner). Sent by /api/me.
 const BUILD_INFO = require('./scripts/build-info.cjs').readBuildInfo(__dirname);
 const DRUID_ENV = (process.env.DRUID_ENV || 'production').trim().toLowerCase() || 'production';
 // A non-production instance (the test one) may hold a copy of the production data: it is reserved to
-// super admins and shares nothing publicly (plan-separation-test-prod-rssi.md, lot 3).
+// super admins and shares nothing publicly (docs/exploitation/deploiement.md).
 const ADMINS_ONLY = DRUID_ENV !== 'production';
 
-// Access and audit logs (scripts/lib/activity_log.cjs, plan-separation-test-prod-rssi.md lot 6): JSON lines in
+// Access and audit logs (scripts/lib/activity_log.cjs, docs/exploitation/deploiement.md): JSON lines in
 // DRUID_LOG_DIR (mounted outside the container, rotated by the host), stdout without it.
 const { createActivityLog, auditEventOf, isQuietPath } = require('./scripts/lib/activity_log.cjs');
 const activity = createActivityLog({ dir: process.env.DRUID_LOG_DIR || '', environment: DRUID_ENV });
-// Service tokens (scripts/lib/service_tokens.cjs, plan-migration-postgresql.md lot 8 a): machine clients reading the
+// Service tokens (scripts/lib/service_tokens.cjs, docs/decisions/0001-postgresql-seul-stockage.md): machine clients
+// reading the
 // directory through /api/v1 without a session. Fingerprints only, in DRUID_SERVICE_TOKENS.
 const serviceTokens = require('./scripts/lib/service_tokens.cjs');
 const kcSessionTokens = require('./scripts/lib/kc_session_tokens.cjs');
@@ -79,15 +80,15 @@ const KEYCLOAK_ADMIN_CLIENT_SECRET = process.env.KEYCLOAK_ADMIN_CLIENT_SECRET ||
 // The group is still accepted (readability) but does not need to be filled.
 const LAB_VIEWER_GROUP = process.env.KEYCLOAK_LAB_VIEWER_GROUP || 'labo_viewer';
 
-// Capabilities derived from the present config (docs/plan-architecture-multi-instances.md,
-// lot 1) — replaces, on the Centrale side, the old single flag VITE_HIDE_NANTES_FEATURES with
+// Capabilities derived from the present config (docs/decisions/0013-configuration-par-instance-json.md) — replaces,
+// on the Centrale side, the old single flag VITE_HIDE_NANTES_FEATURES with
 // one flag per integration. Computed once at startup from the variables/volumes actually
 // configured on THIS instance (not from the fallback defaults used further down for
 // routing, which would hide the missing config). The Cloudflare counterpart
 // (functions/api/me.js, Centrale repo) hard-codes everything to false: that runtime
 // structurally cannot host these integrations (no LDAP, no child_process).
 // Pages of the user help centre (help/src/content/docs, copied into the image by the Dockerfile):
-// source of the « Aide Druid » assistant (/api/help-chat, docs/archive/plan-documentation-utilisateur.md lot 8).
+// source of the « Aide Druid » assistant (/api/help-chat, help/README.md).
 const HELP_DOCS_DIR = process.env.HELP_DOCS_DIR || path.join(__dirname, 'help', 'src', 'content', 'docs');
 // Public URL of the help centre, for the links cited in the answers (same default as lib/helpLinks.ts).
 const HELP_SITE_URL = (process.env.HELP_SITE_URL || 'https://druid-aide.guillaumegodet.workers.dev').replace(/\/+$/, '');
@@ -103,23 +104,23 @@ const CAPABILITIES = {
   HAS_SOVISU_EXPORT: fs.existsSync(path.dirname(process.env.CDB_STRUCT_PATH || '/cdb-data/structures.csv')),
   HAS_SERVER_JOBS: true,
   HAS_BENCHMARK: false,
-  // Inter-lab mode of the « Réseau » tab (/api/network, docs/archive/plan-reseau-inter-labos.md): reads the
+  // Inter-lab mode of the « Réseau » tab (/api/network, docs/domaines/binomes-reseau.md): reads the
   // network.json files of druid-biblio — absent on Cloudflare Functions.
   HAS_NETWORK_API: true,
   HAS_QUALINKA: !!process.env.NEO4J_HTTP_URL,
   // Internal/external status + manual validation: enabled by default here (Nantes); an instance
   // that only manages its internal staff disables it with HIDE_STATUS_VALIDATION=true (see lib/auth.ts).
   HAS_STATUS_VALIDATION: process.env.HIDE_STATUS_VALIDATION !== 'true',
-  // « À traiter › Tâches » (docs/archive/plan-chantiers-taches.md): /api/tasks routes of this server — absent on
+  // « À traiter › Tâches » (docs/domaines/taches-doublons.md): /api/tasks routes of this server — absent on
   // Cloudflare Functions (functions/api/me.js).
   HAS_TASKS: true,
-  // « Calls for proposals » (docs/plan-funding-calls.md): PostgreSQL tables of the calls, their matches and the
+  // « Calls for proposals » (docs/domaines/appels-financement.md): PostgreSQL tables of the calls, their matches and the
   // collectors — absent on Cloudflare Functions.
   HAS_CALLS: true,
   // « My project » assistant of the calls (lot 7): the passages of the open calls compared with a project (embedding
   // service, scripts/embed_calls.ts), the answer written by ILAAS.
   HAS_CALLS_CHAT: !!process.env.ILAAS_API_KEY && !!process.env.EMBEDDING_API_URL && !!process.env.EMBEDDING_API_MODEL,
-  // Identifiers of the structures and their alignment (druid-internal docs/plan-druid-saas.md, lot 4): PostgreSQL tables.
+  // Identifiers of the structures and their alignment (docs/domaines/saas.md): PostgreSQL tables.
   HAS_STRUCTURE_IDS: true,
   // Order of the sources of the fields merged by source (Administration › Record sources): PostgreSQL storage.
   HAS_FIELD_SOURCES: true,
@@ -131,7 +132,7 @@ const CAPABILITIES = {
 };
 
 // Instance settings sent to the front by /api/me (lib/instanceRuntime.ts,
-// docs/plan-architecture-multi-instances.md lot 6 a) — same shape as
+// docs/decisions/0013-configuration-par-instance-json.md) — same shape as
 // functions/_lib/instance.js::publicInstanceInfo. The browser never talks to Grist: it reads and writes
 // through the domain API (/api/v1).
 const INSTANCE_INFO = {
@@ -268,7 +269,7 @@ const sessionMiddleware = session({
 });
 app.use(sessionMiddleware);
 
-// Security headers (plan-separation-test-prod-rssi.md, lot 7), on every response. Framing is refused except for the
+// Security headers (docs/exploitation/deploiement.md), on every response. Framing is refused except for the
 // embed pages, which are made to be shown in an <iframe> on other sites. No Strict-Transport-Security while the
 // site is served over plain HTTP.
 app.disable('x-powered-by');
@@ -319,7 +320,7 @@ app.use((req, res, next) => {
 // ── Auth routes (public) ────────────────────────────────────────────────────
 
 // Alias of the Keycloak identity provider for the Nantes Université SSO (CAS via
-// idp-epe.univ-nantes.fr, see docs/plan-sso-cas-nantes.md), once configured on the
+// idp-epe.univ-nantes.fr, see docs/domaines/auth-droits.md), once configured on the
 // crisalid-inst realm. As long as the variable is absent, behavior is unchanged
 // (native Keycloak login screen, backed by the federated LDAP).
 const KEYCLOAK_IDP_HINT = process.env.KEYCLOAK_IDP_HINT || '';
@@ -954,7 +955,7 @@ app.get('/api/dashboard/:slug/publications', (req, res) =>
 app.get('/api/public/dashboard/:slug/publications', (req, res) =>
   sendDashboardJson(req, res, 'public, max-age=3600', true));
 
-// ── « Réseau » tab, inter-lab mode (docs/archive/plan-reseau-inter-labos.md, lots 2 and 4) ─────────
+// ── « Réseau » tab, inter-lab mode (docs/domaines/binomes-reseau.md) ─────────
 // Reads the network.json of a composite structure (druid-biblio biblio_etl/network_export.py):
 // the structure's own file when it is a composite (univ-nantes, pole-st), otherwise the
 // university-wide one (NETWORK_SOURCE_SLUG). Graph computed by scripts/lib/co_network.cjs.
@@ -1071,7 +1072,7 @@ app.get('/api/network/:slug/publications', (req, res) => {
   res.json({ publications: publications.slice(0, 200), total: publications.length });
 });
 
-// Researcher pairs (druid-internal `docs/archive/plan-binomes-chercheurs.md`, lot 1): the pairs always come from the
+// Researcher pairs (docs/domaines/binomes-reseau.md): the pairs always come from the
 // university-wide file (universityNetwork), so that a pole sees its pairs with every lab of the university (D2);
 // the structure's labs only scope them. Rights: those of the network (D1).
 const PAIRS_MEMBERSHIP = new Set(['all', 'associates', 'members']);
@@ -1121,7 +1122,7 @@ app.get('/api/network/:slug/pairs', (req, res) => {
   });
 });
 
-// Suggested connections (druid-internal `docs/archive/plan-binomes-chercheurs.md`, lot 3): researchers of different labs who
+// Suggested connections (docs/domaines/binomes-reseau.md): researchers of different labs who
 // never co-signed, scored by their common co-authors and their OpenAlex subfields over the period (suggestPairs).
 // Same file, scope and rights as /pairs; a reader limited to a lab sees the researchers suggested to its members (D2).
 const SUGGESTION_SIGNALS = new Set(['combined', 'triadic', 'topics', 'coupling', 'cites']);
@@ -1227,7 +1228,7 @@ app.get('/api/network/suggestions/feedback.csv', requireEstablishmentScope, asyn
   }
 });
 
-// Pairs of one researcher (record page, druid-internal `docs/archive/plan-binomes-chercheurs.md`): their most frequent
+// Pairs of one researcher (record page, docs/domaines/binomes-reseau.md): their most frequent
 // co-authors (every lab, all years) and the researchers suggested to them over the last five years, from the
 // university-wide network. Rights: a lab of the researcher readable by the viewer, or the researcher themself.
 // `feedbackSlug`: lab slug through which the viewer gives an opinion (POST /api/network/:slug/suggestions/feedback).
@@ -1504,13 +1505,13 @@ const ILAAS_API_KEY = process.env.ILAAS_API_KEY || '';
 const ILAAS_API_BASE = (process.env.ILAAS_API_BASE || 'https://llm.ilaas.fr/v1').replace(/\/$/, '');
 const ILAAS_MODEL = process.env.ILAAS_MODEL || 'mistral-small-4-119b';
 
-// ── « Aide Druid » assistant (docs/archive/plan-documentation-utilisateur.md, lot 8) ─────────────────
+// ── « Aide Druid » assistant (help/README.md) ─────────────────
 // Retrieval over the help centre pages (scripts/lib/help_search.cjs, BM25 by section), then ILAAS
 // answers from the retrieved excerpts only and cites them; the list of the pages consulted is
 // always appended to the stream, so the sources show even if the model forgets to cite them.
 // Same OpenAI-format SSE as /api/chat, so the ChatWidget reads both the same way.
 // One index per language: the interface language picks it (English pages under en/, falling back to
-// French when they are absent — docs/archive/plan-aide-anglais.md).
+// French when they are absent — help/README.md).
 const helpSearch = require('./scripts/lib/help_search.cjs');
 const helpIndexes = {};
 const getHelpIndex = (lang) => {
@@ -2124,7 +2125,7 @@ app.post('/api/collab-theme/synthesize', async (req, res) => {
 // The API only accepts calls relayed by Druid (Keycloak session). The
 // ETL console (admin role) has been the native EtlConsolePage since
 // 2026-09-10; the /dashboard proxy to the Streamlit console was removed
-// (docs/archive/plan-console-etl-native.md, lot 4).
+// (docs/decisions/0014-tableau-de-bord-sur-exports.md).
 const DASHBOARD_SHARED_SECRET = process.env.DASHBOARD_SHARED_SECRET || '';
 const isDashboardAdmin = (req) => (req.session?.user?.roles || []).includes('admin');
 
@@ -2158,7 +2159,7 @@ const requireGroupSlug = (req, res) => {
 };
 
 // Group dashboards (list, creation, ETL runs, deletion, author search): managed from the Groups page, which is
-// reserved to super admins — the server now enforces it too (plan-separation-test-prod-rssi.md, lot 7; before,
+// reserved to super admins — the server now enforces it too (docs/exploitation/deploiement.md; before,
 // any signed-in account could create a group and start an ETL run).
 app.use('/api/groups', requireSuperAdmin);
 app.get('/api/groups/dashboards', (req, res) =>
@@ -2193,14 +2194,14 @@ app.post('/api/groups/authors-search', (req, res) =>
 app.post('/api/benchmark/topic-distribution', (req, res) =>
   relayGroupApi(res, 'POST', '/api/benchmark/topic-distribution', req.body));
 // Same for the UN Sustainable Development Goals of the peers (« Sustainable Development Goals » view,
-// druid-internal docs/plan-odd-sdg.md, lot 3): one OpenAlex group_by per institution, cached 180 days.
+// docs/domaines/tableau-de-bord.md): one OpenAlex group_by per institution, cached 180 days.
 app.post('/api/benchmark/sdg-distribution', (req, res) =>
   relayGroupApi(res, 'POST', '/api/benchmark/sdg-distribution', req.body));
 
 // ── Native ETL console (structures): relay to druid-etl-api ────────────────
 // Replaces the Streamlit admin page (biblio_etl/admin.py): structure
 // config, regeneration, Grist staff, affiliation corrections.
-// API-side contract: biblio_etl/structures_api.py; plan: docs/archive/plan-console-etl-native.md.
+// API-side contract: biblio_etl/structures_api.py; plan: docs/decisions/0014-tableau-de-bord-sur-exports.md.
 // Reserved to the admin role (same rule as the old /dashboard proxy).
 const requireDashboardAdmin = (req, res, next) => {
   if (!isDashboardAdmin(req)) return res.status(403).json({ error: 'Administrators only' });
@@ -2256,7 +2257,7 @@ etlStructures.post('/:slug/corrections/:id', (req, res) => {
 app.use('/api/etl/structures', etlStructures);
 
 // ── Work tables: tasks, import arbitrations, peer lists, reports ───────────
-// druid-internal docs/plan-migration-postgresql.md, lot 6 e: the « À traiter » routes go through the services of
+// docs/decisions/0001-postgresql-seul-stockage.md: the « À traiter » routes go through the services of
 // scripts/lib/work_services.cjs, the peer lists and the reports through storage ports (lib/work/pg in server-api.cjs).
 // Ports per request: the PostgreSQL writes are audited under the user.
 const workServices = require('./scripts/lib/work_services.cjs');
@@ -2354,7 +2355,7 @@ app.delete('/api/benchmark/peer-groups/:id', async (req, res) => {
   }
 });
 
-// ── « Mes rapports » (docs/plan-mes-rapports.md, lot 2) ──────────────────────
+// ── « Mes rapports » (docs/domaines/rapports.md) ──────────────────────
 // Reports, shares and generation history in the report tables (work ports, PostgreSQL). Routing,
 // access control and validation live in scripts/lib/reports_store.cjs, shared with the
 // Cloudflare Pages Function functions/api/reports/[[path]].js. Every authenticated user may
@@ -2400,7 +2401,7 @@ app.post('/api/report-ai', async (req, res) => {
   res.status(out.status).json(out.body);
 });
 
-// Detection rules (docs/archive/plan-chantiers-taches.md, lot 5): scripts/sync_tasks.cjs reads the
+// Detection rules (docs/domaines/taches-doublons.md): scripts/sync_tasks.cjs reads the
 // alignment caches + the Annuaire and creates / verifies / auto-resolves the rule-generated
 // tasks. Same background-run contract as the alignments (progress file, 409 while running).
 // Also scheduled daily by ofelia (docker/ofelia/config.ini, job druid-tasks-detect).
@@ -2426,7 +2427,7 @@ app.get('/api/tasks/detect/progress', requireSuperAdmin, (req, res) => {
   }
 });
 
-// ABES export marked as sent (docs/archive/plan-chantiers-taches.md, lot 6): closes the open `lot_abes`
+// ABES export marked as sent (docs/domaines/taches-doublons.md): closes the open `lot_abes`
 // tasks covered by the exported rows. Body { date, items: [{ rowId, uid, types }] } built by
 // AbesExportModal from lib/abesExport.ts abesTaskTypes; matching in tasks_schema.abesSentPatches.
 app.post('/api/tasks/abes-sent', requireSuperAdmin, withTasks(async (req, res, tasks) => {
@@ -2444,7 +2445,7 @@ const withConflicts = (handler) => async (req, res) => {
   }
 };
 
-// « To process › Source conflicts » (druid-internal `docs/plan-maj-chercheurs.md`, lot 2 d): manual corrections that a
+// « To process › Source conflicts » (docs/decisions/0010-provenance-par-champ.md): manual corrections that a
 // source contradicts since they were made. PostgreSQL only: elsewhere the list is empty and the tab stays hidden.
 app.get('/api/field-conflicts', requireSuperAdmin, async (req, res) => {
   const store = storage().fieldConflicts;
@@ -2482,7 +2483,7 @@ app.post('/api/field-conflicts/identifier', requireSuperAdmin, async (req, res) 
   }
 });
 
-// File and site imports and « cancel an import » (case 19 of druid-internal `docs/plan-maj-chercheurs.md`).
+// File and site imports and « cancel an import » (docs/decisions/0010-provenance-par-champ.md).
 app.get('/api/field-imports', requireSuperAdmin, async (req, res) => {
   const store = storage().fieldConflicts;
   if (!store) return res.json({ available: false, items: [] });
@@ -2582,7 +2583,7 @@ app.post('/api/mentions/:id/review', (req, res) => {
   });
 });
 
-// ── « Calls for proposals » tab (druid-internal docs/plan-funding-calls.md, lot 1) ──────────────
+// ── « Calls for proposals » tab (docs/domaines/appels-financement.md) ──────────────
 // Calls of the funding programmes (Horizon Europe topics first) matched to the researchers by the engines of
 // crisalid-agents, imported by scripts/import_calls.ts (PostgreSQL only, storage().calls). Reads are open to any
 // logged-in user within their scope: a lab scope only sees the matches of the directory records of its labs (the
@@ -2640,7 +2641,7 @@ app.get('/api/calls/feedback.csv', requireEstablishmentScope, withCalls(async (r
   res.send(`\ufeff${lines.join('\r\n')}\r\n`);
 }));
 
-// Candidates of the calls reserved by career stage (docs/plan-funding-calls.md, lot 5, decision D5): the rule each call
+// Candidates of the calls reserved by career stage (docs/domaines/appels-financement.md): the rule each call
 // states and the researchers it makes eligible, computed by scripts/compute_eligibility.cjs. Institution right only:
 // a career-based list is not shown to the lab rights.
 const withEligibility = (handler) => async (req, res) => {
@@ -2673,7 +2674,7 @@ app.get('/api/calls/eligibility/:callId', requireEstablishmentScope, withEligibi
   res.json({ rule, candidates });
 }));
 
-// « My project » assistant (docs/plan-funding-calls.md, lot 7): the project described by the user is compared with the
+// « My project » assistant (docs/domaines/appels-financement.md): the project described by the user is compared with the
 // passages of the open calls (storage().projectChat: queries written by ILAAS, bge-m3 vectors, rank fusion), then ILAAS
 // presents the calls that fit from the calls found only. Same OpenAI-format SSE as /api/help-chat, so the ChatWidget
 // reads it the same way; the calls examined are appended to the stream, with a link to their page.
@@ -2758,7 +2759,7 @@ app.post('/api/calls/project-chat', async (req, res) => {
   }
 });
 
-// Administration › Calls for proposals (docs/plan-funding-calls.md, lot 2): programmes of the collectors (activate /
+// Administration › Calls for proposals (docs/domaines/appels-financement.md): programmes of the collectors (activate /
 // deactivate) and the log of the collections. Institution right, like the other administration tabs; the programmes
 // declared in the code are aligned with the table on each read, so that a new release shows its new programmes.
 app.get('/api/calls/admin/programmes', requireEstablishmentScope, withCalls(async (req, res, store) => {
@@ -2773,7 +2774,7 @@ app.post('/api/calls/admin/programmes/:id', requireEstablishmentScope, withCalls
   res.json({ ok: true });
 }));
 
-// Calls added by hand (docs/plan-funding-calls.md, lot 6): the research office gives the URL or the PDF of a call that no
+// Calls added by hand (docs/domaines/appels-financement.md): the research office gives the URL or the PDF of a call that no
 // collector reads (Region, foundations, other France 2030 operators…), the server reads its text and the language model
 // of the instance proposes the fields; the person reviews them and saves the call, validated or waiting for a
 // validation (only validated calls reach the tab). A catalogue (CSV or spreadsheet, read by the browser) is imported the
@@ -2913,10 +2914,10 @@ const isoDate = (v, edge = 'start') => fuzzyDateBound(v, edge);
 /**
  * Builds the people.csv CSV (cdb) from the researchers/structures serialized by the
  * frontend — pure (no I/O), extracted from the Express handler to be testable without req/res mocks
- * (lot 2, docs/plan-architecture-multi-instances.md). One row per person: qualified
+ * (docs/decisions/0013-configuration-par-instance-json.md). One row per person: qualified
  * multi-affiliations already arrive grouped (record carried by the PRINCIPAL
  * row); unqualified duplicates are deduplicated on the uid (1st occurrence).
- * `keep` (graph publisher, lot 11 d of druid-internal docs/plan-migration-postgresql.md): identifiers {uid, type, value}
+ * `keep` (graph publisher, docs/decisions/0001-postgresql-seul-stockage.md): identifiers {uid, type, value}
  * written instead of the directory value — those whose removal from the graph the IKG refuses yet. Returns also the
  * exported uids and identifiers (graph types), which become the state of the graph once cdb has loaded the file.
  */
@@ -2970,7 +2971,7 @@ function buildPeopleCsv(researchers, structures, { keep = [] } = {}) {
       // openalex = Annuaire column OpenAlex_ids (OpenAlex alignment, pipe-separated A-ids). Harmless
       // today: cdb / the IKG ignore an unknown identifier type (« Unknown identifier type »)
       // and keep only one value per type — no effect until the consortium issues A1/A2 are
-      // delivered (docs/archive/plan-alignement-openalex.md, lot 4).
+      // delivered (docs/domaines/alignements.md).
       r.identifiers?.openalexIds || '',
       uai,
       uai ? 'UAI' : '',
@@ -3121,7 +3122,7 @@ app.get('/api/sovisu-export-status', requireEstablishmentScope, (req, res) => {
   }
 });
 
-// Identifier removals sent to the CRISalid graph (lot 11 e of druid-internal docs/plan-migration-postgresql.md):
+// Identifier removals sent to the CRISalid graph (docs/decisions/0001-postgresql-seul-stockage.md):
 // outbox by status, what the next pass would queue, persons of the graph without a record, known state. Same audience
 // as the SoVisu+ export. `available: false` when the publisher is off or the instance is not on PostgreSQL.
 app.get('/api/graph-actions-status', requireEstablishmentScope, async (req, res) => {
@@ -3135,8 +3136,8 @@ app.get('/api/graph-actions-status', requireEstablishmentScope, async (req, res)
   }
 });
 
-// Identifier actions received from SoVisu+ (consumer and nightly reconciliation, druid-internal
-// docs/plan-retour-identifiants-sovisuplus.md lot 6): `available: false` before any message.
+// Identifier actions received from SoVisu+ (consumer and nightly reconciliation,
+// docs/domaines/graphe-crisalid.md): `available: false` before any message.
 app.get('/api/graph-inbound-status', requireEstablishmentScope, async (req, res) => {
   const overview = serverStorage?.inboundOverview || null;
   if (!overview) return res.json({ available: false });
@@ -3189,14 +3190,14 @@ app.get('/api/structures-hierarchy.html', (req, res) => {
 });
 
 // ── Directory domain API (/api/v1) ─────────────────────────────────────────
-// druid-internal docs/plan-migration-postgresql.md, lot 1: the front reads the people, structures and
+// docs/decisions/0001-postgresql-seul-stockage.md: the front reads the people, structures and
 // institutions mapped and scoped by the server (lib/directory/*, Hono application shared with the
 // Cloudflare Functions) instead of the raw Grist rows. TypeScript bundled by `npm run build:server`
 // into server-api.cjs (Dockerfile). Behind the session guard and the anti-CSRF check above.
 let apiV1Handler = null;
 try {
   const apiV1 = require('./server-api.cjs');
-  // Directory and work tables in PostgreSQL (druid-internal docs/plan-migration-postgresql.md, lot 6 f).
+  // Directory and work tables in PostgreSQL (docs/decisions/0001-postgresql-seul-stockage.md).
   apiV1.checkStorageEnv(process.env);
   serverStorage = apiV1.createServerStorage({
     databaseUrl: process.env.DRUID_DATABASE_URL || '',
@@ -3219,12 +3220,12 @@ app.all('/api/v1/*splat', (req, res, next) => {
   apiV1Handler(req, res).catch(next);
 });
 
-// The Grist proxy of the browser is closed (druid-internal docs/plan-migration-postgresql.md, lot 2 g): every read and
+// The Grist proxy of the browser is closed (docs/decisions/0001-postgresql-seul-stockage.md): every read and
 // write goes through the domain API above. An explicit answer, so that a stale client never gets the SPA page instead.
 app.all('/api/grist/*splat', (req, res) => res.status(410).json({ error: 'Grist proxy removed: use /api/v1' }));
 
 // ── LDAP sync ──────────────────────────────────────────────────────────────
-// Lot 2 (docs/plan-architecture-multi-instances.md): formerly execSync (blocking —
+// docs/decisions/0013-configuration-par-instance-json.md: formerly execSync (blocking —
 // the whole Druid stack, all institutions together, was frozen for the duration of the
 // search over ~93,000 accounts). Aligned with the background-job pattern already in place
 // for IdRef/ORCID/HAL/OpenAlex/LDAP candidates (startBackgroundRun + polled progress).
@@ -3245,7 +3246,7 @@ app.get('/api/sync-ldap-trigger', requireEstablishmentScope, (req, res) => {
     console.log('[Sync] Triggering LDAP sync...');
     const child = startBackgroundRun('LDAP', LDAP_PROGRESS_PATH, {}, ['scripts/sync_ldap.cjs', `--progress=${LDAP_PROGRESS_PATH}`]);
     // PostgreSQL: the birth date and grade of the fresh cache stored as the `ldap` source of the fields merged by
-    // source, which replace the display overlay (druid-internal `docs/plan-maj-chercheurs.md`, lot 2 a).
+    // source, which replace the display overlay (docs/decisions/0010-provenance-par-champ.md).
     if (serverStorage?.observeLdapFields) ldapFieldsSince = new Date().toISOString();
     child.on('exit', (code) => {
       if (code !== 0 || !serverStorage?.observeLdapFields) { ldapFieldsSince = null; return; }
@@ -3279,8 +3280,8 @@ app.get('/api/sync-ldap-progress', requireEstablishmentScope, (req, res) => {
 // ── Single-person LDAP lookup (researcher creation form) ─────────────────────
 // « Fill from LDAP » button: live search by uid (scripts/lib/ldap_person.cjs). Open to every
 // right that can create an Annuaire record (institution or lab), not only institution tools.
-// Directory lookup of ANY university account by uid: institution right only (plan-separation-test-prod-rssi.md,
-// lot 7 — it was open to every lab right, i.e. to any signed-in account through the implicit right).
+// Directory lookup of ANY university account by uid: institution right only (docs/exploitation/deploiement.md — it
+// was open to every lab right, i.e. to any signed-in account through the implicit right).
 app.get('/api/ldap/person/:uid', requireEstablishmentScope, async (req, res) => {
   if (!process.env.LDAP_URL || !process.env.LDAP_BIND_DN || !process.env.LDAP_BIND_PASSWORD) {
     return res.status(404).json({ error: 'LDAP not configured on this instance' });
@@ -3315,7 +3316,7 @@ app.get('/api/ldap/moves', requireEstablishmentScope, async (req, res) => {
   }
 });
 
-// ── Career path of a researcher (docs/archive/plan-parcours-affiliations.md, lot 2) ──────
+// ── Career path of a researcher (docs/domaines/binomes-reseau.md) ──────
 // Output of scripts/sync_affiliation_history.cjs (weekly ofelia job): one file per person in
 // AFFILIATION_HISTORY_DIR (bind-mounted cache-data/affiliation_history). Reading follows the record's
 // scope (every authenticated right reads the Annuaire); a live refresh calls the external APIs
@@ -3408,7 +3409,7 @@ app.post('/api/researchers/:key/affiliation-history/refresh', async (req, res) =
   res.json({ entry, run: ahRunInfo() });
 });
 
-// ── Doctoral theses of a researcher (druid-internal docs/plan-funding-calls.md, lot 5) ──────────────────────────
+// ── Doctoral theses of a researcher (docs/domaines/appels-financement.md) ──────────────────────────
 // Read from theses.fr by scripts/sync_theses.cjs (weekly job), PostgreSQL only; every authenticated right reads them,
 // as the record. The key is the directory uid; a record without uid is found by one of its directory rows (by-row).
 const sendTheses = (lookup) => async (req, res) => {
@@ -3436,7 +3437,7 @@ app.get('/api/researchers/by-row/:rowId/theses', sendTheses(async (req, res, sto
   return store.thesesOfRow(rowId);
 }));
 
-// ── Calls for proposals of a researcher (druid-internal docs/plan-funding-calls.md, lot 7) ───────────────────────────
+// ── Calls for proposals of a researcher (docs/domaines/appels-financement.md) ───────────────────────────
 // Block of the record: the calls where the engines retained the person (same rule as the tab: a lab scope sees the
 // matches of its labs' records, the researcher their own) and, for the institution right only (D5), the calls their
 // career makes them eligible to. The key is the directory uid, or g<rowId> for a record without uid (never matched:
@@ -3460,7 +3461,7 @@ app.get('/api/researchers/:key/calls', withCalls(async (req, res, store) => {
   });
 }));
 
-// ── « Suggestions de l'établissement » of a record (docs/archive/plan-parcours-affiliations.md, lot 5) ─────
+// ── « Suggestions de l'établissement » of a record (docs/domaines/binomes-reseau.md) ─────
 // Computed server-side by scripts/lib/suggestions.cjs from the Annuaire rows, the career-path entry, the
 // alignment caches (bind-mounted at the app root), the detection rules of sync_tasks.cjs and the tasks
 // of the person. Read: every right that reads the record (the researcher on their own record included,
@@ -3692,7 +3693,7 @@ app.get('/api/sync-idref-trigger', requireEstablishmentScope, (req, res) => {
   // « Doctorants » (TYPE_EMPLOI=DOCTORANT) and « Sans obligation de recherche » (LIB_TYPE_EMPLOI
   // « …n'ayant pas d'obligation statutaire de recherche ») are isolated low priorities;
   // « Personnel » = the rest. Incremental whatever the scope (decision D2 of 2026-09-30,
-  // docs/archive/plan-recherche-alignement-maitrisee.md): ?force=1 to reprocess the cached records.
+  // docs/domaines/alignements.md): ?force=1 to reprocess the cached records.
   const group = ALIGN_GROUPS.includes(req.query.group) ? req.query.group : '';
   // Refuse if a run is already in progress (unreadable progress: start anyway)
   const running = runningProgress(IDREF_PROGRESS_PATH);
@@ -3743,7 +3744,7 @@ app.get('/api/sync-idref-progress', requireEstablishmentScope, (req, res) => {
 // cache <source>_align_cache.json served from the app root (see static routes below), suggestions
 // pushed to the Grist tables Alignement_ORCID / Alignement_HAL / Alignement_OpenAlex / Alignement_Scopus.
 // mode=push = re-pushes the cache without API calls (« Envoyer en revue Grist » button). See
-// docs/archive/plan-alignement-orcid-hal.md, docs/archive/plan-alignement-openalex.md and docs/archive/plan-alignement-scopus.md.
+// docs/domaines/alignements.md.
 const ALIGN_SOURCES = {
   orcid: { script: 'scripts/sync_orcid.cjs', progress: 'orcid_align_progress.json', label: 'ORCID' },
   hal: { script: 'scripts/sync_hal.cjs', progress: 'hal_align_progress.json', label: 'HAL' },
@@ -3778,7 +3779,7 @@ app.get('/api/align/:source/trigger', requireEstablishmentScope, (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
-// Launch window of the unified alignment page (docs/archive/plan-recherche-alignement-maitrisee.md, lot 2):
+// Launch window of the unified alignment page (docs/domaines/alignements.md):
 // per source, records of the scope lacking (search) or carrying (verify) the identifier, of which
 // never processed; cost per record; for Scopus, the Elsevier calls the alignment may still spend this
 // week (key 1 keeps its share for the SoVisu+ harvester). Same selection as the scripts
@@ -3816,7 +3817,7 @@ app.get('/api/align/estimate', requireEstablishmentScope, async (req, res) => {
   }
 });
 
-// « Stop » button of the unified alignment page (docs/archive/plan-recherche-alignement-maitrisee.md, lot 1).
+// « Stop » button of the unified alignment page (docs/domaines/alignements.md).
 app.post('/api/align/:source/stop', requireEstablishmentScope, (req, res) => {
   const src = ALIGN_SOURCES[req.params.source];
   if (!src) return res.status(404).json({ error: `Unknown alignment source: ${req.params.source}` });
@@ -3837,8 +3838,8 @@ app.get('/api/align/:source/progress', requireEstablishmentScope, (req, res) => 
 
 // ── Structure identifiers alignment (scripts/align_structures.ts → scripts/.build/align_structures.cjs) ────────────
 // Same contract as the people alignments: background run, progress in structures_align_progress.json, « Stop » = SIGTERM.
-// The results go to PostgreSQL (structure_alignment_candidate), read by /api/v1/structures/alignment — druid-internal
-// docs/plan-druid-saas.md, lot 4 e.
+// The results go to PostgreSQL (structure_alignment_candidate), read by /api/v1/structures/alignment —
+// docs/domaines/saas.md.
 const STRUCTURES_ALIGN_PROGRESS_PATH = 'structures_align_progress.json';
 app.get('/api/structures-align/trigger', requireEstablishmentScope, (req, res) => {
   const mode = req.query.mode === 'verify' ? 'verify' : 'search';
@@ -3922,7 +3923,7 @@ const pickKeys = (obj, keys) => Object.fromEntries(Object.entries(obj || {}).fil
 // root (bind-mounted files, see druid.yaml) and not from dist/ — after an image rebuild,
 // dist/ starts empty again and the UI showed « 0 à renseigner » until the next run
 // (see the 2026-09-09 incident). Fallback on dist/ if the root file does not exist.
-// Access (plan-separation-test-prod-rssi.md, lot 7): these files hold personal data of the whole university
+// Access (docs/exploitation/deploiement.md): these files hold personal data of the whole university
 // (the LDAP cache: birth date, grade, status of ~16,000 staff). The institution right gets them whole; a lab right
 // only gets the LDAP statuses of the people of its labs (the staff list needs them), nothing else.
 for (const cacheFile of ['ldap_status_cache.json', 'ldap_candidates_cache.json', 'structures_ldap_cache.json', 'idref_align_cache.json', 'idref_align_qualinka_cache.json', 'orcid_align_cache.json', 'hal_align_cache.json', 'openalex_align_cache.json', 'scopus_align_cache.json']) {

@@ -1,4 +1,4 @@
-// Cloudflare Functions of a tenant of the control plane (druid-internal docs/plan-druid-saas.md, lot 1 c-e), end to end
+// Cloudflare Functions of a tenant of the control plane (docs/domaines/saas.md), end to end
 // on a database: middleware (host → tenant, session → identity), /api/me, magic link, session cookie, /api/v1 reads
 // and writes by role, logout, isolation between two tenants. Needs DATABASE_URL (owner) — the Hyperdrive binding is
 // faked with the application URL when DATABASE_URL_APP is set.

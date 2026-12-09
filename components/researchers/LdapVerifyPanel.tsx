@@ -5,8 +5,8 @@ import { numberLocale } from '../../lib/i18n';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 
 /**
- * « Vérifier les existants » tab of the LDAP alignment (docs/archive/plan-reorganisation-sync-ldap.md,
- * lot 2): « À mettre à jour » sections (LDAP-authoritative fields that differ on existing
+ * « Vérifier les existants » tab of the LDAP alignment (docs/domaines/ldap.md): « À mettre à jour » sections
+ * (LDAP-authoritative fields that differ on existing
  * records, guard for validated records) and « Orphelins » (uid gone from LDAP), extracted from
  * the former « Revue de synchronisation LDAP » modal — same selection and write logic
  * (applyLdapUpdates). Rows sharing a uid_dyna are qualified from an « affiliations to qualify » task (rule appartenance_a_qualifier).

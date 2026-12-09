@@ -1,5 +1,5 @@
 // Fictitious identifiers of the labs of a demo instance and the candidates its « Structures » alignment tab shows
-// (druid-internal docs/plan-druid-saas.md, § 4.5): what a run of the alignment job (lib/structures/alignEngine.ts) would
+// (docs/domaines/saas.md): what a run of the alignment job (lib/structures/alignEngine.ts) would
 // have left behind — confirmed values checked against their registry, strong candidates reached through the bridges,
 // an ambiguity between two records, records to review by hand, a confirmed value contradicted by the registries,
 // searches that found nothing, a type never searched. Nothing here is real: the RNSR numbers start with 0000 (the

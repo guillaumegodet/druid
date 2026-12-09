@@ -1,4 +1,4 @@
-// Jobs of a tenant (druid-internal docs/plan-druid-saas.md, lot 3 a):
+// Jobs of a tenant (docs/domaines/saas.md):
 //   GET  /api/jobs?limit=50         the newest jobs of the tenant (every member)
 //   POST /api/jobs { type, params } queues a job (owner, admin): 202, or 409 with the live job of the same key
 //   GET  /api/jobs/:id              one job and its progress

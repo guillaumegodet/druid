@@ -1,6 +1,6 @@
 /**
  * export_abes.ts — « enrichissement IdRef » export for ABES from the command line
- * (docs/plan-export-abes-idref.md, lot 4). Same engine as the Druid modal (lib/abesExport.ts),
+ * (help/src/content/docs/guides/identifiants/export-abes.mdx). Same engine as the Druid modal (lib/abesExport.ts),
  * but the records are projected directly from the directory rows (without the front end's LDAP layer):
  *   status = `validated_status` if the record is validated, otherwise derived from `statut_dyna`;
  *   employer = label from the Etablissements table; lab = LABO column (+ `rattachement`).
@@ -144,7 +144,7 @@ async function main() {
     const flagged = await commands.markAbesSent(entries, today, jobContext());
     console.log(`✓ ${flagged} records flagged as sent (${today})`);
 
-    // « À traiter › Tâches » (docs/archive/plan-chantiers-taches.md, lot 6): the open « lot ABES » tasks
+    // « À traiter › Tâches » (docs/domaines/taches-doublons.md): the open « lot ABES » tasks
     // covered by these rows are done. No Taches table yet ⇒ nothing to close.
     const items = diff.enrichissements
       .map((row) => ({ rowId: rowIdByUid.get(row.id_local) || 0, uid: row.id_local, types: abesTaskTypes(row) }))

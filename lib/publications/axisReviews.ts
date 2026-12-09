@@ -1,4 +1,4 @@
-// Curation of the strategic axes (druid-internal docs/plan-axes-embeddings.md, lot 2): the decision of a user on the
+// Curation of the strategic axes (docs/domaines/tableau-de-bord.md): the decision of a user on the
 // automatic classification of a publication. Pure module shared by the browser (Axes tab) and the API
 // (/api/v1/axis-reviews): publication key, decisions, effective axis.
 import { normTitle } from '../normalize';

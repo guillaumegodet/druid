@@ -1,4 +1,4 @@
-// DirlaData console (druid-internal docs/plan-druid-saas.md, lot 6 c), end to end on a database: its host only, its
+// DirlaData console (docs/domaines/saas.md), end to end on a database: its host only, its
 // own sessions for the allowed addresses, the change of plan and status (journaled, caches forgotten), the relaunch of
 // a job, and an impersonation that opens a marked 2-hour session on the tenant without touching the member's last
 // sign-in.

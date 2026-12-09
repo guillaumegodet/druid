@@ -1,4 +1,4 @@
-// Client of the « Mes rapports » storage (docs/plan-mes-rapports.md, lot 2): the /api/reports
+// Client of the « Mes rapports » storage (docs/domaines/rapports.md): the /api/reports
 // routes (server.cjs on Nantes, functions/api/reports on Cloudflare, one shared module
 // scripts/lib/reports_store.cjs), or the browser's localStorage on a read-only instance (public
 // demo, decision R8: no sharing, no server history).

@@ -1,6 +1,6 @@
 /**
  * @file email.ts
- * @description Transactional e-mails of a multi-tenant deployment (druid-internal docs/plan-druid-saas.md, lots 1 e
+ * @description Transactional e-mails of a multi-tenant deployment (docs/domaines/saas.md
  * and 2 e), sent through Resend by the Cloudflare Functions (functions/_lib/email.js) and by the runner. Texts in
  * French and English: a tenant has no language setting yet.
  */

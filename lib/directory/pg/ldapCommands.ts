@@ -1,5 +1,5 @@
-// LDAP review commands on PostgreSQL (Nantes, capability HAS_LDAP — druid-internal docs/plan-migration-postgresql.md,
-// lot 6 d): the same diffs and writes as the Grist ones (lib/directory/ldapCommands.ts). The pure functions of
+// LDAP review commands on PostgreSQL (Nantes, capability HAS_LDAP — docs/decisions/0001-postgresql-seul-stockage.md):
+// the same diffs and writes as the Grist ones (lib/directory/ldapCommands.ts). The pure functions of
 // lib/directory/ldap.ts run on the directory rows read as record fields, the employers and the structures' V2 fields;
 // their patches are written back by writeRecordFields / the structure helpers, in one transaction (the Grist version
 // wrote batch by batch and could stop half-way: here a failure writes nothing).

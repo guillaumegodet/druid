@@ -1,6 +1,7 @@
-// Reads of the directory repository (druid-internal docs/plan-migration-postgresql.md, lot 6 a) on the fictitious
+// Reads of the directory repository (docs/decisions/0001-postgresql-seul-stockage.md) on the fictitious
 // directory of fixtures/, imported into PostgreSQL (lib/migration): people by scope, structures, institutions, merges,
-// ABES marks and labs of a uid, snapshotted. Until lot 2 of docs/plan-retrait-grist.md they were compared with the
+// ABES marks and labs of a uid, snapshotted. Until docs/decisions/0001-postgresql-seul-stockage.md they were compared
+// with the
 // Grist implementation on the same data: the snapshot holds the answers both gave. Needs DATABASE_URL (druid_owner: the
 // import empties tables); run by the « database » CI job and `npm run test:db`. Rolled back: nothing is left.
 import { afterAll, describe, expect, it, vi } from 'vitest';
@@ -24,7 +25,7 @@ vi.setConfig({ testTimeout: 30000 });
 class Rollback extends Error {}
 
 /**
- * Fields merged by source (druid-internal `docs/plan-maj-chercheurs.md`): their provenance and LDAP marks are left out of
+ * Fields merged by source (docs/decisions/0010-provenance-par-champ.md): their provenance and LDAP marks are left out of
  * the snapshot, as when the reads were compared with Grist (which locked them as LDAP fields).
  */
 const withoutMergedMarks = (x: unknown) => JSON.parse(JSON.stringify(x ?? null), (_k, v) => {
