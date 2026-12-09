@@ -1,9 +1,9 @@
 // Seed of the fictitious instances (lot 10 b): the data files go through the Grist → PostgreSQL transformation
 // without any issue but the tables the files do not have, and every researcher of the file becomes a person.
 import { describe, expect, it } from 'vitest';
-import { demoDirectoryInput, emptyWorkInput, toGristEpoch, type DemoData } from '../migration/demoSeed';
-import { transformDirectory } from '../migration/gristToPg';
-import { transformWork } from '../migration/gristToPgWork';
+import { demoDirectoryInput, emptyWorkInput, toGristEpoch, type DemoData } from '../seed/demoSeed';
+import { transformDirectory } from '../seed/directory';
+import { transformWork } from '../seed/work';
 
 const load = (slug: string) => import(`../../instances/${slug}/demo-data.mjs`) as Promise<DemoData>;
 

@@ -1,8 +1,8 @@
 // Grist → PostgreSQL import of the work tables (druid-internal docs/plan-migration-postgresql.md, lot 5 b), on the
 // fictitious directory and work tables of fixtures/.
 import { describe, expect, it } from 'vitest';
-import { ISSUE_EXPLANATIONS, mergeReport, personUuid, transformDirectory } from '../migration/gristToPg';
-import { isArbitrationTable, transformWork } from '../migration/gristToPgWork';
+import { ISSUE_EXPLANATIONS, mergeReport, personUuid, transformDirectory } from '../seed/directory';
+import { isArbitrationTable, transformWork } from '../seed/work';
 import { gristDirectoryFixture } from './fixtures/gristDirectory';
 import { gristWorkFixture } from './fixtures/gristWork';
 

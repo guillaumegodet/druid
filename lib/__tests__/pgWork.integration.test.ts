@@ -11,9 +11,9 @@ import { createDb } from '../db/client';
 import type { DirectoryRepository } from '../directory/ports';
 import { createPgDirectoryRepository } from '../directory/pg/repository';
 import { createPgWorkPorts } from '../work/pg/workPorts';
-import { transformDirectory } from '../migration/gristToPg';
-import { transformWork } from '../migration/gristToPgWork';
-import { loadDirectory, loadWork } from '../migration/loadPg';
+import { transformDirectory } from '../seed/directory';
+import { transformWork } from '../seed/work';
+import { loadDirectory, loadWork } from '../seed/load';
 import { gristDirectoryFixture, row } from './fixtures/gristDirectory';
 import { gristWorkFixture } from './fixtures/gristWork';
 import { digest } from './fixtures/digest';
@@ -59,7 +59,7 @@ const clock = () => {
 };
 const epoch = (iso: string) => Date.parse(`${iso}T00:00:00Z`) / 1000;
 
-// Work tables of this test, clean (the import cases of the shared fixture are tested by gristToPgWork), naming the
+// Work tables of this test, clean (the import cases of the shared fixture are tested by seedWork), naming the
 // single-row people of the directory fixture (103: no uid, 104: ext_durand-c, 105: Petit-D).
 const WORK = () => ({
   ...gristWorkFixture(),

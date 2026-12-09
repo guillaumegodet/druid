@@ -4,8 +4,8 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { sql } from 'kysely';
 import { createDb } from '../db/client';
-import { transformDirectory } from '../migration/gristToPg';
-import { DIRECTORY_TABLES, loadDirectory } from '../migration/loadPg';
+import { transformDirectory } from '../seed/directory';
+import { DIRECTORY_TABLES, loadDirectory } from '../seed/load';
 import { gristDirectoryFixture } from './fixtures/gristDirectory';
 
 const url = process.env.DATABASE_URL;

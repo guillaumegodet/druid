@@ -29,9 +29,9 @@ enforced by `scripts/publication/check_public_tree.mjs`.
 
 `storage` says where the directory of the instance lives: **`postgres` only**, the default (druid-internal
 docs/plan-migration-postgresql.md, lots 10 and 12 a). The Grist storage was removed in lot 2 of druid-internal
-docs/plan-retrait-grist.md: an instance still declaring `grist` fails validation. The `grist` block (`docId`, `apiBase`, with the `GRIST_COPY_API_KEY`
-secret, no `extraDocIds`) only remains on target `docker`, where it names the document of the nightly read-only copy
-of Nantes.
+docs/plan-retrait-grist.md: an instance still declaring `grist` fails validation. The `grist` block (`docId`,
+`apiBase`, with the `GRIST_COPY_API_KEY` secret, no `extraDocIds`) only remains on target `docker`, where it names the
+document of the nightly read-only copy of Nantes.
 - `postgres`: a PostgreSQL database (schema `db/migrations`, roles `db/roles.sql`) reached through a **Hyperdrive**
   binding of the Pages project named `HYPERDRIVE` (`HYPERDRIVE__<SLUG>` on a shared deployment, like the secrets),
   with the connection string of the `druid_app` role. No `grist` block, no `GRIST_API_KEY`; the news items of the

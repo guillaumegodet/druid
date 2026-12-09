@@ -1,9 +1,10 @@
-// Grist → PostgreSQL import, transformation part (druid-internal docs/plan-migration-postgresql.md, lot 5; mapping of
-// docs/migration-postgresql-mapping.md). Pure: Grist records in, rows of the schema v1 out, plus the migration report.
-// No network, no database: the loader (loadPg.ts) writes the rows, the script (scripts/migrate_grist_to_pg.ts) reads
-// Grist. Nothing is dropped silently: every Annuaire column has a destination, a value that cannot be normalized is
-// kept in `extra` under its Grist column id, and each such case is a report entry. The report names Grist row ids and
-// columns, never a value (no personal data in it).
+// Record loader of the seeds, transformation part: directory rows in the record shape of the former Grist document
+// (the demo data, the test fixtures) in, rows of the schema out, plus a report. Written for the Grist → PostgreSQL
+// import (druid-internal docs/plan-migration-postgresql.md, lot 5; mapping of docs/migration-postgresql-mapping.md),
+// kept for the seeds when the import script went (druid-internal docs/plan-retrait-grist.md, lot 3), behaviour
+// unchanged. No network, no database: the loader (load.ts) writes the rows. Nothing is dropped silently: every
+// Annuaire column has a destination, a value that cannot be normalized is kept in `extra` under its Grist column id,
+// and each such case is a report entry. The report names row ids and columns, never a value (no personal data in it).
 import { createHash } from 'node:crypto';
 import type { GristRecord } from '../directory/gristMapping';
 import { fromGristDate, mapStructureRecords } from '../directory/gristMapping';
@@ -96,7 +97,7 @@ export const ISSUE_EXPLANATIONS = {
   corps_duplicate_code: 'Corps_Categorie : code en double, première ligne gardée.',
   corps_without_code: 'Corps_Categorie : ligne sans code, non importée.',
   table_missing: 'Table absente du document : rien à importer.',
-  // Work tables (lot 5 b, gristToPgWork.ts).
+  // Work tables (lot 5 b, seed/work.ts).
   work_person_unresolved: 'Ligne de travail rattachée à une fiche introuvable (Ref vide, ligne supprimée, uid inconnu) : importée sans personne quand la colonne le permet, sinon non importée.',
   work_person_by_uid: 'Revue d’alignement sans id de ligne Annuaire : personne retrouvée par son uid (ou g<id de ligne>).',
   work_value_kept_in_extra: 'Valeur de table de travail non normalisable (statut ou priorité hors liste, date, JSON illisible) : gardée dans extra sous le nom de sa colonne Grist.',

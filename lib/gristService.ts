@@ -171,8 +171,7 @@ export const GristService = {
 
   /**
    * ABES export (docs/plan-export-abes-idref.md) — fingerprints of the rows already sent:
-   * uid_dyna → { hash, date } (ABES_export_hash / ABES_export_date columns, created by
-   * scripts/add_abes_columns.cjs; missing ⇒ empty object).
+   * uid_dyna → { hash, date } (ABES_export_hash / ABES_export_date columns; missing ⇒ empty object).
    */
   fetchAbesSent: async (): Promise<Record<string, { hash: string; date: string }>> => {
     const out: Record<string, { hash: string; date: string }> = {};

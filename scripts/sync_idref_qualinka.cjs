@@ -107,7 +107,6 @@ function candidateDeathYear(death) {
 const WEIGHTS = { name: 0.40, source: 0.25, notes: 0.15, refs: 0.15, context: 0.05 };
 
 const QUALINKA = 'https://qualinka.idref.fr/data';
-const { DOC } = common;
 
 // Cache/progress: common foundation (align_common.cjs::makeStore) — progress path
 // overridable (--progress=) so that the Druid server reuses the file the UI

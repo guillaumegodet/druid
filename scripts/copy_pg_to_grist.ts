@@ -20,7 +20,7 @@
 import { mkdirSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { checkStorageEnv, closeDatabases, databaseFromEnv } from '../lib/directory/jobStorage';
-import { gristClientFromEnv } from '../lib/gristCopy/client';
+import { createGristClient } from '../lib/gristCopy/client';
 import { createPgTableClient } from '../lib/directory/pg/tableClient';
 import { COPIED_TABLES, copyActions, copyTargetFromEnv, massRemoval, planTableCopy, type TableCopyPlan } from '../lib/directory/pg/gristCopy';
 
@@ -56,8 +56,7 @@ async function main() {
   const db = databaseFromEnv(process.env);
   const source = createPgTableClient({ db, actor: 'job:pg_to_grist' });
   if (!TARGET.docId || !TARGET.apiKey) throw new Error('GRIST_COPY_DOC_ID / GRIST_COPY_API_KEY not configured');
-  const grist = gristClientFromEnv({ VITE_GRIST_DOC_ID: TARGET.docId, GRIST_API_KEY: TARGET.apiKey, GRIST_API_BASE: TARGET.apiBase },
-    'Druid-CRISalid-pg_to_grist/1.0');
+  const grist = createGristClient({ ...TARGET, userAgent: 'Druid-CRISalid-pg_to_grist/1.0' });
   const tables = COPIED_TABLES.filter((t) => !ONLY.length || ONLY.includes(t));
   const report: Record<string, unknown>[] = [];
   let refused = 0;

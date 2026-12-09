@@ -42,7 +42,7 @@
 const common = require('./lib/align_common.cjs');
 const {
   normalize, nameMatch, extractOrcid, getUrl, runPool, makeStore, today,
-  gristRecords, gristPatchGrouped, gristPatchRecords, withTrace, loadRejected, loadReviewDecisions, pushReview, DOC,
+  gristRecords, gristPatchGrouped, gristPatchRecords, withTrace, loadRejected, loadReviewDecisions, pushReview,
   heterogeneousFirstNames, DECISION_MIXED, DECISION_TODO,
 } = common;
 const { selectTargets, extractAId, parseIds } = require('./lib/align_targets.cjs');

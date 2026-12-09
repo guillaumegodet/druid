@@ -20,6 +20,18 @@ données à exécuter au déploiement).
 - **Corrections d'axes du document Grist de Centrale** : routes `/api/v1/axis-corrections` et tableau de curation de
   l'onglet Axes retirés ; la curation passe par les revues d'axes (`axis_review`), en place depuis octobre.
 - Proxy Grist du serveur de développement Vite.
+- **Scripts ponctuels de l'époque Grist** : import Grist → PostgreSQL (`migrate_grist_to_pg`, `npm run
+  migrate:grist-to-pg`), import des brèves (`import_newsletter`), migrations de données 001 et 002, scripts qui
+  créaient ou corrigeaient des tables et des colonnes dans un document Grist (`add_*_columns`, `add_*_table(s)`,
+  `fix_date_cells`, `migrate_fuzzy_dates`, `migrate_review_tables`), ainsi que le schéma Grist des tâches
+  (`tasks_schema.cjs`).
+- **Anciens noms des variables de la copie nocturne** : seules `GRIST_COPY_DOC_ID` / `GRIST_COPY_API_KEY` sont lues
+  (par la copie, et par `deploy.sh` pour sauvegarder le document) ; `VITE_GRIST_DOC_ID` / `GRIST_API_KEY` ne servent
+  plus de repli.
+
+### Modifié
+- Le chargeur des graines (démos, jeux de test) passe de `lib/migration/` à `lib/seed/`, sans changement de
+  comportement.
 
 ### Corrigé
 - **Lettre d'information** : sur le serveur Node, la génération répondait 500 depuis le passage des brèves sur

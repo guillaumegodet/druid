@@ -2,7 +2,7 @@
 // docs/plan-migration-postgresql.md, lot 6 a. One row per membership, the person fields repeated on each (as the
 // Grist Annuaire did), so that the business rules — grouping of qualified multi-row people included — give the
 // same researchers on both stores. Values the import could not normalize are read back from `extra`, where it kept
-// them under their Grist column id (lib/migration/gristToPg.ts). Pure.
+// them under their Grist column id (lib/seed/directory.ts). Pure.
 import { MEMBERSHIP_TYPES, MembershipType } from '../../../types';
 import { fromGristDate, fromGristFuzzyDate } from '../gristMapping';
 import { normalizeHrId } from '../../hrId';

@@ -1,6 +1,6 @@
 // Fictitious Grist directory for the import tests (druid-internal docs/plan-migration-postgresql.md, lot 5): each case
-// of the lot 0 mapping and of the migration report. Shared by gristToPg.test.ts and gristToPg.integration.test.ts.
-import type { GristDirectoryInput } from '../../migration/gristToPg';
+// of the lot 0 mapping and of the migration report. Shared by seedDirectory.test.ts and seedDirectory.integration.test.ts.
+import type { GristDirectoryInput } from '../../seed/directory';
 
 const epoch = (iso: string) => Date.parse(`${iso}T00:00:00Z`) / 1000;
 export const row = (id: number, fields: Record<string, unknown>) => ({ id, fields });

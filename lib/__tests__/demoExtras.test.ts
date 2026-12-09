@@ -1,9 +1,9 @@
-// Fictitious calls for proposals, theses and eligibility of the public demo (lib/migration/demoExtras.ts): built from the
+// Fictitious calls for proposals, theses and eligibility of the public demo (lib/seed/demoExtras.ts): built from the
 // researchers of instances/demo/demo-data.mjs and its network, consistent with what the tab and the record show.
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { demoExtras, type DemoNetwork, type DemoResearcherRow } from '../migration/demoExtras';
-import { ppnCheck } from '../migration/demoStructureIds';
+import { demoExtras, type DemoNetwork, type DemoResearcherRow } from '../seed/demoExtras';
+import { ppnCheck } from '../seed/demoStructureIds';
 import { cellStatus } from '../structures/alignView';
 import { ALIGNED_STRUCTURE_ID_TYPES, STRUCTURE_ID_META, normalizeStructureId } from '../structures/identifiers';
 

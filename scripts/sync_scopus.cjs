@@ -46,7 +46,7 @@ const common = require('./lib/align_common.cjs');
 const { createElsevierClient } = require('./lib/elsevier_client.cjs');
 const {
   normalize, extractOrcid, nameMatch, heterogeneousFirstNames, getUrl, runPool, makeStore, today,
-  gristRecords, loadRejected, pushReview, ensureReviewTable, DOC,
+  gristRecords, loadRejected, pushReview, ensureReviewTable, 
 } = common;
 const { selectTargets, scopusIdOf, scopusMarkedAbsent } = require('./lib/align_targets.cjs');
 

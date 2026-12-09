@@ -46,10 +46,8 @@ export interface ValidationInfo {
 const VALIDATION_STALE_MONTHS = 18;
 
 /**
- * Grist column names of the validation layer — **identical** in both Druids
- * so that the code is shared. To be created in the `Annuaire` table
- * (see scripts/add_validation_columns.cjs). `validated` = Bool, `validation_date`
- * = Date, the others = Text.
+ * Column names of the validation layer in the Annuaire rows (PostgreSQL table view, former Grist columns).
+ * `validated` = Bool, `validation_date` = Date, the others = Text.
  */
 const GRIST_VALIDATION_COLUMNS = {
   validated: 'validated',

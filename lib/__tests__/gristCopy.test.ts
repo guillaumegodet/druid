@@ -87,11 +87,11 @@ describe('massRemoval', () => {
 });
 
 describe('copyTargetFromEnv (druid-internal docs/plan-retrait-grist.md, D3)', () => {
-  it('reads GRIST_COPY_*, the former names as a fallback', () => {
+  it('reads GRIST_COPY_* only (the former names are no longer read)', () => {
     expect(copyTargetFromEnv({ GRIST_COPY_DOC_ID: 'copy', GRIST_COPY_API_KEY: 'k1', VITE_GRIST_DOC_ID: 'old', GRIST_API_KEY: 'k0' }))
       .toEqual({ docId: 'copy', apiKey: 'k1', apiBase: 'https://grist.numerique.gouv.fr/api' });
     expect(copyTargetFromEnv({ VITE_GRIST_DOC_ID: 'old', GRIST_API_KEY: 'k0', GRIST_API_BASE: 'https://grist.test/api/' }))
-      .toEqual({ docId: 'old', apiKey: 'k0', apiBase: 'https://grist.test/api' });
+      .toEqual({ docId: '', apiKey: '', apiBase: 'https://grist.test/api' });
     expect(copyTargetFromEnv({})).toMatchObject({ docId: '', apiKey: '' });
   });
 });

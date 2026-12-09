@@ -4,7 +4,7 @@
  * document (lib/migration), in ONE transaction as the database owner. Replayable: the directory and work tables are
  * emptied first, which is the point — the demo is reloaded at each deployment (scripts/seed_demo_on_pages.cjs).
  * The public demo also gets the fictitious calls for proposals, theses, eligibility and lab identifiers (with the candidates of
- * their alignment) of lib/migration/demoExtras.ts (its co-authorship network, instances/demo/dashboard-data/network.json,
+ * their alignment) of lib/seed/demoExtras.ts (its co-authorship network, instances/demo/dashboard-data/network.json,
  * names the publications the matching cites).
  *
  * DRY-RUN by default (loaded, checked by PostgreSQL, rolled back); `--apply` commits.
@@ -21,12 +21,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { sql } from 'kysely';
 import { createDb } from '../lib/db/client';
-import { demoExtras, type DemoNetwork, type DemoResearcherRow } from '../lib/migration/demoExtras';
-import { demoDirectoryInput, emptyWorkInput, type DemoData } from '../lib/migration/demoSeed';
-import { loadDemoExtras } from '../lib/migration/loadDemoExtras';
-import { mergeReport, transformDirectory } from '../lib/migration/gristToPg';
-import { transformWork } from '../lib/migration/gristToPgWork';
-import { loadDirectory, loadWork } from '../lib/migration/loadPg';
+import { demoExtras, type DemoNetwork, type DemoResearcherRow } from '../lib/seed/demoExtras';
+import { demoDirectoryInput, emptyWorkInput, type DemoData } from '../lib/seed/demoSeed';
+import { loadDemoExtras } from '../lib/seed/loadDemoExtras';
+import { mergeReport, transformDirectory } from '../lib/seed/directory';
+import { transformWork } from '../lib/seed/work';
+import { loadDirectory, loadWork } from '../lib/seed/load';
 import { migrateTenantSchema } from '../lib/saas/tenantDb';
 
 // Static paths: the bundler (esbuild) ships both data files; the fictitious instances are the ones of this repository.

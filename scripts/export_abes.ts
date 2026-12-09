@@ -1,12 +1,12 @@
 /**
  * export_abes.ts — « enrichissement IdRef » export for ABES from the command line
  * (docs/plan-export-abes-idref.md, lot 4). Same engine as the Druid modal (lib/abesExport.ts),
- * but the records are projected directly from Grist (without the front end's LDAP layer):
+ * but the records are projected directly from the directory rows (without the front end's LDAP layer):
  *   status = `validated_status` if the record is validated, otherwise derived from `statut_dyna`;
  *   employer = label from the Etablissements table; lab = LABO column (+ `rattachement`).
  * Reads the `idref_align_cache.json` cache produced by `scripts/sync_idref.cjs --mode=verify`.
  *
- * Usage (from src/, Node 20 via docker, env VITE_GRIST_DOC_ID + GRIST_API_KEY):
+ * Usage (from src/, Node via docker, env DRUID_DATABASE_URL — storage of the jobs, PostgreSQL):
  *   docker run --rm --env-file ../.env -v "$PWD":/app -v "$PWD/../cache-data":/cache:ro -w /app node:20 \
  *     npm run export:abes -- --cache=/cache/idref_align_cache.json --out=/app/exports
  * Options:
@@ -37,7 +37,7 @@ import { jobContext, jobStorageFromEnv, JobStorage } from '../lib/directory/jobS
 // Storage of the jobs (lib/directory/jobStorage.ts): reads, then « sent » flags through the markAbesSent command.
 let storage: JobStorage;
 try {
-  storage = jobStorageFromEnv({ ...process.env, VITE_GRIST_DOC_ID: process.env.VITE_GRIST_DOC_ID || process.env.GRIST_DOC_ID }, 'Druid-CRISalid-export_abes/1.0');
+  storage = jobStorageFromEnv(process.env, 'Druid-CRISalid-export_abes/1.0');
 } catch (e) { console.error((e as Error).message); process.exit(1); }
 const { grist, commands } = storage;
 

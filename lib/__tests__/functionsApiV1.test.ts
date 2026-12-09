@@ -7,9 +7,9 @@ import { createRequire } from 'node:module';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { sql } from 'kysely';
 import { createDb } from '../db/client';
-import { demoDirectoryInput, type DemoData } from '../migration/demoSeed';
-import { transformDirectory } from '../migration/gristToPg';
-import { loadDirectory } from '../migration/loadPg';
+import { demoDirectoryInput, type DemoData } from '../seed/demoSeed';
+import { transformDirectory } from '../seed/directory';
+import { loadDirectory } from '../seed/load';
 import { migrateTenantSchema } from '../saas/tenantDb';
 
 // The Functions import the registry written by a Cloudflare build (ignored by git): created empty when absent, as

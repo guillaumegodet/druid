@@ -20,7 +20,7 @@
 'use strict';
 const fs = require('fs');
 const common = require('./lib/align_common.cjs');
-const { getArg, hasFlag, extractOrcid, getUrl, gristRecords, DOC, normalize } = common;
+const { getArg, hasFlag, extractOrcid, getUrl, gristRecords, normalize } = common;
 const oa = require('./sync_openalex.cjs');
 
 const YEARS = '2021-2025';

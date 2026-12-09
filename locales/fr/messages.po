@@ -16977,675 +16977,663 @@ msgid "No key is stored"
 msgstr "Aucune clé n'est enregistrée"
 
 #: lib/apiErrors.ts:132
-msgid "VITE_GRIST_DOC_ID not configured"
-msgstr "VITE_GRIST_DOC_ID non configurée"
-
-#: lib/apiErrors.ts:133
 msgid "GRIST_API_KEY not configured"
 msgstr "GRIST_API_KEY non configurée"
 
-#: lib/apiErrors.ts:134
+#: lib/apiErrors.ts:133
 msgid "HYPERDRIVE binding not configured on Cloudflare"
 msgstr "Liaison HYPERDRIVE non configurée sur Cloudflare"
 
-#: lib/apiErrors.ts:136
+#: lib/apiErrors.ts:135
 msgid "Unknown API route"
 msgstr "Route d'API inconnue"
 
-#: lib/apiErrors.ts:137
+#: lib/apiErrors.ts:136
 msgid "Directory storage unavailable"
 msgstr "Stockage de l'annuaire indisponible"
 
-#: lib/apiErrors.ts:138
+#: lib/apiErrors.ts:137
 msgid "Another record already holds this value"
 msgstr "Une autre fiche porte déjà cette valeur"
 
-#: lib/apiErrors.ts:139
+#: lib/apiErrors.ts:138
 msgid "Another write on the same records is in progress: try again in a moment"
 msgstr "Une autre écriture sur les mêmes fiches est en cours : réessayez dans un instant"
 
-#: lib/apiErrors.ts:140
+#: lib/apiErrors.ts:139
 msgid "API v1 unavailable"
 msgstr "API v1 indisponible sur ce serveur"
 
-#: lib/apiErrors.ts:141
+#: lib/apiErrors.ts:140
 msgid "Grist proxy removed: use /api/v1"
 msgstr "Proxy Grist supprimé : utilisez /api/v1"
 
-#: lib/apiErrors.ts:142
+#: lib/apiErrors.ts:141
 msgid "Not available on the PostgreSQL storage yet"
 msgstr "Pas encore disponible avec le stockage PostgreSQL"
 
-#: lib/apiErrors.ts:143
+#: lib/apiErrors.ts:142
 msgid "Invalid record"
 msgstr "Fiche invalide"
 
-#: lib/apiErrors.ts:144
+#: lib/apiErrors.ts:143
 msgid "Invalid lab"
 msgstr "Laboratoire invalide"
 
-#: lib/apiErrors.ts:145
+#: lib/apiErrors.ts:144
 msgid "Invalid import file"
 msgstr "Fichier d’import invalide"
 
-#: lib/apiErrors.ts:146
+#: lib/apiErrors.ts:145
 msgid "Replaced IdRef record not found"
 msgstr "Notice IdRef remplacée introuvable"
 
-#: lib/apiErrors.ts:147
+#: lib/apiErrors.ts:146
 msgid "Review table missing, run the alignment script first"
 msgstr "Table de revue absente, lancez d'abord l'alignement de cette source"
 
-#: lib/apiErrors.ts:148
+#: lib/apiErrors.ts:147
 msgid "Directory error (partial write)"
 msgstr "Erreur de l'Annuaire (écriture partielle)"
 
-#: lib/apiErrors.ts:149
+#: lib/apiErrors.ts:148
 msgid "Qualification: primary row required"
 msgstr "Qualification : ligne principale requise"
 
-#: lib/apiErrors.ts:150
+#: lib/apiErrors.ts:149
 msgid "Invalid LDAP uid"
 msgstr "uid LDAP invalide"
 
-#: lib/apiErrors.ts:151
+#: lib/apiErrors.ts:150
 msgid "This uid already has a directory record, merge the two records instead"
 msgstr "Cet uid a déjà une fiche dans l'annuaire, fusionnez plutôt les deux fiches"
 
-#: lib/apiErrors.ts:152
+#: lib/apiErrors.ts:151
 msgid "Record not found in the directory"
 msgstr "Fiche introuvable dans l'Annuaire"
 
-#: lib/apiErrors.ts:153
+#: lib/apiErrors.ts:152
 msgid "Merge: both rows are identical"
 msgstr "Fusion : les deux lignes sont identiques"
 
-#: lib/apiErrors.ts:154
+#: lib/apiErrors.ts:153
 msgid "Deleting a record requires the institution right"
 msgstr "Supprimer une fiche demande le droit établissement"
 
-#: lib/apiErrors.ts:155
+#: lib/apiErrors.ts:154
 msgid "Merge: one of the records no longer exists in the directory"
 msgstr "Fusion : une des fiches n'existe plus dans l'Annuaire"
 
-#: lib/apiErrors.ts:156
+#: lib/apiErrors.ts:155
 msgid "Directory error (writing the kept row)"
 msgstr "Erreur de l'Annuaire (écriture de la ligne conservée)"
 
-#: lib/apiErrors.ts:157
+#: lib/apiErrors.ts:156
 msgid "Directory error (deleting the absorbed row)"
 msgstr "Erreur de l'Annuaire (suppression de la ligne absorbée)"
 
-#: lib/apiErrors.ts:158
+#: lib/apiErrors.ts:157
 msgid "Merge not found"
 msgstr "Fusion introuvable"
 
-#: lib/apiErrors.ts:159
+#: lib/apiErrors.ts:158
 msgid "Merge already restored"
 msgstr "Fusion déjà restaurée"
 
-#: lib/apiErrors.ts:160
+#: lib/apiErrors.ts:159
 msgid "Row re-created but merge log not updated, do not restart the restoration"
 msgstr "Ligne recréée mais journal des fusions non mis à jour, ne relancez pas la restauration"
 
-#: lib/apiErrors.ts:161
+#: lib/apiErrors.ts:160
 msgid "Row re-created but kept row not restored"
 msgstr "Ligne recréée mais ligne conservée non restaurée"
 
-#: lib/apiErrors.ts:162
+#: lib/apiErrors.ts:161
 msgid "The acronym / short name is required"
 msgstr "Le sigle / nom court est obligatoire"
 
-#: lib/apiErrors.ts:163
+#: lib/apiErrors.ts:162
 msgid "A team must be included in a lab (Memberships tab)"
 msgstr "Une équipe doit être incluse dans un labo (onglet Appartenances)"
 
-#: lib/apiErrors.ts:164
+#: lib/apiErrors.ts:163
 msgid "A structure with this acronym already exists"
 msgstr "Une structure porte déjà ce sigle"
 
-#: lib/apiErrors.ts:165
+#: lib/apiErrors.ts:164
 msgid "local_id already used"
 msgstr "local_id déjà utilisé"
 
-#: lib/apiErrors.ts:166
+#: lib/apiErrors.ts:165
 msgid "Invalid entity code (letters, digits, “-”, “_” or “.” only)"
 msgstr "Code d'entité invalide (lettres, chiffres, « - », « _ » ou « . » seulement)"
 
-#: lib/apiErrors.ts:168
+#: lib/apiErrors.ts:167
 msgid "The institution name is required"
 msgstr "Le nom de l'établissement est obligatoire"
 
-#: lib/apiErrors.ts:169
+#: lib/apiErrors.ts:168
 msgid "The institution name is too long"
 msgstr "Le nom de l'établissement est trop long"
 
-#: lib/apiErrors.ts:170
+#: lib/apiErrors.ts:169
 msgid "Invalid UAI code"
 msgstr "Code UAI invalide"
 
-#: lib/apiErrors.ts:171
+#: lib/apiErrors.ts:170
 msgid "Invalid ROR identifier"
 msgstr "Identifiant ROR invalide"
 
-#: lib/apiErrors.ts:172
+#: lib/apiErrors.ts:171
 msgid "Invalid IdRef PPN"
 msgstr "PPN IdRef invalide"
 
-#: lib/apiErrors.ts:173
+#: lib/apiErrors.ts:172
 msgid "An institution with this name already exists"
 msgstr "Un établissement porte déjà ce nom"
 
-#: lib/apiErrors.ts:174
+#: lib/apiErrors.ts:173
 msgid "An institution with this UAI already exists"
 msgstr "Un établissement porte déjà cet UAI"
 
-#: lib/apiErrors.ts:175
+#: lib/apiErrors.ts:174
 msgid "Institutions require the institution right"
 msgstr "Les établissements demandent le droit établissement"
 
-#: lib/apiErrors.ts:176
+#: lib/apiErrors.ts:175
 msgid "Institution not found"
 msgstr "Établissement introuvable"
 
-#: lib/apiErrors.ts:177
+#: lib/apiErrors.ts:176
 #: lib/gristService.ts:134
 msgid "Invalid record identifier (row id missing)"
 msgstr "Identifiant de fiche invalide (numéro de ligne manquant)"
 
-#: lib/apiErrors.ts:178
+#: lib/apiErrors.ts:177
 msgid "Several affiliations can only be saved for a person with a directory identifier (uid_dyna)."
 msgstr "Plusieurs appartenances ne peuvent être enregistrées que pour une personne ayant un identifiant d'annuaire (uid_dyna)."
 
-#: lib/apiErrors.ts:179
+#: lib/apiErrors.ts:178
 msgid "This person has other directory rows not yet qualified: qualify them from the « Directory — affiliations to qualify » task (To do › Tasks) before adding an affiliation."
 msgstr "Cette personne a d’autres lignes d’annuaire pas encore qualifiées : qualifiez-les depuis la tâche « Annuaire — appartenances à qualifier » (À traiter › Tâches) avant d’ajouter une appartenance."
 
-#: lib/apiErrors.ts:180
-msgid "Error saving the groups — does the « groupes » column exist in the Annuaire? (provisioning: node scripts/add_groups_column.cjs --apply)"
-msgstr "Erreur d'enregistrement des groupes — la colonne « groupes » existe-t-elle dans l'Annuaire ? (provisioning : node scripts/add_groups_column.cjs --apply)"
-
-#: lib/apiErrors.ts:181
-msgid "Error saving the author ID — does the « openalex_author_id » column exist in the Annuaire? (provisioning: node scripts/add_groups_column.cjs --apply)"
-msgstr "Erreur d'enregistrement de l'ID auteur — la colonne « openalex_author_id » existe-t-elle dans l'Annuaire ? (provisioning : node scripts/add_groups_column.cjs --apply)"
-
-#: lib/apiErrors.ts:182
+#: lib/apiErrors.ts:179
 msgid "No OpenAlex identifier configured for this structure"
 msgstr "Pas d'identifiant OpenAlex configuré pour cette structure"
 
-#: lib/apiErrors.ts:183
+#: lib/apiErrors.ts:180
 msgid "No dashboard data for this structure"
 msgstr "Aucune donnée de tableau de bord pour cette structure"
 
-#: lib/apiErrors.ts:185
+#: lib/apiErrors.ts:182
 msgid "messages[] required"
 msgstr "messages[] requis"
 
-#: lib/apiErrors.ts:186
+#: lib/apiErrors.ts:183
 msgid "Assistant unavailable"
 msgstr "Assistant indisponible"
 
-#: lib/apiErrors.ts:187
+#: lib/apiErrors.ts:184
 msgid "Help assistant not configured"
 msgstr "Assistant d'aide non configuré"
 
-#: lib/apiErrors.ts:188
+#: lib/apiErrors.ts:185
 msgid "Project assistant not configured"
 msgstr "Assistant « Mon projet » non configuré"
 
-#: lib/apiErrors.ts:189
+#: lib/apiErrors.ts:186
 msgid "Assistant not configured"
 msgstr "Assistant non configuré"
 
-#: lib/apiErrors.ts:190
+#: lib/apiErrors.ts:187
 msgid "The newsletter is only available for structures with an OpenAlex identifier (not groups)"
 msgstr "La newsletter n'est disponible que pour les structures avec un identifiant OpenAlex (pas les groupes)"
 
-#: lib/apiErrors.ts:191
+#: lib/apiErrors.ts:188
 msgid "Generation interrupted"
 msgstr "Génération interrompue"
 
-#: lib/apiErrors.ts:192
+#: lib/apiErrors.ts:189
 msgid "Generation failed"
 msgstr "Échec de la génération"
 
-#: lib/apiErrors.ts:193
+#: lib/apiErrors.ts:190
 msgid "Analysis failed"
 msgstr "Échec de l'analyse"
 
-#: lib/apiErrors.ts:194
+#: lib/apiErrors.ts:191
 msgid "Missing theme"
 msgstr "Thématique manquante"
 
-#: lib/apiErrors.ts:195
+#: lib/apiErrors.ts:192
 msgid "No publication to analyze"
 msgstr "Aucune publication à analyser"
 
-#: lib/apiErrors.ts:196
+#: lib/apiErrors.ts:193
 msgid "OpenAlex unreachable"
 msgstr "OpenAlex injoignable"
 
-#: lib/apiErrors.ts:198
+#: lib/apiErrors.ts:195
 msgid "Report not found"
 msgstr "Rapport introuvable"
 
-#: lib/apiErrors.ts:199
+#: lib/apiErrors.ts:196
 msgid "Not allowed on this report"
 msgstr "Action non autorisée sur ce rapport"
 
-#: lib/apiErrors.ts:200
+#: lib/apiErrors.ts:197
 msgid "Invalid report definition"
 msgstr "Définition de rapport invalide"
 
-#: lib/apiErrors.ts:201
+#: lib/apiErrors.ts:198
 msgid "Report changed since it was loaded"
 msgstr "Le rapport a été modifié depuis son chargement"
 
-#: lib/apiErrors.ts:202
+#: lib/apiErrors.ts:199
 msgid "Invalid report share"
 msgstr "Partage de rapport invalide"
 
-#: lib/apiErrors.ts:203
+#: lib/apiErrors.ts:200
 msgid "Invalid report generation"
 msgstr "Génération de rapport invalide"
 
-#: lib/apiErrors.ts:204
+#: lib/apiErrors.ts:201
 msgid "Read-only instance: reports are kept in the browser"
 msgstr "Instance en lecture seule : les rapports sont conservés dans le navigateur"
 
-#: lib/apiErrors.ts:205
+#: lib/apiErrors.ts:202
 msgid "Invalid AI task"
 msgstr "Tâche IA invalide"
 
-#: lib/apiErrors.ts:206
+#: lib/apiErrors.ts:203
 msgid "PDF archiving is not configured on this instance"
 msgstr "L'archivage des PDF n'est pas configuré sur cette instance"
 
-#: lib/apiErrors.ts:207
+#: lib/apiErrors.ts:204
 msgid "Invalid PDF"
 msgstr "PDF invalide"
 
-#: lib/apiErrors.ts:208
+#: lib/apiErrors.ts:205
 msgid "Generation not found"
 msgstr "Génération introuvable"
 
-#: lib/apiErrors.ts:209
+#: lib/apiErrors.ts:206
 msgid "PDF not archived"
 msgstr "PDF non archivé"
 
-#: lib/apiErrors.ts:211
+#: lib/apiErrors.ts:208
 msgid "Invalid record key"
 msgstr "Clé de fiche invalide"
 
-#: lib/apiErrors.ts:212
+#: lib/apiErrors.ts:209
 msgid "Career path not computed yet for this record"
 msgstr "Parcours pas encore calculé pour cette fiche"
 
-#: lib/apiErrors.ts:213
+#: lib/apiErrors.ts:210
 msgid "Directory unreachable"
 msgstr "Annuaire injoignable"
 
-#: lib/apiErrors.ts:214
+#: lib/apiErrors.ts:211
 msgid "No Annuaire record for this key"
 msgstr "Aucune fiche de l’Annuaire pour cette clé"
 
-#: lib/apiErrors.ts:215
+#: lib/apiErrors.ts:212
 msgid "Refresh outside your scope"
 msgstr "Recalcul hors de votre périmètre"
 
-#: lib/apiErrors.ts:216
+#: lib/apiErrors.ts:213
 msgid "Too many refreshes in progress, retry in a minute"
 msgstr "Trop de recalculs en cours, réessayez dans une minute"
 
-#: lib/apiErrors.ts:217
+#: lib/apiErrors.ts:214
 msgid "Career-path computation failed"
 msgstr "Le calcul du parcours a échoué"
 
-#: lib/apiErrors.ts:218
+#: lib/apiErrors.ts:215
 msgid "No usable identifier for this record"
 msgstr "Aucun identifiant exploitable pour cette fiche"
 
-#: lib/apiErrors.ts:219
+#: lib/apiErrors.ts:216
 msgid "Unknown suggestion"
 msgstr "Suggestion inconnue"
 
-#: lib/apiErrors.ts:221
+#: lib/apiErrors.ts:218
 msgid "Task not found"
 msgstr "Tâche introuvable"
 
-#: lib/apiErrors.ts:222
+#: lib/apiErrors.ts:219
 msgid "Unknown event action"
 msgstr "Action d’événement inconnue"
 
-#: lib/apiErrors.ts:223
+#: lib/apiErrors.ts:220
 msgid "Empty comment"
 msgstr "Commentaire vide"
 
-#: lib/apiErrors.ts:224
+#: lib/apiErrors.ts:221
 msgid "Nothing to update"
 msgstr "Rien à mettre à jour"
 
-#: lib/apiErrors.ts:225
+#: lib/apiErrors.ts:222
 msgid "Unknown task type"
 msgstr "Type de tâche inconnu"
 
-#: lib/apiErrors.ts:226
+#: lib/apiErrors.ts:223
 msgid "Unknown status"
 msgstr "Statut inconnu"
 
-#: lib/apiErrors.ts:227
+#: lib/apiErrors.ts:224
 msgid "Transition not allowed"
 msgstr "Transition non autorisée"
 
-#: lib/apiErrors.ts:228
+#: lib/apiErrors.ts:225
 msgid "Task detection already running"
 msgstr "Détection des tâches déjà en cours"
 
-#: lib/apiErrors.ts:229
+#: lib/apiErrors.ts:226
 msgid "Tasks can only be assigned to an administrator"
 msgstr "Une tâche ne peut être assignée qu’à un administrateur"
 
-#: lib/apiErrors.ts:231
+#: lib/apiErrors.ts:228
 msgid "Name required"
 msgstr "Nom requis"
 
-#: lib/apiErrors.ts:232
+#: lib/apiErrors.ts:229
 msgid "Empty list"
 msgstr "Liste vide"
 
-#: lib/apiErrors.ts:233
+#: lib/apiErrors.ts:230
 msgid "List of identifiers expected"
 msgstr "Liste d'identifiants attendue"
 
-#: lib/apiErrors.ts:234
+#: lib/apiErrors.ts:231
 msgid "Invalid mention identifier"
 msgstr "Identifiant de mention invalide"
 
-#: lib/apiErrors.ts:235
+#: lib/apiErrors.ts:232
 msgid "Invalid source identifier"
 msgstr "Identifiant de source invalide"
 
-#: lib/apiErrors.ts:236
+#: lib/apiErrors.ts:233
 msgid "researchers and structures arrays required"
 msgstr "Tableaux researchers et structures requis"
 
-#: lib/apiErrors.ts:237
+#: lib/apiErrors.ts:234
 msgid "Identifier removals could not be sent to the CRISalid graph, try again later"
 msgstr "Les retraits d'identifiants n'ont pas pu partir vers le graphe CRISalid, réessayez plus tard"
 
-#: lib/apiErrors.ts:238
+#: lib/apiErrors.ts:235
 msgid "Too many identifier removals to send to the CRISalid graph at once, an administrator must check them"
 msgstr "Trop de retraits d'identifiants à envoyer d'un coup au graphe CRISalid, un administrateur doit les vérifier"
 
-#: lib/apiErrors.ts:239
+#: lib/apiErrors.ts:236
 msgid "Cannot send the identifier removals to the CRISalid graph"
 msgstr "Impossible d'envoyer les retraits d'identifiants au graphe CRISalid"
 
-#: lib/apiErrors.ts:240
+#: lib/apiErrors.ts:237
 msgid "Cannot read the removals sent to the CRISalid graph"
 msgstr "Impossible de lire les retraits envoyés au graphe CRISalid"
 
-#: lib/apiErrors.ts:241
+#: lib/apiErrors.ts:238
 msgid "Cannot read the identifier actions received from SoVisu+"
 msgstr "Impossible de lire les actions sur les identifiants reçues de SoVisu+"
 
-#: lib/apiErrors.ts:242
+#: lib/apiErrors.ts:239
 msgid "Keycloak admin API unreachable"
 msgstr "API d'administration Keycloak injoignable"
 
-#: lib/apiErrors.ts:243
+#: lib/apiErrors.ts:240
 msgid "ETL API (druid-etl-api) unreachable"
 msgstr "API ETL (druid-etl-api) injoignable"
 
-#: lib/apiErrors.ts:245
+#: lib/apiErrors.ts:242
 msgid "Grist path not allowed by the proxy"
 msgstr "Chemin Grist non autorisé par le proxy"
 
-#: lib/apiErrors.ts:246
+#: lib/apiErrors.ts:243
 msgid "Writing to the document root is refused"
 msgstr "Écriture sur la racine du document refusée"
 
-#: lib/apiErrors.ts:247
+#: lib/apiErrors.ts:244
 msgid "Writing to the table definition is refused"
 msgstr "Écriture sur la définition de la table refusée"
 
-#: lib/apiErrors.ts:248
+#: lib/apiErrors.ts:245
 msgid "Method not relayed"
 msgstr "Méthode non relayée"
 
-#: lib/apiErrors.ts:249
+#: lib/apiErrors.ts:246
 msgid "Method not relayed on /tables"
 msgstr "Méthode non relayée sur /tables"
 
-#: lib/apiErrors.ts:250
+#: lib/apiErrors.ts:247
 msgid "Table creation not allowed"
 msgstr "Création de table non autorisée"
 
-#: lib/apiErrors.ts:251
+#: lib/apiErrors.ts:248
 msgid "Table not writable through the proxy"
 msgstr "Table non modifiable via le proxy"
 
-#: lib/apiErrors.ts:252
+#: lib/apiErrors.ts:249
 msgid "Write outside scope"
 msgstr "Écriture hors périmètre"
 
-#: lib/apiErrors.ts:253
+#: lib/apiErrors.ts:250
 msgid "Creation outside scope"
 msgstr "Création hors périmètre"
 
-#: lib/apiErrors.ts:254
+#: lib/apiErrors.ts:251
 msgid "Rows outside scope or unknown"
 msgstr "Ligne(s) hors périmètre ou inconnue(s)"
 
-#: lib/apiErrors.ts:255
+#: lib/apiErrors.ts:252
 msgid "Scope check failed"
 msgstr "Vérification du périmètre impossible"
 
-#: lib/apiErrors.ts:256
+#: lib/apiErrors.ts:253
 msgid "Directory writes require the institution right"
 msgstr "Écriture dans l'Annuaire réservée au droit établissement"
 
-#: lib/apiErrors.ts:257
+#: lib/apiErrors.ts:254
 msgid "Writes require an authenticated user (Cloudflare Access)"
 msgstr "Écriture réservée aux utilisateurs identifiés (Cloudflare Access)"
 
-#: lib/apiErrors.ts:258
+#: lib/apiErrors.ts:255
 msgid "Read-only instance: writes are disabled"
 msgstr "Instance en lecture seule : les modifications sont désactivées"
 
-#: lib/apiErrors.ts:259
+#: lib/apiErrors.ts:256
 msgid "Newsletter not available on this instance"
 msgstr "Newsletter indisponible sur cette instance"
 
-#: lib/apiErrors.ts:260
+#: lib/apiErrors.ts:257
 msgid "Missing id for PATCH"
 msgstr "id manquant pour PATCH"
 
-#: lib/apiErrors.ts:261
+#: lib/apiErrors.ts:258
 msgid "Invalid record identifiers"
 msgstr "Identifiants de fiche invalides"
 
-#: lib/apiErrors.ts:262
+#: lib/apiErrors.ts:259
 msgid "Body with a records array expected"
 msgstr "Corps avec un tableau records attendu"
 
-#: lib/apiErrors.ts:264
+#: lib/apiErrors.ts:261
 msgid "An LDAP synchronization is already running"
 msgstr "Une synchronisation LDAP est déjà en cours"
 
-#: lib/apiErrors.ts:265
+#: lib/apiErrors.ts:262
 msgid "An LDAP structures synchronization is already running"
 msgstr "Une synchronisation LDAP structures est déjà en cours"
 
-#: lib/apiErrors.ts:266
+#: lib/apiErrors.ts:263
 msgid "An LDAP search is already running"
 msgstr "Une recherche LDAP est déjà en cours"
 
-#: lib/apiErrors.ts:267
+#: lib/apiErrors.ts:264
 msgid "An IdRef alignment is already running"
 msgstr "Un alignement IdRef est déjà en cours"
 
-#: lib/apiErrors.ts:268
+#: lib/apiErrors.ts:265
 msgid "Alignment already running"
 msgstr "Un alignement est déjà en cours"
 
-#: lib/apiErrors.ts:269
+#: lib/apiErrors.ts:266
 msgid "Unknown alignment source"
 msgstr "Source d'alignement inconnue"
 
-#: lib/apiErrors.ts:270
+#: lib/apiErrors.ts:267
 msgid "No alignment running"
 msgstr "Aucun alignement en cours"
 
-#: lib/apiErrors.ts:272
+#: lib/apiErrors.ts:269
 msgid "Owner right required"
 msgstr "Droit de propriétaire requis"
 
-#: lib/apiErrors.ts:273
+#: lib/apiErrors.ts:270
 msgid "Unknown role"
 msgstr "Rôle inconnu"
 
-#: lib/apiErrors.ts:274
+#: lib/apiErrors.ts:271
 msgid "A lab account needs at least one lab"
 msgstr "Un compte laboratoire demande au moins un laboratoire"
 
-#: lib/apiErrors.ts:275
+#: lib/apiErrors.ts:272
 msgid "This address is already a member"
 msgstr "Cette adresse est déjà membre"
 
-#: lib/apiErrors.ts:276
+#: lib/apiErrors.ts:273
 msgid "Account limit of the plan reached"
 msgstr "Limite de comptes de l'offre atteinte"
 
-#: lib/apiErrors.ts:277
+#: lib/apiErrors.ts:274
 msgid "Member not found"
 msgstr "Membre introuvable"
 
-#: lib/apiErrors.ts:278
+#: lib/apiErrors.ts:275
 msgid "The last owner of a Druid keeps the role"
 msgstr "Le dernier propriétaire d'un Druid garde ce rôle"
 
-#: lib/apiErrors.ts:279
+#: lib/apiErrors.ts:276
 msgid "The last owner of a Druid cannot be removed"
 msgstr "Le dernier propriétaire d'un Druid ne peut pas être retiré"
 
-#: lib/apiErrors.ts:280
+#: lib/apiErrors.ts:277
 msgid "Access request not found"
 msgstr "Demande d'accès introuvable"
 
-#: lib/apiErrors.ts:281
+#: lib/apiErrors.ts:278
 msgid "Too many mail domains"
 msgstr "Trop de domaines mail"
 
-#: lib/apiErrors.ts:282
+#: lib/apiErrors.ts:279
 msgid "Invalid mail domain"
 msgstr "Domaine mail invalide"
 
-#: lib/apiErrors.ts:284
+#: lib/apiErrors.ts:281
 msgid "Not included in the plan of this Druid"
 msgstr "Non compris dans l'offre de ce Druid"
 
-#: lib/apiErrors.ts:285
+#: lib/apiErrors.ts:282
 msgid "Too many quote requests today"
 msgstr "Trop de demandes de devis aujourd'hui"
 
-#: lib/apiErrors.ts:287
+#: lib/apiErrors.ts:284
 msgid "Structure alignment already running"
 msgstr "Un alignement des structures est déjà en cours"
 
-#: lib/apiErrors.ts:289
+#: lib/apiErrors.ts:286
 msgid "Institution right required"
 msgstr "Droit établissement requis"
 
-#: lib/apiErrors.ts:290
+#: lib/apiErrors.ts:287
 msgid "Job already finished"
 msgstr "Tâche déjà terminée"
 
-#: lib/apiErrors.ts:291
+#: lib/apiErrors.ts:288
 msgid "Job already running"
 msgstr "Tâche déjà en cours"
 
-#: lib/apiErrors.ts:292
+#: lib/apiErrors.ts:289
 msgid "Dashboard build already running"
 msgstr "Construction des tableaux de bord déjà en cours"
 
-#: lib/apiErrors.ts:293
+#: lib/apiErrors.ts:290
 msgid "Unknown job type"
 msgstr "Type de tâche inconnu"
 
-#: lib/apiErrors.ts:294
+#: lib/apiErrors.ts:291
 msgid "Method not allowed"
 msgstr "Méthode non autorisée"
 
-#: lib/apiErrors.ts:295
+#: lib/apiErrors.ts:292
 msgid "Unknown identifier type"
 msgstr "Type d’identifiant inconnu"
 
-#: lib/apiErrors.ts:296
+#: lib/apiErrors.ts:293
 msgid "Invalid identifier"
 msgstr "Identifiant invalide"
 
-#: lib/apiErrors.ts:297
+#: lib/apiErrors.ts:294
 msgid "Candidate not found"
 msgstr "Candidat introuvable"
 
-#: lib/apiErrors.ts:298
+#: lib/apiErrors.ts:295
 msgid "Identifier not found"
 msgstr "Identifiant introuvable"
 
-#: lib/apiErrors.ts:299
+#: lib/apiErrors.ts:296
 msgid "Structure not found"
 msgstr "Structure introuvable"
 
-#: lib/apiErrors.ts:300
+#: lib/apiErrors.ts:297
 msgid "No run yet"
 msgstr "Aucun run encore effectué"
 
-#: lib/apiErrors.ts:302
+#: lib/apiErrors.ts:299
 msgid "LDAP not configured on this instance"
 msgstr "LDAP non configuré sur cette instance"
 
-#: lib/apiErrors.ts:303
+#: lib/apiErrors.ts:300
 msgid "Invalid uid"
 msgstr "uid invalide"
 
-#: lib/apiErrors.ts:304
+#: lib/apiErrors.ts:301
 msgid "No LDAP entry for this uid"
 msgstr "Aucune entrée LDAP pour cet uid"
 
-#: lib/apiErrors.ts:305
+#: lib/apiErrors.ts:302
 msgid "LDAP directory unreachable"
 msgstr "Annuaire LDAP injoignable"
 
-#: lib/apiErrors.ts:307
+#: lib/apiErrors.ts:304
 msgid "Invalid date"
 msgstr "Date invalide"
 
-#: lib/apiErrors.ts:309
+#: lib/apiErrors.ts:306
 msgid "No network data"
 msgstr "Pas de données de réseau"
 
-#: lib/apiErrors.ts:310
+#: lib/apiErrors.ts:307
 msgid "Unreadable network data"
 msgstr "Données de réseau illisibles"
 
-#: lib/apiErrors.ts:311
+#: lib/apiErrors.ts:308
 msgid "Structure not in the university network"
 msgstr "Structure absente du réseau de l'université"
 
-#: lib/apiErrors.ts:312
+#: lib/apiErrors.ts:309
 msgid "Invalid node ids"
 msgstr "Identifiants de nœuds invalides"
 
-#: lib/apiErrors.ts:314
+#: lib/apiErrors.ts:311
 msgid "Failed to fetch"
 msgstr "Serveur injoignable (réseau)"
 
-#: lib/apiErrors.ts:315
+#: lib/apiErrors.ts:312
 msgid "NetworkError when attempting to fetch resource."
 msgstr "Erreur réseau lors de l'appel au serveur."
 
-#: lib/apiErrors.ts:316
+#: lib/apiErrors.ts:313
 msgid "Load failed"
 msgstr "Chargement impossible (réseau)"
 
@@ -17747,7 +17735,7 @@ msgstr "Fiche fusionnée"
 msgid "Grist copy of {month}/{year}"
 msgstr "Copie Grist de {month}/{year}"
 
-#: lib/gristService.ts:236
+#: lib/gristService.ts:235
 msgid "Invalid ID"
 msgstr "ID invalide"
 

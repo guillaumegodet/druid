@@ -5,7 +5,7 @@
 // transaction; the audit triggers record its writes with the author of the context (`druid.actor`).
 //
 // The record's person fields live on `person` (one per person), its memberships on `membership` (one per lab); a value
-// the import kept in `extra` under a Grist column id (lib/migration/gristToPg.ts) is dropped as soon as the field is
+// the import kept in `extra` under a Grist column id (lib/seed/directory.ts) is dropped as soon as the field is
 // written. Duplicates and merges (lot 6 c) work on the record fields of the API (lib/directory/pg/recordFields.ts): the
 // merge assistant reads and patches them, the merge log keeps them as snapshots.
 import { sql, Transaction } from 'kysely';

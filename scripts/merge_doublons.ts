@@ -1,16 +1,16 @@
 /**
- * Bulk processing of the `uid_dyna` duplicates of the Grist Annuaire
+ * Bulk processing of the `uid_dyna` duplicates of the Annuaire
  * (docs/archive/plan-fusion-doublons.md, lot 3). DRY-RUN by default.
  *
  * Reuses the logic of the merge assistant (`lib/mergeProposal.ts`) and the merge command of the domain API
- * (`mergeRows`, lib/directory/commands.ts: `Fusions_log` journal, then PATCH, then delete): same rules, same
+ * (`mergeRows`, lib/directory/pg/commands.ts: merge log first, then the kept row, then the deletion): same rules, same
  * traceability, same restore. Reads and writes go through the storage of the jobs (lib/directory/jobStorage.ts).
  *
  * Automatic scope: « même labo » groups (probable duplicate) and « parking » groups (`zzz`/empty
  * row absorbed into the lab row), when no value conflict remains other than
  * spelling/format. Multi-affiliations and conflicts are left for the review (Druid).
  *
- * Usage (from src/, Node 20 via docker, env VITE_GRIST_DOC_ID + GRIST_API_KEY):
+ * Usage (from src/, Node via docker, env DRUID_DATABASE_URL — storage of the jobs, PostgreSQL):
  *   npm run merge:doublons -- [--kind same_labo|parking] [--uid X] [--limit N] [--out plan.json] [--apply]
  * e.g.:
  *   docker run --rm --env-file ../.env -v "$PWD":/app -w /app node:20 npm run merge:doublons

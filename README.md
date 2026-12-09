@@ -113,7 +113,7 @@ Les réglages des instances Cloudflare sont décrits dans [`instances/README.md`
   (`scripts/copy_pg_to_grist.ts`).
 - **Scripts** (`scripts/`) : synchronisations LDAP, IdRef, ORCID, HAL, OpenAlex et Scopus, alignement des structures,
   collecte des appels (portail Funding & Tenders, ANR) et calcul des éligibilités, thèses (theses.fr), fusion des
-  doublons, export ABES, import Grist → PostgreSQL, seed des démos, publieur du graphe, runner multi-établissements.
+  doublons, export ABES, seed des démos, publieur du graphe, runner multi-établissements.
 
 ## Développement
 
@@ -130,9 +130,9 @@ npm run test:db      # tests d'intégration PostgreSQL (DATABASE_URL)
 
 Principales variables d'environnement (`.env`) :
 
-- `DRUID_DATABASE_URL` : base PostgreSQL de l'annuaire (rôle `druid_app`, voir `db/roles.sql`). `DRUID_STORAGE`
-  vaut `postgres` par défaut ; aucune variable Grist n'est nécessaire. Le serveur et les jobs
-  (`scripts/lib/storage.cjs`) suivent le même réglage.
+- `DRUID_DATABASE_URL` : base PostgreSQL de l'annuaire (rôle `druid_app`, voir `db/roles.sql`), seul stockage du
+  serveur et des jobs (`scripts/lib/storage.cjs`) ; aucune variable Grist n'est nécessaire. `DRUID_STORAGE`, facultatif,
+  n'accepte que `postgres`.
 - `GRIST_COPY_DOC_ID`, `GRIST_COPY_API_KEY` : seulement pour la copie nocturne vers un document Grist
   (`scripts/copy_pg_to_grist.ts`), **côté serveur uniquement**.
 - `KEYCLOAK_URL`, `KEYCLOAK_REALM`, `KEYCLOAK_CLIENT_ID`, `APP_URL`, `SESSION_SECRET` : authentification et session ;

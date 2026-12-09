@@ -4,9 +4,9 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { sql } from 'kysely';
 import { createDb } from '../db/client';
-import { transformDirectory } from '../migration/gristToPg';
-import { transformWork } from '../migration/gristToPgWork';
-import { WORK_TABLES_PG, loadDirectory, loadWork } from '../migration/loadPg';
+import { transformDirectory } from '../seed/directory';
+import { transformWork } from '../seed/work';
+import { WORK_TABLES_PG, loadDirectory, loadWork } from '../seed/load';
 import { gristDirectoryFixture } from './fixtures/gristDirectory';
 import { gristWorkFixture } from './fixtures/gristWork';
 

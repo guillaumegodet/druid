@@ -9,9 +9,9 @@ import { sql } from 'kysely';
 import { createDb } from '../db/client';
 import type { TableClient } from '../directory/ports';
 import { createPgTableClient, parseGristSql } from '../directory/pg/tableClient';
-import { transformDirectory } from '../migration/gristToPg';
-import { transformWork } from '../migration/gristToPgWork';
-import { loadDirectory, loadWork } from '../migration/loadPg';
+import { transformDirectory } from '../seed/directory';
+import { transformWork } from '../seed/work';
+import { loadDirectory, loadWork } from '../seed/load';
 import { gristDirectoryFixture, row } from './fixtures/gristDirectory';
 import { gristWorkFixture } from './fixtures/gristWork';
 

@@ -16,7 +16,7 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 (`env[name]`, les secrets `<NOM>__<SLUG>` d’un déploiement partagé) n’y figure pas : voir
 [instances/README.md](../../instances/README.md).
 
-121 variables.
+116 variables.
 
 | Variable | Lue par | Défaut | Guide | Fichiers |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 | `CHAT_MODEL` | serveur | `generic_agent` | [oui](../exploitation/configuration.md) | `server.cjs:598` |
 | `CRISALID_CHAT_API_URL` | serveur | *(vide)* | [oui](../exploitation/configuration.md) | `server.cjs:100` |
 | `DASHBOARD_SHARED_SECRET` | serveur | *(vide)* | [oui](../exploitation/configuration.md) | `server.cjs:2133` |
-| `DATABASE_URL` | scripts |  |  | `scripts/migrate_grist_to_pg.ts:46`, `scripts/saas/control_plane_migrate.cjs:12`, `scripts/saas/runner.ts:40`, `scripts/saas/tenant_db.ts:29` (+1) |
+| `DATABASE_URL` | scripts |  |  | `scripts/saas/control_plane_migrate.cjs:12`, `scripts/saas/runner.ts:40`, `scripts/saas/tenant_db.ts:29`, `scripts/seed_demo_pg.ts:61` |
 | `DATABASE_URL_APP` | scripts |  |  | `scripts/saas/runner.ts:49` |
 | `DEMO_DATABASE_URL` | scripts |  |  | `scripts/seed_demo_on_pages.cjs:23` |
 | `DRUID_AMQP_URL` | scripts, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/graph_consume.ts:27`, `scripts/graph_publish.ts:29`, `server.cjs:3211` |
@@ -62,13 +62,9 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 | `EMBEDDING_API_URL` | bibliothèque, serveur |  | [oui](../exploitation/configuration.md) | `lib/calls/embeddings.ts:19`, `server.cjs:121` |
 | `ETL_API_URL` | serveur | `http://druid-etl-api:8600` | [oui](../exploitation/configuration.md) | `server.cjs:98` |
 | `GIT_SHA` | scripts |  |  | `scripts/build-info.cjs:42` |
-| `GRIST_API_BASE` | bibliothèque, scripts | `https://grist.numerique.gouv.fr/api` |  | `lib/directory/pg/gristCopy.ts:147`, `lib/gristCopy/client.ts:64`, `scripts/migrate_fuzzy_dates.cjs:34` |
-| `GRIST_API_KEY` | bibliothèque, scripts | *(vide)* |  | `lib/directory/pg/gristCopy.ts:146`, `lib/gristCopy/client.ts:62`, `scripts/add_groups_column.cjs:30`, `scripts/add_newsletter_table.cjs:26` (+6) |
-| `GRIST_API_URL` | scripts | `https://grist.numerique.gouv.fr/api` |  | `scripts/add_groups_column.cjs:28`, `scripts/add_newsletter_table.cjs:24`, `scripts/add_tasks_tables.cjs:24`, `scripts/add_validation_columns.cjs:28` (+3) |
-| `GRIST_COPY_API_KEY` | bibliothèque |  |  | `lib/directory/pg/gristCopy.ts:146` |
-| `GRIST_COPY_DOC_ID` | bibliothèque |  |  | `lib/directory/pg/gristCopy.ts:145` |
-| `GRIST_DOC_ID` | scripts |  |  | `scripts/add_groups_column.cjs:29`, `scripts/add_newsletter_table.cjs:25`, `scripts/add_tasks_tables.cjs:25`, `scripts/add_validation_columns.cjs:29` (+4) |
-| `GRIST_TABLE` | scripts | `Annuaire` |  | `scripts/add_groups_column.cjs:31`, `scripts/add_validation_columns.cjs:31`, `scripts/fix_date_cells.cjs:18` |
+| `GRIST_API_BASE` | bibliothèque | `https://grist.numerique.gouv.fr/api` |  | `lib/directory/pg/gristCopy.ts:147` |
+| `GRIST_COPY_API_KEY` | bibliothèque | *(vide)* |  | `lib/directory/pg/gristCopy.ts:146` |
+| `GRIST_COPY_DOC_ID` | bibliothèque | *(vide)* |  | `lib/directory/pg/gristCopy.ts:145` |
 | `HELP_DOCS_DIR` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:91` |
 | `HELP_SITE_URL` | serveur | `https://druid-aide.guillaumegodet.workers.dev` | [oui](../exploitation/configuration.md) | `server.cjs:93` |
 | `HIDE_STATUS_VALIDATION` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:112` |
@@ -93,9 +89,9 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 | `LDAP_BIND_PASSWORD` | scripts, serveur |  | [oui](../exploitation/configuration.md) | `scripts/lib/ldap_common.cjs:21`, `server.cjs:3290` |
 | `LDAP_URL` | scripts, serveur |  | [oui](../exploitation/configuration.md) | `scripts/lib/ldap_common.cjs:12`, `server.cjs:96` |
 | `MERGE_AUTHOR` | scripts | `merge_doublons (script)` |  | `scripts/merge_doublons.ts:25` |
-| `NEO4J_HTTP_URL` | scripts, serveur | `http://localhost:7474` | [oui](../exploitation/configuration.md) | `scripts/lib/affiliation_sources.cjs:59`, `scripts/sync_idref_qualinka.cjs:191`, `scripts/sync_openalex.cjs:102`, `server.cjs:109` |
-| `NEO4J_PASSWORD` | scripts | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/lib/affiliation_sources.cjs:59`, `scripts/sync_idref_qualinka.cjs:194`, `scripts/sync_openalex.cjs:105` |
-| `NEO4J_USER` | scripts | `neo4j` | [oui](../exploitation/configuration.md) | `scripts/lib/affiliation_sources.cjs:59`, `scripts/sync_idref_qualinka.cjs:195`, `scripts/sync_openalex.cjs:106` |
+| `NEO4J_HTTP_URL` | scripts, serveur | `http://localhost:7474` | [oui](../exploitation/configuration.md) | `scripts/lib/affiliation_sources.cjs:59`, `scripts/sync_idref_qualinka.cjs:190`, `scripts/sync_openalex.cjs:102`, `server.cjs:109` |
+| `NEO4J_PASSWORD` | scripts | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/lib/affiliation_sources.cjs:59`, `scripts/sync_idref_qualinka.cjs:193`, `scripts/sync_openalex.cjs:105` |
+| `NEO4J_USER` | scripts | `neo4j` | [oui](../exploitation/configuration.md) | `scripts/lib/affiliation_sources.cjs:59`, `scripts/sync_idref_qualinka.cjs:194`, `scripts/sync_openalex.cjs:106` |
 | `NETWORK_SOURCE_SLUG` | serveur | `univ-nantes` |  | `server.cjs:969` |
 | `NO_PROXY` | bibliothèque, scripts | *(vide)* | [oui](../exploitation/configuration.md) | `lib/calls/callDocument.ts:71`, `scripts/lib/align_common.cjs:150`, `scripts/sync_openalex.cjs:76` |
 | `OPENALEX_ALIGN_USE_KEY` | scripts | *(vide)* |  | `scripts/sync_openalex.cjs:79` |
@@ -137,7 +133,6 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 | `SHOW_STATUS_VALIDATION` | Functions |  |  | `functions/_lib/instance.js:53` |
 | `SOVISUPLUS_DATABASE_URL` | scripts | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/graph_reconcile_sovisuplus.ts:35` |
 | `TRUST_PROXY` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:50` |
-| `VITE_GRIST_API_KEY` | bibliothèque, scripts |  |  | `lib/gristCopy/client.ts:62`, `scripts/add_groups_column.cjs:30`, `scripts/add_newsletter_table.cjs:26`, `scripts/add_tasks_tables.cjs:26` (+1) |
-| `VITE_GRIST_DOC_ID` | bibliothèque, scripts | *(vide)* |  | `lib/directory/pg/gristCopy.ts:145`, `lib/gristCopy/client.ts:61`, `lib/instanceRuntime.ts:39`, `scripts/add_groups_column.cjs:29` (+9) |
+| `VITE_GRIST_DOC_ID` | bibliothèque |  |  | `lib/instanceRuntime.ts:39` |
 | `VITE_GRIST_UI_URL` | bibliothèque, serveur | `https://grist.numerique.gouv.fr` |  | `lib/instanceRuntime.ts:48`, `server.cjs:145` |
 | `VITE_HELP_URL` | bibliothèque |  |  | `lib/helpLinks.ts:21` |

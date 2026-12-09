@@ -1,4 +1,4 @@
-// Database part of the fictitious extras of a demo instance (lib/migration/demoExtras.ts): calls for proposals, matching
+// Database part of the fictitious extras of a demo instance (lib/seed/demoExtras.ts): calls for proposals, matching
 // runs and matches, eligibility rules and candidates, theses, opinions, identifiers of the labs and candidates of their
 // alignment (projected onto the structure rows as a decision would be) — written in the transaction of the seed
 // (scripts/seed_demo_pg.ts), after the directory, as the database owner. The tables are emptied first: the seed replays
