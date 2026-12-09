@@ -55,6 +55,12 @@ export default defineConfig({
 						'domaines/alignements',
 						'domaines/graphe-crisalid',
 						'domaines/auth-droits',
+						'domaines/tableau-de-bord',
+						'domaines/rapports',
+						'domaines/appels-financement',
+						'domaines/binomes-reseau',
+						'domaines/saas',
+						'domaines/i18n',
 					],
 				},
 				{
