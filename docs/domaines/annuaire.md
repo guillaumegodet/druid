@@ -157,8 +157,8 @@ CRISalid le lisent chaque nuit (voir [Tâches planifiées](../exploitation/tache
 
 ## Décisions
 
-- PostgreSQL est le seul stockage ; Grist ne reçoit plus qu'une copie nocturne en lecture.
-- Statut en trois axes ; un départ constaté par les sources l'emporte sur une validation antérieure.
+- PostgreSQL est le seul stockage ; Grist ne reçoit plus qu'une copie nocturne en lecture ([0001](../decisions/0001-postgresql-seul-stockage.md)).
+- Statut en trois axes ; un départ constaté par les sources l'emporte sur une validation antérieure ([0008](../decisions/0008-statut-en-trois-axes.md), [0009](../decisions/0009-depart-constate-prioritaire.md)).
 - Provenance par champ : une correction manuelle l'emporte, une source qui la contredit ensuite ouvre un conflit au lieu
-  de l'écraser.
-- Dates imprécises : `AAAA`, `AAAA-MM` ou `AAAA-MM-JJ`.
+  de l'écraser ([0010](../decisions/0010-provenance-par-champ.md)).
+- Dates imprécises : `AAAA`, `AAAA-MM` ou `AAAA-MM-JJ` ([0007](../decisions/0007-dates-imprecises.md)).

@@ -125,6 +125,6 @@ PostgreSQL), `pgIdentifierProvenance.integration.test.ts` (rejets et sources des
 
 ## Décisions
 
-- Les pages d'alignement ne montrent que les fiches à traiter.
+- Les pages d'alignement ne montrent que les fiches à traiter ([0011](../decisions/0011-alignements-fiches-a-traiter.md)).
 - Un identifiant retiré à la main est un rejet que les alignements respectent.
 - OpenAlex est un identifiant de moisson, pas une autorité : jamais pivot, jamais saisi à la main.

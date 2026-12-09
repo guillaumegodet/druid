@@ -111,6 +111,6 @@ Functions), `scripts/tests/service-tokens.cjs`, `scripts/tests/test-instance-gua
 
 ## Décisions
 
-- Druid interprète les groupes Keycloak de CRISalid, il ne gère pas de droits à part.
-- Tout compte de l'établissement a au moins un droit labo sur ses propres labos.
+- Druid interprète les groupes Keycloak de CRISalid, il ne gère pas de droits à part ([0015](../decisions/0015-droits-par-groupes-keycloak.md)).
+- Tout compte de l'établissement a au moins un droit labo sur ses propres labos ([0015](../decisions/0015-droits-par-groupes-keycloak.md)).
 - Les jetons de service ne lisent que l'annuaire.

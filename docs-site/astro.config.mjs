@@ -2,15 +2,23 @@
 // Technical documentation site of Druid (plan-documentation-technique, § 2 bis and lot 1 b): Starlight publishing the
 // pages of ../docs on GitHub Pages (.github/workflows/docs-site.yml). Same tool and look as the user help centre
 // (../help), which it links to.
+import { readdirSync } from 'node:fs';
+import path from 'node:path';
 import { defineConfig, passthroughImageService } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightOpenAPI, { createOpenAPISidebarGroup } from 'starlight-openapi';
 import { remarkMermaid } from './src/plugins/remarkMermaid.mjs';
 import { remarkRepoLinks } from './src/plugins/remarkRepoLinks.mjs';
-import { BASE, HELP_URL, REPO_URL, SITE } from './src/lib/repo.mjs';
+import { BASE, DOCS_DIR, HELP_URL, REPO_URL, SITE } from './src/lib/repo.mjs';
 
 // Pages of the /api/v1 reference, generated from docs/reference/openapi.json (npm run docs:reference at the root).
 const apiGroup = createOpenAPISidebarGroup();
+// Decision records, in number order, read from docs/decisions/ (Starlight's `autogenerate` only sees its own
+// src/content/docs): a new record shows up without touching this file.
+const decisionPages = readdirSync(path.join(DOCS_DIR, 'decisions'))
+	.filter((f) => /^\d{4}-.+\.md$/.test(f))
+	.sort()
+	.map((f) => `decisions/${f.replace(/\.md$/, '')}`);
 
 export default defineConfig({
 	site: SITE,
@@ -73,6 +81,7 @@ export default defineConfig({
 						'exploitation/incidents',
 					],
 				},
+				{ label: 'Décisions', items: ['decisions', ...decisionPages] },
 				{
 					label: 'Référence',
 					items: ['reference/schema', 'reference/variables', 'reference/routes', 'reference/scripts', apiGroup],
