@@ -101,12 +101,12 @@ describe('ETL configuration', () => {
     ]);
     expect(homed.labs[1].config.openalex_id).toBe('I4210000002');
     expect(yamlOf(homed.labs[1].config)).toContain('home_institution:');
-    const yaml = yamlOf({ ...c, name: 'Lab: with colon', teams: [], team_aliases: {}, bso_markers: ['a', '1'], grist: { labo_acronyme: 'LS2N' }, flag: true, n: 0, empty: '' });
+    const yaml = yamlOf({ ...c, name: 'Lab: with colon', teams: [], team_aliases: {}, bso_markers: ['a', '1'], directory: { labo_acronyme: 'LS2N' }, flag: true, n: 0, empty: '' });
     expect(yaml).toContain("name: 'Lab: with colon'\n");
     expect(yaml).toContain('teams: []\nsous_structures: []');
     expect(yaml).toContain('team_aliases: {}');
     expect(yaml).toContain("bso_markers:\n- a\n- '1'\n");
-    expect(yaml).toContain('grist:\n  labo_acronyme: LS2N\n');
+    expect(yaml).toContain('directory:\n  labo_acronyme: LS2N\n');
     expect(yaml).toContain("flag: true\nn: 0\nempty: ''\n");
     expect(labSlugOf('CRCI²NA')).toBe('crci2na');
     expect(dashboardIndexOf(report.labs)).toEqual({ slugs: ['ls2n', 'crci2na'], groups: [], tabsHidden: { ls2n: ['benchmark'], crci2na: ['benchmark'] } });

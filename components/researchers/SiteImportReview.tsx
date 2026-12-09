@@ -28,7 +28,7 @@ const box = 'mt-0.5 accent-[#1c1b19] dark:accent-[#f4d24a]';
 
 /**
  * Import of a lab website directory (docs/decisions/0001-postgresql-seul-stockage.md): file exported by
- * druid-biblio's sync-annuaire-grist skill (`sync_annuaire.py --export`). Druid computes the plan
+ * druid-biblio's sync-annuaire-site skill (`sync_annuaire.py --export`). Druid computes the plan
  * (lib/directory/siteImport.ts); the user keeps what to write — creations and complements ticked, differences
  * (« the site is right ») and validations not — and the server applies it after computing the plan again.
  */
@@ -122,7 +122,7 @@ export const SiteImportReview: React.FC<SiteImportReviewProps> = ({ onClose, onA
         <div className="p-6 overflow-auto space-y-5">
           <div className="space-y-2">
             <p className="text-[13px] text-muted dark:text-[#a8a293]">
-              <Trans>File produced from the lab's website by the « sync-annuaire-grist » skill of druid-biblio (export mode). Nothing is written before you apply.</Trans>
+              <Trans>File produced from the lab's website by the « sync-annuaire-site » skill of druid-biblio (export mode). Nothing is written before you apply.</Trans>
             </p>
             <label className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white/80 dark:bg-white/10 border border-ink/10 dark:border-white/15 text-[13px] font-semibold text-ink dark:text-[#f5f2ea] cursor-pointer hover:bg-white dark:hover:bg-white/15">
               <Upload className="w-4 h-4" /> {fileName || <Trans>Choose the file (.json)</Trans>}

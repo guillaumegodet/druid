@@ -32,7 +32,9 @@ export interface StructureConfig {
   sous_structures: SousStructure[];
   druid_tabs_hidden: string[];
   filter_to_effectifs: boolean;
-  grist: { labo_acronyme: string };
+  directory: { labo_acronyme: string };
+  /** Former name of `directory`, still sent by druid-biblio for one version (druid-internal plan-retrait-grist.md, D6). */
+  grist?: { labo_acronyme: string };
   affiliation_controle: { mots_cles_positifs: string[]; mots_cles_negatifs: string[] };
   charte: { modele: string };
   charte_modele_defaut?: string;
@@ -80,7 +82,7 @@ export interface StructureSummary {
   openalex_id: string | null;
   year_from: number | null;
   year_to: number | null;
-  grist_labo_acronyme: string | null;
+  directory_labo_acronyme: string | null;
   hasDashboard: boolean;
   dashboardUpdatedAt: string | null;
   hasParquet: boolean;
@@ -124,7 +126,7 @@ export interface EffectifsResponse {
   updatedAt: string | null;
 }
 
-/** Statistics of fetch_effectifs (biblio_etl/grist.py) — `LABO` rows of the Annuaire. */
+/** Statistics of fetch_effectifs (biblio_etl/directory.py) — members of the structure in the Druid directory. */
 export interface EffectifsSyncStats {
   labo?: string;
   total_labo?: number;

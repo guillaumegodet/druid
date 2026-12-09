@@ -198,7 +198,7 @@ msgstr "Chargement du tableau de bord…"
 #: components/dashboard/NetworkTab.tsx:361
 #: components/dashboard/NewsletterPanel.tsx:277
 #: components/dashboard/PairsSection.tsx:340
-#: components/etl/EtlConsolePage.tsx:441
+#: components/etl/EtlConsolePage.tsx:444
 #: components/reports/HistoryDialog.tsx:75
 #: components/reports/ReportEditor.tsx:275
 #: components/reports/ReportsPage.tsx:134
@@ -443,42 +443,42 @@ msgstr "Interrompre la réponse"
 msgid "Send"
 msgstr "Envoyer"
 
-#: components/DashboardPage.tsx:353
+#: components/DashboardPage.tsx:354
 #: components/dashboard/FundersTab.tsx:53
 #: components/dashboard/FundersTab.tsx:202
 #: components/researchers/AffiliationHistorySection.tsx:41
 msgid "publications"
 msgstr "publications"
 
-#: components/DashboardPage.tsx:354
+#: components/DashboardPage.tsx:355
 msgid "citations"
 msgstr "citations"
 
-#: components/DashboardPage.tsx:356
+#: components/DashboardPage.tsx:357
 msgid "international"
 msgstr "à l'international"
 
-#: components/DashboardPage.tsx:358
+#: components/DashboardPage.tsx:359
 msgid "members"
 msgstr "membres"
 
 #. placeholder {0}: data.lab
-#: components/DashboardPage.tsx:401
+#: components/DashboardPage.tsx:402
 msgid "Dashboard — {0}"
 msgstr "Tableau de bord — {0}"
 
-#: components/DashboardPage.tsx:401
+#: components/DashboardPage.tsx:402
 #: components/Sidebar.tsx:161
 #: components/StructureDetail.tsx:118
 msgid "Dashboard"
 msgstr "Tableau de bord"
 
-#: components/DashboardPage.tsx:415
+#: components/DashboardPage.tsx:416
 #: components/reports/ReportControls.tsx:44
 msgid "Structure or group"
 msgstr "Structure ou groupe"
 
-#: components/DashboardPage.tsx:417
+#: components/DashboardPage.tsx:418
 #: components/Sidebar.tsx:159
 #: components/reports/ReportControls.tsx:47
 #: components/researchers/UnifiedAlignPage.tsx:605
@@ -486,30 +486,30 @@ msgstr "Structure ou groupe"
 msgid "Structures"
 msgstr "Structures"
 
-#: components/DashboardPage.tsx:425
+#: components/DashboardPage.tsx:426
 #: components/Sidebar.tsx:160
 #: components/reports/ReportControls.tsx:51
 msgid "Groups"
 msgstr "Groupes"
 
-#: components/DashboardPage.tsx:436
+#: components/DashboardPage.tsx:437
 msgid "Open the ETL console on this structure"
 msgstr "Ouvrir la console ETL sur cette structure"
 
-#: components/DashboardPage.tsx:437
+#: components/DashboardPage.tsx:438
 msgid "Configure"
 msgstr "Configurer"
 
 #. placeholder {0}: excluded.toLocaleString(numberLocale())
-#: components/DashboardPage.tsx:447
+#: components/DashboardPage.tsx:448
 msgid "Affiliation: all publications signed by the structure. Staff: only those with at least one member recognised in the staff list ({0} publications excluded for lack of a match)."
 msgstr "Affiliation : toutes les publications signées de la structure. Effectifs : uniquement celles d'au moins un membre reconnu dans les effectifs ({0} publications exclues faute de correspondance)."
 
-#: components/DashboardPage.tsx:448
+#: components/DashboardPage.tsx:449
 msgid "Affiliation: all publications signed by the structure. Staff: only those with at least one member recognised in the staff list."
 msgstr "Affiliation : toutes les publications signées de la structure. Effectifs : uniquement celles d'au moins un membre reconnu dans les effectifs."
 
-#: components/DashboardPage.tsx:453
+#: components/DashboardPage.tsx:454
 #: components/dashboard/report/composeReportPdf.ts:28
 #: components/reports/AddToReportDialog.tsx:77
 #: components/reports/AddToReportDialog.tsx:82
@@ -517,7 +517,7 @@ msgstr "Affiliation : toutes les publications signées de la structure. Effectif
 msgid "Affiliation"
 msgstr "Affiliation"
 
-#: components/DashboardPage.tsx:454
+#: components/DashboardPage.tsx:455
 #: components/dashboard/StaffSection.tsx:294
 #: components/dashboard/StaffSection.tsx:309
 #: components/dashboard/StaffTab.tsx:229
@@ -528,48 +528,48 @@ msgstr "Affiliation"
 msgid "Headcount"
 msgstr "Effectifs"
 
-#: components/DashboardPage.tsx:479
+#: components/DashboardPage.tsx:480
 msgid "Copy the link to this view (structure, tab, period, scope)"
 msgstr "Copier le lien de cette vue (structure, onglet, période, périmètre)"
 
-#: components/DashboardPage.tsx:483
+#: components/DashboardPage.tsx:484
 #: components/dashboard/NewsTab.tsx:827
 #: components/reports/ShareDialog.tsx:185
 msgid "Copied!"
 msgstr "Copié !"
 
-#: components/DashboardPage.tsx:483
+#: components/DashboardPage.tsx:484
 #: components/dashboard/EChartCard.tsx:339
 #: components/reports/ShareDialog.tsx:185
 msgid "Copy link"
 msgstr "Copier le lien"
 
-#: components/DashboardPage.tsx:490
+#: components/DashboardPage.tsx:491
 msgid "Create a report from this dashboard (editable, then exported as PDF)"
 msgstr "Créer un rapport à partir de ce tableau de bord (modifiable, puis exporté en PDF)"
 
-#: components/DashboardPage.tsx:494
+#: components/DashboardPage.tsx:495
 msgid "PDF report"
 msgstr "Rapport PDF"
 
-#: components/DashboardPage.tsx:501
+#: components/DashboardPage.tsx:502
 msgid "Analyses"
 msgstr "Analyses"
 
-#: components/DashboardPage.tsx:545
+#: components/DashboardPage.tsx:546
 msgid "Loading data…"
 msgstr "Chargement des données…"
 
-#: components/DashboardPage.tsx:554
+#: components/DashboardPage.tsx:555
 msgid "This structure's data has not been exported yet (<0>dashboard.json</0> missing) — rerun the ETL from the administration page."
 msgstr "Les données de cette structure n'ont pas encore été exportées (<0>dashboard.json</0> absent) — relancez l'ETL depuis l'administration."
 
-#: components/DashboardPage.tsx:558
+#: components/DashboardPage.tsx:559
 #: components/dashboard/EmbedPage.tsx:97
 msgid "Error loading data: {error}"
 msgstr "Erreur au chargement des données : {error}"
 
-#: components/DashboardPage.tsx:602
+#: components/DashboardPage.tsx:603
 msgid "Loading the directory…"
 msgstr "Chargement de l'annuaire…"
 
@@ -1013,7 +1013,7 @@ msgid "Saving…"
 msgstr "En cours…"
 
 #: components/StructureList.tsx:198
-#: components/etl/EtlConsolePage.tsx:351
+#: components/etl/EtlConsolePage.tsx:354
 msgid "Acronym"
 msgstr "Acronyme"
 
@@ -1484,7 +1484,7 @@ msgstr "Supprimer ces clés ? Les fonctions qui les utilisent s’arrêtent auss
 
 #: components/admin/ClientKeys.tsx:123
 #: components/dashboard/MarketShareSection.tsx:232
-#: components/etl/EtlConsolePage.tsx:471
+#: components/etl/EtlConsolePage.tsx:474
 #: components/reports/ShareDialog.tsx:128
 msgid "Remove"
 msgstr "Retirer"
@@ -3334,14 +3334,14 @@ msgid "Choose universities from the Leiden Ranking Open Edition reference set to
 msgstr "Choisissez des universités du référentiel Leiden Ranking Open Edition pour recalculer le percentile au sein de ce groupe plutôt que du monde entier."
 
 #: components/dashboard/BenchmarkTab.tsx:474
-#: components/dashboard/PartnerInstitutionPicker.tsx:79
+#: components/dashboard/PartnerInstitutionPicker.tsx:78
 msgid "Replaces the current selection with this predefined group"
 msgstr "Remplace la sélection actuelle par ce groupe prédéfini"
 
 #. placeholder {0}: g.keys.length
 #. placeholder {0}: g.rors.length
 #: components/dashboard/BenchmarkTab.tsx:477
-#: components/dashboard/PartnerInstitutionPicker.tsx:82
+#: components/dashboard/PartnerInstitutionPicker.tsx:81
 msgid "{0, plural, one {# university} other {# universities}}"
 msgstr "{0, plural, one {# université} other {# universités}}"
 
@@ -3355,7 +3355,7 @@ msgstr "Retirer cette université"
 
 #: components/dashboard/BenchmarkTab.tsx:528
 #: components/dashboard/NewsTab.tsx:669
-#: components/dashboard/PartnerInstitutionPicker.tsx:138
+#: components/dashboard/PartnerInstitutionPicker.tsx:137
 #: components/dashboard/PublicationsListTab.tsx:265
 #: components/researchers/FilterPanel.tsx:308
 msgid "Clear all"
@@ -4358,12 +4358,12 @@ msgid "Collaboration types"
 msgstr "Types de collaboration"
 
 #: components/dashboard/CollaborationsTab.tsx:147
-#: components/dashboard/PartnerBilanSection.tsx:412
+#: components/dashboard/PartnerBilanSection.tsx:411
 msgid "Domains of co-publications"
 msgstr "Domaines des co-publications"
 
 #: components/dashboard/CollaborationsTab.tsx:164
-#: components/dashboard/PartnerBilanSection.tsx:432
+#: components/dashboard/PartnerBilanSection.tsx:431
 msgid "Subfields of co-publications"
 msgstr "Sous-disciplines des co-publications"
 
@@ -4385,7 +4385,7 @@ msgstr "{labWord} les plus co-signataires"
 
 #: components/dashboard/CollaborationsTab.tsx:232
 #: components/dashboard/CollaborationsTab.tsx:472
-#: components/dashboard/PartnerBilanSection.tsx:423
+#: components/dashboard/PartnerBilanSection.tsx:422
 msgid "Yearly evolution"
 msgstr "Évolution annuelle"
 
@@ -4417,7 +4417,7 @@ msgid "By country"
 msgstr "Par pays"
 
 #: components/dashboard/CollaborationsTab.tsx:349
-#: components/dashboard/PartnerInstitutionPicker.tsx:39
+#: components/dashboard/PartnerInstitutionPicker.tsx:38
 #: components/dashboard/report/templates.ts:145
 #: components/dashboard/report/templates.ts:198
 msgid "Partner institutions"
@@ -4611,7 +4611,7 @@ msgstr "Regrouper hôpitaux et instituts avec leur université"
 #. placeholder {0}: fmt(focus.total)
 #: components/dashboard/CountrySection.tsx:157
 #: components/dashboard/PartnerBilanSection.tsx:273
-#: components/dashboard/PartnerBilanSection.tsx:404
+#: components/dashboard/PartnerBilanSection.tsx:403
 #: components/dashboard/PartnerBreakdownSection.tsx:183
 msgid "View the {0} publications"
 msgstr "Voir les {0} publications"
@@ -5818,7 +5818,7 @@ msgstr "Citations (déjà reçues)"
 
 #: components/dashboard/NewsTab.tsx:601
 #: components/dashboard/NewsTab.tsx:683
-#: components/researchers/AbesExportModal.tsx:229
+#: components/researchers/AbesExportModal.tsx:230
 #: components/researchers/FilterPanel.tsx:227
 #: components/researchers/LdapCandidatesPage.tsx:187
 #: components/researchers/LdapMovesPanel.tsx:170
@@ -6590,33 +6590,33 @@ msgid "Featured Nantes Université researchers"
 msgstr "Chercheurs Nantes Université à l'honneur"
 
 #. placeholder {0}: selected.length
-#: components/dashboard/PartnerBilanSection.tsx:359
+#: components/dashboard/PartnerBilanSection.tsx:358
 msgid "this group ({0} institutions)"
 msgstr "ce groupe ({0} institutions)"
 
-#: components/dashboard/PartnerBilanSection.tsx:360
+#: components/dashboard/PartnerBilanSection.tsx:359
 msgid "this institution"
 msgstr "cette institution"
 
-#: components/dashboard/PartnerBilanSection.tsx:382
+#: components/dashboard/PartnerBilanSection.tsx:381
 msgid "No joint publication with this group of institutions over the displayed period."
 msgstr "Aucune publication commune avec ce groupe d'institutions sur la période affichée."
 
-#: components/dashboard/PartnerBilanSection.tsx:383
+#: components/dashboard/PartnerBilanSection.tsx:382
 msgid "No joint publication with this institution over the displayed period."
 msgstr "Aucune publication commune avec cette institution sur la période affichée."
 
 #. placeholder {0}: bilan.total
-#: components/dashboard/PartnerBilanSection.tsx:394
+#: components/dashboard/PartnerBilanSection.tsx:393
 msgid "{0, plural, one {publication with} other {publications with}}"
 msgstr "{0, plural, one {publication avec} other {publications avec}}"
 
-#: components/dashboard/PartnerBilanSection.tsx:396
+#: components/dashboard/PartnerBilanSection.tsx:395
 #: components/dashboard/PartnerBreakdownSection.tsx:175
 msgid "over the period."
 msgstr "sur la période."
 
-#: components/dashboard/PartnerBilanSection.tsx:442
+#: components/dashboard/PartnerBilanSection.tsx:441
 msgid "Nantes Université researchers involved"
 msgstr "Chercheurs Nantes Université impliqués"
 
@@ -6689,24 +6689,24 @@ msgstr "Publications récentes"
 msgid "{0, plural, one {+ # more publication, see the full list above.} other {+ # more publications, see the full list above.}}"
 msgstr "{0, plural, one {+ # autre publication, voir la liste complète ci-dessus.} other {+ # autres publications, voir la liste complète ci-dessus.}}"
 
-#: components/dashboard/PartnerInstitutionPicker.tsx:43
+#: components/dashboard/PartnerInstitutionPicker.tsx:42
 msgid "Pick a predefined group, or search for an institution Nantes Université has co-published with to build your own group."
 msgstr "Choisissez un groupe prédéfini, ou cherchez une institution avec laquelle Nantes Université a co-publié pour composer votre propre groupe."
 
-#: components/dashboard/PartnerInstitutionPicker.tsx:44
+#: components/dashboard/PartnerInstitutionPicker.tsx:43
 msgid "Search for an institution Nantes Université has co-published with to build a group (e.g. several universities of the same consortium)."
 msgstr "Cherchez une institution avec laquelle Nantes Université a co-publié pour en faire un groupe (ex. plusieurs universités d'un même consortium)."
 
-#: components/dashboard/PartnerInstitutionPicker.tsx:45
+#: components/dashboard/PartnerInstitutionPicker.tsx:44
 msgid "Search for a partner institution…"
 msgstr "Chercher une institution partenaire…"
 
 #. placeholder {0}: c.count
-#: components/dashboard/PartnerInstitutionPicker.tsx:113
+#: components/dashboard/PartnerInstitutionPicker.tsx:112
 msgid "{0, plural, one {# pub} other {# pubs}}"
 msgstr "{0, plural, one {# publi} other {# publis}}"
 
-#: components/dashboard/PartnerInstitutionPicker.tsx:126
+#: components/dashboard/PartnerInstitutionPicker.tsx:125
 msgid "Remove this institution"
 msgstr "Retirer cette institution"
 
@@ -6905,7 +6905,7 @@ msgid "None"
 msgstr "Aucune"
 
 #: components/dashboard/ResearchersTab.tsx:208
-#: components/researchers/AbesExportModal.tsx:228
+#: components/researchers/AbesExportModal.tsx:229
 #: components/researchers/FilterPanel.tsx:266
 #: components/researchers/PeopleFileImport.tsx:14
 #: components/researchers/ResearcherTable.tsx:88
@@ -10493,245 +10493,245 @@ msgstr "Conformité à la charte de signature"
 msgid "of the {0} analysable publications"
 msgstr "des {0} publications analysables"
 
-#: components/etl/EtlConsolePage.tsx:187
+#: components/etl/EtlConsolePage.tsx:190
 msgid "ETL API unreachable"
 msgstr "API ETL injoignable"
 
-#: components/etl/EtlConsolePage.tsx:218
+#: components/etl/EtlConsolePage.tsx:221
 msgid "Structure could not be read"
 msgstr "Structure illisible"
 
 #. placeholder {0}: d.config.acronym
 #. placeholder {1}: d.slug
-#: components/etl/EtlConsolePage.tsx:252
+#: components/etl/EtlConsolePage.tsx:255
 msgid "Structure “{0}” created (data/{1}/config.yaml). Run the regeneration to produce its data."
 msgstr "Structure « {0} » créée (data/{1}/config.yaml). Lancez la régénération pour produire ses données."
 
-#: components/etl/EtlConsolePage.tsx:253
+#: components/etl/EtlConsolePage.tsx:256
 msgid "Configuration saved. Hidden tabs and identity are picked up by the dashboard without regeneration."
 msgstr "Configuration enregistrée. Onglets masqués et identité pris en compte par le tableau de bord sans régénération."
 
-#: components/etl/EtlConsolePage.tsx:256
+#: components/etl/EtlConsolePage.tsx:259
 #: components/groups/AuthorResolveModal.tsx:64
 msgid "Save error"
 msgstr "Erreur d'enregistrement"
 
-#: components/etl/EtlConsolePage.tsx:277
+#: components/etl/EtlConsolePage.tsx:280
 #: components/groups/GroupDashboardSection.tsx:106
 msgid "Error at launch"
 msgstr "Erreur au lancement"
 
-#: components/etl/EtlConsolePage.tsx:308
+#: components/etl/EtlConsolePage.tsx:311
 msgid "Structure to configure"
 msgstr "Structure à configurer"
 
-#: components/etl/EtlConsolePage.tsx:310
+#: components/etl/EtlConsolePage.tsx:313
 msgid "➕ New structure"
 msgstr "➕ Nouvelle structure"
 
 #. placeholder {0}: fmtDate(files.dashboard.updatedAt)
-#: components/etl/EtlConsolePage.tsx:320
+#: components/etl/EtlConsolePage.tsx:323
 msgid "Dashboard as of {0}"
 msgstr "Tableau de bord du {0}"
 
-#: components/etl/EtlConsolePage.tsx:321
+#: components/etl/EtlConsolePage.tsx:324
 msgid "No dashboard generated yet"
 msgstr "Aucun tableau de bord généré"
 
-#: components/etl/EtlConsolePage.tsx:326
+#: components/etl/EtlConsolePage.tsx:329
 #: components/groups/GroupDashboardSection.tsx:181
 msgid "View the dashboard"
 msgstr "Voir le tableau de bord"
 
-#: components/etl/EtlConsolePage.tsx:336
+#: components/etl/EtlConsolePage.tsx:339
 msgid "An ETL is already running for “{otherJob}” — one at a time; the regeneration will have to wait for it to finish."
 msgstr "Un ETL est déjà en cours pour « {otherJob} » — un seul à la fois, la régénération attendra sa fin."
 
-#: components/etl/EtlConsolePage.tsx:343
+#: components/etl/EtlConsolePage.tsx:346
 msgid "1. Structure identity"
 msgstr "1. Identité de la structure"
 
-#: components/etl/EtlConsolePage.tsx:346
-#: components/etl/EtlConsolePage.tsx:470
+#: components/etl/EtlConsolePage.tsx:349
+#: components/etl/EtlConsolePage.tsx:473
 msgid "Full name"
 msgstr "Nom complet"
 
-#: components/etl/EtlConsolePage.tsx:348
+#: components/etl/EtlConsolePage.tsx:351
 msgid "Laboratoire de Psychologie des Pays de la Loire"
 msgstr "Laboratoire de Psychologie des Pays de la Loire"
 
-#: components/etl/EtlConsolePage.tsx:356
+#: components/etl/EtlConsolePage.tsx:359
 msgid "OpenAlex institution ID(s) — several IDs separated by “|” for a cluster"
 msgstr "ID(s) institution OpenAlex — plusieurs IDs séparés par « | » pour un pôle"
 
-#: components/etl/EtlConsolePage.tsx:362
+#: components/etl/EtlConsolePage.tsx:365
 msgid "Start year"
 msgstr "Année de début"
 
-#: components/etl/EtlConsolePage.tsx:367
+#: components/etl/EtlConsolePage.tsx:370
 msgid "End year"
 msgstr "Année de fin"
 
-#: components/etl/EtlConsolePage.tsx:373
+#: components/etl/EtlConsolePage.tsx:376
 msgid "Research FTE (0 = ratios hidden)"
 msgstr "ETP recherche (0 = ratios masqués)"
 
-#: components/etl/EtlConsolePage.tsx:378
+#: components/etl/EtlConsolePage.tsx:381
 msgid "Contact email (OpenAlex polite pool)"
 msgstr "Email de contact (polite pool OpenAlex)"
 
-#: components/etl/EtlConsolePage.tsx:382
+#: components/etl/EtlConsolePage.tsx:385
 msgid "Term for internal groupings"
 msgstr "Terme pour les regroupements internes"
 
-#: components/etl/EtlConsolePage.tsx:392
+#: components/etl/EtlConsolePage.tsx:395
 msgid "2. Data sources"
 msgstr "2. Sources de données"
 
-#: components/etl/EtlConsolePage.tsx:394
+#: components/etl/EtlConsolePage.tsx:397
 msgid "BSO dump URL (downloaded automatically at generation)"
 msgstr "URL du dump BSO (téléchargé automatiquement à la génération)"
 
-#: components/etl/EtlConsolePage.tsx:399
+#: components/etl/EtlConsolePage.tsx:402
 msgid "BSO affiliation markers (one per line: acronym, name, RNSR/UAI number…)"
 msgstr "Marqueurs d'affiliation BSO (un par ligne : acronyme, nom, n° RNSR/UAI…)"
 
-#: components/etl/EtlConsolePage.tsx:405
+#: components/etl/EtlConsolePage.tsx:408
 #: components/structures/IdentifiersTab.tsx:155
 msgid "HAL collection"
 msgstr "Collection HAL"
 
-#: components/etl/EtlConsolePage.tsx:410
+#: components/etl/EtlConsolePage.tsx:413
 msgid "HAL from year (0 = whole period)"
 msgstr "HAL à partir de (0 = toute la période)"
 
-#: components/etl/EtlConsolePage.tsx:415
+#: components/etl/EtlConsolePage.tsx:418
 msgid "CRISalid structure uid (graph)"
 msgstr "uid structure CRISalid (graphe)"
 
-#: components/etl/EtlConsolePage.tsx:421
+#: components/etl/EtlConsolePage.tsx:424
 msgid "Staff (Directory, validated researchers), Scimago quartiles and journal access (Nantilus + ISTEX) are handled automatically at each generation."
 msgstr "Effectifs (Annuaire, chercheurs validés), quartiles Scimago et accès aux revues (Nantilus + ISTEX) sont pris en charge automatiquement à chaque génération."
 
-#: components/etl/EtlConsolePage.tsx:423
+#: components/etl/EtlConsolePage.tsx:426
 msgid "Nantilus HLM export missing: the “journal access” step will be skipped."
 msgstr "Export HLM Nantilus absent : l'étape « accès aux revues » sera sautée."
 
-#: components/etl/EtlConsolePage.tsx:430
+#: components/etl/EtlConsolePage.tsx:433
 msgid "3. Directory"
 msgstr "3. Annuaire"
 
-#: components/etl/EtlConsolePage.tsx:432
+#: components/etl/EtlConsolePage.tsx:435
 msgid "Acronym in the Directory (LABO field)"
 msgstr "Acronyme dans l'Annuaire (champ LABO)"
 
-#: components/etl/EtlConsolePage.tsx:439
+#: components/etl/EtlConsolePage.tsx:442
 msgid "Teams read from the Directory (structures, read-only)"
 msgstr "Équipes lues depuis l'Annuaire (structures, lecture seule)"
 
-#: components/etl/EtlConsolePage.tsx:444
+#: components/etl/EtlConsolePage.tsx:447
 msgid "No team found in the Directory for this structure (auto-discovered from the staff list)."
 msgstr "Aucune équipe trouvée dans l'Annuaire pour cette structure (auto-découverte depuis les effectifs)."
 
-#: components/etl/EtlConsolePage.tsx:461
+#: components/etl/EtlConsolePage.tsx:464
 msgid "4. Sub-structures and display"
 msgstr "4. Sous-structures et affichage"
 
-#: components/etl/EtlConsolePage.tsx:464
+#: components/etl/EtlConsolePage.tsx:467
 msgid "Composite institution: one row per laboratory (OpenAlex ID starting with I) for the per-lab breakdown."
 msgstr "Institution composite : une ligne par laboratoire (ID OpenAlex commençant par I) pour le découpage par labo."
 
-#: components/etl/EtlConsolePage.tsx:479
+#: components/etl/EtlConsolePage.tsx:482
 msgid "Add a sub-structure"
 msgstr "Ajouter une sous-structure"
 
-#: components/etl/EtlConsolePage.tsx:484
+#: components/etl/EtlConsolePage.tsx:487
 msgid "Tabs hidden in the dashboard (applied without regeneration)"
 msgstr "Onglets masqués dans le tableau de bord (pris en compte sans régénération)"
 
-#: components/etl/EtlConsolePage.tsx:497
+#: components/etl/EtlConsolePage.tsx:500
 msgid "Restrict the corpus to publications with at least one author from the staff list"
 msgstr "Restreindre le corpus aux publications avec au moins un auteur des effectifs"
 
-#: components/etl/EtlConsolePage.tsx:500
+#: components/etl/EtlConsolePage.tsx:503
 msgid "Signature charter template (empty = built-in template for the acronym)"
 msgstr "Modèle de signature de la charte (vide = modèle intégré pour l'acronyme)"
 
-#: components/etl/EtlConsolePage.tsx:502
+#: components/etl/EtlConsolePage.tsx:505
 msgid "Nantes Université, …, ACRONYM, UMR XXXX, F-44000 Nantes, France"
 msgstr "Nantes Université, …, ACRONYME, UMR XXXX, F-44000 Nantes, France"
 
-#: components/etl/EtlConsolePage.tsx:511
+#: components/etl/EtlConsolePage.tsx:514
 msgid "Create the structure"
 msgstr "Créer la structure"
 
-#: components/etl/EtlConsolePage.tsx:511
+#: components/etl/EtlConsolePage.tsx:514
 msgid "Save the configuration"
 msgstr "Enregistrer la configuration"
 
-#: components/etl/EtlConsolePage.tsx:515
+#: components/etl/EtlConsolePage.tsx:518
 msgid "Save and regenerate the data"
 msgstr "Enregistrer et régénérer les données"
 
-#: components/etl/EtlConsolePage.tsx:519
+#: components/etl/EtlConsolePage.tsx:522
 msgid "Re-download the BSO dump"
 msgstr "Retélécharger le dump BSO"
 
-#: components/etl/EtlConsolePage.tsx:522
+#: components/etl/EtlConsolePage.tsx:525
 msgid "Unsaved changes"
 msgstr "Modifications non enregistrées"
 
-#: components/etl/EtlConsolePage.tsx:538
+#: components/etl/EtlConsolePage.tsx:541
 msgid "Log of the last generation"
 msgstr "Journal de la dernière génération"
 
 #. placeholder {0}: fmtDate(status?.startedAt)
-#: components/etl/EtlConsolePage.tsx:540
+#: components/etl/EtlConsolePage.tsx:543
 msgid "Running since {0}"
 msgstr "En cours depuis {0}"
 
 #. placeholder {0}: fmtDate(status?.endedAt)
-#: components/etl/EtlConsolePage.tsx:541
+#: components/etl/EtlConsolePage.tsx:544
 msgid "Finished on {0}"
 msgstr "Terminée le {0}"
 
 #. placeholder {0}: fmtDate(status?.endedAt)
-#: components/etl/EtlConsolePage.tsx:542
+#: components/etl/EtlConsolePage.tsx:545
 msgid "Failed on {0}"
 msgstr "Échec le {0}"
 
-#: components/etl/EtlConsolePage.tsx:543
+#: components/etl/EtlConsolePage.tsx:546
 msgid "Never run from this console"
 msgstr "Jamais lancée depuis cette console"
 
 #. placeholder {0}: status?.warnings?.length
-#: components/etl/EtlConsolePage.tsx:549
+#: components/etl/EtlConsolePage.tsx:552
 msgid "{0} warning(s) — see the log."
 msgstr "{0} avertissement(s) — voir le journal."
 
-#: components/etl/EtlConsolePage.tsx:553
+#: components/etl/EtlConsolePage.tsx:556
 msgid "— no log —"
 msgstr "— aucun journal —"
 
-#: components/etl/EtlConsolePage.tsx:557
+#: components/etl/EtlConsolePage.tsx:560
 msgid "Structure files"
 msgstr "Fichiers de la structure"
 
-#: components/etl/EtlConsolePage.tsx:560
-#: components/etl/EtlConsolePage.tsx:562
+#: components/etl/EtlConsolePage.tsx:563
 #: components/etl/EtlConsolePage.tsx:565
 #: components/etl/EtlConsolePage.tsx:568
-#: components/etl/EtlConsolePage.tsx:570
+#: components/etl/EtlConsolePage.tsx:571
+#: components/etl/EtlConsolePage.tsx:573
 msgid "missing"
 msgstr "absent"
 
 #. placeholder {0}: files.effectifs.rows ?? 0
 #. placeholder {1}: fmtDate(files.effectifs.updatedAt)
-#: components/etl/EtlConsolePage.tsx:565
+#: components/etl/EtlConsolePage.tsx:568
 msgid "{0} members — {1}"
 msgstr "{0} membres — {1}"
 
-#: components/etl/EtlConsolePage.tsx:567
+#: components/etl/EtlConsolePage.tsx:570
 msgid "BSO dump"
 msgstr "dump BSO"
 
@@ -11543,110 +11543,110 @@ msgid "Offered to everyone in « New report », on the structure and period they
 msgstr "Proposé à tous dans « Nouveau rapport », sur la structure et la période de leur choix."
 
 #. placeholder {0}: apiErrorText(e)
-#: components/researchers/AbesExportModal.tsx:141
+#: components/researchers/AbesExportModal.tsx:142
 msgid "Records marked, but the ABES tasks could not be closed: {0}"
 msgstr "Fiches marquées, mais les tâches ABES n’ont pas pu être clôturées : {0}"
 
-#: components/researchers/AbesExportModal.tsx:160
+#: components/researchers/AbesExportModal.tsx:161
 msgid "ABES export — IdRef enrichment"
 msgstr "Export ABES — enrichissement IdRef"
 
 #. placeholder {0}: researchers.length
-#: components/researchers/AbesExportModal.tsx:162
+#: components/researchers/AbesExportModal.tsx:163
 msgid "Identifiers (035), affiliations (510) and notes (340) known to Druid but missing from IdRef records. Scope = the filtered list ({0} records)."
 msgstr "Identifiants (035), affiliations (510) et notes (340) que Druid connaît et qui manquent dans les notices IdRef. Périmètre = la liste filtrée ({0} fiches)."
 
-#: components/researchers/AbesExportModal.tsx:177
+#: components/researchers/AbesExportModal.tsx:178
 msgid "Validated records only"
 msgstr "Fiches validées seulement"
 
-#: components/researchers/AbesExportModal.tsx:178
+#: components/researchers/AbesExportModal.tsx:179
 msgid "Exclude PhD students and adjuncts"
 msgstr "Exclure doctorants et vacataires"
 
-#: components/researchers/AbesExportModal.tsx:179
+#: components/researchers/AbesExportModal.tsx:180
 msgid "Propose 340 notes"
 msgstr "Proposer des notes 340"
 
-#: components/researchers/AbesExportModal.tsx:180
+#: components/researchers/AbesExportModal.tsx:181
 msgid "“No record” sheet (people without IdRef)"
 msgstr "Feuille « sans notice » (fiches sans IdRef)"
 
-#: components/researchers/AbesExportModal.tsx:181
+#: components/researchers/AbesExportModal.tsx:182
 msgid "Include rows already sent"
 msgstr "Inclure les lignes déjà envoyées"
 
-#: components/researchers/AbesExportModal.tsx:183
+#: components/researchers/AbesExportModal.tsx:184
 msgid "Employer Nantes Université, status INTERNE, validated records"
 msgstr "Employeur Nantes Université, statut INTERNE, fiches validées"
 
-#: components/researchers/AbesExportModal.tsx:184
+#: components/researchers/AbesExportModal.tsx:185
 msgid "Preset “Nantes U validated”"
 msgstr "Préréglage « Nantes U validés »"
 
-#: components/researchers/AbesExportModal.tsx:191
+#: components/researchers/AbesExportModal.tsx:192
 msgid "Loading structures, institutions and the IdRef cache…"
 msgstr "Lecture des structures, des établissements et du cache IdRef…"
 
-#: components/researchers/AbesExportModal.tsx:196
+#: components/researchers/AbesExportModal.tsx:197
 msgid "records in scope"
 msgstr "fiches dans le périmètre"
 
-#: components/researchers/AbesExportModal.tsx:197
+#: components/researchers/AbesExportModal.tsx:198
 msgid "with IdRef"
 msgstr "avec IdRef"
 
-#: components/researchers/AbesExportModal.tsx:198
+#: components/researchers/AbesExportModal.tsx:199
 msgid "rows to send"
 msgstr "lignes à envoyer"
 
-#: components/researchers/AbesExportModal.tsx:199
+#: components/researchers/AbesExportModal.tsx:200
 #: components/researchers/UnifiedAlignPage.tsx:702
 msgid "conflicts"
 msgstr "conflits"
 
-#: components/researchers/AbesExportModal.tsx:200
+#: components/researchers/AbesExportModal.tsx:201
 msgid "record not re-read"
 msgstr "notice non relue"
 
-#: components/researchers/AbesExportModal.tsx:201
+#: components/researchers/AbesExportModal.tsx:202
 msgid "already sent"
 msgstr "déjà envoyées"
 
-#: components/researchers/AbesExportModal.tsx:202
+#: components/researchers/AbesExportModal.tsx:203
 msgid "structures to create"
 msgstr "structures à créer"
 
 #. placeholder {0}: diff.stats.sansCache
-#: components/researchers/AbesExportModal.tsx:207
+#: components/researchers/AbesExportModal.tsx:208
 msgid "{0} records have an IdRef but their notice has not been re-read: run “Align IdRef → Verify existing” then reopen this export."
 msgstr "{0} fiches ont un IdRef mais leur notice n'a pas été relue : lancez « Aligner IdRef → Vérifier les existants » puis rouvrez cet export."
 
-#: components/researchers/AbesExportModal.tsx:223
+#: components/researchers/AbesExportModal.tsx:224
 #: components/researchers/UnifiedAlignPage.tsx:730
 msgid "Person"
 msgstr "Personne"
 
-#: components/researchers/AbesExportModal.tsx:231
+#: components/researchers/AbesExportModal.tsx:232
 #: lib/tasks.ts:118
 msgid "Comment"
 msgstr "Commentaire"
 
-#: components/researchers/AbesExportModal.tsx:249
+#: components/researchers/AbesExportModal.tsx:250
 msgid "No row to send with these options."
 msgstr "Aucune ligne à envoyer avec ces options."
 
 #. placeholder {0}: preview.length
 #. placeholder {1}: diff.enrichissements.length
-#: components/researchers/AbesExportModal.tsx:255
+#: components/researchers/AbesExportModal.tsx:256
 msgid "Preview of the first {0} rows out of {1}."
 msgstr "Aperçu des {0} premières lignes sur {1}."
 
-#: components/researchers/AbesExportModal.tsx:267
+#: components/researchers/AbesExportModal.tsx:268
 msgid "{marked} records marked as sent on {extractionDate}."
 msgstr "{marked} fiches marquées comme envoyées le {extractionDate}."
 
-#: components/researchers/AbesExportModal.tsx:268
+#: components/researchers/AbesExportModal.tsx:269
 msgid "{tasksClosed} « ABES batch » task(s) closed."
 msgstr "{tasksClosed} tâche(s) « lot ABES » clôturée(s)."
 
@@ -11658,11 +11658,11 @@ msgstr "Classeur : feuilles enrichissements, conflits, sans_notice, structures."
 msgid "Format and action vocabulary"
 msgstr "Format et vocabulaire des actions"
 
-#: components/researchers/AbesExportModal.tsx:274
+#: components/researchers/AbesExportModal.tsx:280
 msgid "XLSX workbook"
 msgstr "Classeur XLSX"
 
-#: components/researchers/AbesExportModal.tsx:277
+#: components/researchers/AbesExportModal.tsx:283
 msgid "Mark as sent"
 msgstr "Marquer comme envoyé"
 
@@ -14185,8 +14185,8 @@ msgid "This file is not JSON."
 msgstr "Ce fichier n’est pas un fichier JSON."
 
 #: components/researchers/SiteImportReview.tsx:125
-msgid "File produced from the lab's website by the « sync-annuaire-grist » skill of druid-biblio (export mode). Nothing is written before you apply."
-msgstr "Fichier produit à partir du site du labo par le skill « sync-annuaire-grist » de druid-biblio (mode export). Rien n’est écrit avant que vous appliquiez."
+msgid "File produced from the lab's website by the « sync-annuaire-site » skill of druid-biblio (export mode). Nothing is written before you apply."
+msgstr "Fichier produit à partir du site du labo par le skill « sync-annuaire-site » de druid-biblio (mode export). Rien n’est écrit avant que vous appliquiez."
 
 #: components/researchers/SiteImportReview.tsx:128
 msgid "Choose the file (.json)"

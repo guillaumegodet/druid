@@ -157,7 +157,7 @@ export const DirectoryApi = {
   // Employing institutions (Administration › Institutions): institution right.
   createInstitution: async (input: InstitutionInput): Promise<number> => (await send<{ id: number }>('POST', 'institutions', input)).id,
   updateInstitution: (recordId: number, input: InstitutionInput): Promise<unknown> => send('PUT', `institutions/${recordId}`, input),
-  // Lab website directory import (lot 8 d): file exported by druid-biblio's sync-annuaire-grist skill.
+  // Lab website directory import (lot 8 d): file exported by druid-biblio's sync-annuaire-site skill.
   siteImportPreview: (document: unknown): Promise<SiteImportPlan> => send('POST', 'site-imports/preview', { document }),
   siteImportApply: (document: unknown, selection: SiteImportSelection): Promise<SiteImportResult> =>
     send('POST', 'site-imports/apply', { document, selection }),
