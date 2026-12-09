@@ -144,7 +144,12 @@ les lignes brutes.
 ## Ce qui reste de Grist
 
 Druid stockait à l'origine son annuaire dans un document Grist. Toutes les instances sont aujourd'hui sur
-PostgreSQL, mais le code Grist n'est pas encore retiré : `lib/gristService.ts`, `lib/directory/repository.ts`,
-`lib/directory/commands.ts` et les autres modules de `lib/directory/` qui ont un jumeau dans `lib/directory/pg/`. Le
-retrait est en cours. **Une évolution ne touche que le chemin PostgreSQL** (`lib/directory/pg/`) ; les noms comme
-`gristRowId`, qui désigne l'identifiant numérique d'une fiche, restent pour l'instant.
+PostgreSQL, et le stockage Grist a été retiré du code. En restent :
+
+- la **forme** des données : l'API, le journal des fusions et les modules partagés parlent encore en champs nommés
+  comme les anciennes colonnes (`Nom`, `LABO`, `uid_dyna`…) et en tables comme l'ancien document (`Annuaire`,
+  `Taches`…), que `lib/directory/pg/recordFields.ts` et `lib/directory/pg/tableClient.ts` traduisent ; des noms comme
+  `gristRowId`, l'identifiant numérique d'une fiche ;
+- une **copie nocturne** de la base vers le document Grist, en lecture, pour les gestionnaires qui s'en servent
+  encore (`lib/directory/pg/gristCopy.ts`) ;
+- `lib/gristService.ts`, qui est le client de l'API de l'annuaire côté navigateur, sous son ancien nom.
