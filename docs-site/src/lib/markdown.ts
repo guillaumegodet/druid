@@ -24,6 +24,9 @@ const ORDER = [
 	'exploitation/base-de-donnees',
 	'exploitation/incidents',
 	'reference/schema',
+	'reference/variables',
+	'reference/routes',
+	'reference/scripts',
 ];
 export const inReadingOrder = (entries: CollectionEntry<'docs'>[]) =>
 	[...entries].sort((a, b) => {

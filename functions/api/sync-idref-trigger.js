@@ -1,5 +1,5 @@
 // IdRef run of a tenant (the Qualinka engine, `mode=align` of the unified page): queues a `people.align` job of source
-// idref — druid-internal docs/plan-druid-saas.md, lot 3 a. Same query string as server.cjs.
+// idref. Same query string as server.cjs.
 import { peopleAlignParamsOfQuery } from '../../lib/saas/jobs.ts';
 import { startJob } from '../_lib/jobs.js';
 

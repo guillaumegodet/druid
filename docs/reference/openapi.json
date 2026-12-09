@@ -1,0 +1,5261 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Druid — directory API",
+    "version": "v1",
+    "description": "Domain API of Druid, served at /api/v1 by both targets: the Express server (Docker) and the Pages Functions (Cloudflare).\n\nGenerated from lib/directory/api.ts by scripts/docs/reference.ts: the comment of each route and the zod schema of its body.\n\nAnswers are JSON; every answer carries Cache-Control: no-store. The scope of the user (labs, or the whole institution) is applied to every read and write."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "security": [
+    {
+      "session": []
+    }
+  ],
+  "paths": {
+    "/api/v1/abes-exports": {
+      "get": {
+        "operationId": "getAbesexports",
+        "tags": [
+          "abes-exports"
+        ],
+        "summary": "Records of the user's labs already sent to the ABES, with the hash of what was sent.",
+        "description": "Records of the user's labs already sent to the ABES, with the hash of what was sent.\n\nSource: lib/directory/api.ts:203.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "postAbesexports",
+        "tags": [
+          "abes-exports"
+        ],
+        "summary": "Marks records as sent to the ABES on a date ({ entries: [{ recordId, hash }], date }) → { updated }.",
+        "description": "Marks records as sent to the ABES on a date ({ entries: [{ recordId, hash }], date }) → { updated }.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:363.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AbesBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alignments/apply": {
+      "post": {
+        "operationId": "postAlignmentsApply",
+        "tags": [
+          "alignments"
+        ],
+        "summary": "Unified alignment page: applies the selected candidates and decisions (institution right).",
+        "description": "Unified alignment page: applies the selected candidates and decisions (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:504.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlignApplyBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alignments/redirection": {
+      "post": {
+        "operationId": "postAlignmentsRedirection",
+        "tags": [
+          "alignments"
+        ],
+        "summary": "Replaces the IdRef of a record by the record its old one redirects to (institution right).",
+        "description": "Replaces the IdRef of a record by the record its old one redirects to (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:511.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlignRedirectionBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alignments/reject": {
+      "post": {
+        "operationId": "postAlignmentsReject",
+        "tags": [
+          "alignments"
+        ],
+        "summary": "Rejects a candidate of a source, or marks it as a mixed identity: never proposed again (institution right).",
+        "description": "Rejects a candidate of a source, or marks it as a mixed identity: never proposed again (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:518.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlignRejectBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alignments/unified": {
+      "get": {
+        "operationId": "getAlignmentsUnified",
+        "tags": [
+          "alignments"
+        ],
+        "summary": "Unified alignment page: records with something to decide, by source (`?mode=search|verify&sources=idref,orcid,…`; institution right).",
+        "description": "Unified alignment page: records with something to decide, by source (`?mode=search|verify&sources=idref,orcid,…`; institution right).\n\nSource: lib/directory/api.ts:252.",
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sources",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/axis-reviews/{slug}": {
+      "delete": {
+        "operationId": "deleteAxisreviewsSlug",
+        "tags": [
+          "axis-reviews"
+        ],
+        "summary": "Removes the decision on a publication (`?workKey=`) (structure of the user).",
+        "description": "Removes the decision on a publication (`?workKey=`) (structure of the user).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:548.",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "workKey",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Outside the rights of the user, or writes refused by the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "getAxisreviewsSlug",
+        "tags": [
+          "axis-reviews"
+        ],
+        "summary": "Decisions of the users on the axes of the publications of a structure ({ items }).",
+        "description": "Decisions of the users on the axes of the publications of a structure ({ items }). Classification of publications, no personal data: reads open to every authenticated user (a report shared with a lab right shows the same axes as the Axes tab); writes within the structure's own right.\n\nSource: lib/directory/api.ts:223.",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "putAxisreviewsSlug",
+        "tags": [
+          "axis-reviews"
+        ],
+        "summary": "Records the decision of the user on the axes of a publication → { item } (structure of the user).",
+        "description": "Records the decision of the user on the axes of a publication → { item } (structure of the user).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:537.",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AxisReviewBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Outside the rights of the user, or writes refused by the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/duplicates": {
+      "get": {
+        "operationId": "getDuplicates",
+        "tags": [
+          "duplicates"
+        ],
+        "summary": "Duplicate groups among the records of the user's labs (DuplicatesDiff).",
+        "description": "Duplicate groups among the records of the user's labs (DuplicatesDiff).\n\nSource: lib/directory/api.ts:261.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/duplicates/qualification": {
+      "post": {
+        "operationId": "postDuplicatesQualification",
+        "tags": [
+          "duplicates"
+        ],
+        "summary": "Qualifies a duplicate group: concomitant, successive or to review (with the principal row and an end date).",
+        "description": "Qualifies a duplicate group: concomitant, successive or to review (with the principal row and an end date).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:435.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QualifyBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/duplicates/unqualification": {
+      "post": {
+        "operationId": "postDuplicatesUnqualification",
+        "tags": [
+          "duplicates"
+        ],
+        "summary": "Removes the qualification of a duplicate group.",
+        "description": "Removes the qualification of a duplicate group.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:441.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnqualifyBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/institutions": {
+      "get": {
+        "operationId": "getInstitutions",
+        "tags": [
+          "institutions"
+        ],
+        "summary": "Every institution (employers and supervising bodies) ({ items, updatedAt }).",
+        "description": "Every institution (employers and supervising bodies) ({ items, updatedAt }).\n\nAlso open to a service token (machine client).\nSource: lib/directory/api.ts:201.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "serviceToken": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postInstitutions",
+        "tags": [
+          "institutions"
+        ],
+        "summary": "Creates an institution → 201 { id } (institution right).",
+        "description": "Creates an institution → 201 { id } (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:421.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstitutionBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/institutions/{recordId}": {
+      "put": {
+        "operationId": "putInstitutionsRecordId",
+        "tags": [
+          "institutions"
+        ],
+        "summary": "Updates an institution (institution right).",
+        "description": "Updates an institution (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:427.",
+        "parameters": [
+          {
+            "name": "recordId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstitutionBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ldap/candidates": {
+      "get": {
+        "operationId": "getLdapCandidates",
+        "tags": [
+          "ldap"
+        ],
+        "summary": "LDAP review: records without uid that an LDAP account could match (institution right; LDAP instances only).",
+        "description": "LDAP review: records without uid that an LDAP account could match (institution right; LDAP instances only).\n\nRequires the institution right.\nSource: lib/directory/api.ts:242.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Outside the rights of the user, or writes refused by the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "postLdapCandidates",
+        "tags": [
+          "ldap"
+        ],
+        "summary": "LDAP review: gives their LDAP uid to records without one (institution right).",
+        "description": "LDAP review: gives their LDAP uid to records without one (institution right).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:488.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LdapCandidatesBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Outside the rights of the user, or writes refused by the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ldap/departures": {
+      "post": {
+        "operationId": "postLdapDepartures",
+        "tags": [
+          "ldap"
+        ],
+        "summary": "LDAP review: records the departure of a person whose LDAP account closed (institution right).",
+        "description": "LDAP review: records the departure of a person whose LDAP account closed (institution right).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:480.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LdapDepartureBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Outside the rights of the user, or writes refused by the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ldap/diff": {
+      "get": {
+        "operationId": "getLdapDiff",
+        "tags": [
+          "ldap"
+        ],
+        "summary": "LDAP review: differences between the LDAP cache and the directory (institution right; LDAP instances only).",
+        "description": "LDAP review: differences between the LDAP cache and the directory (institution right; LDAP instances only).\n\nRequires the institution right.\nSource: lib/directory/api.ts:237.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Outside the rights of the user, or writes refused by the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ldap/structures": {
+      "get": {
+        "operationId": "getLdapStructures",
+        "tags": [
+          "ldap"
+        ],
+        "summary": "LDAP review: structures of the LDAP missing or different in the directory (institution right; LDAP instances only).",
+        "description": "LDAP review: structures of the LDAP missing or different in the directory (institution right; LDAP instances only).\n\nRequires the institution right.\nSource: lib/directory/api.ts:247.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Outside the rights of the user, or writes refused by the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "postLdapStructures",
+        "tags": [
+          "ldap"
+        ],
+        "summary": "LDAP review: updates or creates the selected structures (institution right).",
+        "description": "LDAP review: updates or creates the selected structures (institution right).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:496.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LdapStructuresBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Outside the rights of the user, or writes refused by the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ldap/updates": {
+      "post": {
+        "operationId": "postLdapUpdates",
+        "tags": [
+          "ldap"
+        ],
+        "summary": "LDAP review: applies the selected differences ({ ids }) (institution right).",
+        "description": "LDAP review: applies the selected differences ({ ids }) (institution right).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:472.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LdapIdsBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Outside the rights of the user, or writes refused by the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/merges": {
+      "get": {
+        "operationId": "getMerges",
+        "tags": [
+          "merges"
+        ],
+        "summary": "Merge history of the Merges tab (« À traiter », admins): institution tool, never for a lab right.",
+        "description": "Merge history of the Merges tab (« À traiter », admins): institution tool, never for a lab right.\n\nRequires the institution right.\nSource: lib/directory/api.ts:206.",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Outside the rights of the user, or writes refused by the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "postMerges",
+        "tags": [
+          "merges"
+        ],
+        "summary": "Merges two records: keeps one, drops the other, logs both → 201 { logId }.",
+        "description": "Merges two records: keeps one, drops the other, logs both → 201 { logId }.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:453.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MergeBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/merges/{logId}/restore": {
+      "post": {
+        "operationId": "postMergesLogIdRestore",
+        "tags": [
+          "merges"
+        ],
+        "summary": "Undoes a merge or a deletion of the merge log → { restoredRowId }.",
+        "description": "Undoes a merge or a deletion of the merge log → { restoredRowId }.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:466.",
+        "parameters": [
+          {
+            "name": "logId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/newsletter": {
+      "get": {
+        "operationId": "getNewsletter",
+        "tags": [
+          "newsletter"
+        ],
+        "summary": "News items of a structure of the user (`?slug=<slug>`).",
+        "description": "News items of a structure of the user (`?slug=<slug>`).\n\nSource: lib/directory/api.ts:213.",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Outside the rights of the user, or writes refused by the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/newsletter/{id}": {
+      "patch": {
+        "operationId": "patchNewsletterId",
+        "tags": [
+          "newsletter"
+        ],
+        "summary": "Edits a news item of one of the user's structures ({ fields }).",
+        "description": "Edits a news item of one of the user's structures ({ fields }).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:525.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewsletterPatchBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Outside the rights of the user, or writes refused by the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/people": {
+      "get": {
+        "operationId": "getPeople",
+        "tags": [
+          "people"
+        ],
+        "summary": "Researchers of the user's labs ({ items, updatedAt }); `?lab=<acronym>` narrows to one of them (403 outside the scope).",
+        "description": "Researchers of the user's labs ({ items, updatedAt }); `?lab=<acronym>` narrows to one of them (403 outside the scope).\n\nAlso open to a service token (machine client).\nSource: lib/directory/api.ts:171.",
+        "parameters": [
+          {
+            "name": "lab",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Outside the rights of the user, or writes refused by the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "serviceToken": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postPeople",
+        "tags": [
+          "people"
+        ],
+        "summary": "Creates a record (Researcher) → 201 { recordId }; the scope is checked by the command.",
+        "description": "Creates a record (Researcher) → 201 { recordId }; the scope is checked by the command.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:312.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResearcherBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/people-imports/apply": {
+      "post": {
+        "operationId": "postPeopleimportsApply",
+        "tags": [
+          "people-imports"
+        ],
+        "summary": "Applies the rows of the spreadsheet the user kept → PeopleImportResult (institution right).",
+        "description": "Applies the rows of the spreadsheet the user kept → PeopleImportResult (institution right).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:596.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PeopleImportApplyBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Outside the rights of the user, or writes refused by the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/people-imports/preview": {
+      "post": {
+        "operationId": "postPeopleimportsPreview",
+        "tags": [
+          "people-imports"
+        ],
+        "summary": "Import of a spreadsheet of researchers, preview: the plan of the changes → PeopleImportPlan, nothing written (institution right; same preview / apply split a…",
+        "description": "Import of a spreadsheet of researchers, preview: the plan of the changes → PeopleImportPlan, nothing written (institution right; same preview / apply split as the site import).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:586.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PeopleImportPreviewBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Outside the rights of the user, or writes refused by the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/people/{recordId}": {
+      "put": {
+        "operationId": "putPeopleRecordId",
+        "tags": [
+          "people"
+        ],
+        "summary": "Updates a record (the full Researcher object; fields merged by source become manual corrections).",
+        "description": "Updates a record (the full Researcher object; fields merged by source become manual corrections).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:331.",
+        "parameters": [
+          {
+            "name": "recordId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResearcherBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/people/{recordId}/deletion": {
+      "post": {
+        "operationId": "postPeopleRecordIdDeletion",
+        "tags": [
+          "people"
+        ],
+        "summary": "Deletes a record, restorable from the merge log → { logIds, deletedRows } (institution right).",
+        "description": "Deletes a record, restorable from the merge log → { logIds, deletedRows } (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:459.",
+        "parameters": [
+          {
+            "name": "recordId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeletionBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/people/{recordId}/field-sources": {
+      "get": {
+        "operationId": "getPeopleRecordIdFieldsources",
+        "tags": [
+          "people"
+        ],
+        "summary": "Sources of the fields merged by source of a record, with their values and conflicts.",
+        "description": "Sources of the fields merged by source of a record, with their values and conflicts.\n\nSource: lib/directory/api.ts:263.",
+        "parameters": [
+          {
+            "name": "recordId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/people/{recordId}/field-sources/{field}/drop": {
+      "post": {
+        "operationId": "postPeopleRecordIdFieldsourcesFieldDrop",
+        "tags": [
+          "people"
+        ],
+        "summary": "« Back to the sources »: removes the manual correction of a merged field of the record.",
+        "description": "« Back to the sources »: removes the manual correction of a merged field of the record.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:339.",
+        "parameters": [
+          {
+            "name": "recordId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/people/{recordId}/identifier-sources": {
+      "get": {
+        "operationId": "getPeopleRecordIdIdentifiersources",
+        "tags": [
+          "people"
+        ],
+        "summary": "Identifiers of a record and the sources that brought them.",
+        "description": "Identifiers of a record and the sources that brought them.\n\nSource: lib/directory/api.ts:270.",
+        "parameters": [
+          {
+            "name": "recordId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/people/{recordId}/openalex-id": {
+      "patch": {
+        "operationId": "patchPeopleRecordIdOpenalexid",
+        "tags": [
+          "people"
+        ],
+        "summary": "Sets the OpenAlex author id of a record.",
+        "description": "Sets the OpenAlex author id of a record.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:355.",
+        "parameters": [
+          {
+            "name": "recordId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenalexBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/people/columns": {
+      "get": {
+        "operationId": "getPeopleColumns",
+        "tags": [
+          "people"
+        ],
+        "summary": "Columns of the directory record, with their type, for the table view and the imports.",
+        "description": "Columns of the directory record, with their type, for the table view and the imports.\n\nRequires the institution right.\nSource: lib/directory/api.ts:226.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Outside the rights of the user, or writes refused by the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/people/groups": {
+      "patch": {
+        "operationId": "patchPeopleGroups",
+        "tags": [
+          "people"
+        ],
+        "summary": "Sets the groups of several records ({ entries: [{ recordId, groups }] }).",
+        "description": "Sets the groups of several records ({ entries: [{ recordId, groups }] }).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:318.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupsBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/people/rows": {
+      "get": {
+        "operationId": "getPeopleRows",
+        "tags": [
+          "people"
+        ],
+        "summary": "Raw directory rows of the scope (`?ids=1,2`, at most 500), for the merge assistant.",
+        "description": "Raw directory rows of the scope (`?ids=1,2`, at most 500), for the merge assistant.\n\nSource: lib/directory/api.ts:282.",
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/people/uid-switch": {
+      "post": {
+        "operationId": "postPeopleUidswitch",
+        "tags": [
+          "people"
+        ],
+        "summary": "Moves the records of a uid to another uid (an ext_ record that got an LDAP account).",
+        "description": "Moves the records of a uid to another uid (an ext_ record that got an LDAP account).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:447.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UidSwitchBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/people/uid/{uid}/labs": {
+      "get": {
+        "operationId": "getPeopleUidUidLabs",
+        "tags": [
+          "people"
+        ],
+        "summary": "Labs of the records carrying this uid, within the user's labs.",
+        "description": "Labs of the records carrying this uid, within the user's labs.\n\nSource: lib/directory/api.ts:288.",
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/people/validations": {
+      "post": {
+        "operationId": "postPeopleValidations",
+        "tags": [
+          "people"
+        ],
+        "summary": "Validates the presence or the memberships of several records from a reliable list → { updated }.",
+        "description": "Validates the presence or the memberships of several records from a reliable list → { updated }.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:325.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValidationsBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/site-imports/apply": {
+      "post": {
+        "operationId": "postSiteimportsApply",
+        "tags": [
+          "site-imports"
+        ],
+        "summary": "Applies the rows of the import plan the user kept → SiteImportResult (institution right).",
+        "description": "Applies the rows of the import plan the user kept → SiteImportResult (institution right).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:571.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SiteImportApplyBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Outside the rights of the user, or writes refused by the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/site-imports/preview": {
+      "post": {
+        "operationId": "postSiteimportsPreview",
+        "tags": [
+          "site-imports"
+        ],
+        "summary": "Import of a lab website directory, preview: the plan of the changes → SiteImportPlan, nothing written.",
+        "description": "Import of a lab website directory, preview: the plan of the changes → SiteImportPlan, nothing written. The file is exported by druid-biblio. Institution right only (the plan reads the whole directory: other labs, employers); the apply route computes the plan again and writes the rows the user kept through the domain commands.\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:561.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SiteImportPreviewBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Outside the rights of the user, or writes refused by the instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/source-priorities": {
+      "get": {
+        "operationId": "getSourcepriorities",
+        "tags": [
+          "source-priorities"
+        ],
+        "summary": "Order of the sources of each merged field of the records (institution right).",
+        "description": "Order of the sources of each merged field of the records (institution right).\n\nSource: lib/directory/api.ts:277.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/source-priorities/{field}": {
+      "put": {
+        "operationId": "putSourceprioritiesField",
+        "tags": [
+          "source-priorities"
+        ],
+        "summary": "Sets the order of the sources of a field ({ order: string[] }) and recomputes its records (institution right).",
+        "description": "Sets the order of the sources of a field ({ order: string[] }) and recomputes its records (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:350.",
+        "parameters": [
+          {
+            "name": "field",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/source-priorities/{field}/preview": {
+      "post": {
+        "operationId": "postSourceprioritiesFieldPreview",
+        "tags": [
+          "source-priorities"
+        ],
+        "summary": "What a new order of the sources of a field would change ({ order: string[] }), without writing (institution right).",
+        "description": "What a new order of the sources of a field would change ({ order: string[] }), without writing (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:345.",
+        "parameters": [
+          {
+            "name": "field",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/structures": {
+      "get": {
+        "operationId": "getStructures",
+        "tags": [
+          "structures"
+        ],
+        "summary": "Every structure ({ items, updatedAt }).",
+        "description": "Every structure ({ items, updatedAt }).\n\nAlso open to a service token (machine client).\nSource: lib/directory/api.ts:182.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "serviceToken": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postStructures",
+        "tags": [
+          "structures"
+        ],
+        "summary": "Creates a structure → 201 { id: 'S-<rowId>' }.",
+        "description": "Creates a structure → 201 { id: 'S-<rowId>' }.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:369.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StructureBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/structures/{recordId}": {
+      "put": {
+        "operationId": "putStructuresRecordId",
+        "tags": [
+          "structures"
+        ],
+        "summary": "Updates a structure.",
+        "description": "Updates a structure.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:413.",
+        "parameters": [
+          {
+            "name": "recordId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StructureBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/structures/{recordId}/identifiers": {
+      "get": {
+        "operationId": "getStructuresRecordIdIdentifiers",
+        "tags": [
+          "structures"
+        ],
+        "summary": "Identifiers of one structure, every status (any authenticated user).",
+        "description": "Identifiers of one structure, every status (any authenticated user).\n\nSource: lib/directory/api.ts:194.",
+        "parameters": [
+          {
+            "name": "recordId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "postStructuresRecordIdIdentifiers",
+        "tags": [
+          "structures"
+        ],
+        "summary": "Adds an identifier to a structure → 201 { items } (rights of the structure).",
+        "description": "Adds an identifier to a structure → 201 { items } (rights of the structure).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:389.",
+        "parameters": [
+          {
+            "name": "recordId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StructureIdentifierBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/structures/{recordId}/identifiers/primary": {
+      "post": {
+        "operationId": "postStructuresRecordIdIdentifiersPrimary",
+        "tags": [
+          "structures"
+        ],
+        "summary": "Makes an identifier the primary one of its type.",
+        "description": "Makes an identifier the primary one of its type.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:405.",
+        "parameters": [
+          {
+            "name": "recordId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StructureIdentifierBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/structures/{recordId}/identifiers/remove": {
+      "post": {
+        "operationId": "postStructuresRecordIdIdentifiersRemove",
+        "tags": [
+          "structures"
+        ],
+        "summary": "Removes an identifier of a structure (kept as rejected, with the note).",
+        "description": "Removes an identifier of a structure (kept as rejected, with the note).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:397.",
+        "parameters": [
+          {
+            "name": "recordId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StructureIdentifierBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/structures/alignment": {
+      "get": {
+        "operationId": "getStructuresAlignment",
+        "tags": [
+          "structures"
+        ],
+        "summary": "Overview of the « Structures » alignment tab (institution right).",
+        "description": "Overview of the « Structures » alignment tab (institution right).\n\nSource: lib/directory/api.ts:184.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/structures/alignment/accept": {
+      "post": {
+        "operationId": "postStructuresAlignmentAccept",
+        "tags": [
+          "structures"
+        ],
+        "summary": "Accepts identifier candidates of structures (institution right).",
+        "description": "Accepts identifier candidates of structures (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:375.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StructureAcceptBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/structures/alignment/reject": {
+      "post": {
+        "operationId": "postStructuresAlignmentReject",
+        "tags": [
+          "structures"
+        ],
+        "summary": "Rejects an identifier candidate of a structure: never proposed again (institution right).",
+        "description": "Rejects an identifier candidate of a structure: never proposed again (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:382.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StructureRejectBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict: a value another record already holds, or a concurrent write on the same records (try again)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/structures/identifiers": {
+      "get": {
+        "operationId": "getStructuresIdentifiers",
+        "tags": [
+          "structures"
+        ],
+        "summary": "Confirmed identifiers of every structure: the feed of the ETL.",
+        "description": "Confirmed identifiers of every structure: the feed of the ETL.\n\nAlso open to a service token (machine client).\nSource: lib/directory/api.ts:189.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "serviceToken": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "AbesBody": {
+        "type": "object",
+        "properties": {
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "recordId": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "hash": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "recordId",
+                "hash"
+              ]
+            }
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "entries",
+          "date"
+        ]
+      },
+      "AlignApplyBody": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "search",
+              "verify"
+            ]
+          },
+          "selected": {
+            "maxItems": 50000,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "chosen": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "decisions": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "confirm",
+                "detach",
+                "ignore"
+              ]
+            }
+          }
+        },
+        "required": [
+          "mode",
+          "selected",
+          "chosen",
+          "decisions"
+        ]
+      },
+      "AlignRedirectionBody": {
+        "type": "object",
+        "properties": {
+          "rowId": {
+            "type": "string",
+            "pattern": "^G-\\d+$"
+          },
+          "ppn": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "rowId",
+          "ppn"
+        ]
+      },
+      "AlignRejectBody": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "idref",
+              "orcid",
+              "hal",
+              "openalex",
+              "scopus"
+            ]
+          },
+          "row": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^G-\\d+$"
+              },
+              "uid": {
+                "type": "string"
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "labo": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "uid",
+              "displayName"
+            ]
+          },
+          "candidate": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          },
+          "candidateCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "Rejeté",
+              "Identité mêlée"
+            ]
+          },
+          "note": {
+            "default": "",
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "source",
+          "row",
+          "candidate",
+          "decision"
+        ]
+      },
+      "AxisReviewBody": {
+        "type": "object",
+        "properties": {
+          "workKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "doi": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "corrected",
+              "rejected",
+              "unsure"
+            ]
+          },
+          "axes": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            }
+          },
+          "autoAxis": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "autoConfidence": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "workKey",
+          "decision"
+        ]
+      },
+      "DeletionBody": {
+        "type": "object",
+        "properties": {
+          "author": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "author"
+        ]
+      },
+      "GroupsBody": {
+        "type": "object",
+        "properties": {
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "recordId": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "groups": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "recordId",
+                "groups"
+              ]
+            }
+          }
+        },
+        "required": [
+          "entries"
+        ]
+      },
+      "InstitutionBody": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "uai": {
+            "type": "string"
+          },
+          "ror": {
+            "type": "string"
+          },
+          "idref": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "LdapCandidatesBody": {
+        "type": "object",
+        "properties": {
+          "entries": {
+            "maxItems": 20000,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "gristRowId": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "uid": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "gristRowId",
+                "uid"
+              ]
+            }
+          }
+        },
+        "required": [
+          "entries"
+        ]
+      },
+      "LdapDepartureBody": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "accountLabel": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid",
+          "date",
+          "accountLabel"
+        ]
+      },
+      "LdapIdsBody": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "maxItems": 20000,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "ids"
+        ]
+      },
+      "LdapStructuresBody": {
+        "type": "object",
+        "properties": {
+          "updateIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "createKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "updateIds",
+          "createKeys"
+        ]
+      },
+      "MergeBody": {
+        "type": "object",
+        "properties": {
+          "keepRowId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "dropRowId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "fields": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "author": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "keepRowId",
+          "dropRowId",
+          "fields",
+          "author"
+        ]
+      },
+      "NewsletterPatchBody": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "object",
+            "properties": {
+              "statut": {
+                "type": "string",
+                "enum": [
+                  "genere",
+                  "envoye",
+                  "valide",
+                  "rejete",
+                  "publie"
+                ]
+              },
+              "accroche": {
+                "type": "string",
+                "maxLength": 5000
+              },
+              "resume": {
+                "type": "string",
+                "maxLength": 20000
+              },
+              "valide_le": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "valide_par": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "fields"
+        ]
+      },
+      "OpenalexBody": {
+        "type": "object",
+        "properties": {
+          "openalexId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "openalexId"
+        ]
+      },
+      "PeopleImportApplyBody": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "default": "",
+                "type": "string",
+                "maxLength": 300
+              },
+              "rows": {
+                "minItems": 1,
+                "maxItems": 5000,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "lastName": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "firstName": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "lab": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "email": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "team": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "employer": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "position": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "grade": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "orcid": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "idref": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "halId": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "uid": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "rows"
+            ]
+          },
+          "selection": {
+            "type": "object",
+            "properties": {
+              "teams": {
+                "default": [],
+                "maxItems": 1000,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "creations": {
+                "default": [],
+                "maxItems": 5000,
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "joins": {
+                "default": [],
+                "maxItems": 5000,
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "fields": {
+                "default": [],
+                "maxItems": 40000,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "index": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "field": {
+                      "type": "string",
+                      "enum": [
+                        "email",
+                        "grade",
+                        "employer",
+                        "team",
+                        "orcid",
+                        "idref",
+                        "halId"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "index",
+                    "field"
+                  ]
+                }
+              },
+              "validateNew": {
+                "default": false,
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "required": [
+          "input",
+          "selection"
+        ]
+      },
+      "PeopleImportPreviewBody": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "default": "",
+                "type": "string",
+                "maxLength": 300
+              },
+              "rows": {
+                "minItems": 1,
+                "maxItems": 5000,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "lastName": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "firstName": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "lab": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "email": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "team": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "employer": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "position": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "grade": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "orcid": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "idref": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "halId": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "uid": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "rows"
+            ]
+          }
+        },
+        "required": [
+          "input"
+        ]
+      },
+      "QualifyBody": {
+        "type": "object",
+        "properties": {
+          "rowIds": {
+            "minItems": 1,
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "principalRowId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "concomitant",
+              "successif",
+              "a_revoir"
+            ]
+          },
+          "endDate": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "rowIds",
+          "mode",
+          "author"
+        ]
+      },
+      "ResearcherBody": {
+        "type": "object",
+        "properties": {
+          "lastName": {
+            "type": "string"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "affiliations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": {}
+            }
+          },
+          "employment": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          },
+          "identifiers": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "lastName",
+          "firstName",
+          "affiliations",
+          "employment",
+          "identifiers"
+        ],
+        "additionalProperties": {}
+      },
+      "SiteImportApplyBody": {
+        "type": "object",
+        "properties": {
+          "document": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "string",
+                "const": "druid-site-import"
+              },
+              "version": {
+                "type": "number",
+                "const": 1
+              },
+              "lab": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "source": {
+                "default": "",
+                "type": "string",
+                "maxLength": 300
+              },
+              "url": {
+                "default": "",
+                "type": "string",
+                "maxLength": 2000
+              },
+              "generatedAt": {
+                "default": "",
+                "type": "string",
+                "maxLength": 40
+              },
+              "people": {
+                "maxItems": 5000,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "lastName": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "firstName": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "email": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "team": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "employer": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "position": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "role": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "profileUrl": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "directoryUrl": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "photoUrl": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "grade": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "status": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "uid": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "membershipType": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    }
+                  },
+                  "required": [
+                    "lastName"
+                  ]
+                }
+              },
+              "teams": {
+                "default": [],
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "acronym": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 50
+                    },
+                    "name": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "description": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 10000
+                    },
+                    "url": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    }
+                  },
+                  "required": [
+                    "acronym"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "format",
+              "version",
+              "lab",
+              "people"
+            ]
+          },
+          "selection": {
+            "type": "object",
+            "properties": {
+              "teams": {
+                "default": [],
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                }
+              },
+              "creations": {
+                "default": [],
+                "maxItems": 5000,
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "fields": {
+                "default": [],
+                "maxItems": 30000,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "index": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "field": {
+                      "type": "string",
+                      "enum": [
+                        "email",
+                        "team",
+                        "profileUrl",
+                        "directoryUrl",
+                        "grade",
+                        "photoUrl",
+                        "membershipType"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "index",
+                    "field"
+                  ]
+                }
+              },
+              "validate": {
+                "default": [],
+                "maxItems": 5000,
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "validateNew": {
+                "default": false,
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "required": [
+          "document",
+          "selection"
+        ]
+      },
+      "SiteImportPreviewBody": {
+        "type": "object",
+        "properties": {
+          "document": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "string",
+                "const": "druid-site-import"
+              },
+              "version": {
+                "type": "number",
+                "const": 1
+              },
+              "lab": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "source": {
+                "default": "",
+                "type": "string",
+                "maxLength": 300
+              },
+              "url": {
+                "default": "",
+                "type": "string",
+                "maxLength": 2000
+              },
+              "generatedAt": {
+                "default": "",
+                "type": "string",
+                "maxLength": 40
+              },
+              "people": {
+                "maxItems": 5000,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "lastName": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "firstName": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "email": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "team": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "employer": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "position": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "role": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "profileUrl": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "directoryUrl": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "photoUrl": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "grade": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "status": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "uid": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "membershipType": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    }
+                  },
+                  "required": [
+                    "lastName"
+                  ]
+                }
+              },
+              "teams": {
+                "default": [],
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "acronym": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 50
+                    },
+                    "name": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "description": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 10000
+                    },
+                    "url": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    }
+                  },
+                  "required": [
+                    "acronym"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "format",
+              "version",
+              "lab",
+              "people"
+            ]
+          }
+        },
+        "required": [
+          "document"
+        ]
+      },
+      "StructureAcceptBody": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "minItems": 1,
+            "maxItems": 2000,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "structureId": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "rnsr",
+                    "ror",
+                    "hal_struct",
+                    "hal_collection",
+                    "openalex",
+                    "idref",
+                    "wikidata",
+                    "isni",
+                    "uai",
+                    "siret",
+                    "grid",
+                    "scopus_affil"
+                  ]
+                },
+                "candidateId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "structureId",
+                "type",
+                "candidateId"
+              ]
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "StructureBody": {
+        "type": "object",
+        "properties": {
+          "acronym": {
+            "type": "string"
+          },
+          "level": {
+            "type": [
+              "string",
+              "number"
+            ]
+          }
+        },
+        "additionalProperties": {}
+      },
+      "StructureIdentifierBody": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "rnsr",
+              "ror",
+              "hal_struct",
+              "hal_collection",
+              "openalex",
+              "idref",
+              "wikidata",
+              "isni",
+              "uai",
+              "siret",
+              "grid",
+              "scopus_affil"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "primary": {
+            "type": "boolean"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "value"
+        ]
+      },
+      "StructureRejectBody": {
+        "type": "object",
+        "properties": {
+          "structureId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "rnsr",
+              "ror",
+              "hal_struct",
+              "hal_collection",
+              "openalex",
+              "idref",
+              "wikidata",
+              "isni",
+              "uai",
+              "siret",
+              "grid",
+              "scopus_affil"
+            ]
+          },
+          "candidateId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "structureId",
+          "type",
+          "candidateId"
+        ]
+      },
+      "UidSwitchBody": {
+        "type": "object",
+        "properties": {
+          "fromUid": {
+            "type": "string"
+          },
+          "rowId": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "toUid": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fromUid",
+          "toUid",
+          "author"
+        ]
+      },
+      "UnqualifyBody": {
+        "type": "object",
+        "properties": {
+          "rowIds": {
+            "minItems": 1,
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "rowIds"
+        ]
+      },
+      "ValidationsBody": {
+        "type": "object",
+        "properties": {
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "recordId": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "validation": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "recordId",
+                "validation"
+              ]
+            }
+          }
+        },
+        "required": [
+          "entries"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "connect.sid",
+        "description": "Session opened by the Keycloak login (Docker), or the Cloudflare Access identity (Cloudflare)."
+      },
+      "serviceToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Token of a machine client (DRUID_SERVICE_TOKENS), on a few read routes only."
+      }
+    }
+  }
+}

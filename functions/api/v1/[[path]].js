@@ -1,6 +1,5 @@
-// Cloudflare Pages Function — directory domain API (/api/v1), druid-internal
-// docs/plan-migration-postgresql.md, lot 1. Same Hono application as server.cjs (lib/directory/api.ts),
-// bundled by Pages with the TypeScript modules it imports.
+// Cloudflare Pages Function — directory domain API (/api/v1). Same Hono application as server.cjs
+// (lib/directory/api.ts), bundled by Pages with the TypeScript modules it imports.
 //
 // Storage of the instance serving the request: functions/_lib/storage.js — its PostgreSQL database through Hyperdrive
 // (lots 10 a and 12 a).

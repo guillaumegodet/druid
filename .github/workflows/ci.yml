@@ -39,6 +39,8 @@ jobs:
         run: npm test
       - name: Comment language
         run: npm run lint:comments
+      - name: Reference up to date (npm run docs:reference)
+        run: npm run -s docs:reference -- --check
       - name: Release scripts
         run: shellcheck scripts/release/*.sh
 
