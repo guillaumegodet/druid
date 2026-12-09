@@ -34,7 +34,7 @@
 const common = require('./lib/align_common.cjs');
 const {
   normalize, stripAccents, extractOrcid, isValidOrcid, nameMatch, getUrl, runPool, makeStore, today,
-  gristRecords, loadRejected, pushReview, DOC,
+  gristRecords, loadRejected, pushReview,
 } = common;
 const { selectTargets } = require('./lib/align_targets.cjs');
 const hal = require('./sync_hal.cjs');   // byIdhal (pass 0), extractIdhal

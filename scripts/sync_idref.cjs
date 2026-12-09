@@ -7,9 +7,9 @@
  *   - download + parsing of the UniMARC XML authority record (https://www.idref.fr/{ppn}.xml)
  *   - filters: exact fullname / scientific person / date bounds
  *
- * Reads the Grist `Annuaire` table directly (env VITE_GRIST_DOC_ID / GRIST_API_KEY,
- * like the /api/sync-structures-csv endpoint) and writes an `idref_align_cache.json` cache
- * (key = uid_dyna, or g<rowId> without LDAP identity) consumed by GristService.computeIdrefDiff on the front-end side.
+ * Reads the `Annuaire` table through the storage of the jobs (PostgreSQL table view, scripts/lib/storage.cjs) and
+ * writes an `idref_align_cache.json` cache (key = uid_dyna, or g<rowId> without LDAP identity) read by the alignment
+ * diff of the server (lib/directory/pg/alignCommands.ts).
  *
  * Modes (--mode=):
  *   search  (default): for the records WITHOUT IdRef → search by name.
@@ -19,7 +19,7 @@
  * Modeled on scripts/sync_ldap.cjs (generates a JSON cache served by server.cjs from the app root).
  * Incremental: merges with the existing cache.
  *
- * The foundation (CLI, text, HTTP, pool, Grist, cache/progress) lives in scripts/lib/align_common.cjs,
+ * The foundation (CLI, text, HTTP, pool, storage, cache/progress) lives in scripts/lib/align_common.cjs,
  * shared with the ORCID and HAL alignments (docs/archive/plan-alignement-orcid-hal.md).
  */
 const { XMLParser } = require('fast-xml-parser');

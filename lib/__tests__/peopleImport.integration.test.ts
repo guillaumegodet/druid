@@ -11,8 +11,8 @@ import type { DirectoryScope } from '../directory/ports';
 import { createPgDirectoryCommands } from '../directory/pg/commands';
 import { createPgDirectoryRepository } from '../directory/pg/repository';
 import { applyPeopleImport, planPeopleImport, teamKey, type PeopleImportRow } from '../directory/peopleImport';
-import { transformDirectory } from '../migration/gristToPg';
-import { loadDirectory } from '../migration/loadPg';
+import { transformDirectory } from '../seed/directory';
+import { loadDirectory } from '../seed/load';
 import { gristDirectoryFixture } from './fixtures/gristDirectory';
 
 const url = process.env.DATABASE_URL;

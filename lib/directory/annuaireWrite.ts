@@ -90,8 +90,8 @@ export function planAffiliationRows(
 }
 
 /** The employment / membership / birth date columns holding reduced-precision dates (lib/dates.ts):
- * `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. Text columns once scripts/migrate_fuzzy_dates.cjs has run on the
- * document; still Date (epoch) columns before that — both are read, the writer adapts (see
+ * `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. Text columns (the PostgreSQL table view); Date (epoch) columns in a document
+ * that was never migrated — both are read, the writer adapts (see
  * `fuzzyDateCellEncoder`; a Date column keeps the first day of a year or month only). */
 const FUZZY_DATE_COLS = ['employment_start_date', 'employment_end_date', AFFILIATION_START_COL, AFFILIATION_END_COL, BIRTH_DATE_COL] as const;
 

@@ -1,12 +1,12 @@
 /**
- * tasks_schema.cjs — Grist schema of the « À traiter › Tâches » feature
- * (docs/archive/plan-chantiers-taches.md, lot 1): tables `Taches` (one row per task to
- * carry out outside Druid — IdRef, ORCID, HAL, OpenAlex, Scopus, HR events) and
- * `Taches_evenements` (append-only log, the thread of a task).
+ * tasks_schema.cjs — rules of the « À traiter › Tâches » feature (docs/archive/plan-chantiers-taches.md, lot 1):
+ * tasks (`Taches`, one row per task to carry out outside Druid — IdRef, ORCID, HAL, OpenAlex, Scopus, HR events) and
+ * their events (`Taches_evenements`, append-only log, the thread of a task), stored in PostgreSQL
+ * (lib/work/pg/workPorts.ts): identifiers, workflow, validation of the inputs.
  *
- * Shared by server.cjs (/api/tasks routes, auto-provisioning on first use)
- * and scripts/add_tasks_tables.cjs (explicit provisioning). The TypeScript twin lib/tasks.ts
- * carries the same identifiers (checked by lib/__tests__/tasks.test.ts).
+ * Shared by server.cjs (/api/tasks routes), scripts/lib/work_services.cjs and scripts/sync_tasks.cjs. The TypeScript
+ * twin lib/tasks.ts carries the same identifiers (checked by lib/__tests__/tasks.test.ts). The Grist schema of the
+ * tables went with the Grist storage (druid-internal docs/plan-retrait-grist.md, lot 3).
  * Plain CommonJS, no dependency: server.cjs cannot import TypeScript.
  */
 'use strict';
@@ -270,117 +270,8 @@ function abesSentPatches(tasks, items, { author, date, nowIso = new Date().toISO
   return { patches, events };
 }
 
-const choice = (id, label, choices) => ({
-  id, fields: { label, type: 'Choice', widgetOptions: JSON.stringify({ choices }) },
-});
-const text = (id, label) => ({ id, fields: { label, type: 'Text' } });
-
-/** `Taches` columns. Dates are ISO text (same convention as Fusions_log / Newsletter:
- * written by the server, no Grist Date parsing surprises). */
-const TASKS_COLUMNS = [
-  text('cle', 'Clé (type:uid_dyna, tâches générées)'),
-  choice('type', 'Type', Object.keys(TASK_TYPES)),
-  choice('base', 'Base', BASES),
-  choice('canal', 'Canal', CANALS),
-  text('titre', 'Titre'),
-  text('description', 'Description'),
-  { id: 'chercheur', fields: { label: 'Chercheur', type: 'Ref:Annuaire' } },
-  text('uid_dyna', 'uid_dyna'),
-  text('nom', 'Nom (dénormalisé)'),
-  text('labo', 'Labo'),
-  text('lien', 'Lien (notice / profil)'),
-  choice('statut', 'Statut', STATUSES),
-  text('assignee', 'Assigné à (Keycloak)'),
-  choice('priorite', 'Priorité', PRIORITIES),
-  text('origine', 'Origine (manuel | regle:<nom>)'),
-  text('cree_par', 'Créé par'),
-  text('cree_le', 'Créé le (ISO)'),
-  text('pris_par', 'Pris en charge par'),
-  text('pris_le', 'Pris en charge le (ISO)'),
-  text('attente_motif', 'Motif d’attente'),
-  text('fait_par', 'Fait par'),
-  text('fait_le', 'Fait le (ISO)'),
-  text('resolution', 'Résolution'),
-  text('verifie_le', 'Vérifié le (ISO, règles)'),
-];
-
-const EVENTS_COLUMNS = [
-  { id: 'tache', fields: { label: 'Tâche', type: `Ref:${TASKS_TABLE}` } },
-  text('date', 'Date (ISO)'),
-  text('auteur', 'Auteur'),
-  choice('action', 'Action', EVENT_ACTIONS),
-  text('detail', 'Détail'),
-];
-
-/**
- * Choices to append to the Choice columns of an existing table: the values this Druid knows
- * (a task type added after the table was created…) that the Grist column does not list yet.
- * Grist keeps a value outside the list but shows it as invalid. Existing choices (order,
- * colours, values typed by hand) are kept. Pure: `current` = the /columns response.
- */
-function missingChoicePatches(columns, current) {
-  const byId = new Map((current || []).map((c) => [c.id, c.fields || {}]));
-  const patches = [];
-  for (const col of columns) {
-    if (col.fields.type !== 'Choice' || !byId.has(col.id)) continue;
-    let opts = {};
-    try { opts = JSON.parse(byId.get(col.id).widgetOptions || '{}') || {}; } catch { /* unreadable ⇒ rebuilt */ }
-    const have = Array.isArray(opts.choices) ? opts.choices : [];
-    const missing = JSON.parse(col.fields.widgetOptions).choices.filter((v) => !have.includes(v));
-    if (missing.length) patches.push({ id: col.id, fields: { widgetOptions: JSON.stringify({ ...opts, choices: [...have, ...missing] }) } });
-  }
-  return patches;
-}
-
-/**
- * Creates the two tables when missing and completes the choices of their Choice columns (idempotent), through a
- * storage client (`tableIds`, `columns`, `updateColumns`, `addTables`: the TableClient of lib/directory/ports.ts,
- * scripts/lib/storage.cjs). Returns the list of created tables.
- */
-async function ensureTasksTablesWith(client, log = () => {}) {
-  const have = new Set(await client.tableIds());
-  const created = [];
-  for (const [id, columns] of [[TASKS_TABLE, TASKS_COLUMNS], [EVENTS_TABLE, EVENTS_COLUMNS]]) {
-    if (have.has(id)) {
-      const patches = missingChoicePatches(columns, await client.columns(id));
-      if (!patches.length) continue;
-      await client.updateColumns(id, patches);
-      log(`✓ ${id}: choices completed (${patches.map((p) => p.id).join(', ')})`);
-      continue;
-    }
-    await client.addTables([{ id, columns }]);
-    created.push(id);
-    log(`✓ table ${id} created (${columns.length} columns)`);
-  }
-  return created;
-}
-
-/** Former form (server.cjs, frozen scripts): Grist REST API reached with `fetchImpl` (proxy agent in scripts). */
-async function ensureTasksTables({ apiBase, doc, headers, fetchImpl = fetch, log = () => {} }) {
-  const base = `${apiBase}/docs/${doc}/tables`;
-  const write = async (url, method, body, what) => {
-    const r = await fetchImpl(url, { method, headers, body: JSON.stringify(body) });
-    if (!r.ok) throw new Error(`Grist HTTP ${r.status} (${what}): ${await r.text()}`);
-  };
-  return ensureTasksTablesWith({
-    tableIds: async () => {
-      const r = await fetchImpl(base, { headers });
-      if (!r.ok) throw new Error(`Grist HTTP ${r.status} (tables list)`);
-      return ((await r.json()).tables || []).map((t) => t.id);
-    },
-    columns: async (id) => {
-      const r = await fetchImpl(`${base}/${id}/columns`, { headers });
-      if (!r.ok) throw new Error(`Grist HTTP ${r.status} (columns of ${id})`);
-      return (await r.json()).columns;
-    },
-    updateColumns: (id, columns) => write(`${base}/${id}/columns`, 'PATCH', { columns }, `choices of ${id}`),
-    addTables: (tables) => write(base, 'POST', { tables }, `create ${tables[0].id}`),
-  }, log);
-}
-
 module.exports = {
   TASKS_TABLE, EVENTS_TABLE, BASES, CANALS, STATUSES, TRANSITIONS, PRIORITIES, TASK_TYPES,
-  EVENT_ACTIONS, TASKS_COLUMNS, EVENTS_COLUMNS, TITLES_FR, TaskInputError, normalizeCreate,
-  normalizePatch, statusOf, applyTransition, abesSentPatches, missingChoicePatches, ensureTasksTables,
-  ensureTasksTablesWith,
+  EVENT_ACTIONS, TITLES_FR, TaskInputError, normalizeCreate, normalizePatch, statusOf, applyTransition,
+  abesSentPatches,
 };

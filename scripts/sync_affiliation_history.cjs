@@ -42,7 +42,7 @@
  */
 const fs = require('fs');
 const common = require('./lib/align_common.cjs');
-const { getArg, hasFlag, gristRecords, DOC, runPool, extractOrcid, today } = common;
+const { getArg, hasFlag, gristRecords, runPool, extractOrcid, today } = common;
 const AH = require('./lib/affiliation_history.cjs');
 const SRC = require('./lib/affiliation_sources.cjs');
 const STORE = require('./lib/affiliation_history_store.cjs');

@@ -1,7 +1,7 @@
 // Grist → PostgreSQL import, transformation (druid-internal docs/plan-migration-postgresql.md, lot 5): fictitious
 // directory exercising each case of the lot 0 mapping and of the migration report.
 import { describe, expect, it } from 'vitest';
-import { ISSUE_EXPLANATIONS, keptRow, personKey, personUuid, reportMarkdown, transformDirectory } from '../migration/gristToPg';
+import { ISSUE_EXPLANATIONS, keptRow, personKey, personUuid, reportMarkdown, transformDirectory } from '../seed/directory';
 import { gristDirectoryFixture as fixture, row } from './fixtures/gristDirectory';
 
 describe('Grist → PostgreSQL transformation', () => {

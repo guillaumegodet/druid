@@ -3,7 +3,8 @@
  * sync_tasks.cjs — detection rules of the « À traiter › Tâches » tab
  * (docs/archive/plan-chantiers-taches.md, lot 5). Reads the Annuaire and the alignment
  * caches already produced by the sync_* scripts (no external API call), and
- * keeps the Grist table `Taches` in step with what they show:
+ * keeps the tasks (`Taches`, PostgreSQL, through the table view of the jobs:
+ * scripts/lib/storage.cjs) in step with what they show:
  *
  *   - a situation detected for the first time creates a task (origine `regle:<rule>`,
  *     `cle` = `<type>:<uid>`, never duplicated on the next run);
@@ -925,7 +926,6 @@ async function main() {
   console.log(`[tasks] ${APPLY ? 'APPLY' : 'DRY-RUN'} · rules ${rules.join(', ')} · since ${SINCE}`);
   writeProgress({ running: true, total: rules.length, done: 0, created: 0, verified: 0, resolved: 0, reopened: 0, startedAt: nowIso });
 
-  if (APPLY) await schema.ensureTasksTablesWith(common.grist());
   const records = await common.gristRecords('Annuaire');
   const annuaire = (records || []).map((r) => ({ id: r.id, key: r.fields.uid_dyna || `g${r.id}`, fields: r.fields }));
   const ctx = {

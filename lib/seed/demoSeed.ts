@@ -1,9 +1,10 @@
 // Seed of a fictitious instance (druid-internal docs/plan-migration-postgresql.md, lot 10 b): the rows of
 // instances/<slug>/demo-data.mjs shaped as Grist records (the former demo documents, removed in lot 12 a), so that the
-// Grist → PostgreSQL import (gristToPg, loadPg) loads the directory from the data files alone — no document, no key. Pure: the script scripts/seed_demo_pg.ts does the database part.
+// record loader of the seeds (directory.ts, load.ts) loads the directory from the data files alone — no document, no
+// key. Pure: the script scripts/seed_demo_pg.ts does the database part.
 import type { GristRecord } from '../directory/gristMapping';
-import type { GristDirectoryInput } from './gristToPg';
-import { WORK_TABLES, type GristWorkInput } from './gristToPgWork';
+import type { GristDirectoryInput } from './directory';
+import { WORK_TABLES, type GristWorkInput } from './work';
 
 /** What a demo-data.mjs module exports (instances/demo/demo-data.mjs, instances/demo-2/demo-data.mjs). */
 export interface DemoData {

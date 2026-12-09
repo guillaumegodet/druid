@@ -1,7 +1,6 @@
 // Grist REST client of the nightly copy of the directory into the Grist document of the managers (ofelia job
 // druid-pg-to-grist, scripts/copy_pg_to_grist.ts) — the last use of Grist (druid-internal docs/plan-retrait-grist.md,
-// D1). Formerly the client of the Grist storage (lib/directory/repository.ts createGristReader), removed in lot 2; the
-// one-off Grist scripts still use it until lot 3. Same shape as the PostgreSQL table view (TableClient).
+// D1). Formerly the client of the Grist storage, removed in lot 2. Same shape as the PostgreSQL table view (TableClient).
 import type { TableClient } from '../directory/ports';
 
 interface GristClientOptions {
@@ -50,16 +49,4 @@ export const createGristClient = ({ apiBase, docId, apiKey, userAgent, fetch: fe
     sql: async (query, args) => ((await call(`${docUrl}/sql`, 'POST', { sql: query, args }))?.records ?? [])
       .map((r: { fields: Record<string, any> }) => r.fields),
   };
-};
-
-/**
- * Grist client configured from the environment: VITE_GRIST_DOC_ID / GRIST_API_KEY (one-off Grist scripts, until lot 3)
- * and GRIST_API_BASE. The nightly copy passes its own target (copyTargetFromEnv: GRIST_COPY_DOC_ID / GRIST_COPY_API_KEY).
- * Throws when the document or the key is missing.
- */
-export const gristClientFromEnv = (env: Record<string, string | undefined>, userAgent = 'Druid-CRISalid-jobs/1.0'): TableClient => {
-  const docId = env.VITE_GRIST_DOC_ID;
-  const apiKey = env.GRIST_API_KEY || env.VITE_GRIST_API_KEY;
-  if (!docId || !apiKey) throw new Error('VITE_GRIST_DOC_ID / GRIST_API_KEY not configured');
-  return createGristClient({ apiBase: env.GRIST_API_BASE || 'https://grist.numerique.gouv.fr/api', docId, apiKey, userAgent });
 };

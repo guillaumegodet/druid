@@ -4,9 +4,8 @@
  *
  * Canonical Druid format, decided on 2026-09-22: `YYYY` (year only), `YYYY-MM` (year + month)
  * or `YYYY-MM-DD` (full date), empty string when unknown. Used by the four employment /
- * membership date fields (Grist columns employment_start_date, employment_end_date,
- * affiliation_start_date, affiliation_end_date — Text columns once migrated with
- * scripts/migrate_fuzzy_dates.cjs). Consumers needing a full date expand a fuzzy value to a
+ * membership date fields (columns employment_start_date, employment_end_date,
+ * affiliation_start_date, affiliation_end_date). Consumers needing a full date expand a fuzzy value to a
  * bound: a START date to the first day of the period, an END date to its last day.
  */
 

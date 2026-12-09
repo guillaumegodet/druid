@@ -23,12 +23,6 @@ describe('lib/tasks ↔ scripts/lib/tasks_schema.cjs (docs/archive/plan-chantier
     expect(Object.keys(CANAL_LABELS)).toEqual(schema.CANALS);
     expect(Object.keys(EVENT_ACTION_LABELS)).toEqual(schema.EVENT_ACTIONS);
   });
-  it('every Choice column of the Grist schema lists exactly the known values', () => {
-    const col = (id: string) => JSON.parse(schema.TASKS_COLUMNS.find((c: { id: string }) => c.id === id).fields.widgetOptions).choices;
-    expect(col('type')).toEqual(Object.keys(schema.TASK_TYPES));
-    expect(col('statut')).toEqual(schema.STATUSES);
-    expect(col('canal')).toEqual(schema.CANALS);
-  });
 });
 
 describe('workflow helpers', () => {
@@ -65,25 +59,6 @@ describe('workflow helpers', () => {
     expect(taskKey('orcid_deux_ids', '12345')).toBe('orcid_deux_ids:12345');
     const mk = (statut: Task['statut']) => ({ statut } as Task);
     expect(countOpenTasks([mk('a_faire'), mk('en_attente'), mk('fait'), mk('resolue_auto'), mk('en_cours')])).toBe(3);
-  });
-});
-
-describe('tasks_schema.cjs — choices of an existing table', () => {
-  it('missingChoicePatches appends the unknown values, keeps order, options and hand-typed values', () => {
-    const current = [
-      { id: 'type', fields: { widgetOptions: JSON.stringify({ choices: ['autre', 'rh_depart', 'fait_main'], choiceOptions: { autre: { fillColor: '#eee' } } }) } },
-      { id: 'statut', fields: { widgetOptions: JSON.stringify({ choices: schema.STATUSES }) } },
-      { id: 'titre', fields: { widgetOptions: '' } },
-    ];
-    const patches = schema.missingChoicePatches(schema.TASKS_COLUMNS, current);
-    expect(patches.map((x: { id: string }) => x.id)).toEqual(['type']);
-    const opts = JSON.parse(patches[0].fields.widgetOptions);
-    expect(opts.choices.slice(0, 3)).toEqual(['autre', 'rh_depart', 'fait_main']);
-    expect(opts.choices).toContain('annuaire_doublon');
-    expect(new Set(opts.choices).size).toBe(opts.choices.length);
-    expect(opts.choiceOptions.autre.fillColor).toBe('#eee');
-    // Columns missing from Grist (base, canal…) are not patched: created with the table only.
-    expect(schema.missingChoicePatches(schema.TASKS_COLUMNS, [])).toEqual([]);
   });
 });
 

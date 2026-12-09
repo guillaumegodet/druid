@@ -1,5 +1,5 @@
 // Seed of the demo loaded into PostgreSQL (lot 10 b) and read back by the PostgreSQL repository, then its fictitious
-// calls for proposals, theses, eligibility and lab identifiers (lib/migration/demoExtras.ts) read back by the stores of
+// calls for proposals, theses, eligibility and lab identifiers (lib/seed/demoExtras.ts) read back by the stores of
 // the routes and the overview of the « Structures » alignment tab;
 // rolled back at the end. Needs DATABASE_URL (druid_owner: the load empties the tables); run by the « database » CI job
 // and `npm run test:db`.
@@ -10,12 +10,12 @@ import { createDb, type DB } from '../db/client';
 import { createEligibilityStore } from '../calls/eligibilityStore';
 import { createCallsStore } from '../calls/pg';
 import { createPgDirectoryRepository } from '../directory/pg/repository';
-import { demoExtras, type DemoNetwork, type DemoResearcherRow } from '../migration/demoExtras';
-import { demoDirectoryInput, emptyWorkInput, type DemoData } from '../migration/demoSeed';
-import { transformDirectory } from '../migration/gristToPg';
-import { transformWork } from '../migration/gristToPgWork';
-import { loadDemoExtras } from '../migration/loadDemoExtras';
-import { loadDirectory, loadWork } from '../migration/loadPg';
+import { demoExtras, type DemoNetwork, type DemoResearcherRow } from '../seed/demoExtras';
+import { demoDirectoryInput, emptyWorkInput, type DemoData } from '../seed/demoSeed';
+import { transformDirectory } from '../seed/directory';
+import { transformWork } from '../seed/work';
+import { loadDemoExtras } from '../seed/loadDemoExtras';
+import { loadDirectory, loadWork } from '../seed/load';
 import { createPgStructureAlignCommands } from '../structures/pg/alignCommands';
 import { createThesisStore } from '../thesisStore';
 

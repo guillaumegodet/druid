@@ -303,13 +303,13 @@ async function runPool(items, worker, concurrency, onTick, { stoppable = false }
   return results;
 }
 
-// ── Grist ─────────────────────────────────────────────────────────────────────
-// Every read and write goes through the storage client of the jobs (scripts/lib/storage.cjs: the Grist client of
-// the domain API, druid-internal docs/plan-migration-postgresql.md, lot 3) — no direct call to the Grist API here.
+// ── Storage ───────────────────────────────────────────────────────────────────
+// Every read and write goes through the storage client of the jobs (scripts/lib/storage.cjs: the PostgreSQL table
+// view of the domain API, in the record shape of the former Grist document). The `grist*` names are those of that
+// time.
 const storage = require('./storage.cjs');
-const DOC = process.env.VITE_GRIST_DOC_ID;
 
-/** The storage client (configuration checked on each use: VITE_GRIST_DOC_ID / GRIST_API_KEY). */
+/** The storage client (configuration checked on each use: DRUID_DATABASE_URL). */
 const grist = () => storage.grist();
 
 /** Rows of a table; `filter` = Grist filter (column → accepted values). Missing table → error. */
@@ -602,7 +602,7 @@ module.exports = {
   getArg, hasFlag, commonOptions,
   stripAccents, normalize, extractPpn, extractOrcid, isValidOrcid, today, nameTokens, nameMatch, heterogeneousFirstNames,
   getUrl, runPool, proxyFor, isStopRequested, requestStop,
-  DOC, grist, gristRecords, gristTableIds, gristColumns, gristAddColumns, gristUpdateColumns,
+  grist, gristRecords, gristTableIds, gristColumns, gristAddColumns, gristUpdateColumns,
   gristCreateRecords, gristPatchRecords, gristPatchGrouped, gristDeleteRecords, withTrace,
   fetchAnnuaire, isDoctorantEmployment, isHorsRechercheEmployment, alignGroupOf, ALIGN_GROUPS, applyTargetFilters, loadRejected, loadReviewDecisions, ensureReviewTable, pushReview,
   DECISION_TODO, DECISION_MIXED, DECISIONS, DECISION_CHOICE_OPTIONS, isDecided, reviewDecisionColumns, melerFormula,

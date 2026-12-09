@@ -1,10 +1,11 @@
-// Grist → PostgreSQL import of the work tables (druid-internal docs/plan-migration-postgresql.md, lot 5 b): tasks and
+// Record loader of the seeds, work tables (written for the Grist → PostgreSQL import, druid-internal
+// docs/plan-migration-postgresql.md, lot 5 b; kept for the seeds and the test fixtures): tasks and
 // their events, merge log, alignment reviews, directory import arbitrations, reports (shares, generations), benchmark
-// peer lists. Pure, like gristToPg.ts: the people are those of the directory transformation (stable ids), found again
+// peer lists. Pure, like directory.ts: the people are those of the directory transformation (stable ids), found again
 // through their Grist row (Ref:Annuaire / Annuaire_id) or their uid. Same rules: nothing dropped silently, every case
 // a report entry (row ids and columns only).
 import type { GristRecord } from '../directory/gristMapping';
-import type { DirectoryRows, Issue, IssueCode } from './gristToPg';
+import type { DirectoryRows, Issue, IssueCode } from './directory';
 
 export interface TaskRow {
   legacy_grist_id: number; key: string | null; type: string; base: string | null; channel: string | null; title: string;

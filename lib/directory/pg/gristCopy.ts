@@ -139,10 +139,10 @@ export const massRemoval = (plan: TableCopyPlan, share = 0.05, floor = 50): bool
 
 /**
  * Target document and key of the copy (druid-internal docs/plan-retrait-grist.md, D3): GRIST_COPY_DOC_ID and
- * GRIST_COPY_API_KEY, else the former VITE_GRIST_DOC_ID / GRIST_API_KEY (one release).
+ * GRIST_COPY_API_KEY (the former VITE_GRIST_DOC_ID / GRIST_API_KEY were read until 2.28).
  */
 export const copyTargetFromEnv = (env: Record<string, string | undefined>) => ({
-  docId: (env.GRIST_COPY_DOC_ID || env.VITE_GRIST_DOC_ID || '').trim(),
-  apiKey: (env.GRIST_COPY_API_KEY || env.GRIST_API_KEY || '').trim(),
+  docId: (env.GRIST_COPY_DOC_ID || '').trim(),
+  apiKey: (env.GRIST_COPY_API_KEY || '').trim(),
   apiBase: (env.GRIST_API_BASE || 'https://grist.numerique.gouv.fr/api').replace(/\/+$/, ''),
 });

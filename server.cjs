@@ -192,8 +192,8 @@ const normalizeAcronym = (s) =>
   String(s).toLowerCase().split('\u00b2').join('2').normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]/g, '');
 
 // ── Reduced-precision dates (server-side twin of lib/dates.ts, kept in sync by hand) ────────
-// Canonical fuzzy date: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`; Grist cells may still be epochs
-// (Date columns not yet migrated by scripts/migrate_fuzzy_dates.cjs). `''` when empty/unreadable.
+// Canonical fuzzy date: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`; a cell may still be an epoch (former Grist Date
+// column). `''` when empty/unreadable.
 const FUZZY_DATE_RE = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/;
 const normalizeFuzzyDate = (raw) => {
   if (raw === null || raw === undefined) return '';

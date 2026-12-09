@@ -4,7 +4,7 @@
 // and the browser's merge rules (lib/mergeProposal.ts) work on it. This module reads those fields from a person and one
 // of its memberships, with the cell types the assistant expects (dates as epoch seconds, employer and Scopus as
 // numbers), and writes a set of them back to the person, its identifiers, links, sync traces and the membership.
-// A value the import kept in `extra` (lib/migration/gristToPg.ts) is read back as it was and dropped once rewritten.
+// A value the import kept in `extra` (lib/seed/directory.ts) is read back as it was and dropped once rewritten.
 import { sql, Transaction } from 'kysely';
 import type { DB } from '../../db/schema.gen';
 import { normalizeAcronym } from '../../normalize';

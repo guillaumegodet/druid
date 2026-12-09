@@ -1,6 +1,6 @@
 // Fictitious work tables for the import tests (druid-internal docs/plan-migration-postgresql.md, lot 5 b), pointing to
 // the people of fixtures/gristDirectory.ts (Annuaire rows 101-105). Each case of the work transformation.
-import type { GristWorkInput } from '../../migration/gristToPgWork';
+import type { GristWorkInput } from '../../seed/work';
 import { row } from './gristDirectory';
 
 export const gristWorkFixture = (): GristWorkInput => ({

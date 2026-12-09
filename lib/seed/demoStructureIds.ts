@@ -6,7 +6,7 @@
 // register numbers its units by year of creation), the ROR ids carry letters its alphabet excludes, the HAL structure
 // ids have nine digits, the OpenAlex and Wikidata ids are beyond the ranges assigned, the IdRef numbers carry a wrong
 // check character (as the people of instances/demo/demo-data.mjs), the HAL collections are UDEMO-*. Pure; the database
-// part is lib/migration/loadDemoExtras.ts.
+// part is lib/seed/loadDemoExtras.ts.
 import type { CandidateEvidence, CandidateStrength } from '../structures/alignEngine';
 import { structureIdUrl, type StructureIdType } from '../structures/identifiers';
 

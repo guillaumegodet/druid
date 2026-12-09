@@ -4,7 +4,7 @@
 // theses of the researchers, the identifiers of the labs and the candidates of their alignment (demoStructureIds.ts). Pure:
 // everything is derived from the researchers of instances/<slug>/demo-data.mjs and,
 // when the instance ships one, from its co-authorship network (dashboard-data/network.json, the titles of the
-// publications the « matching » cites); the database part is lib/migration/loadDemoExtras.ts. Nothing here is real: the
+// publications the « matching » cites); the database part is lib/seed/loadDemoExtras.ts. Nothing here is real: the
 // calls are invented (ids prefixed DEMO-, pages under example.org), the theses carry a fictitious national number.
 // Deterministic, except the dates, set relative to the day of the seed so that the calls stay open.
 import { evaluate, rulesFromCallText, type EligibilityRule, type EligibilityVerdict, type EligibilityReason } from '../calls/eligibility';

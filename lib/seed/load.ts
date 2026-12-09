@@ -1,12 +1,12 @@
-// Grist → PostgreSQL import, loading part (druid-internal docs/plan-migration-postgresql.md, lot 5): writes the rows of
-// gristToPg.ts in the transaction it is given, as the database owner (druid_owner). Replays from scratch: the imported
-// tables are emptied first (and the tables that point to them, CASCADE), so a rehearsal can be run again and again
-// until the switch-over. The `updated_at` / audit triggers are off for the bulk load (owner only); one audit_log row
-// records the import instead.
+// Record loader of the seeds, loading part (written for the Grist → PostgreSQL import, druid-internal
+// docs/plan-migration-postgresql.md, lot 5; kept for the seeds and the test fixtures): writes the rows of directory.ts
+// in the transaction it is given, as the database owner (druid_owner). Replays from scratch: the loaded tables are
+// emptied first (and the tables that point to them, CASCADE), so a seed can be run again and again. The `updated_at` /
+// audit triggers are off for the bulk load (owner only); one audit_log row records the load instead.
 import { sql, Transaction } from 'kysely';
 import type { DB } from '../db/schema.gen';
-import type { DirectoryRows, MigrationReport } from './gristToPg';
-import type { WorkRows } from './gristToPgWork';
+import type { DirectoryRows, MigrationReport } from './directory';
+import type { WorkRows } from './work';
 
 /** Tables the directory import fills, in dependency order. */
 export const DIRECTORY_TABLES = [
