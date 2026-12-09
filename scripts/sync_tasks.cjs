@@ -68,7 +68,7 @@
  *   abes_idhal       Annuaire IdHAL missing from the IdRef record (lot ABES channel)
  *
  * DRY-RUN by default; `--apply` writes. Progress file tasks_detect_progress.json
- * (served by /api/tasks/detect/progress). Env: VITE_GRIST_DOC_ID, GRIST_API_KEY.
+ * (served by /api/tasks/detect/progress). Env: DRUID_DATABASE_URL.
  *
  *   node scripts/sync_tasks.cjs                      # dry-run, default rules
  *   node scripts/sync_tasks.cjs --apply --since=2024-01-01
