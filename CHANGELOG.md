@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [2.28.0] — 2026-12-09
+
 ### Ajouté
 - **Supprimer une fiche** : bouton **Supprimer** en haut de la fiche d'une personne (administrateurs de
   l'établissement, stockage PostgreSQL), pour une fiche parasite ou créée par erreur. La personne et toutes ses
