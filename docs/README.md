@@ -6,6 +6,10 @@ description: Par où commencer pour installer, comprendre, faire évoluer et exp
 Cette documentation s'adresse à la personne qui développe ou exploite Druid. Elle suppose de connaître TypeScript et
 PostgreSQL, pas Druid. Pour l'usage de l'application, voir le [centre d'aide](https://druid-aide.guillaumegodet.workers.dev).
 
+Elle se lit sur GitHub, dans le dossier `docs/`, ou sur son site, <https://guillaumegodet.github.io/druid/>, qui
+ajoute la recherche, les schémas, les liens vers le code et une version Markdown de chaque page
+([`/llms.txt`](https://guillaumegodet.github.io/druid/llms.txt)).
+
 ## Par où commencer
 
 | Je veux… | Lire |
@@ -26,4 +30,24 @@ PostgreSQL, pas Druid. Pour l'usage de l'application, voir le [centre d'aide](ht
 
 - Elle décrit le code de la branche `main`. Une PR qui change un comportement décrit ici met la page à jour.
 - Elle ne contient aucune donnée réelle : les exemples viennent de l'instance de démonstration.
-- Une page n'est publiée qu'une fois écrite : pas de page vide en attente.
+- Une page n'est publiée qu'une fois écrite : pas de page vide en attente. Une page en cours d'écriture porte
+  `draft: true` dans son en-tête ; le build du site refuse les mentions `TODO`, `WIP` ou `à compléter` dans une
+  page publiée.
+- Chaque page commence par un en-tête `title` et `description`, sans titre `#` : le site écrit le titre lui-même.
+- Les liens entre pages sont des liens relatifs vers les fichiers `.md`, qui marchent sur GitHub comme sur le site. Un
+  chemin du dépôt écrit en code (`lib/db/core.ts`) devient sur le site un lien vers le fichier, au commit publié.
+
+## Le site
+
+`docs-site/` construit le site avec Starlight, comme le centre d'aide. Il lit les pages de `docs/` là où elles sont.
+La CI le construit à chaque PR (job `docs-site` : en-têtes, liens internes et ancres) ; le workflow
+`.github/workflows/docs-site.yml` le publie sur GitHub Pages après chaque fusion qui touche `docs/` ou `docs-site/`.
+
+Pour le voir en local :
+
+```sh
+cd docs-site
+npm ci
+npm run build       # vérifie les pages, construit dans dist/, vérifie les liens
+npx astro preview   # http://localhost:4321/druid/
+```

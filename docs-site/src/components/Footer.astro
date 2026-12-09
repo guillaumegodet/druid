@@ -1,0 +1,43 @@
+---
+// Starlight override: default footer (last update, edit link, pagination) + the version of Druid and the commit the
+// site was built from, and the renderer of the Mermaid diagrams (plugins/remarkMermaid.mjs).
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { BUILT_AT, COMMIT, REPO_URL, VERSION } from '../lib/repo.mjs';
+
+const short = COMMIT === 'main' ? 'main' : COMMIT.slice(0, 7);
+---
+
+<Default />
+<p class="druid-build">
+	Druid {VERSION} · commit <a href={`${REPO_URL}/tree/${COMMIT}`}><code>{short}</code></a> · construit le {BUILT_AT}
+</p>
+
+<style>
+	.druid-build {
+		margin-top: 1.5rem;
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+	.druid-build a {
+		color: inherit;
+	}
+</style>
+
+<script>
+	// Loads mermaid only on pages that have a diagram, and draws again when the reader switches the theme.
+	const diagrams = () => [...document.querySelectorAll<HTMLElement>('pre.mermaid')];
+	if (diagrams().length) {
+		const { default: mermaid } = await import('mermaid');
+		const draw = async () => {
+			const dark = document.documentElement.dataset.theme !== 'light';
+			mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default', securityLevel: 'strict' });
+			for (const el of diagrams()) {
+				el.removeAttribute('data-processed');
+				el.textContent = el.dataset.diagram ?? '';
+			}
+			await mermaid.run({ nodes: diagrams() });
+		};
+		await draw();
+		new MutationObserver(() => void draw()).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+	}
+</script>

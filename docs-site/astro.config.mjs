@@ -1,0 +1,50 @@
+// @ts-check
+// Technical documentation site of Druid (plan-documentation-technique, § 2 bis and lot 1 b): Starlight publishing the
+// pages of ../docs on GitHub Pages (.github/workflows/docs-site.yml). Same tool and look as the user help centre
+// (../help), which it links to.
+import { defineConfig, passthroughImageService } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import { remarkMermaid } from './src/plugins/remarkMermaid.mjs';
+import { remarkRepoLinks } from './src/plugins/remarkRepoLinks.mjs';
+import { BASE, HELP_URL, REPO_URL, SITE } from './src/lib/repo.mjs';
+
+export default defineConfig({
+	site: SITE,
+	base: BASE || '/',
+	trailingSlash: 'always',
+	// The logo is the only image: no need for sharp.
+	image: { service: passthroughImageService() },
+	markdown: { remarkPlugins: [remarkMermaid, remarkRepoLinks] },
+	integrations: [
+		starlight({
+			title: 'Druid — documentation technique',
+			description:
+				'Installer, comprendre, faire évoluer et exploiter Druid, annuaire de la recherche et outil de pilotage.',
+			logo: { src: '../help/src/assets/druid-logo.png', alt: 'Druid' },
+			favicon: '/favicon.png',
+			defaultLocale: 'root',
+			locales: { root: { label: 'Français', lang: 'fr' } },
+			lastUpdated: true,
+			// Entry files are ../docs/<page>.md relative to this folder: resolved against this URL, they land on
+			// /edit/main/docs/<page>.md.
+			editLink: { baseUrl: `${REPO_URL}/edit/main/docs-site/` },
+			social: [{ icon: 'github', label: 'GitHub', href: REPO_URL }],
+			customCss: ['./src/styles/druid.css'],
+			components: {
+				PageTitle: './src/components/PageTitle.astro',
+				Footer: './src/components/Footer.astro',
+			},
+			sidebar: [
+				{ label: 'Démarrer', items: ['demarrer'] },
+				{ label: 'Comprendre', items: ['architecture', 'glossaire'] },
+				{
+					label: 'Ailleurs',
+					items: [
+						{ label: "Centre d'aide utilisateur", link: HELP_URL, attrs: { target: '_blank' } },
+						{ label: 'Code source', link: REPO_URL, attrs: { target: '_blank' } },
+					],
+				},
+			],
+		}),
+	],
+});
