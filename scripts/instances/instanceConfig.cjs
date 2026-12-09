@@ -55,8 +55,9 @@ const instanceSchema = z.strictObject({
   // Storage of the directory (druid-internal docs/plan-migration-postgresql.md, lots 10 and 12 a): a PostgreSQL database
   // reached through the Hyperdrive binding HYPERDRIVE (HYPERDRIVE__<SLUG> on a shared deployment) — the only storage of
   // target "cloudflare". On target "docker" the server reads DRUID_STORAGE instead; the field only documents the
-  // instance, whose grist block names the document of the nightly read-only copy.
-  storage: z.enum(['grist', 'postgres']).default('grist'),
+  // instance, whose grist block names the document of the nightly read-only copy. PostgreSQL by default since lot 1 of
+  // druid-internal docs/plan-retrait-grist.md (no instance left on Grist).
+  storage: z.enum(['grist', 'postgres']).default('postgres'),
   // PostgreSQL instance hosted in a schema of the control-plane database of a multi-tenant deployment (the public
   // demos on the druid-saas Worker): reached through SAAS_HYPERDRIVE when the deployment has no HYPERDRIVE binding of
   // its own for the instance, every query qualified by this schema. `i_` prefix: never a tenant schema (`t_<slug>`).
@@ -96,10 +97,13 @@ const crossFieldErrors = (c) => {
   if (c.access === 'public' && !c.readOnly) errors.push('access "public" requires readOnly: true (no authentication, no writes)');
   if (c.storage === 'grist' && !c.grist) errors.push('storage "grist" needs the grist block (document of the instance)');
   if (c.storage === 'postgres') {
-    // No document left on a PostgreSQL instance (news items in newsletter_item, axis reviews in axis_review): the key
-    // would be unused.
-    if (c.grist) errors.push('storage "postgres" excludes the grist block (no document is read any more)');
-    if (c.secrets.includes('GRIST_API_KEY')) errors.push('storage "postgres" does not use the GRIST_API_KEY secret');
+    // No document is read on a PostgreSQL instance (news items in newsletter_item, axis reviews in axis_review). The
+    // only Grist document left is the target of the nightly read-only copy of a docker instance (scripts/
+    // copy_pg_to_grist.ts, druid-internal docs/plan-retrait-grist.md D1), written with its own key (D3).
+    if (c.grist && c.target !== 'docker') errors.push('storage "postgres" excludes the grist block on target "cloudflare" (no document is read any more)');
+    if (c.grist && c.grist.extraDocIds.length) errors.push('storage "postgres" reads no other Grist document: extraDocIds must be empty');
+    if (c.grist && !c.secrets.includes('GRIST_COPY_API_KEY')) errors.push('the document of the nightly copy needs the GRIST_COPY_API_KEY secret');
+    if (c.secrets.includes('GRIST_API_KEY')) errors.push('storage "postgres" does not use the GRIST_API_KEY secret (the copy uses GRIST_COPY_API_KEY)');
   }
   if (c.postgres && c.storage !== 'postgres') errors.push('the postgres block requires storage "postgres"');
   if (c.postgres && c.target !== 'cloudflare') errors.push('postgres.schema only exists on target "cloudflare" (shared database of the Worker)');
@@ -113,7 +117,7 @@ const crossFieldErrors = (c) => {
     const fixed = Object.keys(c.capabilities).filter((k) => !TUNABLE_CAPABILITIES.includes(k));
     if (fixed.length) errors.push(`capabilities not settable on target "cloudflare": ${fixed.join(', ')}`);
   }
-  if (c.grist && !c.secrets.includes('GRIST_API_KEY')) errors.push('a Grist doc needs the GRIST_API_KEY secret');
+  if (c.storage === 'grist' && c.grist && !c.secrets.includes('GRIST_API_KEY')) errors.push('a Grist doc needs the GRIST_API_KEY secret');
   if ((c.features.news || c.features.newsletter || c.features.network) && c.target !== 'cloudflare') errors.push('features news/newsletter/network only exist on target "cloudflare"');
   if (c.deployment && c.target !== 'cloudflare') errors.push('deployment only exists on target "cloudflare"');
   return errors;

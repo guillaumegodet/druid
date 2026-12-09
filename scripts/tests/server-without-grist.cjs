@@ -1,0 +1,95 @@
+// Run: docker run --rm -v "$PWD":/app -w /app node:24-slim node scripts/tests/server-without-grist.cjs
+// Lot 1 of druid-internal docs/plan-retrait-grist.md: on PostgreSQL, no route needs a Grist variable any more. Before
+// it, removing VITE_GRIST_DOC_ID / GRIST_API_KEY emptied the scope of a lab account at login, hid « À traiter » and
+// answered 500 on the tasks, conflicts, peer lists, reports and structures.csv routes, although they read PostgreSQL.
+// The server is loaded without any Grist variable nor DRUID_STORAGE (PostgreSQL by default), with a fake storage.
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+for (const name of Object.keys(process.env)) {
+  if (/GRIST/.test(name) || name === 'DRUID_STORAGE') delete process.env[name];
+}
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'druid-no-grist-'));
+process.env.CDB_STRUCT_PATH = path.join(tmp, 'structures.csv');
+
+const { app, CAPABILITIES, resolveAnnuaireLabs, resolveAuthorMentions, useServerStorage } =
+  require(path.join(__dirname, '../../server.cjs'));
+
+let ko = 0;
+const check = (label, got, want) => {
+  const ok = JSON.stringify(got) === JSON.stringify(want);
+  if (!ok) ko++;
+  console.log(`${ok ? 'OK ' : 'KO '} ${label}${ok ? '' : ` → ${JSON.stringify(got)} (expected ${JSON.stringify(want)})`}`);
+};
+
+// Directory rows seen as the former Annuaire table (lib/directory/pg/tableClient.ts on PostgreSQL).
+const TABLES = {
+  Annuaire: [
+    { id: 1, fields: { uid_dyna: 'lab-user', LABO: 'LS2N', rattachement: 'PRINCIPAL', Nom: 'Martin', Prenom: 'Alice', LinkedIn: 'https://www.linkedin.com/in/alice-martin' } },
+    { id: 2, fields: { uid_dyna: 'lab-user', LABO: 'GeM', rattachement: 'HISTORIQUE' } },
+  ],
+  Structures: [{ id: 1, fields: { acronym: 'LS2N' } }],
+};
+// Work ports whose every method answers an empty list, and remembers it was called.
+const calls = [];
+const port = (name) => new Proxy({}, { get: (_, m) => async () => { calls.push(`${name}.${String(m)}`); return []; } });
+useServerStorage({
+  kind: 'postgres',
+  grist: null,
+  tables: { records: async (table, filter) => (TABLES[table] || []).filter((r) => !filter || Object.entries(filter).every(([k, v]) => v.includes(r.fields[k]))) },
+  workPorts: () => ({ tasks: port('tasks'), conflicts: port('conflicts'), peerGroups: port('peerGroups'), reports: port('reports') }),
+});
+
+/** Last handler of a route (after its guards: requireSuperAdmin, requireEstablishmentScope…), called directly. */
+const handlerOf = (method, routePath) => {
+  // Express 5 exposes app.router; app._router is the Express 4 name (a stale local node_modules).
+  const stack = app._router ? app._router.stack : app.router.stack;
+  const layer = stack.find((l) => l.route && l.route.methods[method]
+    && [].concat(l.route.path).includes(routePath));
+  if (!layer) throw new Error(`route not found: ${method.toUpperCase()} ${routePath}`);
+  return layer.route.stack[layer.route.stack.length - 1].handle;
+};
+const call = (method, routePath, { params = {}, body } = {}) => new Promise((resolve, reject) => {
+  const req = {
+    method: method.toUpperCase(), params, body, query: {}, path: routePath,
+    session: { user: { preferred_username: 'admin-user', access: { isSuperAdmin: true, allSlugs: true, labAnchors: [] } } },
+    get: () => undefined,
+  };
+  const res = {
+    statusCode: 200,
+    status(c) { this.statusCode = c; return this; },
+    json(b) { resolve({ status: this.statusCode, body: b }); return this; },
+    send(b) { resolve({ status: this.statusCode, body: b }); return this; },
+    type() { return this; },
+    set() { return this; },
+    setHeader() {},
+  };
+  Promise.resolve(handlerOf(method, routePath)(req, res, reject)).catch(reject);
+});
+
+(async () => {
+  check('HAS_TASKS without a Grist key (PostgreSQL by default)', CAPABILITIES.HAS_TASKS, true);
+  check('labs of a lab account at login: read without a Grist variable', await resolveAnnuaireLabs('lab-user'), ['LS2N']);
+  check('author mentions: read without a Grist variable', (await resolveAuthorMentions(['Alice Martin'])).map((m) => m.name), ['Alice Martin']);
+
+  const answers = {
+    tasks: await call('get', '/api/tasks'),
+    conflicts: await call('get', '/api/import-conflicts'),
+    peerGroups: await call('get', '/api/benchmark/peer-groups'),
+    reports: await call('get', '/api/reports'),
+    structuresCsv: await call('post', '/api/sync-structures-csv'),
+  };
+  for (const [name, r] of Object.entries(answers)) {
+    check(`${name}: answered without a Grist variable`, [r.status, /GRIST/.test(JSON.stringify(r.body))], [r.status < 500 ? r.status : 'not 5xx', false]);
+  }
+  check('tasks: list read from the work ports', answers.tasks.body, { tasks: [] });
+  check('import conflicts: tables read from the work ports', answers.conflicts.body, { tables: [] });
+  check('peer lists: read from the work ports', answers.peerGroups.body, { groups: [] });
+  check('structures.csv: written from the directory tables', [answers.structuresCsv.body, fs.existsSync(process.env.CDB_STRUCT_PATH)], [{ success: true, count: 1 }, true]);
+  check('work ports reached', ['tasks.ensure', 'tasks.tasks', 'conflicts.tables', 'peerGroups.list'].every((c) => calls.includes(c)), true);
+
+  fs.rmSync(tmp, { recursive: true, force: true });
+  console.log(ko ? `\n${ko} failure(s)` : '\nAll checks passed');
+  process.exit(ko ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

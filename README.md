@@ -107,7 +107,8 @@ Les réglages des instances Cloudflare sont décrits dans [`instances/README.md`
   chats. Sur Cloudflare, des Pages Functions (`functions/`) jouent ce rôle avec les mêmes modules.
 - **Données** : **PostgreSQL** (schéma versionné dans `db/migrations`, migrations dbmate, requêtes Kysely, journal
   d'audit) ; exports du back-end bibliométrique montés en lecture seule ; validation par Zod. Le stockage Grist des
-  débuts reste disponible (`DRUID_STORAGE=grist`) pour la transition, le document n'est plus la source de vérité.
+  débuts n'est plus utilisé par aucune instance (`DRUID_STORAGE=grist`, retiré prochainement) ; seule une copie
+  nocturne en lecture seule vers un document Grist subsiste à Nantes (`scripts/copy_pg_to_grist.ts`).
 - **Scripts** (`scripts/`) : synchronisations LDAP, IdRef, ORCID, HAL, OpenAlex et Scopus, alignement des structures,
   collecte des appels (portail Funding & Tenders, ANR) et calcul des éligibilités, thèses (theses.fr), fusion des
   doublons, export ABES, import Grist → PostgreSQL, seed des démos, publieur du graphe, runner multi-établissements.
@@ -125,9 +126,11 @@ npm run test:db      # tests d'intégration PostgreSQL (DATABASE_URL)
 
 Principales variables d'environnement (`.env`) :
 
-- `DRUID_STORAGE` : `postgres` (recommandé) avec `DRUID_DATABASE_URL` (rôle `druid_app`, voir `db/roles.sql`) ; ou
-  `grist` (par défaut, transition) avec `VITE_GRIST_DOC_ID` et `GRIST_API_KEY` **côté serveur uniquement**. Le
-  serveur et les jobs (`scripts/lib/storage.cjs`) suivent le même réglage.
+- `DRUID_DATABASE_URL` : base PostgreSQL de l'annuaire (rôle `druid_app`, voir `db/roles.sql`). `DRUID_STORAGE`
+  vaut `postgres` par défaut ; aucune variable Grist n'est nécessaire. Le serveur et les jobs
+  (`scripts/lib/storage.cjs`) suivent le même réglage.
+- `GRIST_COPY_DOC_ID`, `GRIST_COPY_API_KEY` : seulement pour la copie nocturne vers un document Grist
+  (`scripts/copy_pg_to_grist.ts`), **côté serveur uniquement**.
 - `KEYCLOAK_URL`, `KEYCLOAK_REALM`, `KEYCLOAK_CLIENT_ID`, `APP_URL`, `SESSION_SECRET` : authentification et session ;
   `KEYCLOAK_ESTABLISHMENT_GROUP`, `KEYCLOAK_LAB_VIEWER_GROUP` : groupes qui portent les droits établissement / labo.
 - `DRUID_SERVICE_TOKENS` : jetons de service des clients machine (druid-biblio…), qui lisent l'annuaire sans session

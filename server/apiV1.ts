@@ -60,10 +60,11 @@ import { observeLdapFields } from '../lib/directory/pg/ldapObserve';
 import { createFieldConflictsStore } from '../lib/directory/pg/fieldConflicts';
 
 export interface ApiV1Options {
-  gristApiBase: string;
-  gristDocId: string;
-  gristApiKey: string;
-  /** Other documents the instance may read (GRIST_EXTRA_DOC_IDS: axes curation of a structure). */
+  /** Grist document of the directory: storage = grist only (druid-internal docs/plan-retrait-grist.md, lot 1). */
+  gristApiBase?: string;
+  gristDocId?: string;
+  gristApiKey?: string;
+  /** Other documents the instance may read (GRIST_EXTRA_DOC_IDS: axes curation of a structure), storage = grist only. */
   gristExtraDocIds?: string[];
   /** Folder holding the caches of the sync scripts (ldap_status_cache.json…), dist/ being the fallback — same rule
    * as the cache routes of server.cjs. */
@@ -72,7 +73,7 @@ export interface ApiV1Options {
   hasLdap?: boolean;
   /** Qualinka engine for the IdRef search (capability HAS_QUALINKA). */
   hasQualinka?: boolean;
-  /** Storage of the directory and of the work tables (DRUID_STORAGE, lot 6 f): Grist by default. */
+  /** Storage of the directory and of the work tables (DRUID_STORAGE, lot 6 f): PostgreSQL by default. */
   storage?: StorageKind;
   /** PostgreSQL of the instance (DRUID_DATABASE_URL, role druid_app), with storage = postgres. */
   databaseUrl?: string;
@@ -171,24 +172,22 @@ const projectChatOf = (db: Parameters<typeof createCallPassageStore>[0]) => {
 };
 
 export const createServerStorage = (options: ApiV1Options) => {
-  if (!options.gristDocId) throw new Error('VITE_GRIST_DOC_ID is not set: no directory document to serve');
+  const kind: StorageKind = options.storage ?? 'postgres';
+  if (kind === 'postgres' && !options.databaseUrl) throw new Error('DRUID_STORAGE=postgres needs DRUID_DATABASE_URL');
+  // A Grist document is only read with storage = grist (druid-internal docs/plan-retrait-grist.md, lot 1): on PostgreSQL
+  // no Grist variable is needed, and the axis corrections of the Grist document of Centrale are no longer read (D2).
   const readers = new Map<string, GristClient>();
   const allowedDocs = new Set([options.gristDocId, ...(options.gristExtraDocIds || [])].filter(Boolean));
   const readerFor = (docId: string): GristClient | null => {
     if (!allowedDocs.has(docId)) return null;
     if (!readers.has(docId)) {
       readers.set(docId, createGristReader({
-        apiBase: options.gristApiBase, docId, apiKey: options.gristApiKey, userAgent: 'Druid-CRISalid/1.0',
+        apiBase: options.gristApiBase || 'https://grist.numerique.gouv.fr/api', docId, apiKey: options.gristApiKey || '',
+        userAgent: 'Druid-CRISalid/1.0',
       }));
     }
     return readers.get(docId)!;
   };
-  const main = readerFor(options.gristDocId)!;
-  const kind: StorageKind = options.storage ?? 'grist';
-  if (kind === 'postgres' && !options.databaseUrl) throw new Error('DRUID_STORAGE=postgres needs DRUID_DATABASE_URL');
-  // Publications: news items in PostgreSQL on an instance on PostgreSQL (lot 14 a), in the Grist document otherwise;
-  // axis corrections in the Grist document of the structure in both cases (until lot 10).
-  const gristPublications = createGristPublicationsStore({ main, readerFor });
   const ldapStatus = jsonFileLoader<Record<string, any>>(options.appRoot, 'ldap_status_cache.json', {});
   const ldapCandidates = jsonFileLoader<any>(options.appRoot, 'ldap_candidates_cache.json', { proposals: [], ambiguous: [] });
   const ldapStructures = jsonFileLoader<Record<string, any>>(options.appRoot, 'structures_ldap_cache.json', {});
@@ -207,11 +206,11 @@ export const createServerStorage = (options: ApiV1Options) => {
     const db = createDb({ connectionString: options.databaseUrl!, max: 8 });
     // Same assembly as the Cloudflare Functions (lib/directory/pg/storage.ts, lot 10 a).
     const { repository, commands, publications, tables, align, structureAlign } = createPgStorage({
-      db, loadLdapCache: ldapStatus, gristPublications, tablesActor: 'server',
+      db, loadLdapCache: ldapStatus, tablesActor: 'server',
       align: { caches, texts: tokenAlignTexts, hasQualinka },
     });
     return {
-      kind, grist: main, publications, repository, commands, tables,
+      kind, grist: null as GristClient | null, publications, repository, commands, tables,
       ldap: options.hasLdap ? createPgLdapCommands({ db, repository, ldap: ldapSource }) : undefined,
       /** After each LDAP sync (server.cjs): LDAP values of the fields merged by source, stored as the `ldap` source
        * (druid-internal `docs/plan-maj-chercheurs.md`, lot 2 a). */
@@ -259,10 +258,13 @@ export const createServerStorage = (options: ApiV1Options) => {
       projectChat: projectChatOf(db),
     };
   }
+  if (!options.gristDocId) throw new Error('DRUID_STORAGE=grist needs VITE_GRIST_DOC_ID: no directory document to serve');
+  const main = readerFor(options.gristDocId)!;
+  const gristPublications = createGristPublicationsStore({ main, readerFor });
   const repository = createGristDirectoryRepository({ grist: main, loadLdapCache: ldapStatus });
   const commands = createGristDirectoryCommands({ grist: main, repository });
   return {
-    kind, grist: main, publications: gristPublications, repository, commands, tables: main,
+    kind, grist: main as GristClient | null, publications: gristPublications, repository, commands, tables: main,
     ldap: options.hasLdap ? createGristLdapCommands({ grist: main, repository, annuaireColumns: commands.annuaireColumns, ldap: ldapSource }) : undefined,
     align: createGristAlignCommands({ grist: main, repository, annuaireColumns: commands.annuaireColumns, texts: tokenAlignTexts, hasQualinka, caches }),
     workPorts: null,

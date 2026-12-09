@@ -10,12 +10,12 @@ import { createPgDirectoryCommands } from './pg/commands';
 import { createPgTableClient } from './pg/tableClient';
 
 /**
- * Storage of the directory (lot 6 f): `DRUID_STORAGE=postgres` (with DRUID_DATABASE_URL, role druid_app) or `grist`
- * (default — the Cloudflare instances, and Nantes until the switch).
+ * Storage of the directory (lot 6 f): `DRUID_STORAGE=postgres` (default, with DRUID_DATABASE_URL, role druid_app) or
+ * `grist` (no instance left since 2026-10-19; mode removed in lot 2 of druid-internal docs/plan-retrait-grist.md).
  */
 export type StorageKind = 'grist' | 'postgres';
 export const storageKindFromEnv = (env: Record<string, string | undefined>): StorageKind => {
-  const kind = String(env.DRUID_STORAGE || 'grist').trim().toLowerCase();
+  const kind = String(env.DRUID_STORAGE || 'postgres').trim().toLowerCase();
   if (kind !== 'grist' && kind !== 'postgres') throw new Error(`DRUID_STORAGE must be grist or postgres, not « ${kind} »`);
   if (kind === 'postgres' && !env.DRUID_DATABASE_URL) throw new Error('DRUID_STORAGE=postgres needs DRUID_DATABASE_URL');
   return kind;

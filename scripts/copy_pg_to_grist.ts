@@ -10,14 +10,18 @@
  * the document. Formula columns are never written. The report (JSON + Markdown) names tables, row ids and columns,
  * never a value.
  *
- * Usage (env DRUID_STORAGE=postgres, DRUID_DATABASE_URL, VITE_GRIST_DOC_ID, GRIST_API_KEY[, GRIST_API_BASE]):
+ * The only part of Druid that still needs Grist (druid-internal docs/plan-retrait-grist.md, D1): its own variables,
+ * GRIST_COPY_DOC_ID and GRIST_COPY_API_KEY (D3), the former VITE_GRIST_DOC_ID / GRIST_API_KEY being read as a fallback
+ * for one release.
+ *
+ * Usage (env DRUID_DATABASE_URL, GRIST_COPY_DOC_ID, GRIST_COPY_API_KEY[, GRIST_API_BASE]):
  *   node scripts/.build/copy_pg_to_grist.cjs [--apply] [--force] [--out=<directory>] [--tables=Annuaire,Structures]
  */
 import { mkdirSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { closeDatabases, databaseFromEnv, gristClientFromEnv, storageKindFromEnv } from '../lib/directory/jobStorage';
 import { createPgTableClient } from '../lib/directory/pg/tableClient';
-import { COPIED_TABLES, copyActions, massRemoval, planTableCopy, type TableCopyPlan } from '../lib/directory/pg/gristCopy';
+import { COPIED_TABLES, copyActions, copyTargetFromEnv, massRemoval, planTableCopy, type TableCopyPlan } from '../lib/directory/pg/gristCopy';
 
 const args = process.argv.slice(2);
 const APPLY = args.includes('--apply');
@@ -25,14 +29,15 @@ const FORCE = args.includes('--force');
 const OUT = (args.find((a) => a.startsWith('--out=')) || '--out=scripts/.build/pg_to_grist').slice(6);
 const ONLY = (args.find((a) => a.startsWith('--tables=')) || '').slice(9).split(',').filter(Boolean);
 
+const TARGET = copyTargetFromEnv(process.env);
+
 /** POST /apply on the document (user actions: BulkAddRecord takes explicit row ids, the REST /records does not). */
 const applyActions = async (actions: unknown[][]) => {
-  const base = (process.env.GRIST_API_BASE || 'https://grist.numerique.gouv.fr/api').replace(/\/+$/, '');
-  const url = `${base}/docs/${encodeURIComponent(process.env.VITE_GRIST_DOC_ID || '')}/apply`;
+  const url = `${TARGET.apiBase}/docs/${encodeURIComponent(TARGET.docId)}/apply`;
   for (const action of actions) {
     const resp = await fetch(url, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.GRIST_API_KEY || ''}`, 'Content-Type': 'application/json', 'User-Agent': 'Druid-CRISalid-pg_to_grist/1.0' },
+      headers: { Authorization: `Bearer ${TARGET.apiKey}`, 'Content-Type': 'application/json', 'User-Agent': 'Druid-CRISalid-pg_to_grist/1.0' },
       body: JSON.stringify([action]),
     });
     if (!resp.ok) throw new Error(`Grist HTTP ${resp.status} on ${String(action[0])} ${String(action[1])}: ${(await resp.text()).slice(0, 300)}`);
@@ -49,7 +54,9 @@ async function main() {
   if (storageKindFromEnv(process.env) !== 'postgres') throw new Error('DRUID_STORAGE is not postgres: the directory is in the Grist document, nothing to copy');
   const db = databaseFromEnv(process.env);
   const source = createPgTableClient({ db, actor: 'job:pg_to_grist' });
-  const grist = gristClientFromEnv(process.env, 'Druid-CRISalid-pg_to_grist/1.0');
+  if (!TARGET.docId || !TARGET.apiKey) throw new Error('GRIST_COPY_DOC_ID / GRIST_COPY_API_KEY not configured');
+  const grist = gristClientFromEnv({ VITE_GRIST_DOC_ID: TARGET.docId, GRIST_API_KEY: TARGET.apiKey, GRIST_API_BASE: TARGET.apiBase },
+    'Druid-CRISalid-pg_to_grist/1.0');
   const tables = COPIED_TABLES.filter((t) => !ONLY.length || ONLY.includes(t));
   const report: Record<string, unknown>[] = [];
   let refused = 0;
@@ -69,7 +76,7 @@ async function main() {
   }
   mkdirSync(OUT, { recursive: true });
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-  const doc = { generatedAt: new Date().toISOString(), mode: APPLY ? 'apply' : 'dry-run', document: process.env.VITE_GRIST_DOC_ID?.slice(0, 4), tables: report };
+  const doc = { generatedAt: new Date().toISOString(), mode: APPLY ? 'apply' : 'dry-run', document: TARGET.docId.slice(0, 4), tables: report };
   writeFileSync(join(OUT, `copy-${stamp}.json`), JSON.stringify(doc, null, 1));
   writeFileSync(join(OUT, `copy-${stamp}.md`), [
     `# Copie PostgreSQL → Grist — ${doc.generatedAt} (${doc.mode})`, '',

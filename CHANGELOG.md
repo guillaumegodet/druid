@@ -19,6 +19,13 @@ données à exécuter au déploiement).
   « Fiche supprimée », d'où **Restaurer** la fait revenir (les appartenances d'une même fiche reviennent sur une seule
   personne). Route `POST /api/v1/people/<id>/deletion`, capacité `HAS_RECORD_DELETE`.
 
+### Modifié
+- **Plus aucune variable Grist nécessaire sur PostgreSQL** : `DRUID_STORAGE` vaut `postgres` par défaut (serveur,
+  jobs, validateur d'instance) ; le périmètre d'un compte labo à la connexion, la rubrique « À traiter », les
+  conflits d'import, les listes de pairs, « Mes rapports », l'export `structures.csv` et les mentions de la veille ne
+  dépendent plus de `VITE_GRIST_DOC_ID` / `GRIST_API_KEY`. Les corrections d'axes du document Grist de Centrale ne
+  sont plus lues (plus utilisées depuis octobre).
+
 ### Corrigé
 - **Synchroniser › LDAP › Vérifier les existants** : « Appliquer » échouait (« Stockage de l'annuaire indisponible »)
   quand on l'envoyait juste après une synchronisation, pendant que le serveur enregistrait encore les valeurs LDAP
@@ -32,6 +39,13 @@ données à exécuter au déploiement).
   appartient à une seule personne. Elle est maintenant signalée comme doublon (non cochée, ignorée à l'ajout), avec la
   marche à suivre : ajouter l'appartenance à la fiche existante, puis supprimer le doublon. Le bouton « Fusionner »
   reste réservé aux doublons du même labo.
+
+### Migration
+- **Variables de la copie nocturne vers Grist** : renommer `VITE_GRIST_DOC_ID` → `GRIST_COPY_DOC_ID` et
+  `GRIST_API_KEY` → `GRIST_COPY_API_KEY` dans `.env` (lus par `copy_pg_to_grist` et par la sauvegarde `.grist` de
+  `deploy.sh` ; les anciens noms restent lus pendant cette version), puis retirer `GRIST_EXTRA_DOC_IDS`. Dans
+  `instance.json` (cible docker) : `"storage": "postgres"`, bloc `grist` sans `extraDocIds`, secret
+  `GRIST_COPY_API_KEY` à la place de `GRIST_API_KEY`.
 
 ## [2.27.0] — 2026-12-08
 
