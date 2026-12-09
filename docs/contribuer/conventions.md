@@ -24,7 +24,7 @@ décrite dans [CONTRIBUTING.md](../../CONTRIBUTING.md).
   Un `context` distingue deux traductions d'un même texte anglais (`Closed` → « Fermé » / « Fermée »).
   `lib/__tests__/i18nSourceLang.test.ts` refuse un identifiant en français.
 - **Une valeur de donnée citée dans un commentaire reste telle quelle**, en français si la donnée l'est : statuts
-  (« Parti », « Validé — conflit »), noms de colonnes (`Corps_grade`, `LIB_TYPE_EMPLOI`), libellés d'onglets
+  (« Parti », « Départ »), noms de colonnes (`Corps_grade`, `LIB_TYPE_EMPLOI`), libellés d'onglets
   (« Sans obligation de recherche »). Les mettre entre « » ou entre accents graves : le vérificateur les ignore.
 - Les identifiants déjà en français (`labo`, `doublons`, `annuaire`…) ne sont pas renommés ; les nouveaux identifiants
   sont en anglais.
@@ -39,6 +39,7 @@ node scripts/tests/check_comments_lang.cjs [--list] [--strict] [chemins...]
 `npm run lint:comments` le lance en mode strict, et `lib/__tests__/commentsLang.test.ts` fait la même analyse sous
 `npm test` : **un commentaire en français fait échouer les tests** (`COMMENTS_LANG_STRICT=0` le ramène à un simple
 rapport). L'heuristique laisse passer les lignes françaises sans accent : relire les commentaires pendant la revue.
+Il ne lit que les fichiers suivis par git (`git ls-files`) : un fichier nouveau n'est vérifié qu'après `git add`.
 
 ## Glossaire français-anglais
 
@@ -92,6 +93,20 @@ de la documentation relie de son côté les termes de l'interface aux noms du co
 | puce (filtre) | chip | |
 | pastille | badge | |
 | infobulle | tooltip | |
+
+## Code partagé entre `lib/` et les scripts
+
+Le code de l'application est en TypeScript (`lib/`, `server/`, `components/`) ; les scripts planifiés de `scripts/`
+sont en grande partie en CommonJS (`.cjs`) et tournent avec `node`, sans compilation. L'image Docker n'embarque pas
+`lib/` : seulement `scripts/`, `server.cjs`, le bundle `server-api.cjs` et le front construit (`Dockerfile`). Un script
+ne peut donc pas importer `lib/` directement. Deux pratiques existent :
+
+- **passer par le bundle** `server-api.cjs` (construit par `npm run build:server` depuis `server/apiV1.ts`), comme
+  `scripts/lib/storage.cjs` pour l'accès à l'annuaire : une seule source, mais le script exige un build ;
+- **à défaut, une copie**, signalée par un commentaire qui nomme l'original (« ported from
+  lib/presence.ts ») **et** protégée par un test de parité dans `lib/__tests__/`, comme `tasks.test.ts` pour
+  `lib/tasks.ts` et `scripts/lib/tasks_schema.cjs`. Une copie sans test dérive : c'est arrivé à la règle de présence
+  (voir les pièges de la fiche [Annuaire](../domaines/annuaire.md#pièges-connus)).
 
 ## Renvois vers la documentation
 

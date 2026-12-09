@@ -21,7 +21,7 @@ Docker sert les deux environnements : aucun réglage d'instance n'est compilé d
 | Branche | Rôle |
 |---|---|
 | `main` | intégration : toujours construisible, déployée sur le test |
-| `feature/<sujet>` | une évolution ou un correctif, courte durée de vie, fusionnée dans `main` par PR |
+| `<type>/<sujet>` | une évolution ou un correctif, courte durée de vie, fusionnée dans `main` par PR ; le préfixe reprend le type du commit principal (`feature/`, `fix/`, `refactor/`, `docs/`, `chore/`…) |
 | `release` | pointe sur la dernière version en production (avancée par la procédure de release) |
 | `hotfix/<X.Y>` | correctif urgent créé depuis le tag en production, puis reporté dans `main` |
 
@@ -49,8 +49,8 @@ Format [Conventional Commits](https://www.conventionalcommits.org/fr/), vérifi�
 | `docs`, `test`, `build`, `ci`, `chore` | documentation, tests, outillage | — |
 | `revert` | annulation d'un commit | selon le commit annulé |
 
-Un `!` après le type (`feat(api)!: …`) signale une **rupture** (version majeure) : schéma Grist incompatible,
-suppression d'une fonction, changement de configuration obligatoire.
+Un `!` après le type (`feat(api)!: …`) signale une **rupture** (version majeure) : migration qui empêche
+la version précédente de tourner, suppression d'une fonction, changement de configuration obligatoire.
 
 Le code, les commentaires et les messages de commit sont en anglais ; l'interface est traduite en français
 (`npm run i18n:extract`, voir `README.md`).
@@ -64,7 +64,8 @@ et affichée dans l'application (sous le logo).
 - **Correctif de sécurité** : release `X.Y.(Z+1)` sans attendre, depuis une branche `hotfix/<X.Y>` si
   `main` contient déjà des évolutions non recettées.
 - **Contenu** : chaque PR qui change le comportement ajoute une ligne à la section « Non publié » de
-  [`CHANGELOG.md`](CHANGELOG.md), qui devient la note de version.
+  [`CHANGELOG.md`](CHANGELOG.md), qui devient la note de version. Une PR sans effet visible (refactorisation,
+  tests, CI, documentation) n'en ajoute pas, sauf si elle intéresse l'exploitant (rubrique « Modifié »).
 - **Tag** : annoté et signé (`git tag -s vX.Y.Z`), créé par la procédure de release après recette de
   l'image sur l'environnement de test.
 
@@ -82,7 +83,7 @@ Trois commandes, chacune à sa place :
 porte pas la version ou dont la CI n'est pas verte. Il construit l'image **une fois par version**, depuis une
 extraction propre du tag (jamais depuis une copie de travail), la déploie sur le test puis, après recette, la
 **même image** en production. Avant la production : dump de la base PostgreSQL (`DB_CONTAINER`, vérifié par
-`pg_restore -l`), sauvegarde du document Grist et des fichiers d'exécution ; après : contrôle de santé, et retour
+`pg_restore -l`), sauvegarde du document de la copie Grist s'il y en a une, et des fichiers d'exécution ; après : contrôle de santé, et retour
 automatique à l'image précédente en cas d'échec. Chaque déploiement est consigné (date, opérateur, cible,
 version, commit, image, résultat). Revenir à une version antérieure :
 `deploy.sh prod <version> --skip-test-check`.
@@ -133,3 +134,9 @@ release (même de version inchangée, voir `--skip-test-check`) suffit à appliq
 Le dépôt ne contient aucune donnée réelle (noms, identifiants de personnes, adresses internes, clés) :
 jeux de test fictifs, identifiants inventés, adresses `example.org`. Les données et réglages propres à
 chaque établissement vivent dans des dépôts privés.
+
+La garde de publication (`node scripts/publication/check_public_tree.mjs`, lancée par la CI) cherche les hôtes et
+adresses internes, les chaînes qui ressemblent à des secrets et les `instance.json` qui ne respectent pas les règles
+publiques. Les **noms** à refuser forment une liste privée (`PUBLIC_DENYLIST`) : sans elle, la garde l'annonce
+(« no PUBLIC_DENYLIST — names are not checked ») et ne vérifie pas les noms. C'est le cas de la CI et d'un
+contributeur extérieur ; le mainteneur la passe avec la liste avant de pousser.

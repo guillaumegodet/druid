@@ -7,17 +7,17 @@ Cette page installe Druid sur un poste de développement, avec une base PostgreS
 l'instance de démonstration (54 personnes, 13 structures, appels à projets, thèses, réseau de cosignatures). Elle
 n'a besoin ni de Keycloak, ni de LDAP, ni d'un compte Cloudflare.
 
-La procédure a été rejouée de bout en bout le 2026-12-09, dans des conteneurs vierges (`node:24-slim` et
-`postgres:17`), sur la version 2.27.0. Durées mesurées, téléchargements compris :
+La procédure a été rejouée de bout en bout dans des conteneurs vierges (`node:24` et `postgres:17`), en dernier le
+2026-12-10 par une personne qui découvrait le projet. Ordres de grandeur, téléchargements compris :
 
 | Étape | Durée |
 |---|---|
-| `npm ci` | 35 s |
-| rôles, migrations et données de démo | 11 s |
-| `npm run build` | 1 min 25 s |
+| `npm ci` | 25 à 35 s |
+| rôles, migrations et données de démo | 10 à 15 s |
+| `npm run build` | 1 à 1,5 min |
 | premier lancement de `wrangler pages dev` (téléchargement compris) | 40 s |
-| `npm test` (1 126 tests) | 1 min 30 s |
-| `npm run test:db` (136 tests) | 1 min 40 s |
+| `npm test` | 1,5 min |
+| `npm run test:db` | 1,5 à 2 min |
 
 ## Ce qu'il faut sur le poste
 
@@ -46,7 +46,7 @@ posés à part.
 docker run -d --name druid-pg -p 5432:5432 \
   -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=druid postgres:17
 
-# attendre que la base réponde, puis :
+until docker exec druid-pg pg_isready -U postgres -q; do sleep 1; done   # quelques secondes
 docker exec -i druid-pg psql -U postgres -d druid -v ON_ERROR_STOP=1 -q < db/roles.sql
 docker exec druid-pg psql -U postgres -d druid -v ON_ERROR_STOP=1 -qc \
   "ALTER ROLE druid_owner PASSWORD 'owner'; ALTER ROLE druid_app PASSWORD 'app'"
@@ -104,8 +104,19 @@ curl -s localhost:8788/api/me | head -c 300                # instance « Univers
 curl -s localhost:8788/api/v1/people | head -c 300         # les 54 fiches de la démo
 ```
 
-Ouvrir ensuite <http://localhost:8788> dans le navigateur. Une modification d'une fiche (`PUT /api/v1/people/<id>`)
-est enregistrée en base et tracée dans la table `audit_log`, comme en production.
+Ouvrir ensuite <http://localhost:8788> dans le navigateur. Une modification d'une fiche est enregistrée en base et
+tracée dans la table `audit_log`, comme en production. Par l'API :
+
+```sh
+curl -s localhost:8788/api/v1/people | jq '.items[0]' > fiche.json     # une fiche, telle que l'API la renvoie
+# modifier un champ de fiche.json, puis renvoyer la fiche entière sous son numéro technique :
+curl -s -X PUT -H 'Content-Type: application/json' --data @fiche.json \
+  "localhost:8788/api/v1/people/$(jq .gristRowId fiche.json)"           # {"ok":true}
+```
+
+Le `PUT` attend la fiche complète et, dans l'adresse, le numéro technique `gristRowId`, pas l'identifiant `id`
+(`roussel-c`) : avec l'`id`, la réponse est `400 Invalid record`. Le nom `gristRowId` date de l'ancien stockage ; il
+désigne la ligne d'appartenance (`membership`) de la fiche (voir [Annuaire](domaines/annuaire.md)).
 
 ## 6. Les tests
 
@@ -135,4 +146,5 @@ builds Cloudflare et la vérification des types Kysely.
 L'autre façon de faire tourner Druid, celle d'une instance d'établissement, est le serveur Node `server.cjs`
 (`npm run build`, puis `node server.cjs`). Il exige un Keycloak pour l'authentification et sert les fonctions
 propres à cette cible : synchronisation LDAP, tâches planifiées, tableau de bord alimenté par druid-biblio. Sa
-configuration sera décrite dans la partie exploitation de cette documentation.
+configuration est décrite dans [Configuration](exploitation/configuration.md), son déploiement dans
+[Déploiement](exploitation/deploiement.md).

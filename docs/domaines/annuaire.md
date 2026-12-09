@@ -57,6 +57,12 @@ script. Les tables et leurs liens sont décrits dans le [modèle de données](..
 4. Sans cache LDAP (instance sans LDAP, synchronisation jamais lancée), l'absence d'un uid dans le cache ne prouve
    rien : la présence ne vient alors que des dates et des validations.
 
+   Rien n'est stocké : une fiche sort de « Départ » ou de « Parti » dès que les données lues changent. Le compte LDAP
+   redevient actif ; l'employeur devient un autre établissement, ce qui fait du compte un compte d'hébergement ; la
+   fin d'emploi est repoussée au-delà de trois mois ou effacée. Une validation « présent » ne suffit pas tant que le
+   compte LDAP est en fermeture ou absent ; une validation « départ » maintient la fiche en « Départ » même si le compte
+   redevient actif, jusqu'à ce qu'on la change ([décision 0009](../decisions/0009-depart-constate-prioritaire.md)).
+
 ### Écriture d'une fiche
 
 5. **Périmètre.** Le droit établissement écrit partout. Un droit labo n'écrit que les appartenances de ses labos, comparés
@@ -144,6 +150,11 @@ CRISalid le lisent chaque nuit (voir [Tâches planifiées](../exploitation/tache
 
 ## Pièges connus
 
+- **La règle de présence a une copie** : `scripts/sync_tasks.cjs` (section « Presence as Druid shows it ») réécrit
+  `derivePresence` en CommonJS, faute de pouvoir importer `lib/presence.ts`. La copie a déjà dérivé : une validation
+  sans portée n'y compte pas (alors que `lib/validation.ts` la lit comme « statut et rattachement »), et sans cache LDAP
+  elle tient tout uid réel pour « parti ». Elle laisse de côté, volontairement, la règle du retraité (voir son
+  en-tête). Toute modification de la règle se reporte dans les deux.
 - **L'établissement « maison » est écrit en dur** : `HOME_EMPLOYER` dans `lib/validation.ts` (et sa copie dans
   `scripts/sync_tasks.cjs`) désigne Nantes Université. L'axe employeur (`home` / `external`) et la lecture des comptes
   LDAP hébergés en dépendent ; une autre instance doit le savoir.

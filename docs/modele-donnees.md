@@ -80,8 +80,10 @@ La **présence** se calcule dans cet ordre :
 
 1. fin d'emploi **et** fin d'appartenance passées : `PARTI`, avant tout le reste ;
 2. une **validation** par une liste fiable (colonnes `presence_validated`, `presence_status`,
-   `presence_validated_on`, portée `presence_validation_scope` qui comprend `statut` ou est vide) donne sa valeur, sauf si les
-   sources ont signalé un départ depuis la date de validation ;
+   `presence_validated_on`, portée `presence_validation_scope` qui comprend `statut` ou est vide) donne sa valeur, sauf
+   départ constaté par les sources : compte LDAP disparu ou en fermeture (l'état du compte n'est pas daté : il
+   l'emporte quelle que soit la date de validation), ou fin d'emploi passée ou dans les trois mois et pas antérieure à
+   la validation ([décision 0009](decisions/0009-depart-constate-prioritaire.md)) ;
 3. retraité sans éméritat : `PARTI` ;
 4. départ signalé par les sources : compte LDAP disparu (`PARTI`) ou en fermeture (`DEPART`), sauf pour une personne
    employée par un autre établissement ; fin d'emploi passée (`PARTI`) ou dans les trois mois (`DEPART`) ;
