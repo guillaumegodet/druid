@@ -3266,19 +3266,28 @@ app.all('/api/grist/*splat', (req, res) => res.status(410).json({ error: 'Grist 
 const LDAP_PROGRESS_PATH = 'ldap_status_progress.json';
 const STRUCT_LDAP_PROGRESS_PATH = 'structures_ldap_progress.json';
 
+// Storage of the LDAP values in the records after a sync (observeLdapFields, ~40 s on PostgreSQL): the sync counts as
+// running until it ends. An apply sent from « Check the existing » during it locked the same people in another order:
+// deadlock, the apply failed (2026-12-09). Start date while it runs, null otherwise.
+let ldapFieldsSince = null;
+const ldapFieldsProgress = (p) => (ldapFieldsSince ? { ...p, running: true, phase: 'fields', since: ldapFieldsSince } : p);
+
 app.get('/api/sync-ldap-trigger', requireEstablishmentScope, (req, res) => {
   const running = runningProgress(LDAP_PROGRESS_PATH);
   if (running) return res.status(409).json({ error: 'An LDAP synchronization is already running', progress: running });
+  if (ldapFieldsSince) return res.status(409).json({ error: 'An LDAP synchronization is already running', progress: ldapFieldsProgress({}) });
   try {
     console.log('[Sync] Triggering LDAP sync...');
     const child = startBackgroundRun('LDAP', LDAP_PROGRESS_PATH, {}, ['scripts/sync_ldap.cjs', `--progress=${LDAP_PROGRESS_PATH}`]);
     // PostgreSQL: the birth date and grade of the fresh cache stored as the `ldap` source of the fields merged by
     // source, which replace the display overlay (druid-internal `docs/plan-maj-chercheurs.md`, lot 2 a).
+    if (serverStorage?.observeLdapFields) ldapFieldsSince = new Date().toISOString();
     child.on('exit', (code) => {
-      if (code !== 0 || !serverStorage?.observeLdapFields) return;
+      if (code !== 0 || !serverStorage?.observeLdapFields) { ldapFieldsSince = null; return; }
       serverStorage.observeLdapFields()
         .then((s) => console.log('[Sync LDAP] merged fields', JSON.stringify(s)))
-        .catch((err) => console.error('[Sync LDAP] merged fields failed:', err.message));
+        .catch((err) => console.error('[Sync LDAP] merged fields failed:', err.message))
+        .finally(() => { ldapFieldsSince = null; });
     });
     res.json({ started: true });
   } catch (err) {
@@ -3288,14 +3297,15 @@ app.get('/api/sync-ldap-trigger', requireEstablishmentScope, (req, res) => {
 });
 app.get('/api/sync-ldap-progress', requireEstablishmentScope, (req, res) => {
   try {
-    if (!fs.existsSync(LDAP_PROGRESS_PATH)) return res.json({ running: false });
+    if (!fs.existsSync(LDAP_PROGRESS_PATH)) return res.json(ldapFieldsProgress({ running: false }));
     const p = JSON.parse(fs.readFileSync(LDAP_PROGRESS_PATH, 'utf8'));
     // Cache copied into dist/ only once the run has finished without error (see the old
     // execSync behavior, kept for deployments that still serve dist/).
     if (!p.running && !p.error && fs.existsSync('ldap_status_cache.json')) {
       try { fs.copyFileSync('ldap_status_cache.json', 'dist/ldap_status_cache.json'); } catch (e) { /* noop */ }
     }
-    res.json(p);
+    // The child has finished, the values are still being stored: running until then (an error of the run wins).
+    res.json(p.running || p.error ? p : ldapFieldsProgress(p));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

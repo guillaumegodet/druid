@@ -193,6 +193,9 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
                     <tbody>
                       {proposals.map((p) => {
                         const checked = !!selected[p.gristRowId];
+                        // Holder of the uid in another lab (PostgreSQL: a uid belongs to one person): merging would drop
+                        // this row's membership, so no merge button — the membership goes onto the holder's record.
+                        const dupLab = p.duplicateOf && p.duplicateOf.labo !== String(p.labo || '').trim() ? (p.duplicateOf.labo || '—') : '';
                         return (
                           <tr key={p.gristRowId} className="border-b border-ink/5 dark:border-white/5 hover:bg-accent/10 transition-colors">
                             <td className="px-4 py-3">
@@ -215,10 +218,12 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
                             <td className="px-4 py-3 text-[12px] text-muted-faint">
                               {p.duplicateOf ? (
                                 <span className="inline-flex flex-wrap items-center gap-1.5">
-                                  <span title={t`This uid is already carried by another row of the same lab: linking would create a duplicate.`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[rgba(231,111,154,.2)] text-[#b23b3b] dark:text-[#f08c8c] text-[11px] font-bold">
+                                  <span title={dupLab
+                                    ? t`This uid is already carried by a record of another lab (${dupLab}): this row is a duplicate of that person. Add this membership to that record, then remove this one.`
+                                    : t`This uid is already carried by another row of the same lab: linking would create a duplicate.`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[rgba(231,111,154,.2)] text-[#b23b3b] dark:text-[#f08c8c] text-[11px] font-bold">
                                     <Copy className="w-3 h-3" /> <Trans>duplicate of {p.duplicateOf.name}</Trans>
                                   </span>
-                                  {onMerge && (
+                                  {onMerge && !dupLab && (
                                     <button type="button" onClick={() => onMerge([p.gristRowId, p.duplicateOf!.gristRowId])} className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-ink text-white dark:bg-accent dark:text-ink text-[11px] font-semibold hover:bg-black dark:hover:bg-accent-strong">
                                       <GitMerge className="w-3 h-3" /> <Trans>Merge</Trans>
                                     </button>

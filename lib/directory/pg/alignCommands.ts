@@ -6,6 +6,7 @@
 import { sql, Transaction } from 'kysely';
 import type { DB } from '../../db/schema.gen';
 import type { Db } from '../../db/client';
+import { commandTransaction } from './transaction';
 import { ApiError } from '../errors';
 import type { CommandContext } from '../commands';
 import type { DirectoryRepository } from '../repository';
@@ -36,7 +37,7 @@ export const pgWriting = async <T>(db: Db, ctx: CommandContext, fn: (trx: Transa
     return fn(trx);
   };
   try {
-    if (!db.isTransaction) return await db.transaction().execute(run);
+    if (!db.isTransaction) return await commandTransaction(db, ctx, run);
     const trx = db as Transaction<DB>;
     const name = sql.raw(`druid_write_${Math.random().toString(36).slice(2, 10)}`);
     await sql`SAVEPOINT ${name}`.execute(trx);

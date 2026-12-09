@@ -19,6 +19,20 @@ données à exécuter au déploiement).
   « Fiche supprimée », d'où **Restaurer** la fait revenir (les appartenances d'une même fiche reviennent sur une seule
   personne). Route `POST /api/v1/people/<id>/deletion`, capacité `HAS_RECORD_DELETE`.
 
+### Corrigé
+- **Synchroniser › LDAP › Vérifier les existants** : « Appliquer » échouait (« Stockage de l'annuaire indisponible »)
+  quand on l'envoyait juste après une synchronisation, pendant que le serveur enregistrait encore les valeurs LDAP
+  dans les fiches (~40 s) : les deux écritures se bloquaient l'une l'autre (*deadlock* PostgreSQL). La synchronisation
+  reste affichée « en cours » (« Enregistrement des valeurs LDAP dans les fiches… ») jusqu'à la fin de cet
+  enregistrement, et « Appliquer » attend. Plus largement, une écriture interrompue par un *deadlock* est rejouée
+  automatiquement (3 essais) ; si elle échoue encore, le message dit qu'une autre écriture est en cours et qu'il faut
+  réessayer.
+- **Synchroniser › LDAP › Rechercher les manquants** : une proposition dont l'uid est déjà porté par une fiche d'un
+  **autre labo** faisait échouer tout l'ajout (« Une autre fiche porte déjà cette valeur ») : sur PostgreSQL, un uid
+  appartient à une seule personne. Elle est maintenant signalée comme doublon (non cochée, ignorée à l'ajout), avec la
+  marche à suivre : ajouter l'appartenance à la fiche existante, puis supprimer le doublon. Le bouton « Fusionner »
+  reste réservé aux doublons du même labo.
+
 ## [2.27.0] — 2026-12-08
 
 ### Modifié
