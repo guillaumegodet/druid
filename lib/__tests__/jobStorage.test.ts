@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
-import { gristClientFromEnv, jobContext, jobStorageFromEnv } from '../directory/jobStorage';
+import { gristClientFromEnv, jobContext, jobStorageFromEnv, storageKindFromEnv } from '../directory/jobStorage';
 import { createGristReader } from '../directory/repository';
 
 const schema = createRequire(import.meta.url)('../../scripts/lib/tasks_schema.cjs');
@@ -26,7 +26,14 @@ describe('jobStorage (druid-internal docs/plan-migration-postgresql.md, lot 3)',
   it('refuses an environment without document or key', () => {
     expect(() => gristClientFromEnv({ GRIST_API_KEY: 'k' })).toThrow('VITE_GRIST_DOC_ID / GRIST_API_KEY not configured');
     expect(() => gristClientFromEnv({ VITE_GRIST_DOC_ID: 'doc' })).toThrow('not configured');
-    expect(() => jobStorageFromEnv({})).toThrow('not configured');
+    expect(() => jobStorageFromEnv({ DRUID_STORAGE: 'grist' })).toThrow('not configured');
+  });
+
+  it('PostgreSQL by default, with no Grist variable (druid-internal docs/plan-retrait-grist.md, lot 1)', () => {
+    expect(storageKindFromEnv({ DRUID_DATABASE_URL: 'postgres://druid@db/druid' })).toBe('postgres');
+    expect(() => jobStorageFromEnv({})).toThrow('DRUID_STORAGE=postgres needs DRUID_DATABASE_URL');
+    expect(storageKindFromEnv({ DRUID_STORAGE: 'grist' })).toBe('grist');
+    expect(() => storageKindFromEnv({ DRUID_STORAGE: 'sqlite' })).toThrow('must be grist or postgres');
   });
 
   it('a job has the institution right and reports its writes to onWrite', () => {

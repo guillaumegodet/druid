@@ -1,6 +1,6 @@
 // News items of the newsletter in PostgreSQL (lot 14 a of druid-internal docs/plan-migration-postgresql.md, D10 revised
-// on 2026-10-12): table `newsletter_item`, written under the actor of the request (audit log). The axis corrections are
-// in the Grist document of the structure (Centrale) until lot 10: delegated to the Grist store.
+// on 2026-10-12): table `newsletter_item`, written under the actor of the request (audit log). The Grist axis corrections
+// (Centrale) are no longer read on PostgreSQL (druid-internal docs/plan-retrait-grist.md, D2): the axis reviews are rows.
 import { sql, type Kysely, type Selectable, type Transaction } from 'kysely';
 import { withActor, type DB } from '../db/core';
 import { ApiError } from '../directory/errors';
@@ -41,7 +41,8 @@ const recordOf = (r: Selectable<NewsletterItemRow>) => ({
 
 interface PgPublicationsStoreOptions {
   db: Queryable;
-  /** Grist store of the instance: axis corrections. Absent (Cloudflare, lot 10 a): no structure has axes. */
+  /** Grist store of the instance: axis corrections. Absent (every runtime since lot 1 of docs/plan-retrait-grist.md): no
+   * structure has Grist axis corrections. Removed with the Grist storage (lot 2). */
   grist?: PublicationsStore;
 }
 

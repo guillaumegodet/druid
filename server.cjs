@@ -1,24 +1,27 @@
 const express = require('express');
 
-// Grist API key: server variable GRIST_API_KEY (no VITE_ prefix, which would
-// send it to the browser bundle). Deprecated fallback on the old name.
+// Grist API key: server variable GRIST_API_KEY (no VITE_ prefix, which would send it to the browser bundle), read only
+// with DRUID_STORAGE=grist (druid-internal docs/plan-retrait-grist.md, lot 1). Deprecated fallback on the old name.
 const GRIST_API_KEY = process.env.GRIST_API_KEY || process.env.VITE_GRIST_API_KEY || '';
 // Directory storage shared by /api/v1 and the routes below (server/apiV1.ts createServerStorage, druid-internal
 // docs/plan-migration-postgresql.md, lot 3 c): set where /api/v1 is mounted. No route calls the Grist API itself.
 let serverStorage = null;
 const storage = () => {
-  if (!serverStorage) throw new Error('Directory storage unavailable (server-api.cjs, VITE_GRIST_DOC_ID)');
+  if (!serverStorage) throw new Error('Directory storage unavailable (server-api.cjs, DRUID_DATABASE_URL)');
   return serverStorage;
 };
+/** Tests only (scripts/tests/server-without-grist.cjs): the storage the routes use, without server-api.cjs. */
+const useServerStorage = (s) => { serverStorage = s; };
 const gristClient = () => storage().grist;
 // Tables of the directory read by the routes below (records of a key, labs, structures): the Grist document, or with
 // DRUID_STORAGE=postgres the migrated tables seen as that document (lot 6 f). The tables that are not migrated
 // (publications) stay read through gristClient(); the news items go through storage().publications (lot 14 a).
 const tables = () => storage().tables;
-const STORAGE_KIND = String(process.env.DRUID_STORAGE || 'grist').trim().toLowerCase();
-if (!GRIST_API_KEY) {
+// Same default as storageKindFromEnv (lib/directory/jobStorage.ts): PostgreSQL.
+const STORAGE_KIND = String(process.env.DRUID_STORAGE || 'postgres').trim().toLowerCase();
+if (STORAGE_KIND === 'grist' && !GRIST_API_KEY) {
   console.error('[Druid] GRIST_API_KEY missing: set it in docker/druid/.env (no hard-coded fallback).');
-} else if (!process.env.GRIST_API_KEY) {
+} else if (STORAGE_KIND === 'grist' && !process.env.GRIST_API_KEY) {
   console.warn('[Druid] VITE_GRIST_API_KEY is deprecated: rename the variable to GRIST_API_KEY in .env and druid.yaml.');
 }
 const session = require('express-session');
@@ -121,7 +124,7 @@ const CAPABILITIES = {
   HAS_STATUS_VALIDATION: process.env.HIDE_STATUS_VALIDATION !== 'true',
   // « À traiter › Tâches » (docs/archive/plan-chantiers-taches.md): /api/tasks routes of this server,
   // backed by Grist with the server key — absent on Cloudflare Functions (functions/api/me.js).
-  HAS_TASKS: !!GRIST_API_KEY,
+  HAS_TASKS: STORAGE_KIND === 'postgres' || !!GRIST_API_KEY,
   // « Calls for proposals » (docs/plan-funding-calls.md): PostgreSQL tables of the calls, their matches and the
   // collectors — absent on Grist storage and on Cloudflare Functions.
   HAS_CALLS: STORAGE_KIND === 'postgres',
@@ -237,8 +240,7 @@ const isFuzzyDatePast = (raw, todayIso) => { const u = fuzzyDateBound(raw, 'end'
 // memberships (affiliation_end_date in the past). Returns the LABO acronyms
 // as they are (display); the caller normalizes them for labAnchors.
 const resolveAnnuaireLabs = async (username) => {
-  const doc = process.env.VITE_GRIST_DOC_ID;
-  if (!doc || !GRIST_API_KEY || !username) return [];
+  if (!username) return [];
   const todayIso = new Date().toISOString().slice(0, 10);
   const labs = new Set();
   for (const r of await tables().records('Annuaire', { uid_dyna: [username] })) {
@@ -1673,9 +1675,6 @@ const linkedinMention = (url) => {
 const resolveAuthorMentions = async (authorNames) => {
   const names = (Array.isArray(authorNames) ? authorNames : []).filter(Boolean);
   if (names.length === 0) return [];
-  const doc = process.env.VITE_GRIST_DOC_ID;
-  const gristKey = GRIST_API_KEY;
-  if (!doc || !gristKey) return [];
   try {
     const byName = new Map();
     for (const r of await tables().records('Annuaire')) {
@@ -2287,7 +2286,6 @@ const workPorts = (req) => (storage().workPorts
   : gristWorkPorts(gristClient(), { key: `${GRIST_API_BASE}/${process.env.VITE_GRIST_DOC_ID}`, log: console.log }));
 /** Task routes: the service of the request's ports; errors answered with their status (input → 400, storage → 502). */
 const withTasks = (handler) => async (req, res) => {
-  if (!process.env.VITE_GRIST_DOC_ID) return res.status(500).json({ error: 'VITE_GRIST_DOC_ID not configured' });
   try {
     await handler(req, res, workServices.createTasksService(workPorts(req).tasks));
   } catch (e) {
@@ -2343,7 +2341,6 @@ const checkTaskAssignee = async (req, res) => {
 // req.session.user.preferred_username, never the request body — otherwise any caller could read or overwrite
 // someone else's lists) rather than to the browser's localStorage like the rest of the tab.
 app.get('/api/benchmark/peer-groups', async (req, res) => {
-  if (!process.env.VITE_GRIST_DOC_ID) return res.status(500).json({ error: 'VITE_GRIST_DOC_ID not configured' });
   try {
     res.json({ groups: await workPorts(req).peerGroups.list(req.session.user.preferred_username) });
   } catch (e) {
@@ -2352,7 +2349,6 @@ app.get('/api/benchmark/peer-groups', async (req, res) => {
 });
 
 app.post('/api/benchmark/peer-groups', async (req, res) => {
-  if (!process.env.VITE_GRIST_DOC_ID) return res.status(500).json({ error: 'VITE_GRIST_DOC_ID not configured' });
   const owner = req.session.user.preferred_username;
   const name = String(req.body?.name || '').trim();
   const rors = Array.isArray(req.body?.rors) ? req.body.rors.filter((r) => typeof r === 'string' && r) : [];
@@ -2367,7 +2363,6 @@ app.post('/api/benchmark/peer-groups', async (req, res) => {
 });
 
 app.delete('/api/benchmark/peer-groups/:id', async (req, res) => {
-  if (!process.env.VITE_GRIST_DOC_ID) return res.status(500).json({ error: 'VITE_GRIST_DOC_ID not configured' });
   const id = parseInt(req.params.id, 10);
   if (!Number.isFinite(id)) return res.status(400).json({ error: 'Invalid id' });
   try {
@@ -2379,7 +2374,7 @@ app.delete('/api/benchmark/peer-groups/:id', async (req, res) => {
 });
 
 // ── « Mes rapports » (docs/plan-mes-rapports.md, lot 2) ──────────────────────
-// Reports, shares and generation history in the Rapports* tables of the Grist doc. Routing,
+// Reports, shares and generation history in the report tables (work ports: PostgreSQL, or the Grist doc). Routing,
 // access control and validation live in scripts/lib/reports_store.cjs, shared with the
 // Cloudflare Pages Function functions/api/reports/[[path]].js. Every authenticated user may
 // create reports (decision R9); the rights on the data themselves stay those of each reader.
@@ -2393,9 +2388,6 @@ app.all(
   // PDF upload of a generation: raw bytes (the JSON parser leaves them aside).
   express.raw({ type: 'application/pdf', limit: reportsStore.LIMITS.maxPdfBytes }),
   async (req, res) => {
-    const doc = process.env.VITE_GRIST_DOC_ID;
-    if (!doc) return res.status(500).json({ error: 'VITE_GRIST_DOC_ID not configured' });
-    if (!GRIST_API_KEY) return res.status(500).json({ error: 'GRIST_API_KEY not configured' });
     const sessionUser = req.session.user;
     if (!sessionUser?.preferred_username) return res.status(401).json({ error: 'Unauthorized' });
     const store = reportsStore.createReportsStore(workPorts(req).reports, { blobs: reportBlobs });
@@ -2464,7 +2456,6 @@ app.post('/api/tasks/abes-sent', requireSuperAdmin, withTasks(async (req, res, t
 // (scripts/lib/import_conflicts.cjs). Admin-only, like the other « À traiter » tabs; every choice is written with the
 // author of the Keycloak session.
 const withConflicts = (handler) => async (req, res) => {
-  if (!process.env.VITE_GRIST_DOC_ID) return res.status(500).json({ error: 'VITE_GRIST_DOC_ID not configured' });
   try {
     await handler(req, res, workServices.createConflictsService(workPorts(req).conflicts));
   } catch (e) {
@@ -3098,9 +3089,6 @@ function buildStructuresCsv(records) {
 
 app.post('/api/sync-structures-csv', requireEstablishmentScope, async (req, res) => {
   try {
-    const DOC = process.env.VITE_GRIST_DOC_ID;
-    const KEY = GRIST_API_KEY;
-    if (!DOC || !KEY) throw new Error('VITE_GRIST_DOC_ID / GRIST_API_KEY non configurés');
     const records = await tables().records('Structures');
     const { csv, count } = buildStructuresCsv(records);
     fs.writeFileSync(STRUCT_CSV_PATH, csv, 'utf8');
@@ -3246,7 +3234,7 @@ try {
   });
   apiV1Handler = apiV1.createApiV1Handler(serverStorage);
 } catch (err) {
-  // Bundle missing (run `npm run build:server`) or configuration error (no Grist document).
+  // Bundle missing (run `npm run build:server`) or configuration error (no DRUID_DATABASE_URL).
   console.error('[api/v1] unavailable:', err.message);
 }
 app.all('/api/v1/*splat', (req, res, next) => {
@@ -4018,4 +4006,5 @@ if (require.main === module) {
 module.exports = {
   app, activity, restrictToAdmins, pickKeys, rejectCrossSite, canAccessSlug, safeReturnTo, csvEscape, runningProgress, settleProgress, startBackgroundRun,
   buildPeopleCsv, buildStructuresCsv, gristCell, countCsvRecords, normalizeFuzzyDate, fuzzyDateBound, isFuzzyDatePast,
+  CAPABILITIES, resolveAnnuaireLabs, resolveAuthorMentions, useServerStorage,
 };

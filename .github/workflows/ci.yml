@@ -53,6 +53,7 @@ jobs:
         run: |
           node scripts/tests/functions-guards.mjs
           node scripts/tests/server-guards.cjs
+          node scripts/tests/server-without-grist.cjs
           node scripts/tests/cdb-export.cjs
           node scripts/tests/idref-qualinka.cjs
           node scripts/tests/migration-001.cjs

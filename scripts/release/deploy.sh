@@ -142,8 +142,12 @@ if [ -n "$BACKUP_DIR" ]; then
     say "database saved: $OUT ($(du -h "$OUT" | cut -f1))"
   fi
   if [ -n "$GRIST_ENV_FILE" ]; then
-    DOC=$(sed -n 's/^VITE_GRIST_DOC_ID=//p' "$GRIST_ENV_FILE" | tail -1)
-    KEY=$(sed -n 's/^GRIST_API_KEY=//p' "$GRIST_ENV_FILE" | tail -1)
+    # Document of the nightly copy and its key (druid-internal docs/plan-retrait-grist.md, D3): GRIST_COPY_*, else the
+    # former names for one release. The copy keeps the managers' work tables: they are saved with the database.
+    DOC=$(sed -n 's/^GRIST_COPY_DOC_ID=//p' "$GRIST_ENV_FILE" | tail -1)
+    [ -n "$DOC" ] || DOC=$(sed -n 's/^VITE_GRIST_DOC_ID=//p' "$GRIST_ENV_FILE" | tail -1)
+    KEY=$(sed -n 's/^GRIST_COPY_API_KEY=//p' "$GRIST_ENV_FILE" | tail -1)
+    [ -n "$KEY" ] || KEY=$(sed -n 's/^GRIST_API_KEY=//p' "$GRIST_ENV_FILE" | tail -1)
     if [ -z "$DOC" ] || [ -z "$KEY" ]; then fail "Grist doc or key not found in $GRIST_ENV_FILE"; fi
     OUT="$BACKUP_DIR/grist-$STAMP-before-$TAG.grist"
     (umask 077 && curl -fsS --max-time 600 -H "Authorization: Bearer $KEY" "$GRIST_API_URL/docs/$DOC/download" -o "$OUT") \

@@ -1,7 +1,7 @@
 // Copy of the PostgreSQL directory into the Grist document (druid-internal docs/plan-migration-postgresql.md, lot 8 e):
 // plan by row id, formula columns never written, Grist actions, mass removal guard. Fictitious data only.
 import { describe, it, expect } from 'vitest';
-import { planTableCopy, copyActions, massRemoval, normalizeCell, writableColumns } from '../directory/pg/gristCopy';
+import { planTableCopy, copyActions, copyTargetFromEnv, massRemoval, normalizeCell, writableColumns } from '../directory/pg/gristCopy';
 
 const COLUMNS = [
   { id: 'Nom', fields: { type: 'Text', isFormula: false } },
@@ -83,5 +83,15 @@ describe('massRemoval', () => {
     expect(massRemoval(planTableCopy('Annuaire', [], target, COLUMNS))).toBe(true);
     expect(massRemoval(planTableCopy('Annuaire', target.slice(0, 1940), target, COLUMNS))).toBe(false);
     expect(massRemoval(planTableCopy('Annuaire', target.slice(0, 1890), target, COLUMNS))).toBe(true);
+  });
+});
+
+describe('copyTargetFromEnv (druid-internal docs/plan-retrait-grist.md, D3)', () => {
+  it('reads GRIST_COPY_*, the former names as a fallback', () => {
+    expect(copyTargetFromEnv({ GRIST_COPY_DOC_ID: 'copy', GRIST_COPY_API_KEY: 'k1', VITE_GRIST_DOC_ID: 'old', GRIST_API_KEY: 'k0' }))
+      .toEqual({ docId: 'copy', apiKey: 'k1', apiBase: 'https://grist.numerique.gouv.fr/api' });
+    expect(copyTargetFromEnv({ VITE_GRIST_DOC_ID: 'old', GRIST_API_KEY: 'k0', GRIST_API_BASE: 'https://grist.test/api/' }))
+      .toEqual({ docId: 'old', apiKey: 'k0', apiBase: 'https://grist.test/api' });
+    expect(copyTargetFromEnv({})).toMatchObject({ docId: '', apiKey: '' });
   });
 });
