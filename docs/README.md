@@ -18,7 +18,12 @@ ajoute la recherche, les schémas, les liens vers le code et une version Markdow
 | **comprendre comment Druid est construit** : composants, cibles, parcours d'une requête, dossiers | [Architecture](architecture.md) |
 | **retrouver dans le code un terme de l'interface** (fiche, appartenance, alignement…) | [Glossaire](glossaire.md) |
 | **livrer une modification** : branches, commits, versions, release | [CONTRIBUTING.md](../CONTRIBUTING.md) |
-| **configurer une instance Cloudflare** | [instances/README.md](../instances/README.md) |
+| **configurer une instance** : variables d'environnement, capacités | [Configuration](exploitation/configuration.md) |
+| **déployer** : image, services, fichiers à monter, release du test à la production | [Déploiement](exploitation/deploiement.md) |
+| **savoir ce qui tourne la nuit** et que faire quand un traitement échoue | [Tâches planifiées](exploitation/taches-planifiees.md) |
+| **migrer, sauvegarder ou restaurer la base** | [Base de données](exploitation/base-de-donnees.md) |
+| **réparer une panne déjà vue** | [Incidents](exploitation/incidents.md) |
+| **configurer une instance Cloudflare** en détail | [instances/README.md](../instances/README.md) |
 
 ## Ailleurs dans le dépôt
 

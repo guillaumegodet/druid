@@ -12,7 +12,17 @@ export const toMarkdown = (entry: CollectionEntry<'docs'>): string => {
 };
 
 /** Pages in reading order: home page first, then the order of the sidebar (astro.config.mjs), then the others. */
-const ORDER = ['index', 'demarrer', 'architecture', 'glossaire'];
+const ORDER = [
+	'index',
+	'demarrer',
+	'architecture',
+	'glossaire',
+	'exploitation/configuration',
+	'exploitation/deploiement',
+	'exploitation/taches-planifiees',
+	'exploitation/base-de-donnees',
+	'exploitation/incidents',
+];
 export const inReadingOrder = (entries: CollectionEntry<'docs'>[]) =>
 	[...entries].sort((a, b) => {
 		const ra = ORDER.indexOf(a.id) === -1 ? ORDER.length : ORDER.indexOf(a.id);
