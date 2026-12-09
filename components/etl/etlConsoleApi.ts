@@ -33,7 +33,8 @@ export interface StructureConfig {
   druid_tabs_hidden: string[];
   filter_to_effectifs: boolean;
   directory: { labo_acronyme: string };
-  /** Former name of `directory`, still sent by druid-biblio for one version (druid-internal plan-retrait-grist.md, D6). */
+  /** Former name of `directory`, still sent by druid-biblio for one version after the Grist removal
+   * (docs/decisions/0001-postgresql-seul-stockage.md). */
   grist?: { labo_acronyme: string };
   affiliation_controle: { mots_cles_positifs: string[]; mots_cles_negatifs: string[] };
   charte: { modele: string };
