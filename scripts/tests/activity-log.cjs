@@ -1,4 +1,4 @@
-// Run: docker run --rm -v "$PWD":/app -w /app -e VITE_GRIST_DOC_ID=docA -e GRIST_API_KEY=k node:20-slim node scripts/tests/activity-log.cjs
+// Run: docker run --rm -v "$PWD":/app -w /app node:24-slim node scripts/tests/activity-log.cjs
 // Access and audit logs (plan-separation-test-prod-rssi.md, lot 6): what is logged, and what never is.
 const fs = require('fs');
 const os = require('os');

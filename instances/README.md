@@ -60,10 +60,10 @@ docker run --rm -v "$PWD":/app -w /app -v /opt/crisalid/work/druid-instances:/in
 ```
 
 On a Cloudflare build, `scripts/prepare-cloudflare-assets.cjs` validates it (an invalid file fails the
-build, the previous deployment stays online) and generates:
-- `.env.production.local`: no instance variable any more (a Grist doc only exists on target `docker`);
-- `functions/_generated/instance.js`: the validated config (`null` without `instance.json`), bundled with the
-  Functions — Pages compiles `functions/` after the build command. Both files are ignored by git and Docker.
+build, the previous deployment stays online) and generates `functions/_generated/instance.js`: the validated config
+(`null` without `instance.json`), bundled with the Functions — Pages compiles `functions/` after the build command.
+The file is ignored by git and Docker. No build variable comes from the registry: the front reads its instance from
+`/api/me`.
 
 The Functions read that generated config (`functions/_lib/instance.js`, lot 5 c): label, read-only mode,
 status/validation capability, storage, admins, OpenAlex contact and the `news`/`newsletter`

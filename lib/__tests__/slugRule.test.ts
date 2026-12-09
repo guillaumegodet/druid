@@ -5,8 +5,6 @@ import { createRequire } from 'node:module';
 import { describe, it, expect } from 'vitest';
 import { scopeAllowsSlug } from '../directory/api';
 
-process.env.VITE_GRIST_DOC_ID ||= 'docA';
-process.env.GRIST_API_KEY ||= 'k';
 const { canAccessSlug } = createRequire(import.meta.url)('../../server.cjs');
 
 const SLUGS = ['LS2N', 'ls2n', 'LAB²B', 'lab2b', 'Lab-A', 'LAB A', 'École', 'ecole', 'ec-nantes', 'ECNANTES', '', 'zzz', 'IETR '];

@@ -1,6 +1,6 @@
 ---
 title: "D'où viennent les données"
-description: "Les sources de Druid (annuaire, Grist, OpenAlex, BSO, HAL, IdRef, SJR…) et leur fréquence de mise à jour."
+description: "Les sources de Druid (annuaire, OpenAlex, BSO, HAL, IdRef, SJR…) et leur fréquence de mise à jour."
 sidebar:
   order: 1
 ---
@@ -17,7 +17,7 @@ corriger**.
  Annuaire LDAP ─┐                            ┌─► Export vers CRISalid ─► moissonnage
  (si relié)     │                            │   (chercheurs, structures,   des publications
                 ▼                            │    identifiants)
- Saisies ──► ANNUAIRE (Grist) ◄──► DRUID ────┤
+ Saisies ──► ANNUAIRE ◄──────────► DRUID ────┤
  dans Druid     ▲                            │
                 │                            └─► Tableau de bord ◄── ETL bibliométrique
  IdRef, ORCID, ─┘                                                     (OpenAlex, BSO, HAL,
@@ -29,13 +29,18 @@ corriger**.
 
 | Source | Ce qu'elle apporte | Mise à jour |
 |---|---|---|
-| **Annuaire (Grist)** | Les fiches des personnes et des structures. C'est la **source de vérité** : tout ce que vous modifiez dans Druid y est écrit immédiatement. | En continu |
+| **Annuaire** (la base de Druid) | Les fiches des personnes et des structures. C'est la **source de vérité** : tout ce que vous modifiez dans Druid y est écrit immédiatement. | En continu |
 | **Annuaire LDAP** de l'établissement (si votre instance y est reliée) | État du compte, grade, employeur, dates d'emploi, structures de l'établissement. | À chaque synchronisation lancée depuis Druid, après revue des différences |
 | **Listes fiabilisées** | Listes transmises par les laboratoires, importées pour valider des fiches en masse. | À la demande |
 
 Druid ne recopie pas aveuglément l'annuaire LDAP : une synchronisation affiche d'abord les
 différences, et les fiches validées à la main sont protégées (voir
 [Statuts des personnes](/donnees/statuts-des-personnes/)).
+
+Sur certaines instances, l'annuaire est aussi recopié chaque nuit dans un document Grist en
+lecture seule, pour les gestionnaires qui y ont construit leurs propres tableaux. Cette copie
+n'est qu'un reflet de la veille : ce qui y est modifié n'est pas repris par Druid. Corrigez
+toujours dans Druid.
 
 ## Les identifiants chercheurs
 

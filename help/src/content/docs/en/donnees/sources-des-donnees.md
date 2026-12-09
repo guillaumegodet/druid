@@ -1,6 +1,6 @@
 ---
 title: "Where the data come from"
-description: "Druid's sources (directory, Grist, OpenAlex, BSO, HAL, IdRef, SJR…) and how often they are updated."
+description: "Druid's sources (directory, OpenAlex, BSO, HAL, IdRef, SJR…) and how often they are updated."
 sidebar:
   order: 1
 ---
@@ -17,7 +17,7 @@ it**.
  LDAP directory ─┐                            ┌─► Export to CRISalid ──► harvesting
  (if connected)  │                            │   (researchers, structures,  of publications
                  ▼                            │    identifiers)
- Entries ───► DIRECTORY (Grist) ◄──► DRUID ───┤
+ Entries ───► DIRECTORY ◄──────────► DRUID ───┤
  in Druid        ▲                            │
                  │                            └─► Dashboard ◄── bibliometric ETL
  IdRef, ORCID, ──┘                                               (OpenAlex, BSO, HAL,
@@ -29,13 +29,17 @@ it**.
 
 | Source | What it provides | Update |
 |---|---|---|
-| **Directory (Grist)** | The records of people and structures. It is the **source of truth**: everything you change in Druid is written there immediately. | Continuous |
+| **Directory** (Druid's database) | The records of people and structures. It is the **source of truth**: everything you change in Druid is written there immediately. | Continuous |
 | The institution's **LDAP directory** (if your instance is connected to it) | Account state, grade, employer, employment dates, the institution's structures. | At each synchronisation started from Druid, after reviewing the differences |
 | **Validated lists** | Lists sent by laboratories, imported to validate records in bulk. | On demand |
 
 Druid does not blindly copy the LDAP directory: a synchronisation first shows the
 differences, and records validated by hand are protected (see
 [Statuses of people](/en/donnees/statuts-des-personnes/)).
+
+On some instances, the directory is also copied every night to a read-only Grist document, for
+the managers who built their own tables there. This copy only reflects the previous day: what is
+changed in it is not taken back by Druid. Always correct in Druid.
 
 ## Researcher identifiers
 

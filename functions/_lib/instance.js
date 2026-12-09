@@ -21,8 +21,6 @@
 import registry from '../_generated/registry.js';
 
 export const DEFAULT_SLUG = 'centrale';
-// Grist UI sent to the browser (lib/instanceRuntime.ts): no document on Cloudflare, so no « open in Grist » link.
-const DEFAULT_GRIST_UI_URL = 'https://grist.numerique.gouv.fr';
 // Secrets an instance can hold. In "multi" mode they are named <NAME>__<SLUG> (see secretOf).
 export const INSTANCE_SECRETS = ['ILAAS_API_KEY', 'OPENALEX_API_KEY'];
 // Hyperdrive binding of an instance on PostgreSQL (storage "postgres"): HYPERDRIVE, or HYPERDRIVE__<SLUG> on a shared
@@ -125,9 +123,5 @@ export const instanceEnv = (env, instance) => {
 export const publicInstanceInfo = (instance) => ({
   slug: instance.slug,
   label: instance.label,
-  // Sent empty rather than left out: the browser would fall back on build variables (lib/instanceRuntime.ts).
-  gristDocId: '',
-  gristPublicBaseUrl: null,
-  gristUiUrl: DEFAULT_GRIST_UI_URL,
   storage: instance.storage,
 });

@@ -97,14 +97,13 @@ const over = resolveInstance({
 check('registry + variables: overrides', [over.label, over.readOnly, over.statusValidation, over.admins, over.openalexMailto, 'grist' in over],
   ['Autre nom', true, false, ['c@example.org'], 'autre@example.org', false]);
 
-// Instance block of /api/me (front runtime settings, lot 6 a): nothing private, same for anonymous; no Grist document
-// on Cloudflare (sent empty, so that the browser does not fall back on build variables).
-const INFO_GRIST = { gristDocId: '', gristPublicBaseUrl: null, gristUiUrl: 'https://grist.numerique.gouv.fr' };
-check('publicInstanceInfo demo', publicInstanceInfo(demo), { slug: 'demo', label: demoReg.label, ...INFO_GRIST, storage: 'postgres' });
-check('publicInstanceInfo private instance', publicInstanceInfo(ecole), { slug: 'ecole', label: 'École fictive', ...INFO_GRIST, storage: 'postgres' });
+// Instance block of /api/me (front runtime settings, lot 6 a): nothing private, same for anonymous; no Grist field
+// (druid-internal docs/plan-retrait-grist.md, lot 4).
+check('publicInstanceInfo demo', publicInstanceInfo(demo), { slug: 'demo', label: demoReg.label, storage: 'postgres' });
+check('publicInstanceInfo private instance', publicInstanceInfo(ecole), { slug: 'ecole', label: 'École fictive', storage: 'postgres' });
 check('buildUser carries the instance block (user and anonymous)',
   [buildUser('a@example.org', [], undefined, ecole).instance?.slug, buildUser(null, [], undefined, ecole).instance?.slug, Object.keys(buildUser(null, []).instance)],
-  ['ecole', 'ecole', ['slug', 'label', 'gristDocId', 'gristPublicBaseUrl', 'gristUiUrl', 'storage']]);
+  ['ecole', 'ecole', ['slug', 'label', 'storage']]);
 
 check('registry + variables: READ_ONLY=false overrides readOnly true', resolveInstance({ READ_ONLY: 'false' }, demoReg).readOnly, false);
 const blank = resolveInstance({ INSTANCE_LABEL: '', READ_ONLY: ' ', ADMIN_EMAILS: '' }, privReg);
@@ -148,7 +147,7 @@ const meDemo = await asJson(await me({ request: req('/api/me', { headers: { 'Cf-
 check('/api/me demo: listed admin is not admin when read-only', [meDemo.body.roles, meDemo.body.access.isSuperAdmin, meDemo.body.capabilities.READ_ONLY], [['user'], false, true]);
 const meAnon = await asJson(await me({ request: req('/api/me'), env: DEMO_ENV }));
 check('/api/me demo anonymous', [meAnon.body.anonymous, meAnon.body.name, meAnon.body.preferred_username], [true, 'Université de Démonstration', 'demo']);
-check('/api/me demo: instance block without a Grist document', [meAnon.body.instance.slug, meAnon.body.instance.gristDocId, meAnon.body.instance.storage], ['demo', '', 'postgres']);
+check('/api/me demo: instance block without a Grist field', [meAnon.body.instance.slug, 'gristDocId' in meAnon.body.instance, meAnon.body.instance.storage], ['demo', false, 'postgres']);
 const meCentrale = await asJson(await me({ request: req('/api/me', { headers: { 'Cf-Access-Authenticated-User-Email': 'a@x.fr' } }), env: { ADMIN_EMAILS: 'a@x.fr' } }));
 check('/api/me Centrale unchanged: admin', [meCentrale.body.roles, meCentrale.body.capabilities.READ_ONLY], [['user', 'admin'], false]);
 

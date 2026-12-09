@@ -10,11 +10,11 @@ const PREVIEW_ROWS = 40;
 /**
  * @component EffectifsPanel
  * @description State of effectifs.csv (local cache of the validated researchers
- * of the Grist Annuaire) and on-demand resync — port of section 5
+ * of the directory) and on-demand resync — port of section 5
  * of the Streamlit admin. Lot 3 of docs/archive/plan-console-etl-native.md.
  */
-export const EffectifsPanel: React.FC<{ slug: string; gristLabo: string; disabled?: boolean; onSynced?: () => void }> = ({
-  slug, gristLabo, disabled, onSynced,
+export const EffectifsPanel: React.FC<{ slug: string; laboAcronym: string; disabled?: boolean; onSynced?: () => void }> = ({
+  slug, laboAcronym, disabled, onSynced,
 }) => {
   const { t, i18n } = useLingui();
   const [data, setData] = useState<EffectifsResponse | null>(null);
@@ -70,8 +70,8 @@ export const EffectifsPanel: React.FC<{ slug: string; gristLabo: string; disable
     <section className={cardCls}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="section-label flex items-center gap-2"><Users className="w-4 h-4" /> <Trans>Staff (Directory)</Trans></h4>
-        <button type="button" className="btn-pill !h-8 px-3 text-xs" onClick={() => void sync()} disabled={disabled || syncing || !gristLabo}
-          title={gristLabo ? t`Filter LABO = “${gristLabo}”, validated researchers excluding departures` : t`Fill in the Directory acronym (section 3) and save`}>
+        <button type="button" className="btn-pill !h-8 px-3 text-xs" onClick={() => void sync()} disabled={disabled || syncing || !laboAcronym}
+          title={laboAcronym ? t`Filter LABO = “${laboAcronym}”, validated researchers excluding departures` : t`Fill in the Directory acronym (section 3) and save`}>
           {syncing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}
           <Trans>Resynchronise from the Directory</Trans>
         </button>
@@ -84,7 +84,7 @@ export const EffectifsPanel: React.FC<{ slug: string; gristLabo: string; disable
       {stats && (
         <p className="text-[12px] text-muted-light dark:text-[#8f897c]">
           <Trans>
-            Out of {stats.total_labo ?? 0} row(s) LABO = {gristLabo} in the directory: {stats.valides_retenus ?? 0} validated kept, {stats.non_valides_ignores ?? 0} unvalidated ignored, {stats.departs_ignores ?? 0} departing ignored.
+            Out of {stats.total_labo ?? 0} row(s) LABO = {laboAcronym} in the directory: {stats.valides_retenus ?? 0} validated kept, {stats.non_valides_ignores ?? 0} unvalidated ignored, {stats.departs_ignores ?? 0} departing ignored.
           </Trans>
         </p>
       )}

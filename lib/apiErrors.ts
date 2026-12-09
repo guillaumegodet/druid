@@ -27,7 +27,6 @@ export const API_ERRORS = [
   msg`Administrators only`,
   msg`Cross-site request refused`,
   msg`This instance is reserved to administrators`,
-  msg`Grist reads outside the lab scope`,
   msg`Invalid slug`,
   msg`Invalid structure slug`,
   msg`Invalid group slug (expected: groupe-…)`,
@@ -129,7 +128,6 @@ export const API_ERRORS = [
   msg`Invalid institution token`,
   msg`The API key is required`,
   msg`No key is stored`,
-  msg`GRIST_API_KEY not configured`,
   msg`HYPERDRIVE binding not configured on Cloudflare`,
   // directory domain API (/api/v1, lib/directory/api.ts)
   msg`Unknown API route`,
@@ -239,7 +237,6 @@ export const API_ERRORS = [
   msg`Keycloak admin API unreachable`,
   msg`ETL API (druid-etl-api) unreachable`,
   // Grist proxy
-  msg`Grist path not allowed by the proxy`,
   msg`Writing to the document root is refused`,
   msg`Writing to the table definition is refused`,
   msg`Method not relayed`,

@@ -1,4 +1,4 @@
-// Run: docker run --rm -v "$PWD":/app -w /app -e DRUID_ENV=test -e VITE_GRIST_DOC_ID=docA -e GRIST_API_KEY=k node:20-slim node scripts/tests/test-instance-guard.cjs
+// Run: docker run --rm -v "$PWD":/app -w /app -e DRUID_ENV=test node:24-slim node scripts/tests/test-instance-guard.cjs
 // Non-production instance (plan-separation-test-prod-rssi.md, lot 3): reserved to super admins, nothing public.
 const path = require('path');
 
