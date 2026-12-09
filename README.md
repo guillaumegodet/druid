@@ -11,7 +11,8 @@ l'écosystème [CRISalid](https://github.com/CRISalid-esr).
 
 - **Démo publique** (données fictives, lecture seule) : <https://druid-demo.pages.dev>
 - **Centre d'aide** : <https://druid-aide.guillaumegodet.workers.dev>
-- **Documentation technique** (installation, architecture, glossaire) : [`docs/`](docs/README.md)
+- **Documentation technique** (installation, architecture, glossaire) : <https://guillaumegodet.github.io/druid/>,
+  source dans [`docs/`](docs/README.md)
 
 ![React](https://img.shields.io/badge/React-19-61dafb.svg)
 ![Vite](https://img.shields.io/badge/Vite-6-646cff.svg)

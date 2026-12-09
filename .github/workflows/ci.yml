@@ -133,6 +133,28 @@ jobs:
           psql "$SUPERUSER_URL" -v ON_ERROR_STOP=1 -qc "CREATE DATABASE blank OWNER druid_owner"
           npm run -s test:db:saas
 
+  # Technical documentation site (docs/ published by docs-site/, deployed by docs-site.yml): front matter and no
+  # placeholder in a published page, build, internal links and anchors. Runs on every pull request, not only those
+  # touching docs/: a page links to the code it describes, and renaming that code must not break it unnoticed.
+  docs-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: docs-site
+      - run: npm run build
+        working-directory: docs-site
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+
   # Conventional Commits on the commits a pull request brings (CONTRIBUTING.md): they feed the CHANGELOG.
   commit-messages:
     if: github.event_name == 'pull_request'

@@ -1,0 +1,73 @@
+/* Look of the user help centre (../help/src/styles/druid.css): same palette and fonts, the font files taken from
+ * ../help/public/fonts so that they are not duplicated. */
+
+@font-face {
+	font-family: 'Hanken Grotesk';
+	src: url('../../../help/public/fonts/HankenGrotesk-Regular.ttf') format('truetype');
+	font-weight: 400;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Hanken Grotesk';
+	src: url('../../../help/public/fonts/HankenGrotesk-SemiBold.ttf') format('truetype');
+	font-weight: 600;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Schibsted Grotesk';
+	src: url('../../../help/public/fonts/SchibstedGrotesk-Bold.ttf') format('truetype');
+	font-weight: 700;
+	font-display: swap;
+}
+
+:root {
+	--sl-font: 'Hanken Grotesk', system-ui, sans-serif;
+	--druid-font-display: 'Schibsted Grotesk', system-ui, sans-serif;
+
+	/* Dark theme (Starlight default) */
+	--sl-color-accent-low: #3a3218;
+	--sl-color-accent: #f4d24a;
+	--sl-color-accent-high: #fbeaa5;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #e9e2ff;
+	--sl-color-accent: #7048e8;
+	--sl-color-accent-high: #3d2a8a;
+	--sl-color-white: #1c1b19;
+	--sl-color-gray-1: #2b2925;
+	--sl-color-gray-2: #4b473e;
+	--sl-color-gray-3: #6f6a5e;
+	--sl-color-gray-4: #9a9486;
+	--sl-color-gray-5: #cfcabd;
+	--sl-color-gray-6: #ece7da;
+	--sl-color-gray-7: #f4f0e6;
+	--sl-color-black: #fbf9f3;
+}
+
+h1,
+h2,
+h3,
+.site-title,
+.sl-markdown-content :is(h1, h2, h3, h4) {
+	font-family: var(--druid-font-display);
+	letter-spacing: -0.01em;
+}
+
+/* Wide reference tables scroll instead of squeezing their columns. */
+.sl-markdown-content table {
+	display: block;
+	overflow-x: auto;
+}
+
+/* Mermaid diagrams (components/Footer.astro): centred, hidden until drawn so that the source does not flash. */
+pre.mermaid {
+	display: flex;
+	justify-content: center;
+	background: transparent;
+	border: 0;
+	margin-block: 1.5rem;
+}
+pre.mermaid:not([data-processed]) {
+	visibility: hidden;
+}

@@ -62,6 +62,11 @@ export default defineConfig({
 					items: [{ autogenerate: { directory: 'donnees' } }],
 				},
 				{ label: 'Nouveautés', translations: { en: "What's new" }, slug: 'nouveautes' },
+				// Technical documentation (docs/ of the repository, published by docs-site/ on GitHub Pages).
+				{
+					label: 'Documentation technique', translations: { en: 'Technical documentation' },
+					link: 'https://guillaumegodet.github.io/druid/', attrs: { target: '_blank' },
+				},
 			],
 		}),
 	],

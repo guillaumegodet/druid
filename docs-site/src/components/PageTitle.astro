@@ -1,0 +1,27 @@
+---
+// Starlight override: default title + « Voir en Markdown » link (src/pages/[...slug].md.ts), as in the help centre.
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { markdownHref } from '../lib/markdown';
+
+const { entry } = Astro.locals.starlightRoute;
+---
+
+<Default />
+<p class="druid-page-actions">
+	<a href={markdownHref(entry.id)} type="text/markdown">Voir en Markdown</a>
+</p>
+
+<style>
+	.druid-page-actions {
+		margin-top: 0.5rem;
+		font-size: var(--sl-text-sm);
+	}
+	.druid-page-actions a {
+		color: var(--sl-color-gray-3);
+		text-decoration: none;
+	}
+	.druid-page-actions a:hover {
+		color: var(--sl-color-accent);
+		text-decoration: underline;
+	}
+</style>
