@@ -1,4 +1,4 @@
-// Directory domain API (druid-internal docs/plan-migration-postgresql.md, lot 1): routes, lab scope, Node session
+// Directory domain API (docs/decisions/0001-postgresql-seul-stockage.md): routes, lab scope, Node session
 // adapter. The PostgreSQL repository and stores are covered by the *.integration tests. Fictitious data only.
 import { describe, it, expect, vi } from 'vitest';
 import { createDirectoryApi, AUDIT_HEADER } from '../directory/api';
@@ -35,7 +35,7 @@ describe('createDirectoryApi', () => {
       method, ...(body === undefined ? {} : { body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } }),
     }), { publications: stubPublications(), ...bindings });
 
-  describe('axis reviews (docs/plan-axes-embeddings.md, lot 2)', () => {
+  describe('axis reviews', () => {
     const LAB = { all: false, labAnchors: ['imn'] };
     const bindings = (publications: Partial<PublicationsStore> = {}) =>
       ({ repository: stubRepository(), commands: {}, scope: LAB, actor: 'user1', publications: { ...stubPublications(), ...publications } });
@@ -139,7 +139,8 @@ describe('createDirectoryApi — institution tools and publications', () => {
     expect((await call('/api/v1/newsletter', ALL)).status).toBe(400);
     expect((await call('/api/v1/newsletter?slug=LAB-A', LAB)).status).toBe(200);
     expect((await call('/api/v1/newsletter?slug=lab2b', LAB)).status).toBe(403);
-    // The axis corrections of the side Grist document are gone with the Grist storage (plan-retrait-grist.md, D2).
+    // The axis corrections of the side Grist document are gone with the Grist storage
+    // (docs/decisions/0001-postgresql-seul-stockage.md).
     expect((await call('/api/v1/axis-corrections/ec-nantes', ALL)).status).toBe(404);
   });
 });

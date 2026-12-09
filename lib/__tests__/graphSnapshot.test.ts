@@ -1,5 +1,6 @@
-// Snapshot of the identifiers held by the CRISalid knowledge graph (lib/graph/snapshot.ts, lot 11 c of druid-internal
-// docs/plan-migration-postgresql.md): reading of the cypher-shell export, difference with the state, unapplied removals.
+// Snapshot of the identifiers held by the CRISalid knowledge graph (lib/graph/snapshot.ts,
+// docs/decisions/0001-postgresql-seul-stockage.md): reading of the cypher-shell export, difference with the state,
+// unapplied removals.
 import { describe, expect, it } from 'vitest';
 import { compareGraphStates, parseGraphSnapshot, unappliedRemovals } from '../graph/snapshot';
 import type { GraphIdentifier } from '../graph/identifierActions';

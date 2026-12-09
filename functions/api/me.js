@@ -13,7 +13,7 @@
 // (`allowedSlugs: 'all'`). Admins (Administration section, `admin` role)
 // are the `admins` of instance.json (or the `ADMIN_EMAILS` variable, comma-separated e-mails).
 //
-// Instance (docs/plan-architecture-multi-instances.md, lot 5 c): the same Functions serve every
+// Instance (docs/decisions/0013-configuration-par-instance-json.md): the same Functions serve every
 // Cloudflare instance (Centrale, public demo), told apart by their instance.json
 // (functions/_lib/instance.js), Pages variables overriding it during the transition:
 //   slug     — DRUID_INSTANCE (default `centrale`), also used by the build
@@ -30,7 +30,7 @@ import { json, withSaasDb } from '../_lib/saas.js';
 
 export { parseAdminEmails };
 
-// Capabilities (docs/plan-architecture-multi-instances.md, lot 1, Nantes repo): all set to
+// Capabilities (docs/decisions/0013-configuration-par-instance-json.md, Nantes repo): all set to
 // false here, independently of any env variable — this runtime (Cloudflare
 // Pages Functions) structurally cannot host any of these integrations (no reachable
 // university LDAP network, no child_process to launch a sync script,
@@ -100,7 +100,7 @@ export const buildUser = (email, adminEmails, capabilities = CAPABILITIES, insta
 };
 
 /**
- * Tenant of the control plane (druid-internal docs/plan-druid-saas.md, lot 1 e): the session decides. Without one, 401
+ * Tenant of the control plane (docs/domaines/saas.md): the session decides. Without one, 401
  * — the front then goes to /auth/login (functions/auth/login.js); a session of a non-member is 403. Rights come from
  * the member row (lib/saas/controlPlane.ts accessForMember), capabilities from the plan and the tenant's overrides;
  * `auth: 'session'` makes the front send every later 401 back to the login.

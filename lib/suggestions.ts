@@ -1,7 +1,7 @@
 /**
  * @file suggestions.ts
- * @description « Suggestions de l'établissement » of a researcher record (docs/archive/plan-parcours-affiliations.md,
- * lot 5): types and API client of /api/researchers/:key/suggestions (computed server-side by
+ * @description « Suggestions de l'établissement » of a researcher record (docs/domaines/binomes-reseau.md): types and
+ * API client of /api/researchers/:key/suggestions (computed server-side by
  * scripts/lib/suggestions.cjs), official links of each action and the detail handed to the email
  * template. The texts themselves live in components/researchers/SuggestionsSection.tsx (Lingui).
  */

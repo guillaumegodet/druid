@@ -1,4 +1,4 @@
-// Schema v1 of the PostgreSQL database (druid-internal docs/plan-migration-postgresql.md, lot 4), against a migrated
+// Schema v1 of the PostgreSQL database (docs/decisions/0001-postgresql-seul-stockage.md), against a migrated
 // database: reduced-precision dates, triggers, audit log, rights of the application role, conflict view. Needs
 // DATABASE_URL_APP (role druid_app, db/roles.sql): run by the « database » CI job and `npm run test:db`; skipped
 // otherwise. Each case runs in a transaction rolled back at the end: nothing is left in the database.

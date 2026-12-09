@@ -1,4 +1,4 @@
-// Identifiers of the structures and their alignment (druid-internal docs/plan-druid-saas.md, lot 4): normalization of
+// Identifiers of the structures and their alignment (docs/domaines/saas.md): normalization of
 // the values, the registry parsers on fixtures shaped like the APIs (fictitious values), the states of the cells, the
 // projection to the V2 fields, and the engine on a fake registry — bridges, conflicts, search and scoring.
 import { describe, expect, it } from 'vitest';

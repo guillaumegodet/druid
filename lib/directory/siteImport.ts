@@ -1,4 +1,4 @@
-// Import of a lab website directory (druid-internal docs/plan-migration-postgresql.md, lot 8 d).
+// Import of a lab website directory (docs/decisions/0001-postgresql-seul-stockage.md).
 //
 // The druid-biblio skill `sync-annuaire-grist` parses a lab's web directory and exports a `druid-site-import` v1 file
 // (sync_annuaire.py --export). Druid matches it with the lab's members, shows the plan for review and applies the
@@ -16,8 +16,8 @@
 //   - members present on the site but not validated (to validate), and members absent from the site (to review:
 //     departures, other spellings) — SECONDAIRE / HISTORIQUE memberships excepted, their absence is expected;
 //   - teams the site declares and the lab has not (`teams` of the file, optional): created under the lab before the
-//     records are written, so that the team labels of the members link to them (druid-internal
-//     `docs/archive/plan-binomes-chercheurs.md`, D11: the themes of a lab site).
+//     records are written, so that the team labels of the members link to them
+//     (docs/domaines/binomes-reseau.md: the themes of a lab site).
 import { z } from 'zod';
 import { MEMBERSHIP_TYPES, StructureLevel, type MembershipType, type Researcher, type Structure } from '../../types';
 import type { Institution } from './gristMapping';
@@ -368,7 +368,7 @@ const presenceOfSite = (status: string): 'PRESENT' | 'DEPART' | 'PARTI' => {
 
 /**
  * Command context of a write that also reports the grade read on the site (source `site` of the fields merged by source,
- * druid-internal `docs/plan-maj-chercheurs.md`): stored as the site's value even when the reviewer did not keep it.
+ * docs/decisions/0010-provenance-par-champ.md): stored as the site's value even when the reviewer did not keep it.
  */
 const siteObservation = (ctx: any, values: { corps_grade?: string; employment_type?: string; employer_id?: string }, importBatchId: string | null = null) => {
   const given = Object.fromEntries(Object.entries(values).filter(([, v]) => !!v));

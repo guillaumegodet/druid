@@ -1,7 +1,7 @@
 // LDAP review of the directory (Nantes, capability HAS_LDAP): diff LDAP cache ↔ Annuaire, attachment of the
 // records without uid (candidates), LDAP structures ↔ Structures table, « marked as left », and the Grist writes of
 // each. Pure module (no network): the domain API reads the caches and the tables, then runs these functions on the
-// server (druid-internal docs/plan-migration-postgresql.md, lot 2 d). Types and bodies moved verbatim out of
+// server (docs/decisions/0001-postgresql-seul-stockage.md). Types and bodies moved verbatim out of
 // lib/gristService.ts; the browser only receives the diffs and sends back the selected ids.
 import { Presence } from '../../types';
 import { normalizeCivility } from '../civility';
@@ -43,7 +43,7 @@ export interface LdapDiff {
   aMettreAJour: { id: string; uid: string; displayName: string; labo?: string; changes: LdapFieldChange[]; validated?: boolean;
     /** The record holds another HR staff number than LDAP: unchecked by default (two people mixed up, or a wrong uid). */
     hrIdConflict?: boolean }[];
-  /** Same uid_dyna on ≥2 Annuaire rows. `kind` classifies the group (see docs/archive/plan-fusion-doublons.md):
+  /** Same uid_dyna on ≥2 Annuaire rows. `kind` classifies the group (see docs/domaines/taches-doublons.md):
    * - same_labo  : every row carries the same LABO → probable duplicate, to merge;
    * - parking    : one row sits in a parking LABO (`zzz`, empty) → to absorb into the lab row;
    * - multi_labo : different LABOs → multi-affiliation (concurrent or successive) to qualify.

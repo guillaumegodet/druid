@@ -1,5 +1,5 @@
 /**
- * Alignment of the identifiers of the research structures (druid-internal docs/plan-druid-saas.md, lot 4 e): reads
+ * Alignment of the identifiers of the research structures (docs/domaines/saas.md): reads
  * RNSR, ROR, AureHAL, OpenAlex, IdRef and Wikidata for every lab and team of the directory, and writes candidates for
  * the « Structures » tab of the alignment page (lib/structures). PostgreSQL storage only.
  *

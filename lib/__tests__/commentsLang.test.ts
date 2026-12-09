@@ -1,8 +1,8 @@
-// Guards the "comments in English" convention (docs/conventions.md) using the
+// Guards the "comments in English" convention (docs/contribuer/conventions.md) using the
 // heuristic scanner in scripts/tests/check_comments_lang.cjs.
 //
 // Blocking by default since the translation campaign ended
-// (docs/archive/plan-traduction-commentaires.md, lot 7): any French comment fails the
+// (docs/decisions/0006-langue-source-anglaise.md): any French comment fails the
 // suite. COMMENTS_LANG_STRICT=0 downgrades it to a printed report.
 import { describe, expect, it } from 'vitest';
 import { scan, isFrench, extractSlashComments, formatTable } from '../../scripts/tests/check_comments_lang.cjs';
@@ -25,6 +25,10 @@ describe('isFrench heuristic', () => {
     expect(isFrench('Grist column "Corps_grade" holds the emeritus code')).toBe(false);
     expect(isFrench('Employment before 2022 at Nantes Université.')).toBe(false);
     expect(isFrench('IdRef is only triggered in search mode — in verify, the « Vérifier les identifiants')).toBe(false);
+  });
+  it('ignores repository paths', () => {
+    expect(isFrench('Calls added by hand (docs/domaines/appels-financement.md): the funders')).toBe(false);
+    expect(isFrench('See docs/decisions/0001-postgresql-seul-stockage.md and the route')).toBe(false);
   });
 });
 

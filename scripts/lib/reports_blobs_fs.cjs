@@ -1,5 +1,5 @@
 'use strict';
-// Archived report PDFs on disk (docs/plan-mes-rapports.md, lot 9) — the `blobs` of
+// Archived report PDFs on disk (docs/domaines/rapports.md) — the `blobs` of
 // createReportsStore on the Nantes server. Separate from reports_store.cjs, which must stay free of
 // Node modules (it is also bundled for Cloudflare, where an R2 bucket plays this role).
 // The directory must be a volume of the container (docker/druid/druid.yaml), or every rebuild

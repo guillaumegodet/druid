@@ -1,4 +1,4 @@
-// Seed of a fictitious instance (druid-internal docs/plan-migration-postgresql.md, lot 10 b): the rows of
+// Seed of a fictitious instance (docs/decisions/0001-postgresql-seul-stockage.md): the rows of
 // instances/<slug>/demo-data.mjs shaped as Grist records (the former demo documents, removed in lot 12 a), so that the
 // record loader of the seeds (directory.ts, load.ts) loads the directory from the data files alone — no document, no
 // key. Pure: the script scripts/seed_demo_pg.ts does the database part.

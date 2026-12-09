@@ -1,4 +1,4 @@
-// Institutions affiliated with a partner (docs/plan-mes-rapports.md § 5.2, decision D1): the
+// Institutions affiliated with a partner (docs/domaines/rapports.md): the
 // « child » and « related » relationships of the ROR registry (API v2, open CORS, called from the
 // browser and cached for the session), kept when they appear among the structure's partners.
 // For the University of Ottawa: its hospitals and research institute, which sign the clinical

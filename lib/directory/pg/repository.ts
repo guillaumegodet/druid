@@ -1,4 +1,4 @@
-// PostgreSQL implementation of the directory repository (druid-internal docs/plan-migration-postgresql.md, lot 6 a):
+// PostgreSQL implementation of the directory repository (docs/decisions/0001-postgresql-seul-stockage.md):
 // the same DirectoryRepository as the Grist one (lib/directory/repository.ts), checked against it by the contract
 // tests (lib/__tests__/pgRepository.integration.test.ts). People go through the storage-independent rules of
 // lib/directory/people.ts; structures keep their V2 (cdb) fields in `extra` and go through the same structure mapping.

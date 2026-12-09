@@ -10,7 +10,7 @@ import type { EligibilityReason, EligibilityVerdict } from '../../lib/calls/elig
 import { CallMeta, MatchCard, fmtDate, localized, today, type PublicationLinks } from '../dashboard/CallMatchCard';
 import { useEligibilityReasonLabel } from '../dashboard/CallCandidates';
 
-// « Calls for proposals » block of the researcher record (druid-internal docs/plan-funding-calls.md, lot 7): the calls
+// « Calls for proposals » block of the researcher record (docs/domaines/appels-financement.md): the calls
 // where the engines retained the person, with the same opinion buttons as the dashboard tab, and — institution right
 // only (D5) — the calls reserved by career stage their PhD makes them eligible to. Served by
 // /api/researchers/:key/calls; PostgreSQL instances only (capability HAS_CALLS); hidden when there is nothing to show.

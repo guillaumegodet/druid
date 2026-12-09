@@ -1,5 +1,5 @@
 'use strict';
-// AI texts of the « Mes rapports » reports (docs/plan-mes-rapports.md § 4.5, lot 8): ILAAS writes,
+// AI texts of the « Mes rapports » reports (docs/domaines/rapports.md): ILAAS writes,
 // the code counts. Three tasks, called one by one by the client (progress shown, each request
 // short):
 //   clusters          group the OpenAlex topics of the corpus into 3-7 major themes

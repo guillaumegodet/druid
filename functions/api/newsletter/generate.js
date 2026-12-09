@@ -161,7 +161,7 @@ async function generateBreve(env, title, abstract, chars) {
 }
 
 // Centrale-only route (hard-coded structures and staff filter above): an instance without
-// `features.newsletter` in its instance.json (docs/plan-architecture-multi-instances.md, lot 5 c)
+// `features.newsletter` in its instance.json (docs/decisions/0013-configuration-par-instance-json.md)
 // answers 404, like a structure this function does not know.
 export async function onRequestPost(context) {
   const { request } = context

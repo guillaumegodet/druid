@@ -1,4 +1,4 @@
-// Grist → PostgreSQL import of the work tables (druid-internal docs/plan-migration-postgresql.md, lot 5 b), loaded with
+// Grist → PostgreSQL import of the work tables (docs/decisions/0001-postgresql-seul-stockage.md), loaded with
 // the directory in one transaction as the owner (DATABASE_URL = druid_owner). Run by the « database » CI job and
 // `npm run test:db`; skipped otherwise. Rolled back: nothing is left in the database.
 import { afterAll, describe, expect, it, vi } from 'vitest';

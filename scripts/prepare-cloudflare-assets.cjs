@@ -3,19 +3,19 @@
 // build, only when Cloudflare Pages is doing the build (CF_PAGES=1, set automatically by
 // Cloudflare). The instance is chosen by DRUID_INSTANCE (Pages build variable, default
 // `centrale` so that the existing Centrale project needs no change); its files live under
-// instances/<slug>/ (docs/archive/plan-instance-demo-cloudflare.md, lot A1):
+// instances/<slug>/ (docs/decisions/0005-depot-public-et-garde.md):
 //  - the alignment caches (instances/<slug>/<slug>-*_cache.json);
 //  - the dashboard exports (instances/<slug>/dashboard-data/ → public/dashboard-data/,
 //    read by lib/dashboardSource.ts when /api/dashboard-* does not exist — no druid-biblio
 //    backend on Pages).
-// The instance registry instances/<slug>/instance.json (docs/plan-architecture-multi-instances.md,
-// lot 5 b) is validated here — an invalid file fails the build — and turned into:
+// The instance registry instances/<slug>/instance.json (docs/decisions/0013-configuration-par-instance-json.md) is
+// validated here — an invalid file fails the build — and turned into:
 //  - functions/_generated/registry.js: the registry of the Functions (functions/_lib/instance.js),
 //    `null` when the instance has no instance.json yet (the Functions then keep reading their
 //    Pages variables).
 // Pages variables that duplicate a registry field are listed in the build log (same / overrides).
 //
-// Shared deployment (docs/plan-architecture-multi-instances.md, lot 6 b): several instances served by
+// Shared deployment (docs/decisions/0013-configuration-par-instance-json.md): several instances served by
 // one Pages project, chosen at runtime by request host (`domains` of each instance.json, all required).
 // The instances are either listed by DRUID_INSTANCES=a,b (prototype) or, since lot 7 a (F3), selected
 // by DRUID_DEPLOYMENT=<project>: every instance.json of instances/ and of the private repository
@@ -28,12 +28,12 @@
 // Instances with personal data (Centrale) are not in this repository: when instances/<slug>/
 // does not exist here, the folder <slug>/ of the PRIVATE repository INSTANCES_REPO (default
 // guillaumegodet/druid-instances) is shallow-cloned with the INSTANCES_REPO_TOKEN build secret
-// (fine-grained token, read-only Contents on that repository) — docs/archive/plan-instance-demo-cloudflare.md,
-// lot B1. The demo (fictitious data) stays in instances/demo/.
+// (fine-grained token, read-only Contents on that repository) — docs/decisions/0005-depot-public-et-garde.md. The
+// demo (fictitious data) stays in instances/demo/.
 // Centrale files contain real PII (names/PPN/ORCID, named staff in dashboard.json):
 // never copy them for a Docker build (Nantes), which would otherwise serve them as a
 // fallback from dist/ as long as no Nantes run has produced its own cache at the app root
-// (see docs/archive/plan-fusion-centrale-2026-09.md, route /<cache>.json in server.cjs).
+// (see the route /<cache>.json in server.cjs).
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -206,8 +206,8 @@ const ASSET_ROUTE_FILES = {
 fs.rmSync(path.join(publicDir, 'instance-assets'), { recursive: true, force: true });
 for (const rel of Object.keys(ASSET_ROUTE_FILES)) fs.rmSync(path.join(functionsDir, rel.split('/')[0]), { recursive: true, force: true });
 
-// No build variable comes from the registry any more (the last one, VITE_GRIST_DOC_ID, went in lot 4 of druid-internal
-// docs/plan-retrait-grist.md): a file left by an older build is removed.
+// No build variable comes from the registry any more (the last one, VITE_GRIST_DOC_ID, went in
+// docs/decisions/0001-postgresql-seul-stockage.md): a file left by an older build is removed.
 fs.rmSync(path.join(__dirname, '..', '.env.production.local'), { force: true });
 if (shared) {
   const settings = compareEnvWithConfig(configs[0], process.env).map(({ name }) => name);

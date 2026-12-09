@@ -1,4 +1,4 @@
-// Lifecycle e-mails of the runner, pure rules (druid-internal docs/plan-druid-saas.md, lot 6 d): what failed and where
+// Lifecycle e-mails of the runner, pure rules (docs/domaines/saas.md): what failed and where
 // to start it again, the reason shown (secrets masked), when a tenant is inactive and when it is told again, the hours
 // of the notices, and the two e-mails as Resend receives them.
 import { afterEach, describe, expect, it, vi } from 'vitest';

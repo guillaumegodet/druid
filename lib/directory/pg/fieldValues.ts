@@ -206,8 +206,8 @@ interface MergedWrite {
   observed?: FieldObservation;
   /**
    * True when `value` is a human choice (record form, import line kept, arbitration, merge of duplicates): if it differs
-   * from what the record showed and the merge does not give it, it becomes a manual correction (D2 of druid-internal
-   * `docs/plan-maj-chercheurs.md`). False for a source that only reports (LDAP attach): the ranks decide.
+   * from what the record showed and the merge does not give it, it becomes a manual correction (D2 of
+   * docs/decisions/0010-provenance-par-champ.md). False for a source that only reports (LDAP attach): the ranks decide.
    */
   explicit: boolean;
 }

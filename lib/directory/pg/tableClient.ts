@@ -1,5 +1,5 @@
-// The migrated tables seen as the Grist document they come from (druid-internal docs/plan-migration-postgresql.md,
-// lot 6 f), for what still speaks in Grist tables: the sync jobs and scripts (scripts/lib/storage.cjs, align_common,
+// The migrated tables seen as the Grist document they come from (docs/decisions/0001-postgresql-seul-stockage.md),
+// for what still speaks in Grist tables: the sync jobs and scripts (scripts/lib/storage.cjs, align_common,
 // sync_tasks…) and a few reads of server.cjs (record of a key, labs of the users). The domain itself (API, commands,
 // LDAP, alignments, work routes) runs on its native PostgreSQL implementations; this client only puts them together:
 //   Annuaire              record fields (recordFields.ts): read, cells written back (patches)

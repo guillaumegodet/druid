@@ -1,4 +1,4 @@
-// Cloudflare Pages Function — pairs of one researcher (record page, druid-internal `docs/archive/plan-binomes-chercheurs.md`):
+// Cloudflare Pages Function — pairs of one researcher (record page, docs/domaines/binomes-reseau.md):
 // `GET /api/researchers/:key/pairs` of server.cjs on the network.json of the instance (functions/_lib/network.js) —
 // their most frequent co-authors (every lab, all years) and the researchers suggested to them over the last five
 // years. Rights: those of the network (functions/_lib/network.js networkReader); the opinions come from the PostgreSQL

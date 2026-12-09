@@ -137,7 +137,7 @@ async function generateSocialPost(env, { title, abstract, authors, labs, journal
 }
 
 // Centrale-only route (ILAAS relay part of the Veille newsletter): an instance without
-// `features.newsletter` in its instance.json (docs/plan-architecture-multi-instances.md, lot 5 c)
+// `features.newsletter` in its instance.json (docs/decisions/0013-configuration-par-instance-json.md)
 // answers 404.
 export async function onRequestPost(context) {
   const { request } = context

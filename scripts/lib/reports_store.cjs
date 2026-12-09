@@ -1,5 +1,5 @@
 'use strict';
-// Storage and access control of the « Mes rapports » reports (docs/plan-mes-rapports.md, lot 2).
+// Storage and access control of the « Mes rapports » reports (docs/domaines/rapports.md).
 //
 // One module for both runtimes: server.cjs (Nantes, Express) requires it, and the Cloudflare
 // Pages Function functions/api/reports/[[path]].js imports it (esbuild bundles CommonJS). It holds
@@ -123,7 +123,7 @@ function definitionProblem(def) {
 
 /**
  * Table access of the store over the storage client of the directory API (TableClient of lib/directory/ports.ts:
- * server.cjs and functions/_lib/storage.js, druid-internal docs/plan-migration-postgresql.md, lot 3). `key` identifies
+ * server.cjs and functions/_lib/storage.js, docs/decisions/0001-postgresql-seul-stockage.md). `key` identifies
  * the document (tables check cache).
  */
 function storageClient(client, key) {

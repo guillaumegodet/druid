@@ -1,4 +1,4 @@
-// Eligibility engine of the calls for proposals (druid-internal docs/plan-funding-calls.md, lot 5, family C): which
+// Eligibility engine of the calls for proposals (docs/domaines/appels-financement.md): which
 // researchers may apply to a scheme reserved by career stage (ERC Starting / Consolidator, ANR JCJC…). The rules are
 // never written in the code: each edition states its own cut-off dates in the text of the call (ERC 2027: « Successful
 // defence of PhD between 1 January 2012 and 31 December 2021 (inclusive) », where 2026 said 2 to 7 years for a

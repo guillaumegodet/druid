@@ -1,4 +1,4 @@
-// Lifecycle e-mails of the runner against the control plane (druid-internal docs/plan-druid-saas.md, lot 6 d): a failed
+// Lifecycle e-mails of the runner against the control plane (docs/domaines/saas.md): a failed
 // job is told to the member who started it, to the owners when the scheduler did, to nobody when the console did,
 // once per series of failures; the ops address hears of the second failure, or of the first one of a platform job;
 // the owners of a tenant nobody signed in to for 90 days are told once, again only after a new inactive spell.

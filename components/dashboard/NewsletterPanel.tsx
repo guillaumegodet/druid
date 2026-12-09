@@ -20,8 +20,8 @@ import type { NewsletterEditableField } from '../../lib/publications/store';
 // newsletter (phase 1: HTML export + recipients to paste into the mailing
 // mail institutionnel).
 
-// Reads and writes through the domain API (/api/v1/newsletter, people — druid-internal
-// docs/plan-migration-postgresql.md, lots 1 b and 2 f).
+// Reads and writes through the domain API (/api/v1/newsletter, people —
+// docs/decisions/0001-postgresql-seul-stockage.md).
 
 type Statut = NewsletterStatus;
 type NlItem = NewsletterItem;

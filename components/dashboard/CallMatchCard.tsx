@@ -1,5 +1,5 @@
 // Pieces of the « Calls for proposals » shared by the dashboard tab (CallsTab) and the block of the researcher record
-// (CallsSection, druid-internal docs/plan-funding-calls.md, lot 7): a match of a researcher to a call (strength, opinion
+// (CallsSection, docs/domaines/appels-financement.md): a match of a researcher to a call (strength, opinion
 // buttons, publications of the batch) and the meta line of a call.
 import React, { useState } from 'react';
 import { Check, ExternalLink, ThumbsDown, ThumbsUp, Briefcase } from 'lucide-react';

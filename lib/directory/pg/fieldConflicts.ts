@@ -1,4 +1,4 @@
-// « To process › Source conflicts » (druid-internal `docs/plan-maj-chercheurs.md`, lot 2 d): the fields merged by source
+// « To process › Source conflicts » (docs/decisions/0010-provenance-par-champ.md): the fields merged by source
 // whose manual correction a source contradicts since it was made, and the three ways to settle one — keep the
 // correction, go back to the sources, type another value. PostgreSQL only; admin routes of server.cjs.
 import { sql, type Transaction } from 'kysely';

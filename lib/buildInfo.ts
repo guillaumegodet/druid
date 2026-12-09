@@ -1,7 +1,7 @@
 /**
  * @file buildInfo.ts
- * @description Version of the running build (druid-internal/docs/plan-separation-test-prod-rssi.md,
- * lot 1): compiled into the bundle from build-info.json (scripts/build-info.cjs → vite.config.ts
+ * @description Version of the running build (docs/exploitation/deploiement.md): compiled into the bundle from
+ * build-info.json (scripts/build-info.cjs → vite.config.ts
  * `define`), shown in the top bar so that anyone can say which release they are using.
  */
 

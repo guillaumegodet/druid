@@ -5,7 +5,7 @@ import { aiFrameLabel, generateDomainsText, generateExecutiveText } from '../../
 import { resolveReport } from '../../components/dashboard/report/resolveReport';
 import type { DashboardDataset, DashboardPublication } from '../../components/dashboard/types';
 
-// AI texts of the reports (docs/plan-mes-rapports.md, lot 8): server guards, client composition.
+// AI texts of the reports (docs/domaines/rapports.md): server guards, client composition.
 // ILAAS is simulated; data are fictitious.
 const { createReportAi } = createRequire(import.meta.url)('../../scripts/lib/reports_ai.cjs');
 

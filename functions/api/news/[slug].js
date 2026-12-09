@@ -152,7 +152,7 @@ const json = (body, status = 200, extraHeaders = {}) =>
   })
 
 // Centrale-only route (hard-coded structures and staff filter above): an instance without
-// `features.news` in its instance.json (docs/plan-architecture-multi-instances.md, lot 5 c)
+// `features.news` in its instance.json (docs/decisions/0013-configuration-par-instance-json.md)
 // answers 404, like a structure this function does not know.
 export async function onRequestGet(context) {
   const { request, params } = context

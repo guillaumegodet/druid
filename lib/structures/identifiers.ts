@@ -1,6 +1,6 @@
 /**
  * @file identifiers.ts
- * @description Identifiers of a research structure (druid-internal docs/plan-druid-saas.md, § 4): the types Druid
+ * @description Identifiers of a research structure (docs/domaines/saas.md): the types Druid
  * aligns, how a raw value is normalized and which record it points to, and the V2 field of `extra` each single-valued
  * type is projected to (the exports and the record read those fields). Pure module, shared by the browser, the API and
  * the alignment job.

@@ -8,10 +8,11 @@ import { computeAbesDiff, AbesDiff, AbesAction, AbesRow, abesTaskTypes } from '.
 import { hasRole, isSuperAdmin, hasCapability } from '../../lib/auth';
 import { TasksApi } from '../../lib/tasks';
 import { apiErrorText } from '../../lib/apiErrors';
+import { helpUrl } from '../../lib/helpLinks';
 
 /**
  * @component AbesExportModal
- * @description « enrichissement IdRef » export for ABES (docs/plan-export-abes-idref.md, lot 3).
+ * @description « enrichissement IdRef » export for ABES (help/src/content/docs/guides/identifiants/export-abes.mdx).
  * The scope is the **already filtered** list (statuses, validation, employers, labs, grades…
  * of ResearcherList); the modal adds the export-specific options, computes the diff
  * (lib/abesExport, pure) against the IdRef cache re-read by `sync_idref.cjs --mode=verify`, shows
@@ -45,7 +46,7 @@ const Stat: React.FC<{ label: React.ReactNode; value: React.ReactNode; accent?: 
 );
 
 export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, onClose }) => {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
   const [structures, setStructures] = useState<Structure[] | null>(null);
   const [etablissements, setEtablissements] = useState<Institution[] | null>(null);
   const [cache, setCache] = useState<Record<string, any> | null>(null);
@@ -267,7 +268,12 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
                   <Trans>{marked} records marked as sent on {extractionDate}.</Trans>
                   {tasksClosed !== null && tasksClosed > 0 && <> <Trans>{tasksClosed} « ABES batch » task(s) closed.</Trans></>}
                 </>
-              : <Trans>Workbook: sheets enrichissements, conflits, sans_notice, structures. Format and action vocabulary: docs/plan-export-abes-idref.md.</Trans>}
+              : <>
+                  <Trans>Workbook: sheets enrichissements, conflits, sans_notice, structures.</Trans>{' '}
+                  <a href={helpUrl('/guides/identifiants/export-abes/', i18n.locale)} target="_blank" rel="noreferrer" className="underline hover:text-ink dark:hover:text-[#f5f2ea]">
+                    <Trans>Format and action vocabulary</Trans>
+                  </a>
+                </>}
           </div>
           <div className="flex items-center gap-2">
             <button onClick={downloadCsv} disabled={!diff || diff.enrichissements.length === 0} className="btn-pill disabled:opacity-40"><FileDown className="w-4 h-4" /> CSV</button>

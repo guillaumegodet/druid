@@ -1,6 +1,6 @@
 /**
  * @file onboarding.ts
- * @description Creation of a tenant « in a few clicks » (druid-internal docs/plan-druid-saas.md, lot 2): the open
+ * @description Creation of a tenant « in a few clicks » (docs/domaines/saas.md): the open
  * registries the portal reads (ROR, the establishments and the research structures of the French ministry of higher
  * education — RNSR), the payload the creator confirms, and the seeding of the directory of the new tenant from it.
  * Pure functions (unit-tested) and the seeding (integration test); the HTTP relays live in functions/start.

@@ -9,7 +9,7 @@ const form = (person: number, formId: number, fullName: string, extra: Record<st
 // A record as align_common.fetchAnnuaire() shapes it.
 const record = (extra: Record<string, unknown> = {}) => ({ key: 'durand-c', recId: 7, first: 'Claire', last: 'Durand', labo: 'LAB1', orcid: '', idref: '', idhal: '', idhalI: '', idhalISecondary: '', ...extra });
 
-describe('scripts/sync_hal.cjs — HAL persons with or without an IdHAL (docs/plan-alignement-idhal-i.md, lot 2)', () => {
+describe('scripts/sync_hal.cjs — HAL persons with or without an IdHAL', () => {
   it('groups the forms by person, IdHAL or not, and ignores the forms without a person', () => {
     const groups = groupByPerson([
       form(100001, 11, 'Claire Durand', { valid_s: 'PREFERRED', orcidId_s: ['https://orcid.org/0000-0002-0000-0001'] }),

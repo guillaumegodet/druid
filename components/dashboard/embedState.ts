@@ -1,5 +1,5 @@
-// Filters and chart parameters carried by /embed links (docs/plan-mes-rapports.md
-// § 4.1): `f` = publication filters, `p` = chart parameters, each a compact JSON
+// Filters and chart parameters carried by /embed links (docs/domaines/rapports.md): `f` = publication filters, `p` =
+// chart parameters, each a compact JSON
 // object in base64url. The « interactive version » links of a report reopen each
 // chart exactly as filtered in the report.
 // Untrusted input: size-capped, validated by the report schemas, and the

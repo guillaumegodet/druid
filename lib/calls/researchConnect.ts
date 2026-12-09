@@ -1,5 +1,5 @@
-// Calls of a ResearchConnect export (the funding database of Idox the institution subscribes to, druid-internal
-// docs/plan-funding-calls.md § 2.5 and lot 6): the RTF of a saved search lists one fund per section — title, « Fund ID »,
+// Calls of a ResearchConnect export (the funding database of Idox the institution subscribes to,
+// docs/domaines/appels-financement.md): the RTF of a saved search lists one fund per section — title, « Fund ID »,
 // status, one-line summary, « Fund Information » (funding body, maximum value, deadline), then « Extended Description »,
 // « Eligibility Criteria », « Value Notes », « Application Procedure », « Useful links », « Funder contact » and
 // « Calls and deadlines » (the coming calls of the fund with their dates). Read in the browser (lib/calls/rtfText.ts),

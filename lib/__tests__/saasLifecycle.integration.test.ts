@@ -1,4 +1,4 @@
-// Export and deletion of a tenant end to end (druid-internal docs/plan-druid-saas.md, lot 6 a-3): the owner asks for an
+// Export and deletion of a tenant end to end (docs/domaines/saas.md): the owner asks for an
 // export (one at a time, owners only), the runner archives the dump (pg_dump faked), the dashboards and the accounts
 // and uploads it, the owner downloads it until it expires and the scheduler removes it; the owner asks for the
 // deletion (confirmed with the slug), the tenant is read-only, the owner cancels, asks again, and once the date is

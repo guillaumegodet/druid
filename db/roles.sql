@@ -1,4 +1,4 @@
--- Roles of the Druid database (druid-internal docs/plan-migration-postgresql.md, lot 4). Run once by the PostgreSQL
+-- Roles of the Druid database (docs/decisions/0001-postgresql-seul-stockage.md). Run once by the PostgreSQL
 -- superuser when the database is created (docker-entrypoint-initdb.d on druid-test, the CI job, by hand elsewhere);
 -- idempotent, run with psql (it uses \gexec). Passwords are set outside this file (ALTER ROLE … PASSWORD from the
 -- secrets of the instance).

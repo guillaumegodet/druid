@@ -1,6 +1,6 @@
 /**
  * @file alignEstimate.ts
- * @description Estimate of a people alignment run on a tenant (druid-internal docs/plan-druid-saas.md, lot 3 a): what
+ * @description Estimate of a people alignment run on a tenant (docs/domaines/saas.md): what
  * the launch window of the unified page shows (GET /api/align/estimate, lib/unifiedAlignRuns.ts AlignEstimate). A pure
  * port of scripts/lib/align_targets.cjs (selectTargets) and align_common.cjs (fetchAnnuaire, applyTargetFilters) on the
  * directory rows read as Grist records (lib/directory/pg/tableClient.ts) and on the caches of lib/saas/alignCache.ts:

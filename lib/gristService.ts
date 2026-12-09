@@ -37,8 +37,8 @@ export { planAffiliationRows };
 export type { AnnuaireColumnMeta } from './directory/annuaireWrite';
 export type { LdapDuplicateKind };
 
-// Every read and write of the directory goes through the domain API (lib/directoryApi.ts → /api/v1, druid-internal
-// docs/plan-migration-postgresql.md, lot 2): this module no longer talks to Grist.
+// Every read and write of the directory goes through the domain API (lib/directoryApi.ts → /api/v1,
+// docs/decisions/0001-postgresql-seul-stockage.md): this module no longer talks to Grist.
 
 /** Qualification columns for multi-affiliations (duplicate merge plan, lot 1): lib/directory/gristMapping.ts. */
 
@@ -64,7 +64,7 @@ async function fetchInstitutionsInternal(): Promise<Institution[]> {
   return institutionsCache;
 }
 
-// Cache of the directory and of the structures, in MEMORY only (plan-separation-test-prod-rssi.md, lot 7): it used
+// Cache of the directory and of the structures, in MEMORY only (docs/exploitation/deploiement.md): it used
 // to be kept in localStorage, i.e. on the disk of every browser that ever opened Druid, after the logout and for the
 // other users of the same computer. It now lasts as long as the tab. One timestamp per cache: with a shared one, a
 // successful structures refresh marked the researchers cache as fresh although its fetch had failed (review lot 2).
@@ -170,7 +170,7 @@ export const GristService = {
   },
 
   /**
-   * ABES export (docs/plan-export-abes-idref.md) — fingerprints of the rows already sent:
+   * ABES export (help/src/content/docs/guides/identifiants/export-abes.mdx) — fingerprints of the rows already sent:
    * uid_dyna → { hash, date } (ABES_export_hash / ABES_export_date columns; missing ⇒ empty object).
    */
   fetchAbesSent: async (): Promise<Record<string, { hash: string; date: string }>> => {
@@ -250,7 +250,7 @@ export const GristService = {
    * (Data_source += LDAP, LDAP_derniere_maj, LDAP_champs_modifies, dated line in Commentaires).
    * Creates NO record (decision: update only).
    */
-  // ─── Merge of Annuaire rows (docs/archive/plan-fusion-doublons.md, lot 2) ────────────────
+  // ─── Merge of Annuaire rows (docs/domaines/taches-doublons.md) ────────────────
 
   /**
    * Qualifies a group of rows sharing a uid (lot 1):
@@ -271,8 +271,8 @@ export const GristService = {
   fetchAnnuaireRows: (rowIds: number[]): Promise<{ rowId: number; fields: Record<string, any> }[]> => DirectoryApi.recordRows(rowIds),
 
   /**
-   * Moves a record to its LDAP uid (`annuaire_uid_ldap` task, docs/archive/plan-statut-employeur-ldap.md,
-   * lot 2): every row of `fromUid` (or the single row `rowId` of a record without uid) gets
+   * Moves a record to its LDAP uid (`annuaire_uid_ldap` task, docs/decisions/0008-statut-en-trois-axes.md): every row
+   * of `fromUid` (or the single row `rowId` of a record without uid) gets
    * `uid_dyna = toUid`, with a dated line in Commentaires keeping the former uid. Refused when a row
    * already carries `toUid` — that case is a merge.
    */

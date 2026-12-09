@@ -1,4 +1,4 @@
-// Alignment reviews on PostgreSQL (druid-internal docs/plan-migration-postgresql.md, lot 6 d): the rows of
+// Alignment reviews on PostgreSQL (docs/decisions/0001-postgresql-seul-stockage.md): the rows of
 // alignment_candidate, presented to the alignment diffs (lib/directory/alignments.ts) as the review records they read
 // — one per Grist review table Alignement_<source>: uid_dyna, candidate column, Decision, Note, dates and the source's
 // own columns (kept in `payload` by the import) — and the review writes of a rejection applied back to them.

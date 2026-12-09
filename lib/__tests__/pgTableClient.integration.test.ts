@@ -1,7 +1,8 @@
-// Scenario of the PostgreSQL table view (druid-internal docs/plan-migration-postgresql.md, lot 6 f): what the jobs and
+// Scenario of the PostgreSQL table view (docs/decisions/0001-postgresql-seul-stockage.md): what the jobs and
 // the remaining reads of server.cjs do with the former Grist tables — records and filters, read-only SQL, a record
 // written with its sync traces, a review pushed then decided then purged, a structure added and patched, a task and its
-// events — on the imported fixture, each answer snapshotted. Until lot 2 of docs/plan-retrait-grist.md the same steps
+// events — on the imported fixture, each answer snapshotted. Until docs/decisions/0001-postgresql-seul-stockage.md
+// the same steps
 // ran on an in-memory Grist document: the snapshot holds the answers both gave. Needs DATABASE_URL; run by the
 // « database » CI job and `npm run test:db`. Rolled back: nothing is left in the database.
 import { afterAll, describe, expect, it, vi } from 'vitest';

@@ -4,12 +4,12 @@
  *
  * Does NOT overwrite the cache of sync_idref.cjs (idref_align_cache.json): writes to
  * idref_align_qualinka_cache.json. Availability driven by the HAS_QUALINKA
- * capability (docs/plan-architecture-multi-instances.md, lot 4 —
- * docs/archive/plan-fusion-centrale-2026-09.md § 3 sub-lot 3): without a configured Neo4j,
+ * capability (docs/decisions/0013-configuration-par-instance-json.md; merged from the
+ * Centrale fork on 2026-09-18): without a configured Neo4j,
  * the IdRef alignment remains available through sync_idref.cjs (Solr, no publication
  * context). Shares its foundation (HTTP/retry, pool, Grist, cache/progress,
  * push to a review table) with sync_idref.cjs via scripts/lib/align_common.cjs
- * rather than duplicating it (debt identified by docs/archive/lot0-inventaire-derive-2026-09-18.md).
+ * rather than duplicating it (debt identified when the forks were merged, 2026-09-18).
  *
  * Idea: replace the « tout-ou-rien » disambiguation of sync_idref.cjs
  * (0 candidates → not_found, 1 → found, ≥2 → ambiguous handed back to a human) with a
@@ -37,7 +37,7 @@
  *
  * At the end of the run (batch mode only), also pushes its suggestions (accepted → aRenseigner,
  * ambiguous/low_confidence → ambigus) into the collaborative Grist table `Alignement_IdRef`
- * (port of GristService.pushIdrefReview / computeIdrefAlignDiff, see docs/revue-idref-grist.md):
+ * (port of GristService.pushIdrefReview / computeIdrefAlignDiff):
  * they remain viewable/validatable by colleagues even if nobody opened the Druid
  * « Alignement IdRef » page to click « Envoyer en revue Grist ». Can be disabled with
  * --push-grist=false (dry-run/debug).
@@ -369,8 +369,8 @@ async function enrichIdentifiers(ppn) {
 // (computeIdrefAlignDiff finds the record by its id, not by uid_dyna).
 async function fetchAnnuaire() {
   // common.fetchAnnuaire() already returns recId/key/uid/first/last/idref/labo/orcid/idhal/
-  // typeEmploi/libTypeEmploi (superset schema, see docs/archive/plan-fusion-centrale-2026-09.md § 3
-  // sub-lot 3); only the filter (a name is enough, uid not required) is specific to this alignment.
+  // typeEmploi/libTypeEmploi (superset schema of the
+  // Centrale fork merge); only the filter (a name is enough, uid not required) is specific to this alignment.
   return (await common.fetchAnnuaire()).filter((p) => p.first || p.last);
 }
 

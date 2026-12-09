@@ -1,4 +1,4 @@
-// History of a report (docs/plan-mes-rapports.md § 4.6, lot 9): every PDF generation — when, by
+// History of a report (docs/domaines/rapports.md): every PDF generation — when, by
 // whom, on which period and how many publications — with the archived PDF when the instance keeps
 // them. The owner may share a generation with every reader as a frozen PDF (decision R1); an
 // editor may restore the content of a generation (its definition, period fixed as generated).

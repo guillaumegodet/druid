@@ -1,6 +1,6 @@
 /**
- * Embeds the passages of the open and forthcoming calls for the « My project » assistant (druid-internal
- * docs/plan-funding-calls.md, lot 7): each call is cut into passages (summary, objectives, scope), a passage is sent to
+ * Embeds the passages of the open and forthcoming calls for the « My project » assistant
+ * (docs/domaines/appels-financement.md): each call is cut into passages (summary, objectives, scope), a passage is sent to
  * the embedding service (bge-m3, EMBEDDING_API_*) only when its text or the model changed, the passages of the calls
  * no longer open are dropped. Refused unless the instance runs on PostgreSQL.
  *

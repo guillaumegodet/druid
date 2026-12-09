@@ -1,4 +1,4 @@
-// Resolution of a report definition against loaded datasets (docs/plan-mes-rapports.md § 4.3):
+// Resolution of a report definition against loaded datasets (docs/domaines/rapports.md):
 // for each block, its effective scope (global context + block override), the restricted
 // dataset, the chart parameters and whether it can be shown. Pure: the editor preview and the
 // PDF both render from this, so they cannot disagree.

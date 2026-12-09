@@ -5,7 +5,7 @@ import { reportSlugs, resolveReport } from '../../components/dashboard/report/re
 import type { DashboardDataset, DashboardPublication } from '../../components/dashboard/types';
 
 // Resolution of a report against loaded datasets, and the Markdown subset of text blocks
-// (docs/plan-mes-rapports.md, lot 3). Fictitious corpus.
+// (docs/domaines/rapports.md). Fictitious corpus.
 
 const pub = (over: Partial<DashboardPublication>): DashboardPublication => ({
   year: 2023, title: 'T', doi: null, journal: null, pubType: 'Article de revue', teams: [], sousStructures: [],

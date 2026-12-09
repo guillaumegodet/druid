@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Validates the instance registry (docs/plan-architecture-multi-instances.md, lot 5):
+// Validates the instance registry (docs/decisions/0013-configuration-par-instance-json.md):
 // every <dir>/<slug>/instance.json, against scripts/instances/instanceConfig.cjs.
 //  - instances/ of this repository is PUBLIC: its instance.json files also follow the public rules
 //    (read-only, public access, public doc, no admins);

@@ -1,5 +1,5 @@
-// Collection of the calls of the Funding & Tenders portal into the store (druid-internal docs/plan-funding-calls.md,
-// lot 2): the listing is streamed, each topic is mapped to a Druid programme (lib/calls/ftPortal.ts); a topic new to
+// Collection of the calls of the Funding & Tenders portal into the store (docs/domaines/appels-financement.md): the
+// listing is streamed, each topic is mapped to a Druid programme (lib/calls/ftPortal.ts); a topic new to
 // the store, or whose listing fields changed, has its text fetched (lib/calls/portal.ts) and is written; the others
 // are left alone. Closed topics are not imported when unknown. The store is an interface so that the flow is tested
 // with an in-memory one; lib/calls/pg.ts implements it.

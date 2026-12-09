@@ -1,5 +1,5 @@
-// Passages of the open calls and their vectors in PostgreSQL (lib/calls/passageStore.ts, druid-internal
-// docs/plan-funding-calls.md lot 7, « My project » assistant), against a migrated database as the application role:
+// Passages of the open calls and their vectors in PostgreSQL (lib/calls/passageStore.ts,
+// docs/domaines/appels-financement.md, « My project » assistant), against a migrated database as the application role:
 // calls to embed (open, active programme, not awaiting validation), vectors read back as floats, search limited to the
 // model and to the open calls, drop of the closed calls, what the prompt shows. Needs DATABASE_URL_APP: run by the
 // « database » CI job and `npm run test:db`. Rolled back.

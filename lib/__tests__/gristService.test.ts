@@ -7,8 +7,8 @@ import { qualifyAddedMembership } from '../directory/annuaireWrite';
 import type { AlignDiff, IdrefDiff, UnifiedAlignDiff, PersonAlignRow, AnnuaireColumnMeta } from '../gristService';
 
 // lib/gristService.ts (3337 lines) keeps most of its logic inside the GristService
-// object (methods not exported individually, see docs/archive/plan-fusion-demo-2026-09.md
-// § 5) — unlike docker/druid-demo where gristService.ts exports named pure functions
+// object (methods not exported individually)
+// — unlike docker/druid-demo where gristService.ts exports named pure functions
 // (fromGristDate, mapStatus…) that are directly testable. This file covers the few
 // pure functions already exported at module level; it is not a port of the demo's
 // gristService.test.ts (names/scopes do not match).
@@ -169,7 +169,7 @@ describe('planAffiliationRows', () => {
   });
 });
 
-describe('pivotUnifiedAlignDiffs (docs/archive/plan-alignement-unifie.md, lot 0)', () => {
+describe('pivotUnifiedAlignDiffs', () => {
   // Minimal Annuaire record (same keys as rec.fields on the Grist side).
   const rec = (id: number, fields: Record<string, any> = {}) => ({ id, fields: { Nom: 'DUPONT', Prenom: 'Jean', uid_dyna: `u${id}`, ...fields } });
 
@@ -285,7 +285,7 @@ describe('pivotUnifiedAlignDiffs (docs/archive/plan-alignement-unifie.md, lot 0)
   });
 });
 
-describe('buildUnifiedUpdates (docs/archive/plan-alignement-unifie.md, lot 2)', () => {
+describe('buildUnifiedUpdates', () => {
   const row = (over: Partial<PersonAlignRow> = {}): PersonAlignRow => ({
     id: 'G-1', uid: 'u1', displayName: 'DUPONT Jean', labo: 'GEPEA', ...over, sources: over.sources || {},
   });

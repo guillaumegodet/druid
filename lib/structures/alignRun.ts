@@ -1,7 +1,7 @@
 /**
  * @file alignRun.ts
- * @description One run of the structure alignment on a PostgreSQL directory (druid-internal docs/plan-druid-saas.md,
- * lot 4 e): the structures of the scope become `StructureFacts`, the engine (alignEngine.ts) queries the registries,
+ * @description One run of the structure alignment on a PostgreSQL directory (docs/domaines/saas.md): the structures
+ * of the scope become `StructureFacts`, the engine (alignEngine.ts) queries the registries,
  * and what it finds is written back — candidates (pending, the refused ones left alone), verification of the
  * confirmed identifiers, search bookkeeping. Used by the job of a single instance (scripts/align_structures.ts, run by
  * server.cjs or a cron) and by the runner of a multi-tenant deployment.

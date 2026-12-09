@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Export of the identifiers the CRISalid knowledge graph (IKG, Neo4j) holds for the directory's persons, read by
-# scripts/import_graph_snapshot.ts (druid-internal docs/plan-migration-postgresql.md, lot 11 c). Run on the host of
+# scripts/import_graph_snapshot.ts (docs/decisions/0001-postgresql-seul-stockage.md). Run on the host of
 # the graph: cypher-shell inside the Neo4j container, with the credentials of that container (NEO4J_AUTH), so that
 # Druid itself never holds an access to the graph. Read-only query, persons `local-<uid>` and the identifier types
 # Druid follows.

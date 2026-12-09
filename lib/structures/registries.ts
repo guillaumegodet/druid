@@ -1,7 +1,7 @@
 /**
  * @file registries.ts
- * @description The open registries of research structures as the alignment reads them (druid-internal
- * docs/plan-druid-saas.md, § 4.2): RNSR (open data of the ministry), ROR v2, AureHAL structures and HAL collections,
+ * @description The open registries of research structures as the alignment reads them
+ * (docs/domaines/saas.md): RNSR (open data of the ministry), ROR v2, AureHAL structures and HAL collections,
  * OpenAlex institutions, IdRef corporate bodies, Wikidata. Pure parsers from the raw API records to one common
  * `RegistryRecord` (unit-tested on fixtures); the HTTP side lives in registryClient.ts.
  */

@@ -1,6 +1,6 @@
 // Which dashboard tabs a structure shows — one rule for the dashboard itself
-// and for the chart catalog of the report editor (docs/plan-mes-rapports.md
-// § 9.2): a chart of a tab hidden for the structure is not offered.
+// and for the chart catalog of the report editor (docs/domaines/rapports.md): a chart of a tab hidden for the
+// structure is not offered.
 
 interface TabVisibilityInput {
   /** Tabs hidden by the admin for this structure (druid_tabs_hidden in config.yaml). */
@@ -10,9 +10,9 @@ interface TabVisibilityInput {
   /** Benchmark data exported for the structure. */
   hasBenchmark: boolean;
   /** Druid directory records matched to the structure (« Directory » view, decision D3 of
-   *  docs/archive/plan-tableau-de-bord-familles.md). Missing = the caller has no directory at all. */
+   *  docs/domaines/tableau-de-bord.md). Missing = the caller has no directory at all. */
   hasStaff?: boolean;
-  /** Calls for proposals were imported with their matches (« Calls for proposals », docs/plan-funding-calls.md). */
+  /** Calls for proposals were imported with their matches (« Calls for proposals », docs/domaines/appels-financement.md). */
   hasCalls?: boolean;
   /** At least one publication tagged with a UN Sustainable Development Goal (sdg.ts). */
   hasSdg?: boolean;

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * sync_tasks.cjs — detection rules of the « À traiter › Tâches » tab
- * (docs/archive/plan-chantiers-taches.md, lot 5). Reads the Annuaire and the alignment
+ * (docs/domaines/taches-doublons.md). Reads the Annuaire and the alignment
  * caches already produced by the sync_* scripts (no external API call), and
  * keeps the tasks (`Taches`, PostgreSQL, through the table view of the jobs:
  * scripts/lib/storage.cjs) in step with what they show:
@@ -31,11 +31,11 @@
  *                    (two people: fix the identifier); key = the sorted uids joined by « + »
  *   uid_ldap_disponible  ext_ record (or record without uid) whose HR staff number is the supannEmpId of
  *                    an LDAP account no Annuaire record carries: switch the record to that uid
- *                    (docs/archive/plan-statut-employeur-ldap.md, lot 2); key = `<current key>><LDAP uid>`.
+ *                    (docs/decisions/0008-statut-en-trois-axes.md); key = `<current key>><LDAP uid>`.
  *                    When a record already carries that uid, annuaire_ids_partages proposes the merge.
  *   hebergement_fin  record employed by another institution (CNRS, INSERM…) whose hosted LDAP account is
  *                    closing (dynaEtat D): the presence does not follow a hosted account
- *                    (docs/archive/plan-statut-employeur-ldap.md, D3), a person checks; closed once an end
+ *                    (docs/decisions/0008-statut-en-trois-axes.md), a person checks; closed once an end
  *                    date is entered or the account is active again.
  *   parcours_depart  probable departure of a record without end date, from the career-path job
  *                    (affiliation_history/_index.json of scripts/sync_affiliation_history.cjs): one task per
@@ -43,7 +43,7 @@
  *                    parcours_depart_declare (ORCID), parcours_depart_observe (publications); closed as soon
  *                    as an end date is entered or Druid's presence already says gone / leaving (LDAP account gone or
  *                    closing, end dates), and a publications-only signal once the home LDAP account is active
- *                    (docs/archive/plan-parcours-affiliations.md, lot 4)
+ *                    (docs/domaines/binomes-reseau.md)
  *   parcours_statut_incoherent  ended record still publishing locally / with an open ORCID position there; the ORCID
  *                    signal alone yields to a departure a reliable source confirms (validated list, home LDAP account
  *                    gone or closing): the ORCID profile is then out of date
@@ -124,7 +124,7 @@ const openNantesAffiliations = (notice) => (notice.affiliations || []).filter((a
  * OpenAlex_ids is left out: cdb / the IKG ignore it. The HR staff number (lib/hrId.ts) is not
  * exported but is the surest sign of one person on two records (ext_ record + LDAP uid record).
  * `also`: columns read with the main one — the secondary HAL identifiers are not exported either, but one HAL person on
- * two records is still one researcher on two records (docs/plan-alignement-idhal-i.md, lot 1). */
+ * two records is still one researcher on two records (docs/domaines/alignements.md). */
 const SHARED_ID_COLUMNS = [
   { col: 'ORCID', label: 'ORCID', norm: (v) => normOrcid(v), valid: (v) => /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(v), url: (v) => `https://orcid.org/${v}` },
   { col: 'IdRef', label: 'IdRef', norm: (v) => String(v).trim().toUpperCase(), valid: (v) => /^\d{8}[\dX]$/.test(v), url: (v) => idrefUrl(v) },
@@ -262,7 +262,7 @@ const SHARED_ID_ACTIONS = {
   distinct: 'À faire : retirer l’identifiant de la fiche qui ne le porte pas à juste titre (vérifier sur le lien du profil).',
 };
 
-// ── LDAP uid of an ext_ record (docs/archive/plan-statut-employeur-ldap.md, lot 2) ─────────
+// ── LDAP uid of an ext_ record (docs/decisions/0008-statut-en-trois-axes.md) ─────────
 const HR_ID_COL = 'N_ID_UNIV_NANTES_revu_SI_RH_MANGUE_';
 /** HR staff number: digits without leading zeros nor « .0 » ('' when empty, 0 or not a number) — lib/hrId.ts. */
 const normHrId = (v) => {
@@ -469,7 +469,7 @@ function presenceOf(f, ctx) {
 
 // ── Rules: detect(ctx) → [{ key, rec, description, lien, type? }] ─────────────────
 
-// ── Career path (docs/archive/plan-parcours-affiliations.md, lot 4) ────────────────────────
+// ── Career path (docs/domaines/binomes-reseau.md) ────────────────────────
 const PARCOURS_INDEX = common.getArg('parcours-index', 'affiliation_history/_index.json');
 /** Strongest departure signal → task type (a person gets one departure task at a time). */
 const PARCOURS_DEPART = [

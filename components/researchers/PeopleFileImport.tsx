@@ -44,7 +44,7 @@ const Section: React.FC<{ icon: React.ReactNode; title: React.ReactNode; count: 
   ) : null;
 
 /**
- * Import of a spreadsheet of researchers (druid-internal docs/plan-druid-saas.md, lot 5 a): CSV or XLSX, one row per
+ * Import of a spreadsheet of researchers (docs/domaines/saas.md): CSV or XLSX, one row per
  * person and lab, read here; the server computes the plan (lib/directory/peopleImport.ts) and applies what the user
  * keeps — creations, new memberships, teams and complements ticked, differences not.
  */

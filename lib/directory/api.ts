@@ -36,7 +36,7 @@ interface DirectoryApiBindings {
   align?: AlignCommands;
   /** LDAP review commands; absent on an instance without LDAP (Cloudflare). */
   ldap?: LdapCommands;
-  /** Identifiers of the structures and their alignment (PostgreSQL storage only, druid-internal plan SaaS lot 4). */
+  /** Identifiers of the structures and their alignment (PostgreSQL storage only, docs/domaines/saas.md). */
   structureAlign?: StructureAlignCommands;
   /** null = no authenticated user. */
   scope: DirectoryScope | null;

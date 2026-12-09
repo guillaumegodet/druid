@@ -1,4 +1,4 @@
-// LDAP values of the fields merged by source (druid-internal `docs/plan-maj-chercheurs.md`, lots 2 a and 3): after each
+// LDAP values of the fields merged by source (docs/decisions/0010-provenance-par-champ.md): after each
 // LDAP sync (server.cjs, end of scripts/sync_ldap.cjs), the birth date, grade, civility, employment type and end of every
 // record with an LDAP account are stored as the `ldap` source in person_field_value, and the `person` columns
 // recomputed. This replaces the display overlay of lib/directory/people.ts on PostgreSQL: a manual correction now wins

@@ -263,7 +263,7 @@ const InternalCollabSection: React.FC<{
 type SubTab = 'typology' | 'structure' | 'nantes' | 'pairs' | 'national' | 'international' | 'country' | 'partners';
 const SUB_TABS: SubTab[] = ['typology', 'structure', 'nantes', 'pairs', 'national', 'international', 'country', 'partners'];
 
-/** Sub-tab of the shareable link (`?sub=`, docs/archive/plan-collaboration-pays.md § 2). */
+/** Sub-tab of the shareable link (`?sub=`, docs/domaines/tableau-de-bord.md). */
 const readSubTab = (): SubTab => {
   const v = new URLSearchParams(window.location.search).get('sub');
   return SUB_TABS.includes(v as SubTab) ? (v as SubTab) : 'typology';

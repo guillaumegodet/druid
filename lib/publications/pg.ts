@@ -1,6 +1,7 @@
-// News items of the newsletter in PostgreSQL (lot 14 a of druid-internal docs/plan-migration-postgresql.md, D10 revised
+// News items of the newsletter in PostgreSQL (docs/decisions/0001-postgresql-seul-stockage.md revised
 // on 2026-10-12): table `newsletter_item`, written under the actor of the request (audit log); and the axis reviews
-// (table `axis_review`), which replaced the Grist axis corrections of Centrale (druid-internal docs/plan-retrait-grist.md, D2).
+// (table `axis_review`), which replaced the Grist axis corrections of Centrale
+// (docs/decisions/0001-postgresql-seul-stockage.md).
 import { sql, type Kysely, type Selectable, type Transaction } from 'kysely';
 import { withActor, type DB } from '../db/core';
 import type { NewsletterItem as NewsletterItemRow } from '../db/schema.gen';
@@ -68,7 +69,7 @@ export const createPgPublicationsStore = ({ db }: PgPublicationsStoreOptions): P
       .returning('id').executeTakeFirst());
     return row ? Number(row.id) : null;
   },
-  // Axis reviews (druid-internal docs/plan-axes-embeddings.md, lot 2): table axis_review, one row per publication and
+  // Axis reviews (docs/domaines/tableau-de-bord.md): table axis_review, one row per publication and
   // structure, written under the actor of the request.
   async axisReviews(slug) {
     const rows = await db.selectFrom('axis_review').selectAll().where('slug', '=', slug).orderBy('updated_at', 'desc').execute();

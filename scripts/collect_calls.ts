@@ -1,6 +1,6 @@
 /**
- * Collects the calls for proposals of a source into the tables of the « Calls for proposals » tab (druid-internal
- * docs/plan-funding-calls.md, lots 2 and 4). Sources:
+ * Collects the calls for proposals of a source into the tables of the « Calls for proposals » tab
+ * (docs/domaines/appels-financement.md). Sources:
  * - `ft-portal`: the Funding & Tenders portal of the European Commission — its public reference file lists every grant
  *   topic (identifier, title, call, programme, status, dates), streamed and filtered on the active programmes
  *   (lib/calls/programmes.ts, Administration › Calls for proposals); the text of a new or changed topic is read from

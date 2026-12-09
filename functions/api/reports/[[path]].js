@@ -1,4 +1,4 @@
-// Cloudflare Pages Function — « Mes rapports » API (docs/plan-mes-rapports.md, lots 2 and 9).
+// Cloudflare Pages Function — « Mes rapports » API (docs/domaines/rapports.md).
 // Equivalent of `app.all('/api/reports*')` in server.cjs: same routing, access control and Grist
 // storage, from the shared module scripts/lib/reports_store.cjs (bundled by esbuild), over the storage client of the
 // instance (functions/_lib/storage.js).

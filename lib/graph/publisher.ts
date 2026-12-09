@@ -1,4 +1,4 @@
-// One pass of the graph publisher (lot 11 d of druid-internal docs/plan-migration-postgresql.md): plans and records
+// One pass of the graph publisher (docs/decisions/0001-postgresql-seul-stockage.md): plans and records
 // the identifier removals (lib/graph/pg.ts), then publishes the pending and failed ones to the CRISalid bus. Run once a
 // night by scripts/graph_publish.ts, and by the people.csv export just before it writes the file.
 // DRUID_GRAPH_ACTIONS chooses the mode: `off` (default: nothing), `dry-run` (plan computed and reported, nothing

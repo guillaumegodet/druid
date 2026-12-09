@@ -1,4 +1,4 @@
-// Plans of a tenant on a database (druid-internal docs/plan-druid-saas.md, lot 6 b): the API refuses the routes of a
+// Plans of a tenant on a database (docs/domaines/saas.md): the API refuses the routes of a
 // locked feature, the offer lists the plans cheapest first, a quote request is validated, kept and rate-limited.
 import fs from 'node:fs';
 import { createRequire } from 'node:module';

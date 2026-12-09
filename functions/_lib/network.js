@@ -1,5 +1,5 @@
-// University-wide co-authorship network of a Cloudflare instance (druid-internal `docs/archive/plan-reseau-inter-labos.md`,
-// `docs/archive/plan-binomes-chercheurs.md`, `docs/plan-binomes-citations.md`): the network.json exported by druid-biblio
+// University-wide co-authorship network of a Cloudflare instance (docs/domaines/binomes-reseau.md,
+// docs/domaines/binomes-reseau.md): the network.json exported by druid-biblio
 // for the whole institution, shipped with the dashboards of the instance (instances/<slug>/dashboard-data/network.json,
 // `features.network` of its instance.json) and computed on by scripts/lib/co_network.cjs, as server.cjs does on
 // Nantes from the druid-biblio exports. The file is read through env.ASSETS, never through the public URL. One file per

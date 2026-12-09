@@ -1,6 +1,7 @@
-// Ports of the directory domain (druid-internal docs/plan-retrait-grist.md, lot 2): the interfaces the domain API
+// Ports of the directory domain (docs/decisions/0001-postgresql-seul-stockage.md): the interfaces the domain API
 // (lib/directory/api.ts), the server, the Cloudflare Functions and the jobs program against. Their implementation is
-// PostgreSQL (lib/directory/pg/*); the Grist one, kept since the migration (docs/plan-migration-postgresql.md), was
+// PostgreSQL (lib/directory/pg/*); the Grist one, kept since the migration
+// (docs/decisions/0001-postgresql-seul-stockage.md), was
 // removed with the Grist storage. Types only: no module imports an implementation through this file.
 import type { FieldProvenance, FieldSourceDetail, IdentifierSourceDetail, Researcher, Structure } from '../../types';
 import type { ValidationInfo } from '../validation';
@@ -60,7 +61,7 @@ export interface LdapCacheSnapshot {
 /**
  * The directory and work tables seen as the former Grist document — table names, row ids and record fields (« table
  * view », lib/directory/pg/tableClient.ts). The sync and alignment scripts still read and write through it; it gives way
- * to the domain commands in phase 2 of docs/plan-retrait-grist.md.
+ * to the domain commands in a later step of the Grist removal (docs/decisions/0001-postgresql-seul-stockage.md).
  */
 export interface TableClient {
   /** Version of the data (ISO), '' when unknown. */
@@ -129,12 +130,12 @@ export interface DirectoryCommands {
    * merged by source carry its id, so that « cancel an import » removes them together.
    */
   openImportBatch(source: string, label: string, ctx: CommandContext): Promise<string>;
-  /** The sources of the fields merged by source of a record's person (druid-internal `docs/plan-maj-chercheurs.md`),
+  /** The sources of the fields merged by source of a record's person (docs/decisions/0010-provenance-par-champ.md),
    * each with its value. */
   fieldSources(recordId: number, ctx: CommandContext): Promise<Record<string, { value: string | null; source: string | null; sources: FieldSourceDetail[] }>>;
   /**
-   * Institution scope: order of the sources of each field merged by source (lot 5 of druid-internal
-   * `docs/plan-maj-chercheurs.md`), what a new order would change, and setting it (recomputes the records).
+   * Institution scope: order of the sources of each field merged by source (lot 5 of
+   * docs/decisions/0010-provenance-par-champ.md), what a new order would change, and setting it (recomputes the records).
    */
   sourceOrders(ctx: CommandContext): Promise<SourceOrders>;
   previewSourceOrder(field: string, order: unknown, ctx: CommandContext): Promise<SourceOrderEffectView>;

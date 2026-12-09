@@ -1,4 +1,4 @@
-// PostgreSQL store of the doctoral theses of the researchers (druid-internal docs/plan-funding-calls.md, lot 5):
+// PostgreSQL store of the doctoral theses of the researchers (docs/domaines/appels-financement.md):
 // people due for a check against theses.fr, result of a check, theses of a person. Server side only.
 import { sql, type Kysely } from 'kysely';
 import type { DB } from './db/schema.gen';

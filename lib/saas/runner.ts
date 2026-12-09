@@ -1,6 +1,6 @@
 /**
  * @file runner.ts
- * @description Jobs of a multi-tenant deployment (druid-internal docs/plan-druid-saas.md, lots 2 d and 3): the
+ * @description Jobs of a multi-tenant deployment (docs/domaines/saas.md): the
  * Functions enqueue rows in `saas.job`, this runner (a Node process next to the database, never a Worker) claims them
  * (`FOR UPDATE SKIP LOCKED`, one running job per tenant) and runs the handler of their type:
  *  - `tenant.provision` (lot 2): schema migrated, directory seeded, route of the host, tenant active, « ready » e-mail;
@@ -198,7 +198,7 @@ const provisionTenant: JobHandler = async (job, { saas, env, tenant, progress, l
 };
 
 /**
- * `structures.align` (druid-internal docs/plan-druid-saas.md, lot 4 e): the structure alignment of a tenant,
+ * `structures.align` (docs/domaines/saas.md): the structure alignment of a tenant,
  * `params` = lib/saas/jobs.ts StructuresAlignParams.
  */
 const alignStructures: JobHandler = async (job, { saas, env, tenant, progress, log }) => {

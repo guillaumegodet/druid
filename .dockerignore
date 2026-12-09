@@ -19,7 +19,7 @@ functions/_generated
 # Technical documentation and its site (published on GitHub Pages by .github/workflows/docs-site.yml): not in the image.
 docs
 docs-site
-# User help centre (separate Starlight site, deployed on its own — docs/archive/plan-documentation-utilisateur.md):
+# User help centre (separate Starlight site, deployed on its own — help/README.md):
 # only its Markdown pages enter the image, as the source of the « Aide Druid » assistant (/api/help-chat).
 help/*
 !help/src

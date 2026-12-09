@@ -1,6 +1,7 @@
-// Publications side of the storage (D10 of druid-internal docs/plan-migration-postgresql.md): the news items of the
+// Publications side of the storage (docs/decisions/0001-postgresql-seul-stockage.md): the news items of the
 // newsletter and the axis reviews of a structure, read through this store, kept apart from the DirectoryRepository.
-// PostgreSQL implementation: lib/publications/pg.ts (the Grist one was removed in lot 2 of docs/plan-retrait-grist.md).
+// PostgreSQL implementation: lib/publications/pg.ts (the Grist one was removed,
+// docs/decisions/0001-postgresql-seul-stockage.md).
 import type { NewsletterItem, NewsletterNewItem } from './newsletter';
 import type { AxisReview, AxisReviewInput } from './axisReviews';
 
@@ -15,7 +16,7 @@ export interface PublicationsStore {
   newsletterWorkIds(slug: string): Promise<Set<string>>;
   /** Records a generated news item; returns its id. */
   addNewsletterItem(item: NewsletterNewItem, actor?: string): Promise<number | null>;
-  /** Axis reviews of a structure (curation of the automatic classification, docs/plan-axes-embeddings.md lot 2), most
+  /** Axis reviews of a structure (curation of the automatic classification, docs/domaines/tableau-de-bord.md), most
    * recent first. */
   axisReviews(slug: string): Promise<AxisReview[]>;
   /** Records (or replaces) the review of `actor` on a publication; one review per publication and structure. */

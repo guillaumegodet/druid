@@ -1,19 +1,19 @@
 /**
  * @file instanceRuntime.ts
- * @description Instance settings received at runtime (docs/plan-architecture-multi-instances.md,
- * lot 6 a): the `instance` block of /api/me (functions/api/me.js from instance.json, server.cjs from
+ * @description Instance settings received at runtime (docs/decisions/0013-configuration-par-instance-json.md): the
+ * `instance` block of /api/me (functions/api/me.js from instance.json, server.cjs from
  * its environment) instead of values baked into the bundle, so that one build can serve several
  * instances.
  *
- * The browser never calls Grist (domain API /api/v1 since druid-internal docs/plan-migration-postgresql.md, lot 2); the
- * « open in Grist » link and its fields went in lot 4 of druid-internal docs/plan-retrait-grist.md.
+ * The browser never calls Grist: it goes through the domain API /api/v1, and the « open in Grist » link and its fields
+ * are gone (docs/decisions/0001-postgresql-seul-stockage.md).
  */
 
 export interface InstanceInfo {
   slug: string;
   label: string;
-  /** Storage of the directory: PostgreSQL only since the Grist storage was removed (druid-internal
-   * docs/plan-retrait-grist.md, lot 2). */
+  /** Storage of the directory: PostgreSQL only since the Grist storage was removed
+   * (docs/decisions/0001-postgresql-seul-stockage.md). */
   storage?: 'postgres';
 }
 

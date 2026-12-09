@@ -1,4 +1,4 @@
-// Import of a lab website directory (druid-internal docs/plan-migration-postgresql.md, lot 8 d2): matching, creations,
+// Import of a lab website directory (docs/decisions/0001-postgresql-seul-stockage.md d2): matching, creations,
 // complements, differences, presence. Rules ported from druid-biblio's sync_annuaire.py. Fictitious data only.
 import { describe, it, expect } from 'vitest';
 import {

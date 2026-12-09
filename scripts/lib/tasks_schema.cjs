@@ -1,12 +1,12 @@
 /**
- * tasks_schema.cjs — rules of the « À traiter › Tâches » feature (docs/archive/plan-chantiers-taches.md, lot 1):
+ * tasks_schema.cjs — rules of the « À traiter › Tâches » feature (docs/domaines/taches-doublons.md):
  * tasks (`Taches`, one row per task to carry out outside Druid — IdRef, ORCID, HAL, OpenAlex, Scopus, HR events) and
  * their events (`Taches_evenements`, append-only log, the thread of a task), stored in PostgreSQL
  * (lib/work/pg/workPorts.ts): identifiers, workflow, validation of the inputs.
  *
  * Shared by server.cjs (/api/tasks routes), scripts/lib/work_services.cjs and scripts/sync_tasks.cjs. The TypeScript
  * twin lib/tasks.ts carries the same identifiers (checked by lib/__tests__/tasks.test.ts). The Grist schema of the
- * tables went with the Grist storage (druid-internal docs/plan-retrait-grist.md, lot 3).
+ * tables went with the Grist storage (docs/decisions/0001-postgresql-seul-stockage.md).
  * Plain CommonJS, no dependency: server.cjs cannot import TypeScript.
  */
 'use strict';
@@ -56,7 +56,7 @@ const TASK_TYPES = {
   openalex_deux_auteurs: { base: 'OpenAlex', canal: 'email_chercheur', email: true },
   openalex_affiliation: { base: 'OpenAlex', canal: 'interne', email: false },
   scopus_deux_ids: { base: 'Scopus', canal: 'support_externe', email: true },
-  // « Suggestions de l'établissement » of the record (docs/archive/plan-parcours-affiliations.md, lot 5).
+  // « Suggestions de l'établissement » of the record (docs/domaines/binomes-reseau.md).
   orcid_ajouter_poste: { base: 'ORCID', canal: 'email_chercheur', email: true },
   orcid_relier_scopus: { base: 'ORCID', canal: 'email_chercheur', email: true },
   scopus_profil_errone: { base: 'Scopus', canal: 'email_chercheur', email: true },
@@ -68,17 +68,17 @@ const TASK_TYPES = {
   annuaire_doublon: { base: 'Annuaire', canal: 'interne', email: false },
   annuaire_doublon_a_verifier: { base: 'Annuaire', canal: 'interne', email: false },
   annuaire_identifiant_partage: { base: 'Annuaire', canal: 'interne', email: false },
-  // Career path (docs/archive/plan-parcours-affiliations.md, lot 4): signals of scripts/sync_affiliation_history.cjs.
+  // Career path (docs/domaines/binomes-reseau.md): signals of scripts/sync_affiliation_history.cjs.
   parcours_depart_confirme: { base: 'Annuaire', canal: 'interne', email: false },
   parcours_depart_declare: { base: 'Annuaire', canal: 'interne', email: false },
   parcours_depart_observe: { base: 'Annuaire', canal: 'interne', email: false },
   parcours_statut_incoherent: { base: 'Annuaire', canal: 'interne', email: false },
   parcours_identifiant_suspect: { base: 'Annuaire', canal: 'interne', email: false },
-  // ext_ record of a person who has an LDAP account (docs/archive/plan-statut-employeur-ldap.md, lot 2), and the
+  // ext_ record of a person who has an LDAP account (docs/decisions/0008-statut-en-trois-axes.md), and the
   // SoVisu+ follow-up once the record has switched to the LDAP uid.
   annuaire_uid_ldap: { base: 'Annuaire', canal: 'interne', email: false },
   sovisu_ancienne_personne: { base: 'Annuaire', canal: 'interne', email: false },
-  // Identifier actions coming back from SoVisu+ (lib/graph/inboundPg.ts, druid-internal plan-retour-identifiants-sovisuplus.md).
+  // Identifier actions coming back from SoVisu+ (lib/graph/inboundPg.ts, docs/domaines/graphe-crisalid.md).
   sovisuplus_retrait_identifiant: { base: 'Annuaire', canal: 'interne', email: false },
   sovisuplus_identifiant_remplace: { base: 'Annuaire', canal: 'interne', email: false },
   sovisuplus_identifiant_different: { base: 'Annuaire', canal: 'interne', email: false },
@@ -87,7 +87,7 @@ const TASK_TYPES = {
   annuaire_employeur_a_renseigner: { base: 'Annuaire', canal: 'interne', email: false },
   // Hosted LDAP account of another employer closing (D3): the presence does not follow it, a person checks.
   annuaire_hebergement_fin: { base: 'Annuaire', canal: 'interne', email: false },
-  // PhD student whose IdRef has a defended thesis on theses.fr (docs/plan-funding-calls.md, lot 5): status to update,
+  // PhD student whose IdRef has a defended thesis on theses.fr (docs/domaines/appels-financement.md): status to update,
   // or, the thesis being too old for a current PhD student, an IdRef to check.
   annuaire_doctorant_docteur: { base: 'Annuaire', canal: 'interne', email: false },
   annuaire_doctorant_these_ancienne: { base: 'Annuaire', canal: 'interne', email: false },
@@ -242,7 +242,7 @@ function applyTransition(fields, to, { author, nowIso = new Date().toISOString()
 }
 
 /**
- * ABES export (docs/archive/plan-chantiers-taches.md, lot 6): open `lot_abes` tasks covered by the rows
+ * ABES export (docs/domaines/taches-doublons.md): open `lot_abes` tasks covered by the rows
  * just marked as sent are closed as done. `items` = [{ rowId, uid, types }] where `types` lists
  * the task types an exported row covers (lib/abesExport.ts abesTaskTypes). A task matches on the
  * Annuaire row id first, then on uid_dyna. Returns the Taches patches and the log events.

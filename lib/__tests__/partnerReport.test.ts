@@ -10,7 +10,7 @@ import { affiliatedPartners, rorOf } from '../../components/dashboard/report/ror
 import { DEFAULT_PERIOD, templateById } from '../../components/dashboard/report/templates';
 import type { DashboardDataset, DashboardPublication } from '../../components/dashboard/types';
 
-// « Collaboration avec une université » template (docs/plan-mes-rapports.md, lot 7). Fictitious
+// « Collaboration avec une université » template (docs/domaines/rapports.md). Fictitious
 // composite structure: labs A and B; partners Ottawa (+ its hospital) and Laval; FWCI chosen so
 // that the comparable reference is easy to check by hand.
 const OTTAWA = { name: 'University of Ottawa', cc: 'CA', city: null, lat: null, lon: null, ror: '03c4mmv16' };

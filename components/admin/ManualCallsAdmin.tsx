@@ -477,7 +477,7 @@ const CatalogueImport: React.FC<{ onClose: () => void; onImported: () => void }>
 
 /**
  * @component ManualCallsAdmin
- * @description « Administration › Calls for proposals », calls added by hand (docs/plan-funding-calls.md, lot 6): the
+ * @description « Administration › Calls for proposals », calls added by hand (docs/domaines/appels-financement.md): the
  * calls of the funders no collector reads (Region, foundations, other France 2030 operators, internal calls…), added
  * from the page or the PDF of the call (fields proposed by the language model, reviewed here) or from a catalogue. A
  * call waits « to validate » until someone validates it; only validated calls appear in the tab.

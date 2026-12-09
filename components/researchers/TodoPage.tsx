@@ -34,7 +34,7 @@ interface Props {
 }
 
 /**
- * « À traiter » section of the Personnel tab (docs/archive/plan-chantiers-taches.md, lot 2): what is
+ * « À traiter » section of the Personnel tab (docs/domaines/taches-doublons.md): what is
  * left to do: the tasks to carry out (TasksPage), the directory-import conflicts (ImportConflictsPage, when an
  * `Arbitrage_*` table exists), the source conflicts, and the merge log (« Fusions », with restore). The former
  * « Doublons » tab (records sharing a uid_dyna) was dropped on 2026-11-28: a uid is unique on PostgreSQL, a

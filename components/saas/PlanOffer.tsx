@@ -10,7 +10,7 @@ import { planUnlocking, type PlanFeature } from '../../lib/saas/planFeatures';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
 
 /**
- * Plans of a hosted Druid in the interface (druid-internal docs/plan-druid-saas.md, lot 6 b): a feature the plan locks
+ * Plans of a hosted Druid in the interface (docs/domaines/saas.md): a feature the plan locks
  * stays visible with what it brings and the plan that unlocks it (`LockedFeature`), « Request a quote » opens
  * `QuoteDialog` (POST /api/tenant/quote: e-mail to DirlaData), and a trial shows `TrialBanner` at the top of the app.
  * The API refuses the routes of a locked feature anyway (functions/api/_middleware.js).

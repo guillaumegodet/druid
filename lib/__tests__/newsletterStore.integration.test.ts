@@ -1,5 +1,6 @@
-// News items of the newsletter in PostgreSQL (lib/publications/pg.ts, lot 14 a of druid-internal
-// docs/plan-migration-postgresql.md), against a migrated database as the application role: most recent publication first,
+// News items of the newsletter in PostgreSQL (lib/publications/pg.ts,
+// docs/decisions/0001-postgresql-seul-stockage.md), against a migrated database as the application role: most recent
+// publication first,
 // ISO dates, writes signed in the audit log.
 // Needs DATABASE_URL_APP: run by the « database » CI job and `npm run test:db`. Rolled back.
 import { afterAll, describe, expect, it, vi } from 'vitest';

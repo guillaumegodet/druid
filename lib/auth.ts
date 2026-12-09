@@ -21,7 +21,7 @@ interface DruidAccess {
 }
 
 /** Capabilities derived from the config present on the instance (see
- * docs/plan-architecture-multi-instances.md, lot 1) — replace the former
+ * docs/decisions/0013-configuration-par-instance-json.md) — replace the former
  * single flag `VITE_HIDE_NANTES_FEATURES` (Centrale/Cloudflare) with one flag
  * per integration, computed server-side (server.cjs / functions/api/me.js)
  * from the environment variables/secrets actually configured. */
@@ -36,7 +36,7 @@ interface DruidCapabilities {
   /** Chat widget backed by Pipelines/ILAAS (CRISalid assistant). */
   HAS_PIPELINES_CHAT: boolean;
   /** « Aide Druid » tab of the assistant: answers from the help centre pages through ILAAS
-   * (/api/help-chat, docs/archive/plan-documentation-utilisateur.md lot 8). */
+   * (/api/help-chat, help/README.md). */
   HAS_HELP_CHAT: boolean;
   /** Export to the SoVisu+/cdb directory bridge (structures.csv, people.csv). */
   HAS_SOVISU_EXPORT: boolean;
@@ -47,7 +47,7 @@ interface DruidCapabilities {
   /** Benchmark module (external collaboration) — not merged yet (lot 3 of the plan). */
   HAS_BENCHMARK: boolean;
   /** Inter-lab mode of the « Réseau » tab: /api/network of server.cjs, fed by the network.json of
-   * druid-biblio (docs/archive/plan-reseau-inter-labos.md) — false on Cloudflare. */
+   * druid-biblio (docs/domaines/binomes-reseau.md) — false on Cloudflare. */
   HAS_NETWORK_API: boolean;
   /** IdRef alignment enriched by the Neo4j context (scripts/sync_idref_qualinka.cjs,
    * `align` mode of /api/sync-idref-trigger) — without it, IdRef alignment remains available
@@ -58,24 +58,24 @@ interface DruidCapabilities {
    * that only enters its internal researchers and has no need to validate (Centrale). */
   HAS_STATUS_VALIDATION: boolean;
   /** « À traiter › Tâches » tab, « Report a correction » button
-   * (docs/archive/plan-chantiers-taches.md): /api/tasks routes of server.cjs — false on Cloudflare. */
+   * (docs/domaines/taches-doublons.md): /api/tasks routes of server.cjs — false on Cloudflare. */
   HAS_TASKS: boolean;
-  /** « Calls for proposals » tab and its administration (docs/plan-funding-calls.md): server.cjs — false on
+  /** « Calls for proposals » tab and its administration (docs/domaines/appels-financement.md): server.cjs — false on
    * Cloudflare. */
   HAS_CALLS: boolean;
-  /** « My project » assistant of the calls (docs/plan-funding-calls.md, lot 7): PostgreSQL storage, a language model
+  /** « My project » assistant of the calls (docs/domaines/appels-financement.md): PostgreSQL storage, a language model
    * (ILAAS_*) and an embedding service (EMBEDDING_API_*) on server.cjs — false elsewhere. */
   HAS_CALLS_CHAT: boolean;
   /** Identifiers of the structures and their alignment (« Structures » tab of the alignment page, « Identifiers »
-   * tab of the structure record; druid-internal docs/plan-druid-saas.md, lot 4): PostgreSQL storage, every runtime. */
+   * tab of the structure record; docs/domaines/saas.md): PostgreSQL storage, every runtime. */
   HAS_STRUCTURE_IDS: boolean;
-  /** Order of the sources of the fields merged by source (Administration › Record sources; druid-internal
-   * `docs/plan-maj-chercheurs.md`, lot 5): PostgreSQL storage, every runtime. */
+  /** Order of the sources of the fields merged by source (Administration › Record sources;
+   * docs/decisions/0010-provenance-par-champ.md): PostgreSQL storage, every runtime. */
   HAS_FIELD_SOURCES: boolean;
   /** « Delete the record » on the record of a researcher (institution right), restorable from the merge log:
    * PostgreSQL storage, every runtime. */
   HAS_RECORD_DELETE: boolean;
-  /** Public read-only instance (demo on Cloudflare, docs/archive/plan-instance-demo-cloudflare.md):
+  /** Public read-only instance (demo on Cloudflare, docs/decisions/0005-depot-public-et-garde.md):
    * the Grist proxy refuses every write and the UI hides editing. Unlike the HAS_* flags it
    * removes features; false everywhere except where READ_ONLY=true is configured. */
   READ_ONLY: boolean;
@@ -94,10 +94,10 @@ interface UserInfo {
   environment?: string;
   /** `session` when the server authenticates by session cookie (server.cjs, tenant of a control plane). */
   auth?: 'session';
-  /** Tenant of a multi-tenant deployment (functions/api/me.js, druid-internal docs/plan-druid-saas.md): plan and
+  /** Tenant of a multi-tenant deployment (functions/api/me.js, docs/domaines/saas.md): plan and
    * seats shown by the « My establishment » page; absent elsewhere. */
   tenant?: TenantInfo;
-  /** Session opened by the DirlaData console as this member (druid-internal docs/plan-druid-saas.md, lot 6 c). */
+  /** Session opened by the DirlaData console as this member (docs/domaines/saas.md). */
   impersonatedBy?: string | null;
 }
 
@@ -183,7 +183,7 @@ export const initKeycloak = (onAuthenticated: () => void): void => {
     });
 };
 
-/** Deployment environment of the server (druid-internal/docs/plan-separation-test-prod-rssi.md, lot 1):
+/** Deployment environment of the server (docs/exploitation/deploiement.md):
  *  anything but `production` shows the environment banner. */
 export const getEnvironment = (): string => _userInfo?.environment || 'production';
 
@@ -237,20 +237,20 @@ const canAdminMediaSources = (): boolean => isSuperAdmin() || isMediaAdmin();
 export type AdminTab = 'establishment' | 'console' | 'rights' | 'media' | 'institutions' | 'calls' | 'sources';
 export const adminTabsFor = (): AdminTab[] => {
   const tabs: AdminTab[] = [];
-  // « My institution » of a tenant (druid-internal docs/plan-druid-saas.md, lot 6 a-1): the owners manage it, the
+  // « My institution » of a tenant (docs/domaines/saas.md): the owners manage it, the
   // admins read it.
   // A suspended tenant gives nobody the admin role, but its owners still export their data or cancel its deletion there.
   const tenant = getTenantInfo();
   if (tenant && (isSuperAdmin() || getRoles().includes('admin') || tenant.role === 'owner' || tenant.role === 'admin')) tabs.push('establishment');
   // console/rights assume a server (ETL relay, Keycloak admin API): absent on
   // Cloudflare Functions (Centrale) → tab removed rather than crashing on data that never
-  // arrives (see docs/archive/plan-fusion-centrale-2026-09.md, sub-lot 4).
+  // arrives (merge of the Centrale fork, 2026-09-18).
   if (getRoles().includes('admin') && hasCapability('HAS_ETL_API')) tabs.push('console');
   if (isSuperAdmin() && hasCapability('HAS_KEYCLOAK_ADMIN')) tabs.push('rights');
   if (canAdminMediaSources()) tabs.push('media');           // media monitoring sources
   if (canUseEstablishmentTools() && canWrite()) tabs.push('institutions');   // employing institutions (dropdown of the record form)
   if (canUseEstablishmentTools() && hasCapability('HAS_CALLS')) tabs.push('calls');
-  // Order of the sources of the record fields (druid-internal `docs/plan-maj-chercheurs.md`, lot 5, D6).
+  // Order of the sources of the record fields (docs/decisions/0010-provenance-par-champ.md).
   if (canUseEstablishmentTools() && canWrite() && hasCapability('HAS_FIELD_SOURCES')) tabs.push('sources');   // programmes of the calls for proposals and their collections
   return tabs;
 };

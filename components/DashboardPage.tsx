@@ -88,7 +88,7 @@ const LIVE_TABS: ReadonlySet<DashboardTab> = new Set<DashboardTab>(['news', 'sta
  * structure preselected). The old ?tab=console|streamlit|rights links
  * are redirected by App.tsx.
  *
- * Navigation on two levels since 2026-10-13 (docs/archive/plan-tableau-de-bord-familles.md): seven
+ * Navigation on two levels since 2026-10-13 (docs/domaines/tableau-de-bord.md): seven
  * families of analyses (dashboard/dashboardNav.ts), the active family showing its views as a
  * second row of pills. The URL keeps the leaf key (?tab=journals), so the old links still work.
  */
@@ -141,7 +141,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     // The former console/streamlit/rights tabs live in the Administration
     // section: App.tsx redirects those links before reaching this point.
     if (isDashboardTab(requested)) goTo(requested);
-    // The former « European calls » key still opens the tab, renamed « Calls for proposals » (docs/plan-funding-calls.md, lot 1).
+    // The former « European calls » key still opens the tab, renamed « Calls for proposals »
+    // (docs/domaines/appels-financement.md).
     else if (requested === 'eu-calls') goTo('calls');
     const from = Number(p.get('from'));
     const to = Number(p.get('to'));
@@ -368,10 +369,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   };
 
   // ── PDF report: « Structure report » template of « Mes rapports », pre-filled with the
-  // current structure, years and scope (decision R7 of docs/plan-mes-rapports.md, replaces the
+  // current structure, years and scope (docs/domaines/rapports.md; replaces the
   // former 3-step wizard); the report opens in the editor, where the PDF is generated.
   const [reportOpen, setReportOpen] = useState(false);
-  // « Ajouter à un rapport » on a chart (docs/plan-mes-rapports.md, lot 4).
+  // « Ajouter à un rapport » on a chart (docs/domaines/rapports.md).
   const [addTarget, setAddTarget] = useState<{ chartId: string; title: string; state: ChartState | null } | null>(null);
   const addToReport = useCallback<AddToReport>((chartId, title, state) => setAddTarget({ chartId, title, state }), []);
 

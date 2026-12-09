@@ -25,7 +25,7 @@ if (!BIND_PW) {
 }
 
 /** LDAPS client with certificate verification: the directory presents a public certificate (GEANT TLS),
- * checked on 2026-10-02 (plan-separation-test-prod-rssi.md, lot 7 — the former FortiGate workaround is gone). */
+ * checked on 2026-10-02 (docs/exploitation/deploiement.md — the former FortiGate workaround is gone). */
 function createLdapClient() {
   return ldap.createClient({ url: LDAP_URL });
 }

@@ -1,4 +1,4 @@
-// Record fields ⇄ PostgreSQL (druid-internal docs/plan-migration-postgresql.md, lot 6 c). The API represents one
+// Record fields ⇄ PostgreSQL (docs/decisions/0001-postgresql-seul-stockage.md). The API represents one
 // directory row — a person in one lab — as « record fields » named after the former Annuaire columns: GET
 // /people/rows (merge assistant), the duplicate groups, the merge patch and the merge log snapshots use that format,
 // and the browser's merge rules (lib/mergeProposal.ts) work on it. This module reads those fields from a person and one

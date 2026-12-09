@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Commit messages of a pull request follow Conventional Commits
-// (druid-internal/docs/plan-separation-test-prod-rssi.md, lot 2; CONTRIBUTING.md): the type tells what a
+// (docs/exploitation/deploiement.md; CONTRIBUTING.md): the type tells what a
 // release contains and feeds its CHANGELOG. Run by the CI on pull requests:
 //   node scripts/release/check-commit-messages.cjs <base-ref> <head-ref>
 // Without arguments: the commits of HEAD that are not on origin/main.

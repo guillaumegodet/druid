@@ -1,4 +1,4 @@
-// Terms of the operator on the portal (druid-internal docs/plan-druid-saas.md, lot 7): linked where they are accepted
+// Terms of the operator on the portal (docs/domaines/saas.md): linked where they are accepted
 // when the deployment sets SAAS_TERMS_URL / SAAS_PRIVACY_URL, absent otherwise, https only, escaped.
 import { describe, expect, it } from 'vitest';
 import { assistantPage, homePage, httpsUrlOf, legalNotice } from '../../functions/_lib/portalPages.js';

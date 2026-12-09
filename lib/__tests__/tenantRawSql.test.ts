@@ -1,4 +1,4 @@
-// Guard of the multi-tenant storage (druid-internal docs/plan-druid-saas.md, lot 1 b): a tenant's queries are qualified
+// Guard of the multi-tenant storage (docs/domaines/saas.md): a tenant's queries are qualified
 // by its schema through Kysely `withSchema`, which rewrites the tables of the query builder only. A raw sql`…` template
 // that names a table reads `public` instead — silent on a database whose public schema is migrated (Nantes, the CI's
 // main database), fatal on the managed database of the SaaS where public is empty (« relation "audit_log" does not

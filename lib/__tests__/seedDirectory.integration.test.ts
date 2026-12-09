@@ -1,4 +1,4 @@
-// Grist → PostgreSQL import, loading part (druid-internal docs/plan-migration-postgresql.md, lot 5), against a migrated
+// Grist → PostgreSQL import, loading part (docs/decisions/0001-postgresql-seul-stockage.md), against a migrated
 // database as the owner (DATABASE_URL = druid_owner: the import empties the tables and suspends the triggers). Run by
 // the « database » CI job and `npm run test:db`; skipped otherwise. Rolled back: nothing is left in the database.
 import { afterAll, describe, expect, it, vi } from 'vitest';

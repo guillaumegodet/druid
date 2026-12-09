@@ -1,5 +1,5 @@
 // Run: docker run --rm -v "$PWD":/app -w /app node:24-slim node scripts/tests/activity-log.cjs
-// Access and audit logs (plan-separation-test-prod-rssi.md, lot 6): what is logged, and what never is.
+// Access and audit logs (docs/exploitation/deploiement.md): what is logged, and what never is.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -31,7 +31,7 @@ check('site import preview: a read', ev('POST', '/api/v1/site-imports/preview', 
 check('site import application', ev('POST', '/api/v1/site-imports/apply', 200), 'api.write');
 check('anonymous 401: not audited', ev('POST', '/api/tasks', 401, false), null);
 check('export report: logged by its route', ev('POST', '/api/audit/export', 204), null);
-// Service tokens (plan-migration-postgresql.md lot 8 a): every read is audited, refusals too.
+// Service tokens (docs/decisions/0001-postgresql-seul-stockage.md): every read is audited, refusals too.
 const svc = (method, p, status, extra) => auditEventOf({ method, path: p, status, signedIn: true, service: true, ...extra });
 check('service read', svc('GET', '/api/v1/people', 200), 'service.read');
 check('service read failed: not audited', svc('GET', '/api/v1/people', 502), null);

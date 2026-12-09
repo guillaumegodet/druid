@@ -122,12 +122,12 @@ export interface PubFilters {
    * Exclude large collaborations: publications with more than `maxAuthors` authors
    * (DashboardPublication.authorCount, missing from exports predating 2026-09-15:
    * without a value, the publication is kept). Backs the filter « Exclure les grandes collaborations »
-   * of PartnerBreakdownSection (lot 4, docs/archive/plan-collab-consortium.md).
+   * of PartnerBreakdownSection (docs/domaines/tableau-de-bord.md).
    */
   maxAuthors?: number;
   /**
    * Acknowledges at least one funder (OpenAlex funders or HAL projects — declarative, see
-   * DashboardPublication.funders). « Analyse des financements » template, docs/plan-mes-rapports.md lot 10.
+   * DashboardPublication.funders). « Analyse des financements » template, docs/domaines/rapports.md.
    */
   funded?: boolean;
   /** Acknowledges a funder of this category (FunderCategory key, funderCategory()). */

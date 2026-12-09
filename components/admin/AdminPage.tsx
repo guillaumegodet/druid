@@ -42,7 +42,7 @@ export const AdminPage: React.FC<{
   /** Opens a structure's dashboard (from the console). */
   onOpenDashboard?: (slug: string) => void;
   /** Outgoing flow to SoVisu+: regenerates structures.csv then people.csv for cdb (former entries of the
-   *  Synchroniser menus of Personnel and Structures — docs/archive/plan-reorganisation-sync-ldap.md, lot 4).
+   *  Synchroniser menus of Personnel and Structures — docs/domaines/ldap.md).
    *  Absent on an instance without the HAS_SOVISU_EXPORT capability. */
   onSyncToSovisu?: () => void;
   syncingSovisu?: boolean;

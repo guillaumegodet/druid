@@ -1,5 +1,5 @@
 /**
- * « To process › Source conflicts » (druid-internal `docs/plan-maj-chercheurs.md`, lot 2 d): client of the
+ * « To process › Source conflicts » (docs/decisions/0010-provenance-par-champ.md): client of the
  * /api/field-conflicts routes (server.cjs) and the labels of the sources of the fields merged by source.
  */
 import { msg } from '@lingui/core/macro';

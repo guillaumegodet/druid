@@ -1,6 +1,6 @@
 /**
  * Bulk processing of the `uid_dyna` duplicates of the Annuaire
- * (docs/archive/plan-fusion-doublons.md, lot 3). DRY-RUN by default.
+ * (docs/domaines/taches-doublons.md). DRY-RUN by default.
  *
  * Reuses the logic of the merge assistant (`lib/mergeProposal.ts`) and the merge command of the domain API
  * (`mergeRows`, lib/directory/pg/commands.ts: merge log first, then the kept row, then the deletion): same rules, same

@@ -1,4 +1,4 @@
-// Structures on PostgreSQL (druid-internal docs/plan-migration-postgresql.md, lot 6): their V2 fields (cdb / SoVisu+
+// Structures on PostgreSQL (docs/decisions/0001-postgresql-seul-stockage.md): their V2 fields (cdb / SoVisu+
 // format: short_labels, inclusions, participations…) live in `extra`, the normalized columns are derived from them on
 // every write, as the import does. Shared by the record commands (creation, update) and the LDAP structure sync.
 import { sql, Transaction } from 'kysely';
@@ -30,7 +30,7 @@ const structureColumns = async (trx: Transaction<DB>, id: number, fields: Record
 /**
  * Writes the whole V2 field set of a structure (normalized columns recomputed). The identifier fields it carries
  * (ror, nns, idref, hal_collection, uai, isni, wikidata, scopus, hal_struct_ids, openalex_ids) confirm their values in
- * structure_identifier (druid-internal docs/plan-druid-saas.md, lot 4 a), as `identifierSource` — `manual` for the
+ * structure_identifier (docs/domaines/saas.md), as `identifierSource` — `manual` for the
  * record form, `import` for the syncs and seeds.
  */
 export const writeStructure = async (trx: Transaction<DB>, id: number, fields: Record<string, any>, identifierSource = 'import'): Promise<void> => {

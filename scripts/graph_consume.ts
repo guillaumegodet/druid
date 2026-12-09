@@ -1,6 +1,6 @@
 /**
- * Consumer of the identifier actions coming back from SoVisu+ (lot 3 of druid-internal
- * docs/plan-retour-identifiants-sovisuplus.md): reads the queue druid-person-actions (bound to
+ * Consumer of the identifier actions coming back from SoVisu+ (lot 3 of
+ * docs/domaines/graphe-crisalid.md): reads the queue druid-person-actions (bound to
  * `task.people.person.#` on the exchange `graph`, dead-letter `dlx.druid`) one message at a time and takes each action
  * over in the record (lib/graph/inboundPg.ts). Long-running: the compose service druid-graph-consume restarts it when
  * the bus or the database goes away (exit code 1).

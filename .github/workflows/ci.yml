@@ -1,5 +1,5 @@
-# Checks run on every push to main and every pull request (docs/plan-architecture-multi-instances.md,
-# lot 7 c). A shared Cloudflare deployment (druid-saas) serves several instances from one build and has
+# Checks run on every push to main and every pull request (docs/decisions/0013-configuration-par-instance-json.md). A
+# shared Cloudflare deployment (druid-saas) serves several instances from one build and has
 # no branch previews: a broken build or a failed guard blocks every instance, so nothing reaches main
 # without these checks. No secret is needed: only the public instances of instances/ are built.
 name: CI
@@ -82,7 +82,7 @@ jobs:
           DRUID_INSTANCE: demo
         run: npm run build
 
-  # PostgreSQL schema (druid-internal docs/plan-migration-postgresql.md, lot 4): roles, migrations up / down / up,
+  # PostgreSQL schema (docs/decisions/0001-postgresql-seul-stockage.md): roles, migrations up / down / up,
   # Kysely types in step with the migrated schema, integration tests as the application role.
   database:
     runs-on: ubuntu-latest

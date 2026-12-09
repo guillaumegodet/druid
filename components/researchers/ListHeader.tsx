@@ -108,7 +108,7 @@ export const ListHeader: React.FC<ListHeaderProps> = ({
                   <RefreshCw className={`w-4 h-4 text-muted-light dark:text-[#8f897c] ${loading ? 'animate-spin' : ''}`} />
                   <Trans>Force directory refresh</Trans>
                 </button>
-                {/* Two entries only (docs/archive/plan-reorganisation-sync-ldap.md): alignments
+                {/* Two entries only (docs/domaines/ldap.md): alignments
                     are in « Outils d'alignement », duplicates and tasks in the « À traiter » section (pill
                     below), the SoVisu+ export in Administration. */}
                 {onImportValidation && (

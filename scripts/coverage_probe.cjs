@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * coverage_probe.cjs — share of a lab's 2021-2025 output that is « reachable » through the Annuaire
- * identifiers, with and then without the OpenAlex A-ids (docs/archive/plan-alignement-openalex.md, lot 5).
+ * identifiers, with and then without the OpenAlex A-ids (docs/domaines/alignements.md).
  * Node rewrite, on the align_common foundation, of the Python probes of 2026-09-10
  * (/opt/crisalid/work/evolution-etl-sources/sondages-20260910/probe_struct2.py, probe_hal.py).
  *

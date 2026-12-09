@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fictitious bibliometric dashboards of the fictitious instances (demo, demo-2).
 
-docs/archive/plan-instance-demo-cloudflare.md, lot A4. The demo runs on Cloudflare Pages without the
+docs/decisions/0005-depot-public-et-garde.md. The demo runs on Cloudflare Pages without the
 druid-biblio backend: /api/dashboard/:slug/publications does not exist and the frontend reads
 the static exports of public/dashboard-data/ (lib/dashboardSource.ts), copied there from
 instances/demo/dashboard-data/ by scripts/prepare-cloudflare-assets.cjs.
@@ -23,7 +23,7 @@ DOIs under the 10.5555 test prefix, partners, funders, media). Seeded: a rebuild
 Usage (no node on the host: the researchers are exported by a node container):
   docker run --rm -v "$PWD":/app -w /app node:20-slim node instances/demo/demo-data.mjs > /tmp/demo-people.json
   python3 instances/demo/gen_demo_dashboards.py /tmp/demo-people.json
-The second demo (docs/plan-architecture-multi-instances.md, lot 6) has its own universe (UNIVERSES):
+The second demo (instances/demo-2/README.md) has its own universe (UNIVERSES):
   docker run --rm -v "$PWD":/app -w /app node:20-slim node instances/demo-2/demo-data.mjs > /tmp/demo-2-people.json
   python3 instances/demo/gen_demo_dashboards.py --instance demo-2 /tmp/demo-2-people.json
 It writes instances/<instance>/dashboard-data/.

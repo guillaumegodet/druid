@@ -1,4 +1,4 @@
-// PostgreSQL store of the calls added by hand (druid-internal docs/plan-funding-calls.md, lot 6): the funders and
+// PostgreSQL store of the calls added by hand (docs/domaines/appels-financement.md): the funders and
 // programmes of the `manual` source, created on the fly from the form or the catalogue, the calls with their review
 // state (to_validate → validated / rejected), the duplicates by URL. Server side only (lib/calls/manual.ts for the rules).
 import { createHash } from 'node:crypto';

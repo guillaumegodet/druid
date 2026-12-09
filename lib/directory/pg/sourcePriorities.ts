@@ -1,5 +1,5 @@
-// Order of the sources of the fields merged by source, per instance (lot 5 of druid-internal
-// `docs/plan-maj-chercheurs.md`, decision D6: the institution's administrators set it; a change recomputes every record
+// Order of the sources of the fields merged by source, per instance (lot 5 of
+// docs/decisions/0010-provenance-par-champ.md: the institution's administrators set it; a change recomputes every record
 // of the field, with a preview first, and is logged). The rules of each field (lib/directory/fieldMerge.ts) and the
 // precedence of a manual correction are not settings.
 import type { Transaction } from 'kysely';

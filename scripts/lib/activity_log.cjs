@@ -1,6 +1,6 @@
 /**
- * activity_log.cjs — access and audit logs of the server (druid-internal/docs/plan-separation-test-prod-rssi.md,
- * lot 6). One JSON object per line, UTC timestamps, two streams:
+ * activity_log.cjs — access and audit logs of the server (docs/exploitation/deploiement.md). One JSON object per
+ * line, UTC timestamps, two streams:
  *  - access.log: every request (except static assets and the liveness probe) — who, from where, what, result;
  *  - audit.log: the actions that matter for security — sign-in and sign-out, Grist writes (table, rows, NAMES of
  *    the fields, never their values), data exports, jobs started, administration reads, refusals (403).
@@ -27,7 +27,7 @@ const AI_POST = /^\/api\/(help-chat|chat|report-ai|newsletter\/generate|collab-t
 
 /**
  * Audit event of a finished request, or null. Pure: { method, path, status, signedIn, service, serviceRefused }.
- * `service`: request authenticated by a service token (lot 8 a of plan-migration-postgresql.md) — each of its reads
+ * `service`: request authenticated by a service token (docs/decisions/0001-postgresql-seul-stockage.md) — each of its reads
  * is logged (institution-wide data leaving the application); `serviceRefused`: a token that matched no entry.
  * Sign-in/out and exports are logged where they happen (server.cjs), not here.
  */

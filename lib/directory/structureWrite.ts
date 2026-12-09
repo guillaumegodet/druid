@@ -1,6 +1,6 @@
 // Druid → Grist encoding of the structure writes (V2 « Structures » table, mirror of structures.csv of the
 // CRISalid directory bridge). Pure module shared by the browser and the server-side commands of the domain API
-// (lib/directory/commands.ts, druid-internal docs/plan-migration-postgresql.md, lot 2 b). The helpers below
+// (lib/directory/commands.ts, docs/decisions/0001-postgresql-seul-stockage.md). The helpers below
 // moved verbatim out of lib/gristService.ts; the field builders are its createStructure / updateStructure bodies.
 import { Structure, StructureLevel, Membership } from '../../types';
 import { ApiError } from './errors';

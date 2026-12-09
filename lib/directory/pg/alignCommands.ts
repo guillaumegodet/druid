@@ -1,4 +1,4 @@
-// Alignment commands on PostgreSQL (druid-internal docs/plan-migration-postgresql.md, lot 6 d): the same diffs and
+// Alignment commands on PostgreSQL (docs/decisions/0001-postgresql-seul-stockage.md): the same diffs and
 // writes as the Grist ones (lib/directory/alignCommands.ts) — the pure functions of lib/directory/alignments.ts run on
 // the directory rows read as record fields (lib/directory/pg/recordFields.ts) and on the reviews of
 // alignment_candidate (lib/directory/pg/review.ts); their patches are written back by writeRecordFields, in one

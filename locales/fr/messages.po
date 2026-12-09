@@ -11650,9 +11650,13 @@ msgstr "{marked} fiches marquées comme envoyées le {extractionDate}."
 msgid "{tasksClosed} « ABES batch » task(s) closed."
 msgstr "{tasksClosed} tâche(s) « lot ABES » clôturée(s)."
 
-#: components/researchers/AbesExportModal.tsx:270
-msgid "Workbook: sheets enrichissements, conflits, sans_notice, structures. Format and action vocabulary: docs/plan-export-abes-idref.md."
-msgstr "Classeur : feuilles enrichissements, conflits, sans_notice, structures. Format et vocabulaire des actions : docs/plan-export-abes-idref.md."
+#: components/researchers/AbesExportModal.tsx:272
+msgid "Workbook: sheets enrichissements, conflits, sans_notice, structures."
+msgstr "Classeur : feuilles enrichissements, conflits, sans_notice, structures."
+
+#: components/researchers/AbesExportModal.tsx:274
+msgid "Format and action vocabulary"
+msgstr "Format et vocabulaire des actions"
 
 #: components/researchers/AbesExportModal.tsx:274
 msgid "XLSX workbook"
@@ -16047,8 +16051,8 @@ msgid "Nantes Université, …"
 msgstr "Nantes Université, …"
 
 #: components/structures/LifecycleTab.tsx:56
-msgid "Tab not yet connected to the directory: the entries below are not saved (nor reloaded). Still to be developed — see docs/archive/plan-fusion-demo-2026-09.md, sub-lot “structure lineage”."
-msgstr "Onglet non encore relié à l'Annuaire : les saisies ci-dessous ne sont pas sauvegardées (ni relues au chargement). Reste à développer — cf. docs/archive/plan-fusion-demo-2026-09.md, sous-lot « lignage des structures »."
+msgid "Tab not yet connected to the directory: the entries below are not saved (nor reloaded). Still to be developed."
+msgstr "Onglet non encore relié à l'Annuaire : les saisies ci-dessous ne sont pas sauvegardées (ni relues au chargement). Reste à développer."
 
 #: components/structures/LifecycleTab.tsx:64
 msgid "Current state"

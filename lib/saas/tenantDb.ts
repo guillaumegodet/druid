@@ -1,6 +1,6 @@
 /**
  * @file tenantDb.ts
- * @description Provisioning of the PostgreSQL schema of a tenant (druid-internal docs/plan-druid-saas.md, lot 1 b).
+ * @description Provisioning of the PostgreSQL schema of a tenant (docs/domaines/saas.md).
  * Node only (spawns dbmate): the CLI scripts/saas/tenant_db.ts, the onboarding job (lot 2) and the CI integration test
  * share it. The schema is created by the owner role, the application role gets rows-only rights through default
  * privileges set BEFORE the migrations of db/migrations run with `search_path=<schema>` (dbmate then creates every

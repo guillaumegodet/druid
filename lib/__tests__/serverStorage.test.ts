@@ -1,4 +1,4 @@
-// Directory storage of the Node server (druid-internal docs/plan-retrait-grist.md, lots 1-2): PostgreSQL only, no Grist
+// Directory storage of the Node server (docs/decisions/0001-postgresql-seul-stockage.md): PostgreSQL only, no Grist
 // document nor key. The PostgreSQL pool only connects on the first query: nothing is reached here.
 import { describe, it, expect } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';

@@ -3,7 +3,7 @@ FROM node:24-slim AS build
 
 # No instance setting is compiled into the bundle: the front receives its Grist doc and settings
 # from /api/me at runtime (lib/instanceRuntime.ts), so the same image serves the test and the
-# production instances (druid-internal/docs/plan-separation-test-prod-rssi.md, lot 1). Only the
+# production instances (docs/exploitation/deploiement.md). Only the
 # build identity comes in: the commit (the .git folder is not in the build context) and the date,
 # read by scripts/build-info.cjs. Add a `-dirty` suffix to GIT_SHA for a build from uncommitted changes.
 ARG GIT_SHA=""
@@ -49,7 +49,7 @@ COPY --from=build /app/server-api.cjs ./server-api.cjs
 COPY --from=build /app/build-info.json ./build-info.json
 # Help centre pages: source of the « Aide Druid » assistant (/api/help-chat, HELP_DOCS_DIR).
 COPY --from=build /app/help/src/content/docs ./help/src/content/docs
-# PostgreSQL migrations (druid-internal docs/plan-migration-postgresql.md, lot 4): shipped with the code they belong to,
+# PostgreSQL migrations (docs/decisions/0001-postgresql-seul-stockage.md): shipped with the code they belong to,
 # run by `node_modules/.bin/dbmate --migrations-dir db/migrations up` (one-shot service before the application).
 COPY --from=build /app/db ./db
 

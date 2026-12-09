@@ -3,7 +3,7 @@
  * @description Translation of error messages produced outside the React tree: the `error`
  * field of the API JSON responses (`server.cjs`, `functions/`), the `error` text of the
  * progress files written by the alignment scripts, and native errors (`Failed to fetch`).
- * Those messages are English in the code (docs/archive/plan-langue-source-en.md, chantier C); the
+ * Those messages are English in the code (docs/decisions/0006-langue-source-anglaise.md); the
  * French rendering lives in `locales/fr/messages.po` like any UI string.
  *
  * How it works: every server message is declared below as a `msg` descriptor so that
@@ -34,7 +34,7 @@ export const API_ERRORS = [
   msg`Not found`,
   msg`Unknown structure`,
   msg`Unknown Druid instance for this host`,
-  // Tenants of a control plane (druid-internal docs/plan-druid-saas.md, lot 1 e)
+  // Tenants of a control plane (docs/domaines/saas.md)
   msg`Authentication required`,
   msg`This account is not a member of this Druid`,
   msg`Only the owner can retry the construction`,
@@ -48,7 +48,7 @@ export const API_ERRORS = [
   msg`This slug is already taken`,
   msg`Unknown tenant`,
   msg`Upstream registry unavailable`,
-  // Calls for proposals (docs/plan-funding-calls.md)
+  // Calls for proposals (docs/domaines/appels-financement.md)
   msg`The calls for proposals need the PostgreSQL storage`,
   msg`The theses need the PostgreSQL storage`,
   msg`No person with this uid`,
@@ -60,9 +60,9 @@ export const API_ERRORS = [
   msg`Invalid pair id`,
   msg`Invalid verdict`,
   msg`Unknown pair`,
-  // Opinions on the suggested connections between researchers (`docs/archive/plan-binomes-chercheurs.md`, lot 4)
+  // Opinions on the suggested connections between researchers (docs/domaines/binomes-reseau.md)
   msg`The opinions need the PostgreSQL storage`,
-  // Source conflicts (druid-internal `docs/plan-maj-chercheurs.md`, lot 2 d).
+  // Source conflicts (docs/decisions/0010-provenance-par-champ.md).
   msg`Invalid source conflict decision`,
   msg`Source conflicts need the PostgreSQL storage`,
   msg`Invalid import`,
@@ -189,7 +189,7 @@ export const API_ERRORS = [
   msg`Missing theme`,
   msg`No publication to analyze`,
   msg`OpenAlex unreachable`,
-  // reports (« Mes rapports », docs/plan-mes-rapports.md — scripts/lib/reports_store.cjs)
+  // reports (« Mes rapports », docs/domaines/rapports.md — scripts/lib/reports_store.cjs)
   msg`Report not found`,
   msg`Not allowed on this report`,
   msg`Invalid report definition`,
@@ -202,7 +202,7 @@ export const API_ERRORS = [
   msg`Invalid PDF`,
   msg`Generation not found`,
   msg`PDF not archived`,
-  // career path of a researcher (docs/archive/plan-parcours-affiliations.md, lot 2)
+  // career path of a researcher (docs/domaines/binomes-reseau.md)
   msg`Invalid record key`,
   msg`Career path not computed yet for this record`,
   msg`Directory unreachable`,
@@ -212,7 +212,7 @@ export const API_ERRORS = [
   msg`Career-path computation failed`,
   msg`No usable identifier for this record`,
   msg`Unknown suggestion`,
-  // tasks (« À traiter › Tâches », docs/archive/plan-chantiers-taches.md)
+  // tasks (« À traiter › Tâches », docs/domaines/taches-doublons.md)
   msg`Task not found`,
   msg`Unknown event action`,
   msg`Empty comment`,
@@ -262,7 +262,7 @@ export const API_ERRORS = [
   msg`Alignment already running`,
   msg`Unknown alignment source`,
   msg`No alignment running`,
-  // Accounts of a tenant (druid-internal docs/plan-druid-saas.md, lot 6 a-1: lib/saas/members.ts, functions/api/tenant)
+  // Accounts of a tenant (docs/domaines/saas.md: lib/saas/members.ts, functions/api/tenant)
   msg`Owner right required`,
   msg`Unknown role`,
   msg`A lab account needs at least one lab`,
@@ -277,9 +277,9 @@ export const API_ERRORS = [
   // Plans of a tenant (lot 6 b: functions/api/_middleware.js, functions/api/tenant)
   msg`Not included in the plan of this Druid`,
   msg`Too many quote requests today`,
-  // Structure identifiers alignment (druid-internal docs/plan-druid-saas.md, lot 4)
+  // Structure identifiers alignment (docs/domaines/saas.md)
   msg`Structure alignment already running`,
-  // Jobs of a tenant (druid-internal docs/plan-druid-saas.md, lot 3 a: functions/_lib/jobs.js, functions/api/jobs)
+  // Jobs of a tenant (docs/domaines/saas.md: functions/_lib/jobs.js, functions/api/jobs)
   msg`Institution right required`,
   msg`Job already finished`,
   msg`Job already running`,
@@ -299,7 +299,7 @@ export const API_ERRORS = [
   msg`LDAP directory unreachable`,
   // LDAP arrivals and departures since a date
   msg`Invalid date`,
-  // inter-lab « Réseau » (docs/archive/plan-reseau-inter-labos.md)
+  // inter-lab « Réseau » (docs/domaines/binomes-reseau.md)
   msg`No network data`,
   msg`Unreadable network data`,
   msg`Structure not in the university network`,

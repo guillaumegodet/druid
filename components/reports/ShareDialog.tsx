@@ -1,4 +1,4 @@
-// Sharing of a report (docs/plan-mes-rapports.md § 4.7, lot 6): named grantees (read only or
+// Sharing of a report (docs/domaines/rapports.md): named grantees (read only or
 // edit), visibility to every user of the instance, and — super admins — publication as an
 // instance template. Readers see the report computed with their own access to the data
 // (decision R1): a block on a structure they cannot open shows as unavailable.

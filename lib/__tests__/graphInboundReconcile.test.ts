@@ -1,5 +1,5 @@
-// Reconciliation with the SoVisu+ action table (lib/graph/inboundReconcile.ts, lot 5 of druid-internal
-// docs/plan-retour-identifiants-sovisuplus.md): shape check, messages rebuilt from rows, superseded actions.
+// Reconciliation with the SoVisu+ action table (lib/graph/inboundReconcile.ts,
+// docs/domaines/graphe-crisalid.md): shape check, messages rebuilt from rows, superseded actions.
 import { describe, expect, it } from 'vitest';
 import { actionRowToMessage, actionSchemaProblems, isoTimestamp, selectReplays, type ActionRow } from '../graph/inboundReconcile';
 

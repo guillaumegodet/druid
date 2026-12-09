@@ -1,5 +1,5 @@
 /**
- * Graph publisher (druid-internal docs/plan-migration-postgresql.md, lot 11 d): one pass that compares the directory
+ * Graph publisher (docs/decisions/0001-postgresql-seul-stockage.md): one pass that compares the directory
  * with what the CRISalid knowledge graph holds (graph_identifier_state, loaded by import_graph_snapshot), queues the
  * identifier removals and publishes them to the CRISalid bus as SoVisu+ user actions, so that the IKG cleans up the
  * publications harvested with a wrong identifier. Run once a night by ofelia; the people.csv export runs the same

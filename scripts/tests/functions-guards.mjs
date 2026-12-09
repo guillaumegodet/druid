@@ -63,7 +63,7 @@ check('capabilities default', [capabilitiesFor(resolveInstance({})).READ_ONLY, c
 check('capabilities from variables', [capabilitiesFor(resolveInstance({ READ_ONLY: 'true' })).READ_ONLY, capabilitiesFor(resolveInstance({ SHOW_STATUS_VALIDATION: 'true' })).HAS_STATUS_VALIDATION], [true, true]);
 
 // Registry only (the demo instance.json of this repository, as validated by the build). Cloudflare instances are on
-// PostgreSQL only (druid-internal docs/plan-migration-postgresql.md, lot 12 a).
+// PostgreSQL only (docs/decisions/0001-postgresql-seul-stockage.md).
 const demoFile = JSON.parse(fs.readFileSync(new URL('../../instances/demo/instance.json', import.meta.url), 'utf8'));
 const demoReg = parseInstanceConfig(demoFile).config;
 const demo = resolveInstance({}, demoReg);
@@ -85,7 +85,7 @@ check('registry only: capabilities', [capabilitiesFor(ecole).HAS_STATUS_VALIDATI
 check('registry only: calls without the network', [ecole.features.network, capabilitiesFor(ecole).HAS_NETWORK_API, capabilitiesFor(ecole).HAS_CALLS, capabilitiesFor(ecole).HAS_CALLS_CHAT], [false, false, true, false]);
 const pgNetwork = resolveInstance({}, parseInstanceConfig({ ...ecoleRaw, features: { news: false, newsletter: false, network: true } }).config);
 check('registry only: network and calls with the feature', [pgNetwork.features.network, capabilitiesFor(pgNetwork).HAS_NETWORK_API, capabilitiesFor(pgNetwork).HAS_CALLS, capabilitiesFor(pgNetwork).HAS_CALLS_CHAT], [true, true, true, false]);
-// PostgreSQL only (druid-internal docs/plan-retrait-grist.md, lot 2): a leftover DRUID_STORAGE variable is no longer read.
+// PostgreSQL only (docs/decisions/0001-postgresql-seul-stockage.md): a leftover DRUID_STORAGE variable is no longer read.
 check('DRUID_STORAGE no longer read', [resolveInstance({}).storage, resolveInstance({ DRUID_STORAGE: 'grist' }).storage], ['postgres', 'postgres']);
 
 // Registry + Pages variables: a present, non-empty variable overrides its field; the Grist variables of the former
@@ -98,7 +98,7 @@ check('registry + variables: overrides', [over.label, over.readOnly, over.status
   ['Autre nom', true, false, ['c@example.org'], 'autre@example.org', false]);
 
 // Instance block of /api/me (front runtime settings, lot 6 a): nothing private, same for anonymous; no Grist field
-// (druid-internal docs/plan-retrait-grist.md, lot 4).
+// (docs/decisions/0001-postgresql-seul-stockage.md).
 check('publicInstanceInfo demo', publicInstanceInfo(demo), { slug: 'demo', label: demoReg.label, storage: 'postgres' });
 check('publicInstanceInfo private instance', publicInstanceInfo(ecole), { slug: 'ecole', label: 'École fictive', storage: 'postgres' });
 check('buildUser carries the instance block (user and anonymous)',

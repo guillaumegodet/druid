@@ -1,6 +1,6 @@
 /**
  * align_common.cjs — common foundation of the researcher-identifier alignment scripts
- * (IdRef today, ORCID and HAL to come — see docs/archive/plan-alignement-orcid-hal.md, lot 1).
+ * (IdRef today, ORCID and HAL to come — see docs/domaines/alignements.md).
  *
  * Extracted from scripts/sync_idref.cjs on 2026-09-09 WITHOUT behavior change:
  *   - CLI option parsing (--mode=, --limit=, --labo=, --group=, --concurrency=…);
@@ -47,7 +47,7 @@ function commonOptions({ modes = ['search', 'verify'], concurrency = 6 } = {}) {
     pushGrist: (getArg('push-grist', 'true') || 'true').toLowerCase() !== 'false',
     force: hasFlag('force'),
     // `--record=<Grist row>`: one record only, searched again even if already processed (« Search this
-    // record » in the drawer of the unified page, docs/archive/plan-recherche-alignement-maitrisee.md, lot 3).
+    // record » in the drawer of the unified page, docs/domaines/alignements.md).
     record: parseInt(getArg('record', '0'), 10) || 0,
   };
 }
@@ -392,7 +392,7 @@ async function fetchAnnuaire() {
       idhalISecondary: f.IdHAL_i_secondaires || '',   // other HAL persons, pipe-separated (lib/halIds.ts)
       idhalSelonIdref: f.IdHAL_selon_IdRef || '',
       scopus: f.ID_SCOPUS || '',
-      // OpenAlex alignment (docs/archive/plan-alignement-openalex.md): reviewed list of A-ids (pipe-separated)
+      // OpenAlex alignment (docs/domaines/alignements.md): reviewed list of A-ids (pipe-separated)
       // + isolated manual choice of the group dashboards (AuthorResolveModal, legacy column).
       openalexIds: f.OpenAlex_ids || '',
       openalexManual: f.openalex_author_id || '',

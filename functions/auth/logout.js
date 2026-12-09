@@ -1,4 +1,4 @@
-// Logout. On a tenant of the control plane (druid-internal docs/plan-druid-saas.md, lot 1 e): the session row is
+// Logout. On a tenant of the control plane (docs/domaines/saas.md): the session row is
 // deleted, the cookie cleared, back to the login page. Elsewhere: the Cloudflare Access logout (when enabled),
 // otherwise the home page. Replaces `/auth/logout` from server.cjs (Keycloak).
 import { deleteSession } from '../../lib/saas/controlPlane.ts';

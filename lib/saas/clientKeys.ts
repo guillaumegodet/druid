@@ -1,6 +1,6 @@
 /**
  * @file clientKeys.ts
- * @description API keys of the establishment (druid-internal docs/plan-druid-saas.md, decision D7 and lot 6 a-2): its
+ * @description API keys of the establishment (docs/domaines/saas.md): its
  * language model (any OpenAI-compatible service: base URL, model, key) and its Elsevier keys (Scopus alignment), entered
  * in « My institution », tested at entry, encrypted in tenant_secret (lib/saas/secrets.ts). The Functions of the tenant
  * (AI texts, thematic search) and the runner (alignments, ETL) read them; the host never lends its own.

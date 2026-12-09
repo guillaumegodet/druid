@@ -1,4 +1,4 @@
-// Vocabulary of the « Calls for proposals » tab (druid-internal docs/plan-funding-calls.md, lot 1): funders,
+// Vocabulary of the « Calls for proposals » tab (docs/domaines/appels-financement.md): funders,
 // programmes and the status of a call, shared by the server store, the import script and the tab. The funder and
 // programme declared here are also inserted by the migration 20261015150000_funding_calls.sql; the import makes sure
 // they exist before writing calls (an instance may have been created after that migration with an empty table).
@@ -54,7 +54,7 @@ export const HORIZON_EUROPE: Programme = portal('horizon-europe', 'Horizon Europ
 
 /**
  * Programmes of the Funding & Tenders portal, recognised by lib/calls/ftPortal.ts (programmeOfPortalTopic). Active by
- * default: the first wave of docs/plan-funding-calls.md (D1); the others wait for the administrator (Administration ›
+ * default: the first wave (docs/domaines/appels-financement.md); the others wait for the administrator (Administration ›
  * Calls for proposals). `active` is the initial value only: the table keeps the administrator's choice.
  */
 export const PORTAL_PROGRAMMES_BUILT_IN: readonly Programme[] = [
@@ -88,7 +88,7 @@ const anr = (programmeId: string, name: string, url: string, kind: ProgrammeKind
 });
 
 /**
- * Programmes of the ANR (docs/plan-funding-calls.md, lot 4): the generic call, one call per research axis (an axis is
+ * Programmes of the ANR (docs/domaines/appels-financement.md): the generic call, one call per research axis (an axis is
  * evaluated by its own committee; subset = disciplinary domain), matched by the profile of the researchers and the
  * young researcher rules (JCJC); the specific calls (European partnerships, networks…) and the France 2030 calls the
  * ANR operates (PEPR, AMI), each a thematic text.

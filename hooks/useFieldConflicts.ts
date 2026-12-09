@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { FieldConflictsApi, type FieldConflict, type IdentifierConflict } from '../lib/fieldConflicts';
 
 /**
- * Source conflicts (druid-internal `docs/plan-maj-chercheurs.md`, lot 2 d) for the « To process › Source conflicts »
+ * Source conflicts (docs/decisions/0010-provenance-par-champ.md) for the « To process › Source conflicts »
  * tab and the pill of the Personnel header. `enabled` = false (not an admin) → nothing is fetched; a failure, or a
  * storage without them (Grist), leaves the tab hidden.
  */

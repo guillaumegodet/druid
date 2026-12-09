@@ -1,4 +1,4 @@
-// « My project » assistant of the calls for proposals (druid-internal docs/plan-funding-calls.md, lot 7): a project
+// « My project » assistant of the calls for proposals (docs/domaines/appels-financement.md): a project
 // described in any language is compared with the passages of the open calls (bge-m3 vectors, scripts/embed_calls.ts),
 // then the language model of the instance presents the calls that fit it from the passages found. Pure part: cutting a
 // call into passages, ranking the calls for several queries, reading the queries written by the model, the prompts.

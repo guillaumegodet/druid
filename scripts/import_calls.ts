@@ -1,6 +1,6 @@
 /**
  * Imports a Topic-to-Researcher Match report of crisalid-agents (`trm-<cluster>-<date>.json`, one per Horizon Europe
- * cluster) into the tables of the « Calls for proposals » tab (druid-internal docs/plan-funding-calls.md, lot 1):
+ * cluster) into the tables of the « Calls for proposals » tab (docs/domaines/appels-financement.md):
  * the topics of the report become calls of the programme, with its run and its matches. A new import of a subset
  * (cluster) replaces the previous run of that subset; the feedback already given on the pairs is kept (keyed by pair id).
  *

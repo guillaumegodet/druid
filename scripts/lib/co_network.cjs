@@ -1,6 +1,6 @@
 /**
  * co_network.cjs — Inter-lab co-authorship graph of the « Réseau » tab
- * (docs/archive/plan-reseau-inter-labos.md, lots 2 and 4).
+ * (docs/domaines/binomes-reseau.md).
  *
  * Input: the network.json of a composite structure (druid-biblio
  * biblio_etl/network_export.py): authors resolved to their lab(s) with per-year publication
@@ -195,7 +195,7 @@ function commonPublications(net, { a, b, from, to, maxAuthors = null, requireLab
     .map((p) => ({ year: p.y, title: p.title, doi: p.doi, authorCount: p.n }));
 }
 
-// ── Researcher pairs (druid-internal `docs/archive/plan-binomes-chercheurs.md`, lot 1) ─────────────────────
+// ── Researcher pairs (docs/domaines/binomes-reseau.md) ─────────────────────
 // The links of the graph, aggregated over the whole university without node cap: who co-signs with
 // whom across labs and poles. Uses the fields of network.json v3 when present (authors[].f profile
 // of OpenAlex fields, authors[].m lab memberships, authors[].uid) and degrades without them.
@@ -461,11 +461,11 @@ function rankPairs(net, opts = {}) {
   };
 }
 
-// ─── Suggested connections (druid-internal `docs/archive/plan-binomes-chercheurs.md`, lot 3) ───
+// ─── Suggested connections (docs/domaines/binomes-reseau.md) ───
 // Pairs of researchers of different labs who never co-signed, scored by explainable signals computed on the
 // period: common co-authors (triadic closure, Adamic-Adar), closeness of their OpenAlex themes — topics when
 // network.json has them (version 4), subfields otherwise — and, when network.json carries the cited works
-// (version 5, druid-internal `docs/plan-binomes-citations.md`, lot 2), the references they share (bibliographic
+// (version 5, docs/domaines/binomes-reseau.md), the references they share (bibliographic
 // coupling) and the publications of one that the other already cites (direct citation).
 
 /** Co-authors with more neighbours than this generate no candidate (Adamic-Adar weighs them little anyway). */
@@ -474,8 +474,8 @@ const HUB_DEGREE = 300;
 const TOPIC_CANDIDATES = 30;
 /**
  * Thematic similarity below which the signal counts as 0, per level of the profile. Topics (≈ 3 000) are much finer
- * than subfields (≈ 230): their cosines are lower for researchers just as close (retrospective test of druid-internal
- * `docs/binomes-chercheurs/lot3-retrotest.md`).
+ * than subfields (≈ 230): their cosines are lower for researchers just as close (retrospective test of
+ * docs/domaines/binomes-reseau.md).
  */
 const MIN_SIMILARITY = { topic: 0.1, subfield: 0.2 };
 /**
@@ -496,8 +496,8 @@ const MIN_COUPLING = 0.01;
 /** Publications with references under which a coupling profile is not trusted (as TOPIC_PRIOR). */
 const REF_PRIOR = 5;
 /**
- * Default weights of the combined score, set from the retrospective tests (druid-internal
- * `docs/binomes-chercheurs/lot3-retrotest.md`, `lot2-citations-retrotest.md`): the shared references predict
+ * Default weights of the combined score, set from the retrospective tests
+ * (docs/domaines/binomes-reseau.md, retrospective test): the shared references predict
  * future co-signatures poorly (P@100 5 % alone, 16 % for the co-authors) and lower the top of the list when they
  * weigh 1 — kept low, as a tie-breaker and an explanation, visible on their own through `signal: 'coupling'`.
  */

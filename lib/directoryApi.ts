@@ -1,5 +1,5 @@
-// Browser client of the directory domain API (/api/v1, druid-internal docs/plan-migration-postgresql.md,
-// lot 1). The server reads the storage (Grist today, PostgreSQL later for the directory), maps it to the
+// Browser client of the directory domain API (/api/v1, docs/decisions/0001-postgresql-seul-stockage.md). The server
+// reads the storage (Grist today, PostgreSQL later for the directory), maps it to the
 // Druid model and keeps only what the user's rights allow: the browser no longer reads the raw rows.
 import { t } from '@lingui/core/macro';
 import type { FieldProvenance, FieldSourceDetail, IdentifierSourceDetail, Researcher, Structure } from '../types';
@@ -63,7 +63,7 @@ export const DirectoryApi = {
   merges: (limit: number): Promise<MergeLogEntry[]> => fetchItems<MergeLogEntry>(`merges?limit=${limit}`),
   newsletter: (slug: string): Promise<NewsletterItem[]> =>
     fetchItems<NewsletterItem>(`newsletter?slug=${encodeURIComponent(slug)}`),
-  /** Axis reviews of a structure (docs/plan-axes-embeddings.md lot 2); null on an instance without PostgreSQL (404). */
+  /** Axis reviews of a structure (docs/domaines/tableau-de-bord.md); null on an instance without PostgreSQL (404). */
   axisReviews: async (slug: string): Promise<AxisReview[] | null> => {
     const resource = 'axis-reviews';
     const resp = await fetch(`${DIRECTORY_API_BASE}/${resource}/${encodeURIComponent(slug)}`, { headers: { Accept: 'application/json' }, cache: 'no-store' });
@@ -79,7 +79,7 @@ export const DirectoryApi = {
   // ── Writes (lot 2 a) ───────────────────────────────────────────────────
   createPerson: (researcher: Researcher): Promise<{ recordId: number }> => send('POST', 'people', researcher),
   updatePerson: (recordId: number, researcher: Researcher): Promise<unknown> => send('PUT', `people/${recordId}`, researcher),
-  /** Sources of the fields merged by source of a record (PostgreSQL, druid-internal `docs/plan-maj-chercheurs.md`). */
+  /** Sources of the fields merged by source of a record (PostgreSQL, docs/decisions/0010-provenance-par-champ.md). */
   fieldSources: (recordId: number) =>
     fetchJson<{ fields: Record<string, { value: string | null; source: string | null; sources: FieldSourceDetail[] }> }>(`people/${recordId}/field-sources`),
   /** Order of the sources of the record fields (PostgreSQL, institution right; lot 5). */
@@ -123,7 +123,7 @@ export const DirectoryApi = {
       'POST', 'ldap/candidates', { entries }),
   applyStructuresLdap: (updateIds: string[], createKeys: string[]) =>
     send<{ updated: number; created: number }>('POST', 'ldap/structures', { updateIds, createKeys }),
-  // Structure identifiers and their alignment (druid-internal docs/plan-druid-saas.md, lot 4).
+  // Structure identifiers and their alignment (docs/domaines/saas.md).
   structureAlignment: (): Promise<StructureAlignOverview> => fetchJson('structures/alignment'),
   structureIdentifiers: (recordId: number): Promise<StructureIdentifier[]> => fetchItems<StructureIdentifier>(`structures/${recordId}/identifiers`),
   acceptStructureCandidates: (items: { structureId: number; type: StructureIdType; candidateId: string }[]) =>

@@ -3,7 +3,7 @@
 //   GET  /api/align/:source/trigger?mode=&labo=&group=&force=&limit=&record=   queues a `people.align` job (409 when live)
 //   GET  /api/align/:source/progress                                             progress of the newest run
 //   POST /api/align/:source/stop                                                 stop
-// druid-internal docs/plan-druid-saas.md, lot 3 a. The IdRef routes of the legacy page are functions/api/sync-idref-*.js.
+// docs/domaines/saas.md. The IdRef routes of the legacy page are functions/api/sync-idref-*.js.
 import { PEOPLE_ALIGN_SOURCES, peopleAlignParamsOfQuery } from '../../../lib/saas/jobs.ts';
 import { TARGET_SOURCES, estimateAlignment } from '../../../lib/saas/alignEstimate.ts';
 import { readAlignCache } from '../../../lib/saas/alignCache.ts';

@@ -1,7 +1,7 @@
 # Cloudflare Pages instances
 
 One Druid repository, several Cloudflare Pages projects: each project builds this repository
-and picks its instance with environment variables (docs/archive/plan-instance-demo-cloudflare.md).
+and picks its instance with environment variables ([decision 0005](../docs/decisions/0005-depot-public-et-garde.md)).
 `instances/<slug>/` holds the static assets of instance `<slug>`, copied into `public/` by
 `scripts/prepare-cloudflare-assets.cjs` only on a Cloudflare build (`CF_PAGES=1`). The Docker
 build (Nantes) never copies anything. Instances with personal data are NOT in this repository:
@@ -16,9 +16,9 @@ time with the `INSTANCES_REPO_TOKEN` secret when `instances/<slug>/` is absent h
 
 ## Instance registry: `instance.json`
 
-Every instance folder holds an `instance.json` describing the instance (docs/plan-architecture-multi-instances.md,
-lot 5): display name, target (`cloudflare` | `docker`), domains, access (`public` | `cloudflare-access` |
-`keycloak`), read-only flag, storage (`postgres`, see below), settable
+Every instance folder holds an `instance.json` describing the instance
+([decision 0013](../docs/decisions/0013-configuration-par-instance-json.md)): display name, target (`cloudflare` |
+`docker`), domains, access (`public` | `cloudflare-access` | `keycloak`), read-only flag, storage (`postgres`, see below), settable
 capabilities, `news`/`newsletter` features, admins, OpenAlex contact, the **names** of the secrets it needs — never
 a secret value — and, optionally, the shared deployment that serves it (`deployment`, see below). Schema and rules:
 `scripts/instances/instanceConfig.cjs`. The public repository only accepts read-only instances with
@@ -27,9 +27,9 @@ enforced by `scripts/publication/check_public_tree.mjs`.
 
 ### Storage: PostgreSQL database
 
-`storage` says where the directory of the instance lives: **`postgres` only**, the default (druid-internal
-docs/plan-migration-postgresql.md, lots 10 and 12 a). The Grist storage was removed in lot 2 of druid-internal
-docs/plan-retrait-grist.md: an instance still declaring `grist` fails validation. The `grist` block (`docId`,
+`storage` says where the directory of the instance lives: **`postgres` only**, the default
+([decision 0001](../docs/decisions/0001-postgresql-seul-stockage.md)). The Grist storage was removed: an instance still declaring `grist`
+fails validation. The `grist` block (`docId`,
 `apiBase`, with the `GRIST_COPY_API_KEY` secret, no `extraDocIds`) only remains on target `docker`, where it names the
 document of the nightly read-only copy of Nantes.
 - `postgres`: a PostgreSQL database (schema `db/migrations`, roles `db/roles.sql`) reached through a **Hyperdrive**
@@ -95,7 +95,7 @@ names each one found (« repeats instance.json » or « overrides instance.json 
 moving its value into `instance.json` when it differs. Without `instance.json` (instance not migrated yet), they
 remain the only source, with the historical defaults (Centrale).
 
-## Shared deployment (prototype, lot 6 of docs/plan-architecture-multi-instances.md)
+## Shared deployment (prototype)
 
 One Pages project can serve several instances: set `DRUID_DEPLOYMENT=<project name>` instead of
 `DRUID_INSTANCE`. The build takes every instance whose `instance.json` declares `"deployment": "<project name>"`,
@@ -139,8 +139,8 @@ a typo cannot silently deploy a site without data.
 
 ## Control plane: tenants resolved at run time (multi-tenant deployment)
 
-A shared deployment that binds the control-plane database as **`SAAS_HYPERDRIVE`** (Hyperdrive, druid-internal
-docs/plan-druid-saas.md, lot 1) serves, besides the instances of the registry above, the **tenants** of the `saas` schema
+A shared deployment that binds the control-plane database as **`SAAS_HYPERDRIVE`** (Hyperdrive,
+[Déploiement partagé](../docs/domaines/saas.md)) serves, besides the instances of the registry above, the **tenants** of the `saas` schema
 of that database (`db/saas/migrations`, `npm run db:saas:migrate`): `tenant` (slug, label, plan, status, settings),
 `tenant_host` (host → tenant), `member` (accounts and roles), `plan`, `magic_link`, `session`, `job`, `tenant_secret`.
 Every tenant has its own PostgreSQL schema (`t_<slug>`) on the same database, migrated from `db/migrations` by

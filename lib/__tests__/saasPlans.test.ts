@@ -1,4 +1,4 @@
-// Features a plan locks (druid-internal docs/plan-druid-saas.md, lot 6 b): the shared rules of the API middleware and
+// Features a plan locks (docs/domaines/saas.md): the shared rules of the API middleware and
 // of the dashboard.
 import { describe, expect, it } from 'vitest';
 import { featureOfApiPath, lockedFeaturesOf, planUnlocking } from '../saas/planFeatures';

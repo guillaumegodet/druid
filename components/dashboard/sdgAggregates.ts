@@ -1,5 +1,5 @@
-// Aggregations of the « Sustainable Development Goals » tab (SdgTab.tsx, druid-internal
-// docs/plan-odd-sdg.md, lot 1), recomputed client-side on dashboard.json. A publication counts in
+// Aggregations of the « Sustainable Development Goals » tab (SdgTab.tsx,
+// docs/domaines/tableau-de-bord.md), recomputed client-side on dashboard.json. A publication counts in
 // each of its goals (decision D2: the sums exceed the number of tagged publications); the key
 // figures speak of « publications with at least one goal ».
 import { i18n } from '@lingui/core';

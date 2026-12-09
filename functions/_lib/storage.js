@@ -1,10 +1,10 @@
-// Directory storage of the Cloudflare Pages Functions (druid-internal docs/plan-migration-postgresql.md, lots 1, 3 d and
+// Directory storage of the Cloudflare Pages Functions (docs/decisions/0001-postgresql-seul-stockage.md and
 // 10 a): the same repository, domain commands and publications store as server.cjs (lib/directory/*, bundled by Pages
 // with the TypeScript modules), for the instance serving the request. Every Function reaches the directory through it,
 // never through the Grist API or the database itself.
 //
-// PostgreSQL only since lot 12 a (2026-11-25); the Grist storage was removed from the Node side too (druid-internal
-// docs/plan-retrait-grist.md, lot 2): only the nightly copy writes to Grist.
+// PostgreSQL only since lot 12 a (2026-11-25); the Grist storage was removed from the Node side too
+// (docs/decisions/0001-postgresql-seul-stockage.md): only the nightly copy writes to Grist.
 //
 // The PostgreSQL database of the instance through its Hyperdrive binding HYPERDRIVE (HYPERDRIVE__<SLUG>) — or, for a
 // tenant or a registry instance with `postgres.schema`, its schema of the shared database (SAAS_HYPERDRIVE) — one
@@ -37,7 +37,7 @@ const alignCachesOf = (context, instance) => ({
 });
 
 const pgStorage = (context, instance) => {
-  // A tenant of the control plane (druid-internal docs/plan-druid-saas.md, lot 1 b): its schema of the shared database,
+  // A tenant of the control plane (docs/domaines/saas.md): its schema of the shared database,
   // every query qualified by the schema (lib/db/core.ts) — the binding of the control plane, no per-instance binding.
   // A registry instance with `postgres.schema` (the public demos on the druid-saas Worker) lives in a schema of that same
   // database when the deployment has no HYPERDRIVE binding of its own for it (druid-demo.pages.dev keeps its Neon).

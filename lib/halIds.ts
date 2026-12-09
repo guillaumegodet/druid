@@ -4,7 +4,7 @@
  * documents). A HAL « person » exists without an IdHAL (slug) and a researcher often has several of them; the
  * CRISalid harvester takes ONE (consortium decision): the primary one, Annuaire column `IdHAL_i` → `idhali` of
  * people.csv. The others are kept in `IdHAL_i_secondaires` (pipe-separated) and never exported
- * (druid-internal docs/plan-alignement-idhal-i.md, lot 1; decisions D1 / D3).
+ * (docs/domaines/alignements.md).
  *
  * PostgreSQL: `person_identifier` rows of scheme `idhal_i`, the primary one with `is_primary`.
  *

@@ -1,10 +1,10 @@
 # Public demo instance (Cloudflare Pages)
 
-Read-only public instance (`DRUID_INSTANCE=demo`, `READ_ONLY=true`, see `../README.md`), plan
-`docs/archive/plan-instance-demo-cloudflare.md`. **Fictitious data only**: fictitious university « UDémo »,
+Read-only public instance (`DRUID_INSTANCE=demo`, `READ_ONLY=true`, see `../README.md` and
+`docs/decisions/0005-depot-public-et-garde.md`). **Fictitious data only**: fictitious university « UDémo »,
 labs LIRA / BIOS / LMD, teams IA-Démo / Net-Démo / Gen-Démo. The directory lives in a PostgreSQL database
-(`storage: "postgres"`, section below; Grist is no longer served on Cloudflare since lot 12 a of the PostgreSQL
-migration). The demo shows every feature of a
+(`storage: "postgres"`, section below; Grist is no longer served on Cloudflare, see
+`docs/decisions/0001-postgresql-seul-stockage.md`). The demo shows every feature of a
 PostgreSQL instance: directory and structures, alignment of the identifiers (people and structures), the dashboards
 with their « Réseau » and « Binômes » views (`features.network`), the « Appels à projets » tab with the candidates by
 career stage, and on the records the theses, the calls and the research pairs.

@@ -29,8 +29,8 @@ const formatDate = (iso: string | null) =>
 
 /**
  * @component GraphActionsPanel
- * @description Follow-up of the identifier removals Druid sends to the CRISalid knowledge graph (Administration, lot 11
- * e of druid-internal docs/plan-migration-postgresql.md): an identifier removed or changed in the directory leaves as a
+ * @description Follow-up of the identifier removals Druid sends to the CRISalid knowledge graph (Administration,
+ * docs/domaines/graphe-crisalid.md): an identifier removed or changed in the directory leaves as a
  * REMOVE user action so that the graph cleans up the publications harvested with it. Lists the failed, pending,
  * blocked (type the IKG refuses yet) and recently sent removals, the directory values to correct and the persons of
  * the graph without a record. Hidden when the publisher is off or the instance is not on PostgreSQL. Unmounted during a

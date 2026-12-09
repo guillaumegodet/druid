@@ -1,4 +1,4 @@
-// Jobs of a tenant from the Functions (druid-internal docs/plan-druid-saas.md, lot 3 a): the rights (owner and admin
+// Jobs of a tenant from the Functions (docs/domaines/saas.md): the rights (owner and admin
 // start and stop runs; every member reads the progress), the enqueue with the existing live job as a 409, the progress
 // in the shape of the progress files of server.cjs. The runner (lib/saas/runner.ts) does the work; the Functions only
 // write rows of saas.job.

@@ -1,6 +1,6 @@
 /**
- * Reads the doctoral theses of the researchers from theses.fr by their IdRef (druid-internal
- * docs/plan-funding-calls.md, lot 5): the date of the PhD drives the eligibility to the young researcher schemes.
+ * Reads the doctoral theses of the researchers from theses.fr by their IdRef
+ * (docs/domaines/appels-financement.md): the date of the PhD drives the eligibility to the young researcher schemes.
  * People with a primary IdRef are checked once, then again after `--max-age-days` or when their IdRef changes; the
  * theses they authored replace those of the previous check (a thesis typed by hand stays). Refused unless the instance
  * runs on PostgreSQL.

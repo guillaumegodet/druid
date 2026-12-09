@@ -1,8 +1,8 @@
-// Copy of the PostgreSQL directory into the Grist document (druid-internal docs/plan-migration-postgresql.md, lot 8 e).
+// Copy of the PostgreSQL directory into the Grist document (docs/decisions/0001-postgresql-seul-stockage.md).
 //
 // The former Grist document of an instance is a read-only copy, refreshed every night: the managers keep their work
 // tables and their `Ref` columns to the Annuaire (D4). It is the last use of Grist, kept until October 2027 at least
-// (druid-internal docs/plan-retrait-grist.md, D1); nothing but scripts/copy_pg_to_grist.ts imports lib/gristCopy/
+// (docs/decisions/0001-postgresql-seul-stockage.md); nothing but scripts/copy_pg_to_grist.ts imports lib/gristCopy/
 // (gristCopyIsolation.test.ts), so that removing it is one folder, one script and one ofelia job.
 // The source is the PostgreSQL « tables » view (lib/directory/pg/tableClient.ts), which shows the migrated tables as
 // the document they came from, with the same row ids: a row is added, updated or removed by its id, so the references
@@ -141,7 +141,7 @@ export const massRemoval = (plan: TableCopyPlan, share = 0.05, floor = 50): bool
   plan.removes.length > Math.max(floor, plan.targetRows * share);
 
 /**
- * Target document and key of the copy (druid-internal docs/plan-retrait-grist.md, D3): GRIST_COPY_DOC_ID and
+ * Target document and key of the copy (docs/decisions/0001-postgresql-seul-stockage.md): GRIST_COPY_DOC_ID and
  * GRIST_COPY_API_KEY (the former VITE_GRIST_DOC_ID / GRIST_API_KEY were read until 2.28); GRIST_API_BASE optional.
  */
 export const copyTargetFromEnv = (env: Record<string, string | undefined>) => ({

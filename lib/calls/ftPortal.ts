@@ -1,5 +1,5 @@
-// Funding & Tenders portal of the European Commission as a source of calls (druid-internal docs/plan-funding-calls.md,
-// lot 2): the public reference file of every grant topic (`…/data/referenceData/grantsTenders.json`, 130 MB, refreshed
+// Funding & Tenders portal of the European Commission as a source of calls (docs/domaines/appels-financement.md): the
+// public reference file of every grant topic (`…/data/referenceData/grantsTenders.json`, 130 MB, refreshed
 // nightly: identifier, title, call, programme, status, dates, keywords) gives the listing; the public JSON of a topic
 // (lib/calls/portal.ts) gives its text. This module is pure: parsing of the listing (streamed, the file is too big to
 // hold), mapping of a topic to a Druid programme and subset, HTML to text. The collector is lib/calls/collect.ts.

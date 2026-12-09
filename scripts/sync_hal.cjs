@@ -3,10 +3,10 @@
  *
  * Goal: fill in `IdHAL` (idHal_s, slug) AND `IdHAL_i` (numeric identifier) —
  * CRISalid consumes both (`idhals` / `idhali` columns of people.csv, see server.cjs).
- * Plan: docs/archive/plan-alignement-orcid-hal.md (lot 2). Foundation: scripts/lib/align_common.cjs.
+ * Plan: docs/domaines/alignements.md (lot 2). Foundation: scripts/lib/align_common.cjs.
  *
  * A candidate is a HAL PERSON (`person_i` = idHal_i), with or without an IdHAL: most authors never created one, and a
- * researcher often has several persons (druid-internal docs/plan-alignement-idhal-i.md, lot 2). The primary person
+ * researcher often has several persons (docs/domaines/alignements.md). The primary person
  * goes to `IdHAL_i` (the one the CRISalid harvester takes), the others to `IdHAL_i_secondaires` (lib/halIds.ts).
  *
  * API (no authentication, tested on 2026-09-09):
@@ -577,8 +577,8 @@ async function applySearchWrites(cache, all) {
   return { updated: n, planned: updates.length };
 }
 
-// `uid::IdHAL_i` set aside by a person: « Rejeté » in the review, or removed from the record (lot 4 b of druid-internal
-// `docs/plan-maj-chercheurs.md`). Loaded by main before any write; such an IdHAL_i is never written back.
+// `uid::IdHAL_i` set aside by a person: « Rejeté » in the review, or removed from the record (lot 4 b of
+// docs/decisions/0010-provenance-par-champ.md). Loaded by main before any write; such an IdHAL_i is never written back.
 let REJECTED_IDHALI = new Set();
 const idhalIRejected = (key, value) => !!value && REJECTED_IDHALI.has(`${key}::${String(value).replace(/\D/g, '')}`);
 /** Fields of a write without an IdHAL_i a person set aside (nor the IdHAL derived from it). */

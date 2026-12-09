@@ -1,5 +1,5 @@
-// Identifier actions coming back from SoVisu+ (lib/graph/inboundActions.ts, lot 2 of druid-internal
-// docs/plan-retour-identifiants-sovisuplus.md): message parsing, primary choice, effects of decisions D2-D5 and D8.
+// Identifier actions coming back from SoVisu+ (lib/graph/inboundActions.ts,
+// docs/domaines/graphe-crisalid.md): message parsing, primary choice, effects of decisions D2-D5 and D8.
 // Messages shaped like the ones captured on the bus (CRISalid 1.7); identifiers are fictitious.
 import { describe, expect, it } from 'vitest';
 import {

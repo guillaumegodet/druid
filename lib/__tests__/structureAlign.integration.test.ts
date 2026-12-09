@@ -1,4 +1,4 @@
-// Identifiers of the structures on PostgreSQL (druid-internal docs/plan-druid-saas.md, lot 4 a and d): the migration
+// Identifiers of the structures on PostgreSQL (docs/domaines/saas.md): the migration
 // seeds structure_identifier from the columns and V2 fields, a V2 write confirms its values, the decisions (accept,
 // reject, add, remove, primary) are projected back to the fields the exports read, the overview states the cells,
 // and a run of the engine on a fake registry persists its candidates. Needs DATABASE_URL (druid_owner: the import

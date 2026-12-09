@@ -1,6 +1,6 @@
 /**
  * Loads a snapshot of the identifiers the CRISalid knowledge graph holds for the directory's persons into
- * graph_identifier_state (druid-internal docs/plan-migration-postgresql.md, lot 11 c): the starting point of the
+ * graph_identifier_state (docs/decisions/0001-postgresql-seul-stockage.md): the starting point of the
  * removals sent to the graph, then the check that they were applied (the IKG acknowledges none). The snapshot comes
  * from scripts/graph/export_graph_identifiers.sh, run on the host of the graph.
  *

@@ -1,13 +1,13 @@
-// Duplicate groups of the Annuaire (several rows sharing a uid_dyna), druid-internal docs/archive/plan-fusion-doublons.md.
+// Duplicate groups of the Annuaire (several rows sharing a uid_dyna), docs/domaines/taches-doublons.md.
 // Pure module shared by the browser (LDAP diff) and the domain API (GET /api/v1/duplicates, lot 2 c of
-// docs/plan-migration-postgresql.md); moved verbatim out of lib/gristService.ts.
+// docs/decisions/0001-postgresql-seul-stockage.md); moved verbatim out of lib/gristService.ts.
 import { parseValidation } from '../validation';
 import { classifyDuplicate, LdapDuplicateKind } from '../mergeProposal';
 import {
   AFFILIATION_END_COL, DUPLICATE_DECISION_COL, RATTACHEMENT_COL, RattachementRole, fromGristDate, fromGristFuzzyDate,
 } from './gristMapping';
 
-/** Same uid_dyna on ≥2 Annuaire rows. `kind` classifies the group (see docs/archive/plan-fusion-doublons.md):
+/** Same uid_dyna on ≥2 Annuaire rows. `kind` classifies the group (see docs/domaines/taches-doublons.md):
  * - same_labo  : every row carries the same LABO → probable duplicate, to merge;
  * - parking    : one row sits in a parking LABO (`zzz`, empty) → to absorb into the lab row;
  * - multi_labo : different LABOs → multi-affiliation (concurrent or successive) to qualify.
@@ -22,7 +22,7 @@ export interface DuplicateGroup {
   rows: { id: string; gristRowId: number; name: string; labo: string; validated: boolean; dataSource: string; role: RattachementRole | ''; endDate: string }[];
 }
 
-/** « Doublons » page: uid_dyna groups of the Annuaire, without LDAP (docs/archive/plan-reorganisation-sync-ldap.md, lot 3). */
+/** « Doublons » page: uid_dyna groups of the Annuaire, without LDAP (docs/domaines/ldap.md). */
 export interface DuplicatesDiff {
   generatedAt: string;
   stats: { gristTotal: number; pending: number; qualified: number; parKind: Record<LdapDuplicateKind, number> };

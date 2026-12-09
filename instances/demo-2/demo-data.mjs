@@ -1,4 +1,4 @@
-// Fictitious data of the second demo instance (docs/plan-architecture-multi-instances.md, lot 6 c).
+// Fictitious data of the second demo instance (docs/decisions/0013-configuration-par-instance-json.md).
 //
 // A fictitious engineering school, smaller than the demo university, with two labs (MécaDémo,
 // SynDémo) — the second tenant of the shared deployment prototype. Same rules as the demo

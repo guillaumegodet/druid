@@ -35,7 +35,7 @@ const SourcesDialog: React.FC<{ onClose: () => void; children: React.ReactNode }
 };
 
 /**
- * Sources of the identifiers of a record (lot 4 b of druid-internal `docs/plan-maj-chercheurs.md`): for each value,
+ * Sources of the identifiers of a record (docs/decisions/0010-provenance-par-champ.md): for each value,
  * primary or secondary, who brought it (alignment, import, record, job…) and when, and the values a person set aside
  * (« Rejeté » — also written when a value is removed from the record — or « Identité mêlée »), which the alignments
  * no longer propose nor write back. Read on demand.
@@ -110,7 +110,7 @@ export const IdentifierSourcesButton: React.FC<{ recordId?: number }> = ({ recor
 };
 
 /**
- * Marks of the identifiers changed in SoVisu+ (lot 6 of druid-internal docs/plan-retour-identifiants-sovisuplus.md),
+ * Marks of the identifiers changed in SoVisu+ (docs/domaines/graphe-crisalid.md),
  * read once with the record (PostgreSQL only: `recordId` is undefined otherwise).
  */
 export const useSovisuplusMarks = (recordId?: number): Record<string, SovisuplusMark> => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
 
-// Inter-lab co-authorship graph (scripts/lib/co_network.cjs, docs/archive/plan-reseau-inter-labos.md lots 2 and 4).
+// Inter-lab co-authorship graph (scripts/lib/co_network.cjs, docs/domaines/binomes-reseau.md).
 const { buildInterLabNetwork, commonPublications, rankPairs, suggestPairs, OTHER_LABS_CATEGORY } = createRequire(import.meta.url)(
   '../../scripts/lib/co_network.cjs',
 );
@@ -97,7 +97,7 @@ describe('commonPublications', () => {
   });
 });
 
-// Researcher pairs (druid-internal `docs/archive/plan-binomes-chercheurs.md`, lot 1): network.json v3, two poles.
+// Researcher pairs (docs/domaines/binomes-reseau.md): network.json v3, two poles.
 // Fields: 0 = Computer Science, 1 = Medicine. LAB-A (pole P1) × LAB-B (pole P2), LAB-C without pole.
 const PAIRS_NET = {
   poles: [{ acronym: 'P1', name: 'Pole 1' }, { acronym: 'P2', name: 'Pole 2' }],
@@ -223,7 +223,7 @@ describe('rankPairs', () => {
   });
 });
 
-// Suggested connections (druid-internal `docs/archive/plan-binomes-chercheurs.md`, lot 3). Fictitious researchers.
+// Suggested connections (docs/domaines/binomes-reseau.md). Fictitious researchers.
 // L1, L3 in pole P1; L2, L4 in pole P2. Subfields: 0 = Artificial Intelligence, 1 = Oncology.
 const pubsOf = (n: number) => ({ '2021': Math.ceil(n / 2), '2022': Math.floor(n / 2) });
 const SUGGEST_NET = {
@@ -324,7 +324,7 @@ describe('suggestPairs', () => {
     expect(sugKeys(suggestPairs(SUGGEST_NET, { ...PERIOD, to: 2024 }))).not.toContain('1-2');
   });
 
-  // Cited works (version 5, druid-internal `docs/plan-binomes-citations.md`, lot 2): 2 and 4 (labs and poles apart,
+  // Cited works (version 5, docs/domaines/binomes-reseau.md): 2 and 4 (labs and poles apart,
   // no common co-author, themes apart) cite the same two references; 2 also cites a publication of 4 (W40).
   const WITH_REFS = {
     ...SUGGEST_NET,

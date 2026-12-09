@@ -1,4 +1,4 @@
-// Copy of the PostgreSQL directory into the Grist document (druid-internal docs/plan-migration-postgresql.md, lot 8 e):
+// Copy of the PostgreSQL directory into the Grist document (docs/decisions/0001-postgresql-seul-stockage.md):
 // plan by row id, formula columns never written, Grist actions, mass removal guard. Fictitious data only.
 import { describe, it, expect } from 'vitest';
 import { planTableCopy, copyActions, copyTargetFromEnv, massRemoval, normalizeCell, writableColumns } from '../gristCopy/plan';
@@ -87,7 +87,7 @@ describe('massRemoval', () => {
   });
 });
 
-describe('copyTargetFromEnv (druid-internal docs/plan-retrait-grist.md, D3)', () => {
+describe('copyTargetFromEnv', () => {
   it('reads GRIST_COPY_* only (the former names are no longer read)', () => {
     expect(copyTargetFromEnv({ GRIST_COPY_DOC_ID: 'copy', GRIST_COPY_API_KEY: 'k1', VITE_GRIST_DOC_ID: 'old', GRIST_API_KEY: 'k0' }))
       .toEqual({ docId: 'copy', apiKey: 'k1', apiBase: 'https://grist.numerique.gouv.fr/api' });
@@ -97,7 +97,7 @@ describe('copyTargetFromEnv (druid-internal docs/plan-retrait-grist.md, D3)', ()
   });
 });
 
-describe('createGristCopyClient (druid-internal docs/plan-retrait-grist.md, lot 6)', () => {
+describe('createGristCopyClient', () => {
   it('reads rows and columns, applies one action per request, with the key and the user agent', async () => {
     const seen: string[] = [];
     const headers: Record<string, string>[] = [];

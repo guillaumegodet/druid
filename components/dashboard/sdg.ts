@@ -1,6 +1,6 @@
 // The 17 United Nations Sustainable Development Goals (SDGs, « ODD » in French) as OpenAlex tags them on each
 // work (`sustainable_development_goals`, Aurora classifier; DashboardPublication.sdgs, exports since
-// 2026-10-22 — druid-internal docs/plan-odd-sdg.md). Static reference table: title of each goal
+// 2026-10-22 — docs/domaines/tableau-de-bord.md). Static reference table: title of each goal
 // (translated by Lingui), color of the United Nations wheel, URL of the United Nations description. The United Nations icons are not
 // embedded (usage rules, public repository): a colored square with the number stands for the goal.
 import { i18n, type MessageDescriptor } from '@lingui/core';

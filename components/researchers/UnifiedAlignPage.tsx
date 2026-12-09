@@ -31,7 +31,7 @@ import {
 } from './alignAtoms';
 
 /**
- * Unified alignment view (docs/archive/plan-alignement-unifie.md): one row per Annuaire record with
+ * Unified alignment view (docs/domaines/alignements.md): one row per Annuaire record with
  * something to do, one badge per authority source (IdRef/ORCID/HAL/OpenAlex), detail drawer
  * on click. Consumes `computeUnifiedAlignDiff` and only aggregates/displays what the per-source pages
  * already produce — the candidate rendering, the name-mismatch arbitration card and the
@@ -364,7 +364,7 @@ interface UnifiedAlignPageProps {
   progress?: Partial<Record<UnifiedAlignSource, UnifiedRunProgress>> | null;
   applying?: boolean;
   /** Scoped to the filtered lab/group; `choice` = sources, full rerun and caps picked in the launch
-   * window (docs/archive/plan-recherche-alignement-maitrisee.md, lot 2). */
+   * window (docs/domaines/alignements.md). */
   onRerunAll: (mode: AlignMode, labo?: string, group?: AlignGroup, choice?: AlignLaunchChoice) => void;
   /** « Stop » of one source's run: records in progress finish, what was found is kept. */
   onStop?: (src: UnifiedAlignSource) => Promise<void>;
@@ -378,7 +378,7 @@ interface UnifiedAlignPageProps {
   onRejectCandidate?: (src: UnifiedAlignSource, row: RowRef, candidate: Candidate, candidateCount?: number) => Promise<boolean>;
   /** « Identité mêlée »: ticket in the source's review table (neither validated nor rejected). */
   onMixedCandidate?: (src: UnifiedAlignSource, row: RowRef, candidate: Candidate, candidateCount?: number) => Promise<boolean>;
-  /** The « Structures » tab (identifiers of the labs and teams, druid-internal docs/plan-druid-saas.md, lot 4) may
+  /** The « Structures » tab (identifiers of the labs and teams, docs/domaines/saas.md) may
    * write: a user allowed to write. Absent = tab hidden (instance without the structure identifiers). */
   structuresWritable?: boolean | null;
 }

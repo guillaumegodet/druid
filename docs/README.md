@@ -24,6 +24,7 @@ ajoute la recherche, les schémas, les liens vers le code et une version Markdow
 | **trouver une variable d'environnement** : qui la lit, sa valeur par défaut | [Variables](reference/variables.md) (généré) |
 | **trouver une route** : API `/api/v1`, serveur Express, Pages Functions | [Routes](reference/routes.md) (généré) ; schéma OpenAPI : [openapi.json](reference/openapi.json), rendu sur le site |
 | **lancer un script** : options, effet, commande | [Scripts](reference/scripts.md) (généré) |
+| **écrire du code dans les règles** : langue des commentaires et des messages, glossaire, centre d'aide | [Conventions de code](contribuer/conventions.md) |
 | **livrer une modification** : branches, commits, versions, release | [CONTRIBUTING.md](../CONTRIBUTING.md) |
 | **configurer une instance** : variables d'environnement, capacités | [Configuration](exploitation/configuration.md) |
 | **déployer** : image, services, fichiers à monter, release du test à la production | [Déploiement](exploitation/deploiement.md) |

@@ -3,7 +3,7 @@ import { ShieldAlert } from 'lucide-react';
 import { Trans } from '@lingui/react/macro';
 import { getImpersonator, getUserInfo } from '../../lib/auth';
 
-/** A session the DirlaData console opened as a member (druid-internal docs/plan-druid-saas.md, lot 6 c): always said. */
+/** A session the DirlaData console opened as a member (docs/domaines/saas.md): always said. */
 export const ImpersonationBanner: React.FC = () => {
   const by = getImpersonator();
   if (!by) return null;

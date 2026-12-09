@@ -1,4 +1,4 @@
-// Order of the sources per instance (lot 5 of druid-internal `docs/plan-maj-chercheurs.md`, D6): preview without
+// Order of the sources per instance (docs/decisions/0010-provenance-par-champ.md): preview without
 // writing, then setting it recomputes the records whose shown value changes, marks the ranks customized and is audited.
 // Needs DATABASE_URL_APP (role druid_app): `npm run test:db`; rolled back at the end.
 import { afterAll, describe, expect, it, vi } from 'vitest';

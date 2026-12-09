@@ -27,7 +27,7 @@ const row = 'px-4 py-2 flex items-start gap-2.5 text-[13px] text-ink dark:text-[
 const box = 'mt-0.5 accent-[#1c1b19] dark:accent-[#f4d24a]';
 
 /**
- * Import of a lab website directory (druid-internal docs/plan-migration-postgresql.md, lot 8 d): file exported by
+ * Import of a lab website directory (docs/decisions/0001-postgresql-seul-stockage.md): file exported by
  * druid-biblio's sync-annuaire-grist skill (`sync_annuaire.py --export`). Druid computes the plan
  * (lib/directory/siteImport.ts); the user keeps what to write — creations and complements ticked, differences
  * (« the site is right ») and validations not — and the server applies it after computing the plan again.

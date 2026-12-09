@@ -1,4 +1,4 @@
-// Portal « create my Druid » (druid-internal docs/plan-druid-saas.md, lot 2): /start on the portal host of a
+// Portal « create my Druid » (docs/domaines/saas.md): /start on the portal host of a
 // control-plane deployment (SAAS_PORTAL_HOST). Outside /api, so the control plane is checked here. A session of the
 // portal (tenant_id NULL) is opened by a magic link; the assistant (functions/_lib/portalPages.js) calls the relays
 // below, the creation writes the tenant (status provisioning) and queues the job `tenant.provision` that the runner

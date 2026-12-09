@@ -1,6 +1,6 @@
 /**
  * @file secrets.ts
- * @description API keys of a tenant (table saas.tenant_secret; druid-internal docs/plan-druid-saas.md, decision D7 and
+ * @description API keys of a tenant (table saas.tenant_secret; docs/domaines/saas.md and
  * lot 6 a): AES-256-GCM with a key the runtime holds (`SAAS_SECRETS_KEY`, 32 bytes base64), never the database. WebCrypto
  * only, so that the Functions (writes of the settings page) and the runner (reads, handed to the scripts as environment
  * variables) share the code. The names are a closed list: what the scripts of Druid read.

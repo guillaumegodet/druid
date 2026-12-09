@@ -1,6 +1,6 @@
 /**
- * Nightly reconciliation with the SoVisu+ action table (lot 5 of druid-internal
- * docs/plan-retour-identifiants-sovisuplus.md): replays the identifier actions the bus did not deliver to Druid, with
+ * Nightly reconciliation with the SoVisu+ action table (lot 5 of
+ * docs/domaines/graphe-crisalid.md): replays the identifier actions the bus did not deliver to Druid, with
  * the consumer's own code (lib/graph/inboundReconcile.ts). Run by ofelia in the container druid-graph-consume (the only
  * Druid container on the SoVisu+ database network), after the night's cdb run.
  *

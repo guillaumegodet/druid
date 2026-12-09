@@ -1,4 +1,4 @@
-// Runner of the jobs of a multi-tenant deployment (druid-internal docs/plan-druid-saas.md, lots 2 d and 3). Bundled to
+// Runner of the jobs of a multi-tenant deployment (docs/domaines/saas.md). Bundled to
 // scripts/.build/saas_runner.cjs (`npm run build:saas`), run next to the database (VPS, systemd) from a checkout of
 // Druid where `npm run build:server` was run (the scripts need server-api.cjs):
 //

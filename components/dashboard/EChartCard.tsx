@@ -87,8 +87,8 @@ interface ShareScope {
 export const ShareScopeContext = React.createContext<ShareScope | null>(null);
 
 /**
- * State of the visible charts that a tab hands to « Ajouter à un rapport » (docs/plan-mes-rapports.md,
- * lot 4): chart parameters (charter threshold, level of the disciplinary charts…) and publication
+ * State of the visible charts that a tab hands to « Ajouter à un rapport » (docs/domaines/rapports.md): chart
+ * parameters (charter threshold, level of the disciplinary charts…) and publication
  * filters the tab applies. Charts outside such a provider are added with their defaults.
  */
 export interface ChartState {

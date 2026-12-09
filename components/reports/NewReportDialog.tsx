@@ -1,4 +1,4 @@
-// Report creation in two clicks (docs/plan-mes-rapports.md § 4.2 and § 5): pick a template, check
+// Report creation in two clicks (docs/domaines/rapports.md): pick a template, check
 // the pre-filled parameters (structure, period, scope, sometimes a country), create — the editor
 // opens on a complete report, every block of which stays editable. Also opened from the
 // dashboard (« Rapport PDF » button), pre-filled with the dashboard view.

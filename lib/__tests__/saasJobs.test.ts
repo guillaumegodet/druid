@@ -1,4 +1,4 @@
-// Pure rules of the jobs of a tenant (druid-internal docs/plan-druid-saas.md, lot 3): parameters and keys, legacy
+// Pure rules of the jobs of a tenant (docs/domaines/saas.md): parameters and keys, legacy
 // progress, the estimate of a people run, the ETL configuration, the secrets, the S3 signature, the night window.
 import { describe, expect, it } from 'vitest';
 import { StructureLevel, StructureStatus, type Structure } from '../../types';

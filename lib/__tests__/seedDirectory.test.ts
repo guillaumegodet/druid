@@ -1,4 +1,4 @@
-// Grist → PostgreSQL import, transformation (druid-internal docs/plan-migration-postgresql.md, lot 5): fictitious
+// Grist → PostgreSQL import, transformation (docs/decisions/0001-postgresql-seul-stockage.md): fictitious
 // directory exercising each case of the lot 0 mapping and of the migration report.
 import { describe, expect, it } from 'vitest';
 import { ISSUE_EXPLANATIONS, keptRow, personKey, personUuid, reportMarkdown, transformDirectory } from '../seed/directory';

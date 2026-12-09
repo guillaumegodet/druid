@@ -1,4 +1,4 @@
-// Pure rules of the onboarding (druid-internal docs/plan-druid-saas.md, lot 2): the open registries as the portal
+// Pure rules of the onboarding (docs/domaines/saas.md): the open registries as the portal
 // reads them, slugs, the payload. Records below follow the shapes of the ROR v2 API and of the ministry datasets,
 // with fictitious values.
 import { describe, expect, it } from 'vitest';

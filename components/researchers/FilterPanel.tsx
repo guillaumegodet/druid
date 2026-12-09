@@ -39,7 +39,7 @@ interface FilterPanelProps {
   onContractTypeChange: (vals: string[]) => void;
   filterPoles: string[];
   onPoleChange: (vals: string[]) => void;
-  /** « Career path » filter (docs/archive/plan-parcours-affiliations.md, lot 4); counts null = hidden. */
+  /** « Career path » filter (docs/domaines/binomes-reseau.md); counts null = hidden. */
   filterParcours?: string[];
   onParcoursChange?: (vals: string[]) => void;
   parcoursCount?: Record<string, number> | null;
@@ -59,7 +59,7 @@ interface FilterPanelProps {
   poles: string[];
   selectedCount: number;
   onOpenGroupModal: () => void;
-  /** Assisted merge (docs/archive/plan-fusion-doublons.md, lot 2): exactly two Grist records
+  /** Assisted merge (docs/domaines/taches-doublons.md): exactly two Grist records
    * selected — null if the selection does not lend itself to it (button disabled). */
   mergeRowIds: [number, number] | null;
   onMergeResearchers?: (rowIds: [number, number]) => void;

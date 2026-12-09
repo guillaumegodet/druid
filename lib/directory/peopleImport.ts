@@ -1,4 +1,4 @@
-// Import of researchers from a spreadsheet (druid-internal docs/plan-druid-saas.md, lot 5 a): the list an
+// Import of researchers from a spreadsheet (docs/domaines/saas.md): the list an
 // establishment keeps (CSV or XLSX, one row = one person in one lab), matched with the directory, reviewed, then
 // written. The matching and typing rules are those of the lab website import (siteImport.ts), extended to a file that
 // spans several labs:
@@ -434,7 +434,7 @@ const newPersonOf = (c: PeopleImportCreation, source: string, validation: Return
 /** A researcher with new memberships and the kept field values written. */
 /**
  * Command context of a write that also reports the grade of the file (source `lab_file` of the fields merged by source,
- * druid-internal `docs/plan-maj-chercheurs.md`; the nature of the file — HR, lab, partner directory — is decision D3).
+ * docs/decisions/0010-provenance-par-champ.md; the nature of the file — HR, lab, partner directory — is decision D3).
  */
 const PEOPLE_IMPORT_SOURCE = 'lab_file';
 const fileObservation = (ctx: any, values: { corps_grade?: string; employment_type?: string; employer_id?: string }, importBatchId: string | null = null) => {

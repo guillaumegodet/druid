@@ -1,4 +1,4 @@
-// Topics file of the Topic-to-Researcher Match batch (druid-internal docs/plan-funding-calls.md, lot 3): the calls of
+// Topics file of the Topic-to-Researcher Match batch (docs/domaines/appels-financement.md): the calls of
 // a programme, as collected from their source (lib/calls/collect.ts), written in the topic format of crisalid-agents
 // (common/horizon/models.py, `Topic.to_document`) so that `topic_researcher_match.py --topics-file` runs on any
 // programme, not only on the Horizon Europe work programmes indexed in OpenSearch. Pure: shared by the export script

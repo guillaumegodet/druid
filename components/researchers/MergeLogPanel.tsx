@@ -17,7 +17,7 @@ interface MergeLogPanelProps {
 /**
  * Merge log (Grist `Fusions_log` table) with a « Restaurer » action:
  * recreates the absorbed row from its snapshot and restores the fields written on the
- * kept row (docs/archive/plan-fusion-doublons.md, lot 2). Collapsed unless `defaultOpen`.
+ * kept row (docs/domaines/taches-doublons.md). Collapsed unless `defaultOpen`.
  */
 export const MergeLogPanel: React.FC<MergeLogPanelProps> = ({ onRestored, refreshKey = 0, defaultOpen = false }) => {
   const { t } = useLingui();

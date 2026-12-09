@@ -1,5 +1,5 @@
-// Aggregations of the « Pays » sub-tab of the Collaborations tab (docs/archive/plan-collaboration-pays.md,
-// lot 1): everything about ONE partner country — its institutions only (never the other countries'),
+// Aggregations of the « Pays » sub-tab of the Collaborations tab (docs/domaines/tableau-de-bord.md): everything about
+// ONE partner country — its institutions only (never the other countries'),
 // the internal labs and researchers involved, themes and specialization, funders, impact, map
 // framing. The other countries appear only twice: the rank of the country among the partners and
 // the third countries of the multilateral co-publications.

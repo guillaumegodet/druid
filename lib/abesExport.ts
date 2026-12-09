@@ -1,7 +1,7 @@
 /**
  * @file abesExport.ts
  * @description "IdRef enrichment" export for the ABES
- * (docs/plan-export-abes-idref.md, lot 2). **Pure** module: no network or DOM access,
+ * (help/src/content/docs/guides/identifiants/export-abes.mdx). **Pure** module: no network or DOM access,
  * so that it is testable offline and portable to the Druid demo.
  *
  * Inputs: Druid records (status already resolved), structures and institutions (with their
@@ -447,9 +447,9 @@ export const computeAbesDiff = (
   return diff;
 };
 
-/** Preset « ABES — Nantes U validés » (docs/plan-export-abes-idref.md §6). */
+/** Preset « ABES — Nantes U validés » (help/src/content/docs/guides/identifiants/export-abes.mdx). */
 /**
- * Task types (« À traiter › Tâches », docs/archive/plan-chantiers-taches.md, lot 6) that an exported row
+ * Task types (« À traiter › Tâches », docs/domaines/taches-doublons.md) that an exported row
  * covers: once the row is marked as sent, the open `lot_abes` tasks of these types for the same
  * person are closed (scripts/lib/tasks_schema.cjs abesSentPatches).
  */

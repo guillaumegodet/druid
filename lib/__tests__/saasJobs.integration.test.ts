@@ -1,4 +1,4 @@
-// Jobs of a tenant end to end (druid-internal docs/plan-druid-saas.md, lot 3): the alignment routes of the Functions
+// Jobs of a tenant end to end (docs/domaines/saas.md): the alignment routes of the Functions
 // queue jobs (409 when live, roles), the runner runs a people alignment as a child process (faked by a Node one-liner)
 // and stores its cache, served at /<name>.json to the members; « Stop » ends a running child; the ETL build writes the
 // druid-biblio configuration, runs the (fake) ETL per lab and uploads the dashboards to the asset store, served from

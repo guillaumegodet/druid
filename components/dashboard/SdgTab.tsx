@@ -1,4 +1,4 @@
-// « Sustainable Development Goals » tab (druid-internal docs/plan-odd-sdg.md, lot 1): the 17 United Nations
+// « Sustainable Development Goals » tab (docs/domaines/tableau-de-bord.md): the 17 United Nations
 // goals OpenAlex tags on the publications — key figures, breakdown, yearly evolution, goals per lab
 // or team, impact per goal. A publication counts in each of its goals (decision D2); the
 // « excluding SDG 3 » toggle (D5) lets the other goals be read where health dominates.

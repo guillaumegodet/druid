@@ -1,4 +1,4 @@
-// Import of a spreadsheet of researchers on the PostgreSQL store (druid-internal docs/plan-druid-saas.md, lot 5 a):
+// Import of a spreadsheet of researchers on the PostgreSQL store (docs/domaines/saas.md):
 // a person without uid_dyna (an establishment without LDAP) listed in two labs is ONE record with two memberships,
 // read back grouped; a later file adds a lab to a person created with one; teams and complements are written. Needs DATABASE_URL
 // (druid_owner: the fixture load empties tables); rolled back: nothing is left in the database.

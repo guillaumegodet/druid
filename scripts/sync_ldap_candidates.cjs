@@ -92,7 +92,7 @@ function buildLdapIndex() {
 }
 
 async function fetchAnnuaire() {
-  // Storage client of the jobs (druid-internal docs/plan-migration-postgresql.md, lot 3).
+  // Storage client of the jobs (docs/decisions/0001-postgresql-seul-stockage.md).
   const records = await storage.grist().records('Annuaire');
   return (records || []).map((rec) => ({ gristRowId: rec.id, f: rec.fields || {} }));
 }

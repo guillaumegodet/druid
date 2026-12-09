@@ -2,7 +2,7 @@
 // (server.cjs loaded as a module: it does not listen.)
 // Harness: the pure functions generating the cdb exports (people.csv, structures.csv),
 // extracted from the Express handlers /api/sync-sovisuplus and /api/sync-structures-csv (lot 2,
-// docs/plan-architecture-multi-instances.md). No test existed on these exports until now
+// docs/decisions/0013-configuration-par-instance-json.md). No test existed on these exports until now
 // (see docs/druid-audit-qualite-crisalid in the project memory: « 0 test/lint/CI »).
 const { buildPeopleCsv, buildStructuresCsv, gristCell, countCsvRecords } = require(require('path').join(__dirname, '../../server.cjs'));
 
@@ -51,7 +51,7 @@ const baseResearcher = (over = {}) => ({
   check('people.csv: duplicated uid → 1 row, dedup=1', { count, dedup }, { count: 1, dedup: 1 });
 }
 {
-  // Secondary HAL identifiers are never exported: idhali = the primary one only (docs/plan-alignement-idhal-i.md, D3).
+  // Secondary HAL identifiers are never exported: idhali = the primary one only (docs/domaines/alignements.md).
   const { csv } = buildPeopleCsv([baseResearcher({ identifiers: { halIdNum: '100001', halIdNumSecondary: '200003|300002' } })], STRUCTURES);
   const row = csv.trim().split('\n')[1];
   check('people.csv: idhali = primary IdHAL_i', row.split(',')[CSV_INDEX('idhali')], '100001');

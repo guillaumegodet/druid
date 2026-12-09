@@ -1,7 +1,7 @@
 // Run: docker run --rm -v "$PWD":/app -w /app node:20-slim node scripts/tests/idref-qualinka.cjs
 // Harness for the pure functions of sync_idref_qualinka.cjs (no network, no Grist) —
-// untested until now (see docs/archive/lot0-inventaire-derive-2026-09-18.md, docs/archive/plan-fusion-centrale-2026-09.md
-// § 3 sub-lot 3: the script was reworked to reuse scripts/lib/align_common.cjs instead of
+// untested until now (since the merge of the Centrale fork on 2026-09-18,
+// the script was reworked to reuse scripts/lib/align_common.cjs instead of
 // duplicating its HTTP/Grist/cache foundation).
 const { computeAlignDiff, buildIdrefReviewColumns, tokens, dice, coverage } = require('../sync_idref_qualinka.cjs');
 

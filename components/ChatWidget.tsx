@@ -11,9 +11,9 @@ import { hasCapability } from '../lib/auth';
  * - « Données CRISalid » (HAS_PIPELINES_CHAT): the generic agent of the CRISalid agents chat API (≥ 1.7,
  *   under the identity of the signed-in user), through the streaming relay /api/chat of server.cjs;
  * - « Aide Druid » (HAS_HELP_CHAT): answers from the help centre pages through ILAAS,
- *   /api/help-chat (docs/archive/plan-documentation-utilisateur.md, lot 8);
+ *   /api/help-chat (help/README.md);
  * - « Mon projet » (HAS_CALLS_CHAT): the open calls for proposals that fit a project described by the user,
- *   /api/calls/project-chat (docs/plan-funding-calls.md, lot 7); opened with a project by openChat() from the tab.
+ *   /api/calls/project-chat (docs/domaines/appels-financement.md); opened with a project by openChat() from the tab.
  * All stream OpenAI-format SSE. Each mode keeps its own conversation in sessionStorage:
  * kept across navigation and reloads, forgotten when the tab is closed.
  */

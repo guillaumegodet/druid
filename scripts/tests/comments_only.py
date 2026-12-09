@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Translation campaign helper (docs/archive/plan-traduction-commentaires.md): when a file in the
+# Translation campaign helper (docs/decisions/0006-langue-source-anglaise.md): when a file in the
 # working tree mixes translated comments with unrelated code changes made by someone else,
 # build a copy that keeps the HEAD code and takes only the comment changes, so the comment
 # translation can be committed alone (stage it with git hash-object + update-index).

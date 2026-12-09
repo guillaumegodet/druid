@@ -8,8 +8,8 @@ import { resolveReport } from '../../components/dashboard/report/resolveReport';
 import { datasetPublishers, DEFAULT_PERIOD, templateById } from '../../components/dashboard/report/templates';
 import type { DashboardDataset, DashboardPublication } from '../../components/dashboard/types';
 
-// « Analyse des financements » and « Analyse des revues » templates (docs/plan-mes-rapports.md,
-// lot 10). Fictitious corpus: 2 ANR-funded, 1 European-funded, 3 unfunded publications.
+// « Analyse des financements » and « Analyse des revues » templates (docs/domaines/rapports.md). Fictitious corpus: 2
+// ANR-funded, 1 European-funded, 3 unfunded publications.
 const { createReportAi } = createRequire(import.meta.url)('../../scripts/lib/reports_ai.cjs');
 
 const pub = (over: Partial<DashboardPublication>): DashboardPublication => ({

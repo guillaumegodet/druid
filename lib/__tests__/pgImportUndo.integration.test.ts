@@ -1,4 +1,4 @@
-// « Cancel an import » (case 19 of druid-internal `docs/plan-maj-chercheurs.md`, lot 3): a file or site import opens a
+// « Cancel an import » (docs/decisions/0010-provenance-par-champ.md): a file or site import opens a
 // batch, the values it observes carry its id, and cancelling the import removes them and recomputes the records. Needs
 // DATABASE_URL_APP (role druid_app): run by `npm run test:db`; skipped otherwise. Rolled back at the end.
 import { afterAll, describe, expect, it, vi } from 'vitest';

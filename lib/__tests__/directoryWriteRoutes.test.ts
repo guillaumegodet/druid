@@ -1,4 +1,4 @@
-// Write routes of the directory domain API (druid-internal docs/plan-migration-postgresql.md, lots 2 a-d): bodies
+// Write routes of the directory domain API (docs/decisions/0001-postgresql-seul-stockage.md): bodies
 // checked before the command, read-only instance, command status passed through, audit header, LDAP routes kept to
 // the institution right. The commands themselves (PostgreSQL) are covered by pgCommands.integration and
 // pgLdapAlign.integration. Fictitious data.

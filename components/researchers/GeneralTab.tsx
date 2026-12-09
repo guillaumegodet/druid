@@ -15,7 +15,7 @@ import { halIdNumSearchUrl, promoteHalIdNum, secondaryHalIdNums } from '../../li
 import { Trans, useLingui } from '@lingui/react/macro';
 
 /**
- * Source of a field merged by source (druid-internal `docs/plan-maj-chercheurs.md`): where the shown value comes from,
+ * Source of a field merged by source (docs/decisions/0010-provenance-par-champ.md): where the shown value comes from,
  * and the sources that changed since a manual correction (« Source conflicts » in « To do »). No lock: typing a value
  * makes it a manual correction that wins over the sources. A click opens the sources of the field (read on demand)
  * and, for a correction on a writable record, « Back to the sources ».
@@ -201,7 +201,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
     onUpdateField('halIdNum', next.primary, 'identifiers');
     onUpdateField('halIdNumSecondary', next.secondaries, 'identifiers');
   };
-  // Identifiers chosen in SoVisu+ (lot 6 of druid-internal docs/plan-retour-identifiants-sovisuplus.md), PostgreSQL only.
+  // Identifiers chosen in SoVisu+ (docs/domaines/graphe-crisalid.md), PostgreSQL only.
   const svpMarks = useSovisuplusMarks(researcher.fieldProvenance ? researcher.gristRowId : undefined);
   return (
     // `contents`: the cards become items of the 2-column grid defined

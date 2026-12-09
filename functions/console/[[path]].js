@@ -1,4 +1,4 @@
-// DirlaData console (druid-internal docs/plan-druid-saas.md, lot 6 c): /console on SAAS_ADMIN_HOST of a control-plane
+// DirlaData console (docs/domaines/saas.md): /console on SAAS_ADMIN_HOST of a control-plane
 // deployment, for the addresses of SAAS_SUPERADMIN_EMAILS only. Its sessions are of their own kind (`console`, 12 h):
 // a portal or tenant session never opens it. Every change is journaled (console_event).
 //

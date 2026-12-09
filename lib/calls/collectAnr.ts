@@ -1,4 +1,4 @@
-// Collection of the calls of the ANR into the store (druid-internal docs/plan-funding-calls.md, lot 4), the
+// Collection of the calls of the ANR into the store (docs/domaines/appels-financement.md), the
 // counterpart of lib/calls/collect.ts for the website of the agency (lib/calls/anr.ts):
 // - specific calls and France 2030: the list of the calls open or announced gives a card per call; the page of each
 //   call is read (a few dozen, weekly) and written when its title, dates, state or text changed. A stored call no

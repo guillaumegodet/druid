@@ -1,4 +1,4 @@
-// « Ajouter à un rapport » (docs/plan-mes-rapports.md, lot 4): a chart of the dashboard, with
+// « Ajouter à un rapport » (docs/domaines/rapports.md): a chart of the dashboard, with
 // the context it is shown in (structure, years, scope, and the filters / parameters its tab
 // holds), becomes a block of a new or existing report.
 

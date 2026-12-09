@@ -325,8 +325,7 @@ const ThemeFraming: React.FC<{
 };
 
 /**
- * Phase 4 of the « sélecteur d'institutions » plan (see work/druid/
- * plan-action-collab-picker.md, 2026-09-03) : panneau complet — picker
+ * Full panel of the institution picker (docs/domaines/tableau-de-bord.md) — picker
  * (phase 2) + thematic/researcher overview (phase 1) + link to the list of
  * publications concerned (phase 3, via PubFilters.partnerKeys). Standalone and
  * reusable: mounted in InternationalTab.tsx and in the national sub-tab of
@@ -341,7 +340,7 @@ export const PartnerBilanSection: React.FC<{
   const { t } = useLingui();
   const catalog = useMemo(() => buildPartnerCatalog(dataset.publications), [dataset.publications]);
   // Consortia (EUniWell…) with members among the corpus partners
-  // — picker chips (lot 1, docs/archive/plan-collab-consortium.md). The institution's
+  // — picker chips (docs/domaines/tableau-de-bord.md). The institution's
   // ROR is only set for an institution export (benchmark).
   const predefinedGroups = useMemo(
     () => consortiumPartnerGroups(catalog, dataset.benchmark?.openalex.ror ?? null),

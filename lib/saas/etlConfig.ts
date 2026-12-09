@@ -1,7 +1,7 @@
 /**
  * @file etlConfig.ts
- * @description Configuration of the druid-biblio ETL for the labs of a tenant (druid-internal docs/plan-druid-saas.md,
- * lot 3 c): one `data/<lab slug>/config.yaml` per lab of the directory, written by the runner from the identifiers the
+ * @description Configuration of the druid-biblio ETL for the labs of a tenant (docs/domaines/saas.md): one `data/<lab
+ * slug>/config.yaml` per lab of the directory, written by the runner from the identifiers the
  * structure alignment confirmed (OpenAlex institution ids, HAL collection, RNSR → BSO dump), the years capped by the
  * plan. Pure: the structures come from the repository, the YAML is emitted here (flat documents only — no YAML lib).
  */

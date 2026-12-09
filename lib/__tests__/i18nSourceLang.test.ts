@@ -1,4 +1,4 @@
-// Guards the "UI source strings in English" convention (docs/i18n.md, docs/conventions.md):
+// Guards the "UI source strings in English" convention (docs/domaines/i18n.md, docs/contribuer/conventions.md):
 // every msgid of the source catalog locales/en/messages.po must read as English. Uses the
 // same heuristic as the comment checker (accents, French quotes, French function words).
 import { readFileSync } from 'node:fs';

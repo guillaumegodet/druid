@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Inventory of French identifiers declared in the TypeScript sources (docs/archive/plan-langue-source-en.md,
- * chantier B, lot B0). For every declared name (variables, functions, parameters, properties,
+ * Inventory of French identifiers declared in the TypeScript sources (docs/decisions/0006-langue-source-anglaise.md).
+ * For every declared name (variables, functions, parameters, properties,
  * interface members, types, enums, JSX props) whose camelCase/snake_case words contain a French
  * word, the report says where it is declared and whether the same name crosses the client
  * boundary — which makes it a *contract key* that must not be renamed on its own (decision D12):

@@ -1,4 +1,4 @@
-// « Mes rapports » (docs/plan-mes-rapports.md § 4.2): the reports of the user, those shared
+// « Mes rapports » (docs/domaines/rapports.md): the reports of the user, those shared
 // with them and those visible to the whole instance; creation, duplication, deletion; the
 // editor opens in place (URL ?page=REPORTS&id=<n>).
 

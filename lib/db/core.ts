@@ -1,4 +1,4 @@
-// PostgreSQL access of Druid without the driver import (druid-internal docs/plan-migration-postgresql.md, lot 4; D5:
+// PostgreSQL access of Druid without the driver import (docs/decisions/0001-postgresql-seul-stockage.md:
 // Kysely for the queries, plain SQL migrations run by dbmate in db/migrations). `createDbWith` takes node-postgres as
 // an argument: the server (lib/db/client.ts) passes the package, the Cloudflare Pages Functions pass the bundle of
 // functions/_generated/pg.js (scripts/functions_pg_bundle.cjs). The row types (schema.gen.ts) are generated from the
@@ -23,7 +23,7 @@ export interface DbOptions {
   /** A job: its process may end while idle connections remain (they no longer keep it alive). */
   allowExitOnIdle?: boolean;
   /**
-   * PostgreSQL schema holding the tables (multi-tenant deployment, druid-internal docs/plan-druid-saas.md, lot 1 b: one
+   * PostgreSQL schema holding the tables (multi-tenant deployment, docs/domaines/saas.md: one
    * schema per tenant). Every query names its tables `<schema>.<table>` (Kysely withSchema): no `search_path` to set,
    * which a pooled connection (Hyperdrive) would not keep anyway. Absent = the default search path (`public`).
    */

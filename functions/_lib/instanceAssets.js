@@ -1,4 +1,4 @@
-// Per-instance static files of a shared deployment (docs/plan-architecture-multi-instances.md, lot 6,
+// Per-instance static files of a shared deployment (docs/decisions/0013-configuration-par-instance-json.md,
 // light version of D5).
 //
 // On a deployment that serves one instance, its dashboards (dashboard-data/) and alignment caches
@@ -43,7 +43,7 @@ export const instanceAssetPath = (slug, pathname) => {
 const notFound = () => new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
 
 /**
- * Files of a tenant of the control plane (druid-internal docs/plan-druid-saas.md, lot 3): its alignment caches are rows
+ * Files of a tenant of the control plane (docs/domaines/saas.md): its alignment caches are rows
  * of its schema (lib/saas/alignCache.ts, written by the runner), its dashboards objects of the R2 bucket `SAAS_ASSETS`
  * under `<slug>/dashboard-data/…` (lib/saas/r2.ts). Members only: the caches hold names, the dashboards the corpus.
  */

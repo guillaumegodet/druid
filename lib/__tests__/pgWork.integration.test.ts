@@ -1,7 +1,8 @@
-// Scenario of the work tables (druid-internal docs/plan-migration-postgresql.md, lot 6 e): the services of the
+// Scenario of the work tables (docs/decisions/0001-postgresql-seul-stockage.md): the services of the
 // « À traiter » routes (scripts/lib/work_services.cjs) and the reports store (scripts/lib/reports_store.cjs) run on their
 // PostgreSQL ports (lib/work/pg) over the imported fixture; each step's answer and the tasks, arbitrations, records,
-// peer lists and reports read back after it are snapshotted. Until lot 2 of docs/plan-retrait-grist.md the same steps
+// peer lists and reports read back after it are snapshotted. Until docs/decisions/0001-postgresql-seul-stockage.md
+// the same steps
 // ran on Grist ports (in-memory Grist): the snapshots hold the answers both gave. Needs DATABASE_URL (druid_owner: the
 // import empties tables); run by the « database » CI job and `npm run test:db`. Rolled back: nothing is left.
 import { createRequire } from 'node:module';

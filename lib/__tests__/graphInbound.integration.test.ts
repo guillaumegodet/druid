@@ -1,5 +1,5 @@
-// Identifier actions coming back from SoVisu+ (lib/graph/inboundPg.ts, lot 3 of druid-internal
-// docs/plan-retour-identifiants-sovisuplus.md), against a migrated database as the application role: effects on the
+// Identifier actions coming back from SoVisu+ (lib/graph/inboundPg.ts,
+// docs/domaines/graphe-crisalid.md), against a migrated database as the application role: effects on the
 // record, rejection, tasks, known state of the graph, journal and idempotence, dry-run then replay, failures. Needs
 // DATABASE_URL_APP: run by the « database » CI job and `npm run test:db`. Rolled back. Identifiers are fictitious.
 import { createRequire } from 'node:module';

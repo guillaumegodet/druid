@@ -1,4 +1,4 @@
-// API keys of the establishment on a database (druid-internal docs/plan-druid-saas.md, lot 6 a-2): « My institution »
+// API keys of the establishment on a database (docs/domaines/saas.md): « My institution »
 // tests then stores them encrypted, never shows them back, keeps a failed test out unless forced; the Functions of the
 // tenant then use its language model, the runner reads the same rows.
 import fs from 'node:fs';
