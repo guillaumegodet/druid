@@ -6,7 +6,7 @@
  * corresponding LDAP `mail`, and we propose to attach the official identity
  * (uid + civility / grade / birth date / eppn).
  *
- * READ-ONLY: writes NOTHING to Grist; only produces a cache
+ * READ-ONLY: writes NOTHING to the directory; only produces a cache
  * `ldap_candidates_cache.json` (copied into dist/ to be served statically),
  * re-read client-side by `GristService.computeLdapCandidatesDiff`. The actual
  * write goes through the review UI then `applyLdapCandidates`.

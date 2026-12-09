@@ -62,14 +62,14 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 | `EMBEDDING_API_URL` | bibliothèque, serveur |  | [oui](../exploitation/configuration.md) | `lib/calls/embeddings.ts:19`, `server.cjs:121` |
 | `ETL_API_URL` | serveur | `http://druid-etl-api:8600` | [oui](../exploitation/configuration.md) | `server.cjs:98` |
 | `GIT_SHA` | scripts |  |  | `scripts/build-info.cjs:42` |
-| `GRIST_API_BASE` | bibliothèque | `https://grist.numerique.gouv.fr/api` | [oui](../exploitation/configuration.md) | `lib/directory/pg/gristCopy.ts:147` |
-| `GRIST_COPY_API_KEY` | bibliothèque | *(vide)* | [oui](../exploitation/configuration.md) | `lib/directory/pg/gristCopy.ts:146` |
-| `GRIST_COPY_DOC_ID` | bibliothèque | *(vide)* | [oui](../exploitation/configuration.md) | `lib/directory/pg/gristCopy.ts:145` |
+| `GRIST_API_BASE` | bibliothèque | `https://grist.numerique.gouv.fr/api` | [oui](../exploitation/configuration.md) | `lib/gristCopy/plan.ts:150` |
+| `GRIST_COPY_API_KEY` | bibliothèque | *(vide)* | [oui](../exploitation/configuration.md) | `lib/gristCopy/plan.ts:149` |
+| `GRIST_COPY_DOC_ID` | bibliothèque | *(vide)* | [oui](../exploitation/configuration.md) | `lib/gristCopy/plan.ts:148` |
 | `HELP_DOCS_DIR` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:91` |
 | `HELP_SITE_URL` | serveur | `https://druid-aide.guillaumegodet.workers.dev` | [oui](../exploitation/configuration.md) | `server.cjs:93` |
 | `HIDE_STATUS_VALIDATION` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:112` |
-| `HTTPS_PROXY` | bibliothèque, scripts |  | [oui](../exploitation/configuration.md) | `lib/calls/callDocument.ts:68`, `scripts/lib/align_common.cjs:148` |
-| `HTTP_PROXY` | bibliothèque, scripts |  | [oui](../exploitation/configuration.md) | `lib/calls/callDocument.ts:68`, `scripts/lib/align_common.cjs:148` |
+| `HTTPS_PROXY` | bibliothèque, scripts |  | [oui](../exploitation/configuration.md) | `lib/calls/callDocument.ts:68`, `scripts/lib/align_common.cjs:149` |
+| `HTTP_PROXY` | bibliothèque, scripts |  | [oui](../exploitation/configuration.md) | `lib/calls/callDocument.ts:68`, `scripts/lib/align_common.cjs:149` |
 | `ILAAS_API_BASE` | Functions, bibliothèque, serveur | `https://llm.ilaas.fr/v1` | [oui](../exploitation/configuration.md) | `functions/api/collab-theme/select-topics.js:31`, `functions/api/newsletter/generate.js:115`, `functions/api/newsletter/post.js:90`, `functions/api/report-ai.js:27` (+2) |
 | `ILAAS_API_KEY` | Functions, bibliothèque, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `functions/api/collab-theme/select-topics.js:49`, `functions/api/newsletter/generate.js:134`, `functions/api/newsletter/post.js:121`, `functions/api/report-ai.js:23` (+2) |
 | `ILAAS_MODEL` | Functions, bibliothèque, serveur | `mistral-small-4-119b` | [oui](../exploitation/configuration.md) | `functions/api/collab-theme/select-topics.js:32`, `functions/api/newsletter/generate.js:116`, `functions/api/newsletter/post.js:91`, `functions/api/report-ai.js:29` (+2) |
@@ -93,7 +93,7 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 | `NEO4J_PASSWORD` | scripts | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/lib/affiliation_sources.cjs:59`, `scripts/sync_idref_qualinka.cjs:193`, `scripts/sync_openalex.cjs:105` |
 | `NEO4J_USER` | scripts | `neo4j` | [oui](../exploitation/configuration.md) | `scripts/lib/affiliation_sources.cjs:59`, `scripts/sync_idref_qualinka.cjs:194`, `scripts/sync_openalex.cjs:106` |
 | `NETWORK_SOURCE_SLUG` | serveur | `univ-nantes` |  | `server.cjs:964` |
-| `NO_PROXY` | bibliothèque, scripts | *(vide)* | [oui](../exploitation/configuration.md) | `lib/calls/callDocument.ts:71`, `scripts/lib/align_common.cjs:150`, `scripts/sync_openalex.cjs:76` |
+| `NO_PROXY` | bibliothèque, scripts | *(vide)* | [oui](../exploitation/configuration.md) | `lib/calls/callDocument.ts:71`, `scripts/lib/align_common.cjs:151`, `scripts/sync_openalex.cjs:76` |
 | `OPENALEX_ALIGN_USE_KEY` | scripts | *(vide)* |  | `scripts/sync_openalex.cjs:79` |
 | `OPENALEX_API_KEY` | Functions, scripts, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `functions/api/news/[slug].js:189`, `functions/api/newsletter/generate.js:199`, `functions/api/newsletter/post.js:157`, `scripts/align_structures.ts:40` (+6) |
 | `OPENALEX_EMAIL` | scripts |  |  | `scripts/align_structures.ts:40` |

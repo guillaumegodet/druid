@@ -1044,8 +1044,8 @@ async function main() {
       await common.gristCreateRecords(schema.EVENTS_TABLE, ids.map((id, i) => ({ tache: id, date: nowIso, auteur: AUTHOR, action: 'creation', detail: `Détectée par la règle ${creates[i].ruleName}` })));
     }
     if (patches.length) {
-      // Grist refuses a PATCH whose records carry different field sets (a verified task only
-      // stamps verifie_le, a resolved one also changes statut…): one request per field set.
+      // One write per field set (a verified task only stamps verifie_le, a resolved one also
+      // changes statut…), as the « tables » view expects (inherited from the Grist API).
       await common.gristPatchGrouped(schema.TASKS_TABLE, patches.map(({ id, fields }) => ({ id, fields })));
       const events = patches.filter((p) => p.event).map((p) => ({ tache: p.id, ...p.event }));
       if (events.length) await common.gristCreateRecords(schema.EVENTS_TABLE, events);

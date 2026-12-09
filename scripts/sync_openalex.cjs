@@ -27,7 +27,7 @@
  * search (default): records WITHOUT OpenAlex_ids (departures excluded). Pass 0 by ORCID → if the profile carries the right
  * name, DIRECT WRITE (deterministic, traced OpenAlex_*); IKG A-ids; search by name +
  * affiliation; strong/medium/weak scoring (§1 of the plan); every strong + medium candidate is pushed
- * to the Grist table `Alignement_OpenAlex` (Valider = ADDITION to the list, no conflict).
+ * to the review table `Alignement_OpenAlex` (Valider = ADDITION to the list, no conflict).
  * verify          : records WITH OpenAlex_ids. Each A-id: ok / merged (→ direct replacement) / gone
  * (→ direct removal, confirmed by a 2nd request); direct addition of the ORCID profile if missing;
  * diverging name reported; NEW FRAGMENTS (candidates missing from the list) → review.
@@ -538,7 +538,7 @@ async function verifyPerson(p, labs) {
   };
 }
 
-// ── Revue collaborative Grist (table Alignement_OpenAlex) ────────────────────
+// ── Review table (Alignement_OpenAlex) ───────────────────────────────────────
 /** Review table columns + button formulas. Valider = ADDITION to the list (non-empty target ≠ conflict). */
 function buildReviewColumns() {
   const validerFormula = [
@@ -831,9 +831,9 @@ async function main() {
         table: REVIEW_TABLE, columns: buildReviewColumns(), desired,
         keyOf: (rec) => `${rec.fields.uid_dyna || ''}::${extractAId(rec.fields.OpenAlex_candidat)}`,
       });
-      console.log(`[openalex] Grist review: +${push.created} created, ${push.refreshed} refreshed, ${push.skipped} already decided, ${push.purged} purged${push.tableCreated ? ' (table created)' : ''}.`);
+      console.log(`[openalex] review table: +${push.created} created, ${push.refreshed} refreshed, ${push.skipped} already decided, ${push.purged} purged${push.tableCreated ? ' (table created)' : ''}.`);
     } catch (e) {
-      console.error('[openalex] Grist push ERROR (local cache kept)', e);
+      console.error('[openalex] review table push ERROR (local cache kept)', e);
       push = { error: e.message };
     }
   }

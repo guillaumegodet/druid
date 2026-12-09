@@ -151,5 +151,5 @@ PostgreSQL, et le stockage Grist a été retiré du code. En restent :
   `Taches`…), que `lib/directory/pg/recordFields.ts` et `lib/directory/pg/tableClient.ts` traduisent ; des noms comme
   `gristRowId`, l'identifiant numérique d'une fiche ;
 - une **copie nocturne** de la base vers le document Grist, en lecture, pour les gestionnaires qui s'en servent
-  encore (`lib/directory/pg/gristCopy.ts`) ;
+  encore (`scripts/copy_pg_to_grist.ts` et `lib/gristCopy/`, que rien d'autre n'importe) ;
 - `lib/gristService.ts`, qui est le client de l'API de l'annuaire côté navigateur, sous son ancien nom.

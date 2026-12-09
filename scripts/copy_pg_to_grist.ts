@@ -1,17 +1,17 @@
 /**
  * Nightly copy of the PostgreSQL directory into the instance's Grist document (druid-internal
  * docs/plan-migration-postgresql.md, lot 8 e): Etablissements, Structures, Annuaire, row by row with the same ids, so
- * that the managers' work tables and their `Ref` columns keep pointing at the right rows (D4). Also the way back to
- * Grist after the switch (lot 7): the document then reads as the database.
+ * that the managers' work tables and their `Ref` columns keep pointing at the right rows (D4).
  *
- * DRY-RUN by default (plan and report only), `--apply` writes. Refused unless the instance runs on PostgreSQL
- * (DRUID_STORAGE=postgres): on Grist the source would be the document itself. A table whose copy would remove more
+ * DRY-RUN by default (plan and report only), `--apply` writes. A table whose copy would remove more
  * than 5 % of its rows (at least 50) is skipped unless `--force`: an empty or half-loaded database must never empty
  * the document. Formula columns are never written. The report (JSON + Markdown) names tables, row ids and columns,
  * never a value.
  *
  * The only part of Druid that still needs Grist (druid-internal docs/plan-retrait-grist.md, D1): its own variables,
- * GRIST_COPY_DOC_ID and GRIST_COPY_API_KEY (D3).
+ * GRIST_COPY_DOC_ID and GRIST_COPY_API_KEY (D3), its own code in lib/gristCopy/ (plan + client), which nothing else
+ * imports (lib/__tests__/gristCopyIsolation.test.ts). Ending the copy = this script, that folder and the ofelia job
+ * druid-pg-to-grist.
  *
  * Usage (env DRUID_DATABASE_URL, GRIST_COPY_DOC_ID, GRIST_COPY_API_KEY[, GRIST_API_BASE]):
  *   node scripts/.build/copy_pg_to_grist.cjs [--apply] [--force] [--out=<directory>] [--tables=Annuaire,Structures]
@@ -19,9 +19,9 @@
 import { mkdirSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { checkStorageEnv, closeDatabases, databaseFromEnv } from '../lib/directory/jobStorage';
-import { createGristClient } from '../lib/gristCopy/client';
 import { createPgTableClient } from '../lib/directory/pg/tableClient';
-import { COPIED_TABLES, copyActions, copyTargetFromEnv, massRemoval, planTableCopy, type TableCopyPlan } from '../lib/directory/pg/gristCopy';
+import { createGristCopyClient } from '../lib/gristCopy/client';
+import { COPIED_TABLES, copyActions, copyTargetFromEnv, massRemoval, planTableCopy, type TableCopyPlan } from '../lib/gristCopy/plan';
 
 const args = process.argv.slice(2);
 const APPLY = args.includes('--apply');
@@ -30,19 +30,6 @@ const OUT = (args.find((a) => a.startsWith('--out=')) || '--out=scripts/.build/p
 const ONLY = (args.find((a) => a.startsWith('--tables=')) || '').slice(9).split(',').filter(Boolean);
 
 const TARGET = copyTargetFromEnv(process.env);
-
-/** POST /apply on the document (user actions: BulkAddRecord takes explicit row ids, the REST /records does not). */
-const applyActions = async (actions: unknown[][]) => {
-  const url = `${TARGET.apiBase}/docs/${encodeURIComponent(TARGET.docId)}/apply`;
-  for (const action of actions) {
-    const resp = await fetch(url, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${TARGET.apiKey}`, 'Content-Type': 'application/json', 'User-Agent': 'Druid-CRISalid-pg_to_grist/1.0' },
-      body: JSON.stringify([action]),
-    });
-    if (!resp.ok) throw new Error(`Grist HTTP ${resp.status} on ${String(action[0])} ${String(action[1])}: ${(await resp.text()).slice(0, 300)}`);
-  }
-};
 
 const summaryOf = (p: TableCopyPlan, skipped: boolean) => ({
   table: p.table, source: p.sourceRows, document: p.targetRows, adds: p.adds.length, updates: p.updates.length,
@@ -55,7 +42,7 @@ async function main() {
   const db = databaseFromEnv(process.env);
   const source = createPgTableClient({ db, actor: 'job:pg_to_grist' });
   if (!TARGET.docId || !TARGET.apiKey) throw new Error('GRIST_COPY_DOC_ID / GRIST_COPY_API_KEY not configured');
-  const grist = createGristClient({ ...TARGET, userAgent: 'Druid-CRISalid-pg_to_grist/1.0' });
+  const grist = createGristCopyClient({ ...TARGET, userAgent: 'Druid-CRISalid-pg_to_grist/1.0' });
   const tables = COPIED_TABLES.filter((t) => !ONLY.length || ONLY.includes(t));
   const report: Record<string, unknown>[] = [];
   let refused = 0;
@@ -69,7 +56,7 @@ async function main() {
       + (skip ? ` SKIPPED (would remove ${plan.removes.length} rows: --force to allow)` : ''));
     if (plan.missingColumns.length) console.log(`[pg_to_grist] ${table}: not in the document: ${plan.missingColumns.join(', ')}`);
     if (APPLY && !skip) {
-      await applyActions(copyActions(plan));
+      await grist.apply(copyActions(plan));
       console.log(`[pg_to_grist] ${table}: written`);
     }
   }

@@ -75,7 +75,7 @@ const USE_NEO4J = hasFlag('neo4j');         // context = publication titles (Neo
 const USE_LABOS = hasFlag('labos');         // context = lab description (Grist Structures)
 const LABOS_FILE = getArg('labosfile', ''); // JSON override {CODE_LABO: "description"} (demo/complement)
 // --push-grist=false: computes the diff without writing to Alignement_IdRef (debug/dry-run).
-// Defaults to true: the run pushes its suggestions directly into Grist (batch mode
+// Defaults to true: the run pushes its suggestions directly into the review table (batch mode
 // only), so as not to depend on an open Druid session to transfer them there.
 // Push into Alignement_IdRef disabled by default (--push-grist=true to force): validation
 // is done in Druid, the table now only serves as a blacklist — decision of 2026-09-21.

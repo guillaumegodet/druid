@@ -105,7 +105,7 @@ function decisionValue(fields, decision, colType, refIds) {
 }
 
 /**
- * Turns decisions into Grist writes.
+ * Turns decisions into directory writes (« tables » view).
  * @param rows        open arbitration rows ({ id, fields }) targeted by the decisions
  * @param decisions   [{ id, choice: 'import'|'current'|'other', value? }]
  * @param ctx         { colTypes: Map, refIds: Map (per Ref column id), annuaire: Map rowId → fields,

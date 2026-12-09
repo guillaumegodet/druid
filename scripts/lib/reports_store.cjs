@@ -3,15 +3,14 @@
 //
 // One module for both runtimes: server.cjs (Nantes, Express) requires it, and the Cloudflare
 // Pages Function functions/api/reports/[[path]].js imports it (esbuild bundles CommonJS). It holds
-// no runtime-specific code: the caller passes the user, the request and a Grist client built on
-// the global `fetch`.
+// no runtime-specific code: the caller passes the user, the request and the storage client of the
+// directory API (storageClient below).
 //
-// Data: three tables of the instance's Grist doc, created on first use —
+// Data: three tables of the instance's database (« tables » view), created on first use —
 //   Rapports             one row per report; `definition` = JSON of the report (context + blocks)
 //   Rapports_partages    one row per (report, grantee) with a role viewer | editor
 //   Rapports_generations one row per PDF generation (resolved definition, counts, AI texts)
-// These tables never go through the generic Grist proxy (its Cloudflare version cannot filter
-// rows per user, see plan § 3.2): only this API reads and writes them.
+// Only this API reads and writes them (rows filtered per user, see plan § 3.2).
 //
 // Validation: the server checks bounds and the outer shape of a definition (size, name, slug,
 // block count); the full schema (components/dashboard/report/definition.ts, zod) is applied by
@@ -120,10 +119,10 @@ function definitionProblem(def) {
   return null;
 }
 
-// ── Grist client ─────────────────────────────────────────────────────────────
+// ── Storage client ───────────────────────────────────────────────────────────
 
 /**
- * Grist access of the store over the storage client of the directory API (TableClient of lib/directory/ports.ts:
+ * Table access of the store over the storage client of the directory API (TableClient of lib/directory/ports.ts:
  * server.cjs and functions/_lib/storage.js, druid-internal docs/plan-migration-postgresql.md, lot 3). `key` identifies
  * the document (tables check cache).
  */
@@ -328,7 +327,7 @@ function createReportsStore(client, { now = () => new Date(), blobs = null } = {
       return this.get(user, id);
     },
 
-    /** Soft delete (the Cloudflare proxy has no DELETE; the history stays readable in Grist). */
+    /** Soft delete (the history of the generations stays readable). */
     async remove(user, id) {
       await ensureTables(client);
       const { role } = await load(user, id);

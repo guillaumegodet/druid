@@ -31,7 +31,7 @@
  *
  * Configuration of the instance (D2): --config=<file> or AFFILIATION_HISTORY_CONFIG = an instance.json
  * (key `affiliationHistory`, schema in scripts/instances/instanceConfig.cjs) or that object alone. The
- * Structures table of the Grist doc is always added to the local organizations.
+ * Structures table of the directory is always added to the local organizations.
  *
  * Options: --limit= --labo=ACRONYM --uid=<uid_dyna> --sources=graph,openalex,scopus,orcid (default all)
  *          --max-age-days=(6) incremental: skips entries computed since, complete and with unchanged ids

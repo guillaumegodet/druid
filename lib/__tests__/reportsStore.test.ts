@@ -302,24 +302,21 @@ describe('fsBlobs (Nantes PDF archive)', () => {
 });
 
 describe('storageClient (druid-internal docs/plan-migration-postgresql.md, lot 3)', () => {
-  it('reaches the Grist REST API of one document through the client of the directory API', async () => {
+  it('maps the store methods onto the TableClient of the directory API', async () => {
     const seen: string[] = [];
-    let auth = '';
-    const fetchImpl = async (url: string, init: RequestInit = {}) => {
-      seen.push(`${init.method || 'GET'} ${decodeURIComponent(url).replace('https://grist.example.org/api/docs/DOC', '')} ${init.body ?? ''}`.trim());
-      auth = (init.headers as Record<string, string>).Authorization;
-      const path = new URL(url).pathname;
-      const body = path.endsWith('/tables') ? { tables: [{ id: 'Rapports' }] }
-        : path.endsWith('/columns') ? { columns: [{ id: 'name', fields: {} }] }
-          : { records: [{ id: 3, fields: { name: 'x' } }] };
-      return new Response(JSON.stringify(body), { status: 200 });
+    const log = (name: string) => async (...args: unknown[]) => { seen.push(`${name} ${JSON.stringify(args)}`); };
+    const client = {
+      tableIds: async () => { seen.push('tableIds'); return ['Rapports']; },
+      addTables: log('addTables'),
+      records: async (...args: unknown[]) => { seen.push(`records ${JSON.stringify(args)}`); return [{ id: 3, fields: { name: 'x' } }]; },
+      addRecords: async (...args: unknown[]) => { seen.push(`addRecords ${JSON.stringify(args)}`); return [3]; },
+      columns: async (...args: unknown[]) => { seen.push(`columns ${JSON.stringify(args)}`); return [{ id: 'name', fields: {} }]; },
+      addColumns: log('addColumns'),
+      updateRecords: log('updateRecords'),
+      deleteRecords: log('deleteRecords'),
     };
-    const { createGristClient } = await import('../gristCopy/client');
-    const c = store.storageClient(
-      createGristClient({ apiBase: 'https://grist.example.org/api', docId: 'DOC', apiKey: 'k', fetch: fetchImpl as typeof fetch }),
-      'https://grist.example.org/api/DOC',
-    );
-    expect(c.key).toBe('https://grist.example.org/api/DOC');
+    const c = store.storageClient(client, 'pg:i_demo');
+    expect(c.key).toBe('pg:i_demo');
     expect(await c.tables()).toEqual([{ id: 'Rapports' }]);
     expect(await c.records('Rapports_partages', { grantee: ['bob'] })).toEqual([{ id: 3, fields: { name: 'x' } }]);
     expect(await c.add('Rapports', [{ name: 'x' }])).toEqual([3]);
@@ -328,18 +325,16 @@ describe('storageClient (druid-internal docs/plan-migration-postgresql.md, lot 3
     await c.createTables([{ id: 'T', columns: [] }]);
     await c.update('Rapports', [{ id: 3, fields: { name: 'z' } }]);
     await c.remove('Rapports_partages', [4]);
-    // The requests of the former reports_store.gristClient, one for one.
     expect(seen).toEqual([
-      'GET /tables',
-      'GET /tables/Rapports_partages/records?filter={"grantee":["bob"]}',
-      'POST /tables/Rapports/records {"records":[{"fields":{"name":"x"}}]}',
-      'GET /tables/Rapports/columns',
-      'POST /tables/Rapports/columns {"columns":[{"id":"y","fields":{"type":"Text"}}]}',
-      'POST /tables {"tables":[{"id":"T","columns":[]}]}',
-      'PATCH /tables/Rapports/records {"records":[{"id":3,"fields":{"name":"z"}}]}',
-      'POST /tables/Rapports_partages/data/delete [4]',
+      'tableIds',
+      'records ["Rapports_partages",{"grantee":["bob"]}]',
+      'addRecords ["Rapports",[{"fields":{"name":"x"}}]]',
+      'columns ["Rapports"]',
+      'addColumns ["Rapports",[{"id":"y","fields":{"type":"Text"}}]]',
+      'addTables [[{"id":"T","columns":[]}]]',
+      'updateRecords ["Rapports",[{"id":3,"fields":{"name":"z"}}]]',
+      'deleteRecords ["Rapports_partages",[4]]',
     ]);
-    expect(auth).toBe('Bearer k');
   });
 });
 
