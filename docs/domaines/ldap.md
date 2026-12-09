@@ -28,7 +28,7 @@ La fonction n'existe que sur une instance qui a la capacité `HAS_LDAP` et les v
 | `lib/hrId.ts` | n° agent (`supannEmpId`) |
 | `server.cjs` | lancement des scripts (`/api/sync-ldap-trigger`…), recherches directes (`/api/ldap/…`) |
 
-À l'écran : **Synchroniser › LDAP**, avec trois onglets — **Rechercher manquants**, **Vérifier les existants**,
+À l'écran : **Outils d'alignement › Alignement LDAP**, avec trois onglets — **Rechercher manquants**, **Vérifier les existants**,
 **Arrivées et départs** — et la revue des structures depuis **Structures**. Toutes ces actions demandent le droit
 établissement.
 

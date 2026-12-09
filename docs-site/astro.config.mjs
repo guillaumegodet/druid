@@ -46,7 +46,17 @@ export default defineConfig({
 			sidebar: [
 				{ label: 'Démarrer', items: ['demarrer'] },
 				{ label: 'Comprendre', items: ['architecture', 'modele-donnees', 'glossaire'] },
-				{ label: 'Domaines', items: ['domaines/annuaire', 'domaines/ldap', 'domaines/taches-doublons'] },
+				{
+					label: 'Domaines',
+					items: [
+						'domaines/annuaire',
+						'domaines/ldap',
+						'domaines/taches-doublons',
+						'domaines/alignements',
+						'domaines/graphe-crisalid',
+						'domaines/auth-droits',
+					],
+				},
 				{
 					label: 'Exploiter',
 					items: [
