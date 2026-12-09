@@ -80,7 +80,7 @@ export const etlLabsOf = (structures: Structure[], { historyYears, mailto, home 
       filter_to_effectifs: false,
       etpr: 0,
       team_aliases: {},
-      grist: { labo_acronyme: acronym },
+      directory: { labo_acronyme: acronym },
       ...(homeInstitution ? { home_institution: homeInstitution } : {}),
     };
     report.labs.push({ slug, acronym, config });

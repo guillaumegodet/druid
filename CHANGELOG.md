@@ -34,6 +34,9 @@ données à exécuter au déploiement).
   d'aide ne présentent plus Grist comme l'annuaire ; seule la copie nocturne en lecture seule y est mentionnée.
 
 ### Modifié
+- **Console ETL et runner SaaS** : l'acronyme de la structure dans l'annuaire est écrit dans la section `directory:`
+  du `config.yaml` de druid-biblio (ex-`grist:`, encore lue par druid-biblio pendant une version) ; l'import du site
+  d'un labo cite le skill renommé `sync-annuaire-site`.
 - Le chargeur des graines (démos, jeux de test) passe de `lib/migration/` à `lib/seed/`, sans changement de
   comportement.
 

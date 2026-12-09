@@ -1,6 +1,6 @@
 // Import of a lab website directory (docs/decisions/0001-postgresql-seul-stockage.md).
 //
-// The druid-biblio skill `sync-annuaire-grist` parses a lab's web directory and exports a `druid-site-import` v1 file
+// The druid-biblio skill `sync-annuaire-site` parses a lab's web directory and exports a `druid-site-import` v1 file
 // (sync_annuaire.py --export). Druid matches it with the lab's members, shows the plan for review and applies the
 // rows the user keeps. This module is the pure engine, ported from sync_annuaire.py (rules kept):
 //   - matching of a site person with the lab's memberships: uid, then email (case-insensitive), then last + first

@@ -32,7 +32,7 @@ interface FormState {
   sous_structures: SousStructure[];
   druid_tabs_hidden: string[];
   filter_to_effectifs: boolean;
-  grist_labo_acronyme: string;
+  directory_labo_acronyme: string;
   charte_modele: string;
 }
 
@@ -40,8 +40,11 @@ const EMPTY_FORM: FormState = {
   name: '', acronym: '', openalex_id: '', year_from: 2020, year_to: currentYear, etpr: 0,
   mailto: '', team_label: 'équipe', bso_markers: '', bso_url: '', hal_collection: '',
   hal_year_from: 0, crisalid_structure_uid: '', sous_structures: [], druid_tabs_hidden: [],
-  filter_to_effectifs: false, grist_labo_acronyme: '', charte_modele: '',
+  filter_to_effectifs: false, directory_labo_acronyme: '', charte_modele: '',
 };
+
+/** Acronym of the structure in the directory; `grist` is the former name, read for one version (D6). */
+const directoryLab = (c: StructureConfig): string => c.directory?.labo_acronyme || c.grist?.labo_acronyme || '';
 
 const fromConfig = (c: StructureConfig): FormState => ({
   name: c.name || '',
@@ -60,7 +63,7 @@ const fromConfig = (c: StructureConfig): FormState => ({
   sous_structures: (c.sous_structures || []).map((s) => ({ id: s.id || '', acronym: s.acronym || '', name: s.name || '' })),
   druid_tabs_hidden: c.druid_tabs_hidden || [],
   filter_to_effectifs: Boolean(c.filter_to_effectifs),
-  grist_labo_acronyme: c.grist?.labo_acronyme || '',
+  directory_labo_acronyme: directoryLab(c),
   charte_modele: c.charte?.modele || '',
 });
 
@@ -81,7 +84,7 @@ const toPayload = (f: FormState): StructureConfigPayload => ({
   sous_structures: f.sous_structures,
   druid_tabs_hidden: f.druid_tabs_hidden,
   filter_to_effectifs: f.filter_to_effectifs,
-  grist: { labo_acronyme: f.grist_labo_acronyme },
+  directory: { labo_acronyme: f.directory_labo_acronyme },
   charte: { modele: f.charte_modele },
 });
 
@@ -425,13 +428,13 @@ export const EtlConsolePage: React.FC<{
           </p>
         </section>
 
-        {/* Grist directory */}
+        {/* Directory */}
         <section className={cardCls}>
           <h4 className="section-label"><Trans>3. Directory</Trans></h4>
           <label className={labelCls}>
             <Trans>Acronym in the Directory (LABO field)</Trans>
-            <input className={inputCls} value={form.grist_labo_acronyme}
-              onChange={(e) => update('grist_labo_acronyme', e.target.value)} placeholder="LPPL" disabled={busy} />
+            <input className={inputCls} value={form.directory_labo_acronyme}
+              onChange={(e) => update('directory_labo_acronyme', e.target.value)} placeholder="LPPL" disabled={busy} />
           </label>
           <div>
             <h5 className="text-xs font-semibold text-muted dark:text-[#c3beb0] flex items-center gap-1.5 mb-1">
@@ -573,12 +576,12 @@ export const EtlConsolePage: React.FC<{
         </div>
       )}
 
-      {/* Maintenance: Grist staff */}
+      {/* Maintenance: staff */}
       {!isNew && selected && detail && (
         <div className="grid grid-cols-1 gap-4">
           <EffectifsPanel
             slug={selected}
-            laboAcronym={detail.config.grist?.labo_acronyme || ''}
+            laboAcronym={directoryLab(detail.config)}
             disabled={busy}
             onSynced={() => void loadDetail(selected)}
           />
