@@ -137,6 +137,7 @@ export const API_ERRORS = [
   msg`Unknown API route`,
   msg`Directory storage unavailable`,
   msg`Another record already holds this value`,
+  msg`Another write on the same records is in progress: try again in a moment`,
   msg`API v1 unavailable`,
   msg`Grist proxy removed: use /api/v1`,
   msg`Not available on the PostgreSQL storage yet`,

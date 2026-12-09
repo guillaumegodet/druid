@@ -70,6 +70,7 @@ import type { StructureAlignCommands } from '../structures/pg/alignCommands';
 import { STRUCTURE_ID_TYPES } from '../structures/identifiers';
 import { UNIFIED_ALIGN_SOURCES, UnifiedAlignSource } from './alignments';
 import { ApiError } from './errors';
+import { isRetryableTransactionError } from '../db/retryable.ts';
 import { applySiteImport, planSiteImport, SiteImportDocumentSchema, SiteImportSelectionSchema } from './siteImport';
 import { applyPeopleImport, PeopleImportInputSchema, PeopleImportSelectionSchema, planPeopleImport } from './peopleImport';
 
@@ -615,6 +616,12 @@ export const createDirectoryApi = (): Hono<Env> => {
     if ((err as { code?: string }).code === '23505') {
       console.warn('[api/v1]', c.req.method, c.req.path, (err as { detail?: string }).detail || err.message);
       return c.json({ error: 'Another record already holds this value' }, 409, headers);
+    }
+    // PostgreSQL: a deadlock or serialization failure still there after the attempts of transactionWithRetry (another
+    // write on the same people) — nothing was written, the user tries again; not a storage failure.
+    if (isRetryableTransactionError(err)) {
+      console.warn('[api/v1]', c.req.method, c.req.path, (err as Error).message);
+      return c.json({ error: 'Another write on the same records is in progress: try again in a moment' }, 409, headers);
     }
     console.error('[api/v1]', c.req.method, c.req.path, err);
     return c.json({ error: 'Directory storage unavailable' }, 502, headers);

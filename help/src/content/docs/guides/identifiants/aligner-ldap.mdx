@@ -32,8 +32,12 @@ fiches sans uid), **Vérifier les existants** (reporter les changements de l'ann
    **Aucun (ne pas rattacher)**.
 5. Cliquez sur **Rattacher la sélection**.
 
-Si l'uid est déjà porté par une autre fiche du même laboratoire, Druid le signale
-(**doublon de…**) et propose de **Fusionner** plutôt que de créer un doublon.
+Si l'uid est déjà porté par une autre fiche, Druid le signale (**doublon de…**), laisse la
+ligne décochée et ne la rattache pas, même si vous la cochez :
+
+- fiche du **même laboratoire** : cliquez sur **Fusionner** pour réunir les deux fiches ;
+- fiche d'un **autre laboratoire** : c'est la même personne, avec une appartenance de plus.
+  Ajoutez cette appartenance à la fiche existante, puis supprimez le doublon.
 
 En bas de l'onglet, la liste **uid LDAP sans fiche Annuaire** montre les personnes de
 l'annuaire qui n'ont aucune fiche dans Druid.
@@ -42,12 +46,12 @@ l'annuaire qui n'ont aucune fiche dans Druid.
 
 1. Ouvrez **Vérifier les existants**.
 2. Cliquez sur **Relancer la synchronisation LDAP** : Druid relit tout l'annuaire (plusieurs
-   minutes, en arrière-plan) puis le compare aux fiches.
+   minutes, en arrière-plan), enregistre ses valeurs dans les fiches (« Enregistrement des
+   valeurs LDAP dans les fiches… », moins d'une minute) puis le compare aux fiches.
+   **Appliquer** reste inactif pendant ce temps.
 3. Parcourez **À mettre à jour** : pour chaque fiche, les champs que l'annuaire a changés
    (statut, emploi, nom…).
-4. Les fiches **validées manuellement** que l'annuaire contredit sont marquées **Validé —
-   conflit** et **décochées** : vérifiez avant de les écraser.
-5. Cochez ou décochez les lignes, puis cliquez sur **Appliquer**.
+4. Cochez ou décochez les lignes, puis cliquez sur **Appliquer**.
 
 La liste **Orphelins** montre les fiches dont l'uid n'existe plus dans l'annuaire : départ
 probable, à vérifier sur la fiche (statut, fin d'emploi).

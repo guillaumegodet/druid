@@ -109,7 +109,7 @@ export const LdapAlignPage: React.FC<Props> = ({ mode, onModeChange, candDiff, c
             <PixelBtn onClick={onRerunLdap} disabled={running} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong"
               title={t`Re-reads LDAP (~93,000 accounts, in the background) then recomputes the comparison with the Directory`}>
               {running ? <RefreshCw className="w-4 h-4 animate-spin" /> : <RotateCw className="w-4 h-4" />}
-              {running ? t`Syncing… ${ldapProgress?.done ?? 0}/${ldapProgress?.total ?? '?'}` : t`Re-run the LDAP sync`}
+              {running ? (ldapProgress?.phase === 'fields' ? t`Storing the LDAP values in the records…` : t`Syncing… ${ldapProgress?.done ?? 0}/${ldapProgress?.total ?? '?'}`) : t`Re-run the LDAP sync`}
             </PixelBtn>
           )}
         </div>

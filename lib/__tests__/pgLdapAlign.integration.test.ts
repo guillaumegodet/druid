@@ -258,7 +258,18 @@ describe.skipIf(!url)('LdapCommands and AlignCommands contract: Grist = PostgreS
     // Rows of the dupont-a group in the diffs: one person in PostgreSQL (see above).
     const outsideGroup = (x: unknown) => JSON.parse(JSON.stringify(x ?? null), (_k, v) => (Array.isArray(v)
       ? v.filter((e) => !(e && typeof e === 'object' && (e.uid === 'dupont-a' || e.id === 'G-102' || e.gristRowId === 102)))
-      : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([k]) => !k.startsWith('dupont-a::'))) : v));
+      : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([k]) => k !== 'dupont-a' && !k.startsWith('dupont-a::'))) : v));
+    // uidTaken: keyed by uid::LABO in Grist, by uid alone in PostgreSQL, where a uid belongs to one person
+    // (computeLdapCandidatesDiffFrom, `person` guard): the Grist keys are compared in the PostgreSQL form.
+    const uidTakenByPerson = (x: unknown) => JSON.parse(JSON.stringify(x ?? null), (k, v) => {
+      if (k !== 'uidTaken' || !v || typeof v !== 'object') return v;
+      const byUid: Record<string, unknown> = {};
+      for (const [key, taken] of Object.entries(v)) {
+        const uid = key.split('::')[0].toLowerCase();
+        if (!(uid in byUid)) byUid[uid] = taken;
+      }
+      return byUid;
+    });
     const directory = transformDirectory(dir);
     const results: { step: string; grist: unknown; pg: unknown; differences: string[] }[] = [];
     await expect(db!.transaction().execute(async (trx) => {
@@ -276,7 +287,7 @@ describe.skipIf(!url)('LdapCommands and AlignCommands contract: Grist = PostgreS
       };
       for (const [name, step] of STEPS) {
         const run = (s: Store) => step(s).catch((e) => `${e.status ?? ''} ${e.message}`);
-        const [g, p] = [withoutMergedProposals(outsideGroup(await run(grist))), outsideGroup(await run(pg))];
+        const [g, p] = [outsideGroup(uidTakenByPerson(withoutMergedProposals(await run(grist)))), outsideGroup(await run(pg))];
         results.push({ step: name, grist: g, pg: p, differences: differences(await read(grist), await read(pg)) });
       }
       throw new Rollback();

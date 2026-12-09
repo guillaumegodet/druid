@@ -6,6 +6,7 @@
 import { Kysely, PostgresDialect, sql, Transaction } from 'kysely';
 import type pg from 'pg';
 import type { DB } from './schema.gen';
+import { isRetryableTransactionError } from './retryable.ts';
 
 export type { DB };
 export type Db = Kysely<DB>;
@@ -62,3 +63,36 @@ export const withActor = <T>(db: Db, actor: string, fn: (trx: Transaction<DB>) =
     await sql`SELECT set_config('druid.actor', ${actor}, true)`.execute(trx);
     return fn(trx);
   });
+
+export { isRetryableTransactionError };
+
+/** Attempts of `transactionWithRetry`: the first run and two more. */
+export const TRANSACTION_ATTEMPTS = 3;
+
+export interface RetryOptions {
+  attempts?: number;
+  /** Pause before the attempt after `attempt` (ms): short, with jitter so that the two sides do not collide again. */
+  wait?: (attempt: number) => number;
+  /** Called before each new attempt: `fn` resets there what it keeps outside the transaction (audit entries…). */
+  onRetry?: (err: unknown, attempt: number) => void;
+}
+
+/**
+ * Runs `fn` in a transaction and runs it again from the start when PostgreSQL aborts it on a deadlock or a
+ * serialization failure (`TRANSACTION_ATTEMPTS` in all). Two writes that lock the same people in a different order (an
+ * LDAP apply during the storage of the LDAP values after a sync, 2026-12-09) no longer end in an error: the aborted
+ * one waits and goes through once the other has committed. `fn` must leave no trace outside the transaction, or
+ * reset it in `onRetry`.
+ */
+export const transactionWithRetry = async <T>(db: Db, fn: (trx: Transaction<DB>) => Promise<T>,
+  { attempts = TRANSACTION_ATTEMPTS, wait = (attempt) => 100 * attempt + Math.floor(Math.random() * 200), onRetry }: RetryOptions = {}): Promise<T> => {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await db.transaction().execute(fn);
+    } catch (err) {
+      if (attempt >= attempts || !isRetryableTransactionError(err)) throw err;
+      onRetry?.(err, attempt);
+      await new Promise((resolve) => setTimeout(resolve, wait(attempt)));
+    }
+  }
+};

@@ -32,8 +32,12 @@ and departures** (spot the staff who arrived or left since a date).
    link)**.
 5. Click **Link selection**.
 
-If the uid is already held by another record of the same laboratory, Druid says so
-(**duplicate of…**) and offers to **Merge** rather than create a duplicate.
+If the uid is already held by another record, Druid says so (**duplicate of…**), leaves the
+row unticked and does not link it, even if you tick it:
+
+- record of the **same laboratory**: click **Merge** to bring the two records together;
+- record of **another laboratory**: it is the same person, with one more membership. Add this
+  membership to the existing record, then remove the duplicate.
 
 At the bottom of the tab, the **LDAP uid without Directory record** list shows the people in
 the directory who have no record in Druid.
@@ -42,12 +46,11 @@ the directory who have no record in Druid.
 
 1. Open **Check existing ones**.
 2. Click **Re-run the LDAP sync**: Druid rereads the whole directory (several minutes, in the
-   background) then compares it with the records.
+   background), stores its values in the records (“Storing the LDAP values in the records…”,
+   less than a minute) then compares it with the records. **Apply** stays disabled meanwhile.
 3. Go through **To update**: for each record, the fields the directory has changed (status,
    employment, name…).
-4. **Manually validated** records contradicted by the directory are marked **Validated —
-   conflict** and **unticked**: check before overwriting them.
-5. Tick or untick the rows, then click **Apply**.
+4. Tick or untick the rows, then click **Apply**.
 
 The **Orphans** list shows the records whose uid no longer exists in the directory: probable
 departure, to be checked on the record (status, employment end).

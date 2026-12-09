@@ -33,6 +33,7 @@ import { resolveGrade } from '../../emeritus';
 import { OPENALEX_AUTHOR_SOURCE, linkTeamLabels, loadPersonParts, readRecordFields, resolveStructures, writeHalIdNumSecondaries, writeRecordFields } from './recordFields';
 import { HAL_ID_NUM_SECONDARY_COLUMN, secondaryHalIdNums } from '../../halIds';
 import { insertStructure, writeStructure } from './structures';
+import { commandTransaction } from './transaction';
 import type { CommandContext, DirectoryCommands } from '../commands';
 import type { DirectoryRepository, DirectoryScope } from '../repository';
 
@@ -130,7 +131,7 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
       return fn(trx);
     };
     try {
-      if (!db.isTransaction) return await db.transaction().execute(run);
+      if (!db.isTransaction) return await commandTransaction(db, ctx, run);
       const trx = db as Transaction<DB>;
       const name = sql.raw(`druid_command_${++savepoints}`);
       await sql`SAVEPOINT ${name}`.execute(trx);

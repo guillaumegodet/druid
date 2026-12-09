@@ -94,10 +94,20 @@ export interface LdapCandidate {
   labo: string;
   matchedBy?: 'email' | 'name';
   ldap: LdapCandidateMatch;
-  /** The proposed uid is ALREADY carried by another row of the same LABO: attaching would create a
-   * duplicate → propose merging the two rows instead (duplicate merge plan, lot 4). */
-  duplicateOf?: { gristRowId: number; name: string };
+  /** The proposed uid is ALREADY carried by another row (of the same LABO, or of any lab with the `person` guard):
+   * attaching would create a duplicate → propose merging the two rows instead (duplicate merge plan, lot 4). */
+  duplicateOf?: { gristRowId: number; name: string; labo: string };
 }
+
+/**
+ * Which rows already carrying a uid make a candidate a duplicate. `lab` (Grist document): a row of the same lab — a row
+ * of another lab with the same uid is the same person's other membership, attaching adds it. `person` (PostgreSQL):
+ * any row — a uid belongs to one person, so a record without uid can only take it by being merged into its holder
+ * (the database refused the attachment with « Another record already holds this value », 2026-12-09).
+ */
+export type LdapUidGuard = 'lab' | 'person';
+const uidGuardKey = (guard: LdapUidGuard, uid: string, labo: unknown): string =>
+  guard === 'person' ? uid.toLowerCase() : `${uid}::${String(labo || '').trim()}`;
 
 /** Record without uid with several LDAP homonyms → manual arbitration required. */
 export interface LdapAmbiguous {
@@ -127,7 +137,7 @@ export interface LdapCandidatesDiff {
   alreadyLinked: number;
   /** LDAP uid → Annuaire row already carrying it, per LABO (`uid::LABO`) — to flag the
    * homonyms where a candidate would create a duplicate. */
-  uidTaken?: Record<string, { gristRowId: number; name: string }>;
+  uidTaken?: Record<string, { gristRowId: number; name: string; labo: string }>;
 }
 
 /** Grist write of the LDAP tools: one record's cells. */
@@ -342,22 +352,25 @@ export function markDepartedPatches(rows: { rowId: number; fields: Record<string
 }
 
 /** Candidates cache (ldap_candidates_cache.json) minus the records attached since, with the uid already carried in the
- * same lab flagged (formerly GristService.computeLdapCandidatesDiff). */
-export function computeLdapCandidatesDiffFrom(cache: any, records: GristRecord[]): LdapCandidatesDiff {
+ * same lab (or anywhere, `person` guard) flagged (formerly GristService.computeLdapCandidatesDiff). */
+export function computeLdapCandidatesDiffFrom(cache: any, records: GristRecord[], guard: LdapUidGuard = 'lab'): LdapCandidatesDiff {
   const proposals: LdapCandidate[] = Array.isArray(cache?.proposals) ? cache.proposals : [];
   const ambiguous: LdapAmbiguous[] = Array.isArray(cache?.ambiguous) ? cache.ambiguous : [];
   const linked = new Set<number>();
-  // uid::LABO → row already carrying this uid in this lab (duplicate prevention)
-  const uidTaken: Record<string, { gristRowId: number; name: string }> = {};
+  // uid::LABO (or uid, `person` guard) → row already carrying this uid (duplicate prevention)
+  const uidTaken: Record<string, { gristRowId: number; name: string; labo: string }> = {};
   for (const rec of records) {
     const uid = String(rec.fields['uid_dyna'] || '').trim();
     if (!uid) continue;
     linked.add(rec.id);
-    const key = `${uid}::${String(rec.fields['LABO'] || '').trim()}`;
-    if (!uidTaken[key]) uidTaken[key] = { gristRowId: rec.id, name: `${String(rec.fields['Nom'] || '').toUpperCase()} ${rec.fields['Prenom'] || ''}`.trim() };
+    const key = uidGuardKey(guard, uid, rec.fields['LABO']);
+    if (!uidTaken[key]) {
+      const name = `${String(rec.fields['Nom'] || '').toUpperCase()} ${rec.fields['Prenom'] || ''}`.trim();
+      uidTaken[key] = { gristRowId: rec.id, name, labo: String(rec.fields['LABO'] || '').trim() };
+    }
   }
   const freshP = proposals.filter((p) => !linked.has(p.gristRowId)).map((p) => {
-    const dup = uidTaken[`${p.ldap.uid}::${String(p.labo || '').trim()}`];
+    const dup = uidTaken[uidGuardKey(guard, p.ldap.uid, p.labo)];
     return dup && dup.gristRowId !== p.gristRowId ? { ...p, duplicateOf: dup } : p;
   });
   const freshA = ambiguous.filter((a) => !linked.has(a.gristRowId));
@@ -366,22 +379,23 @@ export function computeLdapCandidatesDiffFrom(cache: any, records: GristRecord[]
 }
 
 /** Cells written by « attach to LDAP » for resolved entries: uid_dyna, and Civilite / Corps_grade / birth date only when
- * empty; a uid already carried by another row of the same lab is skipped (formerly GristService.applyLdapCandidates). */
-export function ldapCandidatePatches(entries: LdapResolved[], records: GristRecord[], today: string, encodeDate: FuzzyDateEncoder): { patches: RecordPatch[]; skippedDuplicates: { gristRowId: number; uid: string; existingRowId: number }[] } {
+ * empty; a uid already carried by another row of the same lab (or of any lab, `person` guard) is skipped (formerly
+ * GristService.applyLdapCandidates). */
+export function ldapCandidatePatches(entries: LdapResolved[], records: GristRecord[], today: string, encodeDate: FuzzyDateEncoder, guard: LdapUidGuard = 'lab'): { patches: RecordPatch[]; skippedDuplicates: { gristRowId: number; uid: string; existingRowId: number }[] } {
   const byId: Record<number, any> = {};
   records.forEach((r: any) => { byId[r.id] = r.fields; });
 
-  // Duplicate guard (lot 4): a uid already carried by another row of the SAME lab is
+  // Duplicate guard (lot 4): a uid already carried by another row of the SAME lab (any lab, `person` guard) is
   // not reassigned — the right action is merging the two rows, not a 2nd attachment.
   const uidByLabo: Record<string, number> = {};
   for (const r of records) {
     const uid = String(r.fields['uid_dyna'] || '').trim();
-    if (uid) uidByLabo[`${uid}::${String(r.fields['LABO'] || '').trim()}`] ??= r.id;
+    if (uid) uidByLabo[uidGuardKey(guard, uid, r.fields['LABO'])] ??= r.id;
   }
   const skippedDuplicates: { gristRowId: number; uid: string; existingRowId: number }[] = [];
   entries = entries.filter((p) => {
     const labo = String(byId[p.gristRowId]?.['LABO'] || '').trim();
-    const existing = uidByLabo[`${p.ldap.uid}::${labo}`];
+    const existing = uidByLabo[uidGuardKey(guard, p.ldap.uid, labo)];
     if (existing && existing !== p.gristRowId) { skippedDuplicates.push({ gristRowId: p.gristRowId, uid: p.ldap.uid, existingRowId: existing }); return false; }
     return true;
   });

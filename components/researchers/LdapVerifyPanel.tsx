@@ -12,7 +12,8 @@ import { Trans, Plural, useLingui } from '@lingui/react/macro';
  * (applyLdapUpdates). Rows sharing a uid_dyna are qualified from an « affiliations to qualify » task (rule appartenance_a_qualifier).
  */
 
-export interface LdapRunProgress { running: boolean; total?: number; done?: number; error?: string }
+/** `phase: 'fields'`: the LDAP read is over, its values are being stored in the records (server.cjs): no apply yet. */
+export interface LdapRunProgress { running: boolean; total?: number; done?: number; error?: string; phase?: 'fields' }
 
 interface Props {
   diff: LdapDiff | null;
@@ -61,7 +62,7 @@ export const LdapVerifyPanel: React.FC<Props> = ({ diff, progress, applying = fa
     return (
       <div className="flex flex-col items-center justify-center py-24 text-muted-faint gap-3">
         <RefreshCw className="w-8 h-8 animate-spin" />
-        <p className="text-[13px] font-semibold text-muted dark:text-[#8f897c]">{running ? t`LDAP sync in progress… ${progress?.done ?? 0}/${progress?.total ?? '?'}` : t`Loading the LDAP comparison…`}</p>
+        <p className="text-[13px] font-semibold text-muted dark:text-[#8f897c]">{running ? (progress?.phase === 'fields' ? t`Storing the LDAP values in the records…` : t`LDAP sync in progress… ${progress?.done ?? 0}/${progress?.total ?? '?'}`) : t`Loading the LDAP comparison…`}</p>
       </div>
     );
   }

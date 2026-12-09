@@ -82,7 +82,7 @@ export const createPgLdapCommands = ({ db, repository, ldap, today }: PgLdapComm
       });
     },
 
-    candidatesDiff: async () => computeLdapCandidatesDiffFrom(await ldap.candidates(), await readRecords(db)),
+    candidatesDiff: async () => computeLdapCandidatesDiffFrom(await ldap.candidates(), await readRecords(db), 'person'),
 
     applyCandidates: async (entries, ctx) => {
       institutionOnly(ctx);
@@ -99,7 +99,7 @@ export const createPgLdapCommands = ({ db, repository, ldap, today }: PgLdapComm
           if (!match) { unknown++; continue; }
           resolved.push({ gristRowId: e.gristRowId, email: (proposal ?? ambiguous).email, ldap: match });
         }
-        const { patches, skippedDuplicates } = ldapCandidatePatches(resolved, await readRecords(trx), todayIso(), encodeDate);
+        const { patches, skippedDuplicates } = ldapCandidatePatches(resolved, await readRecords(trx), todayIso(), encodeDate, 'person');
         // Birth date and grade of the attached entry: what the LDAP says (source `ldap`), the ranks decide.
         await writeRecordPatches(trx, patches, { source: 'ldap', explicit: false });
         return { updated: audited(ctx, 'Annuaire', patches), skippedDuplicates, unknown };
