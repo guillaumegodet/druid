@@ -1,0 +1,3077 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`LdapCommands and AlignCommands contract: Grist = PostgreSQL > the same commands compute the same diffs and leave the same directory and reviews > directory and reviews after the scenario 1`] = `
+{
+  "people": [
+    {
+      "affiliations": [
+        {
+          "endDate": "",
+          "isPrimary": true,
+          "startDate": "",
+          "structureName": "UNKNOWN",
+          "team": "",
+        },
+      ],
+      "annuaireUrl": "",
+      "birthDate": "",
+      "civility": "M",
+      "derivedPresence": "PRESENT",
+      "derivedStatus": "EXTERNE",
+      "displayName": "MARTIN Bob",
+      "email": "",
+      "employerKind": "external",
+      "employment": {
+        "contractType": "",
+        "employer": "cnrs",
+        "endDate": "2026-02-30",
+        "fte": null,
+        "grade": "",
+        "internalTypology": "",
+        "ldapFields": [],
+        "researchFte": null,
+        "startDate": "",
+      },
+      "eppn": "",
+      "firstName": "Bob",
+      "gristRowId": 103,
+      "groups": [],
+      "hrId": "",
+      "id": "martin-b2",
+      "identifiers": {
+        "halId": "",
+        "halIdNum": "",
+        "halIdNumSecondary": "",
+        "idref": "000000019",
+        "openalexId": "",
+        "openalexIds": "",
+        "orcid": "",
+        "scopusId": "absent",
+      },
+      "lastName": "Martin",
+      "lastSync": "",
+      "ldapAccount": "none",
+      "ldapFields": [],
+      "nationality": "",
+      "nuFields": {
+        "hdr": false,
+        "hdrYear": "N/A",
+        "pole": null,
+      },
+      "photoUrl": "",
+      "presence": "PRESENT",
+      "profiles": {
+        "academia": "",
+        "cvHal": "",
+        "cvInstitutionnel": "",
+        "cvPdf": "",
+        "cvSiteLabo": "",
+        "googleScholar": "",
+        "researchgate": "",
+        "website": "",
+      },
+      "socials": {
+        "blog": "",
+        "bluesky": "",
+        "linkedin": "",
+        "mastodon": "",
+        "podcast": "",
+        "youtube": "",
+      },
+      "status": "EXTERNE",
+      "uid": "martin-b2",
+      "validation": {
+        "validated": false,
+        "validatedStatus": "PARTI",
+        "validationScope": [],
+      },
+    },
+    {
+      "affiliations": [
+        {
+          "endDate": "",
+          "isPrimary": true,
+          "startDate": "",
+          "structureName": "",
+          "team": "",
+        },
+      ],
+      "annuaireUrl": "",
+      "birthDate": "",
+      "civility": "D",
+      "derivedPresence": "PRESENT",
+      "derivedStatus": "EXTERNE",
+      "displayName": "DURAND Chloé",
+      "email": "",
+      "employerKind": "external",
+      "employment": {
+        "contractType": "",
+        "employer": "ID: 999",
+        "endDate": "",
+        "fte": null,
+        "grade": "",
+        "internalTypology": "",
+        "ldapFields": [],
+        "researchFte": null,
+        "startDate": "",
+      },
+      "eppn": "",
+      "firstName": "Chloé",
+      "gristRowId": 104,
+      "groups": [],
+      "hrId": "",
+      "id": "ext_durand-c",
+      "identifiers": {
+        "halId": "",
+        "halIdNum": "",
+        "halIdNumSecondary": "",
+        "idref": "",
+        "openalexId": "",
+        "openalexIds": "",
+        "orcid": "",
+        "scopusId": "",
+      },
+      "lastName": "Durand",
+      "lastSync": "",
+      "ldapAccount": "none",
+      "ldapFields": [],
+      "nationality": "",
+      "nuFields": {
+        "hdr": false,
+        "hdrYear": "",
+        "pole": null,
+      },
+      "photoUrl": "",
+      "presence": "PRESENT",
+      "profiles": {
+        "academia": "",
+        "cvHal": "",
+        "cvInstitutionnel": "",
+        "cvPdf": "",
+        "cvSiteLabo": "",
+        "googleScholar": "",
+        "researchgate": "",
+        "website": "",
+      },
+      "socials": {
+        "blog": "",
+        "bluesky": "",
+        "linkedin": "",
+        "mastodon": "",
+        "podcast": "",
+        "youtube": "",
+      },
+      "status": "EXTERNE",
+      "uid": "ext_durand-c",
+      "validation": {
+        "validated": false,
+        "validationScope": [],
+      },
+    },
+    {
+      "affiliations": [
+        {
+          "endDate": "",
+          "isPrimary": true,
+          "startDate": "",
+          "structureName": "LAB2",
+          "team": "TEAMA",
+        },
+      ],
+      "annuaireUrl": "",
+      "birthDate": "",
+      "civility": "",
+      "derivedPresence": "PARTI",
+      "derivedStatus": "PARTI",
+      "displayName": "PETIT ",
+      "email": "",
+      "employerKind": "unknown",
+      "employment": {
+        "contractType": "",
+        "employer": "",
+        "endDate": "",
+        "fte": null,
+        "grade": "",
+        "internalTypology": "",
+        "ldapFields": [],
+        "researchFte": null,
+        "startDate": "",
+      },
+      "eppn": "",
+      "firstName": "",
+      "gristRowId": 105,
+      "groups": [],
+      "hrId": "",
+      "id": "Petit-D",
+      "identifiers": {
+        "halId": "",
+        "halIdNum": "",
+        "halIdNumSecondary": "",
+        "idref": "",
+        "openalexId": "",
+        "openalexIds": "",
+        "orcid": "",
+        "scopusId": "",
+      },
+      "lastName": "Petit",
+      "lastSync": "",
+      "ldapAccount": "none",
+      "ldapFields": [],
+      "nationality": "",
+      "nuFields": {
+        "hdr": false,
+        "hdrYear": "",
+        "pole": null,
+      },
+      "photoUrl": "",
+      "presence": "PARTI",
+      "profiles": {
+        "academia": "",
+        "cvHal": "",
+        "cvInstitutionnel": "",
+        "cvPdf": "",
+        "cvSiteLabo": "",
+        "googleScholar": "",
+        "researchgate": "",
+        "website": "",
+      },
+      "socials": {
+        "blog": "",
+        "bluesky": "",
+        "linkedin": "",
+        "mastodon": "",
+        "podcast": "",
+        "youtube": "",
+      },
+      "status": "PARTI",
+      "uid": "Petit-D",
+      "validation": {
+        "validated": false,
+        "validationScope": [],
+      },
+    },
+    {
+      "affiliations": [
+        {
+          "endDate": "",
+          "isPrimary": true,
+          "startDate": "",
+          "structureName": "LAB1",
+          "team": "",
+        },
+      ],
+      "annuaireUrl": "",
+      "birthDate": "1985-02-03",
+      "civility": "F",
+      "derivedPresence": "PRESENT",
+      "derivedStatus": "INTERNE",
+      "displayName": "LEMOINE Emma",
+      "email": "e.lemoine@example.org",
+      "employerKind": "home",
+      "employment": {
+        "contractType": "TITULAIRE",
+        "employer": "NANTES UNIVERSITE",
+        "endDate": "",
+        "fte": null,
+        "grade": "PR",
+        "internalTypology": "",
+        "ldapFields": [],
+        "researchFte": null,
+        "startDate": "",
+      },
+      "eppn": "lemoine-e@example.org",
+      "firstName": "Emma",
+      "gristRowId": 120,
+      "groups": [],
+      "hrId": "111",
+      "id": "lemoine-e",
+      "identifiers": {
+        "halId": "",
+        "halIdNum": "",
+        "halIdNumSecondary": "",
+        "idref": "000000043",
+        "openalexId": "",
+        "openalexIds": "",
+        "orcid": "0000-0002-0000-0007",
+        "scopusId": "57000000001",
+      },
+      "lastName": "Lemoine",
+      "lastSync": "",
+      "ldapAccount": "active",
+      "ldapFields": [],
+      "nationality": "",
+      "nuFields": {
+        "hdr": false,
+        "hdrYear": "",
+        "pole": null,
+      },
+      "photoUrl": "",
+      "presence": "PRESENT",
+      "profiles": {
+        "academia": "",
+        "cvHal": "",
+        "cvInstitutionnel": "",
+        "cvPdf": "",
+        "cvSiteLabo": "",
+        "googleScholar": "",
+        "researchgate": "",
+        "website": "",
+      },
+      "socials": {
+        "blog": "",
+        "bluesky": "",
+        "linkedin": "",
+        "mastodon": "",
+        "podcast": "",
+        "youtube": "",
+      },
+      "status": "INTERNE",
+      "uid": "lemoine-e",
+      "validation": {
+        "validated": false,
+        "validationScope": [],
+      },
+    },
+    {
+      "affiliations": [
+        {
+          "endDate": "",
+          "isPrimary": true,
+          "startDate": "",
+          "structureName": "LAB2",
+          "team": "",
+        },
+      ],
+      "annuaireUrl": "",
+      "birthDate": "",
+      "civility": "M",
+      "derivedPresence": "DEPART",
+      "derivedStatus": "DEPART",
+      "displayName": "ROUX Fabien",
+      "email": "",
+      "employerKind": "home",
+      "employment": {
+        "contractType": "CONTRACTUEL",
+        "employer": "NANTES UNIVERSITE",
+        "endDate": "2026-08-31",
+        "fte": null,
+        "grade": "",
+        "internalTypology": "",
+        "ldapFields": [],
+        "researchFte": null,
+        "startDate": "",
+      },
+      "eppn": "roux-f@example.org",
+      "firstName": "Fabien",
+      "gristRowId": 121,
+      "groups": [],
+      "hrId": "",
+      "id": "roux-f",
+      "identifiers": {
+        "halId": "",
+        "halIdNum": "",
+        "halIdNumSecondary": "",
+        "idref": "",
+        "openalexId": "",
+        "openalexIds": "",
+        "orcid": "0000-0002-0000-0015",
+        "scopusId": "",
+      },
+      "lastName": "Roux",
+      "lastSync": "",
+      "ldapAccount": "closing",
+      "ldapFields": [],
+      "nationality": "",
+      "nuFields": {
+        "hdr": false,
+        "hdrYear": "",
+        "pole": null,
+      },
+      "photoUrl": "",
+      "presence": "DEPART",
+      "profiles": {
+        "academia": "",
+        "cvHal": "",
+        "cvInstitutionnel": "",
+        "cvPdf": "",
+        "cvSiteLabo": "",
+        "googleScholar": "",
+        "researchgate": "",
+        "website": "",
+      },
+      "socials": {
+        "blog": "",
+        "bluesky": "",
+        "linkedin": "",
+        "mastodon": "",
+        "podcast": "",
+        "youtube": "",
+      },
+      "status": "DEPART",
+      "uid": "roux-f",
+      "validation": {
+        "validated": false,
+        "validationScope": [],
+      },
+    },
+    {
+      "affiliations": [
+        {
+          "endDate": "2026-09-30",
+          "isPrimary": true,
+          "startDate": "",
+          "structureName": "LAB1",
+          "team": "",
+        },
+      ],
+      "annuaireUrl": "",
+      "birthDate": "",
+      "civility": "M",
+      "derivedPresence": "PARTI",
+      "derivedStatus": "PARTI",
+      "displayName": "FAURE Gaël",
+      "email": "",
+      "employerKind": "external",
+      "employment": {
+        "contractType": "",
+        "employer": "CNRS",
+        "endDate": "2026-09-30",
+        "fte": null,
+        "grade": "",
+        "internalTypology": "",
+        "ldapFields": [],
+        "researchFte": null,
+        "startDate": "",
+      },
+      "eppn": "faure-g@example.org",
+      "firstName": "Gaël",
+      "gristRowId": 122,
+      "groups": [],
+      "hrId": "222",
+      "id": "faure-g",
+      "identifiers": {
+        "halId": "gael-faure",
+        "halIdNum": "",
+        "halIdNumSecondary": "",
+        "idref": "000000078",
+        "openalexId": "",
+        "openalexIds": "A10",
+        "orcid": "0000-0002-0000-0001",
+        "scopusId": "",
+      },
+      "lastName": "Faure",
+      "lastSync": "",
+      "ldapAccount": "active",
+      "ldapFields": [],
+      "nationality": "",
+      "nuFields": {
+        "hdr": false,
+        "hdrYear": "",
+        "pole": null,
+      },
+      "photoUrl": "",
+      "presence": "PARTI",
+      "profiles": {
+        "academia": "",
+        "cvHal": "",
+        "cvInstitutionnel": "",
+        "cvPdf": "",
+        "cvSiteLabo": "",
+        "googleScholar": "",
+        "researchgate": "",
+        "website": "",
+      },
+      "socials": {
+        "blog": "",
+        "bluesky": "",
+        "linkedin": "",
+        "mastodon": "",
+        "podcast": "",
+        "youtube": "",
+      },
+      "status": "PARTI",
+      "uid": "faure-g",
+      "validation": {
+        "validated": false,
+        "validationScope": [],
+      },
+    },
+    {
+      "affiliations": [
+        {
+          "endDate": "",
+          "isPrimary": true,
+          "startDate": "",
+          "structureName": "LAB2",
+          "team": "",
+        },
+      ],
+      "annuaireUrl": "",
+      "birthDate": "",
+      "civility": "M",
+      "derivedPresence": "PARTI",
+      "derivedStatus": "PARTI",
+      "displayName": "SANS Uid",
+      "email": "sans.uid@example.org",
+      "employerKind": "unknown",
+      "employment": {
+        "contractType": "",
+        "employer": "",
+        "endDate": "",
+        "fte": null,
+        "grade": "",
+        "internalTypology": "",
+        "ldapFields": [],
+        "researchFte": null,
+        "startDate": "",
+      },
+      "eppn": "",
+      "firstName": "Uid",
+      "gristRowId": 123,
+      "groups": [],
+      "hrId": "",
+      "id": "sans-u",
+      "identifiers": {
+        "halId": "",
+        "halIdNum": "",
+        "halIdNumSecondary": "",
+        "idref": "",
+        "openalexId": "",
+        "openalexIds": "",
+        "orcid": "0000-0002-0000-0031",
+        "scopusId": "",
+      },
+      "lastName": "Sans",
+      "lastSync": "",
+      "ldapAccount": "none",
+      "ldapFields": [],
+      "nationality": "",
+      "nuFields": {
+        "hdr": false,
+        "hdrYear": "",
+        "pole": null,
+      },
+      "photoUrl": "",
+      "presence": "PARTI",
+      "profiles": {
+        "academia": "",
+        "cvHal": "",
+        "cvInstitutionnel": "",
+        "cvPdf": "",
+        "cvSiteLabo": "",
+        "googleScholar": "",
+        "researchgate": "",
+        "website": "",
+      },
+      "socials": {
+        "blog": "",
+        "bluesky": "",
+        "linkedin": "",
+        "mastodon": "",
+        "podcast": "",
+        "youtube": "",
+      },
+      "status": "PARTI",
+      "uid": "sans-u",
+      "validation": {
+        "validated": false,
+        "validationScope": [],
+      },
+    },
+  ],
+  "reviews": {
+    "hal": [
+      "["dupont-a","100001","Identité mêlée","",false]",
+      "["roux-f","123456","Identité mêlée","mêlée",false]",
+    ],
+    "idref": [
+      "["dupont-a","000000035","Rejeté","",false]",
+      "["martin-b2","000000043","Validé","",true]",
+      "["roux-f","000000051","Identité mêlée","mêlée",false]",
+    ],
+    "openalex": [
+      "["roux-f","A21","Identité mêlée","mêlée",false]",
+    ],
+    "orcid": [
+      "["dupont-a","0000-0002-0000-0002","Rejeté","",false]",
+      "["roux-f","0000-0002-0000-0023","Identité mêlée","mêlée",false]",
+      "["sans-u","0000-0002-0000-0040","Identité mêlée","mêlée",false]",
+    ],
+    "scopus": [],
+  },
+  "structures": [
+    {
+      "acronym": "LAB1",
+      "address": "",
+      "campus": "",
+      "city": "",
+      "cluster": "",
+      "code": "200012345A",
+      "country": "FR",
+      "description": "",
+      "director": "",
+      "doctoralSchools": [],
+      "ercField": "",
+      "ercFields": [],
+      "halCollectionUrl": "",
+      "hceresAreas": "",
+      "historyLinks": [],
+      "id": "S-10",
+      "identifiers": {
+        "halStructIds": [],
+        "idrefId": "   ",
+        "isni": "",
+        "openalexIds": [],
+        "scopusId": "",
+        "uai": "",
+        "wikidata": "",
+      },
+      "inclusions": [],
+      "institutionCodes": "",
+      "level": "2",
+      "localId": "U-LAB1",
+      "nature": "PUBLIC",
+      "officialName": "Laboratoire Un",
+      "parentStructure": "",
+      "participations": [],
+      "primaryMission": "RECHERCHE",
+      "rawParticipations": "",
+      "rnsrId": "200012345A",
+      "rorId": "01abcde23",
+      "scientificDomains": [],
+      "secondaryMission": null,
+      "signature": "",
+      "status": "ACTIVE",
+      "structureParticipations": "",
+      "supervisors": [],
+      "type": "UMR",
+      "website": "",
+      "zipCode": "",
+    },
+    {
+      "acronym": "TEAMA",
+      "address": "",
+      "campus": "",
+      "city": "",
+      "cluster": "",
+      "code": "",
+      "country": "FR",
+      "description": "",
+      "director": "",
+      "doctoralSchools": [],
+      "ercField": "",
+      "ercFields": [],
+      "halCollectionUrl": "",
+      "hceresAreas": "",
+      "historyLinks": [],
+      "id": "S-11",
+      "identifiers": {
+        "halStructIds": [],
+        "idrefId": "",
+        "isni": "",
+        "openalexIds": [],
+        "scopusId": "",
+        "uai": "",
+        "wikidata": "",
+      },
+      "inclusions": [],
+      "institutionCodes": "",
+      "level": "1",
+      "localId": "U-TEAM1",
+      "nature": "PUBLIC",
+      "officialName": "Équipe A",
+      "parentStructure": "LAB1",
+      "participations": [],
+      "primaryMission": "RECHERCHE",
+      "rawParticipations": "",
+      "rnsrId": "",
+      "rorId": "",
+      "scientificDomains": [],
+      "secondaryMission": null,
+      "signature": "",
+      "status": "ACTIVE",
+      "structureParticipations": "",
+      "supervisors": [],
+      "type": "ER",
+      "website": "",
+      "zipCode": "",
+    },
+    {
+      "acronym": "ORPH",
+      "address": "",
+      "campus": "",
+      "city": "",
+      "cluster": "",
+      "code": "",
+      "country": "FR",
+      "description": "",
+      "director": "",
+      "doctoralSchools": [],
+      "ercField": "",
+      "ercFields": [],
+      "halCollectionUrl": "",
+      "hceresAreas": "",
+      "historyLinks": [],
+      "id": "S-12",
+      "identifiers": {
+        "halStructIds": [],
+        "idrefId": "",
+        "isni": "",
+        "openalexIds": [],
+        "scopusId": "",
+        "uai": "",
+        "wikidata": "",
+      },
+      "inclusions": [],
+      "institutionCodes": "",
+      "level": "2",
+      "localId": "U-ORPHAN",
+      "nature": "PUBLIC",
+      "officialName": "",
+      "parentStructure": "NOWHERE",
+      "participations": [],
+      "primaryMission": "RECHERCHE",
+      "rawParticipations": "",
+      "rnsrId": "",
+      "rorId": "",
+      "scientificDomains": [],
+      "secondaryMission": null,
+      "signature": "",
+      "status": "ACTIVE",
+      "structureParticipations": "",
+      "supervisors": [],
+      "type": "equipe",
+      "website": "",
+      "zipCode": "",
+    },
+    {
+      "acronym": "LAB2",
+      "address": "",
+      "campus": "",
+      "city": "",
+      "cluster": "",
+      "code": "",
+      "country": "FR",
+      "description": "",
+      "director": "",
+      "doctoralSchools": [],
+      "ercField": "",
+      "ercFields": [],
+      "halCollectionUrl": "",
+      "hceresAreas": "",
+      "historyLinks": [],
+      "id": "S-15",
+      "identifiers": {
+        "halStructIds": [],
+        "idrefId": "",
+        "isni": "",
+        "openalexIds": [],
+        "scopusId": "",
+        "uai": "",
+        "wikidata": "",
+      },
+      "inclusions": [],
+      "institutionCodes": "",
+      "level": "2",
+      "localId": "U-LAB2",
+      "nature": "PUBLIC",
+      "officialName": "Laboratoire Deux LAB2",
+      "parentStructure": "",
+      "participations": [],
+      "primaryMission": "RECHERCHE",
+      "rawParticipations": "",
+      "rnsrId": "",
+      "rorId": "",
+      "scientificDomains": [],
+      "secondaryMission": null,
+      "signature": "",
+      "status": "ACTIVE",
+      "structureParticipations": "",
+      "supervisors": [],
+      "type": "UMR",
+      "website": "",
+      "zipCode": "",
+    },
+    {
+      "acronym": "TEAMA",
+      "address": "",
+      "campus": "",
+      "city": "",
+      "cluster": "",
+      "code": "",
+      "country": "FR",
+      "description": "",
+      "director": "",
+      "doctoralSchools": [],
+      "ercField": "",
+      "ercFields": [],
+      "halCollectionUrl": "",
+      "hceresAreas": "",
+      "historyLinks": [],
+      "id": "S-16",
+      "identifiers": {
+        "halStructIds": [],
+        "idrefId": "",
+        "isni": "",
+        "openalexIds": [],
+        "scopusId": "",
+        "uai": "",
+        "wikidata": "",
+      },
+      "inclusions": [],
+      "institutionCodes": "",
+      "level": "2",
+      "localId": "U-LAB2-TEAMA",
+      "nature": "PUBLIC",
+      "officialName": "",
+      "parentStructure": "LAB2",
+      "participations": [],
+      "primaryMission": "RECHERCHE",
+      "rawParticipations": "",
+      "rnsrId": "",
+      "rorId": "",
+      "scientificDomains": [],
+      "secondaryMission": null,
+      "signature": "",
+      "status": "ACTIVE",
+      "structureParticipations": "",
+      "supervisors": [],
+      "type": "equipe",
+      "website": "",
+      "zipCode": "",
+    },
+    {
+      "acronym": "NOUVELLE",
+      "address": "",
+      "campus": "",
+      "city": "",
+      "cluster": "",
+      "code": "",
+      "country": "FR",
+      "description": "",
+      "director": "",
+      "doctoralSchools": [],
+      "ercField": "",
+      "ercFields": [],
+      "halCollectionUrl": "",
+      "hceresAreas": "",
+      "historyLinks": [],
+      "id": "S-17",
+      "identifiers": {
+        "halStructIds": [],
+        "idrefId": "",
+        "isni": "",
+        "openalexIds": [],
+        "scopusId": "",
+        "uai": "",
+        "wikidata": "",
+      },
+      "inclusions": [],
+      "institutionCodes": "",
+      "level": "1",
+      "localId": "U-NEW",
+      "nature": "PUBLIC",
+      "officialName": "Equipe NOUVELLE",
+      "parentStructure": "LAB1",
+      "participations": [],
+      "primaryMission": "RECHERCHE",
+      "rawParticipations": "",
+      "rnsrId": "",
+      "rorId": "",
+      "scientificDomains": [],
+      "secondaryMission": null,
+      "signature": "",
+      "status": "ACTIVE",
+      "structureParticipations": "",
+      "supervisors": [],
+      "type": "ER",
+      "website": "",
+      "zipCode": "",
+    },
+  ],
+}
+`;
+
+exports[`LdapCommands and AlignCommands contract: Grist = PostgreSQL > the same commands compute the same diffs and leave the same directory and reviews 1`] = `
+[
+  {
+    "result": [
+      {
+        "aMettreAJour": [
+          {
+            "changes": [
+              {
+                "after": "111",
+                "before": "",
+                "field": "N_ID_UNIV_NANTES_revu_SI_RH_MANGUE_",
+                "label": "N° agent",
+              },
+            ],
+            "displayName": "LEMOINE Emma",
+            "hrIdConflict": false,
+            "id": "G-120",
+            "uid": "lemoine-e",
+            "validated": false,
+          },
+          {
+            "changes": [
+              {
+                "after": "DEPART",
+                "before": "NORMAL",
+                "field": "statut_dyna",
+                "label": "Statut (dynaEtat)",
+              },
+            ],
+            "displayName": "ROUX Fabien",
+            "hrIdConflict": false,
+            "id": "G-121",
+            "uid": "roux-f",
+            "validated": false,
+          },
+          {
+            "changes": [
+              {
+                "after": "222",
+                "before": "",
+                "field": "N_ID_UNIV_NANTES_revu_SI_RH_MANGUE_",
+                "label": "N° agent",
+              },
+            ],
+            "displayName": "FAURE Gaël",
+            "hrIdConflict": false,
+            "id": "G-122",
+            "uid": "faure-g",
+            "validated": false,
+          },
+        ],
+        "doublonsUid": [],
+        "generatedAt": "",
+        "ldapWithoutRecord": [
+          "petit-d",
+          "leroy-z",
+        ],
+        "orphelins": [
+          {
+            "displayName": "DURAND Chloé",
+            "id": "G-104",
+            "uid": "ext_durand-c",
+            "validated": false,
+          },
+          {
+            "displayName": "PETIT",
+            "id": "G-105",
+            "uid": "Petit-D",
+            "validated": false,
+          },
+        ],
+        "stats": {
+          "aMettreAJour": 3,
+          "doublonsUid": 0,
+          "duplicatesByKind": {
+            "multi_labo": 0,
+            "parking": 0,
+            "same_labo": 0,
+          },
+          "gristTotal": 9,
+          "ldapTotal": 5,
+          "ldapWithoutRecord": 2,
+          "orphelins": 4,
+          "qualifiedDuplicates": 1,
+        },
+      },
+      {
+        "updated": 3,
+      },
+      {
+        "aMettreAJour": [],
+        "doublonsUid": [],
+        "generatedAt": "",
+        "ldapWithoutRecord": [
+          "petit-d",
+          "leroy-z",
+        ],
+        "orphelins": [
+          {
+            "displayName": "DURAND Chloé",
+            "id": "G-104",
+            "uid": "ext_durand-c",
+            "validated": false,
+          },
+          {
+            "displayName": "PETIT",
+            "id": "G-105",
+            "uid": "Petit-D",
+            "validated": false,
+          },
+        ],
+        "stats": {
+          "aMettreAJour": 0,
+          "doublonsUid": 0,
+          "duplicatesByKind": {
+            "multi_labo": 0,
+            "parking": 0,
+            "same_labo": 0,
+          },
+          "gristTotal": 9,
+          "ldapTotal": 5,
+          "ldapWithoutRecord": 2,
+          "orphelins": 4,
+          "qualifiedDuplicates": 1,
+        },
+      },
+    ],
+    "state": "07dd8883da2cc2df",
+    "step": "LDAP diff, then apply every proposed update",
+  },
+  {
+    "result": [
+      {
+        "alreadyLinked": 0,
+        "ambiguous": [
+          {
+            "candidates": [
+              {
+                "civilite": "M.",
+                "displayName": "Bob Martin",
+                "uid": "martin-b",
+              },
+              {
+                "displayName": "Bob Martin",
+                "uid": "martin-b2",
+              },
+            ],
+            "email": "bob@example.org",
+            "gristRowId": 103,
+          },
+        ],
+        "proposals": [
+          {
+            "email": "sans.uid@example.org",
+            "gristRowId": 123,
+            "labo": "LAB2",
+            "ldap": {
+              "categorie": "TITULAIRE",
+              "civilite": "M.",
+              "displayName": "Uid Sans",
+              "etat": "N",
+              "givenName": "Uid",
+              "sn": "Sans",
+              "uid": "sans-u",
+            },
+            "matchedBy": "email",
+            "nom": "Sans",
+            "prenom": "Uid",
+          },
+        ],
+        "uidTaken": {
+          "ext_durand-c": {
+            "gristRowId": 104,
+            "labo": "",
+            "name": "DURAND Chloé",
+          },
+          "faure-g": {
+            "gristRowId": 122,
+            "labo": "LAB1",
+            "name": "FAURE Gaël",
+          },
+          "lemoine-e": {
+            "gristRowId": 120,
+            "labo": "LAB1",
+            "name": "LEMOINE Emma",
+          },
+          "petit-d": {
+            "gristRowId": 105,
+            "labo": "LAB2",
+            "name": "PETIT",
+          },
+          "roux-f": {
+            "gristRowId": 121,
+            "labo": "LAB2",
+            "name": "ROUX Fabien",
+          },
+        },
+      },
+      {
+        "skippedDuplicates": [],
+        "unknown": 1,
+        "updated": 2,
+      },
+      "403 Forbidden",
+    ],
+    "state": "6793bdffd7a451ff",
+    "step": "LDAP candidates: diff, apply (a forged uid and an ambiguous choice), refusals",
+  },
+  {
+    "result": [
+      {
+        "updated": 1,
+      },
+      {
+        "updated": 0,
+      },
+      "403 Forbidden",
+    ],
+    "state": "18ab8d09ecd77388",
+    "step": "mark departed: a single-row record, an unknown uid",
+  },
+  {
+    "result": [
+      {
+        "aCreer": [
+          {
+            "displayName": "NOUVELLE",
+            "fields": {
+              "LDAP_champs_modifies": "création",
+              "LDAP_derniere_maj": "2026-10-09",
+              "generic_type": "unit",
+              "local_id": "U-NEW",
+              "long_labels": "Equipe NOUVELLE[fr]",
+              "parent_structure": "LAB1",
+              "short_labels": "NOUVELLE[fr]",
+              "supann_code_entite": "U-NEW",
+              "type": "ER",
+            },
+            "local_id": "U-NEW",
+            "rattachement": "LAB1",
+            "type": "ER",
+          },
+        ],
+        "aMettreAJour": [
+          {
+            "changes": [
+              {
+                "after": "U-LAB1",
+                "before": "",
+                "field": "supann_code_entite",
+                "label": "Code entité LDAP",
+              },
+            ],
+            "displayName": "LAB1",
+            "id": "S-10",
+            "local_id": "U-LAB1",
+            "rattachement": "",
+          },
+          {
+            "changes": [
+              {
+                "after": "U-LAB2",
+                "before": "",
+                "field": "supann_code_entite",
+                "label": "Code entité LDAP",
+              },
+              {
+                "after": "Laboratoire Deux LAB2[fr]",
+                "before": "",
+                "field": "long_labels",
+                "label": "Nom",
+              },
+            ],
+            "displayName": "LAB2",
+            "id": "S-15",
+            "local_id": "U-LAB2",
+            "rattachement": "",
+          },
+          {
+            "changes": [
+              {
+                "after": "ER",
+                "before": "equipe",
+                "field": "type",
+                "label": "Type",
+              },
+              {
+                "after": "U-TEAM1",
+                "before": "",
+                "field": "supann_code_entite",
+                "label": "Code entité LDAP",
+              },
+            ],
+            "displayName": "TEAMA",
+            "id": "S-11",
+            "local_id": "U-TEAM1",
+            "rattachement": "LAB1",
+          },
+        ],
+        "generatedAt": "",
+        "orphelins": [
+          {
+            "displayName": "ORPH",
+            "id": "S-12",
+            "local_id": "U-ORPHAN",
+          },
+          {
+            "displayName": "TEAMA",
+            "id": "S-16",
+            "local_id": "U-LAB2-TEAMA",
+          },
+        ],
+        "stats": {
+          "aCreer": 1,
+          "aMettreAJour": 3,
+          "gristTotal": 5,
+          "ldapTotal": 4,
+          "orphelins": 2,
+        },
+      },
+      {
+        "created": 1,
+        "updated": 3,
+      },
+      {
+        "aCreer": [],
+        "aMettreAJour": [],
+        "generatedAt": "",
+        "orphelins": [
+          {
+            "displayName": "ORPH",
+            "id": "S-12",
+            "local_id": "U-ORPHAN",
+          },
+          {
+            "displayName": "TEAMA",
+            "id": "S-16",
+            "local_id": "U-LAB2-TEAMA",
+          },
+        ],
+        "stats": {
+          "aCreer": 0,
+          "aMettreAJour": 0,
+          "gristTotal": 6,
+          "ldapTotal": 4,
+          "orphelins": 2,
+        },
+      },
+    ],
+    "state": "cb992d81a2472d4d",
+    "step": "structures: diff, apply updates and creations, diff after",
+  },
+  {
+    "result": [
+      {
+        "generatedAt": "",
+        "labos": [
+          "LAB1",
+          "LAB2",
+          "UNKNOWN",
+          "zzz",
+        ],
+        "melees": {
+          "hal": [],
+        },
+        "mode": "search",
+        "rows": [
+          {
+            "displayName": "MARTIN Bob",
+            "group": "personnel",
+            "id": "G-103",
+            "labo": "UNKNOWN",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "existing": [
+                  "000000019",
+                ],
+                "status": "present",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "martin-b2",
+          },
+          {
+            "displayName": "DURAND Chloé",
+            "group": "personnel",
+            "id": "G-104",
+            "labo": "",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "status": "none",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "ext_durand-c",
+          },
+          {
+            "displayName": "PETIT",
+            "group": "personnel",
+            "id": "G-105",
+            "labo": "LAB2",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "status": "none",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "Petit-D",
+          },
+          {
+            "displayName": "LEMOINE Emma",
+            "group": "personnel",
+            "id": "G-120",
+            "labo": "LAB1",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "existing": [
+                  "000000035",
+                ],
+                "status": "present",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "fill": [
+                  {
+                    "candidate": {
+                      "details": [],
+                      "emptyRecord": false,
+                      "evidence": [
+                        "email",
+                      ],
+                      "forms": [],
+                      "fullName": "Emma Lemoine",
+                      "id": "0000-0002-0000-0007",
+                      "ids": {
+                        "idhal": "",
+                        "orcid": "0000-0002-0000-0007",
+                        "scopus": "",
+                      },
+                      "matchedIds": [],
+                      "score": "fort",
+                      "url": "https://orcid.org/0000-0002-0000-0007",
+                    },
+                    "matchedIds": [],
+                    "proposals": [
+                      {
+                        "after": "0000-0002-0000-0007",
+                        "field": "ORCID",
+                        "label": "ORCID",
+                      },
+                    ],
+                    "score": "fort",
+                  },
+                ],
+                "status": "strong",
+              },
+              "scopus": {
+                "fill": [
+                  {
+                    "candidate": {
+                      "details": [
+                        "Nantes Université",
+                        "8 document(s)",
+                      ],
+                      "evidence": [
+                        "affiliation",
+                      ],
+                      "forms": [],
+                      "fullName": "Lemoine, Emma",
+                      "id": "57000000001",
+                      "ids": {
+                        "orcid": "",
+                        "scopus": "57000000001",
+                      },
+                      "matchedIds": [],
+                      "score": "fort",
+                      "suspect": [],
+                      "url": "https://www.scopus.com/authid/detail.uri?authorId=57000000001",
+                    },
+                    "matchedIds": [],
+                    "proposals": [
+                      {
+                        "after": "57000000001",
+                        "field": "ID_SCOPUS",
+                        "label": "Scopus",
+                      },
+                    ],
+                    "score": "fort",
+                  },
+                ],
+                "status": "strong",
+              },
+            },
+            "uid": "lemoine-e",
+          },
+          {
+            "displayName": "ROUX Fabien",
+            "group": "personnel",
+            "id": "G-121",
+            "labo": "LAB2",
+            "sources": {
+              "hal": {
+                "ambiguous": {
+                  "candidates": [
+                    {
+                      "details": [
+                        "LAB2",
+                      ],
+                      "evidence": [
+                        "labo",
+                      ],
+                      "forms": [],
+                      "fullName": "Fabien Roux",
+                      "id": "123456",
+                      "ids": {
+                        "idhal": "fabien-roux",
+                        "idhalI": "123456",
+                        "idref": "",
+                        "orcid": "",
+                      },
+                      "matchedIds": [],
+                      "score": "fort",
+                      "suspect": [],
+                      "url": "https://hal.science/search/index/q/*/authIdHal_i/123456",
+                    },
+                  ],
+                },
+                "status": "ambiguous",
+              },
+              "idref": {
+                "fill": [
+                  {
+                    "candidate": {
+                      "affiliations": [],
+                      "externalIds": {},
+                      "fullName": "Roux, Fabien",
+                      "idhal": "fabien-roux",
+                      "notes": [],
+                      "orcid": "",
+                      "ppn": "000000051",
+                    },
+                    "matchedIds": [],
+                    "proposals": [
+                      {
+                        "after": "000000051",
+                        "field": "IdRef",
+                        "label": "IdRef",
+                      },
+                      {
+                        "after": "fabien-roux",
+                        "field": "IdHAL",
+                        "label": "IdHAL",
+                      },
+                    ],
+                  },
+                ],
+                "status": "strong",
+              },
+              "openalex": {
+                "ambiguous": {
+                  "candidates": [
+                    {
+                      "details": [],
+                      "evidence": [],
+                      "forms": [],
+                      "fullName": "Fabien Roux",
+                      "id": "A20",
+                      "ids": {
+                        "openalex": "A20",
+                        "orcid": "",
+                      },
+                      "matchedIds": [],
+                      "score": "moyen",
+                      "suspect": [],
+                      "url": "https://openalex.org/A20",
+                    },
+                    {
+                      "details": [],
+                      "evidence": [],
+                      "forms": [],
+                      "fullName": "F. Roux",
+                      "id": "A21",
+                      "ids": {
+                        "openalex": "A21",
+                        "orcid": "",
+                      },
+                      "matchedIds": [],
+                      "score": "moyen",
+                      "suspect": [],
+                      "url": "https://openalex.org/A21",
+                    },
+                  ],
+                },
+                "status": "ambiguous",
+              },
+              "orcid": {
+                "ambiguous": {
+                  "candidates": [
+                    {
+                      "details": [],
+                      "emptyRecord": false,
+                      "evidence": [],
+                      "forms": [],
+                      "fullName": "Fabien Roux",
+                      "id": "0000-0002-0000-0015",
+                      "ids": {
+                        "idhal": "",
+                        "orcid": "0000-0002-0000-0015",
+                        "scopus": "",
+                      },
+                      "matchedIds": [],
+                      "score": "moyen",
+                      "url": "https://orcid.org/0000-0002-0000-0015",
+                    },
+                    {
+                      "details": [],
+                      "emptyRecord": false,
+                      "evidence": [],
+                      "forms": [],
+                      "fullName": "F. Roux",
+                      "id": "0000-0002-0000-0023",
+                      "ids": {
+                        "idhal": "",
+                        "orcid": "0000-0002-0000-0023",
+                        "scopus": "",
+                      },
+                      "matchedIds": [],
+                      "score": "moyen",
+                      "url": "https://orcid.org/0000-0002-0000-0023",
+                    },
+                  ],
+                },
+                "status": "ambiguous",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "roux-f",
+          },
+          {
+            "displayName": "FAURE Gaël",
+            "group": "personnel",
+            "id": "G-122",
+            "labo": "LAB1",
+            "sources": {
+              "hal": {
+                "existing": [
+                  "gael-faure",
+                ],
+                "status": "present",
+              },
+              "idref": {
+                "existing": [
+                  "000000078",
+                ],
+                "status": "present",
+              },
+              "openalex": {
+                "fill": [
+                  {
+                    "candidate": {
+                      "details": [],
+                      "evidence": [
+                        "ikg",
+                      ],
+                      "forms": [],
+                      "fullName": "Gaël Faure",
+                      "id": "A11",
+                      "ids": {
+                        "openalex": "A11",
+                        "orcid": "",
+                      },
+                      "matchedIds": [],
+                      "score": "fort",
+                      "suspect": [],
+                      "url": "https://openalex.org/A11",
+                    },
+                    "matchedIds": [],
+                    "proposals": [
+                      {
+                        "after": "A11",
+                        "field": "OpenAlex_ids",
+                        "label": "OpenAlex",
+                      },
+                    ],
+                    "score": "fort",
+                  },
+                ],
+                "status": "strong",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "faure-g",
+          },
+          {
+            "displayName": "SANS Uid",
+            "group": "personnel",
+            "id": "G-123",
+            "labo": "LAB2",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "status": "none",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "ambiguous": {
+                  "candidates": [
+                    {
+                      "details": [],
+                      "emptyRecord": false,
+                      "evidence": [],
+                      "forms": [],
+                      "fullName": "Uid Sans",
+                      "id": "0000-0002-0000-0031",
+                      "ids": {
+                        "idhal": "",
+                        "orcid": "0000-0002-0000-0031",
+                        "scopus": "",
+                      },
+                      "matchedIds": [],
+                      "score": "moyen",
+                      "url": "https://orcid.org/0000-0002-0000-0031",
+                    },
+                    {
+                      "details": [],
+                      "emptyRecord": false,
+                      "evidence": [],
+                      "forms": [],
+                      "fullName": "U. Sans",
+                      "id": "0000-0002-0000-0040",
+                      "ids": {
+                        "idhal": "",
+                        "orcid": "0000-0002-0000-0040",
+                        "scopus": "",
+                      },
+                      "matchedIds": [],
+                      "score": "faible",
+                      "url": "https://orcid.org/0000-0002-0000-0040",
+                    },
+                  ],
+                },
+                "status": "ambiguous",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "sans-u",
+          },
+        ],
+        "sources": [
+          "idref",
+          "orcid",
+          "hal",
+          "openalex",
+          "scopus",
+        ],
+      },
+      {
+        "generatedAt": "",
+        "labos": [
+          "LAB1",
+          "LAB2",
+          "UNKNOWN",
+          "zzz",
+        ],
+        "melees": {
+          "hal": [],
+        },
+        "mode": "verify",
+        "rows": [
+          {
+            "displayName": "MARTIN Bob",
+            "group": "personnel",
+            "id": "G-103",
+            "labo": "UNKNOWN",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "existing": [
+                  "000000019",
+                ],
+                "status": "present",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "martin-b2",
+          },
+          {
+            "displayName": "DURAND Chloé",
+            "group": "personnel",
+            "id": "G-104",
+            "labo": "",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "status": "none",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "ext_durand-c",
+          },
+          {
+            "displayName": "PETIT",
+            "group": "personnel",
+            "id": "G-105",
+            "labo": "LAB2",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "status": "none",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "Petit-D",
+          },
+          {
+            "displayName": "LEMOINE Emma",
+            "group": "personnel",
+            "id": "G-120",
+            "labo": "LAB1",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "existing": [
+                  "000000035",
+                ],
+                "redirection": {
+                  "candidate": {
+                    "affiliations": [],
+                    "externalIds": {},
+                    "fullName": "Lemoine, Emma",
+                    "idhal": "",
+                    "notes": [],
+                    "orcid": "",
+                    "ppn": "000000043",
+                  },
+                  "confirmedOld": false,
+                  "displayName": "Emma Lemoine",
+                  "group": "personnel",
+                  "id": "G-120",
+                  "labo": "LAB1",
+                  "nameMismatch": false,
+                  "newPpn": "000000043",
+                  "ppn": "000000035",
+                  "uid": "lemoine-e",
+                },
+                "status": "redirect",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "lemoine-e",
+          },
+          {
+            "displayName": "ROUX Fabien",
+            "group": "personnel",
+            "id": "G-121",
+            "labo": "LAB2",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "status": "none",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "roux-f",
+          },
+          {
+            "displayName": "FAURE Gaël",
+            "group": "personnel",
+            "id": "G-122",
+            "labo": "LAB1",
+            "sources": {
+              "hal": {
+                "existing": [
+                  "gael-faure",
+                ],
+                "status": "present",
+              },
+              "idref": {
+                "arbitrate": {
+                  "displayName": "Gaël Faure",
+                  "grist": {
+                    "idhal": "gael-faure",
+                    "orcid": "",
+                  },
+                  "group": "personnel",
+                  "id": "G-122",
+                  "labo": "LAB1",
+                  "notice": {
+                    "affiliations": [],
+                    "externalIds": {},
+                    "fullName": "Fort, Gilles",
+                    "idhal": "",
+                    "notes": [],
+                    "orcid": "0000-0002-0000-0001",
+                    "ppn": "000000078",
+                  },
+                  "ppn": "000000078",
+                  "proposals": [
+                    {
+                      "after": "0000-0002-0000-0001",
+                      "field": "ORCID",
+                      "label": "ORCID",
+                    },
+                  ],
+                  "suspect": true,
+                  "uid": "faure-g",
+                },
+                "existing": [
+                  "000000078",
+                ],
+                "status": "arbitrate",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "faure-g",
+          },
+          {
+            "displayName": "SANS Uid",
+            "group": "personnel",
+            "id": "G-123",
+            "labo": "LAB2",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "status": "none",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "sans-u",
+          },
+        ],
+        "sources": [
+          "idref",
+          "orcid",
+          "hal",
+          "openalex",
+          "scopus",
+        ],
+      },
+      "403 Forbidden",
+      "404 Replaced IdRef record not found: 999999999",
+    ],
+    "state": "cb992d81a2472d4d",
+    "step": "alignment diffs (search, verify) and refusals",
+  },
+  {
+    "result": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+      ],
+      {
+        "generatedAt": "",
+        "labos": [
+          "LAB1",
+          "LAB2",
+          "UNKNOWN",
+          "zzz",
+        ],
+        "melees": {
+          "hal": [
+            {
+              "candidateId": "123456",
+              "displayName": "ROUX Fabien",
+              "fullName": "Fabien Roux",
+              "id": "G-121",
+              "labo": "LAB2",
+              "note": "mêlée",
+              "signaleLe": "",
+              "uid": "roux-f",
+              "url": "https://hal.science/search/index/q/*/authIdHal_i/123456",
+            },
+          ],
+          "idref": [
+            {
+              "candidateId": "000000051",
+              "displayName": "ROUX Fabien",
+              "fullName": "Roux, Fabien",
+              "id": "G-121",
+              "labo": "LAB2",
+              "note": "mêlée",
+              "signaleLe": "",
+              "uid": "roux-f",
+              "url": "https://www.idref.fr/000000051",
+            },
+          ],
+          "openalex": [
+            {
+              "candidateId": "",
+              "displayName": "ROUX Fabien",
+              "fullName": "F. Roux",
+              "id": "G-121",
+              "labo": "LAB2",
+              "note": "mêlée",
+              "signaleLe": "",
+              "uid": "roux-f",
+              "url": "https://openalex.org/",
+            },
+          ],
+          "orcid": [
+            {
+              "candidateId": "0000-0002-0000-0023",
+              "displayName": "ROUX Fabien",
+              "fullName": "F. Roux",
+              "id": "G-121",
+              "labo": "LAB2",
+              "note": "mêlée",
+              "signaleLe": "",
+              "uid": "roux-f",
+              "url": "https://orcid.org/0000-0002-0000-0023",
+            },
+            {
+              "candidateId": "0000-0002-0000-0040",
+              "displayName": "SANS Uid",
+              "fullName": "U. Sans",
+              "id": "G-123",
+              "labo": "LAB2",
+              "note": "mêlée",
+              "signaleLe": "",
+              "uid": "sans-u",
+              "url": "https://orcid.org/0000-0002-0000-0040",
+            },
+          ],
+        },
+        "mode": "search",
+        "rows": [
+          {
+            "displayName": "MARTIN Bob",
+            "group": "personnel",
+            "id": "G-103",
+            "labo": "UNKNOWN",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "existing": [
+                  "000000019",
+                ],
+                "status": "present",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "martin-b2",
+          },
+          {
+            "displayName": "DURAND Chloé",
+            "group": "personnel",
+            "id": "G-104",
+            "labo": "",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "status": "none",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "ext_durand-c",
+          },
+          {
+            "displayName": "PETIT",
+            "group": "personnel",
+            "id": "G-105",
+            "labo": "LAB2",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "status": "none",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "Petit-D",
+          },
+          {
+            "displayName": "LEMOINE Emma",
+            "group": "personnel",
+            "id": "G-120",
+            "labo": "LAB1",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "existing": [
+                  "000000035",
+                ],
+                "status": "present",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "fill": [
+                  {
+                    "candidate": {
+                      "details": [],
+                      "emptyRecord": false,
+                      "evidence": [
+                        "email",
+                      ],
+                      "forms": [],
+                      "fullName": "Emma Lemoine",
+                      "id": "0000-0002-0000-0007",
+                      "ids": {
+                        "idhal": "",
+                        "orcid": "0000-0002-0000-0007",
+                        "scopus": "",
+                      },
+                      "matchedIds": [],
+                      "score": "fort",
+                      "url": "https://orcid.org/0000-0002-0000-0007",
+                    },
+                    "matchedIds": [],
+                    "proposals": [
+                      {
+                        "after": "0000-0002-0000-0007",
+                        "field": "ORCID",
+                        "label": "ORCID",
+                      },
+                    ],
+                    "score": "fort",
+                  },
+                ],
+                "status": "strong",
+              },
+              "scopus": {
+                "fill": [
+                  {
+                    "candidate": {
+                      "details": [
+                        "Nantes Université",
+                        "8 document(s)",
+                      ],
+                      "evidence": [
+                        "affiliation",
+                      ],
+                      "forms": [],
+                      "fullName": "Lemoine, Emma",
+                      "id": "57000000001",
+                      "ids": {
+                        "orcid": "",
+                        "scopus": "57000000001",
+                      },
+                      "matchedIds": [],
+                      "score": "fort",
+                      "suspect": [],
+                      "url": "https://www.scopus.com/authid/detail.uri?authorId=57000000001",
+                    },
+                    "matchedIds": [],
+                    "proposals": [
+                      {
+                        "after": "57000000001",
+                        "field": "ID_SCOPUS",
+                        "label": "Scopus",
+                      },
+                    ],
+                    "score": "fort",
+                  },
+                ],
+                "status": "strong",
+              },
+            },
+            "uid": "lemoine-e",
+          },
+          {
+            "displayName": "ROUX Fabien",
+            "group": "personnel",
+            "id": "G-121",
+            "labo": "LAB2",
+            "sources": {
+              "hal": {
+                "status": "not_found",
+              },
+              "idref": {
+                "status": "not_found",
+              },
+              "openalex": {
+                "ambiguous": {
+                  "candidates": [
+                    {
+                      "details": [],
+                      "evidence": [],
+                      "forms": [],
+                      "fullName": "Fabien Roux",
+                      "id": "A20",
+                      "ids": {
+                        "openalex": "A20",
+                        "orcid": "",
+                      },
+                      "matchedIds": [],
+                      "score": "moyen",
+                      "suspect": [],
+                      "url": "https://openalex.org/A20",
+                    },
+                    {
+                      "details": [],
+                      "evidence": [],
+                      "forms": [],
+                      "fullName": "F. Roux",
+                      "id": "A21",
+                      "ids": {
+                        "openalex": "A21",
+                        "orcid": "",
+                      },
+                      "matchedIds": [],
+                      "score": "moyen",
+                      "suspect": [],
+                      "url": "https://openalex.org/A21",
+                    },
+                  ],
+                },
+                "status": "ambiguous",
+              },
+              "orcid": {
+                "ambiguous": {
+                  "candidates": [
+                    {
+                      "details": [],
+                      "emptyRecord": false,
+                      "evidence": [],
+                      "forms": [],
+                      "fullName": "Fabien Roux",
+                      "id": "0000-0002-0000-0015",
+                      "ids": {
+                        "idhal": "",
+                        "orcid": "0000-0002-0000-0015",
+                        "scopus": "",
+                      },
+                      "matchedIds": [],
+                      "score": "moyen",
+                      "url": "https://orcid.org/0000-0002-0000-0015",
+                    },
+                  ],
+                },
+                "status": "ambiguous",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "roux-f",
+          },
+          {
+            "displayName": "FAURE Gaël",
+            "group": "personnel",
+            "id": "G-122",
+            "labo": "LAB1",
+            "sources": {
+              "hal": {
+                "existing": [
+                  "gael-faure",
+                ],
+                "status": "present",
+              },
+              "idref": {
+                "existing": [
+                  "000000078",
+                ],
+                "status": "present",
+              },
+              "openalex": {
+                "fill": [
+                  {
+                    "candidate": {
+                      "details": [],
+                      "evidence": [
+                        "ikg",
+                      ],
+                      "forms": [],
+                      "fullName": "Gaël Faure",
+                      "id": "A11",
+                      "ids": {
+                        "openalex": "A11",
+                        "orcid": "",
+                      },
+                      "matchedIds": [],
+                      "score": "fort",
+                      "suspect": [],
+                      "url": "https://openalex.org/A11",
+                    },
+                    "matchedIds": [],
+                    "proposals": [
+                      {
+                        "after": "A11",
+                        "field": "OpenAlex_ids",
+                        "label": "OpenAlex",
+                      },
+                    ],
+                    "score": "fort",
+                  },
+                ],
+                "status": "strong",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "faure-g",
+          },
+          {
+            "displayName": "SANS Uid",
+            "group": "personnel",
+            "id": "G-123",
+            "labo": "LAB2",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "status": "none",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "ambiguous": {
+                  "candidates": [
+                    {
+                      "details": [],
+                      "emptyRecord": false,
+                      "evidence": [],
+                      "forms": [],
+                      "fullName": "Uid Sans",
+                      "id": "0000-0002-0000-0031",
+                      "ids": {
+                        "idhal": "",
+                        "orcid": "0000-0002-0000-0031",
+                        "scopus": "",
+                      },
+                      "matchedIds": [],
+                      "score": "moyen",
+                      "url": "https://orcid.org/0000-0002-0000-0031",
+                    },
+                    {
+                      "details": [],
+                      "emptyRecord": false,
+                      "evidence": [],
+                      "forms": [],
+                      "fullName": "U. Sans",
+                      "id": "0000-0002-0000-0040",
+                      "ids": {
+                        "idhal": "",
+                        "orcid": "0000-0002-0000-0040",
+                        "scopus": "",
+                      },
+                      "matchedIds": [],
+                      "score": "faible",
+                      "url": "https://orcid.org/0000-0002-0000-0040",
+                    },
+                  ],
+                },
+                "status": "ambiguous",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "sans-u",
+          },
+        ],
+        "sources": [
+          "idref",
+          "orcid",
+          "hal",
+          "openalex",
+          "scopus",
+        ],
+      },
+    ],
+    "state": "2ad3dc08d903d7cf",
+    "step": "reject candidates (ambiguous ones, the strong IdRef one), then change the decision",
+  },
+  {
+    "result": [
+      {
+        "updated": 3,
+      },
+      "403 Forbidden",
+      {
+        "generatedAt": "",
+        "labos": [
+          "LAB1",
+          "LAB2",
+          "UNKNOWN",
+          "zzz",
+        ],
+        "melees": {
+          "hal": [
+            {
+              "candidateId": "123456",
+              "displayName": "ROUX Fabien",
+              "fullName": "Fabien Roux",
+              "id": "G-121",
+              "labo": "LAB2",
+              "note": "mêlée",
+              "signaleLe": "",
+              "uid": "roux-f",
+              "url": "https://hal.science/search/index/q/*/authIdHal_i/123456",
+            },
+          ],
+          "idref": [
+            {
+              "candidateId": "000000051",
+              "displayName": "ROUX Fabien",
+              "fullName": "Roux, Fabien",
+              "id": "G-121",
+              "labo": "LAB2",
+              "note": "mêlée",
+              "signaleLe": "",
+              "uid": "roux-f",
+              "url": "https://www.idref.fr/000000051",
+            },
+          ],
+          "openalex": [
+            {
+              "candidateId": "",
+              "displayName": "ROUX Fabien",
+              "fullName": "F. Roux",
+              "id": "G-121",
+              "labo": "LAB2",
+              "note": "mêlée",
+              "signaleLe": "",
+              "uid": "roux-f",
+              "url": "https://openalex.org/",
+            },
+          ],
+          "orcid": [
+            {
+              "candidateId": "0000-0002-0000-0023",
+              "displayName": "ROUX Fabien",
+              "fullName": "F. Roux",
+              "id": "G-121",
+              "labo": "LAB2",
+              "note": "mêlée",
+              "signaleLe": "",
+              "uid": "roux-f",
+              "url": "https://orcid.org/0000-0002-0000-0023",
+            },
+            {
+              "candidateId": "0000-0002-0000-0040",
+              "displayName": "SANS Uid",
+              "fullName": "U. Sans",
+              "id": "G-123",
+              "labo": "LAB2",
+              "note": "mêlée",
+              "signaleLe": "",
+              "uid": "sans-u",
+              "url": "https://orcid.org/0000-0002-0000-0040",
+            },
+          ],
+        },
+        "mode": "search",
+        "rows": [
+          {
+            "displayName": "MARTIN Bob",
+            "group": "personnel",
+            "id": "G-103",
+            "labo": "UNKNOWN",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "existing": [
+                  "000000019",
+                ],
+                "status": "present",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "martin-b2",
+          },
+          {
+            "displayName": "DURAND Chloé",
+            "group": "personnel",
+            "id": "G-104",
+            "labo": "",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "status": "none",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "ext_durand-c",
+          },
+          {
+            "displayName": "PETIT",
+            "group": "personnel",
+            "id": "G-105",
+            "labo": "LAB2",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "status": "none",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "Petit-D",
+          },
+          {
+            "displayName": "LEMOINE Emma",
+            "group": "personnel",
+            "id": "G-120",
+            "labo": "LAB1",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "existing": [
+                  "000000035",
+                ],
+                "status": "present",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "existing": [
+                  "0000-0002-0000-0007",
+                ],
+                "status": "present",
+              },
+              "scopus": {
+                "existing": [
+                  "57000000001",
+                ],
+                "status": "present",
+              },
+            },
+            "uid": "lemoine-e",
+          },
+          {
+            "displayName": "ROUX Fabien",
+            "group": "personnel",
+            "id": "G-121",
+            "labo": "LAB2",
+            "sources": {
+              "hal": {
+                "status": "not_found",
+              },
+              "idref": {
+                "status": "not_found",
+              },
+              "openalex": {
+                "ambiguous": {
+                  "candidates": [
+                    {
+                      "details": [],
+                      "evidence": [],
+                      "forms": [],
+                      "fullName": "Fabien Roux",
+                      "id": "A20",
+                      "ids": {
+                        "openalex": "A20",
+                        "orcid": "",
+                      },
+                      "matchedIds": [],
+                      "score": "moyen",
+                      "suspect": [],
+                      "url": "https://openalex.org/A20",
+                    },
+                    {
+                      "details": [],
+                      "evidence": [],
+                      "forms": [],
+                      "fullName": "F. Roux",
+                      "id": "A21",
+                      "ids": {
+                        "openalex": "A21",
+                        "orcid": "",
+                      },
+                      "matchedIds": [],
+                      "score": "moyen",
+                      "suspect": [],
+                      "url": "https://openalex.org/A21",
+                    },
+                  ],
+                },
+                "status": "ambiguous",
+              },
+              "orcid": {
+                "existing": [
+                  "0000-0002-0000-0015",
+                ],
+                "status": "present",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "roux-f",
+          },
+          {
+            "displayName": "FAURE Gaël",
+            "group": "personnel",
+            "id": "G-122",
+            "labo": "LAB1",
+            "sources": {
+              "hal": {
+                "existing": [
+                  "gael-faure",
+                ],
+                "status": "present",
+              },
+              "idref": {
+                "existing": [
+                  "000000078",
+                ],
+                "status": "present",
+              },
+              "openalex": {
+                "fill": [
+                  {
+                    "candidate": {
+                      "details": [],
+                      "evidence": [
+                        "ikg",
+                      ],
+                      "forms": [],
+                      "fullName": "Gaël Faure",
+                      "id": "A11",
+                      "ids": {
+                        "openalex": "A11",
+                        "orcid": "",
+                      },
+                      "matchedIds": [],
+                      "score": "fort",
+                      "suspect": [],
+                      "url": "https://openalex.org/A11",
+                    },
+                    "matchedIds": [],
+                    "proposals": [
+                      {
+                        "after": "A11",
+                        "field": "OpenAlex_ids",
+                        "label": "OpenAlex",
+                      },
+                    ],
+                    "score": "fort",
+                  },
+                ],
+                "status": "strong",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "faure-g",
+          },
+          {
+            "displayName": "SANS Uid",
+            "group": "personnel",
+            "id": "G-123",
+            "labo": "LAB2",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "status": "none",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "existing": [
+                  "0000-0002-0000-0031",
+                ],
+                "status": "present",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "sans-u",
+          },
+        ],
+        "sources": [
+          "idref",
+          "orcid",
+          "hal",
+          "openalex",
+          "scopus",
+        ],
+      },
+    ],
+    "state": "7ed36e6a41da9919",
+    "step": "apply the selection: every strong candidate, the first ambiguous one",
+  },
+  {
+    "result": [
+      [
+        [
+          "G-120",
+          "000000035",
+        ],
+      ],
+      [
+        "G-122::idref",
+      ],
+      {
+        "updated": 1,
+      },
+      {
+        "updated": 1,
+      },
+      {
+        "generatedAt": "",
+        "labos": [
+          "LAB1",
+          "LAB2",
+          "UNKNOWN",
+          "zzz",
+        ],
+        "melees": {
+          "hal": [
+            {
+              "candidateId": "123456",
+              "displayName": "ROUX Fabien",
+              "fullName": "Fabien Roux",
+              "id": "G-121",
+              "labo": "LAB2",
+              "note": "mêlée",
+              "signaleLe": "",
+              "uid": "roux-f",
+              "url": "https://hal.science/search/index/q/*/authIdHal_i/123456",
+            },
+          ],
+          "idref": [
+            {
+              "candidateId": "000000051",
+              "displayName": "ROUX Fabien",
+              "fullName": "Roux, Fabien",
+              "id": "G-121",
+              "labo": "LAB2",
+              "note": "mêlée",
+              "signaleLe": "",
+              "uid": "roux-f",
+              "url": "https://www.idref.fr/000000051",
+            },
+          ],
+          "openalex": [
+            {
+              "candidateId": "",
+              "displayName": "ROUX Fabien",
+              "fullName": "F. Roux",
+              "id": "G-121",
+              "labo": "LAB2",
+              "note": "mêlée",
+              "signaleLe": "",
+              "uid": "roux-f",
+              "url": "https://openalex.org/",
+            },
+          ],
+          "orcid": [
+            {
+              "candidateId": "0000-0002-0000-0023",
+              "displayName": "ROUX Fabien",
+              "fullName": "F. Roux",
+              "id": "G-121",
+              "labo": "LAB2",
+              "note": "mêlée",
+              "signaleLe": "",
+              "uid": "roux-f",
+              "url": "https://orcid.org/0000-0002-0000-0023",
+            },
+            {
+              "candidateId": "0000-0002-0000-0040",
+              "displayName": "SANS Uid",
+              "fullName": "U. Sans",
+              "id": "G-123",
+              "labo": "LAB2",
+              "note": "mêlée",
+              "signaleLe": "",
+              "uid": "sans-u",
+              "url": "https://orcid.org/0000-0002-0000-0040",
+            },
+          ],
+        },
+        "mode": "verify",
+        "rows": [
+          {
+            "displayName": "MARTIN Bob",
+            "group": "personnel",
+            "id": "G-103",
+            "labo": "UNKNOWN",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "existing": [
+                  "000000019",
+                ],
+                "status": "present",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "martin-b2",
+          },
+          {
+            "displayName": "DURAND Chloé",
+            "group": "personnel",
+            "id": "G-104",
+            "labo": "",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "status": "none",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "ext_durand-c",
+          },
+          {
+            "displayName": "PETIT",
+            "group": "personnel",
+            "id": "G-105",
+            "labo": "LAB2",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "status": "none",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "status": "none",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "Petit-D",
+          },
+          {
+            "displayName": "LEMOINE Emma",
+            "group": "personnel",
+            "id": "G-120",
+            "labo": "LAB1",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "existing": [
+                  "000000043",
+                ],
+                "status": "present",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "existing": [
+                  "0000-0002-0000-0007",
+                ],
+                "status": "present",
+              },
+              "scopus": {
+                "existing": [
+                  "57000000001",
+                ],
+                "status": "present",
+              },
+            },
+            "uid": "lemoine-e",
+          },
+          {
+            "displayName": "ROUX Fabien",
+            "group": "personnel",
+            "id": "G-121",
+            "labo": "LAB2",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "status": "none",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "existing": [
+                  "0000-0002-0000-0015",
+                ],
+                "status": "present",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "roux-f",
+          },
+          {
+            "displayName": "FAURE Gaël",
+            "group": "personnel",
+            "id": "G-122",
+            "labo": "LAB1",
+            "sources": {
+              "hal": {
+                "existing": [
+                  "gael-faure",
+                ],
+                "status": "present",
+              },
+              "idref": {
+                "existing": [
+                  "000000078",
+                ],
+                "status": "present",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "existing": [
+                  "0000-0002-0000-0001",
+                ],
+                "status": "present",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "faure-g",
+          },
+          {
+            "displayName": "SANS Uid",
+            "group": "personnel",
+            "id": "G-123",
+            "labo": "LAB2",
+            "sources": {
+              "hal": {
+                "status": "none",
+              },
+              "idref": {
+                "status": "none",
+              },
+              "openalex": {
+                "status": "none",
+              },
+              "orcid": {
+                "existing": [
+                  "0000-0002-0000-0031",
+                ],
+                "status": "present",
+              },
+              "scopus": {
+                "status": "none",
+              },
+            },
+            "uid": "sans-u",
+          },
+        ],
+        "sources": [
+          "idref",
+          "orcid",
+          "hal",
+          "openalex",
+          "scopus",
+        ],
+      },
+    ],
+    "state": "216a87cbbd933d2e",
+    "step": "verify: the replaced IdRef record, the name mismatch confirmed",
+  },
+]
+`;

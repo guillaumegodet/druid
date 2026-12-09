@@ -18,6 +18,7 @@ import { loadDirectory, loadWork } from '../migration/loadPg';
 import { gristDirectoryFixture, row } from './fixtures/gristDirectory';
 import { gristWorkFixture } from './fixtures/gristWork';
 import { memoryGrist } from './fixtures/memoryGrist';
+import { digest } from './fixtures/digest';
 import { buildMergeProposal, pickDefaultKeep, resolveMergeFields } from '../mergeProposal';
 
 const url = process.env.DATABASE_URL;
@@ -209,7 +210,7 @@ describe.skipIf(!url)('DirectoryCommands contract: Grist = PostgreSQL', () => {
       rows: normalizedRows(await s.repo.recordRows([103, 104, 105, 106, 110, 111, 112], ALL)),
     });
     const directory = transformDirectory(dir);
-    const results: { step: string; grist: unknown; pg: unknown; differences: string[] }[] = [];
+    const results: { step: string; grist: unknown; pg: unknown; state: unknown; differences: string[] }[] = [];
     await expect(db!.transaction().execute(async (trx) => {
       await sql`SELECT pg_advisory_xact_lock(726104)`.execute(trx);
       await loadDirectory(trx, directory.rows, directory.report);
@@ -223,13 +224,16 @@ describe.skipIf(!url)('DirectoryCommands contract: Grist = PostgreSQL', () => {
         const [g, p] = [await run(grist, gristPeople), await run(pg, pgPeople)];
         // Accepted difference: PostgreSQL stores an identifier without the spaces typed around it (as the import does).
         const accepted = (d: string) => { const m = /\.identifiers\.\w+: "(.*)" ≠ "(.*)"$/.exec(d); return !!m && m[1].trim() === m[2]; };
-        results.push({ step: name, grist: g, pg: p, differences: differences(await read(grist), await read(pg)).filter((d) => !accepted(d)) });
+        const [gristState, pgState] = [await read(grist), await read(pg)];
+        results.push({ step: name, grist: g, pg: p, state: pgState, differences: differences(gristState, pgState).filter((d) => !accepted(d)) });
       }
       throw new Rollback();
     })).rejects.toBeInstanceOf(Rollback);
 
     if (process.env.CONTRACT_DEBUG) for (const r of results) console.log(JSON.stringify({ step: r.step, grist: r.grist, pg: r.pg, differences: r.differences.length }));
     for (const r of results) expect({ step: r.step, result: r.pg, differences: r.differences }).toEqual({ step: r.step, result: r.grist, differences: [] });
+    expect(results.map((r) => ({ step: r.step, result: r.pg, state: digest(r.state) }))).toMatchSnapshot();
+    expect(results.at(-1)!.state).toMatchSnapshot('directory after the scenario');
   });
 });
 

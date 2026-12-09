@@ -23,6 +23,7 @@ import { loadDirectory, loadWork } from '../migration/loadPg';
 import { gristDirectoryFixture, row } from './fixtures/gristDirectory';
 import { gristWorkFixture } from './fixtures/gristWork';
 import { memoryGrist } from './fixtures/memoryGrist';
+import { digest } from './fixtures/digest';
 import { observeLdapFields } from '../directory/pg/ldapObserve';
 
 const url = process.env.DATABASE_URL;
@@ -271,7 +272,7 @@ describe.skipIf(!url)('LdapCommands and AlignCommands contract: Grist = PostgreS
       return byUid;
     });
     const directory = transformDirectory(dir);
-    const results: { step: string; grist: unknown; pg: unknown; differences: string[] }[] = [];
+    const results: { step: string; grist: unknown; pg: unknown; state: unknown; differences: string[] }[] = [];
     await expect(db!.transaction().execute(async (trx) => {
       await sql`SELECT pg_advisory_xact_lock(726104)`.execute(trx);
       await loadDirectory(trx, directory.rows, directory.report);
@@ -288,12 +289,15 @@ describe.skipIf(!url)('LdapCommands and AlignCommands contract: Grist = PostgreS
       for (const [name, step] of STEPS) {
         const run = (s: Store) => step(s).catch((e) => `${e.status ?? ''} ${e.message}`);
         const [g, p] = [outsideGroup(uidTakenByPerson(withoutMergedProposals(await run(grist)))), outsideGroup(await run(pg))];
-        results.push({ step: name, grist: g, pg: p, differences: differences(await read(grist), await read(pg)) });
+        const [gristState, pgState] = [await read(grist), await read(pg)];
+        results.push({ step: name, grist: g, pg: p, state: pgState, differences: differences(gristState, pgState) });
       }
       throw new Rollback();
     })).rejects.toBeInstanceOf(Rollback);
 
     if (process.env.CONTRACT_DEBUG) for (const r of results) console.log(JSON.stringify({ step: r.step, result: differences(r.grist, r.pg), differences: r.differences }));
     for (const r of results) expect({ step: r.step, result: r.pg, differences: r.differences }).toEqual({ step: r.step, result: r.grist, differences: [] });
+    expect(results.map((r) => ({ step: r.step, result: r.pg, state: digest(r.state) }))).toMatchSnapshot();
+    expect(results.at(-1)!.state).toMatchSnapshot('directory and reviews after the scenario');
   });
 });

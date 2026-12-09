@@ -149,6 +149,7 @@ describe.skipIf(!url)('Table view contract: Grist document = PostgreSQL', () => 
 
     expect(results.map((r) => ({ step: r.step, differences: differences(r.grist, r.pg) })))
       .toEqual(results.map((r) => ({ step: r.step, differences: [] })));
+    expect(results.map((r) => ({ step: r.step, result: r.pg }))).toMatchSnapshot();
     expect(refusals).toEqual([
       '404 Table not found on PostgreSQL: Newsletter',
       '501 Adding rows not supported on PostgreSQL for Annuaire',

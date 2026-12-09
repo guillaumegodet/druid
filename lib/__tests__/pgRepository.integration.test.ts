@@ -115,6 +115,8 @@ describe.skipIf(!url)('DirectoryRepository contract: Grist = PostgreSQL', () => 
     // Structures: the Grist rows the import leaves out (duplicated local_id, no local_id) are the only difference.
     const gristStructures = (got.structures[0] as any[]).filter((s) => !['S-13', 'S-14'].includes(s.id));
     expect(differences(gristStructures, got.structures[1], 'structures')).toEqual([]);
+    expect(Object.fromEntries(Object.entries(got).filter(([name]) => name !== 'pgUpdatedAt')
+      .map(([name, [, pgRead]]) => [name, withoutMergedMarks(pgRead)]))).toMatchSnapshot();
     expect(got.pgUpdatedAt[1]).toMatch(/^\d{4}-\d{2}-\d{2}T/);
   });
 
