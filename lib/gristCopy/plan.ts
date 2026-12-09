@@ -1,18 +1,21 @@
 // Copy of the PostgreSQL directory into the Grist document (druid-internal docs/plan-migration-postgresql.md, lot 8 e).
 //
-// Once an instance runs on PostgreSQL, its Grist document becomes a read-only copy, refreshed every night: the managers
-// keep their work tables and their `Ref` columns to the Annuaire (D4), and the copy is the way back to Grist (lot 7).
-// The source is the PostgreSQL « tables » view (tableClient.ts), which shows the migrated tables as the document they
-// came from, with the same row ids: a row is added, updated or removed by its id, so the references stay right.
+// The former Grist document of an instance is a read-only copy, refreshed every night: the managers keep their work
+// tables and their `Ref` columns to the Annuaire (D4). It is the last use of Grist, kept until October 2027 at least
+// (druid-internal docs/plan-retrait-grist.md, D1); nothing but scripts/copy_pg_to_grist.ts imports lib/gristCopy/
+// (gristCopyIsolation.test.ts), so that removing it is one folder, one script and one ofelia job.
+// The source is the PostgreSQL « tables » view (lib/directory/pg/tableClient.ts), which shows the migrated tables as
+// the document they came from, with the same row ids: a row is added, updated or removed by its id, so the references
+// stay right.
 //
 // Pure: the plan of one table. Only the document's data columns are written — never a formula column (writing one
 // would turn it into a data column), nor `manualSort` / helper columns; a field of the source the document has no
 // column for is reported, not created.
-import type { GristRecord } from '../gristMapping';
+import type { GristRecord } from '../directory/gristMapping';
 
 export const COPIED_TABLES = ['Etablissements', 'Structures', 'Annuaire'] as const;
 
-interface GristColumn { id: string; fields: Record<string, any> }
+export interface GristColumn { id: string; fields: Record<string, any> }
 
 export interface TableCopyPlan {
   table: string;
@@ -139,7 +142,7 @@ export const massRemoval = (plan: TableCopyPlan, share = 0.05, floor = 50): bool
 
 /**
  * Target document and key of the copy (druid-internal docs/plan-retrait-grist.md, D3): GRIST_COPY_DOC_ID and
- * GRIST_COPY_API_KEY (the former VITE_GRIST_DOC_ID / GRIST_API_KEY were read until 2.28).
+ * GRIST_COPY_API_KEY (the former VITE_GRIST_DOC_ID / GRIST_API_KEY were read until 2.28); GRIST_API_BASE optional.
  */
 export const copyTargetFromEnv = (env: Record<string, string | undefined>) => ({
   docId: (env.GRIST_COPY_DOC_ID || '').trim(),

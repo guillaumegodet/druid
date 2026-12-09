@@ -1,52 +1,47 @@
 // Grist REST client of the nightly copy of the directory into the Grist document of the managers (ofelia job
 // druid-pg-to-grist, scripts/copy_pg_to_grist.ts) — the last use of Grist (druid-internal docs/plan-retrait-grist.md,
-// D1). Formerly the client of the Grist storage, removed in lot 2. Same shape as the PostgreSQL table view (TableClient).
-import type { TableClient } from '../directory/ports';
+// D1). Reduced to what the copy uses (lot 6): read the rows and the columns of a table, apply user actions.
+import type { GristRecord } from '../directory/gristMapping';
+import type { GristColumn } from './plan';
 
-interface GristClientOptions {
+interface GristCopyClientOptions {
   apiBase: string;
   docId: string;
-  apiKey?: string;
+  apiKey: string;
   userAgent?: string;
   fetch?: typeof fetch;
 }
 
-export const createGristClient = ({ apiBase, docId, apiKey, userAgent, fetch: fetchImpl }: GristClientOptions): TableClient => {
+export interface GristCopyClient {
+  /** Rows of a table of the document. */
+  records(table: string): Promise<GristRecord[]>;
+  /** Columns of a table (id + fields: type, isFormula…). */
+  columns(table: string): Promise<GristColumn[]>;
+  /** POST /apply, one request per action (BulkAddRecord takes explicit row ids, the REST /records does not). */
+  apply(actions: unknown[][]): Promise<void>;
+}
+
+export const createGristCopyClient = ({ apiBase, docId, apiKey, userAgent, fetch: fetchImpl }: GristCopyClientOptions): GristCopyClient => {
   const doFetch = fetchImpl ?? fetch;
   const docUrl = `${apiBase.replace(/\/+$/, '')}/docs/${encodeURIComponent(docId)}`;
-  const call = async (url: string, method = 'GET', body?: unknown): Promise<any> => {
-    const headers: Record<string, string> = { Accept: 'application/json' };
-    if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
+  const call = async (path: string, method = 'GET', body?: unknown): Promise<any> => {
+    const headers: Record<string, string> = { Accept: 'application/json', Authorization: `Bearer ${apiKey}` };
     if (userAgent) headers['User-Agent'] = userAgent;
     if (body !== undefined) headers['Content-Type'] = 'application/json';
-    const resp = await doFetch(url, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    const resp = await doFetch(`${docUrl}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
     if (!resp.ok) {
       const detail = (await resp.text().catch(() => '')).slice(0, 300);
-      // `status` lets a caller tell a missing table (404) from a failure.
-      throw Object.assign(new Error(`Grist HTTP ${resp.status} on ${method} ${url.slice(docUrl.length) || '/'}${detail ? `: ${detail}` : ''}`),
-        { status: resp.status });
+      throw new Error(`Grist HTTP ${resp.status} on ${method} ${path}${detail ? `: ${detail}` : ''}`);
     }
     const text = await resp.text();
     return text ? JSON.parse(text) : null;
   };
-  const get = (url: string) => call(url);
-  const tableUrl = (table: string) => `${docUrl}/tables/${encodeURIComponent(table)}`;
+  const tableUrl = (table: string) => `/tables/${encodeURIComponent(table)}`;
   return {
-    docUpdatedAt: async () => String((await get(docUrl))?.updatedAt || ''),
-    records: async (table, filter) => {
-      const query = filter ? `?filter=${encodeURIComponent(JSON.stringify(filter))}` : '';
-      return (await get(`${docUrl}/tables/${encodeURIComponent(table)}/records${query}`))?.records ?? [];
+    records: async (table) => (await call(`${tableUrl(table)}/records`))?.records ?? [],
+    columns: async (table) => (await call(`${tableUrl(table)}/columns`))?.columns ?? [],
+    apply: async (actions) => {
+      for (const action of actions) await call('/apply', 'POST', [action]);
     },
-    tableIds: async () => ((await get(`${docUrl}/tables`))?.tables ?? []).map((t: { id: string }) => t.id),
-    columns: async (table) => (await get(`${tableUrl(table)}/columns`))?.columns ?? [],
-    addColumns: async (table, columns) => { await call(`${tableUrl(table)}/columns`, 'POST', { columns }); },
-    updateColumns: async (table, columns) => { await call(`${tableUrl(table)}/columns`, 'PATCH', { columns }); },
-    addTables: async (tables) => { await call(`${docUrl}/tables`, 'POST', { tables }); },
-    addRecords: async (table, records) =>
-      ((await call(`${tableUrl(table)}/records`, 'POST', { records }))?.records ?? []).map((r: { id: number }) => r.id),
-    updateRecords: async (table, records) => { await call(`${tableUrl(table)}/records`, 'PATCH', { records }); },
-    deleteRecords: async (table, ids) => { await call(`${tableUrl(table)}/data/delete`, 'POST', ids); },
-    sql: async (query, args) => ((await call(`${docUrl}/sql`, 'POST', { sql: query, args }))?.records ?? [])
-      .map((r: { fields: Record<string, any> }) => r.fields),
   };
 };

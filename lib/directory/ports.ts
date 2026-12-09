@@ -60,8 +60,7 @@ export interface LdapCacheSnapshot {
 /**
  * The directory and work tables seen as the former Grist document — table names, row ids and record fields (« table
  * view », lib/directory/pg/tableClient.ts). The sync and alignment scripts still read and write through it; it gives way
- * to the domain commands in phase 2 of docs/plan-retrait-grist.md. The client of the nightly copy to Grist has the
- * same shape (lib/gristCopy/client.ts).
+ * to the domain commands in phase 2 of docs/plan-retrait-grist.md.
  */
 export interface TableClient {
   /** Version of the data (ISO), '' when unknown. */

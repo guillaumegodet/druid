@@ -68,9 +68,6 @@ export interface StructuresLdapDiff {
   orphelins: { id: string; local_id: string; displayName: string }[];
 }
 
-/**
- * Service to interact with the collaborative Grist document.
- */
 /** LDAP entry proposed to attach a record without uid (search by email). */
 export interface LdapCandidateMatch {
   uid: string;

@@ -1,7 +1,8 @@
 // Copy of the PostgreSQL directory into the Grist document (druid-internal docs/plan-migration-postgresql.md, lot 8 e):
 // plan by row id, formula columns never written, Grist actions, mass removal guard. Fictitious data only.
 import { describe, it, expect } from 'vitest';
-import { planTableCopy, copyActions, copyTargetFromEnv, massRemoval, normalizeCell, writableColumns } from '../directory/pg/gristCopy';
+import { planTableCopy, copyActions, copyTargetFromEnv, massRemoval, normalizeCell, writableColumns } from '../gristCopy/plan';
+import { createGristCopyClient } from '../gristCopy/client';
 
 const COLUMNS = [
   { id: 'Nom', fields: { type: 'Text', isFormula: false } },
@@ -93,5 +94,39 @@ describe('copyTargetFromEnv (druid-internal docs/plan-retrait-grist.md, D3)', ()
     expect(copyTargetFromEnv({ VITE_GRIST_DOC_ID: 'old', GRIST_API_KEY: 'k0', GRIST_API_BASE: 'https://grist.test/api/' }))
       .toEqual({ docId: '', apiKey: '', apiBase: 'https://grist.test/api' });
     expect(copyTargetFromEnv({})).toMatchObject({ docId: '', apiKey: '' });
+  });
+});
+
+describe('createGristCopyClient (druid-internal docs/plan-retrait-grist.md, lot 6)', () => {
+  it('reads rows and columns, applies one action per request, with the key and the user agent', async () => {
+    const seen: string[] = [];
+    const headers: Record<string, string>[] = [];
+    const fetchImpl = async (url: string, init: RequestInit = {}) => {
+      seen.push(`${init.method || 'GET'} ${decodeURIComponent(url).replace('https://grist.test/api/docs/DOC', '')} ${init.body ?? ''}`.trim());
+      headers.push(init.headers as Record<string, string>);
+      const path = new URL(url).pathname;
+      const body = path.endsWith('/columns') ? { columns: [{ id: 'Nom', fields: { type: 'Text' } }] }
+        : path.endsWith('/records') ? { records: [{ id: 3, fields: { Nom: 'x' } }] } : null;
+      return new Response(body ? JSON.stringify(body) : '', { status: 200 });
+    };
+    const c = createGristCopyClient({ apiBase: 'https://grist.test/api/', docId: 'DOC', apiKey: 'k', userAgent: 'ua', fetch: fetchImpl as typeof fetch });
+    expect(await c.records('Annuaire')).toEqual([{ id: 3, fields: { Nom: 'x' } }]);
+    expect(await c.columns('Annuaire')).toEqual([{ id: 'Nom', fields: { type: 'Text' } }]);
+    await c.apply([['BulkRemoveRecord', 'Annuaire', [4]], ['BulkRemoveRecord', 'Annuaire', [5]]]);
+    expect(seen).toEqual([
+      'GET /tables/Annuaire/records',
+      'GET /tables/Annuaire/columns',
+      'POST /apply [["BulkRemoveRecord","Annuaire",[4]]]',
+      'POST /apply [["BulkRemoveRecord","Annuaire",[5]]]',
+    ]);
+    expect(headers.every((h) => h.Authorization === 'Bearer k' && h['User-Agent'] === 'ua')).toBe(true);
+  });
+
+  it('stops at the first refused action, with the status and the path, never the key', async () => {
+    let n = 0;
+    const fetchImpl = async () => (++n === 2 ? new Response('bad', { status: 400 }) : new Response('', { status: 200 }));
+    const c = createGristCopyClient({ apiBase: 'https://grist.test/api', docId: 'DOC', apiKey: 'secret', fetch: fetchImpl as typeof fetch });
+    const err = await c.apply([['A'], ['B'], ['C']]).catch((e: Error) => e);
+    expect([n, String(err)]).toEqual([2, 'Error: Grist HTTP 400 on POST /apply: bad']);
   });
 });

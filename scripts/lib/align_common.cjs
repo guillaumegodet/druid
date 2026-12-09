@@ -6,10 +6,11 @@
  *   - CLI option parsing (--mode=, --limit=, --labo=, --group=, --concurrency=…);
  *   - text normalization (see pydref.normalize) and PPN extraction;
  *   - HTTP with retry/timeout and concurrency pool;
- *   - Grist access (Annuaire, GET/POST/PATCH, blacklist of a review table);
+ *   - access to the directory tables (Annuaire, read/add/patch, blacklist of a review table), through the « tables »
+ *     view of PostgreSQL (the `grist*` helpers below keep the names of the former Grist document);
  *   - cache / progress files (at the app root, bind-mounted — see druid.yaml —
  *     and copied into dist/ for compatibility);
- *   - generic push of the suggestions into a collaborative Grist review table
+ *   - generic push of the suggestions into a review table (Alignement_<SOURCE>)
  *     (upsert by key, decided rows never touched again, purge of obsolete suggestions).
  *
  * Each source script keeps what is specific to it: remote API client,
@@ -319,7 +320,7 @@ const gristColumns = (table) => grist().columns(table);
 const gristAddColumns = (table, columns) => grist().addColumns(table, columns);
 const gristUpdateColumns = (table, columns) => grist().updateColumns(table, columns);
 
-/** Writes in batches of 100 (practical limit of the Grist API). */
+/** Writes in batches of 100 (inherited from the Grist API; kept to bound one transaction). */
 async function gristCreateRecords(table, rows) {
   const client = grist();
   for (let i = 0; i < rows.length; i += 100) {
@@ -496,7 +497,7 @@ async function loadRejected(table, idColumn, normId = (v) => String(v || '').tri
 }
 
 /**
- * Pushes suggestions into a collaborative Grist review table.
+ * Pushes suggestions into a review table (Alignement_<SOURCE>).
  *  - creates the table if needed (`columns` = full definition, Valider/Rejeter formulas included);
  *  - `desired`: Map key → fields of the row (key = `uid::identifier`, see `keyOf`);
  *  - `keyOf(rec)`: rebuilds that key from an existing row of the table;
