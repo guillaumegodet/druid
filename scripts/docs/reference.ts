@@ -5,24 +5,25 @@
  *   docs/reference/variables.md   environment variables read by the code, where, with their default;
  *   docs/reference/routes.md      HTTP routes: Express (server.cjs), Pages Functions (functions/), API /api/v1;
  *   docs/reference/scripts.md     scripts of scripts/: what they do (header comment), options, effect, how to run;
- *   docs/reference/openapi.json   OpenAPI 3.1 document of /api/v1 (comments of lib/directory/api.ts + body schemas).
+ *   docs/reference/openapi.json   OpenAPI 3.1 document of /api/v1 (comments of lib/directory/api.ts + body schemas);
+ *   docs/decisions/README.md      index of the decision records (number, title, date, status), from their front matter.
  *
  * Usage, from the root of the repository (git needed):
- *   npm run docs:reference                 writes the four files
+ *   npm run docs:reference                 writes the five files
  *   npm run docs:reference -- --check      exits 1 when one of them differs from the code (CI job `checks`)
  *
  * Also exits 1 when the code leaves a hole: a route of /api/v1 without comment, a body schema missing from
- * REQUEST_BODIES, a script without header comment, or a variable named in docs/exploitation/configuration.md that no
- * code reads.
+ * REQUEST_BODIES, a script without header comment, a variable named in docs/exploitation/configuration.md that no
+ * code reads, or a decision record whose front matter is incomplete.
  */
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { join, basename, extname } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { join, basename, extname, dirname } from 'node:path';
 import { z } from 'zod';
 import { createDirectoryApi, REQUEST_BODIES } from '../../lib/directory/api';
 
 const ROOT = process.cwd();
-const OUT_DIR = join(ROOT, 'docs', 'reference');
+const DOCS_DIR = join(ROOT, 'docs');
 const problems: string[] = [];
 
 const read = (file: string): string => readFileSync(join(ROOT, file), 'utf8');
@@ -416,15 +417,77 @@ const scriptsPage = (files: string[]): string => {
   return [...out, ...rows].join('\n') + '\n';
 };
 
+// ── Decision records (docs/decisions/) ───────────────────────────────────────────────────────────────────────────
+const DECISIONS_DIR = join(DOCS_DIR, 'decisions');
+const DECISION_FILE = /^(\d{4})-[a-z0-9-]+\.md$/;
+const DECISION_STATUS: Record<string, string> = { accepted: 'en vigueur', superseded: 'remplacée' };
+
+/** Flat `key: value` lines of a front matter (quotes removed): all a decision record needs. */
+const frontMatterOf = (text: string): Record<string, string> => {
+  const block = /^---\n([\s\S]*?)\n---\n/.exec(text)?.[1] ?? '';
+  return Object.fromEntries(block.split('\n').map((l) => /^(\w+):\s*(.*)$/.exec(l)).filter((m): m is RegExpExecArray => !!m)
+    .map((m) => [m[1], m[2].trim().replace(/^(['"])(.*)\1$/, '$2')]));
+};
+
+const decisionsPage = (): string => {
+  const records = readdirSync(DECISIONS_DIR).filter((f) => DECISION_FILE.test(f)).sort().map((file) => {
+    const num = DECISION_FILE.exec(file)![1];
+    const fm = frontMatterOf(readFileSync(join(DECISIONS_DIR, file), 'utf8'));
+    const where = `docs/decisions/${file}`;
+    const title = /^(\d{4})\. (.+)$/.exec(fm.title ?? '');
+    if (!title || title[1] !== num) problems.push(`${where}: title must read "${num}. <decision>"`);
+    if (!fm.description) problems.push(`${where}: no description`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fm.date ?? '')) problems.push(`${where}: date must be YYYY-MM-DD`);
+    if (!(fm.status in DECISION_STATUS)) problems.push(`${where}: status must be ${Object.keys(DECISION_STATUS).join(' or ')}`);
+    if ((fm.status === 'superseded') !== !!fm.supersededBy) problems.push(`${where}: supersededBy is required with, and only with, status superseded`);
+    return { file, num, title: title?.[2] ?? fm.title ?? file, date: fm.date ?? '', status: fm.status ?? '', by: fm.supersededBy ?? '' };
+  });
+  const seen = new Set<string>();
+  for (const r of records) {
+    if (seen.has(r.num)) problems.push(`docs/decisions/${r.file}: number ${r.num} already used`);
+    seen.add(r.num);
+    if (r.by && !records.some((x) => x.num === r.by)) problems.push(`docs/decisions/${r.file}: supersededBy ${r.by} does not exist`);
+  }
+  const fileOf = (num: string) => records.find((r) => r.num === num)?.file ?? '';
+  const statusOf = (r: (typeof records)[number]) =>
+    r.status === 'superseded' ? `remplacée par [${r.by}](${fileOf(r.by)})` : DECISION_STATUS[r.status] ?? r.status;
+  return [
+    ...frontMatter('Décisions', "Les décisions d'architecture de Druid, une par fiche : contexte, décision, conséquences et origine.", [
+      "Chaque fiche explique **pourquoi** le code est comme il est : ce qu'on a choisi, ce qu'on a écarté, et ce que cela",
+      "implique. Les fiches de domaine disent comment les règles s'appliquent ; ces fiches disent d'où elles viennent.",
+      '',
+      "Une décision n'est jamais effacée : quand une autre la remplace, sa fiche reste, avec le statut « remplacée ».",
+      '',
+      '## Ajouter une décision',
+      '',
+      '1. Copier une fiche existante sous le numéro suivant : `docs/decisions/<numéro>-<sujet>.md`.',
+      "2. Garder l'en-tête : `title` (« <numéro>. <décision> »), `description` (la décision en une phrase), `date`",
+      '   (`AAAA-MM-JJ`) et `status: accepted`.',
+      '3. Rédiger les quatre parties : **Contexte**, **Décision**, **Conséquences**, **Origine**.',
+      "4. Pour remplacer une décision : dans l'ancienne fiche, `status: superseded` et `supersededBy` (le numéro de la",
+      '   nouvelle, entre guillemets).',
+      '5. Lancer `npm run docs:reference` : cet index est régénéré, et la CI vérifie les en-têtes.',
+      '',
+      '## Index',
+    ]),
+    '| N° | Décision | Date | Statut |',
+    '|---|---|---|---|',
+    ...records.map((r) => `| ${r.num} | [${cell(r.title)}](${r.file}) | ${r.date} | ${statusOf(r)} |`),
+    '',
+  ].join('\n');
+};
+
 // ── Main ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 const main = () => {
   const files = tracked();
   const api = apiRoutes();
+  // Paths under docs/.
   const outputs: Record<string, string> = {
-    'variables.md': variablesPage(files),
-    'routes.md': routesPage(api, files),
-    'scripts.md': scriptsPage(files),
-    'openapi.json': `${JSON.stringify(openapiDocument(api), null, 2)}\n`,
+    'reference/variables.md': variablesPage(files),
+    'reference/routes.md': routesPage(api, files),
+    'reference/scripts.md': scriptsPage(files),
+    'reference/openapi.json': `${JSON.stringify(openapiDocument(api), null, 2)}\n`,
+    'decisions/README.md': decisionsPage(),
   };
   if (problems.length) {
     for (const p of problems) console.error(`reference: ${p}`);
@@ -432,18 +495,20 @@ const main = () => {
   }
   if (process.argv.includes('--check')) {
     const stale = Object.entries(outputs).filter(([name, text]) => {
-      try { return readFileSync(join(OUT_DIR, name), 'utf8') !== text; } catch { return true; }
-    }).map(([name]) => name);
+      try { return readFileSync(join(DOCS_DIR, name), 'utf8') !== text; } catch { return true; }
+    }).map(([name]) => `docs/${name}`);
     if (stale.length) {
-      console.error(`reference: docs/reference/${stale.join(', docs/reference/')} out of date — run \`npm run docs:reference\` and commit`);
+      console.error(`reference: ${stale.join(', ')} out of date — run \`npm run docs:reference\` and commit`);
       process.exit(1);
     }
-    console.log('reference: docs/reference up to date');
+    console.log('reference: generated pages up to date');
     return;
   }
-  mkdirSync(OUT_DIR, { recursive: true });
-  for (const [name, text] of Object.entries(outputs)) writeFileSync(join(OUT_DIR, name), text);
-  console.log(`reference: wrote docs/reference/{${Object.keys(outputs).join(',')}}`);
+  for (const [name, text] of Object.entries(outputs)) {
+    mkdirSync(dirname(join(DOCS_DIR, name)), { recursive: true });
+    writeFileSync(join(DOCS_DIR, name), text);
+  }
+  console.log(`reference: wrote ${Object.keys(outputs).map((n) => `docs/${n}`).join(', ')}`);
 };
 
 main();

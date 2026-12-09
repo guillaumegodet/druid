@@ -1,4 +1,4 @@
-# Paths kept out of the public repository (docs/archive/plan-instance-demo-cloudflare.md, part B):
-# internal working documentation (decision of 2026-09-24). One git pathspec prefix per line.
-docs/
+# Paths kept out of the public repository, hence out of the publication guard (docs/decisions/0005, part B of
+# the plan of 2026-09-24). One git pathspec prefix per line. docs/ left this list when the technical documentation
+# became public: it is checked like the code.
 CONTEXT_MEMORY.md

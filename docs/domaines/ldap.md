@@ -127,6 +127,6 @@ cache LDAP (voir [Tâches et doublons](taches-doublons.md#les-règles-de-détect
 
 ## Décisions
 
-- Le LDAP est une source des champs fusionnés, pas une autorité : une correction manuelle l'emporte.
-- Un compte hébergé ne dit rien de l'emploi ni de la présence.
-- Un départ constaté par les sources l'emporte sur une validation.
+- Le LDAP est une source des champs fusionnés, pas une autorité : une correction manuelle l'emporte ([0010](../decisions/0010-provenance-par-champ.md)).
+- Un compte hébergé ne dit rien de l'emploi ni de la présence ([0008](../decisions/0008-statut-en-trois-axes.md)).
+- Un départ constaté par les sources l'emporte sur une validation ([0009](../decisions/0009-depart-constate-prioritaire.md)).

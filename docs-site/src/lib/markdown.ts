@@ -39,6 +39,7 @@ const ORDER = [
 	'reference/variables',
 	'reference/routes',
 	'reference/scripts',
+	'decisions',
 ];
 export const inReadingOrder = (entries: CollectionEntry<'docs'>[]) =>
 	[...entries].sort((a, b) => {

@@ -157,7 +157,8 @@ l'Administration suit et relance ses traitements. L'onglet **Veille** interroge 
 
 ## Décisions
 
-- Les agrégations se font dans le navigateur, à partir d'un export figé : pas de base bibliométrique dans Druid.
+- Les agrégations se font dans le navigateur, à partir d'un export figé : pas de base bibliométrique dans Druid
+  ([0014](../decisions/0014-tableau-de-bord-sur-exports.md)).
 - Navigation en deux niveaux depuis le 13 octobre 2026, en gardant les clés d'onglet existantes.
 - La variante publique ne contient pas la liste des membres : les graphiques partagés ne nomment pas le personnel.
 - Les exports SVG et PDF sont vectoriels pour être acceptés par les revues et LaTeX ; le PNG reste le format de repli.

@@ -7,6 +7,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import type { Loader } from 'astro/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
+import { z } from 'astro/zod';
 import { DOCS_DIR, REPO_ROOT, lastCommitDate, slugOf } from './lib/repo.mjs';
 
 const pages = glob({ base: DOCS_DIR, pattern: '**/*.md', generateId: ({ entry }) => slugOf(entry) });
@@ -24,5 +25,16 @@ const datedPages: Loader = {
 };
 
 export const collections = {
-	docs: defineCollection({ loader: datedPages, schema: docsSchema() }),
+	// Decision records (docs/decisions/) carry their date and status; scripts/docs/reference.ts checks them and builds
+	// the index from them.
+	docs: defineCollection({
+		loader: datedPages,
+		schema: docsSchema({
+			extend: z.object({
+				date: z.coerce.date().optional(),
+				status: z.enum(['accepted', 'superseded']).optional(),
+				supersededBy: z.union([z.string(), z.number()]).optional(),
+			}),
+		}),
+	}),
 };

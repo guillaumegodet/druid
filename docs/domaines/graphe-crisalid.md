@@ -128,5 +128,5 @@ SoVisu+), `graph_publish`. Le consommateur `graph_consume` est un service perman
 
 ## Décisions
 
-- Druid ne pousse vers le graphe que des **retraits** d'identifiants ; les ajouts passent par `people.csv`.
+- Druid ne pousse vers le graphe que des **retraits** d'identifiants ; les ajouts passent par `people.csv` ([0012](../decisions/0012-graphe-retraits-seulement.md)).
 - Un choix fait dans SoVisu+ par le chercheur l'emporte, et Druid le garde.

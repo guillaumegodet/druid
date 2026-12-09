@@ -141,7 +141,8 @@ planifie rafraîchissements et cycle de vie toutes les 15 minutes. Il n'y a pas 
 
 ## Décisions
 
-- Un établissement = un schéma PostgreSQL dans une base partagée, migré comme n'importe quelle instance.
+- Un établissement = un schéma PostgreSQL dans une base partagée, migré comme n'importe quelle instance
+  ([0016](../decisions/0016-un-schema-par-etablissement.md)).
 - Connexion par lien magique, liée à l'hôte de l'établissement ; pas de mot de passe stocké.
 - Les clés d'API sont celles de l'établissement, chiffrées ; l'hébergeur ne prête pas les siennes.
 - Une fonction verrouillée par l'offre reste visible avec son cadenas, plutôt que de disparaître.
