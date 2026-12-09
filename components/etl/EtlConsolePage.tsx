@@ -578,7 +578,7 @@ export const EtlConsolePage: React.FC<{
         <div className="grid grid-cols-1 gap-4">
           <EffectifsPanel
             slug={selected}
-            gristLabo={detail.config.grist?.labo_acronyme || ''}
+            laboAcronym={detail.config.grist?.labo_acronyme || ''}
             disabled={busy}
             onSynced={() => void loadDetail(selected)}
           />

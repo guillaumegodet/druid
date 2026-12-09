@@ -1,4 +1,4 @@
-// Run: docker run --rm -v "$PWD":/app -w /app -e VITE_GRIST_DOC_ID=docA -e GRIST_API_KEY=k node:20-slim node scripts/tests/server-guards.cjs
+// Run: docker run --rm -v "$PWD":/app -w /app node:24-slim node scripts/tests/server-guards.cjs
 // Harness for the lot 1 fixes (server.cjs review of 2026-09-16, points 2, 3, 7, 10):
 // anti-CSRF guard, OAuth callback, progress files, csvEscape.
 const fs = require('fs');

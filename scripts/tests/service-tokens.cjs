@@ -1,4 +1,4 @@
-// Run: docker run --rm -v "$PWD":/app -w /app -e VITE_GRIST_DOC_ID=docA -e GRIST_API_KEY=k node:20-slim node scripts/tests/service-tokens.cjs
+// Run: docker run --rm -v "$PWD":/app -w /app node:24-slim node scripts/tests/service-tokens.cjs
 // Service tokens (druid-internal docs/plan-migration-postgresql.md, lot 8 a): parsing of DRUID_SERVICE_TOKENS, routes
 // open to a token, refusals, audit lines — through the real server.cjs. Fictitious tokens only.
 const fs = require('fs');

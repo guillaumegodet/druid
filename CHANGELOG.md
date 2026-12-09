@@ -28,6 +28,10 @@ données à exécuter au déploiement).
 - **Anciens noms des variables de la copie nocturne** : seules `GRIST_COPY_DOC_ID` / `GRIST_COPY_API_KEY` sont lues
   (par la copie, et par `deploy.sh` pour sauvegarder le document) ; `VITE_GRIST_DOC_ID` / `GRIST_API_KEY` ne servent
   plus de repli.
+- **Grist dans l'interface et l'aide** : le lien « ouvrir dans Grist » de la fiche chercheur, les champs `gristDocId`,
+  `gristPublicBaseUrl` et `gristUiUrl` des infos d'instance (`/api/me`, serveur et Cloudflare) et la variable de build
+  `VITE_GRIST_DOC_ID` (`.env.production.local` n'est plus écrit) sont retirés. Les textes de l'interface et du centre
+  d'aide ne présentent plus Grist comme l'annuaire ; seule la copie nocturne en lecture seule y est mentionnée.
 
 ### Modifié
 - Le chargeur des graines (démos, jeux de test) passe de `lib/migration/` à `lib/seed/`, sans changement de

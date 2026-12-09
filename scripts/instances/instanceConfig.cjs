@@ -147,13 +147,6 @@ const publicRepoErrors = (raw) => {
   return errors;
 };
 
-/**
- * Build variables Vite reads from .env.production.local, derived from the registry (lot 5 b).
- * Real environment variables keep priority over .env files in Vite: a Pages variable still wins.
- * @returns {Record<string, string>}
- */
-const viteEnvFromConfig = (c) => (c.grist ? { VITE_GRIST_DOC_ID: c.grist.docId } : {});
-
 const isTrue = (v) => String(v || '').toLowerCase() === 'true';
 const emailSet = (list) => [...new Set(list.map((e) => e.trim().toLowerCase()).filter(Boolean))].sort().join(',');
 
@@ -252,5 +245,4 @@ module.exports = {
   parseInstanceConfig,
   publicRepoErrors,
   selectDeploymentInstances,
-  viteEnvFromConfig,
 };

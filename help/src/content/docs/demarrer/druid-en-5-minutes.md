@@ -47,9 +47,8 @@ Les rubriques que votre profil ne permet pas d'utiliser n'apparaissent pas : voi
 
 Druid ne crée presque rien lui-même : il **rassemble et confronte** plusieurs sources.
 
-- **L'annuaire** : une table partagée (dans Grist) qui contient une fiche par personne et
-  par laboratoire. C'est la source de vérité de Druid ; ce que vous corrigez dans Druid y est
-  écrit.
+- **L'annuaire** : la base de Druid, qui contient une fiche par personne et par laboratoire.
+  C'est la source de vérité ; ce que vous corrigez dans Druid y est écrit.
 - **L'annuaire LDAP de l'établissement**, si votre instance y est reliée : il indique si un
   compte est actif et fournit le grade, l'employeur, les dates d'emploi.
 - **Les référentiels d'identifiants** (IdRef, ORCID, HAL, OpenAlex, Scopus), interrogés pour

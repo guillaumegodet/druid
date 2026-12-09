@@ -1,27 +1,17 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { gristDocId, gristUiDocUrl, setInstanceInfo } from '../instanceRuntime';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { instanceLabel, setInstanceInfo } from '../instanceRuntime';
 
-beforeEach(() => {
-  setInstanceInfo(null);
-  vi.stubEnv('VITE_GRIST_DOC_ID', 'envDoc');
-  vi.stubEnv('VITE_GRIST_UI_URL', '');
-});
-afterEach(() => vi.unstubAllEnvs());
+beforeEach(() => setInstanceInfo(null));
 
 describe('instanceRuntime', () => {
-  it('falls back on the build-time variables without an instance block', () => {
-    expect(gristDocId()).toBe('envDoc');
-    expect(gristUiDocUrl()).toBe('https://grist.numerique.gouv.fr/envDoc');
+  it('reads the name of the instance from the block of /api/me', () => {
+    expect(instanceLabel()).toBe('');
+    setInstanceInfo({ slug: 'ecole', label: 'École', storage: 'postgres' });
+    expect(instanceLabel()).toBe('École');
   });
 
-  it('prefers the instance block of /api/me', () => {
-    setInstanceInfo({ slug: 'ecole', label: 'École', gristDocId: 'runDoc', gristPublicBaseUrl: null, gristUiUrl: 'https://grist.example.org/' });
-    expect(gristDocId()).toBe('runDoc');
-    expect(gristUiDocUrl()).toBe('https://grist.example.org/runDoc');
-  });
-
-  it('no doc: no Grist link', () => {
-    vi.stubEnv('VITE_GRIST_DOC_ID', '');
-    expect(gristUiDocUrl()).toBeNull();
+  it('ignores a missing or malformed block', () => {
+    setInstanceInfo('x' as never);
+    expect(instanceLabel()).toBe('');
   });
 });

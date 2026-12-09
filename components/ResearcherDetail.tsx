@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { ArrowLeft, Save, RefreshCw, FileDown, ExternalLink, Database, ShieldCheck, X, Pencil, ImageOff, ClipboardList, Trash2 } from 'lucide-react';
+import { ArrowLeft, Save, RefreshCw, FileDown, ExternalLink, ShieldCheck, X, Pencil, ImageOff, ClipboardList, Trash2 } from 'lucide-react';
 import { Researcher, Affiliation, Structure, StructureLevel, ViewState } from '../types';
 import { GristService } from '../lib/gristService';
 import { DirectoryApi } from '../lib/directoryApi';
@@ -21,7 +21,6 @@ import { ValidationMark, LdapAccountMark } from './researchers/PresenceBadge';
 import { Presence } from '../lib/presence';
 import { HelpButton } from './HelpButton';
 import { VIEW_HELP } from '../lib/helpLinks';
-import { gristUiDocUrl } from '../lib/instanceRuntime';
 import { fetchLdapPerson, prefillFromLdap } from '../lib/ldapPerson';
 import type { LdapLookupOutcome } from './researchers/LdapUidLookup';
 
@@ -281,19 +280,6 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
                 className="btn-pill"
               >
                 <ExternalLink className="w-4 h-4" /> <Trans>Directory</Trans>
-              </a>
-            )}
-            {/* Human-facing link to the Grist document (Annuaire table): Grist exposes no stable
-                link to a row without the internal section id, so we open the document. */}
-            {gristUiDocUrl() && (
-              <a
-                href={gristUiDocUrl()!}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={t`Open the Grist document (Annuaire table)`}
-                className="btn-pill"
-              >
-                <Database className="w-4 h-4" /> Grist
               </a>
             )}
             {canValidate && (

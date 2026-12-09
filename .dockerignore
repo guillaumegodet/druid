@@ -6,7 +6,7 @@ dist
 build-info.json
 dist-ssr
 *.log
-# Secrets locaux (VITE_GRIST_API_KEY, LDAP_BIND_PASSWORD…) : COPY . . dans le Dockerfile les
+# Secrets locaux (GRIST_COPY_API_KEY, LDAP_BIND_PASSWORD…) : COPY . . dans le Dockerfile les
 # copierait sinon dans la couche de build stage (revue lot 12). Les vraies valeurs de prod passent
 # par les ARG/environment de druid.yaml, jamais par un .env embarqué dans l'image.
 .env

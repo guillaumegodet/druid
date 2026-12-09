@@ -2,7 +2,7 @@
 // Harness: validation of the instance registry instances/<slug>/instance.json
 // (scripts/instances/instanceConfig.cjs, docs/plan-architecture-multi-instances.md, lot 5 a).
 const path = require('path');
-const { buildRegistry, parseInstanceConfig, publicRepoErrors, selectDeploymentInstances, viteEnvFromConfig, compareEnvWithConfig, DEFAULT_GRIST_API_BASE } = require(path.join(__dirname, '../instances/instanceConfig.cjs'));
+const { buildRegistry, parseInstanceConfig, publicRepoErrors, selectDeploymentInstances, compareEnvWithConfig, DEFAULT_GRIST_API_BASE } = require(path.join(__dirname, '../instances/instanceConfig.cjs'));
 
 let ko = 0;
 const check = (label, got, want) => {
@@ -62,7 +62,6 @@ const postgresDemo = publicDemo;
   check('defaults: features off', r.config.features, { news: false, newsletter: false, network: false });
   check('defaults: no admins, no secrets, no mailto, no deployment', [r.config.admins, r.config.secrets, r.config.openalexMailto, r.config.deployment], [[], [], null, null]);
   check('public demo passes the public rules', publicRepoErrors(publicDemo()), []);
-  check('public demo: no Vite variable', viteEnvFromConfig(r.config), {});
 }
 check('storage grist refused (plan-retrait-grist lot 2)', rejects({ ...publicDemo(), storage: 'grist' }, 'the Grist storage was removed'), true);
 check('docker storage grist refused too', rejects({ ...docker(), storage: 'grist' }, 'the Grist storage was removed'), true);
@@ -129,7 +128,6 @@ check('public repo: non-object refused', publicRepoErrors(null), ['not a JSON ob
 {
   const demo = parseInstanceConfig(publicDemo()).config;
   const school = parseInstanceConfig(privateCloudflare()).config;
-  check('no vite env without a Grist document', [viteEnvFromConfig(demo), viteEnvFromConfig(school)], [{}, {}]);
   check('no Pages variable: nothing to report', compareEnvWithConfig(school, {}), []);
   check('empty Pages variable ignored', compareEnvWithConfig(school, { INSTANCE_LABEL: '' }), []);
   check('same values are redundant', compareEnvWithConfig(demo, { READ_ONLY: 'TRUE', INSTANCE_LABEL: 'Demo University' })

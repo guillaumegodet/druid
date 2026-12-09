@@ -11,8 +11,7 @@
  * never a value.
  *
  * The only part of Druid that still needs Grist (druid-internal docs/plan-retrait-grist.md, D1): its own variables,
- * GRIST_COPY_DOC_ID and GRIST_COPY_API_KEY (D3), the former VITE_GRIST_DOC_ID / GRIST_API_KEY being read as a fallback
- * for one release.
+ * GRIST_COPY_DOC_ID and GRIST_COPY_API_KEY (D3).
  *
  * Usage (env DRUID_DATABASE_URL, GRIST_COPY_DOC_ID, GRIST_COPY_API_KEY[, GRIST_API_BASE]):
  *   node scripts/.build/copy_pg_to_grist.cjs [--apply] [--force] [--out=<directory>] [--tables=Annuaire,Structures]

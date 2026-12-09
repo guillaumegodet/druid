@@ -46,8 +46,8 @@ Sections your profile cannot use do not appear: see
 
 Druid creates almost nothing itself: it **gathers and cross-checks** several sources.
 
-- **The directory**: a shared table (in Grist) holding one record per person and per
-  laboratory. It is Druid's source of truth; what you correct in Druid is written there.
+- **The directory**: Druid's database, holding one record per person and per laboratory. It
+  is the source of truth; what you correct in Druid is written there.
 - **The institution's LDAP directory**, if your instance is connected to it: it tells whether
   an account is active and provides the grade, the employer and the employment dates.
 - **Identifier registries** (IdRef, ORCID, HAL, OpenAlex, Scopus), queried to suggest

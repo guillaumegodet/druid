@@ -1,4 +1,4 @@
-// Run: docker run --rm -v "$PWD":/app -w /app -e VITE_GRIST_DOC_ID=docA -e GRIST_API_KEY=k node:20-slim node scripts/tests/cdb-export.cjs
+// Run: docker run --rm -v "$PWD":/app -w /app node:24-slim node scripts/tests/cdb-export.cjs
 // (server.cjs loaded as a module: it does not listen.)
 // Harness: the pure functions generating the cdb exports (people.csv, structures.csv),
 // extracted from the Express handlers /api/sync-sovisuplus and /api/sync-structures-csv (lot 2,

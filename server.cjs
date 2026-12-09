@@ -137,12 +137,7 @@ const CAPABILITIES = {
 const INSTANCE_INFO = {
   slug: process.env.DRUID_INSTANCE || 'nantes',
   label: process.env.INSTANCE_LABEL || 'Nantes Université',
-  // No « open in Grist » link: the directory lives in PostgreSQL (fields removed from the front in lot 4 of
-  // druid-internal docs/plan-retrait-grist.md).
-  gristDocId: '',
-  gristPublicBaseUrl: null,
   storage: 'postgres',
-  gristUiUrl: (process.env.VITE_GRIST_UI_URL || 'https://grist.numerique.gouv.fr').replace(/\/+$/, ''),
 };
 
 // Parses the token's `groups` claim into Druid access. An `admin` or

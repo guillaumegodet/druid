@@ -16,7 +16,7 @@
 // Response: { created: NewsletterItem[], skipped: number, remaining: number }
 //
 // Environment variables:
-//   storage of the instance (functions/_lib/storage.js): GRIST_API_KEY on Grist, HYPERDRIVE binding on PostgreSQL
+//   storage of the instance (functions/_lib/storage.js): HYPERDRIVE binding (PostgreSQL)
 //   ILAAS_API_KEY   (secret)   — ILAAS API key (https://llm.ilaas.fr)
 //   ILAAS_API_BASE  (var, opt) — default https://llm.ilaas.fr/v1
 //   ILAAS_MODEL     (var, opt) — default mistral-small-4-119b

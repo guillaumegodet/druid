@@ -79,7 +79,7 @@ export const AxesTab: React.FC<{
           </Trans>
         ) : (
           <Trans>
-            Axis assigned from OpenAlex topics and the keywords defined in the configuration (≥ 2 matches with a clear lead). Corrections entered below are saved in the Grist curation table and take precedence over the classification.
+            Axis assigned from OpenAlex topics and the keywords defined in the configuration (≥ 2 matches with a clear lead). The decisions taken in the curation below take precedence over the classification and apply at once to the charts.
           </Trans>
         )}
       </p>
