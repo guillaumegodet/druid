@@ -132,9 +132,10 @@ export const createPgDirectoryRepository = ({ db, loadLdapCache }: PgDirectoryRe
       const items: MergeLogEntry[] = rows
         .map((r) => ({
           id: Number(r.id), uid_dyna: r.uid ?? '', Nom: String((r.extra as any)?.Nom ?? ''),
-          kept_rowid: r.legacy_kept_rowid as number, dropped_rowid: r.legacy_dropped_rowid as number,
+          kept_rowid: r.legacy_kept_rowid ?? null, dropped_rowid: r.legacy_dropped_rowid as number,
           auteur: r.author ?? '', date: r.merged_at ? new Date(r.merged_at as any).toISOString() : String((r.extra as any)?.date ?? ''),
           note: r.note ?? '', restaure: r.restored, restored_rowid: r.legacy_restored_rowid ?? null,
+          ...((r.extra as any)?.deleted ? { deleted: true } : {}),
         }))
         .sort((a, b) => b.date.localeCompare(a.date))
         .slice(0, limit);

@@ -32,6 +32,7 @@
 //   POST  /api/v1/people/uid-switch             { fromUid, rowId?, toUid, author }
 //   POST  /api/v1/merges                        { keepRowId, dropRowId, fields, author, note? } → 201 { logId }
 //   POST  /api/v1/merges/<logId>/restore        → { restoredRowId }
+//   POST  /api/v1/people/<recordId>/deletion    { author, note? } → { logIds, deletedRows }   (PostgreSQL, institution right)
 //   POST  /api/v1/site-imports/preview          { document }             → SiteImportPlan        (lot 8 d)
 //   POST  /api/v1/site-imports/apply            { document, selection }  → SiteImportResult
 //   POST  /api/v1/people-imports/preview        { input }                → PeopleImportPlan      (SaaS lot 5 a)
@@ -118,6 +119,7 @@ const QualifyBody = z.object({
 const UnqualifyBody = z.object({ rowIds: RowIds });
 const UidSwitchBody = z.object({ fromUid: z.string(), rowId: RecordId.optional(), toUid: z.string(), author: z.string() });
 const MergeBody = z.object({ keepRowId: RecordId, dropRowId: RecordId, fields: z.record(z.string(), z.unknown()), author: z.string(), note: z.string().optional() });
+const DeletionBody = z.object({ author: z.string().max(200), note: z.string().max(2000).optional() });
 const LdapIdsBody = z.object({ ids: z.array(z.string()).max(20000) });
 const LdapDepartureBody = z.object({ uid: z.string().min(1), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), accountLabel: z.string() });
 const LdapCandidatesBody = z.object({ entries: z.array(z.object({ gristRowId: RecordId, uid: z.string().min(1) })).max(20000) });
@@ -447,6 +449,13 @@ export const createDirectoryApi = (): Hono<Env> => {
     const body = await bodyOf(c, MergeBody);
     if (!body) return c.json({ error: 'Invalid record' }, 400, NO_STORE);
     return c.json(await c.env.commands!.mergeRows(body as any, ctxOf(c)), 201, NO_STORE);
+  });
+  writes.post('/people/:recordId/deletion', async (c) => {
+    if (!c.env.commands?.deletePerson) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
+    const recordId = recordIdOf(c.req.param('recordId'));
+    const body = await bodyOf(c, DeletionBody);
+    if (!recordId || !body) return c.json({ error: 'Invalid record' }, 400, NO_STORE);
+    return c.json(await c.env.commands.deletePerson(recordId, body, ctxOf(c)), 200, NO_STORE);
   });
   writes.post('/merges/:logId/restore', async (c) => {
     const logId = recordIdOf(c.req.param('logId'));

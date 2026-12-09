@@ -103,6 +103,11 @@ export interface DirectoryCommands {
   mergeRows(args: { keepRowId: number; dropRowId: number; fields: Record<string, any>; author: string; note?: string },
     ctx: CommandContext): Promise<{ logId: number }>;
   restoreMerge(logId: number, ctx: CommandContext): Promise<{ restoredRowId: number }>;
+  /**
+   * PostgreSQL, institution right: deletes the record of the row — its person and every membership, each logged in the
+   * merge log first (restorable there). Absent on Grist.
+   */
+  deletePerson?(recordId: number, args: { author: string; note?: string }, ctx: CommandContext): Promise<{ logIds: number[]; deletedRows: number[] }>;
   /** Columns of the Annuaire (the record form shows the FTE fields only when they exist). */
   annuaireColumns(): Promise<AnnuaireColumnMeta[]>;
 }

@@ -651,6 +651,22 @@ function App() {
     }
   };
 
+  /** « Delete the record » of the detail view: logged in the merge log first, then back to the list. Throws to keep the
+   * confirmation open with the error. */
+  const handleDeleteResearcher = async (researcher: Researcher, note: string) => {
+    if (!researcher.gristRowId) throw new Error(t`This record has no directory row.`);
+    const user = getUserInfo();
+    try {
+      await GristService.deleteResearcher(researcher.gristRowId, { author: user?.preferred_username || user?.name || 'druid', note: note || undefined });
+    } catch (err: any) {
+      throw new Error(apiErrorText(err) || t`Error deleting the record`);
+    }
+    setSelectedResearcher(null);
+    setViewAndUrl(detailReturnView === ViewState.RESEARCHER_DETAIL ? ViewState.RESEARCHERS_LIST : detailReturnView);
+    setDetailReturnView(ViewState.RESEARCHERS_LIST);
+    await refreshData();
+  };
+
   const handleStructuresLdapImport = async () => {
     try {
       setLoading(true);
@@ -864,6 +880,7 @@ function App() {
             autoLdapLookup={detailReturnView === ViewState.LDAP_ALIGN && selectedResearcher.id.startsWith('NEW-') && !!selectedResearcher.uid}
             onSave={writable ? handleSaveResearcher : undefined}
             onValidate={writable ? handleValidateResearcher : undefined}
+            onDelete={writable && canUseEstablishmentTools() && hasCapability('HAS_RECORD_DELETE') ? handleDeleteResearcher : undefined}
             isSaving={loading}
             onNavigateToStructure={(id) => {
               const st = structures.find(s => s.id === id);

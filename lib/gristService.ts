@@ -307,6 +307,13 @@ export const GristService = {
    */
   restoreFusion: (logId: number): Promise<{ restoredRowId: number }> => DirectoryApi.restoreMerge(logId),
 
+  /**
+   * Deletes a record (its person and every membership; PostgreSQL, institution right). Each row is logged in the merge
+   * log first: « Restore » there brings it back.
+   */
+  deleteResearcher: (recordId: number, args: { author: string; note?: string }): Promise<{ logIds: number[]; deletedRows: number[] }> =>
+    DirectoryApi.deletePerson(recordId, args),
+
   /** Applies the checked LDAP updates: the server recomputes the cells from its own diff (the ids only are sent). */
   applyLdapUpdates: (_diff: LdapDiff, selectedIds: string[]): Promise<{ updated: number }> => DirectoryApi.applyLdapUpdates(selectedIds),
 

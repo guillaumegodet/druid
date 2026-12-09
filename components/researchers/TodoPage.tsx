@@ -66,7 +66,7 @@ export const TodoPage: React.FC<Props> = ({ tab: requestedTab, onTabChange, task
               <h1 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-ink dark:text-[#f5f2ea] leading-none"><Trans>To process</Trans></h1>
               <p className="page-header-sub text-[15px] text-muted dark:text-[#8f897c] mt-1.5">
                 {tab === 'fusions'
-                  ? <Trans>Merges of records carried out in Druid — each one can be restored</Trans>
+                  ? <Trans>Merges and deletions of records carried out in Druid — each one can be restored</Trans>
                   : tab === 'taches'
                     ? <Trans>Corrections to carry out outside Druid (IdRef, ORCID, HAL, OpenAlex, Scopus, HR) — who does what, and where it stands</Trans>
                     : tab === 'sources'

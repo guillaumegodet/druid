@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { ArrowLeft, Save, RefreshCw, FileDown, ExternalLink, Database, ShieldCheck, X, Pencil, ImageOff, ClipboardList } from 'lucide-react';
+import { ArrowLeft, Save, RefreshCw, FileDown, ExternalLink, Database, ShieldCheck, X, Pencil, ImageOff, ClipboardList, Trash2 } from 'lucide-react';
 import { Researcher, Affiliation, Structure, StructureLevel, ViewState } from '../types';
 import { GristService } from '../lib/gristService';
 import { DirectoryApi } from '../lib/directoryApi';
@@ -15,6 +15,7 @@ import { DigitalIdentitySection } from './researchers/DigitalIdentitySection';
 import { AffiliationHistorySection } from './researchers/AffiliationHistorySection';
 import { SuggestionsSection } from './researchers/SuggestionsSection';
 import { CallsSection } from './researchers/CallsSection';
+import { DeleteRecordModal } from './researchers/DeleteRecordModal';
 import { ResearcherPairsSection } from './researchers/ResearcherPairsSection';
 import { ValidationMark, LdapAccountMark } from './researchers/PresenceBadge';
 import { Presence } from '../lib/presence';
@@ -59,13 +60,16 @@ interface ResearcherDetailProps {
   researchers?: Researcher[];
   /** Opens another record (a co-author of « Research pairs »). */
   onOpenResearcher?: (id: string) => void;
+  /** « Delete the record » (institution right, PostgreSQL): deletes the record, restorable from the merge log. Undefined
+   * hides the button; throws to keep the confirmation open with the error. */
+  onDelete?: (researcher: Researcher, note: string) => Promise<void>;
 }
 
 /**
  * @component ResearcherDetail
  * @description Detail view allowing full editing of a researcher profile.
  */
-export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, onBack, onSave, isSaving, onNavigateToStructure, onValidate, structures = [], onCreateTeam, onReportTask, autoLdapLookup, researchers, onOpenResearcher }) => {
+export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, onBack, onSave, isSaving, onNavigateToStructure, onValidate, structures = [], onCreateTeam, onReportTask, autoLdapLookup, researchers, onOpenResearcher, onDelete }) => {
   const { t } = useLingui();
   // Local state for the form
   const [localResearcher, setLocalResearcher] = useState<Researcher>({...researcher});
@@ -101,6 +105,7 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
       .catch(() => setEmployerOptions([])); // table unreachable → only « (hors liste) » will remain
   }, []);
   const [groups, setGroups] = useState<string[]>(researcher.groups || []);
+  const [deleteOpen, setDeleteOpen] = useState(false);
   // Medallion: falls back to the initials if the photo (external URL from the lab website) is broken.
   const [photoError, setPhotoError] = useState(false);
   // Photo URL editing (« modifier » icon on the thumbnail): local draft,
@@ -316,6 +321,16 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
             >
               <FileDown className="w-4 h-4" /> <Trans>Export PDF</Trans>
             </button>
+            {onDelete && !researcher.id.startsWith('NEW-') && !!researcher.gristRowId && (
+              <button
+                onClick={() => setDeleteOpen(true)}
+                disabled={isSaving}
+                title={t`Delete this record and all its memberships (restorable from the merge log)`}
+                className="btn-pill text-[#b23b3b] dark:text-[#f08c8c] disabled:opacity-50"
+              >
+                <Trash2 className="w-4 h-4" /> <Trans>Delete</Trans>
+              </button>
+            )}
             <button onClick={onBack} disabled={isSaving} className="btn-pill disabled:opacity-50">
                <Trans>Cancel</Trans>
             </button>
@@ -505,6 +520,10 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
             </div>
           </div>
         </div>
+      )}
+
+      {deleteOpen && onDelete && (
+        <DeleteRecordModal researcher={researcher} onClose={() => setDeleteOpen(false)} onConfirm={(note) => onDelete(researcher, note)} />
       )}
 
       {/* Validation panel (manual validation → Grist columns) */}

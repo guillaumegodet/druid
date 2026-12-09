@@ -12,6 +12,13 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Ajouté
+- **Supprimer une fiche** : bouton **Supprimer** en haut de la fiche d'une personne (administrateurs de
+  l'établissement, stockage PostgreSQL), pour une fiche parasite ou créée par erreur. La personne et toutes ses
+  appartenances sont retirées ; chaque appartenance est d'abord journalisée dans **À traiter › Fusions**, marquée
+  « Fiche supprimée », d'où **Restaurer** la fait revenir (les appartenances d'une même fiche reviennent sur une seule
+  personne). Route `POST /api/v1/people/<id>/deletion`, capacité `HAS_RECORD_DELETE`.
+
 ## [2.27.0] — 2026-12-08
 
 ### Modifié

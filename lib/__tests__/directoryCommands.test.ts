@@ -218,6 +218,15 @@ describe('write routes', () => {
     expect(outside).toMatchObject({ status: 403, body: { error: 'Rows outside scope or unknown: Annuaire' } });
   });
 
+  it('deletes a record on PostgreSQL only (no route on Grist), the body checked', async () => {
+    expect((await call('POST', '/api/v1/people/1/deletion', { author: 'admin' })).status).toBe(404);
+    const deletePerson = vi.fn(async () => ({ logIds: [7], deletedRows: [1] }));
+    const withDelete = (body: unknown) => call('POST', '/api/v1/people/1/deletion', body, { commands: { deletePerson } });
+    expect(await withDelete({ author: 'admin', note: 'stray row' })).toMatchObject({ status: 200, body: { logIds: [7], deletedRows: [1] } });
+    expect(deletePerson).toHaveBeenCalledWith(1, { author: 'admin', note: 'stray row' }, expect.objectContaining({ scope: ALL }));
+    expect((await withDelete({ note: 'no author' })).status).toBe(400);
+  });
+
   it('keeps the reads open on a read-only instance', async () => {
     const { commands, grist } = setup();
     const repository = createGristDirectoryRepository({ grist });

@@ -113,6 +113,8 @@ export const DirectoryApi = {
   mergeRows: (args: { keepRowId: number; dropRowId: number; fields: Record<string, any>; author: string; note?: string }) =>
     send<{ logId: number }>('POST', 'merges', args),
   restoreMerge: (logId: number) => send<{ restoredRowId: number }>('POST', `merges/${logId}/restore`, {}),
+  deletePerson: (recordId: number, args: { author: string; note?: string }) =>
+    send<{ logIds: number[]; deletedRows: number[] }>('POST', `people/${recordId}/deletion`, args),
   ldapDiff: (): Promise<LdapDiff> => fetchJson('ldap/diff'),
   ldapCandidates: (): Promise<LdapCandidatesDiff> => fetchJson('ldap/candidates'),
   ldapStructures: (): Promise<StructuresLdapDiff> => fetchJson('ldap/structures'),

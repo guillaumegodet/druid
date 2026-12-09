@@ -133,23 +133,31 @@ msgstr "Error validating the record"
 msgid "Error while saving"
 msgstr "Error while saving"
 
-#: App.tsx:679
+#: App.tsx:657
+msgid "This record has no directory row."
+msgstr "This record has no directory row."
+
+#: App.tsx:662
+msgid "Error deleting the record"
+msgstr "Error deleting the record"
+
+#: App.tsx:695
 msgid "Error computing the LDAP structures diff"
 msgstr "Error computing the LDAP structures diff"
 
-#: App.tsx:693
+#: App.tsx:709
 msgid "LDAP structures: {updated} updated, {created} created in the directory."
 msgstr "LDAP structures: {updated} updated, {created} created in the directory."
 
-#: App.tsx:695
+#: App.tsx:711
 msgid "Error writing the LDAP structures"
 msgstr "Error writing the LDAP structures"
 
-#: App.tsx:717
+#: App.tsx:733
 msgid "Error saving the structure"
 msgstr "Error saving the structure"
 
-#: App.tsx:726
+#: App.tsx:742
 msgid ""
 "Profile {candidateId} flagged “Mixed identity” for {displayName}.\n"
 "Note (optional): who owns what, what should be split…"
@@ -157,33 +165,33 @@ msgstr ""
 "Profile {candidateId} flagged “Mixed identity” for {displayName}.\n"
 "Note (optional): who owns what, what should be split…"
 
-#: App.tsx:735
+#: App.tsx:751
 msgid "Error loading the unified view"
 msgstr "Error loading the unified view"
 
-#: App.tsx:743
+#: App.tsx:759
 msgid "Unified alignment: unavailable on this instance (no server job to launch a run) — the review of already computed candidates can still be viewed."
 msgstr "Unified alignment: unavailable on this instance (no server job to launch a run) — the review of already computed candidates can still be viewed."
 
-#: App.tsx:757
+#: App.tsx:773
 msgid "Error during the unified alignment"
 msgstr "Error during the unified alignment"
 
-#: App.tsx:774
 #: App.tsx:790
+#: App.tsx:806
 msgid "Error writing (unified view)"
 msgstr "Error writing (unified view)"
 
-#: App.tsx:823
+#: App.tsx:839
 msgid "Error rejecting the candidate"
 msgstr "Error rejecting the candidate"
 
-#: App.tsx:986
+#: App.tsx:1003
 msgid "Loading dashboard…"
 msgstr "Loading dashboard…"
 
-#: App.tsx:1007
-#: App.tsx:1020
+#: App.tsx:1024
+#: App.tsx:1037
 #: components/admin/EstablishmentAdmin.tsx:86
 #: components/admin/SourcePrioritiesAdmin.tsx:83
 #: components/dashboard/CallCandidates.tsx:127
@@ -199,33 +207,33 @@ msgstr "Loading dashboard…"
 #: components/researchers/AffiliationHistorySection.tsx:211
 #: components/researchers/GeneralTab.tsx:87
 #: components/researchers/IdentifierSourcesPanel.tsx:74
-#: components/researchers/MergeLogPanel.tsx:66
-#: components/researchers/TasksPage.tsx:465
+#: components/researchers/MergeLogPanel.tsx:69
+#: components/researchers/TasksPage.tsx:489
 #: components/structures/IdentifiersTab.tsx:52
 msgid "Loading…"
 msgstr "Loading…"
 
-#: App.tsx:1030
+#: App.tsx:1047
 msgid "View not found"
 msgstr "View not found"
 
-#: App.tsx:1054
+#: App.tsx:1071
 msgid "Your account has a “lab” right, but no directory record carries your identifier with a current laboratory — contact an administrator to have your record updated."
 msgstr "Your account has a “lab” right, but no directory record carries your identifier with a current laboratory — contact an administrator to have your record updated."
 
-#: App.tsx:1058
+#: App.tsx:1075
 msgid "No scope has been assigned to you in Druid yet — contact an administrator to attach you to a structure (Keycloak group <0>labo_viewer</0>, or <1>dashboard_viewer</1> under your lab)."
 msgstr "No scope has been assigned to you in Druid yet — contact an administrator to attach you to a structure (Keycloak group <0>labo_viewer</0>, or <1>dashboard_viewer</1> under your lab)."
 
 #. placeholder {0}: UNIFIED_ALIGN_SOURCES.filter((s) => unifiedProgress?.[s]?.running).length
-#: App.tsx:1109
+#: App.tsx:1126
 msgid "Unified alignment: {0} source(s) running"
 msgstr "Unified alignment: {0} source(s) running"
 
 #: components/AccountMenu.tsx:86
 #: components/AccountMenu.tsx:194
 #: components/dashboard/NewsTab.tsx:227
-#: components/dashboard/StaffTab.tsx:152
+#: components/dashboard/StaffTab.tsx:153
 msgid "Unknown"
 msgstr "Unknown"
 
@@ -433,7 +441,7 @@ msgid "Stop the answer"
 msgstr "Stop the answer"
 
 #: components/ChatWidget.tsx:542
-#: components/researchers/TasksPage.tsx:479
+#: components/researchers/TasksPage.tsx:503
 msgid "Send"
 msgstr "Send"
 
@@ -514,7 +522,7 @@ msgstr "Affiliation"
 #: components/DashboardPage.tsx:454
 #: components/dashboard/StaffSection.tsx:294
 #: components/dashboard/StaffSection.tsx:309
-#: components/dashboard/StaffTab.tsx:228
+#: components/dashboard/StaffTab.tsx:229
 #: components/dashboard/report/composeReportPdf.ts:28
 #: components/reports/AddToReportDialog.tsx:77
 #: components/reports/AddToReportDialog.tsx:82
@@ -589,9 +597,9 @@ msgid "The group will be kept as soon as it has at least one member."
 msgstr "The group will be kept as soon as it has at least one member."
 
 #: components/GroupList.tsx:167
-#: components/ResearcherDetail.tsx:320
-#: components/ResearcherDetail.tsx:500
-#: components/ResearcherDetail.tsx:603
+#: components/ResearcherDetail.tsx:335
+#: components/ResearcherDetail.tsx:515
+#: components/ResearcherDetail.tsx:622
 #: components/admin/InstitutionsAdmin.tsx:223
 #: components/admin/ManualCallsAdmin.tsx:328
 #: components/admin/SourcePrioritiesAdmin.tsx:136
@@ -603,6 +611,7 @@ msgstr "The group will be kept as soon as it has at least one member."
 #: components/reports/ShareDialog.tsx:191
 #: components/researchers/AlignLaunchModal.tsx:188
 #: components/researchers/BulkDepartureModal.tsx:165
+#: components/researchers/DeleteRecordModal.tsx:83
 #: components/researchers/FieldConflictsPage.tsx:199
 #: components/researchers/FieldConflictsPage.tsx:240
 #: components/researchers/GroupModal.tsx:64
@@ -612,9 +621,9 @@ msgstr "The group will be kept as soon as it has at least one member."
 #: components/researchers/PeopleFileImport.tsx:299
 #: components/researchers/SiteImportReview.tsx:323
 #: components/researchers/SuggestionsSection.tsx:189
-#: components/researchers/TaskForm.tsx:163
-#: components/researchers/TasksPage.tsx:419
-#: components/researchers/TasksPage.tsx:440
+#: components/researchers/TaskForm.tsx:164
+#: components/researchers/TasksPage.tsx:443
+#: components/researchers/TasksPage.tsx:464
 #: components/structures/StructuresLdapReview.tsx:131
 msgid "Cancel"
 msgstr "Cancel"
@@ -711,91 +720,104 @@ msgstr "No member in this group"
 msgid "Help for this page (opens the help centre in a new tab)"
 msgstr "Help for this page (opens the help centre in a new tab)"
 
-#: components/ResearcherDetail.tsx:127
+#: components/ResearcherDetail.tsx:132
 msgid "Manual validation (Druid)"
 msgstr "Manual validation (Druid)"
 
 #. placeholder {0}: next.displayName
-#: components/ResearcherDetail.tsx:211
+#: components/ResearcherDetail.tsx:216
 msgid "Filled from LDAP: {0}."
 msgstr "Filled from LDAP: {0}."
 
-#: components/ResearcherDetail.tsx:214
+#: components/ResearcherDetail.tsx:219
 msgid "Employer not deducible from LDAP (hosted account, ambiguous corps): choose it under Employment & contract."
 msgstr "Employer not deducible from LDAP (hosted account, ambiguous corps): choose it under Employment & contract."
 
-#: components/ResearcherDetail.tsx:223
+#: components/ResearcherDetail.tsx:228
 msgid "Lab: {lab}."
 msgstr "Lab: {lab}."
 
 #. placeholder {0}: otherLabs.join(', ')
-#: components/ResearcherDetail.tsx:225
+#: components/ResearcherDetail.tsx:230
 msgid "Other labs in LDAP: {0} — add them as memberships if relevant."
 msgstr "Other labs in LDAP: {0} — add them as memberships if relevant."
 
-#: components/ResearcherDetail.tsx:227
+#: components/ResearcherDetail.tsx:232
 #: components/researchers/AlignLaunchModal.tsx:153
 msgid "none"
 msgstr "none"
 
-#: components/ResearcherDetail.tsx:228
+#: components/ResearcherDetail.tsx:233
 msgid "No known lab among the LDAP affectations (principal: {affectation}): choose it in Memberships."
 msgstr "No known lab among the LDAP affectations (principal: {affectation}): choose it in Memberships."
 
-#: components/ResearcherDetail.tsx:234
+#: components/ResearcherDetail.tsx:239
 msgid "This uid already has a directory record ({labs}): check it before creating a duplicate."
 msgstr "This uid already has a directory record ({labs}): check it before creating a duplicate."
 
-#: components/ResearcherDetail.tsx:260
+#: components/ResearcherDetail.tsx:265
 msgid "Back to the list"
 msgstr "Back to the list"
 
-#: components/ResearcherDetail.tsx:266
+#: components/ResearcherDetail.tsx:271
 #: components/Sidebar.tsx:158
 #: components/reports/ShareDialog.tsx:106
 #: components/researchers/UnifiedAlignPage.tsx:605
 msgid "People"
 msgstr "People"
 
-#: components/ResearcherDetail.tsx:278
+#: components/ResearcherDetail.tsx:283
 #: components/dashboard/dashboardNav.ts:97
 msgid "Directory"
 msgstr "Directory"
 
-#: components/ResearcherDetail.tsx:288
+#: components/ResearcherDetail.tsx:293
 msgid "Open the Grist document (Annuaire table)"
 msgstr "Open the Grist document (Annuaire table)"
 
-#: components/ResearcherDetail.tsx:297
+#: components/ResearcherDetail.tsx:302
 msgid "Validated record — click to review / unvalidate"
 msgstr "Validated record — click to review / unvalidate"
 
-#: components/ResearcherDetail.tsx:297
+#: components/ResearcherDetail.tsx:302
 msgid "Validate this record"
 msgstr "Validate this record"
 
-#: components/ResearcherDetail.tsx:300
+#: components/ResearcherDetail.tsx:305
 msgid "Validated record"
 msgstr "Validated record"
 
-#: components/ResearcherDetail.tsx:300
-#: components/ResearcherDetail.tsx:519
+#: components/ResearcherDetail.tsx:305
+#: components/ResearcherDetail.tsx:538
 msgid "Validate the record"
 msgstr "Validate the record"
 
-#: components/ResearcherDetail.tsx:306
+#: components/ResearcherDetail.tsx:311
 msgid "Create a task to carry out outside Druid for this researcher (IdRef, ORCID, HAL…)"
 msgstr "Create a task to carry out outside Druid for this researcher (IdRef, ORCID, HAL…)"
 
-#: components/ResearcherDetail.tsx:309
+#: components/ResearcherDetail.tsx:314
 msgid "Report a correction"
 msgstr "Report a correction"
 
-#: components/ResearcherDetail.tsx:317
+#: components/ResearcherDetail.tsx:322
 msgid "Export PDF"
 msgstr "Export PDF"
 
-#: components/ResearcherDetail.tsx:325
+#: components/ResearcherDetail.tsx:328
+msgid "Delete this record and all its memberships (restorable from the merge log)"
+msgstr "Delete this record and all its memberships (restorable from the merge log)"
+
+#: components/ResearcherDetail.tsx:331
+#: components/admin/ManualCallsAdmin.tsx:646
+#: components/reports/ReportEditor.tsx:473
+#: components/reports/ReportsPage.tsx:195
+#: components/reports/ReportsPage.tsx:200
+#: components/researchers/DeleteRecordModal.tsx:90
+msgid "Delete"
+msgstr "Delete"
+
+#: components/ResearcherDetail.tsx:340
 #: components/StructureDetail.tsx:139
 #: components/admin/EstablishmentAdmin.tsx:275
 #: components/admin/InstitutionsAdmin.tsx:219
@@ -806,62 +828,62 @@ msgstr "Export PDF"
 msgid "Save"
 msgstr "Save"
 
-#: components/ResearcherDetail.tsx:325
+#: components/ResearcherDetail.tsx:340
 msgid "Create the record"
 msgstr "Create the record"
 
-#: components/ResearcherDetail.tsx:357
-#: components/ResearcherDetail.tsx:358
+#: components/ResearcherDetail.tsx:372
+#: components/ResearcherDetail.tsx:373
 msgid "Edit photo (URL)"
 msgstr "Edit photo (URL)"
 
-#: components/ResearcherDetail.tsx:365
+#: components/ResearcherDetail.tsx:380
 msgid "Photo unavailable"
 msgstr "Photo unavailable"
 
 #. placeholder {0}: researcher.uid || t`not provided`
 #. placeholder {1}: researcher.lastSync
-#: components/ResearcherDetail.tsx:383
+#: components/ResearcherDetail.tsx:398
 msgid "UID: {0} · Last sync: {1}"
 msgstr "UID: {0} · Last sync: {1}"
 
-#: components/ResearcherDetail.tsx:383
+#: components/ResearcherDetail.tsx:398
 msgid "not provided"
 msgstr "not provided"
 
-#: components/ResearcherDetail.tsx:451
+#: components/ResearcherDetail.tsx:466
 msgid "Profile photo"
 msgstr "Profile photo"
 
-#: components/ResearcherDetail.tsx:466
+#: components/ResearcherDetail.tsx:481
 msgid "Enter the address (http/https) of a public image: lab page, directory, HAL… Leave empty to fall back to the initials."
 msgstr "Enter the address (http/https) of a public image: lab page, directory, HAL… Leave empty to fall back to the initials."
 
-#: components/ResearcherDetail.tsx:471
+#: components/ResearcherDetail.tsx:486
 msgid "Photo URL"
 msgstr "Photo URL"
 
-#: components/ResearcherDetail.tsx:482
+#: components/ResearcherDetail.tsx:497
 msgid "The URL must start with http:// or https://."
 msgstr "The URL must start with http:// or https://."
 
-#: components/ResearcherDetail.tsx:486
+#: components/ResearcherDetail.tsx:501
 msgid "The change will be saved (photo_url field) when you click “Save”."
 msgstr "The change will be saved (photo_url field) when you click “Save”."
 
-#: components/ResearcherDetail.tsx:496
+#: components/ResearcherDetail.tsx:511
 msgid "Remove photo"
 msgstr "Remove photo"
 
-#: components/ResearcherDetail.tsx:502
+#: components/ResearcherDetail.tsx:517
 msgid "Apply"
 msgstr "Apply"
 
-#: components/ResearcherDetail.tsx:531
+#: components/ResearcherDetail.tsx:550
 msgid "Validated presence"
 msgstr "Validated presence"
 
-#: components/ResearcherDetail.tsx:545
+#: components/ResearcherDetail.tsx:564
 #: components/dashboard/MediaSourcesAdmin.tsx:217
 #: components/dashboard/PairSuggestionsSection.tsx:298
 #: components/dashboard/PairsSection.tsx:218
@@ -869,7 +891,7 @@ msgstr "Validated presence"
 msgid "Scope"
 msgstr "Scope"
 
-#: components/ResearcherDetail.tsx:558
+#: components/ResearcherDetail.tsx:577
 #: components/admin/CallsProgrammesAdmin.tsx:107
 #: components/admin/CallsProgrammesAdmin.tsx:155
 #: components/researchers/AlignLaunchModal.tsx:128
@@ -877,38 +899,38 @@ msgstr "Scope"
 msgid "Source"
 msgstr "Source"
 
-#: components/ResearcherDetail.tsx:563
+#: components/ResearcherDetail.tsx:582
 msgid "E.g. 2026 lab survey, HR list…"
 msgstr "E.g. 2026 lab survey, HR list…"
 
-#: components/ResearcherDetail.tsx:571
+#: components/ResearcherDetail.tsx:590
 msgid "Date (auto)"
 msgstr "Date (auto)"
 
-#: components/ResearcherDetail.tsx:575
+#: components/ResearcherDetail.tsx:594
 msgid "Validated by (auto)"
 msgstr "Validated by (auto)"
 
 #. placeholder {0}: existingValidation.validationDate
 #. placeholder {1}: existingValidation.validatedBy
-#: components/ResearcherDetail.tsx:583
+#: components/ResearcherDetail.tsx:602
 msgid "Already validated on {0} by {1}."
 msgstr "Already validated on {0} by {1}."
 
 #. placeholder {0}: existingValidation.validationDate
-#: components/ResearcherDetail.tsx:584
+#: components/ResearcherDetail.tsx:603
 msgid "Already validated on {0}."
 msgstr "Already validated on {0}."
 
-#: components/ResearcherDetail.tsx:595
+#: components/ResearcherDetail.tsx:614
 msgid "Unvalidate"
 msgstr "Unvalidate"
 
-#: components/ResearcherDetail.tsx:611
+#: components/ResearcherDetail.tsx:630
 msgid "Revalidate"
 msgstr "Revalidate"
 
-#: components/ResearcherDetail.tsx:611
+#: components/ResearcherDetail.tsx:630
 #: components/admin/ManualCallsAdmin.tsx:636
 #: components/dashboard/MediaMentionsPanel.tsx:317
 #: components/dashboard/NewsletterPanel.tsx:388
@@ -1024,7 +1046,7 @@ msgstr "Supervising bodies"
 #: components/StructureList.tsx:201
 #: components/StructureList.tsx:428
 #: components/researchers/ListHeader.tsx:54
-#: components/researchers/TasksPage.tsx:228
+#: components/researchers/TasksPage.tsx:252
 msgid "Status"
 msgstr "Status"
 
@@ -1101,7 +1123,7 @@ msgid "All levels"
 msgstr "All levels"
 
 #: components/StructureList.tsx:377
-#: components/researchers/TasksPage.tsx:150
+#: components/researchers/TasksPage.tsx:168
 msgid "All statuses"
 msgstr "All statuses"
 
@@ -1307,7 +1329,7 @@ msgstr "Funding programmes known to this instance. An active programme has its c
 #: components/researchers/FieldConflictsPage.tsx:106
 #: components/researchers/ImportConflictsPage.tsx:115
 #: components/researchers/LdapMovesPanel.tsx:124
-#: components/researchers/TasksPage.tsx:174
+#: components/researchers/TasksPage.tsx:198
 msgid "Refresh"
 msgstr "Refresh"
 
@@ -2421,8 +2443,8 @@ msgstr "rejected"
 #: components/admin/ManualCallsAdmin.tsx:555
 #: components/dashboard/NewsletterPanel.tsx:32
 #: components/researchers/FilterPanel.tsx:150
-#: components/researchers/LdapVerifyPanel.tsx:136
-#: components/researchers/PresenceBadge.tsx:97
+#: components/researchers/LdapVerifyPanel.tsx:123
+#: components/researchers/PresenceBadge.tsx:92
 msgid "Validated"
 msgstr "Validated"
 
@@ -2502,13 +2524,6 @@ msgstr "Reject"
 #: components/admin/ManualCallsAdmin.tsx:643
 msgid "Confirm the deletion"
 msgstr "Confirm the deletion"
-
-#: components/admin/ManualCallsAdmin.tsx:646
-#: components/reports/ReportEditor.tsx:473
-#: components/reports/ReportsPage.tsx:195
-#: components/reports/ReportsPage.tsx:200
-msgid "Delete"
-msgstr "Delete"
 
 #: components/admin/SourcePrioritiesAdmin.tsx:88
 msgid "For each field, the record shows the value of the most trusted source that gives one. A correction typed in a record always wins and is not part of the order. Changing an order recomputes the records of the field: preview it first."
@@ -2723,7 +2738,7 @@ msgstr "Paid"
 #: components/dashboard/PublicationsListTab.tsx:440
 #: components/dashboard/ResearchersTab.tsx:207
 #: components/dashboard/TeamsTab.tsx:148
-#: components/researchers/TaskForm.tsx:95
+#: components/researchers/TaskForm.tsx:96
 #: components/structures/IdentificationTab.tsx:131
 #: components/structures/LifecycleTab.tsx:118
 msgid "Type"
@@ -3908,8 +3923,8 @@ msgstr "{0, plural, one {# candidate} other {# candidates}}"
 #: components/dashboard/report/reportTables.ts:77
 #: components/dashboard/report/reportTables.ts:78
 #: components/researchers/BulkDepartureModal.tsx:124
-#: components/researchers/TaskForm.tsx:101
-#: components/researchers/TasksPage.tsx:225
+#: components/researchers/TaskForm.tsx:102
+#: components/researchers/TasksPage.tsx:249
 msgid "Researcher"
 msgstr "Researcher"
 
@@ -3988,7 +4003,7 @@ msgstr "{0, plural, one {# more publication} other {# more publications}}"
 #: components/dashboard/CallsTab.tsx:47
 #: components/dashboard/NewsTab.tsx:726
 #: components/researchers/CallsSection.tsx:131
-#: components/researchers/TasksPage.tsx:213
+#: components/researchers/TasksPage.tsx:237
 msgid "Closed"
 msgstr "Closed"
 
@@ -4704,7 +4719,7 @@ msgid "About “{title}”"
 msgstr "About “{title}”"
 
 #: components/dashboard/EChartCard.tsx:272
-#: components/researchers/TaskForm.tsx:147
+#: components/researchers/TaskForm.tsx:148
 #: components/structures/IdentificationTab.tsx:57
 msgid "Description"
 msgstr "Description"
@@ -5298,7 +5313,7 @@ msgstr "Hearing"
 #: components/dashboard/MediaMentionsPanel.tsx:91
 #: components/dashboard/NewsTab.tsx:117
 #: components/dashboard/NewsTab.tsx:127
-#: components/dashboard/StaffTab.tsx:151
+#: components/dashboard/StaffTab.tsx:152
 #: components/dashboard/fundersAggregates.ts:42
 #: lib/tasks.ts:76
 msgid "Other"
@@ -5344,7 +5359,7 @@ msgstr "reject."
 #: components/dashboard/MediaMentionsPanel.tsx:258
 #: components/dashboard/MediaMentionsPanel.tsx:555
 #: components/reports/ReportEditor.tsx:770
-#: components/researchers/TasksPage.tsx:243
+#: components/researchers/TasksPage.tsx:267
 msgid "auto"
 msgstr "auto"
 
@@ -5860,6 +5875,7 @@ msgstr "Citations (already received)"
 #: components/researchers/LdapMovesPanel.tsx:223
 #: components/researchers/ListHeader.tsx:55
 #: components/researchers/PeopleFileImport.tsx:14
+#: components/researchers/TasksPage.tsx:171
 #: components/structures/StructureAlignPanel.tsx:397
 #: lib/importConflicts.ts:75
 msgid "Lab"
@@ -5912,7 +5928,7 @@ msgid "Link"
 msgstr "Link"
 
 #: components/dashboard/NewsTab.tsx:726
-#: components/researchers/TasksPage.tsx:149
+#: components/researchers/TasksPage.tsx:167
 msgid "Open"
 msgstr "Open"
 
@@ -6090,7 +6106,7 @@ msgid "Discard"
 msgstr "Discard"
 
 #: components/dashboard/NewsletterPanel.tsx:405
-#: components/researchers/TasksPage.tsx:334
+#: components/researchers/TasksPage.tsx:358
 msgid "Reopen"
 msgstr "Reopen"
 
@@ -7530,88 +7546,79 @@ msgstr "Former members without end date (left out): {0}."
 msgid "* includes research FTE estimated from the grade."
 msgstr "* includes research FTE estimated from the grade."
 
-#: components/dashboard/StaffTab.tsx:139
+#: components/dashboard/StaffTab.tsx:140
 msgid "Present — institution"
 msgstr "Present — institution"
 
-#: components/dashboard/StaffTab.tsx:140
+#: components/dashboard/StaffTab.tsx:141
 msgid "Present — other employer"
 msgstr "Present — other employer"
 
-#: components/dashboard/StaffTab.tsx:141
+#: components/dashboard/StaffTab.tsx:142
 msgid "Present — employer not specified"
 msgstr "Present — employer not specified"
 
-#: components/dashboard/StaffTab.tsx:149
-#: components/dashboard/StaffTab.tsx:231
+#: components/dashboard/StaffTab.tsx:150
+#: components/dashboard/StaffTab.tsx:232
 #: components/researchers/KeyFiguresStrip.tsx:27
 msgid "Women"
 msgstr "Women"
 
-#: components/dashboard/StaffTab.tsx:150
+#: components/dashboard/StaffTab.tsx:151
 msgid "Men"
 msgstr "Men"
 
-#: components/dashboard/StaffTab.tsx:191
+#: components/dashboard/StaffTab.tsx:192
 msgid "30 and under"
 msgstr "30 and under"
 
-#: components/dashboard/StaffTab.tsx:191
+#: components/dashboard/StaffTab.tsx:192
 msgid "31–45"
 msgstr "31–45"
 
-#: components/dashboard/StaffTab.tsx:191
+#: components/dashboard/StaffTab.tsx:192
 msgid "46–60"
 msgstr "46–60"
 
-#: components/dashboard/StaffTab.tsx:191
+#: components/dashboard/StaffTab.tsx:192
 msgid "61 and over"
 msgstr "61 and over"
 
-#. placeholder {0}: fmt(k.leaving)
 #. placeholder {0}: fmt(kpis.leaving)
-#. placeholder {1}: fmt(k.left)
 #. placeholder {1}: fmt(kpis.left)
-#: components/dashboard/StaffTab.tsx:210
-#: components/researchers/KeyFiguresStrip.tsx:25
+#: components/dashboard/StaffTab.tsx:211
 msgid "{0} leaving · {1} left"
 msgstr "{0} leaving · {1} left"
 
-#. placeholder {0}: fmt(k.leaving)
-#. placeholder {1}: fmt(k.left)
-#: components/researchers/KeyFiguresStrip.tsx:25
-msgid "incl. {0} leaving · {1} left"
-msgstr "incl. {0} leaving · {1} left"
-
 #. placeholder {0}: new Date().toLocaleDateString(i18n.locale)
 #. placeholder {1}: fmt(researchers.length)
-#: components/dashboard/StaffTab.tsx:216
+#: components/dashboard/StaffTab.tsx:217
 msgid "Druid directory as of {0} — {1} records with an active affiliation to {structureLabel}. Live data, independent of the period and scope above."
 msgstr "Druid directory as of {0} — {1} records with an active affiliation to {structureLabel}. Live data, independent of the period and scope above."
 
-#: components/dashboard/StaffTab.tsx:222
+#: components/dashboard/StaffTab.tsx:223
 msgid "Open the list in People"
 msgstr "Open the list in People"
 
-#: components/dashboard/StaffTab.tsx:229
+#: components/dashboard/StaffTab.tsx:230
 #: components/researchers/KeyFiguresStrip.tsx:25
 #: lib/researcherLabels.ts:16
 msgid "Present"
 msgstr "Present"
 
-#. placeholder {0}: fmt(presence.home)
-#. placeholder {1}: fmt(presence.external)
-#: components/dashboard/StaffTab.tsx:229
+#. placeholder {0}: fmt(stillPresent.home)
+#. placeholder {1}: fmt(stillPresent.external)
+#: components/dashboard/StaffTab.tsx:230
 msgid "{0} institution · {1} other employer"
 msgstr "{0} institution · {1} other employer"
 
-#: components/dashboard/StaffTab.tsx:230
+#: components/dashboard/StaffTab.tsx:231
 #: components/researchers/KeyFiguresStrip.tsx:26
 msgid "HDR holders"
 msgstr "HDR holders"
 
 #. placeholder {0}: pctText(kpis.hdrRate)
-#: components/dashboard/StaffTab.tsx:230
+#: components/dashboard/StaffTab.tsx:231
 msgid "{0} of the headcount"
 msgstr "{0} of the headcount"
 
@@ -7619,87 +7626,88 @@ msgstr "{0} of the headcount"
 #. placeholder {0}: fmt(kpis.women)
 #. placeholder {1}: fmt(k.men)
 #. placeholder {1}: fmt(kpis.men)
-#: components/dashboard/StaffTab.tsx:231
+#: components/dashboard/StaffTab.tsx:232
 #: components/researchers/KeyFiguresStrip.tsx:27
 msgid "{0} women · {1} men"
 msgstr "{0} women · {1} men"
 
 #. placeholder {0}: fmt(k.orcid)
 #. placeholder {0}: fmt(kpis.orcid)
-#: components/dashboard/StaffTab.tsx:232
+#: components/dashboard/StaffTab.tsx:233
 #: components/researchers/KeyFiguresStrip.tsx:28
 msgid "{0} records"
 msgstr "{0} records"
 
-#: components/dashboard/StaffTab.tsx:232
+#: components/dashboard/StaffTab.tsx:233
 msgid "ORCID filled in"
 msgstr "ORCID filled in"
 
-#: components/dashboard/StaffTab.tsx:236
+#: components/dashboard/StaffTab.tsx:237
 msgid "Presence and employer"
 msgstr "Presence and employer"
 
-#: components/dashboard/StaffTab.tsx:236
+#: components/dashboard/StaffTab.tsx:237
 msgid "Present staff by employer kind, then announced and effective departures"
 msgstr "Present staff by employer kind, then announced and effective departures"
 
-#: components/dashboard/StaffTab.tsx:237
+#: components/dashboard/StaffTab.tsx:238
 msgid "Gender balance"
 msgstr "Gender balance"
 
-#: components/dashboard/StaffTab.tsx:237
+#: components/dashboard/StaffTab.tsx:238
 msgid "From the civility of the records"
 msgstr "From the civility of the records"
 
-#: components/dashboard/StaffTab.tsx:238
+#: components/dashboard/StaffTab.tsx:239
 msgid "Identifier coverage"
 msgstr "Identifier coverage"
 
-#: components/dashboard/StaffTab.tsx:238
+#: components/dashboard/StaffTab.tsx:239
 msgid "Records carrying each identifier (share of the headcount)"
 msgstr "Records carrying each identifier (share of the headcount)"
 
-#: components/dashboard/StaffTab.tsx:240
+#: components/dashboard/StaffTab.tsx:241
 msgid "Age groups"
 msgstr "Age groups"
 
-#: components/dashboard/StaffTab.tsx:240
+#: components/dashboard/StaffTab.tsx:241
 msgid "Age in {currentYear}, records with a birth date"
 msgstr "Age in {currentYear}, records with a birth date"
 
-#: components/dashboard/StaffTab.tsx:242
+#: components/dashboard/StaffTab.tsx:243
 msgid "Employers"
 msgstr "Employers"
 
-#: components/dashboard/StaffTab.tsx:242
+#: components/dashboard/StaffTab.tsx:243
 msgid "Top 8 paying institutions"
 msgstr "Top 8 paying institutions"
 
-#: components/dashboard/StaffTab.tsx:243
+#: components/dashboard/StaffTab.tsx:244
 msgid "Grades"
 msgstr "Grades"
 
-#: components/dashboard/StaffTab.tsx:243
+#: components/dashboard/StaffTab.tsx:244
 msgid "Top 8 corps / grades"
 msgstr "Top 8 corps / grades"
 
-#: components/dashboard/StaffTab.tsx:244
+#: components/dashboard/StaffTab.tsx:245
 msgid "Employment types"
 msgstr "Employment types"
 
-#: components/dashboard/StaffTab.tsx:244
+#: components/dashboard/StaffTab.tsx:245
 msgid "Top 10"
 msgstr "Top 10"
 
-#: components/dashboard/StaffTab.tsx:246
+#: components/dashboard/StaffTab.tsx:247
 msgid "Breakdown by lab"
 msgstr "Breakdown by lab"
 
-#: components/dashboard/StaffTab.tsx:246
+#: components/dashboard/StaffTab.tsx:247
 msgid "Primary affiliation, top 8"
 msgstr "Primary affiliation, top 8"
 
 #: components/dashboard/TeamsTab.tsx:78
+#: components/researchers/AssigneeSelect.tsx:32
 msgid "Unassigned"
 msgstr "Unassigned"
 
@@ -11117,7 +11125,7 @@ msgid "Restore the blocks, texts and scope of this version (period fixed as gene
 msgstr "Restore the blocks, texts and scope of this version (period fixed as generated)"
 
 #: components/reports/HistoryDialog.tsx:139
-#: components/researchers/MergeLogPanel.tsx:80
+#: components/researchers/MergeLogPanel.tsx:85
 msgid "Restore"
 msgstr "Restore"
 
@@ -11240,7 +11248,7 @@ msgid "PDFs generated from this report"
 msgstr "PDFs generated from this report"
 
 #: components/reports/ReportEditor.tsx:333
-#: components/researchers/TasksPage.tsx:463
+#: components/researchers/TasksPage.tsx:487
 msgid "History"
 msgstr "History"
 
@@ -12126,6 +12134,20 @@ msgstr "Figures of the last Scopus run ({0}); quotas reset on {1}."
 msgid "Start"
 msgstr "Start"
 
+#: components/researchers/AssigneeSelect.tsx:25
+#: components/researchers/AssigneeSelect.tsx:31
+#: components/researchers/TaskForm.tsx:156
+msgid "Assigned to"
+msgstr "Assigned to"
+
+#: components/researchers/AssigneeSelect.tsx:25
+msgid "Username"
+msgstr "Username"
+
+#: components/researchers/AssigneeSelect.tsx:37
+msgid "{username} (not an administrator)"
+msgstr "{username} (not an administrator)"
+
 #: components/researchers/BulkDepartureModal.tsx:50
 msgid "Record not found in the loaded directory"
 msgstr "Record not found in the loaded directory"
@@ -12245,6 +12267,35 @@ msgstr "PhD defended between {from} and {to}."
 #: components/researchers/CallsSection.tsx:181
 msgid "PhD of the record: {phd}."
 msgstr "PhD of the record: {phd}."
+
+#: components/researchers/DeleteRecordModal.tsx:47
+msgid "Delete the record"
+msgstr "Delete the record"
+
+#. placeholder {0}: labs.join(', ')
+#: components/researchers/DeleteRecordModal.tsx:58
+msgid "The record and all its memberships ({0}) are removed from the directory, with its identifiers and links."
+msgstr "The record and all its memberships ({0}) are removed from the directory, with its identifiers and links."
+
+#: components/researchers/DeleteRecordModal.tsx:59
+msgid "The record is removed from the directory, with its identifiers and links."
+msgstr "The record is removed from the directory, with its identifiers and links."
+
+#: components/researchers/DeleteRecordModal.tsx:62
+msgid "Each membership is kept in the merge log (To process › Merges): « Restore » brings the record back, without the history of its values by source."
+msgstr "Each membership is kept in the merge log (To process › Merges): « Restore » brings the record back, without the history of its values by source."
+
+#: components/researchers/DeleteRecordModal.tsx:65
+msgid "A person who left is not deleted: validate the record as departed instead. A duplicate is merged."
+msgstr "A person who left is not deleted: validate the record as departed instead. A duplicate is merged."
+
+#: components/researchers/DeleteRecordModal.tsx:68
+msgid "Reason (kept in the merge log)"
+msgstr "Reason (kept in the merge log)"
+
+#: components/researchers/DeleteRecordModal.tsx:73
+msgid "E.g. record created by mistake by an import"
+msgstr "E.g. record created by mistake by an import"
 
 #: components/researchers/DigitalIdentitySection.tsx:21
 msgid "Bluesky"
@@ -13093,6 +13144,12 @@ msgstr "First {MAX_PEOPLE} records out of {0} — narrow with the filters."
 msgid "in the current selection"
 msgstr "in the current selection"
 
+#. placeholder {0}: fmt(k.leaving)
+#. placeholder {1}: fmt(k.left)
+#: components/researchers/KeyFiguresStrip.tsx:25
+msgid "incl. {0} leaving · {1} left"
+msgstr "incl. {0} leaving · {1} left"
+
 #: components/researchers/KeyFiguresStrip.tsx:28
 #: components/researchers/PeopleFileImport.tsx:15
 #: lib/importConflicts.ts:80
@@ -13422,84 +13479,84 @@ msgstr "Enter the directory identifier, then fill the record from LDAP: name, ti
 
 #. placeholder {0}: progress?.done ?? 0
 #. placeholder {1}: progress?.total ?? '?'
-#: components/researchers/LdapVerifyPanel.tsx:67
+#: components/researchers/LdapVerifyPanel.tsx:64
 msgid "LDAP sync in progress… {0}/{1}"
 msgstr "LDAP sync in progress… {0}/{1}"
 
-#: components/researchers/LdapVerifyPanel.tsx:67
+#: components/researchers/LdapVerifyPanel.tsx:64
 msgid "Loading the LDAP comparison…"
 msgstr "Loading the LDAP comparison…"
 
-#: components/researchers/LdapVerifyPanel.tsx:77
+#: components/researchers/LdapVerifyPanel.tsx:74
 msgid "Only the checked records under “To update” will be written to the directory. No record is created (update only)."
 msgstr "Only the checked records under “To update” will be written to the directory. No record is created (update only)."
 
-#: components/researchers/LdapVerifyPanel.tsx:88
+#: components/researchers/LdapVerifyPanel.tsx:79
 msgid "{hrIdConflictCount, plural, one {# record holds another HR staff number than LDAP (two people mixed up, or a wrong uid?) — unchecked by default.} other {# records hold another HR staff number than LDAP (two people mixed up, or a wrong uid?) — unchecked by default.}}"
 msgstr "{hrIdConflictCount, plural, one {# record holds another HR staff number than LDAP (two people mixed up, or a wrong uid?) — unchecked by default.} other {# records hold another HR staff number than LDAP (two people mixed up, or a wrong uid?) — unchecked by default.}}"
 
 #. placeholder {0}: aMettreAJour.length
 #. placeholder {0}: diff.aMettreAJour.length
-#: components/researchers/LdapVerifyPanel.tsx:96
+#: components/researchers/LdapVerifyPanel.tsx:87
 #: components/structures/StructuresLdapReview.tsx:64
 msgid "To update ({0})"
 msgstr "To update ({0})"
 
-#: components/researchers/LdapVerifyPanel.tsx:101
+#: components/researchers/LdapVerifyPanel.tsx:92
 #: components/structures/StructuresLdapReview.tsx:67
 #: components/structures/StructuresLdapReview.tsx:103
 msgid "Uncheck all"
 msgstr "Uncheck all"
 
-#: components/researchers/LdapVerifyPanel.tsx:101
+#: components/researchers/LdapVerifyPanel.tsx:92
 #: components/structures/StructuresLdapReview.tsx:67
 #: components/structures/StructuresLdapReview.tsx:103
 msgid "Check all"
 msgstr "Check all"
 
-#: components/researchers/LdapVerifyPanel.tsx:106
+#: components/researchers/LdapVerifyPanel.tsx:97
 msgid "No record to update."
 msgstr "No record to update."
 
-#: components/researchers/LdapVerifyPanel.tsx:118
+#: components/researchers/LdapVerifyPanel.tsx:109
 msgid "Include / exclude"
 msgstr "Include / exclude"
 
-#: components/researchers/LdapVerifyPanel.tsx:123
+#: components/researchers/LdapVerifyPanel.tsx:114
 msgid "Person present on several directory rows: row for this lab"
 msgstr "Person present on several directory rows: row for this lab"
 
-#: components/researchers/LdapVerifyPanel.tsx:131
+#: components/researchers/LdapVerifyPanel.tsx:118
 msgid "The record holds another HR staff number than LDAP. Unchecked by default: check that the uid is the right person before overwriting."
 msgstr "The record holds another HR staff number than LDAP. Unchecked by default: check that the uid is the right person before overwriting."
 
-#: components/researchers/LdapVerifyPanel.tsx:132
+#: components/researchers/LdapVerifyPanel.tsx:119
 msgid "Different staff number"
 msgstr "Different staff number"
 
-#: components/researchers/LdapVerifyPanel.tsx:135
+#: components/researchers/LdapVerifyPanel.tsx:122
 msgid "Manually validated record"
 msgstr "Manually validated record"
 
 #. placeholder {0}: orphelins.length
-#: components/researchers/LdapVerifyPanel.tsx:157
+#: components/researchers/LdapVerifyPanel.tsx:144
 msgid "Orphans — record without LDAP uid ({0})"
 msgstr "Orphans — record without LDAP uid ({0})"
 
-#: components/researchers/LdapVerifyPanel.tsx:158
+#: components/researchers/LdapVerifyPanel.tsx:145
 msgid "The uid of these records no longer exists in LDAP: probable departure, to check on the record (status, end of employment)."
 msgstr "The uid of these records no longer exists in LDAP: probable departure, to check on the record (status, end of employment)."
 
-#: components/researchers/LdapVerifyPanel.tsx:160
+#: components/researchers/LdapVerifyPanel.tsx:147
 msgid "No orphan."
 msgstr "No orphan."
 
-#: components/researchers/LdapVerifyPanel.tsx:174
+#: components/researchers/LdapVerifyPanel.tsx:161
 #: components/researchers/UnifiedAlignPage.tsx:802
 msgid "Generated on {generatedAt}"
 msgstr "Generated on {generatedAt}"
 
-#: components/researchers/LdapVerifyPanel.tsx:178
+#: components/researchers/LdapVerifyPanel.tsx:165
 #: components/researchers/UnifiedAlignPage.tsx:806
 #: components/structures/StructureAlignPanel.tsx:453
 #: components/structures/StructuresLdapReview.tsx:134
@@ -13508,7 +13565,7 @@ msgstr "Writing…"
 
 #. placeholder {0}: selected.size
 #. placeholder {0}: updates.length
-#: components/researchers/LdapVerifyPanel.tsx:178
+#: components/researchers/LdapVerifyPanel.tsx:165
 #: components/researchers/UnifiedAlignPage.tsx:806
 msgid "Apply ({0})"
 msgstr "Apply ({0})"
@@ -13557,26 +13614,37 @@ msgstr "Duplicates to merge or qualify, and tasks to carry out outside Druid (Id
 
 #. placeholder {0}: entry.dropped_rowid
 #. placeholder {1}: entry.Nom
-#: components/researchers/MergeLogPanel.tsx:39
+#: components/researchers/MergeLogPanel.tsx:40
+msgid "Restore the deleted row G-{0} ({1})?"
+msgstr "Restore the deleted row G-{0} ({1})?"
+
+#. placeholder {0}: entry.dropped_rowid
+#. placeholder {1}: entry.Nom
+#: components/researchers/MergeLogPanel.tsx:41
 msgid "Restore row G-{0} ({1})? The kept row gets its previous values back."
 msgstr "Restore row G-{0} ({1})? The kept row gets its previous values back."
 
-#: components/researchers/MergeLogPanel.tsx:60
+#: components/researchers/MergeLogPanel.tsx:63
 msgid "Merge log"
 msgstr "Merge log"
 
-#: components/researchers/MergeLogPanel.tsx:67
+#: components/researchers/MergeLogPanel.tsx:70
 msgid "No merge logged."
 msgstr "No merge logged."
 
 #. placeholder {0}: e.dropped_rowid
+#: components/researchers/MergeLogPanel.tsx:76
+msgid "Deleted record (G-{0})"
+msgstr "Deleted record (G-{0})"
+
+#. placeholder {0}: e.dropped_rowid
 #. placeholder {1}: e.kept_rowid
-#: components/researchers/MergeLogPanel.tsx:72
+#: components/researchers/MergeLogPanel.tsx:77
 msgid "G-{0} → G-{1}"
 msgstr "G-{0} → G-{1}"
 
 #. placeholder {0}: e.restored_rowid
-#: components/researchers/MergeLogPanel.tsx:77
+#: components/researchers/MergeLogPanel.tsx:82
 msgid "restored (G-{0})"
 msgstr "restored (G-{0})"
 
@@ -13951,35 +14019,35 @@ msgstr "Mark the created records as validated (this list is the establishment's 
 msgid "{total, plural, one {Apply # change} other {Apply # changes}}"
 msgstr "{total, plural, one {Apply # change} other {Apply # changes}}"
 
-#: components/researchers/PresenceBadge.tsx:35
+#: components/researchers/PresenceBadge.tsx:33
 msgid "No status"
 msgstr "No status"
 
-#: components/researchers/PresenceBadge.tsx:52
+#: components/researchers/PresenceBadge.tsx:50
 msgid "closing"
 msgstr "closing"
-
-#: components/researchers/PresenceBadge.tsx:79
-msgid "Source: {source}"
-msgstr "Source: {source}"
-
-#: components/researchers/PresenceBadge.tsx:80
-msgid "Validated on {date}"
-msgstr "Validated on {date}"
-
-#: components/researchers/PresenceBadge.tsx:81
-msgid "Covers: {scope}"
-msgstr "Covers: {scope}"
-
-#: components/researchers/PresenceBadge.tsx:82
-msgid "By {by}"
-msgstr "By {by}"
 
 #: components/researchers/PresenceBadge.tsx:77
 msgid "Validated as “{validatedLabel}”; the sources (LDAP / dates) have since reported “{presenceLabel}”, which the record shows."
 msgstr "Validated as “{validatedLabel}”; the sources (LDAP / dates) have since reported “{presenceLabel}”, which the record shows."
 
-#: components/researchers/PresenceBadge.tsx:84
+#: components/researchers/PresenceBadge.tsx:78
+msgid "Source: {source}"
+msgstr "Source: {source}"
+
+#: components/researchers/PresenceBadge.tsx:79
+msgid "Validated on {date}"
+msgstr "Validated on {date}"
+
+#: components/researchers/PresenceBadge.tsx:80
+msgid "Covers: {scope}"
+msgstr "Covers: {scope}"
+
+#: components/researchers/PresenceBadge.tsx:81
+msgid "By {by}"
+msgstr "By {by}"
+
+#: components/researchers/PresenceBadge.tsx:82
 msgid "⚠ Validation expired — to be rechecked"
 msgstr "⚠ Validation expired — to be rechecked"
 
@@ -13987,7 +14055,7 @@ msgstr "⚠ Validation expired — to be rechecked"
 msgid "Validation superseded"
 msgstr "Validation superseded"
 
-#: components/researchers/PresenceBadge.tsx:97
+#: components/researchers/PresenceBadge.tsx:92
 msgid "Expired"
 msgstr "Expired"
 
@@ -14493,156 +14561,148 @@ msgid "{hidden} more suggestions will show once these are done."
 msgstr "{hidden} more suggestions will show once these are done."
 
 #: components/researchers/SuggestionsSection.tsx:211
-#: components/researchers/TasksPage.tsx:525
+#: components/researchers/TasksPage.tsx:549
 msgid "Subject"
 msgstr "Subject"
 
 #: components/researchers/SuggestionsSection.tsx:214
-#: components/researchers/TasksPage.tsx:512
+#: components/researchers/TasksPage.tsx:536
 msgid "Subject:"
 msgstr "Subject:"
 
 #: components/researchers/SuggestionsSection.tsx:215
-#: components/researchers/TasksPage.tsx:529
+#: components/researchers/TasksPage.tsx:553
 msgid "Copy the email"
 msgstr "Copy the email"
 
 #: components/researchers/SuggestionsSection.tsx:218
-#: components/researchers/TasksPage.tsx:533
+#: components/researchers/TasksPage.tsx:557
 msgid "Open in the mail client"
 msgstr "Open in the mail client"
 
 #: components/researchers/SuggestionsSection.tsx:219
-#: components/researchers/TasksPage.tsx:519
+#: components/researchers/TasksPage.tsx:543
 msgid "no email in the Directory"
 msgstr "no email in the Directory"
 
-#: components/researchers/TaskForm.tsx:71
+#: components/researchers/TaskForm.tsx:72
 msgid "Error creating the task"
 msgstr "Error creating the task"
 
-#: components/researchers/TaskForm.tsx:85
-#: components/researchers/TasksPage.tsx:191
+#: components/researchers/TaskForm.tsx:86
+#: components/researchers/TasksPage.tsx:215
 msgid "New task"
 msgstr "New task"
 
-#: components/researchers/TaskForm.tsx:86
+#: components/researchers/TaskForm.tsx:87
 msgid "Something to do outside Druid (IdRef, ORCID, HAL, OpenAlex, Scopus, HR)"
 msgstr "Something to do outside Druid (IdRef, ORCID, HAL, OpenAlex, Scopus, HR)"
 
-#: components/researchers/TaskForm.tsx:107
+#: components/researchers/TaskForm.tsx:108
 msgid "Name or uid in the Directory…"
 msgstr "Name or uid in the Directory…"
 
-#: components/researchers/TaskForm.tsx:127
+#: components/researchers/TaskForm.tsx:128
 msgid "No record selected — the task will be created without a researcher link (badge « to complete »)."
 msgstr "No record selected — the task will be created without a researcher link (badge « to complete »)."
 
-#: components/researchers/TaskForm.tsx:131
-#: components/researchers/TasksPage.tsx:227
+#: components/researchers/TaskForm.tsx:132
+#: components/researchers/TasksPage.tsx:251
 msgid "Channel"
 msgstr "Channel"
 
-#: components/researchers/TaskForm.tsx:137
+#: components/researchers/TaskForm.tsx:138
 msgid "Priority"
 msgstr "Priority"
 
-#: components/researchers/TaskForm.tsx:143
+#: components/researchers/TaskForm.tsx:144
 msgid "Title (optional — generated from the type and the name)"
 msgstr "Title (optional — generated from the type and the name)"
 
-#: components/researchers/TaskForm.tsx:148
+#: components/researchers/TaskForm.tsx:149
 msgid "What has to be done, and any useful detail (second identifier, date…)"
 msgstr "What has to be done, and any useful detail (second identifier, date…)"
 
-#: components/researchers/TaskForm.tsx:151
+#: components/researchers/TaskForm.tsx:152
 msgid "Link (record / profile)"
 msgstr "Link (record / profile)"
 
-#: components/researchers/AssigneeSelect.tsx:25
-msgid "Assigned to"
-msgstr "Assigned to"
-
-#: components/researchers/AssigneeSelect.tsx:25
-msgid "Username"
-msgstr "Username"
-
-#: components/researchers/TaskForm.tsx:165
+#: components/researchers/TaskForm.tsx:166
 msgid "Create the task"
 msgstr "Create the task"
 
 #. placeholder {0}: trig.status
-#: components/researchers/TasksPage.tsx:83
+#: components/researchers/TasksPage.tsx:94
 msgid "Detection trigger failed: {0}"
 msgstr "Detection trigger failed: {0}"
 
-#: components/researchers/TasksPage.tsx:96
+#: components/researchers/TasksPage.tsx:107
 msgid "Error during the detection"
 msgstr "Error during the detection"
 
-#: components/researchers/TasksPage.tsx:154
-msgid "All bases"
-msgstr "All bases"
-
-#: components/researchers/TasksPage.tsx:158
-msgid "All channels"
-msgstr "All channels"
-
-#: components/researchers/TasksPage.tsx:161
-msgid "Task type"
-msgstr "Task type"
-
-#: components/researchers/TasksPage.tsx:171
+#: components/researchers/TasksPage.tsx:172
 msgid "All labs"
 msgstr "All labs"
 
-#: components/researchers/TasksPage.tsx:173
+#: components/researchers/TasksPage.tsx:174
 msgid "No lab"
 msgstr "No lab"
 
-#: components/researchers/TasksPage.tsx:162
+#: components/researchers/TasksPage.tsx:178
+msgid "All bases"
+msgstr "All bases"
+
+#: components/researchers/TasksPage.tsx:182
+msgid "All channels"
+msgstr "All channels"
+
+#: components/researchers/TasksPage.tsx:185
+msgid "Task type"
+msgstr "Task type"
+
+#: components/researchers/TasksPage.tsx:186
 msgid "All types"
 msgstr "All types"
 
-#: components/researchers/TasksPage.tsx:169
+#: components/researchers/TasksPage.tsx:193
 msgid "Mine"
 msgstr "Mine"
 
-#: components/researchers/TasksPage.tsx:171
+#: components/researchers/TasksPage.tsx:195
 msgid "Search (title, name, lab…)"
 msgstr "Search (title, name, lab…)"
 
-#: components/researchers/TasksPage.tsx:173
+#: components/researchers/TasksPage.tsx:197
 msgid "Re-reads the task list"
 msgstr "Re-reads the task list"
 
-#: components/researchers/TasksPage.tsx:176
+#: components/researchers/TasksPage.tsx:200
 msgid "Runs the detection rules (two ORCID / IdHAL / Scopus profiles, LDAP departures with an open IdRef affiliation) from the alignment caches; situations gone since the last run are closed automatically"
 msgstr "Runs the detection rules (two ORCID / IdHAL / Scopus profiles, LDAP departures with an open IdRef affiliation) from the alignment caches; situations gone since the last run are closed automatically"
 
-#: components/researchers/TasksPage.tsx:178
+#: components/researchers/TasksPage.tsx:202
 msgid "Detecting…"
 msgstr "Detecting…"
 
-#: components/researchers/TasksPage.tsx:178
+#: components/researchers/TasksPage.tsx:202
 msgid "Run detection"
 msgstr "Run detection"
 
-#: components/researchers/TasksPage.tsx:181
+#: components/researchers/TasksPage.tsx:205
 msgid "Reports the end of employment proposed by the career path on the confirmed or declared departures, after review"
 msgstr "Reports the end of employment proposed by the career path on the confirmed or declared departures, after review"
 
 #. placeholder {0}: batchDepartures.length
-#: components/researchers/TasksPage.tsx:182
+#: components/researchers/TasksPage.tsx:206
 msgid "Departures in batch ({0})"
 msgstr "Departures in batch ({0})"
 
-#: components/researchers/TasksPage.tsx:186
+#: components/researchers/TasksPage.tsx:210
 msgid "Opens the merge assistant on each « same person » duplicate in turn: every merge is still reviewed and confirmed"
 msgstr "Opens the merge assistant on each « same person » duplicate in turn: every merge is still reviewed and confirmed"
 
 #. placeholder {0}: mergeSeries.length
-#: components/researchers/TasksPage.tsx:187
+#: components/researchers/TasksPage.tsx:211
 msgid "Merge in series ({0})"
 msgstr "Merge in series ({0})"
 
@@ -14650,195 +14710,187 @@ msgstr "Merge in series ({0})"
 #. placeholder {1}: detect?.verified ?? 0
 #. placeholder {2}: detect?.resolved ?? 0
 #. placeholder {3}: detect?.reopened ?? 0
-#: components/researchers/TasksPage.tsx:196
+#: components/researchers/TasksPage.tsx:220
 msgid "Detection done: {0} created, {1} verified, {2} resolved automatically, {3} reopened"
 msgstr "Detection done: {0} created, {1} verified, {2} resolved automatically, {3} reopened"
 
-#: components/researchers/TasksPage.tsx:205
+#: components/researchers/TasksPage.tsx:229
 msgid "Loading the tasks…"
 msgstr "Loading the tasks…"
 
-#: components/researchers/TasksPage.tsx:217
+#: components/researchers/TasksPage.tsx:241
 msgid "No task matches these filters."
 msgstr "No task matches these filters."
 
-#: components/researchers/TasksPage.tsx:224
+#: components/researchers/TasksPage.tsx:248
 msgid "Task"
 msgstr "Task"
 
-#: components/researchers/TasksPage.tsx:226
+#: components/researchers/TasksPage.tsx:250
 msgid "Base"
 msgstr "Base"
 
-#: components/researchers/TasksPage.tsx:229
+#: components/researchers/TasksPage.tsx:253
 msgid "Assigned"
 msgstr "Assigned"
 
-#: components/researchers/TasksPage.tsx:230
+#: components/researchers/TasksPage.tsx:254
 #: lib/tasks.ts:109
 msgid "Created"
 msgstr "Created"
 
-#: components/researchers/TasksPage.tsx:243
+#: components/researchers/TasksPage.tsx:267
 msgid "Generated by a detection rule — closed automatically when the situation disappears"
 msgstr "Generated by a detection rule — closed automatically when the situation disappears"
 
-#: components/researchers/TasksPage.tsx:252
+#: components/researchers/TasksPage.tsx:276
 msgid "No Directory record linked to this task"
 msgstr "No Directory record linked to this task"
 
-#: components/researchers/TasksPage.tsx:253
+#: components/researchers/TasksPage.tsx:277
 msgid "To complete"
 msgstr "To complete"
 
-#: components/researchers/TasksPage.tsx:280
+#: components/researchers/TasksPage.tsx:304
 msgid "Directory not loaded yet: researcher links open once the list is available."
 msgstr "Directory not loaded yet: researcher links open once the list is available."
 
-#: components/researchers/TasksPage.tsx:326
+#: components/researchers/TasksPage.tsx:350
 msgid "Action failed"
 msgstr "Action failed"
 
-#: components/researchers/TasksPage.tsx:330
+#: components/researchers/TasksPage.tsx:354
 msgid "Take over"
 msgstr "Take over"
 
-#: components/researchers/TasksPage.tsx:330
+#: components/researchers/TasksPage.tsx:354
 msgid "Resume"
 msgstr "Resume"
 
-#: components/researchers/TasksPage.tsx:331
+#: components/researchers/TasksPage.tsx:355
 #: lib/tasks.ts:112
 msgid "Put on hold"
 msgstr "Put on hold"
 
-#: components/researchers/TasksPage.tsx:332
+#: components/researchers/TasksPage.tsx:356
 msgid "Mark as done"
 msgstr "Mark as done"
 
-#: components/researchers/TasksPage.tsx:333
+#: components/researchers/TasksPage.tsx:357
 msgid "Drop"
 msgstr "Drop"
 
-#: components/researchers/TasksPage.tsx:334
+#: components/researchers/TasksPage.tsx:358
 msgid "Back to “to do”"
 msgstr "Back to “to do”"
 
-#: components/researchers/TasksPage.tsx:364
+#: components/researchers/TasksPage.tsx:388
 msgid "Set aside (to review)"
 msgstr "Set aside (to review)"
 
 #. placeholder {0}: main?.labo || '∅'
-#: components/researchers/TasksPage.tsx:365
+#: components/researchers/TasksPage.tsx:389
 msgid "Concurrent affiliations, main row {0}"
 msgstr "Concurrent affiliations, main row {0}"
 
 #. placeholder {0}: main?.labo || '∅'
-#: components/researchers/TasksPage.tsx:365
+#: components/researchers/TasksPage.tsx:389
 msgid "Successive affiliations, main row {0}"
 msgstr "Successive affiliations, main row {0}"
 
-#: components/researchers/TasksPage.tsx:378
+#: components/researchers/TasksPage.tsx:402
 msgid "Created by"
 msgstr "Created by"
 
-#: components/researchers/TasksPage.tsx:379
+#: components/researchers/TasksPage.tsx:403
 msgid "Taken over by"
 msgstr "Taken over by"
 
-#: components/researchers/TasksPage.tsx:380
+#: components/researchers/TasksPage.tsx:404
 msgid "Closed by"
 msgstr "Closed by"
 
-#: components/researchers/TasksPage.tsx:382
+#: components/researchers/TasksPage.tsx:406
 msgid "Verified"
 msgstr "Verified"
 
-#: components/researchers/TasksPage.tsx:385
+#: components/researchers/TasksPage.tsx:409
 msgid "Waiting for:"
 msgstr "Waiting for:"
 
-#: components/researchers/TasksPage.tsx:386
+#: components/researchers/TasksPage.tsx:410
 msgid "Resolution:"
 msgstr "Resolution:"
 
-#: components/researchers/TasksPage.tsx:389
+#: components/researchers/TasksPage.tsx:413
 msgid "Open the link"
 msgstr "Open the link"
 
-#: components/researchers/TasksPage.tsx:393
+#: components/researchers/TasksPage.tsx:417
 msgid "Switch to the LDAP uid"
 msgstr "Switch to the LDAP uid"
 
-#: components/researchers/TasksPage.tsx:398
+#: components/researchers/TasksPage.tsx:422
 msgid "Same person entered twice in the same lab: merge the two rows instead of qualifying them"
 msgstr "Same person entered twice in the same lab: merge the two rows instead of qualifying them"
 
-#: components/researchers/TasksPage.tsx:399
-#: components/researchers/TasksPage.tsx:405
+#: components/researchers/TasksPage.tsx:423
+#: components/researchers/TasksPage.tsx:429
 msgid "Open the merge assistant"
 msgstr "Open the merge assistant"
 
-#: components/researchers/TasksPage.tsx:404
+#: components/researchers/TasksPage.tsx:428
 msgid "The task closes itself at the next detection, once the records are merged"
 msgstr "The task closes itself at the next detection, once the records are merged"
 
 #. placeholder {0}: p.uids[0]
 #. placeholder {1}: p.uids[1]
-#: components/researchers/TasksPage.tsx:405
+#: components/researchers/TasksPage.tsx:429
 msgid "Merge {0} + {1}"
 msgstr "Merge {0} + {1}"
 
-#: components/researchers/TasksPage.tsx:415
+#: components/researchers/TasksPage.tsx:439
 msgid "Every row of the record moves from <0>{switchFrom}</0> to <1>{switchTo}</1>. Check the warnings above first."
 msgstr "Every row of the record moves from <0>{switchFrom}</0> to <1>{switchTo}</1>. Check the warnings above first."
 
-#: components/researchers/TasksPage.tsx:416
+#: components/researchers/TasksPage.tsx:440
 msgid "A follow-up task is created to remove the identifiers of the former person in SoVisu+."
 msgstr "A follow-up task is created to remove the identifiers of the former person in SoVisu+."
 
-#: components/researchers/TasksPage.tsx:420
+#: components/researchers/TasksPage.tsx:444
 msgid "Switch to {switchTo}"
 msgstr "Switch to {switchTo}"
 
-#: components/researchers/TasksPage.tsx:436
+#: components/researchers/TasksPage.tsx:460
 msgid "Waiting for what? (researcher's answer, ABES batch, external support…)"
 msgstr "Waiting for what? (researcher's answer, ABES batch, external support…)"
 
-#: components/researchers/TasksPage.tsx:436
+#: components/researchers/TasksPage.tsx:460
 msgid "Resolution (optional)"
 msgstr "Resolution (optional)"
 
-#: components/researchers/AssigneeSelect.tsx:37
-msgid "{username} (not an administrator)"
-msgstr "{username} (not an administrator)"
-
-#: lib/apiErrors.ts:228
-msgid "Tasks can only be assigned to an administrator"
-msgstr "Tasks can only be assigned to an administrator"
-
-#: components/researchers/TasksPage.tsx:447
+#: components/researchers/TasksPage.tsx:471
 msgid "Reassign"
 msgstr "Reassign"
 
-#: components/researchers/TasksPage.tsx:448
+#: components/researchers/TasksPage.tsx:472
 msgid "Assign to me"
 msgstr "Assign to me"
 
-#: components/researchers/TasksPage.tsx:455
+#: components/researchers/TasksPage.tsx:479
 msgid "Email sent to the researcher"
 msgstr "Email sent to the researcher"
 
-#: components/researchers/TasksPage.tsx:477
+#: components/researchers/TasksPage.tsx:501
 msgid "Add a comment…"
 msgstr "Add a comment…"
 
-#: components/researchers/TasksPage.tsx:518
+#: components/researchers/TasksPage.tsx:542
 #: lib/tasks.ts:88
 msgid "Email to the researcher"
 msgstr "Email to the researcher"
 
-#: components/researchers/TasksPage.tsx:538
+#: components/researchers/TasksPage.tsx:562
 msgid "Mark as sent (task on hold)"
 msgstr "Mark as sent (task on hold)"
 
@@ -14869,8 +14921,8 @@ msgid "No thesis found on theses.fr for the IdRef of the record."
 msgstr "No thesis found on theses.fr for the IdRef of the record."
 
 #: components/researchers/TodoPage.tsx:69
-msgid "Merges of records carried out in Druid — each one can be restored"
-msgstr "Merges of records carried out in Druid — each one can be restored"
+msgid "Merges and deletions of records carried out in Druid — each one can be restored"
+msgstr "Merges and deletions of records carried out in Druid — each one can be restored"
 
 #: components/researchers/TodoPage.tsx:71
 msgid "Corrections to carry out outside Druid (IdRef, ORCID, HAL, OpenAlex, Scopus, HR) — who does what, and where it stands"
@@ -17048,587 +17100,595 @@ msgid "Merge: both rows are identical"
 msgstr "Merge: both rows are identical"
 
 #: lib/apiErrors.ts:154
+msgid "Deleting a record requires the institution right"
+msgstr "Deleting a record requires the institution right"
+
+#: lib/apiErrors.ts:155
 msgid "Merge: one of the records no longer exists in the directory"
 msgstr "Merge: one of the records no longer exists in the directory"
 
-#: lib/apiErrors.ts:155
+#: lib/apiErrors.ts:156
 msgid "Directory error (writing the kept row)"
 msgstr "Directory error (writing the kept row)"
 
-#: lib/apiErrors.ts:156
+#: lib/apiErrors.ts:157
 msgid "Directory error (deleting the absorbed row)"
 msgstr "Directory error (deleting the absorbed row)"
 
-#: lib/apiErrors.ts:157
+#: lib/apiErrors.ts:158
 msgid "Merge not found"
 msgstr "Merge not found"
 
-#: lib/apiErrors.ts:158
+#: lib/apiErrors.ts:159
 msgid "Merge already restored"
 msgstr "Merge already restored"
 
-#: lib/apiErrors.ts:159
+#: lib/apiErrors.ts:160
 msgid "Row re-created but merge log not updated, do not restart the restoration"
 msgstr "Row re-created but merge log not updated, do not restart the restoration"
 
-#: lib/apiErrors.ts:160
+#: lib/apiErrors.ts:161
 msgid "Row re-created but kept row not restored"
 msgstr "Row re-created but kept row not restored"
 
-#: lib/apiErrors.ts:161
+#: lib/apiErrors.ts:162
 msgid "The acronym / short name is required"
 msgstr "The acronym / short name is required"
 
-#: lib/apiErrors.ts:162
+#: lib/apiErrors.ts:163
 msgid "A team must be included in a lab (Memberships tab)"
 msgstr "A team must be included in a lab (Memberships tab)"
 
-#: lib/apiErrors.ts:163
+#: lib/apiErrors.ts:164
 msgid "A structure with this acronym already exists"
 msgstr "A structure with this acronym already exists"
 
-#: lib/apiErrors.ts:164
+#: lib/apiErrors.ts:165
 msgid "local_id already used"
 msgstr "local_id already used"
 
-#: lib/apiErrors.ts:165
+#: lib/apiErrors.ts:166
 msgid "Invalid entity code (letters, digits, “-”, “_” or “.” only)"
 msgstr "Invalid entity code (letters, digits, “-”, “_” or “.” only)"
 
-#: lib/apiErrors.ts:167
+#: lib/apiErrors.ts:168
 msgid "The institution name is required"
 msgstr "The institution name is required"
 
-#: lib/apiErrors.ts:168
+#: lib/apiErrors.ts:169
 msgid "The institution name is too long"
 msgstr "The institution name is too long"
 
-#: lib/apiErrors.ts:169
+#: lib/apiErrors.ts:170
 msgid "Invalid UAI code"
 msgstr "Invalid UAI code"
 
-#: lib/apiErrors.ts:170
+#: lib/apiErrors.ts:171
 msgid "Invalid ROR identifier"
 msgstr "Invalid ROR identifier"
 
-#: lib/apiErrors.ts:171
+#: lib/apiErrors.ts:172
 msgid "Invalid IdRef PPN"
 msgstr "Invalid IdRef PPN"
 
-#: lib/apiErrors.ts:172
+#: lib/apiErrors.ts:173
 msgid "An institution with this name already exists"
 msgstr "An institution with this name already exists"
 
-#: lib/apiErrors.ts:173
+#: lib/apiErrors.ts:174
 msgid "An institution with this UAI already exists"
 msgstr "An institution with this UAI already exists"
 
-#: lib/apiErrors.ts:174
+#: lib/apiErrors.ts:175
 msgid "Institutions require the institution right"
 msgstr "Institutions require the institution right"
 
-#: lib/apiErrors.ts:175
+#: lib/apiErrors.ts:176
 msgid "Institution not found"
 msgstr "Institution not found"
 
-#: lib/apiErrors.ts:176
+#: lib/apiErrors.ts:177
 #: lib/gristService.ts:134
 msgid "Invalid record identifier (row id missing)"
 msgstr "Invalid record identifier (row id missing)"
 
-#: lib/apiErrors.ts:177
+#: lib/apiErrors.ts:178
 msgid "Several affiliations can only be saved for a person with a directory identifier (uid_dyna)."
 msgstr "Several affiliations can only be saved for a person with a directory identifier (uid_dyna)."
 
-#: lib/apiErrors.ts:178
+#: lib/apiErrors.ts:179
 msgid "This person has other directory rows not yet qualified: qualify them from the « Directory — affiliations to qualify » task (To do › Tasks) before adding an affiliation."
 msgstr "This person has other directory rows not yet qualified: qualify them from the « Directory — affiliations to qualify » task (To do › Tasks) before adding an affiliation."
 
-#: lib/apiErrors.ts:179
+#: lib/apiErrors.ts:180
 msgid "Error saving the groups — does the « groupes » column exist in the Annuaire? (provisioning: node scripts/add_groups_column.cjs --apply)"
 msgstr "Error saving the groups — does the « groupes » column exist in the Annuaire? (provisioning: node scripts/add_groups_column.cjs --apply)"
 
-#: lib/apiErrors.ts:180
+#: lib/apiErrors.ts:181
 msgid "Error saving the author ID — does the « openalex_author_id » column exist in the Annuaire? (provisioning: node scripts/add_groups_column.cjs --apply)"
 msgstr "Error saving the author ID — does the « openalex_author_id » column exist in the Annuaire? (provisioning: node scripts/add_groups_column.cjs --apply)"
 
-#: lib/apiErrors.ts:181
+#: lib/apiErrors.ts:182
 msgid "No OpenAlex identifier configured for this structure"
 msgstr "No OpenAlex identifier configured for this structure"
 
-#: lib/apiErrors.ts:182
+#: lib/apiErrors.ts:183
 msgid "No dashboard data for this structure"
 msgstr "No dashboard data for this structure"
 
-#: lib/apiErrors.ts:184
+#: lib/apiErrors.ts:185
 msgid "messages[] required"
 msgstr "messages[] required"
 
-#: lib/apiErrors.ts:185
+#: lib/apiErrors.ts:186
 msgid "Assistant unavailable"
 msgstr "Assistant unavailable"
 
-#: lib/apiErrors.ts:186
+#: lib/apiErrors.ts:187
 msgid "Help assistant not configured"
 msgstr "Help assistant not configured"
 
-#: lib/apiErrors.ts:187
+#: lib/apiErrors.ts:188
 msgid "Project assistant not configured"
 msgstr "Project assistant not configured"
 
-#: lib/apiErrors.ts:188
+#: lib/apiErrors.ts:189
 msgid "Assistant not configured"
 msgstr "Assistant not configured"
 
-#: lib/apiErrors.ts:189
+#: lib/apiErrors.ts:190
 msgid "The newsletter is only available for structures with an OpenAlex identifier (not groups)"
 msgstr "The newsletter is only available for structures with an OpenAlex identifier (not groups)"
 
-#: lib/apiErrors.ts:190
+#: lib/apiErrors.ts:191
 msgid "Generation interrupted"
 msgstr "Generation interrupted"
 
-#: lib/apiErrors.ts:191
+#: lib/apiErrors.ts:192
 msgid "Generation failed"
 msgstr "Generation failed"
 
-#: lib/apiErrors.ts:192
+#: lib/apiErrors.ts:193
 msgid "Analysis failed"
 msgstr "Analysis failed"
 
-#: lib/apiErrors.ts:193
+#: lib/apiErrors.ts:194
 msgid "Missing theme"
 msgstr "Missing theme"
 
-#: lib/apiErrors.ts:194
+#: lib/apiErrors.ts:195
 msgid "No publication to analyze"
 msgstr "No publication to analyze"
 
-#: lib/apiErrors.ts:195
+#: lib/apiErrors.ts:196
 msgid "OpenAlex unreachable"
 msgstr "OpenAlex unreachable"
 
-#: lib/apiErrors.ts:197
+#: lib/apiErrors.ts:198
 msgid "Report not found"
 msgstr "Report not found"
 
-#: lib/apiErrors.ts:198
+#: lib/apiErrors.ts:199
 msgid "Not allowed on this report"
 msgstr "Not allowed on this report"
 
-#: lib/apiErrors.ts:199
+#: lib/apiErrors.ts:200
 msgid "Invalid report definition"
 msgstr "Invalid report definition"
 
-#: lib/apiErrors.ts:200
+#: lib/apiErrors.ts:201
 msgid "Report changed since it was loaded"
 msgstr "Report changed since it was loaded"
 
-#: lib/apiErrors.ts:201
+#: lib/apiErrors.ts:202
 msgid "Invalid report share"
 msgstr "Invalid report share"
 
-#: lib/apiErrors.ts:202
+#: lib/apiErrors.ts:203
 msgid "Invalid report generation"
 msgstr "Invalid report generation"
 
-#: lib/apiErrors.ts:203
+#: lib/apiErrors.ts:204
 msgid "Read-only instance: reports are kept in the browser"
 msgstr "Read-only instance: reports are kept in the browser"
 
-#: lib/apiErrors.ts:204
+#: lib/apiErrors.ts:205
 msgid "Invalid AI task"
 msgstr "Invalid AI task"
 
-#: lib/apiErrors.ts:205
+#: lib/apiErrors.ts:206
 msgid "PDF archiving is not configured on this instance"
 msgstr "PDF archiving is not configured on this instance"
 
-#: lib/apiErrors.ts:206
+#: lib/apiErrors.ts:207
 msgid "Invalid PDF"
 msgstr "Invalid PDF"
 
-#: lib/apiErrors.ts:207
+#: lib/apiErrors.ts:208
 msgid "Generation not found"
 msgstr "Generation not found"
 
-#: lib/apiErrors.ts:208
+#: lib/apiErrors.ts:209
 msgid "PDF not archived"
 msgstr "PDF not archived"
 
-#: lib/apiErrors.ts:210
+#: lib/apiErrors.ts:211
 msgid "Invalid record key"
 msgstr "Invalid record key"
 
-#: lib/apiErrors.ts:211
+#: lib/apiErrors.ts:212
 msgid "Career path not computed yet for this record"
 msgstr "Career path not computed yet for this record"
 
-#: lib/apiErrors.ts:212
+#: lib/apiErrors.ts:213
 msgid "Directory unreachable"
 msgstr "Directory unreachable"
 
-#: lib/apiErrors.ts:213
+#: lib/apiErrors.ts:214
 msgid "No Annuaire record for this key"
 msgstr "No Annuaire record for this key"
 
-#: lib/apiErrors.ts:214
+#: lib/apiErrors.ts:215
 msgid "Refresh outside your scope"
 msgstr "Refresh outside your scope"
 
-#: lib/apiErrors.ts:215
+#: lib/apiErrors.ts:216
 msgid "Too many refreshes in progress, retry in a minute"
 msgstr "Too many refreshes in progress, retry in a minute"
 
-#: lib/apiErrors.ts:216
+#: lib/apiErrors.ts:217
 msgid "Career-path computation failed"
 msgstr "Career-path computation failed"
 
-#: lib/apiErrors.ts:217
+#: lib/apiErrors.ts:218
 msgid "No usable identifier for this record"
 msgstr "No usable identifier for this record"
 
-#: lib/apiErrors.ts:218
+#: lib/apiErrors.ts:219
 msgid "Unknown suggestion"
 msgstr "Unknown suggestion"
 
-#: lib/apiErrors.ts:220
+#: lib/apiErrors.ts:221
 msgid "Task not found"
 msgstr "Task not found"
 
-#: lib/apiErrors.ts:221
+#: lib/apiErrors.ts:222
 msgid "Unknown event action"
 msgstr "Unknown event action"
 
-#: lib/apiErrors.ts:222
+#: lib/apiErrors.ts:223
 msgid "Empty comment"
 msgstr "Empty comment"
 
-#: lib/apiErrors.ts:223
+#: lib/apiErrors.ts:224
 msgid "Nothing to update"
 msgstr "Nothing to update"
 
-#: lib/apiErrors.ts:224
+#: lib/apiErrors.ts:225
 msgid "Unknown task type"
 msgstr "Unknown task type"
 
-#: lib/apiErrors.ts:225
+#: lib/apiErrors.ts:226
 msgid "Unknown status"
 msgstr "Unknown status"
 
-#: lib/apiErrors.ts:226
+#: lib/apiErrors.ts:227
 msgid "Transition not allowed"
 msgstr "Transition not allowed"
 
-#: lib/apiErrors.ts:227
+#: lib/apiErrors.ts:228
 msgid "Task detection already running"
 msgstr "Task detection already running"
 
 #: lib/apiErrors.ts:229
+msgid "Tasks can only be assigned to an administrator"
+msgstr "Tasks can only be assigned to an administrator"
+
+#: lib/apiErrors.ts:231
 msgid "Name required"
 msgstr "Name required"
 
-#: lib/apiErrors.ts:230
+#: lib/apiErrors.ts:232
 msgid "Empty list"
 msgstr "Empty list"
 
-#: lib/apiErrors.ts:231
+#: lib/apiErrors.ts:233
 msgid "List of identifiers expected"
 msgstr "List of identifiers expected"
 
-#: lib/apiErrors.ts:232
+#: lib/apiErrors.ts:234
 msgid "Invalid mention identifier"
 msgstr "Invalid mention identifier"
 
-#: lib/apiErrors.ts:233
+#: lib/apiErrors.ts:235
 msgid "Invalid source identifier"
 msgstr "Invalid source identifier"
 
-#: lib/apiErrors.ts:234
+#: lib/apiErrors.ts:236
 msgid "researchers and structures arrays required"
 msgstr "researchers and structures arrays required"
 
-#: lib/apiErrors.ts:235
+#: lib/apiErrors.ts:237
 msgid "Identifier removals could not be sent to the CRISalid graph, try again later"
 msgstr "Identifier removals could not be sent to the CRISalid graph, try again later"
 
-#: lib/apiErrors.ts:236
+#: lib/apiErrors.ts:238
 msgid "Too many identifier removals to send to the CRISalid graph at once, an administrator must check them"
 msgstr "Too many identifier removals to send to the CRISalid graph at once, an administrator must check them"
 
-#: lib/apiErrors.ts:237
+#: lib/apiErrors.ts:239
 msgid "Cannot send the identifier removals to the CRISalid graph"
 msgstr "Cannot send the identifier removals to the CRISalid graph"
 
-#: lib/apiErrors.ts:238
+#: lib/apiErrors.ts:240
 msgid "Cannot read the removals sent to the CRISalid graph"
 msgstr "Cannot read the removals sent to the CRISalid graph"
 
-#: lib/apiErrors.ts:239
+#: lib/apiErrors.ts:241
 msgid "Cannot read the identifier actions received from SoVisu+"
 msgstr "Cannot read the identifier actions received from SoVisu+"
 
-#: lib/apiErrors.ts:240
+#: lib/apiErrors.ts:242
 msgid "Keycloak admin API unreachable"
 msgstr "Keycloak admin API unreachable"
 
-#: lib/apiErrors.ts:241
+#: lib/apiErrors.ts:243
 msgid "ETL API (druid-etl-api) unreachable"
 msgstr "ETL API (druid-etl-api) unreachable"
 
-#: lib/apiErrors.ts:243
+#: lib/apiErrors.ts:245
 msgid "Grist path not allowed by the proxy"
 msgstr "Grist path not allowed by the proxy"
 
-#: lib/apiErrors.ts:244
+#: lib/apiErrors.ts:246
 msgid "Writing to the document root is refused"
 msgstr "Writing to the document root is refused"
 
-#: lib/apiErrors.ts:245
+#: lib/apiErrors.ts:247
 msgid "Writing to the table definition is refused"
 msgstr "Writing to the table definition is refused"
 
-#: lib/apiErrors.ts:246
+#: lib/apiErrors.ts:248
 msgid "Method not relayed"
 msgstr "Method not relayed"
 
-#: lib/apiErrors.ts:247
+#: lib/apiErrors.ts:249
 msgid "Method not relayed on /tables"
 msgstr "Method not relayed on /tables"
 
-#: lib/apiErrors.ts:248
+#: lib/apiErrors.ts:250
 msgid "Table creation not allowed"
 msgstr "Table creation not allowed"
 
-#: lib/apiErrors.ts:249
+#: lib/apiErrors.ts:251
 msgid "Table not writable through the proxy"
 msgstr "Table not writable through the proxy"
 
-#: lib/apiErrors.ts:250
+#: lib/apiErrors.ts:252
 msgid "Write outside scope"
 msgstr "Write outside scope"
 
-#: lib/apiErrors.ts:251
+#: lib/apiErrors.ts:253
 msgid "Creation outside scope"
 msgstr "Creation outside scope"
 
-#: lib/apiErrors.ts:252
+#: lib/apiErrors.ts:254
 msgid "Rows outside scope or unknown"
 msgstr "Rows outside scope or unknown"
 
-#: lib/apiErrors.ts:253
+#: lib/apiErrors.ts:255
 msgid "Scope check failed"
 msgstr "Scope check failed"
 
-#: lib/apiErrors.ts:254
+#: lib/apiErrors.ts:256
 msgid "Directory writes require the institution right"
 msgstr "Directory writes require the institution right"
 
-#: lib/apiErrors.ts:255
+#: lib/apiErrors.ts:257
 msgid "Writes require an authenticated user (Cloudflare Access)"
 msgstr "Writes require an authenticated user (Cloudflare Access)"
 
-#: lib/apiErrors.ts:256
+#: lib/apiErrors.ts:258
 msgid "Read-only instance: writes are disabled"
 msgstr "Read-only instance: writes are disabled"
 
-#: lib/apiErrors.ts:257
+#: lib/apiErrors.ts:259
 msgid "Newsletter not available on this instance"
 msgstr "Newsletter not available on this instance"
 
-#: lib/apiErrors.ts:258
+#: lib/apiErrors.ts:260
 msgid "Missing id for PATCH"
 msgstr "Missing id for PATCH"
 
-#: lib/apiErrors.ts:259
+#: lib/apiErrors.ts:261
 msgid "Invalid record identifiers"
 msgstr "Invalid record identifiers"
 
-#: lib/apiErrors.ts:260
+#: lib/apiErrors.ts:262
 msgid "Body with a records array expected"
 msgstr "Body with a records array expected"
 
-#: lib/apiErrors.ts:262
+#: lib/apiErrors.ts:264
 msgid "An LDAP synchronization is already running"
 msgstr "An LDAP synchronization is already running"
 
-#: lib/apiErrors.ts:263
+#: lib/apiErrors.ts:265
 msgid "An LDAP structures synchronization is already running"
 msgstr "An LDAP structures synchronization is already running"
 
-#: lib/apiErrors.ts:264
+#: lib/apiErrors.ts:266
 msgid "An LDAP search is already running"
 msgstr "An LDAP search is already running"
 
-#: lib/apiErrors.ts:265
+#: lib/apiErrors.ts:267
 msgid "An IdRef alignment is already running"
 msgstr "An IdRef alignment is already running"
 
-#: lib/apiErrors.ts:266
+#: lib/apiErrors.ts:268
 msgid "Alignment already running"
 msgstr "Alignment already running"
 
-#: lib/apiErrors.ts:267
+#: lib/apiErrors.ts:269
 msgid "Unknown alignment source"
 msgstr "Unknown alignment source"
 
-#: lib/apiErrors.ts:268
+#: lib/apiErrors.ts:270
 msgid "No alignment running"
 msgstr "No alignment running"
 
-#: lib/apiErrors.ts:270
+#: lib/apiErrors.ts:272
 msgid "Owner right required"
 msgstr "Owner right required"
 
-#: lib/apiErrors.ts:271
+#: lib/apiErrors.ts:273
 msgid "Unknown role"
 msgstr "Unknown role"
 
-#: lib/apiErrors.ts:272
+#: lib/apiErrors.ts:274
 msgid "A lab account needs at least one lab"
 msgstr "A lab account needs at least one lab"
 
-#: lib/apiErrors.ts:273
+#: lib/apiErrors.ts:275
 msgid "This address is already a member"
 msgstr "This address is already a member"
 
-#: lib/apiErrors.ts:274
+#: lib/apiErrors.ts:276
 msgid "Account limit of the plan reached"
 msgstr "Account limit of the plan reached"
 
-#: lib/apiErrors.ts:275
+#: lib/apiErrors.ts:277
 msgid "Member not found"
 msgstr "Member not found"
 
-#: lib/apiErrors.ts:276
+#: lib/apiErrors.ts:278
 msgid "The last owner of a Druid keeps the role"
 msgstr "The last owner of a Druid keeps the role"
 
-#: lib/apiErrors.ts:277
+#: lib/apiErrors.ts:279
 msgid "The last owner of a Druid cannot be removed"
 msgstr "The last owner of a Druid cannot be removed"
 
-#: lib/apiErrors.ts:278
+#: lib/apiErrors.ts:280
 msgid "Access request not found"
 msgstr "Access request not found"
 
-#: lib/apiErrors.ts:279
+#: lib/apiErrors.ts:281
 msgid "Too many mail domains"
 msgstr "Too many mail domains"
 
-#: lib/apiErrors.ts:280
+#: lib/apiErrors.ts:282
 msgid "Invalid mail domain"
 msgstr "Invalid mail domain"
 
-#: lib/apiErrors.ts:282
+#: lib/apiErrors.ts:284
 msgid "Not included in the plan of this Druid"
 msgstr "Not included in the plan of this Druid"
 
-#: lib/apiErrors.ts:283
+#: lib/apiErrors.ts:285
 msgid "Too many quote requests today"
 msgstr "Too many quote requests today"
 
-#: lib/apiErrors.ts:285
+#: lib/apiErrors.ts:287
 msgid "Structure alignment already running"
 msgstr "Structure alignment already running"
 
-#: lib/apiErrors.ts:287
+#: lib/apiErrors.ts:289
 msgid "Institution right required"
 msgstr "Institution right required"
 
-#: lib/apiErrors.ts:288
+#: lib/apiErrors.ts:290
 msgid "Job already finished"
 msgstr "Job already finished"
 
-#: lib/apiErrors.ts:289
+#: lib/apiErrors.ts:291
 msgid "Job already running"
 msgstr "Job already running"
 
-#: lib/apiErrors.ts:290
+#: lib/apiErrors.ts:292
 msgid "Dashboard build already running"
 msgstr "Dashboard build already running"
 
-#: lib/apiErrors.ts:291
+#: lib/apiErrors.ts:293
 msgid "Unknown job type"
 msgstr "Unknown job type"
 
-#: lib/apiErrors.ts:292
+#: lib/apiErrors.ts:294
 msgid "Method not allowed"
 msgstr "Method not allowed"
 
-#: lib/apiErrors.ts:293
+#: lib/apiErrors.ts:295
 msgid "Structure alignment needs the PostgreSQL storage"
 msgstr "Structure alignment needs the PostgreSQL storage"
 
-#: lib/apiErrors.ts:294
+#: lib/apiErrors.ts:296
 msgid "Unknown identifier type"
 msgstr "Unknown identifier type"
 
-#: lib/apiErrors.ts:295
+#: lib/apiErrors.ts:297
 msgid "Invalid identifier"
 msgstr "Invalid identifier"
 
-#: lib/apiErrors.ts:296
+#: lib/apiErrors.ts:298
 msgid "Candidate not found"
 msgstr "Candidate not found"
 
-#: lib/apiErrors.ts:297
+#: lib/apiErrors.ts:299
 msgid "Identifier not found"
 msgstr "Identifier not found"
 
-#: lib/apiErrors.ts:298
+#: lib/apiErrors.ts:300
 msgid "Structure not found"
 msgstr "Structure not found"
 
-#: lib/apiErrors.ts:299
+#: lib/apiErrors.ts:301
 msgid "No run yet"
 msgstr "No run yet"
 
-#: lib/apiErrors.ts:301
+#: lib/apiErrors.ts:303
 msgid "LDAP not configured on this instance"
 msgstr "LDAP not configured on this instance"
 
-#: lib/apiErrors.ts:302
+#: lib/apiErrors.ts:304
 msgid "Invalid uid"
 msgstr "Invalid uid"
 
-#: lib/apiErrors.ts:303
+#: lib/apiErrors.ts:305
 msgid "No LDAP entry for this uid"
 msgstr "No LDAP entry for this uid"
 
-#: lib/apiErrors.ts:304
+#: lib/apiErrors.ts:306
 msgid "LDAP directory unreachable"
 msgstr "LDAP directory unreachable"
 
-#: lib/apiErrors.ts:306
+#: lib/apiErrors.ts:308
 msgid "Invalid date"
 msgstr "Invalid date"
 
-#: lib/apiErrors.ts:308
+#: lib/apiErrors.ts:310
 msgid "No network data"
 msgstr "No network data"
 
-#: lib/apiErrors.ts:309
+#: lib/apiErrors.ts:311
 msgid "Unreadable network data"
 msgstr "Unreadable network data"
 
-#: lib/apiErrors.ts:310
+#: lib/apiErrors.ts:312
 msgid "Structure not in the university network"
 msgstr "Structure not in the university network"
 
-#: lib/apiErrors.ts:311
+#: lib/apiErrors.ts:313
 msgid "Invalid node ids"
 msgstr "Invalid node ids"
 
-#: lib/apiErrors.ts:313
+#: lib/apiErrors.ts:315
 msgid "Failed to fetch"
 msgstr "Failed to fetch"
 
-#: lib/apiErrors.ts:314
+#: lib/apiErrors.ts:316
 msgid "NetworkError when attempting to fetch resource."
 msgstr "NetworkError when attempting to fetch resource."
 
-#: lib/apiErrors.ts:315
+#: lib/apiErrors.ts:317
 msgid "Load failed"
 msgstr "Load failed"
 

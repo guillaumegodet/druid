@@ -24,7 +24,7 @@ import { fromGristDate, fromGristFuzzyDate, parseMultiLabel } from '../gristMapp
 import { planAffiliationRows, qualifyAddedMembership, type AnnuaireColumnMeta } from '../annuaireWrite';
 import { structureCreateFields, structureUpdateFields } from '../structureWrite';
 import { prepareInstitutionWrite } from '../institutionWrite';
-import { buildMergeLogRow } from '../../mergeLog';
+import { buildDeletionLogRow, buildMergeLogRow } from '../../mergeLog';
 import { actorOf, liftRejection, readIdentifierSources, recordIdentifierValues, rejectedValues, rememberRemovedIdentifiers } from './identifierProvenance';
 import { SOURCE_PROFILES, SourceOrderError, applySourceOrder, previewSourceOrder, readSourceOrders } from './sourcePriorities';
 import { dropFieldCorrection as dropCorrection, moveFieldValues, readFieldSources, writeMergedField } from './fieldValues';
@@ -786,7 +786,15 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
         if (before['LABO'] !== undefined) assertLabsInScope(ctx.scope, [before['LABO']]);
       }
       const uid = String(fields['uid_dyna'] || '').trim();
-      const existing = uid ? await trx.selectFrom('person').select('id').where(sql`lower(uid)`, '=', uid.toLowerCase()).executeTakeFirst() : undefined;
+      // A deleted record with several memberships: the rows restored after the first one go back to the same person,
+      // even without uid.
+      const deletedPerson = String((log.extra as any)?.deletedPerson || '');
+      const sibling = deletedPerson
+        ? await trx.selectFrom('merge_log as l').innerJoin('person as p', 'p.id', 'l.restored_person_id').select('p.id')
+          .where(sql`l.extra->>'deletedPerson'`, '=', deletedPerson).where('l.restored', '=', true).executeTakeFirst()
+        : undefined;
+      const existing = sibling
+        ?? (uid ? await trx.selectFrom('person').select('id').where(sql`lower(uid)`, '=', uid.toLowerCase()).executeTakeFirst() : undefined);
       const personId = existing?.id
         ?? (await trx.insertInto('person').values({ last_name: String(fields['Nom'] ?? '') }).returning('id').executeTakeFirstOrThrow()).id;
       const { id: membershipId } = await trx.insertInto('membership').values({ person_id: personId }).returning('id').executeTakeFirstOrThrow();
@@ -800,6 +808,37 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
       if (kept) await writeRecordFields(trx, kept.person_id, String(kept.id), before);
       ctx.audit({ table: 'Annuaire', kind: 'create', rows: [restoredRowId], count: 1 });
       return { restoredRowId };
+    }),
+
+    /**
+     * Deletes a record: the person of the row and all its memberships (institution right only — a lab right removes
+     * its lab's membership from the record instead). Each membership is first logged in the merge log, without a kept
+     * row, so that « Restore » brings the record back from its fields; its other data (sources of the merged fields,
+     * alignment candidates, tasks) do not come back.
+     */
+    deletePerson: (recordId, { author, note = '' }, ctx) => writing(ctx, async (trx) => {
+      if (!ctx.scope.all) throw new ApiError(403, 'Deleting a record requires the institution right');
+      if (!isRowId(recordId)) throw new ApiError(400, 'Invalid record identifiers');
+      const person = await personOfRecord(trx, ctx.scope, recordId);
+      const memberships = await trx.selectFrom('membership').selectAll().where('person_id', '=', person.id).orderBy('id').execute();
+      const parts = (await loadPersonParts(trx, [person.id])).get(person.id)!;
+      const logIds: number[] = [];
+      for (const m of memberships) {
+        const fields = readRecordFields(person, m, parts);
+        const row = buildDeletionLogRow({ rowId: Number(m.id), fields, author, note });
+        const { id } = await trx.insertInto('merge_log').values({
+          uid: row.uid_dyna || null, kept_person_id: null, dropped_snapshot: row.dropped_json, kept_before: '{}', kept_patch: '{}',
+          author: row.auteur, note: row.note || null, merged_at: row.date, restored: false, legacy_dropped_rowid: row.dropped_rowid,
+          extra: JSON.stringify({ Nom: row.Nom, deleted: true, deletedPerson: person.id }),
+        } as any).returning('id').executeTakeFirstOrThrow();
+        logIds.push(Number(id));
+      }
+      // The cascade removes the memberships, identifiers, links and values by source; tasks and import rows keep a
+      // null person.
+      await trx.deleteFrom('person').where('id', '=', person.id).execute();
+      const rows = memberships.map((m) => Number(m.id));
+      ctx.audit({ table: 'Annuaire', kind: 'delete', rows, count: rows.length });
+      return { logIds, deletedRows: rows };
     }),
   };
 
