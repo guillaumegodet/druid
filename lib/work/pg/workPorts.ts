@@ -3,15 +3,16 @@
 // reports (scripts/lib/reports_store.cjs), over task / task_event, import_batch / import_row, benchmark_peer_group and
 // report / report_share / report_generation. The rules stay in those shared modules: each port presents the rows as
 // the Grist tables they were imported from (columns of Taches, Arbitrage_*, Rapports…) and writes their changes back
-// — the Grist twin is scripts/lib/work_grist.cjs, checked against this one by pgWork.integration.test.ts.
+// (scenario of pgWork.integration.test.ts, first checked against the Grist ports removed in lot 2 of druid-internal
+// docs/plan-retrait-grist.md).
 //
-// Differences by design: a write is one transaction (the arbitration of a conflict writes the record and marks the
-// row resolved together); a task or an arbitration names its record through its membership, and through the person
-// when that membership is gone (merged), where Grist kept a reference to a deleted row.
+// A write is one transaction (the arbitration of a conflict writes the record and marks the row resolved together); a
+// task or an arbitration names its record through its membership, and through the person when that membership is gone
+// (merged).
 import { sql, type Transaction } from 'kysely';
 import type { DB } from '../../db/schema.gen';
 import type { Db } from '../../db/client';
-import type { CommandContext } from '../../directory/commands';
+import type { CommandContext } from '../../directory/ports';
 import { RECORD_FIELDS } from '../../directory/pg/commands';
 import { pgWriting, writeRecordPatches } from '../../directory/pg/alignCommands';
 import { readRecords } from '../../directory/pg/recordFields';

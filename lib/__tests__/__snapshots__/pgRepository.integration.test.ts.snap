@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`DirectoryRepository contract: Grist = PostgreSQL > people, structures, institutions, merges, ABES marks and labs of a uid 1`] = `
+exports[`DirectoryRepository reads > people, structures, institutions, merges, ABES marks and labs of a uid 1`] = `
 {
   "abes": [],
   "institutions": [

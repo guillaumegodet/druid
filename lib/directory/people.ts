@@ -13,8 +13,6 @@ import { derivePresence, employerKindOf, ldapAccountOf, legacyStatus, presenceFr
 
 export type RattachementRole = 'PRINCIPAL' | 'SECONDAIRE' | 'HISTORIQUE';
 
-export const RATTACHEMENT_CHOICES: RattachementRole[] = ['PRINCIPAL', 'SECONDAIRE', 'HISTORIQUE'];
-
 /**
  * One directory row — a person in one lab — as the business rules read it, whatever the storage. Values already
  * decoded by the store (dates canonical, identifiers as text); the person fields are those of the row.

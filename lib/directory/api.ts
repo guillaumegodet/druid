@@ -12,11 +12,10 @@
 //   GET /api/v1/abes-exports             → { items: AbesExportMark[], updatedAt } (rows of the user's labs)
 //   GET /api/v1/merges?limit=50          → { items: MergeLogEntry[], updatedAt } (institution right only)
 //   GET /api/v1/newsletter?slug=<slug>   → { items: NewsletterItem[] }         (structures of the user)
-//   GET /api/v1/axis-corrections/<slug>  → { items: AxisCorrectionRow[] }      (every authenticated user)
 //   GET /api/v1/people/columns           → { items: AnnuaireColumnMeta[] }
 //   GET /api/v1/people/uid/<uid>/labs    → { items: string[] }                 (rows of the user's labs)
 //
-// Writes (lot 2 a, lib/directory/commands.ts — scope checked by the command):
+// Writes (lot 2 a, lib/directory/pg/commands.ts — scope checked by the command):
 //   POST  /api/v1/people                        Researcher            → 201 { recordId }
 //   PUT   /api/v1/people/<recordId>             Researcher            → { ok: true }
 //   PATCH /api/v1/people/groups                 { entries: [{ recordId, groups }] }
@@ -50,22 +49,19 @@
 // POST /structures/alignment/accept { items: [{ structureId, type, candidateId }] }, POST /structures/alignment/reject
 // { structureId, type, candidateId, note? }, POST /structures/<recordId>/identifiers { type, value, primary? } (rights of
 // the structure), POST …/identifiers/remove { type, value, note? }, POST …/identifiers/primary { type, value }.
-// Publications (lot 2 f, D10 — tables kept in Grist): PATCH /api/v1/newsletter/<id> { fields } (news item of one of
-// the user's structures), PATCH /api/v1/axis-corrections/<slug>/<rowId> { axe } (structure of the user).
+// Publications (lot 2 f, D10): PATCH /api/v1/newsletter/<id> { fields } (news item of one of the user's structures);
+// the axis reviews below.
 // Reads of lot 2 c: GET /api/v1/duplicates (DuplicatesDiff, rows of the scope), GET /api/v1/people/rows?ids=1,2
 // (raw Annuaire rows of the scope, for the merge assistant).
-// Every write answer carries an `X-Druid-Audit` header (JSON list of the Grist writes) that the host moves to
+// Every write answer carries an `X-Druid-Audit` header (JSON list of the writes) that the host moves to
 // its audit log and never forwards to the browser.
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { normalizeAcronym } from '../normalize';
-import type { DirectoryRepository, DirectoryScope } from './repository';
-import { DocumentNotAllowedError, PublicationsStore } from '../publications/store';
+import type { DirectoryRepository, DirectoryScope } from './ports';
+import type { PublicationsStore } from '../publications/store';
 import { AXIS_REVIEW_DECISIONS, normalizeReviewInput } from '../publications/axisReviews';
-import { AXES_GRIST } from '../publications/axes';
-import type { CommandContext, DirectoryCommands, WriteAudit } from './commands';
-import type { LdapCommands } from './ldapCommands';
-import type { AlignCommands } from './alignCommands';
+import type { AlignCommands, CommandContext, DirectoryCommands, LdapCommands, WriteAudit } from './ports';
 import type { StructureAlignCommands } from '../structures/pg/alignCommands';
 import { STRUCTURE_ID_TYPES } from '../structures/identifiers';
 import { UNIFIED_ALIGN_SOURCES, UnifiedAlignSource } from './alignments';
@@ -76,7 +72,7 @@ import { applyPeopleImport, PeopleImportInputSchema, PeopleImportSelectionSchema
 
 interface DirectoryApiBindings {
   repository: DirectoryRepository;
-  /** Publications side (D10): tables that stay in Grist. */
+  /** Publications side (D10): news items and axis reviews. */
   publications: PublicationsStore;
   /** Write commands; absent on a host without writes (tests of the read routes). */
   commands?: DirectoryCommands;
@@ -152,7 +148,6 @@ const NewsletterPatchBody = z.object({
     valide_le: z.string().max(40).optional(), valide_par: z.string().max(200).optional(),
   }).strict().refine((f) => Object.keys(f).length > 0),
 });
-const AxisPatchBody = z.object({ axe: z.string().max(500) });
 const AxisReviewBody = z.object({
   workKey: z.string().min(1).max(600), doi: z.string().max(300).optional(), title: z.string().max(2000).optional(),
   decision: z.enum(AXIS_REVIEW_DECISIONS), axes: z.array(z.string().max(300)).max(10).optional(),
@@ -227,21 +222,11 @@ export const createDirectoryApi = (): Hono<Env> => {
     return c.json({ items: await c.env.publications.newsletter(slug) }, 200, NO_STORE);
   });
 
-  // Classification of publications, no personal data: readable by every authenticated user, as through the
-  // proxy — a report shared with a lab right must show the same axes as the Axes tab (ec-nantes dashboard).
-  app.get('/axis-corrections/:slug', async (c) => {
-    const slug = c.req.param('slug');
-    const items = await c.env.publications.axisCorrections(slug);
-    if (items === null) return c.json({ error: 'Not found' }, 404, NO_STORE);
-    return c.json({ items }, 200, NO_STORE);
-  });
 
-  // Axis reviews (druid-internal docs/plan-axes-embeddings.md, lot 2): PostgreSQL instances only (404 elsewhere).
-  // Reads open to every authenticated user, like the corrections; writes within the structure's own right.
-  app.get('/axis-reviews/:slug', async (c) => {
-    if (!c.env.publications.axisReviewsSupported) return c.json({ error: 'Not found' }, 404, NO_STORE);
-    return c.json({ items: await c.env.publications.axisReviews(c.req.param('slug')) }, 200, NO_STORE);
-  });
+  // Axis reviews (druid-internal docs/plan-axes-embeddings.md, lot 2). Classification of publications, no personal data:
+  // reads open to every authenticated user (a report shared with a lab right shows the same axes as the Axes tab);
+  // writes within the structure's own right.
+  app.get('/axis-reviews/:slug', async (c) => c.json({ items: await c.env.publications.axisReviews(c.req.param('slug')) }, 200, NO_STORE));
 
   app.get('/people/columns', async (c) => {
     if (!c.env.commands) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
@@ -278,19 +263,19 @@ export const createDirectoryApi = (): Hono<Env> => {
   app.get('/people/:recordId/field-sources', async (c) => {
     const recordId = recordIdOf(c.req.param('recordId'));
     if (!recordId) return c.json({ error: 'Invalid record' }, 400, NO_STORE);
-    if (!c.env.commands?.fieldSources) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
+    if (!c.env.commands) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
     return c.json({ fields: await c.env.commands.fieldSources(recordId, ctxOf(c)) }, 200, NO_STORE);
   });
   // Identifiers of a record and the sources that brought them (PostgreSQL; lot 4 b of `docs/plan-maj-chercheurs.md`).
   app.get('/people/:recordId/identifier-sources', async (c) => {
     const recordId = recordIdOf(c.req.param('recordId'));
     if (!recordId) return c.json({ error: 'Invalid record' }, 400, NO_STORE);
-    if (!c.env.commands?.identifierSources) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
+    if (!c.env.commands) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
     return c.json({ identifiers: await c.env.commands.identifierSources(recordId, ctxOf(c)) }, 200, NO_STORE);
   });
   // Order of the sources of the record fields (PostgreSQL, institution right; lot 5 of `docs/plan-maj-chercheurs.md`).
   app.get('/source-priorities', async (c) => {
-    if (!c.env.commands?.sourceOrders) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
+    if (!c.env.commands) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
     return c.json(await c.env.commands.sourceOrders(ctxOf(c)), 200, NO_STORE);
   });
   app.get('/people/rows', async (c) => {
@@ -348,17 +333,14 @@ export const createDirectoryApi = (): Hono<Env> => {
   writes.post('/people/:recordId/field-sources/:field/drop', async (c) => {
     const recordId = recordIdOf(c.req.param('recordId'));
     if (!recordId) return c.json({ error: 'Invalid record' }, 400, NO_STORE);
-    if (!c.env.commands!.dropFieldCorrection) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
     return c.json(await c.env.commands!.dropFieldCorrection(recordId, c.req.param('field'), ctxOf(c)), 200, NO_STORE);
   });
   // What a new order of sources would change (no write), then setting it (recomputes the records of the field).
   writes.post('/source-priorities/:field/preview', async (c) => {
-    if (!c.env.commands!.previewSourceOrder) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
     const body = await c.req.json().catch(() => null) as { order?: unknown } | null;
     return c.json(await c.env.commands!.previewSourceOrder(c.req.param('field'), body?.order, ctxOf(c)), 200, NO_STORE);
   });
   writes.put('/source-priorities/:field', async (c) => {
-    if (!c.env.commands!.setSourceOrder) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
     const body = await c.req.json().catch(() => null) as { order?: unknown } | null;
     return c.json(await c.env.commands!.setSourceOrder(c.req.param('field'), body?.order, ctxOf(c)), 200, NO_STORE);
   });
@@ -452,11 +434,10 @@ export const createDirectoryApi = (): Hono<Env> => {
     return c.json(await c.env.commands!.mergeRows(body as any, ctxOf(c)), 201, NO_STORE);
   });
   writes.post('/people/:recordId/deletion', async (c) => {
-    if (!c.env.commands?.deletePerson) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
     const recordId = recordIdOf(c.req.param('recordId'));
     const body = await bodyOf(c, DeletionBody);
     if (!recordId || !body) return c.json({ error: 'Invalid record' }, 400, NO_STORE);
-    return c.json(await c.env.commands.deletePerson(recordId, body, ctxOf(c)), 200, NO_STORE);
+    return c.json(await c.env.commands!.deletePerson(recordId, body, ctxOf(c)), 200, NO_STORE);
   });
   writes.post('/merges/:logId/restore', async (c) => {
     const logId = recordIdOf(c.req.param('logId'));
@@ -520,21 +501,8 @@ export const createDirectoryApi = (): Hono<Env> => {
     c.get('audit').push({ table: 'Newsletter', kind: 'update', rows: [id], fields: Object.keys(body.fields), count: 1 });
     return c.json({ ok: true }, 200, NO_STORE);
   });
-  writes.patch('/axis-corrections/:slug/:rowId', async (c) => {
-    const slug = c.req.param('slug');
-    const rowId = recordIdOf(c.req.param('rowId'));
-    const body = await bodyOf(c, AxisPatchBody);
-    if (!rowId || !body) return c.json({ error: 'Invalid record' }, 400, NO_STORE);
-    if (!AXES_GRIST[slug]) return c.json({ error: 'Not found' }, 404, NO_STORE);
-    // Writing a correction: the structure's own right (or the institution one), as through the proxy.
-    if (!scopeAllowsSlug(c.env.scope!, slug)) return c.json({ error: 'Forbidden' }, 403, NO_STORE);
-    const { table } = await c.env.publications.updateAxisCorrection(slug, rowId, body.axe);
-    c.get('audit').push({ table, kind: 'update', rows: [rowId], fields: [AXES_GRIST[slug].field], count: 1 });
-    return c.json({ ok: true }, 200, NO_STORE);
-  });
   writes.put('/axis-reviews/:slug', async (c) => {
     const slug = c.req.param('slug');
-    if (!c.env.publications.axisReviewsSupported) return c.json({ error: 'Not found' }, 404, NO_STORE);
     const body = await bodyOf(c, AxisReviewBody);
     const input = body && normalizeReviewInput(body);
     if (!input) return c.json({ error: 'Invalid record' }, 400, NO_STORE);
@@ -545,7 +513,6 @@ export const createDirectoryApi = (): Hono<Env> => {
   });
   writes.delete('/axis-reviews/:slug', async (c) => {
     const slug = c.req.param('slug');
-    if (!c.env.publications.axisReviewsSupported) return c.json({ error: 'Not found' }, 404, NO_STORE);
     const workKey = c.req.query('workKey') || '';
     if (!workKey) return c.json({ error: 'Invalid record' }, 400, NO_STORE);
     if (!scopeAllowsSlug(c.env.scope!, slug)) return c.json({ error: 'Forbidden' }, 403, NO_STORE);
@@ -611,7 +578,6 @@ export const createDirectoryApi = (): Hono<Env> => {
     const audit = (c as any).get?.('audit') as WriteAudit[] | undefined;
     const headers: Record<string, string> = { ...NO_STORE, ...(audit?.length ? { [AUDIT_HEADER]: JSON.stringify(audit) } : {}) };
     if (err instanceof ApiError) return c.json({ ...err.details, error: err.message }, err.status, headers);
-    if (err instanceof DocumentNotAllowedError) return c.json({ error: 'Forbidden' }, 403, NO_STORE);
     // PostgreSQL: a value another record already holds (uid…) — a conflict to resolve, not a storage failure.
     if ((err as { code?: string }).code === '23505') {
       console.warn('[api/v1]', c.req.method, c.req.path, (err as { detail?: string }).detail || err.message);

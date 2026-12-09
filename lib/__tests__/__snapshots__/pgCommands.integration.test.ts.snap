@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`DirectoryCommands contract: Grist = PostgreSQL > the same commands leave the same directory > directory after the scenario 1`] = `
+exports[`DirectoryCommands scenario > the commands leave the expected directory > directory after the scenario 1`] = `
 {
   "abes": [
     {
@@ -1056,7 +1056,7 @@ exports[`DirectoryCommands contract: Grist = PostgreSQL > the same commands leav
 }
 `;
 
-exports[`DirectoryCommands contract: Grist = PostgreSQL > the same commands leave the same directory 1`] = `
+exports[`DirectoryCommands scenario > the commands leave the expected directory 1`] = `
 [
   {
     "result": {

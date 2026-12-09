@@ -50,14 +50,6 @@ const docker = () => ({
   capabilities: { HAS_LDAP: true, HAS_BENCHMARK: false },
   secrets: ['GRIST_COPY_API_KEY', 'LDAP_BIND_PASSWORD'],
 });
-// A docker instance still declared on Grist (mode removed in lot 2 of docs/plan-retrait-grist.md).
-const gristDocker = () => ({
-  ...docker(),
-  storage: 'grist',
-  grist: { docId: 'CCCCCCCCCCCCCCCCCCCCCC', extraDocIds: ['DDDDDDDDDDDDDDDDDDDDDD'] },
-  secrets: ['GRIST_API_KEY', 'LDAP_BIND_PASSWORD'],
-});
-
 // Cloudflare instances are on PostgreSQL only (druid-internal docs/plan-migration-postgresql.md, lot 12 a); a Grist
 // document only remains on target "docker" (the nightly read-only copy of Nantes).
 const postgresDemo = publicDemo;
@@ -72,32 +64,27 @@ const postgresDemo = publicDemo;
   check('public demo passes the public rules', publicRepoErrors(publicDemo()), []);
   check('public demo: no Vite variable', viteEnvFromConfig(r.config), {});
 }
-check('Cloudflare: storage grist refused (lot 12 a)', rejects({ ...publicDemo(), storage: 'grist', grist: { docId: 'AAAAAAAAAAAAAAAAAAAAAA' }, secrets: ['GRIST_API_KEY'] }, 'serves PostgreSQL only'), true);
+check('storage grist refused (plan-retrait-grist lot 2)', rejects({ ...publicDemo(), storage: 'grist' }, 'the Grist storage was removed'), true);
+check('docker storage grist refused too', rejects({ ...docker(), storage: 'grist' }, 'the Grist storage was removed'), true);
 check('storage defaults to postgres (plan-retrait-grist lot 1)', parseInstanceConfig({ ...publicDemo(), storage: undefined }).config.storage, 'postgres');
-check('Cloudflare: publicRead no longer exists', rejects({ ...publicDemo(), storage: 'grist', grist: { docId: 'AAAAAAAAAAAAAAAAAAAAAA', publicRead: true } }, 'publicRead'), true);
-check('storage grist needs the grist block', rejects({ ...gristDocker(), grist: undefined }, 'storage "grist" needs the grist block'), true);
-check('storage postgres excludes the grist block', rejects({ ...publicDemo(), grist: { docId: 'AAAAAAAAAAAAAAAAAAAAAA' } }, 'excludes the grist block'), true);
-check('storage postgres has no Grist key', rejects({ ...postgresDemo(), secrets: ['GRIST_API_KEY'] }, 'does not use the GRIST_API_KEY secret'), true);
+check('Cloudflare: publicRead no longer exists', rejects({ ...publicDemo(), grist: { docId: 'AAAAAAAAAAAAAAAAAAAAAA', publicRead: true } }, 'publicRead'), true);
+check('Cloudflare excludes the grist block', rejects({ ...publicDemo(), grist: { docId: 'AAAAAAAAAAAAAAAAAAAAAA' } }, 'only exists on target "docker"'), true);
+check('no Grist key', rejects({ ...postgresDemo(), secrets: ['GRIST_API_KEY'] }, 'GRIST_API_KEY secret is no longer used'), true);
 check('storage postgres: private writable instance with news and newsletter is valid (lot 10 d)', parseInstanceConfig(privateCloudflare()).ok, true);
 check('unknown storage is rejected', rejects({ ...publicDemo(), storage: 'sqlite' }, 'storage'), true);
 check('postgres.schema in the shared database (lot 10 e)', parseInstanceConfig({ ...postgresDemo(), postgres: { schema: 'i_demo_2' } }).config.postgres, { schema: 'i_demo_2' });
 check('postgres block absent by default', parseInstanceConfig(postgresDemo()).config.postgres, null);
 check('postgres.schema needs the i_ prefix', rejects({ ...postgresDemo(), postgres: { schema: 't_demo' } }, 'postgres.schema'), true);
-check('postgres block requires storage postgres', rejects({ ...gristDocker(), postgres: { schema: 'i_demo' } }, 'requires storage "postgres"'), true);
+check('postgres block only on Cloudflare', rejects({ ...docker(), postgres: { schema: 'i_demo' } }, 'only exists on target "cloudflare"'), true);
 
 {
   const r = parseInstanceConfig(docker());
   check('docker instance with expected capabilities is valid', r.ok, true);
   check('docker: default storage postgres, Grist API base by default', [r.config.storage, r.config.grist.apiBase], ['postgres', DEFAULT_GRIST_API_BASE]);
-  check('docker postgres: the copy document needs GRIST_COPY_API_KEY', rejects({ ...docker(), secrets: [] }, 'GRIST_COPY_API_KEY'), true);
-  check('docker postgres: no other Grist document read', rejects({ ...docker(), grist: { docId: 'CCCCCCCCCCCCCCCCCCCCCC', extraDocIds: ['DDDDDDDDDDDDDDDDDDDDDD'] } }, 'extraDocIds must be empty'), true);
-  check('docker postgres: GRIST_API_KEY no longer used', rejects({ ...docker(), secrets: ['GRIST_COPY_API_KEY', 'GRIST_API_KEY'] }, 'does not use the GRIST_API_KEY secret'), true);
-  check('docker postgres without a copy is valid', parseInstanceConfig({ ...docker(), grist: undefined, secrets: [] }).ok, true);
-}
-{
-  const r = parseInstanceConfig(gristDocker());
-  check('docker on Grist is still valid until lot 2', r.ok, true);
-  check('docker on Grist: a Grist doc needs GRIST_API_KEY', rejects({ ...gristDocker(), secrets: [] }, 'GRIST_API_KEY'), true);
+  check('docker: the copy document needs GRIST_COPY_API_KEY', rejects({ ...docker(), secrets: [] }, 'GRIST_COPY_API_KEY'), true);
+  check('docker: no other Grist document read', rejects({ ...docker(), grist: { docId: 'CCCCCCCCCCCCCCCCCCCCCC', extraDocIds: ['DDDDDDDDDDDDDDDDDDDDDD'] } }, 'extraDocIds must be empty'), true);
+  check('docker: GRIST_API_KEY no longer used', rejects({ ...docker(), secrets: ['GRIST_COPY_API_KEY', 'GRIST_API_KEY'] }, 'GRIST_API_KEY secret is no longer used'), true);
+  check('docker without a copy is valid', parseInstanceConfig({ ...docker(), grist: undefined, secrets: [] }).ok, true);
 }
 check('private Cloudflare instance is valid', parseInstanceConfig(privateCloudflare()).ok, true);
 for (const slug of ['demo', 'demo-2']) {

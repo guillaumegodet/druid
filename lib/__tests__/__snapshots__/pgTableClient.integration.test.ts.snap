@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Table view contract: Grist document = PostgreSQL > the same table operations give the same answers and leave the same tables 1`] = `
+exports[`Table view scenario > the table operations give the expected answers and leave the expected tables 1`] = `
 [
   {
     "result": [

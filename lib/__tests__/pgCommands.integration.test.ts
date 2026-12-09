@@ -1,15 +1,14 @@
-// Contract of the directory commands (druid-internal docs/plan-migration-postgresql.md, lot 6 b): the same commands,
-// run on the Grist implementation (in-memory Grist) and on the PostgreSQL one (the same fixture imported), leave the
-// same directory behind — records, structures, merge log, ABES marks read back by the repositories — and refuse the
-// same things. Needs DATABASE_URL (druid_owner: the import empties tables); run by the « database » CI job and
-// `npm run test:db`. Rolled back: nothing is left in the database.
+// Scenario of the directory commands (druid-internal docs/plan-migration-postgresql.md, lot 6 b): the commands run on
+// the imported fixture; each step's result and the directory read back after it — records, structures, merge log, ABES
+// marks — are snapshotted. The scenario was a contract with the Grist implementation until lot 2 of
+// docs/plan-retrait-grist.md: the snapshots hold the results both gave. Needs DATABASE_URL (druid_owner: the import
+// empties tables); run by the « database » CI job and `npm run test:db`. Rolled back: nothing is left in the database.
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { sql } from 'kysely';
 import type { Researcher } from '../../types';
 import type { Institution } from '../directory/gristMapping';
 import { createDb } from '../db/client';
-import { createGristDirectoryCommands, type CommandContext, type DirectoryCommands } from '../directory/commands';
-import { createGristDirectoryRepository, type DirectoryRepository, type DirectoryScope } from '../directory/repository';
+import type { CommandContext, DirectoryCommands, DirectoryRepository, DirectoryScope } from '../directory/ports';
 import { createPgDirectoryCommands } from '../directory/pg/commands';
 import { createPgDirectoryRepository } from '../directory/pg/repository';
 import { transformDirectory } from '../migration/gristToPg';
@@ -17,7 +16,6 @@ import { transformWork } from '../migration/gristToPgWork';
 import { loadDirectory, loadWork } from '../migration/loadPg';
 import { gristDirectoryFixture, row } from './fixtures/gristDirectory';
 import { gristWorkFixture } from './fixtures/gristWork';
-import { memoryGrist } from './fixtures/memoryGrist';
 import { digest } from './fixtures/digest';
 import { buildMergeProposal, pickDefaultKeep, resolveMergeFields } from '../mergeProposal';
 
@@ -27,21 +25,12 @@ afterAll(async () => { await db?.destroy(); });
 vi.setConfig({ testTimeout: 60000 });
 class Rollback extends Error {}
 
-/** Paths where two JSON values differ, to read a failed contract. */
-const differences = (a: unknown, b: unknown, path = ''): string[] => {
-  if (JSON.stringify(a) === JSON.stringify(b)) return [];
-  if (a && b && typeof a === 'object' && typeof b === 'object') {
-    const keys = [...new Set([...Object.keys(a as object), ...Object.keys(b as object)])];
-    return keys.flatMap((k) => differences((a as any)[k], (b as any)[k], `${path}${Array.isArray(a) ? `[${k}]` : `.${k}`}`));
-  }
-  return [`${path}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`];
-};
-
 const ALL: DirectoryScope = { all: true, labAnchors: [] };
 
 /**
- * Record fields compared between the stores: the representations PostgreSQL normalizes are brought to the same form
- * (an empty text cell '' or null, a civility « Mme » / « M. », a legacy validated status, the Grist formula columns).
+ * Record fields read back: the representations PostgreSQL normalizes are brought to one form (an empty text cell '' or
+ * null, a civility « Mme » / « M. », a legacy validated status, the former Grist formula columns) — as when the
+ * scenario was compared with the Grist implementation.
  */
 const normalizedRows = (rows: { rowId: number; fields: Record<string, any> }[]) => rows.map((r) => ({
   rowId: r.rowId,
@@ -57,7 +46,7 @@ const ctxOf = (scope: DirectoryScope = ALL): CommandContext => ({ scope, actor: 
 const TODAY = () => '2026-10-09';
 interface Store { repo: DirectoryRepository; commands: DirectoryCommands }
 
-/** One step of the scenario, run on both stores: its result (or error), then what the directory reads. */
+/** One step of the scenario: its result (or error), then what the directory reads. */
 type Step = (s: Store, people: Researcher[]) => Promise<unknown>;
 const STEPS: [string, Step][] = [
   ['create a record (LDAP prefill, employer, identifiers, several LinkedIn URLs, validation)', (s) => s.commands.createPerson({
@@ -185,8 +174,8 @@ const STEPS: [string, Step][] = [
   }],
 ];
 
-describe.skipIf(!url)('DirectoryCommands contract: Grist = PostgreSQL', () => {
-  it('the same commands leave the same directory', async () => {
+describe.skipIf(!url)('DirectoryCommands scenario', () => {
+  it('the commands leave the expected directory', async () => {
     const dir = gristDirectoryFixture();
     // A duplicate group of this test only: two rows of « twin-t » with the same personal fields (the realistic
     // duplicate; rows whose personal fields diverge are one person in PostgreSQL — documented, not a contract case).
@@ -194,9 +183,6 @@ describe.skipIf(!url)('DirectoryCommands contract: Grist = PostgreSQL', () => {
       Commentaires: 'Ligne jumelle', ORCID: '0000-0005-0000-0009', employment_start_date: '2020', ANNEE_HDR: '' };
     dir.Annuaire!.push(row(110, { ...twin, LABO: 'LAB1', team: '' }), row(111, { ...twin, LABO: 'zzz', team: '' }));
     const work = gristWorkFixture();
-    const gristClient = memoryGrist({ Annuaire: dir.Annuaire!, Etablissements: dir.Etablissements!, Structures: dir.Structures!, Fusions_log: work.Fusions_log! });
-    const gristRepo = createGristDirectoryRepository({ grist: gristClient });
-    const grist: Store = { repo: gristRepo, commands: createGristDirectoryCommands({ grist: gristClient, repository: gristRepo, today: TODAY }) };
     const read = async (s: Store) => ({
       // fieldProvenance: PostgreSQL only (fields merged by source, druid-internal `docs/plan-maj-chercheurs.md`) —
       // documented difference, as in the repository and LDAP contracts.
@@ -210,7 +196,7 @@ describe.skipIf(!url)('DirectoryCommands contract: Grist = PostgreSQL', () => {
       rows: normalizedRows(await s.repo.recordRows([103, 104, 105, 106, 110, 111, 112], ALL)),
     });
     const directory = transformDirectory(dir);
-    const results: { step: string; grist: unknown; pg: unknown; state: unknown; differences: string[] }[] = [];
+    const results: { step: string; result: unknown; state: unknown }[] = [];
     await expect(db!.transaction().execute(async (trx) => {
       await sql`SELECT pg_advisory_xact_lock(726104)`.execute(trx);
       await loadDirectory(trx, directory.rows, directory.report);
@@ -219,25 +205,20 @@ describe.skipIf(!url)('DirectoryCommands contract: Grist = PostgreSQL', () => {
       // Given the test transaction, each command runs in a savepoint of it.
       const pg: Store = { repo: pgRepo, commands: createPgDirectoryCommands({ db: trx, repository: pgRepo, today: TODAY }) };
       for (const [name, step] of STEPS) {
-        const [gristPeople, pgPeople] = [(await grist.repo.people(ALL)).items, (await pg.repo.people(ALL)).items];
-        const run = (s: Store, people: Researcher[]) => step(s, people).catch((e) => `${e.status ?? ''} ${e.message}`);
-        const [g, p] = [await run(grist, gristPeople), await run(pg, pgPeople)];
-        // Accepted difference: PostgreSQL stores an identifier without the spaces typed around it (as the import does).
-        const accepted = (d: string) => { const m = /\.identifiers\.\w+: "(.*)" ≠ "(.*)"$/.exec(d); return !!m && m[1].trim() === m[2]; };
-        const [gristState, pgState] = [await read(grist), await read(pg)];
-        results.push({ step: name, grist: g, pg: p, state: pgState, differences: differences(gristState, pgState).filter((d) => !accepted(d)) });
+        const people = (await pg.repo.people(ALL)).items;
+        const result = await step(pg, people).catch((e) => `${e.status ?? ''} ${e.message}`);
+        results.push({ step: name, result, state: await read(pg) });
       }
       throw new Rollback();
     })).rejects.toBeInstanceOf(Rollback);
 
-    if (process.env.CONTRACT_DEBUG) for (const r of results) console.log(JSON.stringify({ step: r.step, grist: r.grist, pg: r.pg, differences: r.differences.length }));
-    for (const r of results) expect({ step: r.step, result: r.pg, differences: r.differences }).toEqual({ step: r.step, result: r.grist, differences: [] });
-    expect(results.map((r) => ({ step: r.step, result: r.pg, state: digest(r.state) }))).toMatchSnapshot();
+    if (process.env.SCENARIO_DEBUG) for (const r of results) console.log(JSON.stringify(r));
+    expect(results.map((r) => ({ step: r.step, result: r.result, state: digest(r.state) }))).toMatchSnapshot();
     expect(results.at(-1)!.state).toMatchSnapshot('directory after the scenario');
   });
 });
 
-describe.skipIf(!url)('PostgreSQL commands: what differs from Grist by design', () => {
+describe.skipIf(!url)('PostgreSQL commands: memberships, teams, identifiers, deletion', () => {
   it('a record created with a uid already in the directory is a new membership of that person, qualified at once', async () => {
     const dir = gristDirectoryFixture();
     const directory = transformDirectory(dir);

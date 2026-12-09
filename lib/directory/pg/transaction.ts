@@ -4,7 +4,7 @@ import type { Transaction } from 'kysely';
 import type { DB } from '../../db/schema.gen';
 import type { Db } from '../../db/client';
 import { transactionWithRetry } from '../../db/core';
-import type { CommandContext, WriteAudit } from '../commands';
+import type { CommandContext, WriteAudit } from '../ports';
 
 /**
  * Top-level transaction of a command, run again from the start on a deadlock (lib/db/core.ts, transactionWithRetry).

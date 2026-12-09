@@ -12,6 +12,19 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Retiré
+- **Stockage Grist de l'annuaire** : l'annuaire est stocké dans PostgreSQL uniquement (serveur, jobs, Cloudflare).
+  `DRUID_STORAGE` n'accepte plus que `postgres` (le serveur et les jobs refusent `grist` au démarrage), le validateur
+  d'instance refuse `storage: grist`, et les Functions ne lisent plus `DRUID_STORAGE`. Seule la copie nocturne en
+  lecture seule vers un document Grist demeure (`scripts/copy_pg_to_grist.ts`, variables `GRIST_COPY_*`).
+- **Corrections d'axes du document Grist de Centrale** : routes `/api/v1/axis-corrections` et tableau de curation de
+  l'onglet Axes retirés ; la curation passe par les revues d'axes (`axis_review`), en place depuis octobre.
+- Proxy Grist du serveur de développement Vite.
+
+### Corrigé
+- **Lettre d'information** : sur le serveur Node, la génération répondait 500 depuis le passage des brèves sur
+  PostgreSQL (lecture de l'annuaire par un client Grist qui n'existait plus) ; elle lit l'annuaire dans PostgreSQL.
+
 ## [2.28.0] — 2026-12-09
 
 ### Ajouté

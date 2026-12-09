@@ -314,9 +314,9 @@ describe('storageClient (druid-internal docs/plan-migration-postgresql.md, lot 3
           : { records: [{ id: 3, fields: { name: 'x' } }] };
       return new Response(JSON.stringify(body), { status: 200 });
     };
-    const { createGristReader } = await import('../directory/repository');
+    const { createGristClient } = await import('../gristCopy/client');
     const c = store.storageClient(
-      createGristReader({ apiBase: 'https://grist.example.org/api', docId: 'DOC', apiKey: 'k', fetch: fetchImpl as typeof fetch }),
+      createGristClient({ apiBase: 'https://grist.example.org/api', docId: 'DOC', apiKey: 'k', fetch: fetchImpl as typeof fetch }),
       'https://grist.example.org/api/DOC',
     );
     expect(c.key).toBe('https://grist.example.org/api/DOC');

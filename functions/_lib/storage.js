@@ -3,8 +3,8 @@
 // with the TypeScript modules), for the instance serving the request. Every Function reaches the directory through it,
 // never through the Grist API or the database itself.
 //
-// PostgreSQL only since lot 12 a (2026-11-25): an instance still declaring `storage: grist` gets a configuration error
-// (500) on every directory route. The Grist reader stays on the Node side (server.cjs, the nightly copy) until lot 12 b.
+// PostgreSQL only since lot 12 a (2026-11-25); the Grist storage was removed from the Node side too (druid-internal
+// docs/plan-retrait-grist.md, lot 2): only the nightly copy writes to Grist.
 //
 // The PostgreSQL database of the instance through its Hyperdrive binding HYPERDRIVE (HYPERDRIVE__<SLUG>) — or, for a
 // tenant or a registry instance with `postgres.schema`, its schema of the shared database (SAAS_HYPERDRIVE) — one
@@ -61,16 +61,12 @@ const pgStorage = (context, instance) => {
 
 /**
  * Storage of the instance serving the request: `{ instance, apiKey, store, missing, release }`. `store` =
- * `{ kind, grist?, tables, repository, commands, publications, align }` (`grist` only on a Grist instance); `missing` is
+ * `{ kind, tables, repository, commands, publications, align }` (lib/directory/pg/storage.ts); `missing` is
  * the configuration error to answer with (500) when the store cannot be built, `release()` is to be awaited (or
  * handed to `context.waitUntil`) once the response is built; `apiKey` is undefined when the instance has none.
  */
 export const storageOf = (context) => {
-  const instance = instanceOf(context);
-  if (instance.storage !== 'postgres') {
-    return { instance, apiKey: undefined, store: null, missing: 'Grist storage is no longer served on Cloudflare: storage postgres required', release: async () => {} };
-  }
-  return pgStorage(context, instance);
+  return pgStorage(context, instanceOf(context));
 };
 
 /**

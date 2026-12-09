@@ -1,20 +1,19 @@
-// Contract of the PostgreSQL table view (druid-internal docs/plan-migration-postgresql.md, lot 6 f): what the jobs and
-// the remaining reads of server.cjs do with the Grist tables — records and filters, read-only SQL, a record written
-// with its sync traces, a review pushed then decided then purged, a structure added and patched, a task and its
-// events — gives the same answers and leaves the same tables on the Grist document (in-memory Grist) and on
-// PostgreSQL (the same fixture imported). Needs DATABASE_URL; run by the « database » CI job and `npm run test:db`.
-// Rolled back: nothing is left in the database.
+// Scenario of the PostgreSQL table view (druid-internal docs/plan-migration-postgresql.md, lot 6 f): what the jobs and
+// the remaining reads of server.cjs do with the former Grist tables — records and filters, read-only SQL, a record
+// written with its sync traces, a review pushed then decided then purged, a structure added and patched, a task and its
+// events — on the imported fixture, each answer snapshotted. Until lot 2 of docs/plan-retrait-grist.md the same steps
+// ran on an in-memory Grist document: the snapshot holds the answers both gave. Needs DATABASE_URL; run by the
+// « database » CI job and `npm run test:db`. Rolled back: nothing is left in the database.
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { sql } from 'kysely';
 import { createDb } from '../db/client';
-import type { GristClient } from '../directory/repository';
+import type { TableClient } from '../directory/ports';
 import { createPgTableClient, parseGristSql } from '../directory/pg/tableClient';
 import { transformDirectory } from '../migration/gristToPg';
 import { transformWork } from '../migration/gristToPgWork';
 import { loadDirectory, loadWork } from '../migration/loadPg';
 import { gristDirectoryFixture, row } from './fixtures/gristDirectory';
 import { gristWorkFixture } from './fixtures/gristWork';
-import { memoryGrist } from './fixtures/memoryGrist';
 
 const url = process.env.DATABASE_URL;
 const db = url ? createDb({ connectionString: url, max: 1 }) : null;
@@ -22,14 +21,6 @@ afterAll(async () => { await db?.destroy(); });
 vi.setConfig({ testTimeout: 60000 });
 class Rollback extends Error {}
 
-const differences = (a: unknown, b: unknown, path = ''): string[] => {
-  if (JSON.stringify(a) === JSON.stringify(b)) return [];
-  if (a && b && typeof a === 'object' && typeof b === 'object') {
-    const keys = [...new Set([...Object.keys(a as object), ...Object.keys(b as object)])];
-    return keys.flatMap((k) => differences((a as any)[k], (b as any)[k], `${path}${Array.isArray(a) ? `[${k}]` : `.${k}`}`));
-  }
-  return [`${path}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`];
-};
 /** Empty cells ('' / null / 0 / false / absent) alike, keys sorted, the representations PostgreSQL normalizes aligned. */
 const normalized = (v: unknown): unknown => {
   if (Array.isArray(v)) return v.map(normalized);
@@ -46,7 +37,7 @@ const normalized = (v: unknown): unknown => {
 
 // Single-row people of the directory fixture: 103 (no uid), 104 (ext_durand-c), 105 (Petit-D).
 const RECORDS = [103, 104, 105];
-type Step = (t: GristClient) => Promise<unknown>;
+type Step = (t: TableClient) => Promise<unknown>;
 const STEPS: [string, Step][] = [
   ['reads: filters on id and uid, the employers, the structures, the tasks', async (t) => [
     await t.records('Annuaire', { uid_dyna: ['ext_durand-c'] }),
@@ -109,8 +100,8 @@ describe('read-only SQL of the table view', () => {
   });
 });
 
-describe.skipIf(!url)('Table view contract: Grist document = PostgreSQL', () => {
-  it('the same table operations give the same answers and leave the same tables', async () => {
+describe.skipIf(!url)('Table view scenario', () => {
+  it('the table operations give the expected answers and leave the expected tables', async () => {
     const dir = gristDirectoryFixture();
     const work = gristWorkFixture();
     // Clean work tables naming the single-row people (the import cases of the shared fixture are tested elsewhere).
@@ -119,12 +110,8 @@ describe.skipIf(!url)('Table view contract: Grist document = PostgreSQL', () => 
       cree_le: '2026-10-01T05:00:00.000Z' })];
     work.Taches_evenements = [row(10, { tache: 1, date: '2026-10-01T05:00:00.000Z', auteur: 'job', action: 'creation', detail: 'Détectée' })];
     work.Alignement_ORCID = [];
-    const grist = memoryGrist({
-      Annuaire: dir.Annuaire!, Etablissements: dir.Etablissements!, Structures: dir.Structures!, Taches: work.Taches, Taches_evenements: work.Taches_evenements,
-      Alignement_ORCID: [],
-    });
     const directory = transformDirectory(dir);
-    const results: { step: string; grist: unknown; pg: unknown }[] = [];
+    const results: { step: string; result: unknown }[] = [];
     let refusals: unknown[] = [];
     await expect(db!.transaction().execute(async (trx) => {
       await sql`SELECT pg_advisory_xact_lock(726104)`.execute(trx);
@@ -132,8 +119,7 @@ describe.skipIf(!url)('Table view contract: Grist document = PostgreSQL', () => 
       await loadWork(trx, transformWork(work, directory.rows).rows);
       const pg = createPgTableClient({ db: trx, actor: 'contract' });
       for (const [name, step] of STEPS) {
-        const run = (t: GristClient) => step(t).catch((e: any) => `${e.status ?? ''} ${e.message}`);
-        results.push({ step: name, grist: normalized(await run(grist)), pg: normalized(await run(pg)) });
+        results.push({ step: name, result: normalized(await step(pg).catch((e: any) => `${e.status ?? ''} ${e.message}`)) });
       }
       // A table that is not migrated, or a write it does not take: refused, never lost.
       const attempt = (p: Promise<unknown>) => p.then(() => 'ok', (e: any) => `${e.status} ${e.message}`);
@@ -147,9 +133,7 @@ describe.skipIf(!url)('Table view contract: Grist document = PostgreSQL', () => 
       throw new Rollback();
     })).rejects.toBeInstanceOf(Rollback);
 
-    expect(results.map((r) => ({ step: r.step, differences: differences(r.grist, r.pg) })))
-      .toEqual(results.map((r) => ({ step: r.step, differences: [] })));
-    expect(results.map((r) => ({ step: r.step, result: r.pg }))).toMatchSnapshot();
+    expect(results).toMatchSnapshot();
     expect(refusals).toEqual([
       '404 Table not found on PostgreSQL: Newsletter',
       '501 Adding rows not supported on PostgreSQL for Annuaire',

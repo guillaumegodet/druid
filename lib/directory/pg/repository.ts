@@ -14,7 +14,7 @@ import type { Researcher, Structure } from '../../../types';
 import { normalizeAcronym } from '../../normalize';
 import { mapDirectoryRows } from '../people';
 import { mapStructureRecords, type AbesExportMark, type Institution, type MergeLogEntry } from '../gristMapping';
-import type { DirectoryRepository, DirectoryScope, LdapCacheSnapshot } from '../repository';
+import type { DirectoryRepository, DirectoryScope, LdapCacheSnapshot } from '../ports';
 import { readFieldProvenance } from './fieldValues';
 import { pgDirectoryRow, pgEmployerIndex, type PgIdentifier, type PgLink, type PgMembership, type PgPerson } from './directoryRows';
 

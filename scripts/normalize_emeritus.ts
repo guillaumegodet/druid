@@ -1,11 +1,11 @@
 /**
  * @file normalize_emeritus.ts
- * @description Normalization of emeritus status in the Grist Annuaire (decision of 2026-09-15):
+ * @description Normalization of emeritus status in the directory (decision of 2026-09-15):
  * every record carrying a trace of emeritus status (Corps_grade, TYPE_EMPLOI or LIB_TYPE_EMPLOI) receives
  * in `Corps_grade` the emeritus code of its original corps (MCFEM / DREM / otherwise PREM,
  * single rule: lib/emeritus.ts). TYPE_EMPLOI and LIB_TYPE_EMPLOI are not modified.
  *
- * Usage (from src/, Node 20, env VITE_GRIST_DOC_ID + GRIST_API_KEY):
+ * Usage (from src/, env DRUID_DATABASE_URL: the PostgreSQL table view of the jobs, lib/directory/jobStorage.ts):
  *   npm run normalize:emeritus                 → dry-run, JSON plan on --out (default scripts/.build/emeritus_plan.json)
  *   npm run normalize:emeritus -- --apply      → applies (PATCH Corps_grade + dated line in Commentaires),
  *                                                before/after backup in --out
@@ -14,7 +14,7 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { hasEmeritusTrace, emeritusGradeFor, EMERITUS_GRADES } from '../lib/emeritus';
 import { getGradeFromNcorps } from '../lib/gradeTypology';
-import { gristClientFromEnv } from '../lib/directory/jobStorage';
+import { closeDatabases, tablesFromEnv } from '../lib/directory/jobStorage';
 
 const args = process.argv.slice(2);
 const opt = (name: string): string | undefined => {
@@ -34,9 +34,8 @@ interface PlanItem {
 }
 
 async function main() {
-  // Storage client of the jobs (lib/directory/jobStorage.ts); GRIST_BASE_URL = former name of GRIST_API_BASE here.
-  const grist = gristClientFromEnv({ ...process.env, GRIST_API_BASE: process.env.GRIST_API_BASE || process.env.GRIST_BASE_URL },
-    'Druid-CRISalid-normalize_emeritus/1.0');
+  // Tables of the jobs (lib/directory/jobStorage.ts): the Annuaire seen as the former Grist table, writes audited.
+  const grist = tablesFromEnv(process.env, 'Druid-CRISalid-normalize_emeritus/1.0');
   let ldap: Record<string, any> = {};
   if (LDAP_PATH) { try { ldap = JSON.parse(readFileSync(LDAP_PATH, 'utf8')); } catch (e) { console.warn(`LDAP cache unreadable (${LDAP_PATH}) — ignored`); } }
 
@@ -72,7 +71,7 @@ async function main() {
   console.log(`  to normalize: ${changes.length}`, JSON.stringify(byTarget));
   console.log(`  already normalized: ${already.length}`);
 
-  // Choice column: make sure the 4 codes are in the list (otherwise Grist displays them as « hors liste »).
+  // Choice column: make sure the 4 codes are in the list (column settings of the table view).
   const columns = await grist.columns('Annuaire');
   const col = columns.find((c) => c.id === 'Corps_grade');
   let widget: any = {};
@@ -84,7 +83,7 @@ async function main() {
   const plan = { generatedAt: new Date().toISOString(), applied: APPLY, changes, already, missingChoices };
   writeFileSync(OUT, JSON.stringify(plan, null, 2));
   console.log(`Plan written: ${OUT}`);
-  if (!APPLY) { console.log('Dry run — rerun with --apply to write to Grist.'); return; }
+  if (!APPLY) { console.log('Dry run — rerun with --apply to write.'); return; }
 
   if (missingChoices.length && col) {
     await grist.updateColumns('Annuaire', [{ id: 'Corps_grade', fields: { widgetOptions: JSON.stringify({ ...widget, choices: [...choices, ...missingChoices] }) } }]);
@@ -103,4 +102,4 @@ async function main() {
   console.log(`Applied: ${patch.length} records updated.`);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+main().then(closeDatabases).catch(async (e) => { console.error(e); await closeDatabases(); process.exit(1); });

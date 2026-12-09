@@ -1,7 +1,7 @@
 // Cloudflare Function of the domain API (functions/api/v1/[[path]].js): the security cases of the former Grist proxy
 // (druid-internal docs/plan-migration-postgresql.md, lot 2 g) — database of the instance only, read-only instance,
-// Cloudflare Access identity required for a write, no anonymous write on a shared deployment. PostgreSQL only since
-// lot 12 a: an instance still declaring `storage: grist` answers 500.
+// Cloudflare Access identity required for a write, no anonymous write on a shared deployment. PostgreSQL only (lot 12 a;
+// druid-internal docs/plan-retrait-grist.md, lot 2).
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { describe, it, expect, beforeEach } from 'vitest';
@@ -58,11 +58,6 @@ const ACCESS = { 'Cf-Access-Authenticated-User-Email': 'a@example.org' };
 const GROUPS = { entries: [{ recordId: 1, groups: ['g'] }] };
 
 describe('functions/api/v1 (Cloudflare)', () => {
-  it('an instance still declaring storage grist: 500 before any call (lot 12 a)', async () => {
-    const r = await call('GET', '/api/v1/structures', { env: { DRUID_STORAGE: 'grist', VITE_GRIST_DOC_ID: 'docA', GRIST_API_KEY: 'k' } });
-    expect([r.status, (await r.json()).error, calls]).toEqual([500, 'Grist storage is no longer served on Cloudflare: storage postgres required', []]);
-  });
-
   it('read-only instance: every write refused before the database', async () => {
     const w = await call('PATCH', '/api/v1/people/groups', { instance: pgDemo, env: { HYPERDRIVE: NOWHERE }, headers: ACCESS, body: GROUPS });
     expect([w.status, (await w.json()).error, calls]).toEqual([403, 'Read-only instance: writes are disabled', []]);

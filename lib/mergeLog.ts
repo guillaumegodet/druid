@@ -1,29 +1,7 @@
 /**
- * Schema of the Grist table `Fusions_log` (log of Annuaire row merges), shared
- * between the app (GristService) and the bulk script `scripts/merge_doublons.ts`.
- * Pure module: no dependency on the Vite environment.
+ * Rows of the merge log (`Fusions_log`, the `merge_log` table on PostgreSQL): what a merge or a deletion records so
+ * that it can be restored (lib/directory/pg/commands.ts). Pure module: no dependency on the Vite environment.
  */
-export const MERGE_LOG_TABLE = 'Fusions_log';
-
-export function buildMergeLogColumns() {
-  const text = (id: string, label: string) => ({ id, fields: { label, type: 'Text' } });
-  const int = (id: string, label: string) => ({ id, fields: { label, type: 'Int' } });
-  return [
-    text('uid_dyna', 'uid_dyna'),
-    text('Nom', 'Nom conservé'),
-    int('kept_rowid', 'Ligne conservée (rowId)'),
-    int('dropped_rowid', 'Ligne supprimée (rowId)'),
-    text('auteur', 'Auteur'),
-    text('date', 'Date (ISO)'),
-    text('note', 'Note'),
-    text('dropped_json', 'Instantané ligne supprimée (JSON)'),
-    text('kept_before_json', 'Valeurs précédentes ligne conservée (JSON)'),
-    text('kept_patch_json', 'Champs écrits sur la ligne conservée (JSON)'),
-    { id: 'restaure', fields: { label: 'Restaurée', type: 'Bool' } },
-    int('restored_rowid', 'Ligne restaurée (rowId)'),
-  ];
-}
-
 /** Builds the log row to write before a merge. */
 export function buildMergeLogRow(args: {
   keep: { rowId: number; fields: Record<string, any> };

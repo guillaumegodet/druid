@@ -109,8 +109,8 @@ Les réglages des instances Cloudflare sont décrits dans [`instances/README.md`
   chats. Sur Cloudflare, des Pages Functions (`functions/`) jouent ce rôle avec les mêmes modules.
 - **Données** : **PostgreSQL** (schéma versionné dans `db/migrations`, migrations dbmate, requêtes Kysely, journal
   d'audit) ; exports du back-end bibliométrique montés en lecture seule ; validation par Zod. Le stockage Grist des
-  débuts n'est plus utilisé par aucune instance (`DRUID_STORAGE=grist`, retiré prochainement) ; seule une copie
-  nocturne en lecture seule vers un document Grist subsiste à Nantes (`scripts/copy_pg_to_grist.ts`).
+  débuts a été retiré ; seule une copie nocturne en lecture seule vers un document Grist subsiste à Nantes
+  (`scripts/copy_pg_to_grist.ts`).
 - **Scripts** (`scripts/`) : synchronisations LDAP, IdRef, ORCID, HAL, OpenAlex et Scopus, alignement des structures,
   collecte des appels (portail Funding & Tenders, ANR) et calcul des éligibilités, thèses (theses.fr), fusion des
   doublons, export ABES, import Grist → PostgreSQL, seed des démos, publieur du graphe, runner multi-établissements.

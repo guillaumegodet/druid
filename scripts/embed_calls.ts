@@ -8,7 +8,7 @@
  *   node scripts/.build/embed_calls.cjs [--dry-run] [--limit=N]
  * Meant for a nightly job (ofelia), after the collection of the calls.
  */
-import { closeDatabases, databaseFromEnv, storageKindFromEnv } from '../lib/directory/jobStorage';
+import { checkStorageEnv, closeDatabases, databaseFromEnv } from '../lib/directory/jobStorage';
 import { embedderFromEnv } from '../lib/calls/embeddings';
 import { createCallPassageStore } from '../lib/calls/passageStore';
 import { embedOpenCalls } from '../lib/calls/projectChat';
@@ -19,7 +19,7 @@ const limitArg = args.find((a) => a.startsWith('--limit='));
 const LIMIT = limitArg ? Number(limitArg.split('=')[1]) : undefined;
 
 async function main() {
-  if (storageKindFromEnv(process.env) !== 'postgres') throw new Error('DRUID_STORAGE is not postgres: the passages of the calls need the PostgreSQL storage');
+  checkStorageEnv(process.env);
   const embedder = embedderFromEnv(process.env);
   if (!embedder) throw new Error('EMBEDDING_API_URL / EMBEDDING_API_MODEL are not set: no embedding service');
   const store = createCallPassageStore(databaseFromEnv(process.env));

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
-import { gristClientFromEnv, jobContext, jobStorageFromEnv, storageKindFromEnv } from '../directory/jobStorage';
-import { createGristReader } from '../directory/repository';
+import { checkStorageEnv, jobContext, jobStorageFromEnv } from '../directory/jobStorage';
+import { createGristClient, gristClientFromEnv } from '../gristCopy/client';
 
 const schema = createRequire(import.meta.url)('../../scripts/lib/tasks_schema.cjs');
 
@@ -23,17 +23,17 @@ const fakeFetch = (tables: Record<string, { id: string; fields: Record<string, a
 };
 
 describe('jobStorage (druid-internal docs/plan-migration-postgresql.md, lot 3)', () => {
-  it('refuses an environment without document or key', () => {
+  it('the Grist client of a one-off script refuses an environment without document or key', () => {
     expect(() => gristClientFromEnv({ GRIST_API_KEY: 'k' })).toThrow('VITE_GRIST_DOC_ID / GRIST_API_KEY not configured');
     expect(() => gristClientFromEnv({ VITE_GRIST_DOC_ID: 'doc' })).toThrow('not configured');
-    expect(() => jobStorageFromEnv({ DRUID_STORAGE: 'grist' })).toThrow('not configured');
   });
 
-  it('PostgreSQL by default, with no Grist variable (druid-internal docs/plan-retrait-grist.md, lot 1)', () => {
-    expect(storageKindFromEnv({ DRUID_DATABASE_URL: 'postgres://druid@db/druid' })).toBe('postgres');
-    expect(() => jobStorageFromEnv({})).toThrow('DRUID_STORAGE=postgres needs DRUID_DATABASE_URL');
-    expect(storageKindFromEnv({ DRUID_STORAGE: 'grist' })).toBe('grist');
-    expect(() => storageKindFromEnv({ DRUID_STORAGE: 'sqlite' })).toThrow('must be grist or postgres');
+  it('PostgreSQL only, with no Grist variable (druid-internal docs/plan-retrait-grist.md, lot 2)', () => {
+    expect(() => checkStorageEnv({ DRUID_DATABASE_URL: 'postgres://druid@db/druid' })).not.toThrow();
+    expect(() => checkStorageEnv({ DRUID_STORAGE: 'postgres', DRUID_DATABASE_URL: 'postgres://druid@db/druid' })).not.toThrow();
+    expect(() => jobStorageFromEnv({})).toThrow('The directory storage needs DRUID_DATABASE_URL');
+    expect(() => jobStorageFromEnv({ DRUID_STORAGE: 'grist', VITE_GRIST_DOC_ID: 'doc', GRIST_API_KEY: 'k' }))
+      .toThrow('DRUID_STORAGE=grist: the directory is stored in PostgreSQL only (Grist storage removed)');
   });
 
   it('a job has the institution right and reports its writes to onWrite', () => {
@@ -51,7 +51,7 @@ describe('ensureTasksTables: storage client form = former fetch form', () => {
     const former = fakeFetch(existing);
     const formerCreated = await schema.ensureTasksTables({ apiBase: 'https://grist.test/api', doc: 'doc', headers: {}, fetchImpl: former.fetchImpl });
     const current = fakeFetch(existing);
-    const client = createGristReader({ apiBase: 'https://grist.test/api', docId: 'doc', apiKey: 'k', fetch: current.fetchImpl as typeof fetch });
+    const client = createGristClient({ apiBase: 'https://grist.test/api', docId: 'doc', apiKey: 'k', fetch: current.fetchImpl as typeof fetch });
     const created = await schema.ensureTasksTablesWith(client);
     return { former: former.calls, formerCreated, current: current.calls, created };
   };

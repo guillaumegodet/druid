@@ -8,9 +8,9 @@ import type { DB } from '../../db/schema.gen';
 import type { Db } from '../../db/client';
 import { commandTransaction } from './transaction';
 import { ApiError } from '../errors';
-import type { CommandContext } from '../commands';
-import type { DirectoryRepository } from '../repository';
-import type { AlignCacheSource, AlignCommands } from '../alignCommands';
+import type { CommandContext } from '../ports';
+import type { DirectoryRepository } from '../ports';
+import type { AlignCacheSource, AlignCommands } from '../ports';
 import type { AlignTexts } from '../alignTexts';
 import type { GristRecord } from '../gristMapping';
 import {

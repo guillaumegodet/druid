@@ -6,7 +6,7 @@
  * runner stores each file here after a run, and the Functions serve `/<name>.json` and read the review from it.
  */
 import { sql, type Kysely } from 'kysely';
-import type { AlignCacheSource } from '../directory/alignCommands';
+import type { AlignCacheSource } from '../directory/ports';
 import type { PeopleAlignSource } from './jobs';
 
 /** Names served at the site root (functions/_lib/instanceAssets.js ALIGN_CACHES) plus the Qualinka cache of IdRef. */

@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUp, Check, Download, Eye, Plus, RefreshCw } from 'lucid
 import { Trans, useLingui } from '@lingui/react/macro';
 import { DirectoryApi } from '../../lib/directoryApi';
 import { MERGED_FIELD_LABELS, sourceName } from '../../lib/fieldConflicts';
-import type { SourceOrderEffectView, SourceOrders } from '../../lib/directory/commands';
+import type { SourceOrderEffectView, SourceOrders } from '../../lib/directory/ports';
 
 /**
  * Administration › Record sources (lot 5 of druid-internal `docs/plan-maj-chercheurs.md`, D6): the order in which the

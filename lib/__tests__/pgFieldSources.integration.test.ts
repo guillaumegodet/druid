@@ -5,7 +5,7 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { sql, type Transaction } from 'kysely';
 import { createDb, withActor, type DB } from '../db/client';
-import type { CommandContext } from '../directory/commands';
+import type { CommandContext } from '../directory/ports';
 import { createPgDirectoryCommands } from '../directory/pg/commands';
 import { createPgDirectoryRepository } from '../directory/pg/repository';
 import { correctFieldValue, observeFieldValue } from '../directory/pg/fieldValues';

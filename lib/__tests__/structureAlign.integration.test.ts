@@ -7,7 +7,7 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { sql, type Transaction } from 'kysely';
 import type { DB } from '../db/schema.gen';
 import { createDb } from '../db/client';
-import type { CommandContext } from '../directory/commands';
+import type { CommandContext } from '../directory/ports';
 import { createPgDirectoryCommands } from '../directory/pg/commands';
 import { createPgDirectoryRepository } from '../directory/pg/repository';
 import { transformDirectory } from '../migration/gristToPg';

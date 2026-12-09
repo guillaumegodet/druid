@@ -22,7 +22,7 @@
  */
 import { createReadStream } from 'fs';
 import { Readable } from 'stream';
-import { closeDatabases, databaseFromEnv, storageKindFromEnv } from '../lib/directory/jobStorage';
+import { checkStorageEnv, closeDatabases, databaseFromEnv } from '../lib/directory/jobStorage';
 import { createCallsStore } from '../lib/calls/pg';
 import { collectFromPortal, type CollectStats } from '../lib/calls/collect';
 import { collectFromAnr } from '../lib/calls/collectAnr';
@@ -67,7 +67,7 @@ async function fetchPdfText(url: string): Promise<string> {
 }
 
 async function main() {
-  if (storageKindFromEnv(process.env) !== 'postgres') throw new Error('DRUID_STORAGE is not postgres: the calls for proposals need the PostgreSQL storage');
+  checkStorageEnv(process.env);
   if (!SOURCES.includes(SOURCE)) throw new Error(`unknown source ${SOURCE} (sources: ${SOURCES.join(', ')})`);
   const db = databaseFromEnv(process.env);
   const store = createCallsStore(db);

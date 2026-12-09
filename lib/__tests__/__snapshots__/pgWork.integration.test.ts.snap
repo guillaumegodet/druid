@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Work tables contract: Grist = PostgreSQL > the same services leave the same tasks, arbitrations, records, peer lists and reports > work tables after the scenario 1`] = `
+exports[`Work tables scenario > the services leave the expected tasks, arbitrations, records, peer lists and reports > work tables after the scenario 1`] = `
 {
   "conflicts": [
     [
@@ -683,7 +683,7 @@ exports[`Work tables contract: Grist = PostgreSQL > the same services leave the 
 }
 `;
 
-exports[`Work tables contract: Grist = PostgreSQL > the same services leave the same tasks, arbitrations, records, peer lists and reports 1`] = `
+exports[`Work tables scenario > the services leave the expected tasks, arbitrations, records, peer lists and reports 1`] = `
 [
   {
     "result": [],

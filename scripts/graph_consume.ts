@@ -14,7 +14,7 @@
  *   node scripts/.build/graph_consume.cjs
  */
 import { connect } from 'amqplib';
-import { closeDatabases, databaseFromEnv, storageKindFromEnv } from '../lib/directory/jobStorage';
+import { checkStorageEnv, closeDatabases, databaseFromEnv } from '../lib/directory/jobStorage';
 import { handleInboundDelivery, inboundModeFromEnv, replayPlannedMessages } from '../lib/graph/inboundPg';
 
 /** Pause before a failed message is handed back to the queue: a database restart must not spin the loop. */
@@ -23,7 +23,7 @@ const RETRY_DELAY_MS = 5000;
 async function main() {
   const mode = inboundModeFromEnv(process.env);
   if (mode === 'off') { console.log('[graph_consume] DRUID_GRAPH_INBOUND=off: nothing to do'); return; }
-  if (storageKindFromEnv(process.env) !== 'postgres') throw new Error('DRUID_STORAGE is not postgres: the inbound actions need the PostgreSQL directory');
+  checkStorageEnv(process.env);
   const url = process.env.DRUID_AMQP_URL || '';
   if (!url) throw new Error('DRUID_AMQP_URL is not set');
   const queue = process.env.DRUID_GRAPH_INBOUND_QUEUE || 'druid-person-actions';

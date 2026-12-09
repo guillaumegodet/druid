@@ -15,7 +15,7 @@
  */
 import { mkdirSync, writeFileSync } from 'fs';
 import { join } from 'path';
-import { closeDatabases, databaseFromEnv, storageKindFromEnv } from '../lib/directory/jobStorage';
+import { checkStorageEnv, closeDatabases, databaseFromEnv } from '../lib/directory/jobStorage';
 import { createCallsStore } from '../lib/calls/pg';
 import { BUILT_IN_PROGRAMMES, type CallStatus } from '../lib/calls/programmes';
 import { hasMatchingText, subsetsOf, topicsFileName, topicsFileOf } from '../lib/calls/trmExport';
@@ -29,7 +29,7 @@ const STATUSES = (option('status') ?? 'open,forthcoming').split(',').map((s) => 
 const LIST = args.includes('--list');
 
 async function main() {
-  if (storageKindFromEnv(process.env) !== 'postgres') throw new Error('DRUID_STORAGE is not postgres: the calls for proposals need the PostgreSQL storage');
+  checkStorageEnv(process.env);
   const programme = BUILT_IN_PROGRAMMES.find((p) => p.programmeId === PROGRAMME);
   if (!programme) throw new Error(`--programme=<id> is required, one of: ${BUILT_IN_PROGRAMMES.map((p) => p.programmeId).join(', ')}`);
   if (!OUT && !LIST) throw new Error('--out=<directory> is required (or --list)');

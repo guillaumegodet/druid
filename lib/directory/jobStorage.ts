@@ -1,24 +1,21 @@
-// Storage of the Node jobs and scripts (druid-internal docs/plan-migration-postgresql.md, lot 3): the same Grist
-// client, repository and domain commands as the API, configured from the environment. The JavaScript jobs take it
-// from the server bundle (scripts/lib/storage.cjs → server-api.cjs), the TypeScript scripts import it directly
-// (bundled by esbuild). One door to the directory, so that one implementation can be swapped for another (lot 6).
+// Storage of the Node jobs and scripts (druid-internal docs/plan-migration-postgresql.md, lot 3): the same repository and
+// domain commands as the API, on the PostgreSQL database of the instance (DRUID_DATABASE_URL, role druid_app). The
+// JavaScript jobs take it from the server bundle (scripts/lib/storage.cjs → server-api.cjs), the TypeScript scripts
+// import it directly (bundled by esbuild). The Grist storage was removed in lot 2 of docs/plan-retrait-grist.md.
 import { createDb, type Db } from '../db/client';
-import { createGristDirectoryCommands, CommandContext, DirectoryCommands } from './commands';
-import { createGristDirectoryRepository, createGristReader, DirectoryRepository, GristClient } from './repository';
+import type { CommandContext, DirectoryCommands, DirectoryRepository, TableClient } from './ports';
 import { createPgDirectoryRepository } from './pg/repository';
 import { createPgDirectoryCommands } from './pg/commands';
 import { createPgTableClient } from './pg/tableClient';
 
 /**
- * Storage of the directory (lot 6 f): `DRUID_STORAGE=postgres` (default, with DRUID_DATABASE_URL, role druid_app) or
- * `grist` (no instance left since 2026-10-19; mode removed in lot 2 of druid-internal docs/plan-retrait-grist.md).
+ * Checks the storage settings of the environment: DRUID_DATABASE_URL is required. DRUID_STORAGE, from the time a Grist
+ * storage existed, may still say `postgres`; any other value is refused rather than ignored.
  */
-export type StorageKind = 'grist' | 'postgres';
-export const storageKindFromEnv = (env: Record<string, string | undefined>): StorageKind => {
+export const checkStorageEnv = (env: Record<string, string | undefined>): void => {
   const kind = String(env.DRUID_STORAGE || 'postgres').trim().toLowerCase();
-  if (kind !== 'grist' && kind !== 'postgres') throw new Error(`DRUID_STORAGE must be grist or postgres, not « ${kind} »`);
-  if (kind === 'postgres' && !env.DRUID_DATABASE_URL) throw new Error('DRUID_STORAGE=postgres needs DRUID_DATABASE_URL');
-  return kind;
+  if (kind !== 'postgres') throw new Error(`DRUID_STORAGE=${kind}: the directory is stored in PostgreSQL only (Grist storage removed)`);
+  if (!env.DRUID_DATABASE_URL) throw new Error('The directory storage needs DRUID_DATABASE_URL');
 };
 /** One pool per process and database. */
 const pools = new Map<string, Db>();
@@ -38,39 +35,26 @@ export const closeDatabases = async () => {
 };
 
 /**
- * Tables of the directory for the jobs: the Grist client of the document, or with DRUID_STORAGE=postgres the
- * migrated tables seen as that document (lib/directory/pg/tableClient.ts), writes audited under the job's name.
+ * Tables of the directory for the jobs: the migrated tables seen as the former Grist document
+ * (lib/directory/pg/tableClient.ts), writes audited under the job's name.
  */
-export const tablesFromEnv = (env: Record<string, string | undefined>, userAgent = 'Druid-CRISalid-jobs/1.0'): GristClient =>
-  (storageKindFromEnv(env) === 'postgres' ? createPgTableClient({ db: databaseFromEnv(env), actor: `job:${userAgent}` }) : gristClientFromEnv(env, userAgent));
-
-/**
- * Grist client configured from the environment (VITE_GRIST_DOC_ID, GRIST_API_KEY, GRIST_API_BASE).
- * Throws when the document or the key is missing.
- */
-export const gristClientFromEnv = (env: Record<string, string | undefined>, userAgent = 'Druid-CRISalid-jobs/1.0'): GristClient => {
-  const docId = env.VITE_GRIST_DOC_ID;
-  const apiKey = env.GRIST_API_KEY || env.VITE_GRIST_API_KEY;
-  if (!docId || !apiKey) throw new Error('VITE_GRIST_DOC_ID / GRIST_API_KEY not configured');
-  return createGristReader({ apiBase: env.GRIST_API_BASE || 'https://grist.numerique.gouv.fr/api', docId, apiKey, userAgent });
+export const tablesFromEnv = (env: Record<string, string | undefined>, userAgent = 'Druid-CRISalid-jobs/1.0'): TableClient => {
+  checkStorageEnv(env);
+  return createPgTableClient({ db: databaseFromEnv(env), actor: `job:${userAgent}` });
 };
 
 export interface JobStorage {
-  /** Tables of the directory (Grist, or the PostgreSQL table view). */
-  grist: GristClient;
+  /** Tables of the directory (the PostgreSQL table view). */
+  grist: TableClient;
   repository: DirectoryRepository;
   commands: DirectoryCommands;
 }
 
 export const jobStorageFromEnv = (env: Record<string, string | undefined>, userAgent?: string): JobStorage => {
-  if (storageKindFromEnv(env) === 'postgres') {
-    const db = databaseFromEnv(env);
-    const repository = createPgDirectoryRepository({ db });
-    return { grist: tablesFromEnv(env, userAgent), repository, commands: createPgDirectoryCommands({ db, repository }) };
-  }
-  const grist = gristClientFromEnv(env, userAgent);
-  const repository = createGristDirectoryRepository({ grist });
-  return { grist, repository, commands: createGristDirectoryCommands({ grist, repository }) };
+  checkStorageEnv(env);
+  const db = databaseFromEnv(env);
+  const repository = createPgDirectoryRepository({ db });
+  return { grist: tablesFromEnv(env, userAgent), repository, commands: createPgDirectoryCommands({ db, repository }) };
 };
 
 /**

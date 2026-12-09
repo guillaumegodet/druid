@@ -1,21 +1,15 @@
-// Grist → Druid domain mapping of the directory (people, structures, institutions).
+// Grist cell encoding of the directory, still the shape of the PostgreSQL table view (lib/directory/pg/tableClient.ts):
+// record and institution types, Grist dates, multilingual labels, structures rows → Druid structures.
 //
 // Pure module, runnable in the browser, in Node (server.cjs, through the server-api.cjs bundle) and in the
-// Cloudflare Functions: no network, no DOM, no Lingui macro. It used to live inside lib/gristService.ts,
-// where the browser read the raw Grist rows through the /api/grist proxy; it moved here verbatim when the
-// directory became readable through the domain API (/api/v1, druid-internal docs/plan-migration-postgresql.md,
-// lot 1). gristService.ts imports the helpers it still needs for its writes from this module.
-import { Researcher, Structure, Membership, MembershipType, MEMBERSHIP_TYPES } from '../../types';
+// Cloudflare Functions: no network, no DOM, no Lingui macro. The readers of the Grist Annuaire, Etablissements,
+// Fusions_log rows went with the Grist storage (druid-internal docs/plan-retrait-grist.md, lot 2).
+import { Structure, Membership } from '../../types';
 import { getPoleFromLab } from '../mappings';
 import { StructureListSchema } from '../schemas';
-import { parseValidation } from '../validation';
 import { normalizeFuzzyDate } from '../dates';
 import { withDerivedParents } from '../structureHierarchy';
-import { FTE_COLUMNS, parseFteCell } from '../fte';
-import { HR_ID_COLUMN, normalizeHrId } from '../hrId';
-import { joinHalIdNums, secondaryHalIdNums } from '../halIds';
 import { getTutelleName } from '../uaiMapping';
-import { DirectoryRow, EmployerIndex, RattachementRole, mapDirectoryRows } from './people';
 
 /** A row as returned by the Grist REST API (`GET /tables/<table>/records`). */
 export interface GristRecord {
@@ -26,7 +20,7 @@ export interface GristRecord {
 export const RATTACHEMENT_COL = 'rattachement';
 
 // Business rules of the people (storage-independent since lot 6): re-exported for the existing importers.
-export { RATTACHEMENT_CHOICES, groupQualifiedRows } from './people';
+export { groupQualifiedRows } from './people';
 export type { RattachementRole } from './people';
 
 export const DUPLICATE_DECISION_COL = 'doublon_decision';
@@ -70,12 +64,6 @@ export const AFFILIATION_END_COL = 'affiliation_end_date';
 
 /** Birth date: reduced-precision date (lib/dates.ts) — only the year, or the month, may be known. */
 export const BIRTH_DATE_COL = 'DATE_DE_NAISSANCE_JJ_MM_AAAA';
-
-/** Membership type (Grist Choice: stat_mmb / assoc_mmb / second_mmb / visit_mmb, created on 2026-09-14). */
-export const MEMBERSHIP_TYPE_COL = 'membership_type';
-
-const toMembershipType = (v: any): MembershipType | undefined =>
-  (MEMBERSHIP_TYPES as string[]).includes(String(v || '').trim()) ? (String(v).trim() as MembershipType) : undefined;
 
 /** Reads a fuzzy-date cell (epoch seconds, canonical text, or legacy DD-MM-YYYY text) → canonical
  * fuzzy date, `''` when empty or unreadable. */
@@ -198,77 +186,6 @@ const parseMembershipList = (raw: any): Membership[] => {
   });
 };
 
-/** Annuaire record → directory row (lib/directory/people.ts): Grist cells decoded, column ids resolved here. Pure. */
-function gristDirectoryRow(record: GristRecord): DirectoryRow {
-  const fields = record.fields || {};
-  return {
-    rowId: record.id,
-    uid: fields['uid_dyna'] || '',
-    lastName: fields['Nom'] || '',
-    firstName: fields['Prenom'] || '',
-    civility: fields['Civilite'] || fields['Civilité'] || '',
-    email: fields['Email'] || '',
-    nationality: fields['Nationalite'] || '',
-    photoUrl: fields['photo_url'] || '',
-    annuaireUrl: fields['annuaire_url'] || '',
-    birthDate: fromGristFuzzyDate(fields['DATE_DE_NAISSANCE_JJ_MM_AAAA']),
-    corpsGrade: fields['Corps_grade'] ?? null,
-    employmentType: fields['TYPE_EMPLOI'] ?? null,
-    employmentTypeLabel: fields['LIB_TYPE_EMPLOI'] ?? null,
-    // Grist Reference column: an empty cell is 0 (not null).
-    employer: fields['Employeur'] ?? null,
-    employmentStart: fromGristFuzzyDate(fields['employment_start_date']),
-    employmentEnd: fromGristFuzzyDate(fields['employment_end_date']),
-    hrId: normalizeHrId(fields[HR_ID_COLUMN]),
-    fte: parseFteCell(fields[FTE_COLUMNS.fte]),
-    researchFte: parseFteCell(fields[FTE_COLUMNS.researchFte]),
-    validation: parseValidation(fields, fromGristDate),
-    validatedStatus: fields['validated_status'],
-    lab: fields['LABO'] || '',
-    team: fields['team'] || '',
-    membershipStart: fromGristFuzzyDate(fields[AFFILIATION_START_COL]),
-    membershipEnd: fromGristFuzzyDate(fields[AFFILIATION_END_COL]),
-    membershipType: toMembershipType(fields[MEMBERSHIP_TYPE_COL]),
-    role: (String(fields[RATTACHEMENT_COL] || '').trim().toUpperCase() as RattachementRole) || '',
-    // `groupes` column (names separated by « | ») — missing until scripts/add_groups_column.cjs has been applied.
-    groups: String(fields['groupes'] || '').split('|').map((g: string) => g.trim()).filter(Boolean),
-    identifiers: {
-      orcid: fields['ORCID'] || '',
-      idref: fields['IdRef'] || '',
-      halId: fields['IdHAL'] || '',
-      halIdNum: fields['IdHAL_i'] ? String(fields['IdHAL_i']) : '',   // filled by scripts/sync_hal.cjs (verify) or the Grist review
-      halIdNumSecondary: joinHalIdNums(secondaryHalIdNums(fields['IdHAL_i'], fields['IdHAL_i_secondaires'])),   // other HAL persons (lib/halIds.ts)
-      scopusId: fields['ID_SCOPUS'] ? String(fields['ID_SCOPUS']) : '',   // Numeric column in Grist → string (Zod schema)
-      openalexId: fields['openalex_author_id'] || '',
-      openalexIds: fields['OpenAlex_ids'] || '',   // reviewed list (scripts/sync_openalex.cjs + Grist review)
-    },
-    socials: {
-      bluesky: fields['Bluesky'] || '', mastodon: fields['Mastodon'] || '', youtube: fields['YouTube'] || '',
-      podcast: fields['Podcast_flux'] || '', blog: fields['Blog'] || '', linkedin: fields['LinkedIn'] || '',
-    },
-    profiles: {
-      cvInstitutionnel: fields['CV_institutionnel'] || '', cvSiteLabo: fields['CV_site_labo'] || '', cvPdf: fields['CV_pdf_docx_'] || '',
-      cvHal: fields['CV_HAL'] || '', academia: fields['Academia'] || '', researchgate: fields['Researchgate'] || '',
-      googleScholar: fields['Profil_GS'] || '', website: fields['Site_web'] || '',
-    },
-    hdr: fields['HDR'],
-    hdrYear: fields['ANNEE_HDR'],
-  };
-}
-
-/** Etablissements records → employer index (name, UAI) by Grist row id. Pure. */
-const gristEmployerIndex = (institutions: GristRecord[]): EmployerIndex =>
-  new Map((institutions || []).map((r: any) => [r.id, { name: r.fields['Employeur'] || `Etab ${r.id}`, uai: r.fields['UAI'] || '' }]));
-
-/**
- * Annuaire rows → Druid researchers (business rules of lib/directory/people.ts). `institutions` = raw
- * `Etablissements` records (employer label and UAI), `ldapCache` = content of ldap_status_cache.json keyed by uid
- * (`{}` on an instance without LDAP). Pure.
- */
-export function mapAnnuaireRecords(records: GristRecord[], institutions: GristRecord[], ldapCache: Record<string, any>): Researcher[] {
-  return mapDirectoryRows((records || []).map(gristDirectoryRow), gristEmployerIndex(institutions), ldapCache);
-}
-
 /**
  * Structures rows (V2 table, mirror of the directory bridge structures.csv) → Druid structures, parents
  * derived from the inclusions (moved verbatim from `GristService.fetchStructures`). Pure.
@@ -349,29 +266,6 @@ export function mapStructureRecords(records: GristRecord[]): Structure[] {
   return structures;
 }
 
-/** Etablissements rows → employing institutions, sorted by name, first row per name kept. Pure. */
-export function mapInstitutionRecords(records: GristRecord[]): Institution[] {
-  const all = (records || [])
-    .map((r: any): Institution => ({
-      id: r.id,
-      name: r.fields['Employeur'] || '',
-      uai: r.fields['UAI'] || '',
-      ror: String(r.fields['ROR'] || ''),
-      idref: String(r.fields['idref'] || ''),
-      label: String(r.fields['Libelle'] || r.fields['Employeur'] || ''),
-    }))
-    .filter((e: Institution) => e.name)
-    .sort((a: Institution, b: Institution) => a.name.localeCompare(b.name, 'fr') || a.id - b.id);
-  // Defensive deduplication by label (the table once held a duplicated import —
-  // cleaned up on 2026-07-07): the first row per name is kept.
-  const seen = new Set<string>();
-  return all.filter((e: Institution) => {
-    if (seen.has(e.name)) return false;
-    seen.add(e.name);
-    return true;
-  });
-}
-
 /** Row of the merge log (`Fusions_log` table). */
 export interface MergeLogEntry {
   id: number;
@@ -389,36 +283,10 @@ export interface MergeLogEntry {
   deleted?: boolean;
 }
 
-/** Fusions_log rows → merge log, most recent first, `limit` entries (moved from GristService.listMerges). Pure. */
-export function mapMergeLogRecords(records: GristRecord[], limit: number): MergeLogEntry[] {
-  return records
-    .map((r: any) => ({
-      id: r.id, uid_dyna: r.fields.uid_dyna || '', Nom: r.fields.Nom || '',
-      kept_rowid: r.fields.kept_rowid, dropped_rowid: r.fields.dropped_rowid,
-      auteur: r.fields.auteur || '', date: r.fields.date || '', note: r.fields.note || '',
-      restaure: !!r.fields.restaure, restored_rowid: r.fields.restored_rowid ?? null,
-    }))
-    .sort((a: MergeLogEntry, b: MergeLogEntry) => b.date.localeCompare(a.date))
-    .slice(0, limit);
-}
-
 /** ABES export fingerprint of a record already sent (druid-internal docs/plan-export-abes-idref.md). */
 export interface AbesExportMark {
   /** uid_dyna, or `g<rowId>` for a row without uid. */
   key: string;
   hash: string;
   date: string;
-}
-
-/** Annuaire rows → fingerprints of the rows already sent to ABES (`ABES_export_hash` / `ABES_export_date`,
- * absent columns ⇒ none) — moved from GristService.fetchAbesSent. Pure. */
-export function mapAbesExportMarks(records: GristRecord[]): AbesExportMark[] {
-  const out: AbesExportMark[] = [];
-  for (const r of records || []) {
-    const f = r.fields || {};
-    const hash = String(f['ABES_export_hash'] || '');
-    if (!hash) continue;
-    out.push({ key: f['uid_dyna'] || `g${r.id}`, hash, date: String(f['ABES_export_date'] || '') });
-  }
-  return out;
 }

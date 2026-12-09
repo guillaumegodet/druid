@@ -19,8 +19,9 @@ export interface InstanceInfo {
   gristPublicBaseUrl: string | null;
   /** Grist web interface hosting the doc (link « open in Grist »). */
   gristUiUrl: string;
-  /** Storage of the directory (server.cjs, DRUID_STORAGE): absent on Cloudflare (Grist). */
-  storage?: 'grist' | 'postgres';
+  /** Storage of the directory: PostgreSQL only since the Grist storage was removed (druid-internal
+   * docs/plan-retrait-grist.md, lot 2). */
+  storage?: 'postgres';
 }
 
 const DEFAULT_GRIST_UI_URL = 'https://grist.numerique.gouv.fr';

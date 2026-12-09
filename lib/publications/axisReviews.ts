@@ -37,8 +37,8 @@ export const normalizeDoi = (doi: string | null | undefined): string =>
   String(doi ?? '').trim().toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, '').replace(/^doi:/, '');
 
 /**
- * Key of a publication across ETL runs: its DOI when it has one, else its normalised title (the rule of the Grist
- * corrections, axesCorrections.findAxisCorrection). Empty when the publication has neither.
+ * Key of a publication across ETL runs: its DOI when it has one, else its normalised title (the rule of the former Grist
+ * axis corrections). Empty when the publication has neither.
  */
 export const workKeyOf = (p: { doi?: string | null; title?: string | null }): string => {
   const doi = normalizeDoi(p.doi);

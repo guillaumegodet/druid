@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`LdapCommands and AlignCommands contract: Grist = PostgreSQL > the same commands compute the same diffs and leave the same directory and reviews > directory and reviews after the scenario 1`] = `
+exports[`LdapCommands and AlignCommands scenario > the commands compute the expected diffs and leave the expected directory and reviews > directory and reviews after the scenario 1`] = `
 {
   "people": [
     {
@@ -892,7 +892,7 @@ exports[`LdapCommands and AlignCommands contract: Grist = PostgreSQL > the same 
 }
 `;
 
-exports[`LdapCommands and AlignCommands contract: Grist = PostgreSQL > the same commands compute the same diffs and leave the same directory and reviews 1`] = `
+exports[`LdapCommands and AlignCommands scenario > the commands compute the expected diffs and leave the expected directory and reviews 1`] = `
 [
   {
     "result": [

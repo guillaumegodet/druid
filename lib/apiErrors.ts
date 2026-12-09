@@ -132,7 +132,6 @@ export const API_ERRORS = [
   msg`VITE_GRIST_DOC_ID not configured`,
   msg`GRIST_API_KEY not configured`,
   msg`HYPERDRIVE binding not configured on Cloudflare`,
-  msg`Grist storage is no longer served on Cloudflare: storage postgres required`,
   // directory domain API (/api/v1, lib/directory/api.ts)
   msg`Unknown API route`,
   msg`Directory storage unavailable`,
@@ -293,7 +292,6 @@ export const API_ERRORS = [
   msg`Dashboard build already running`,
   msg`Unknown job type`,
   msg`Method not allowed`,
-  msg`Structure alignment needs the PostgreSQL storage`,
   msg`Unknown identifier type`,
   msg`Invalid identifier`,
   msg`Candidate not found`,

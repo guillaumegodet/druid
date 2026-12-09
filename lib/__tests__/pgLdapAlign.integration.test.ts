@@ -1,16 +1,15 @@
-// Contract of the LDAP review and alignment commands (druid-internal docs/plan-migration-postgresql.md, lot 6 d): the
-// same commands, run on the Grist implementation (in-memory Grist) and on the PostgreSQL one (the same fixture
-// imported), with the same LDAP and alignment caches, compute the same diffs, write the same cells and the same reviews,
-// and refuse the same things. Needs DATABASE_URL (druid_owner: the import empties tables); run by the « database » CI
-// job and `npm run test:db`. Rolled back: nothing is left in the database.
+// Scenario of the LDAP review and alignment commands (druid-internal docs/plan-migration-postgresql.md, lot 6 d): the
+// commands run on the imported fixture, with fixed LDAP and alignment caches; each step's result (diffs, writes,
+// refusals) and the directory and reviews read back after it are snapshotted. The scenario was a contract with the
+// Grist implementation until lot 2 of docs/plan-retrait-grist.md: the snapshots hold the results both gave. Needs
+// DATABASE_URL (druid_owner: the import empties tables); run by the « database » CI job and `npm run test:db`. Rolled
+// back: nothing is left in the database.
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { sql } from 'kysely';
 import { createDb } from '../db/client';
-import type { CommandContext } from '../directory/commands';
-import { createGristDirectoryCommands } from '../directory/commands';
-import { createGristDirectoryRepository, type DirectoryRepository, type DirectoryScope } from '../directory/repository';
-import { createGristLdapCommands, type LdapCommands, type LdapSource } from '../directory/ldapCommands';
-import { createGristAlignCommands, type AlignCacheSource, type AlignCommands } from '../directory/alignCommands';
+import type {
+  AlignCacheSource, AlignCommands, CommandContext, DirectoryRepository, DirectoryScope, LdapCommands, LdapSource,
+} from '../directory/ports';
 import { tokenAlignTexts } from '../directory/alignTexts';
 import { UNIFIED_ALIGN_SOURCES, unifiedAmbigKey, unifiedCandidateId, unifiedFillKey, type UnifiedAlignDiff, type UnifiedAlignSource } from '../directory/alignments';
 import { createPgDirectoryRepository } from '../directory/pg/repository';
@@ -22,7 +21,6 @@ import { transformWork } from '../migration/gristToPgWork';
 import { loadDirectory, loadWork } from '../migration/loadPg';
 import { gristDirectoryFixture, row } from './fixtures/gristDirectory';
 import { gristWorkFixture } from './fixtures/gristWork';
-import { memoryGrist } from './fixtures/memoryGrist';
 import { digest } from './fixtures/digest';
 import { observeLdapFields } from '../directory/pg/ldapObserve';
 
@@ -32,20 +30,9 @@ afterAll(async () => { await db?.destroy(); });
 vi.setConfig({ testTimeout: 60000 });
 class Rollback extends Error {}
 
-/** Paths where two JSON values differ, to read a failed contract. */
-const differences = (a: unknown, b: unknown, path = ''): string[] => {
-  if (JSON.stringify(a) === JSON.stringify(b)) return [];
-  if (a && b && typeof a === 'object' && typeof b === 'object') {
-    const keys = [...new Set([...Object.keys(a as object), ...Object.keys(b as object)])];
-    return keys.flatMap((k) => differences((a as any)[k], (b as any)[k], `${path}${Array.isArray(a) ? `[${k}]` : `.${k}`}`));
-  }
-  return [`${path}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`];
-};
-
 /**
- * Fields merged by source (PostgreSQL, druid-internal `docs/plan-maj-chercheurs.md`): once the LDAP values are observed
- * (ldapObserve.ts), both stores show the same values, but Grist locks them as LDAP fields while PostgreSQL shows their
- * provenance and lets them be corrected — documented difference, left out of the comparison.
+ * Fields merged by source (druid-internal `docs/plan-maj-chercheurs.md`): their provenance and LDAP marks are left out of
+ * the state read back, as when the scenario was compared with Grist (which locked them as LDAP fields).
  */
 const withoutMergedMarks = (x: unknown) => JSON.parse(JSON.stringify(x ?? null), (_k, v) => {
   if (!v || typeof v !== 'object' || Array.isArray(v)) return v;
@@ -59,22 +46,9 @@ const mergeBySource = async (trx: any, ldapCache: Record<string, any>) => {
   await observeLdapFields(trx, ldapCache);
 };
 
-/** LDAP review on PostgreSQL: the merged fields are never proposed (their LDAP values are a source of the merge). */
-const MERGED_COLUMNS = ['Corps_grade', 'DATE_DE_NAISSANCE_JJ_MM_AAAA', 'Civilite', 'TYPE_EMPLOI', 'employment_end_date'];
-const withoutMergedProposals = (x: unknown) => JSON.parse(JSON.stringify(x ?? null), (k, v) => {
-  if (k === 'aMettreAJour' && Array.isArray(v)) {
-    return v.map((e: any) => ({ ...e, changes: (e.changes || []).filter((c: any) => !MERGED_COLUMNS.includes(c.field)) }))
-      .filter((e: any) => e.changes.length > 0);
-  }
-  return v;
-});
-
 const ALL: DirectoryScope = { all: true, labAnchors: [] };
 const ctxOf = (scope: DirectoryScope = ALL): CommandContext => ({ scope, actor: 'contract', audit: () => {} });
 const TODAY = () => '2026-10-09';
-const REVIEW_TABLES: Record<UnifiedAlignSource, string> = {
-  idref: 'Alignement_IdRef', orcid: 'Alignement_ORCID', hal: 'Alignement_HAL', openalex: 'Alignement_OpenAlex', scopus: 'Alignement_Scopus',
-};
 
 // Fictitious people of this test, single-row (the multi-row group of the fixture is one person in PostgreSQL —
 // documented, compared by the duplicates contract).
@@ -212,31 +186,19 @@ const STEPS: [string, Step][] = [
   }],
 ];
 
-describe.skipIf(!url)('LdapCommands and AlignCommands contract: Grist = PostgreSQL', () => {
-  it('the same commands compute the same diffs and leave the same directory and reviews', async () => {
+describe.skipIf(!url)('LdapCommands and AlignCommands scenario', () => {
+  it('the commands compute the expected diffs and leave the expected directory and reviews', async () => {
     const dir = gristDirectoryFixture();
     dir.Annuaire!.push(...PEOPLE);
-    // The structures the import leaves out (a duplicated local_id, no local_id) are left out of both stores here.
+    // The structures the import leaves out (a duplicated local_id, no local_id) are left out here.
     dir.Structures = dir.Structures!.filter((x) => ![13, 14].includes(x.id));
     const work = gristWorkFixture();
     work.Alignement_Scopus = [];
-    const gristClient = memoryGrist({
-      Annuaire: dir.Annuaire!, Etablissements: dir.Etablissements!, Structures: dir.Structures!, Fusions_log: work.Fusions_log!,
-      ...Object.fromEntries(UNIFIED_ALIGN_SOURCES.map((src) => [REVIEW_TABLES[src], (work as any)[REVIEW_TABLES[src]] || []])),
-    });
     const ldap: LdapSource = {
       status: async () => ({ data: LDAP_STATUS, version: '1' }), candidates: async () => LDAP_CANDIDATES as any, structures: async () => LDAP_STRUCTURES,
     };
     const caches: AlignCacheSource = { read: async (name) => ALIGN_CACHES[name] ?? null };
     const loadLdapCache = async () => ({ data: LDAP_STATUS, version: '1' });
-    const gristRepo = createGristDirectoryRepository({ grist: gristClient, loadLdapCache });
-    const { annuaireColumns } = createGristDirectoryCommands({ grist: gristClient, repository: gristRepo, today: TODAY });
-    const grist: Store = {
-      repo: gristRepo,
-      ldap: createGristLdapCommands({ grist: gristClient, repository: gristRepo, ldap, annuaireColumns, today: TODAY }),
-      align: createGristAlignCommands({ grist: gristClient, repository: gristRepo, caches, texts: tokenAlignTexts, hasQualinka: false, annuaireColumns, today: TODAY }),
-      reviews: (src) => gristClient.records(REVIEW_TABLES[src]),
-    };
     // The 101 / 102 group of the fixture has personal fields that diverge on purpose (one person in PostgreSQL).
     const read = async (s: Store) => ({
       people: withoutMergedMarks((await s.repo.people(ALL)).items.filter((p) => p.uid !== 'dupont-a').map((p) => ({ ...p, lastSync: '' }))),
@@ -246,8 +208,8 @@ describe.skipIf(!url)('LdapCommands and AlignCommands contract: Grist = PostgreS
     /**
      * Reviews: the person, the candidate, the decision — once per key (the import keeps one review of a duplicated
      * key, and none of a person absent from the directory). A review names a record without uid as `g<record id>`;
-     * once the record gets a uid, the PostgreSQL review follows the person (it is linked to it) while the Grist row
-     * keeps the old name: named here by the record's current uid on both stores (documented difference).
+     * once the record gets a uid, the review follows the person (it is linked to it): named here by the record's
+     * current uid.
      */
     const reviews = async (s: Store) => {
       const uidOf = new Map((await s.repo.people(ALL)).items.map((p) => [`g${p.gristRowId}`, p.uid || `g${p.gristRowId}`]));
@@ -260,19 +222,8 @@ describe.skipIf(!url)('LdapCommands and AlignCommands contract: Grist = PostgreS
     const outsideGroup = (x: unknown) => JSON.parse(JSON.stringify(x ?? null), (_k, v) => (Array.isArray(v)
       ? v.filter((e) => !(e && typeof e === 'object' && (e.uid === 'dupont-a' || e.id === 'G-102' || e.gristRowId === 102)))
       : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([k]) => k !== 'dupont-a' && !k.startsWith('dupont-a::'))) : v));
-    // uidTaken: keyed by uid::LABO in Grist, by uid alone in PostgreSQL, where a uid belongs to one person
-    // (computeLdapCandidatesDiffFrom, `person` guard): the Grist keys are compared in the PostgreSQL form.
-    const uidTakenByPerson = (x: unknown) => JSON.parse(JSON.stringify(x ?? null), (k, v) => {
-      if (k !== 'uidTaken' || !v || typeof v !== 'object') return v;
-      const byUid: Record<string, unknown> = {};
-      for (const [key, taken] of Object.entries(v)) {
-        const uid = key.split('::')[0].toLowerCase();
-        if (!(uid in byUid)) byUid[uid] = taken;
-      }
-      return byUid;
-    });
     const directory = transformDirectory(dir);
-    const results: { step: string; grist: unknown; pg: unknown; state: unknown; differences: string[] }[] = [];
+    const results: { step: string; result: unknown; state: unknown }[] = [];
     await expect(db!.transaction().execute(async (trx) => {
       await sql`SELECT pg_advisory_xact_lock(726104)`.execute(trx);
       await loadDirectory(trx, directory.rows, directory.report);
@@ -287,17 +238,14 @@ describe.skipIf(!url)('LdapCommands and AlignCommands contract: Grist = PostgreS
         reviews: (src) => readReviewRecords(trx, src),
       };
       for (const [name, step] of STEPS) {
-        const run = (s: Store) => step(s).catch((e) => `${e.status ?? ''} ${e.message}`);
-        const [g, p] = [outsideGroup(uidTakenByPerson(withoutMergedProposals(await run(grist)))), outsideGroup(await run(pg))];
-        const [gristState, pgState] = [await read(grist), await read(pg)];
-        results.push({ step: name, grist: g, pg: p, state: pgState, differences: differences(gristState, pgState) });
+        const result = outsideGroup(await step(pg).catch((e) => `${e.status ?? ''} ${e.message}`));
+        results.push({ step: name, result, state: await read(pg) });
       }
       throw new Rollback();
     })).rejects.toBeInstanceOf(Rollback);
 
-    if (process.env.CONTRACT_DEBUG) for (const r of results) console.log(JSON.stringify({ step: r.step, result: differences(r.grist, r.pg), differences: r.differences }));
-    for (const r of results) expect({ step: r.step, result: r.pg, differences: r.differences }).toEqual({ step: r.step, result: r.grist, differences: [] });
-    expect(results.map((r) => ({ step: r.step, result: r.pg, state: digest(r.state) }))).toMatchSnapshot();
+    if (process.env.SCENARIO_DEBUG) for (const r of results) console.log(JSON.stringify(r));
+    expect(results.map((r) => ({ step: r.step, result: r.result, state: digest(r.state) }))).toMatchSnapshot();
     expect(results.at(-1)!.state).toMatchSnapshot('directory and reviews after the scenario');
   });
 });

@@ -1,9 +1,8 @@
 // News items of the newsletter in PostgreSQL (lot 14 a of druid-internal docs/plan-migration-postgresql.md, D10 revised
-// on 2026-10-12): table `newsletter_item`, written under the actor of the request (audit log). The Grist axis corrections
-// (Centrale) are no longer read on PostgreSQL (druid-internal docs/plan-retrait-grist.md, D2): the axis reviews are rows.
+// on 2026-10-12): table `newsletter_item`, written under the actor of the request (audit log); and the axis reviews
+// (table `axis_review`), which replaced the Grist axis corrections of Centrale (druid-internal docs/plan-retrait-grist.md, D2).
 import { sql, type Kysely, type Selectable, type Transaction } from 'kysely';
 import { withActor, type DB } from '../db/core';
-import { ApiError } from '../directory/errors';
 import type { NewsletterItem as NewsletterItemRow } from '../db/schema.gen';
 import { mapNewsletterRecords, type NewsletterNewItem } from './newsletter';
 import type { PublicationsStore } from './store';
@@ -41,18 +40,14 @@ const recordOf = (r: Selectable<NewsletterItemRow>) => ({
 
 interface PgPublicationsStoreOptions {
   db: Queryable;
-  /** Grist store of the instance: axis corrections. Absent (every runtime since lot 1 of docs/plan-retrait-grist.md): no
-   * structure has Grist axis corrections. Removed with the Grist storage (lot 2). */
-  grist?: PublicationsStore;
 }
 
-export const createPgPublicationsStore = ({ db, grist }: PgPublicationsStoreOptions): PublicationsStore => ({
+export const createPgPublicationsStore = ({ db }: PgPublicationsStoreOptions): PublicationsStore => ({
   async newsletter(slug) {
     // By id: same order as the Grist rows for items published the same day (the import keeps the Grist row order).
     const rows = await db.selectFrom('newsletter_item').selectAll().where('slug', '=', slug).orderBy('id').execute();
     return mapNewsletterRecords(rows.map(recordOf) as Parameters<typeof mapNewsletterRecords>[0]);
   },
-  axisCorrections: (slug) => (grist ? grist.axisCorrections(slug) : Promise.resolve(null)),
   async newsletterSlugOf(id) {
     const row = await db.selectFrom('newsletter_item').select('slug').where('id', '=', String(id)).executeTakeFirst();
     return row ? row.slug : null;
@@ -73,13 +68,8 @@ export const createPgPublicationsStore = ({ db, grist }: PgPublicationsStoreOpti
       .returning('id').executeTakeFirst());
     return row ? Number(row.id) : null;
   },
-  updateAxisCorrection: (slug, rowId, axe) => {
-    if (!grist) throw new ApiError(404, `No axis corrections for structure: ${slug}`);
-    return grist.updateAxisCorrection(slug, rowId, axe);
-  },
   // Axis reviews (druid-internal docs/plan-axes-embeddings.md, lot 2): table axis_review, one row per publication and
   // structure, written under the actor of the request.
-  axisReviewsSupported: true,
   async axisReviews(slug) {
     const rows = await db.selectFrom('axis_review').selectAll().where('slug', '=', slug).orderBy('updated_at', 'desc').execute();
     return rows.map(reviewOf);

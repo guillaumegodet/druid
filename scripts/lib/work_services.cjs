@@ -2,9 +2,8 @@
 /**
  * work_services.cjs — what the « À traiter » routes of server.cjs do with the work tables (druid-internal
  * docs/plan-migration-postgresql.md, lot 6 e): tasks and their events, arbitration of the directory imports, Benchmark
- * peer lists. The rules are those of tasks_schema.cjs and import_conflicts.cjs; the storage is a port with a Grist
- * implementation (work_grist.cjs) and a PostgreSQL one (lib/work/pg, server-api.cjs bundle), checked against each
- * other by lib/__tests__/pgWork.integration.test.ts.
+ * peer lists. The rules are those of tasks_schema.cjs and import_conflicts.cjs; the storage is a port, implemented on
+ * PostgreSQL (lib/work/pg, server-api.cjs bundle; lib/__tests__/pgWork.integration.test.ts).
  *
  * Tasks port: { ensure(), tasks(), tasksOfUid(uid) → [{ id, cle, type, statut }], events(taskId), addTasks([fields]) → ids,
  *   updateTasks([{ id, fields }]), addEvents([fields]) → ids } — rows `{ id, fields }` in the columns of the Grist tables Taches / Taches_evenements.

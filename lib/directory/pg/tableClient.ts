@@ -15,9 +15,9 @@ import type { Transaction } from 'kysely';
 import type { DB } from '../../db/schema.gen';
 import type { Db } from '../../db/client';
 import { ApiError } from '../errors';
-import type { GristClient } from '../repository';
+import type { TableClient } from '../ports';
 import type { GristRecord } from '../gristMapping';
-import type { CommandContext } from '../commands';
+import type { CommandContext } from '../ports';
 import type { UnifiedAlignSource } from '../alignments';
 import { createPgWorkPorts } from '../../work/pg/workPorts';
 import { RECORD_FIELDS } from './commands';
@@ -64,7 +64,7 @@ interface PgTableClientOptions {
   actor?: string;
 }
 
-export const createPgTableClient = ({ db, actor = '' }: PgTableClientOptions): GristClient => {
+export const createPgTableClient = ({ db, actor = '' }: PgTableClientOptions): TableClient => {
   const ctx = { actor, scope: { all: true, labAnchors: [] }, audit: () => {} } as CommandContext;
   const writing = <T>(fn: (trx: Transaction<DB>) => Promise<T>) => pgWriting(db, ctx, fn, () => {});
   const work = createPgWorkPorts({ db, actor });
