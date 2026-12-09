@@ -26,7 +26,8 @@ const OUT_DIR = join(ROOT, 'docs', 'reference');
 const problems: string[] = [];
 
 const read = (file: string): string => readFileSync(join(ROOT, file), 'utf8');
-const tracked = (): string[] => execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
+/** Files git tracks, once each (a file in conflict is listed once per stage). */
+const tracked = (): string[] => [...new Set(execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean))];
 /** Code of a Markdown table cell (inside backticks): one line, pipes escaped. */
 const code = (s: string): string => s.replace(/\s+/g, ' ').trim().replace(/\|/g, '\\|');
 /** Text of a Markdown table cell: also angle brackets as entities (no HTML). */
