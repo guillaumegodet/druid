@@ -120,6 +120,8 @@ jobs:
         run: npm run -s db:saas:migrate && npm run -s db:saas:rollback && npm run -s db:saas:migrate
       - name: Kysely types up to date (npm run db:types)
         run: npx kysely-codegen --verify
+      - name: Schema reference up to date (npm run docs:schema)
+        run: node scripts/docs/schema.ts --check
       - name: Integration tests
         run: npm run -s test:db
       # A managed multi-tenant database (Clever Cloud) has an EMPTY public schema: a query that falls back to

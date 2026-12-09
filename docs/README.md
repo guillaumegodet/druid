@@ -17,6 +17,8 @@ ajoute la recherche, les schémas, les liens vers le code et une version Markdow
 | **installer Druid sur mon poste** et le voir tourner | [Démarrer en local](demarrer.md) |
 | **comprendre comment Druid est construit** : composants, cibles, parcours d'une requête, dossiers | [Architecture](architecture.md) |
 | **retrouver dans le code un terme de l'interface** (fiche, appartenance, alignement…) | [Glossaire](glossaire.md) |
+| **comprendre les données** : entités, liens, statut, provenance, journaux | [Modèle de données](modele-donnees.md) |
+| **trouver une table ou une colonne** | [Schéma de la base](reference/schema.md) (généré) |
 | **livrer une modification** : branches, commits, versions, release | [CONTRIBUTING.md](../CONTRIBUTING.md) |
 | **configurer une instance** : variables d'environnement, capacités | [Configuration](exploitation/configuration.md) |
 | **déployer** : image, services, fichiers à monter, release du test à la production | [Déploiement](exploitation/deploiement.md) |

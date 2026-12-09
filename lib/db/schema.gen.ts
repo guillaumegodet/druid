@@ -37,23 +37,41 @@ export type Timestamp = ColumnType<Date, Date | string, Date | string>;
 
 export interface AlignCache {
   data: Json;
+  /**
+   * File name without extension.
+   */
   name: string;
   updated_at: Generated<Timestamp>;
 }
 
 export interface AlignmentCandidate {
+  /**
+   * The accepted value was written to the record.
+   */
   applied: Generated<boolean>;
   applied_on: string | null;
+  /**
+   * Identifier proposed (for HAL, the idHal_i of the HAL person).
+   */
   candidate_id: string;
   created_at: Generated<Timestamp>;
   decided_at: Timestamp | null;
   decided_by: string | null;
+  /**
+   * « À traiter » (to review), « Validé », « Rejeté » or « Identité mêlée » (the profile mixes several people). A « Rejeté » is respected by the automatic writers.
+   */
   decision: Generated<string>;
   id: ColumnType<string, never, never>;
   legacy_grist_id: number | null;
   note: string | null;
+  /**
+   * What the review screen shows (names, affiliations, works…).
+   */
   payload: Generated<Json>;
   person_id: string;
+  /**
+   * Date the candidate was pushed to the review.
+   */
   pushed_on: string | null;
   score: Numeric | null;
   source: string;
@@ -62,28 +80,58 @@ export interface AlignmentCandidate {
 
 export interface AuditLog {
   action: string;
+  /**
+   * Author: the setting druid.actor of the transaction (user account, job:<name>, import:<name>); NULL when it was not set.
+   */
   actor: string | null;
+  /**
+   * Row after the change (NULL for a delete).
+   */
   after: Json | null;
   at: Generated<Timestamp>;
+  /**
+   * Row before the change (NULL for an insert).
+   */
   before: Json | null;
   id: ColumnType<string, never, never>;
+  /**
+   * id of the row changed.
+   */
   row_id: string | null;
   table_name: string;
 }
 
 export interface AxisReview {
   author: Generated<string>;
+  /**
+   * Axis of the automatic classification when the decision was taken.
+   */
   auto_axis: Generated<string>;
+  /**
+   * Its confidence.
+   */
   auto_confidence: number | null;
+  /**
+   * Retained axes, principal first; empty for rejected and unsure.
+   */
   axes: Generated<string[]>;
   created_at: Generated<Timestamp>;
+  /**
+   * confirmed, corrected (axes replaces the automatic axis), rejected (outside the axes), unsure.
+   */
   decision: string;
   doi: Generated<string>;
   id: Generated<Int8>;
   note: Generated<string>;
+  /**
+   * Structure (dashboard).
+   */
   slug: string;
   title: Generated<string>;
   updated_at: Generated<Timestamp>;
+  /**
+   * Publication key stable across ETL runs: doi:<doi>, else title:<normalized title>.
+   */
   work_key: string;
 }
 
@@ -92,14 +140,23 @@ export interface BenchmarkPeerGroup {
   legacy_grist_id: number | null;
   name: string;
   owner: string;
+  /**
+   * ROR ids of the peers.
+   */
   rors: Generated<string[]>;
   updated_at: Generated<Timestamp | null>;
 }
 
 export interface CallCollection {
   calls_new: Generated<number>;
+  /**
+   * Calls of the active programmes seen in the listing.
+   */
   calls_seen: Generated<number>;
   calls_updated: Generated<number>;
+  /**
+   * Calls whose detail page was fetched.
+   */
   details_fetched: Generated<number>;
   error: Generated<string>;
   finished_at: Timestamp | null;
@@ -117,21 +174,45 @@ export interface CallEligibility {
   grade: Generated<string>;
   person_id: string;
   person_name: Generated<string>;
+  /**
+   * PhD date used (fuzzy date).
+   */
   phd_on: string | null;
   reasons: Generated<string[]>;
+  /**
+   * Records (membership rows) of the person.
+   */
   row_ids: Generated<ArrayType<Int8>>;
   uid: Generated<string>;
+  /**
+   * Labs of the current memberships.
+   */
   units: Generated<string[]>;
+  /**
+   * eligible or check.
+   */
   verdict: string;
 }
 
 export interface CallEligibilityRule {
   call_id: string;
   computed_at: Generated<Timestamp>;
+  /**
+   * Years added to the window for career breaks (2 for the ERC schemes).
+   */
   extension_years: Generated<number>;
+  /**
+   * Earliest PhD date eligible.
+   */
   phd_from: string;
+  /**
+   * Latest PhD date eligible.
+   */
   phd_to: string;
   scheme: Generated<string>;
+  /**
+   * Sentence of the call the rule was read from.
+   */
   source_text: Generated<string>;
 }
 
@@ -141,34 +222,64 @@ export interface CallFeedback {
   created_at: Generated<Timestamp>;
   id: Generated<Int8>;
   pair_id: string;
+  /**
+   * relevant, not_relevant or already_applying.
+   */
   verdict: string;
 }
 
 export interface CallMatch {
   call_id: string;
   eligibility_reasons: Generated<string[]>;
+  /**
+   * Filled by the eligibility engine, NULL otherwise.
+   */
   eligible: boolean | null;
   justification: Generated<string>;
   justification_fr: Generated<string>;
+  /**
+   * strong, plausible, weak or none.
+   */
   overall: string;
   pair_id: string;
   person_name: Generated<string>;
+  /**
+   * Person of the CRISalid graph (local-<uid>).
+   */
   person_uid: string;
+  /**
+   * Publications the batch verified ([{uid, title, year, score, relevant, reason}]).
+   */
   publications: Generated<Json>;
   raw_score: Generated<number>;
   run_id: string;
+  /**
+   * Normalized within the call, in [0, 1].
+   */
   score: number;
+  /**
+   * Directory uid.
+   */
   uid: string;
+  /**
+   * Units as the graph names them (display only).
+   */
   units: Generated<string[]>;
 }
 
 export interface CallMatchRun {
   calls: Generated<number>;
+  /**
+   * trm (topic-to-researcher batch), profile or eligibility.
+   */
   engine: Generated<string>;
   failed_calls: Generated<number>;
   imported_at: Generated<Timestamp>;
   imported_by: Generated<string>;
   model: Generated<string>;
+  /**
+   * Structures whose publications the engine could see.
+   */
   perimeter: Generated<string>;
   programme_id: string;
   run_id: string;
@@ -179,50 +290,89 @@ export interface CallMatchRun {
 
 export interface CallPassage {
   call_id: string;
+  /**
+   * Vector of the passage (compared in memory by the server).
+   */
   embedding: number[];
   idx: number;
   model: string;
+  /**
+   * summary, objectives or scope.
+   */
   section: string;
   text: string;
+  /**
+   * Hash of the text embedded: re-embedded when it or the model changes.
+   */
   text_hash: string;
   updated_at: Generated<Timestamp>;
 }
 
 export interface CollabPairFeedback {
+  /**
+   * Name of the first researcher when the opinion was given.
+   */
   a_label: string;
   a_labs: Generated<string>;
   author: string;
+  /**
+   * Name of the second researcher when the opinion was given.
+   */
   b_label: string;
   b_labs: Generated<string>;
   comment: Generated<string>;
   created_at: Generated<Timestamp>;
   id: Generated<Int8>;
+  /**
+   * Sorted author keys (u:<record id> or n:<name>) joined by « | ».
+   */
   pair_key: string;
+  /**
+   * Structure (dashboard) the opinion was given from.
+   */
   slug: string;
   verdict: string;
 }
 
 export interface Establishment {
   created_at: Generated<Timestamp>;
+  /**
+   * Fields without a normalized column.
+   */
   extra: Generated<Json>;
   id: Generated<Int8>;
   idref: string | null;
   label: string | null;
   legacy_grist_id: number | null;
+  /**
+   * Name, unique.
+   */
   name: string;
   ror: string | null;
+  /**
+   * UAI code of the Ministry.
+   */
   uai: string | null;
   updated_at: Generated<Timestamp>;
 }
 
 export interface FieldSourcePriority {
+  /**
+   * Rank changed by the instance: migrations adding defaults never touch it.
+   */
   customized: Generated<boolean>;
   field: string;
+  /**
+   * Unique per field.
+   */
   rank: number;
   source: string;
 }
 
 export interface Funder {
+  /**
+   * Category of the Funding tab.
+   */
   category: string;
   country: Generated<string>;
   funder_id: string;
@@ -234,22 +384,49 @@ export interface FundingCall {
   added_by: Generated<string>;
   budget: Generated<Json>;
   call_id: string;
+  /**
+   * Hash of the texts: a collection without change does not trigger a new matching.
+   */
   content_hash: Generated<string>;
+  /**
+   * Submission deadlines, 'YYYY-MM-DD' (two for a two-stage call).
+   */
   deadlines: Generated<string[]>;
+  /**
+   * Rules of the call ({phd_years: [2, 7], hdr: true…}).
+   */
   eligibility: Generated<Json>;
   lang: Generated<string>;
+  /**
+   * Full text when the collector gives it (input of the thematic matching).
+   */
   objectives: Generated<string>;
   opening_date: string | null;
   programme_id: string;
+  /**
+   * imported (collector), to_validate (added by hand, waiting), validated, rejected.
+   */
   review_status: Generated<string>;
   reviewed_at: Timestamp | null;
   reviewed_by: Generated<string>;
   scheme: Generated<string>;
+  /**
+   * Full text when the collector gives it.
+   */
   scope: Generated<string>;
+  /**
+   * forthcoming, open, closed or unknown.
+   */
   status: Generated<string>;
+  /**
+   * Partition of the programme (cluster CL4, panel PE5…), empty when none.
+   */
   subset: Generated<string>;
   summary: Generated<string>;
   summary_fr: Generated<string>;
+  /**
+   * Classification fields of the source (destination, type of action, panel…).
+   */
   taxonomy: Generated<Json>;
   title: string;
   title_fr: Generated<string>;
@@ -260,12 +437,24 @@ export interface FundingCall {
 export interface FundingProgramme {
   active: Generated<boolean>;
   funder_id: string;
+  /**
+   * How its calls are matched: thematic (text × publications), open (axes or panels × profile), eligibility (career rules), mixed.
+   */
   kind: Generated<string>;
   last_collected_at: Timestamp | null;
   name: string;
   programme_id: string;
+  /**
+   * daily, weekly or manual.
+   */
   refresh: Generated<string>;
+  /**
+   * Collector that feeds it (ft-portal, anr, trm-report, csv, manual…).
+   */
   source: Generated<string>;
+  /**
+   * What its calls are partitioned by (cluster, axis, panel).
+   */
   subset_label: Generated<string>;
   updated_at: Generated<Timestamp>;
   url: Generated<string>;
@@ -273,12 +462,21 @@ export interface FundingProgramme {
 
 export interface GraphAction {
   action_type: string;
+  /**
+   * Author of the correction: last actor of the identifier in audit_log.
+   */
   actor: string | null;
   attempts: Generated<number>;
   created_at: Generated<Timestamp>;
+  /**
+   * id of the message.
+   */
   id: Generated<string>;
   last_error: string | null;
   sent_at: Timestamp | null;
+  /**
+   * pending (to send), sent, blocked (type refused by the graph, kept), failed (retried), cancelled (no longer needed).
+   */
   status: Generated<string>;
   type: string;
   uid: string;
@@ -287,8 +485,17 @@ export interface GraphAction {
 }
 
 export interface GraphIdentifierState {
+  /**
+   * snapshot, people_csv or sovisuplus (a value chosen in SoVisu+ is never removed).
+   */
   origin: string;
+  /**
+   * orcid, idref, idhals, idhali or scopus.
+   */
   type: string;
+  /**
+   * Directory uid (the person local-<uid> of the graph).
+   */
   uid: string;
   updated_at: Generated<Timestamp>;
   value: string;
@@ -305,30 +512,72 @@ export interface ImportBatch {
   created_at: Generated<Timestamp>;
   created_by: string | null;
   id: ColumnType<string, never, never>;
+  /**
+   * arbitration (rows to decide) or import (values written, cancellable).
+   */
   kind: Generated<string>;
   label: string | null;
+  /**
+   * Name of the former Grist table (Arbitrage_<source>_<date>).
+   */
   legacy_table: string | null;
+  /**
+   * Source of the import (HR list, partner directory, lab file…).
+   */
   source: string;
+  /**
+   * When the import was cancelled.
+   */
   undone_at: Timestamp | null;
   undone_by: string | null;
 }
 
 export interface ImportRow {
   batch_id: Int8;
+  /**
+   * import (take the imported value), current (keep the directory value) or other (other_value).
+   */
   choice: string | null;
+  /**
+   * Value of the directory when the row was created.
+   */
   current_value: string | null;
   extra: Generated<Json>;
+  /**
+   * Group of the field in the arbitration screen.
+   */
   family: string | null;
+  /**
+   * Field of the record concerned.
+   */
   field: string;
   id: ColumnType<string, never, never>;
+  /**
+   * Structured value of the import (memberships…).
+   */
   imported_json: Json | null;
+  /**
+   * Value of the import.
+   */
   imported_value: string | null;
   lab: string | null;
   legacy_grist_id: number | null;
+  /**
+   * Record (membership row) concerned.
+   */
   membership_id: Int8 | null;
+  /**
+   * Value typed by the manager when choice = other.
+   */
   other_value: string | null;
   person_id: string | null;
+  /**
+   * Name of the person as the import gives it.
+   */
   person_label: string | null;
+  /**
+   * Explanation computed by the import.
+   */
   remark: string | null;
   resolved_at: Timestamp | null;
   resolved_by: string | null;
@@ -338,16 +587,34 @@ export interface InboundGraphAction {
   action_type: string | null;
   application: string | null;
   attempts: Generated<number>;
+  /**
+   * The message names an authenticated user of SoVisu+.
+   */
   authenticated: Generated<boolean>;
+  /**
+   * bus, or reconcile when the nightly reconciliation replayed a message the bus did not deliver.
+   */
   channel: Generated<string>;
+  /**
+   * Changes made to the record.
+   */
   effects: Generated<Json>;
+  /**
+   * id of the action, or a hash of the message when it has none.
+   */
   id: string;
   identifier_type: string | null;
   last_error: string | null;
+  /**
+   * Message as received.
+   */
   payload: Json;
   processed_at: Timestamp | null;
   reason: string | null;
   received_at: Generated<Timestamp>;
+  /**
+   * planned (dry-run), applied, task (a person decides), ignored (with reason), failed (retried, then dead-letter queue).
+   */
   status: string;
   uid: string | null;
   updated_at: Generated<Timestamp>;
@@ -356,19 +623,55 @@ export interface InboundGraphAction {
 
 export interface Membership {
   created_at: Generated<Timestamp>;
+  /**
+   * Decision of the Duplicates page on this row (CONCOMITANT <date> <user>…).
+   */
   duplicate_decision: string | null;
+  /**
+   * Fuzzy date (YYYY, YYYY-MM or YYYY-MM-DD).
+   */
   end_date: string | null;
+  /**
+   * Last day of end_date (generated).
+   */
   end_upper: ColumnType<string | null, never, never>;
   id: Generated<Int8>;
+  /**
+   * Lab as typed when it matches no structure.
+   */
   lab_label: string | null;
+  /**
+   * Row id in the former Grist directory: also the record id the application exposes.
+   */
   legacy_grist_id: number | null;
   person_id: string;
+  /**
+   * PRINCIPAL (main affiliation), SECONDAIRE (secondary) or HISTORIQUE (past).
+   */
   role: string | null;
+  /**
+   * Flow that created the membership.
+   */
   source: string | null;
+  /**
+   * Fuzzy date (YYYY, YYYY-MM or YYYY-MM-DD).
+   */
   start_date: string | null;
+  /**
+   * First day of start_date (generated).
+   */
   start_lower: ColumnType<string | null, never, never>;
+  /**
+   * Lab (structure of level 2). NULL for a membership without lab, whose label stays in lab_label.
+   */
   structure_id: Int8 | null;
+  /**
+   * Team names as typed (kept even when they resolve to a team structure in membership_team).
+   */
   team_labels: Generated<string[]>;
+  /**
+   * Membership type in the lab (statutory, associate, hosted…), as the instance names them.
+   */
   type: string | null;
   updated_at: Generated<Timestamp>;
 }
@@ -380,10 +683,22 @@ export interface MembershipTeam {
 
 export interface MergeLog {
   author: string | null;
+  /**
+   * Full record dropped by the merge.
+   */
   dropped_snapshot: Json;
+  /**
+   * Name shown by the merge log and other fields without a column.
+   */
   extra: Generated<Json>;
   id: Generated<Int8>;
+  /**
+   * Fields of the kept record before the merge.
+   */
   kept_before: Generated<Json>;
+  /**
+   * Fields the merge wrote on the kept record.
+   */
   kept_patch: Generated<Json>;
   kept_person_id: string | null;
   legacy_dropped_rowid: number | null;
@@ -392,8 +707,17 @@ export interface MergeLog {
   legacy_restored_rowid: number | null;
   merged_at: Generated<Timestamp | null>;
   note: string | null;
+  /**
+   * The merge was undone.
+   */
   restored: Generated<boolean>;
+  /**
+   * Record recreated by the restoration.
+   */
   restored_person_id: string | null;
+  /**
+   * uid of the record dropped or deleted.
+   */
   uid: string | null;
 }
 
@@ -412,81 +736,219 @@ export interface NewsletterItem {
   id: Generated<Int8>;
   journal: Generated<string>;
   labs: Generated<string>;
+  /**
+   * Issue (YYYY-MM of the generation).
+   */
   numero: Generated<string>;
   resume: Generated<string>;
+  /**
+   * Raw answer of the language model, kept for review.
+   */
   resume_genere: Generated<string>;
+  /**
+   * Structure (dashboard) the item belongs to.
+   */
   slug: string;
+  /**
+   * genere, envoye (sent to the researcher), valide, rejete, publie.
+   */
   statut: Generated<string>;
   titre: Generated<string>;
   updated_at: Generated<Timestamp>;
   valide_le: Timestamp | null;
   valide_par: Generated<string>;
+  /**
+   * OpenAlex work (W…): never generated twice for a structure.
+   */
   work_id: string;
 }
 
 export interface Person {
+  /**
+   * Fuzzy date (YYYY, YYYY-MM or YYYY-MM-DD). Merged by source.
+   */
   birth_date: string | null;
+  /**
+   * F or M.
+   */
   civility: string | null;
+  /**
+   * Corps / grade code (MCF, PR, CRCN…). Not a foreign key of ref_corps_grade: some values are off-list. Merged by source.
+   */
   corps_grade: string | null;
   created_at: Generated<Timestamp>;
+  /**
+   * Page of the person in the public directory of the institution.
+   */
   directory_url: string | null;
   doctoral_school: string | null;
   email: string | null;
+  /**
+   * Employer (the institution that pays the person). Merged by source.
+   */
   employer_id: Int8 | null;
+  /**
+   * End of the current employment, fuzzy date: drives the presence (PRESENT / DEPART / PARTI). Merged by source.
+   */
   employment_end: string | null;
+  /**
+   * Last day of employment_end (generated, for sorting and filtering).
+   */
   employment_end_upper: ColumnType<string | null, never, never>;
+  /**
+   * Start of the current employment, fuzzy date. Merged by source.
+   */
   employment_start: string | null;
+  /**
+   * First day of employment_start (generated, for sorting and filtering).
+   */
   employment_start_lower: ColumnType<string | null, never, never>;
+  /**
+   * Employment type code of the HR system. Merged by source.
+   */
   employment_type: string | null;
+  /**
+   * Label of employment_type as the HR system gives it.
+   */
   employment_type_label: string | null;
+  /**
+   * Fields without a normalized column, by field name of the record.
+   */
   extra: Generated<Json>;
   first_name: string | null;
+  /**
+   * Overall full-time equivalent. NULL = not provided, which is not 0.
+   */
   fte_ratio: Numeric | null;
+  /**
+   * Research full-time equivalent. NULL = not provided, which is not 0 (a person fully discharged from research has 0).
+   */
   fte_research: Numeric | null;
+  /**
+   * Habilitation to supervise research (HDR), as typed.
+   */
   hdr: string | null;
+  /**
+   * Year of the HDR.
+   */
   hdr_year: number | null;
+  /**
+   * HR staff number (supannEmpId).
+   */
   hr_id: string | null;
   id: Generated<string>;
   last_name: string;
+  /**
+   * State of the LDAP account as last read: NORMAL (active), DEPART (closing), ANTICIPE.
+   */
   ldap_state: string | null;
+  /**
+   * Row id in the former Grist directory (traceability).
+   */
   legacy_grist_id: number | null;
   nationality: string | null;
+  /**
+   * Free notes of the managers and dated lines appended by the syncs and imports (MAJ LDAP, Arbitrage, Fusion…).
+   */
   note: string | null;
   photo_url: string | null;
+  /**
+   * Presence stated by the validation: PRESENT, DEPART (end announced) or PARTI (left).
+   */
   presence_status: string | null;
+  /**
+   * A manager validated this record from a reliable list: the validation overrides the LDAP and the dates for what presence_validation_scope covers.
+   */
   presence_validated: Generated<boolean>;
+  /**
+   * Account that validated the record.
+   */
   presence_validated_by: string | null;
+  /**
+   * Date of the validation; an old validation is shown as to review.
+   */
   presence_validated_on: string | null;
+  /**
+   * What the validation covers: statut (presence), rattachement (memberships). Empty on a validated record = both.
+   */
   presence_validation_scope: Generated<string[]>;
+  /**
+   * Where the validation comes from (name and date of the list or survey).
+   */
   presence_validation_source: string | null;
+  /**
+   * Sources the record was built from (import names), shown as Data_source.
+   */
   sources: Generated<string[]>;
+  /**
+   * Account id in the institution LDAP, or ext_<n> for a person without LDAP account. Case kept (some LDAP uids are upper-case), unique regardless of case.
+   */
   uid: string | null;
   updated_at: Generated<Timestamp>;
 }
 
 export interface PersonFieldValue {
+  /**
+   * Manual rows only: the value of each other source when the correction was made. A source that changed since raises a conflict to review.
+   */
   acknowledged: Generated<Json>;
+  /**
+   * When the source first gave this value.
+   */
   asserted_at: Generated<Timestamp>;
+  /**
+   * User of a manual correction, or the job / import that brought the value.
+   */
   asserted_by: string | null;
   created_at: Generated<Timestamp>;
+  /**
+   * Column of person the value is for (birth_date, corps_grade, civility, employment_type, employer_id, employment_start, employment_end).
+   */
   field: string;
   id: Generated<Int8>;
+  /**
+   * Import that brought the value: cancelling the import removes its rows and recomputes the records.
+   */
   import_batch_id: Int8 | null;
+  /**
+   * seed <migration> for the rows created by a migration.
+   */
   note: string | null;
+  /**
+   * When the source last confirmed it.
+   */
   observed_at: Generated<Timestamp>;
   person_id: string;
+  /**
+   * manual, ldap, hr_file, lab_file, site, partner_directory, legacy…
+   */
   source: string;
   updated_at: Generated<Timestamp>;
+  /**
+   * Normalized text form (fuzzy date, grade code, employer id…). NULL = the source says it has no value.
+   */
   value: string | null;
 }
 
 export interface PersonIdentifier {
+  /**
+   * Last check of the value by an alignment job.
+   */
   checked_at: Timestamp | null;
   created_at: Generated<Timestamp>;
   id: ColumnType<string, never, never>;
+  /**
+   * Primary value of its scheme; false = a secondary value (second ORCID or IdRef of a duplicate, extra OpenAlex A-id…).
+   */
   is_primary: Generated<boolean>;
   person_id: string;
+  /**
+   * Type of identifier, lower case (orcid, idref, idhal, idhal_i, scopus, openalex…).
+   */
   scheme: string;
+  /**
+   * Flow that last wrote the value; the full provenance is in person_identifier_source.
+   */
   source: string | null;
   updated_at: Generated<Timestamp>;
   value: string;
@@ -495,20 +957,38 @@ export interface PersonIdentifier {
 export interface PersonIdentifierCheck {
   checked_at: Generated<Timestamp>;
   person_id: string;
+  /**
+   * Only absent today.
+   */
   result: string;
   scheme: string;
 }
 
 export interface PersonIdentifierSource {
+  /**
+   * When the source first gave the value.
+   */
   asserted_at: Generated<Timestamp>;
+  /**
+   * User or job that wrote the value.
+   */
   asserted_by: string | null;
   created_at: Generated<Timestamp>;
   id: Generated<Int8>;
+  /**
+   * Import that brought the value: cancelling the import removes its rows.
+   */
   import_batch_id: Int8 | null;
   note: string | null;
+  /**
+   * When the source last confirmed it (a confirmation only moves this date).
+   */
   observed_at: Generated<Timestamp>;
   person_id: string;
   scheme: string;
+  /**
+   * manual, align:<source>, job, lab_file, site, hr_file, partner_directory, ldap, sovisuplus, graph, legacy…
+   */
   source: string;
   updated_at: Generated<Timestamp>;
   value: string;
@@ -517,17 +997,29 @@ export interface PersonIdentifierSource {
 export interface PersonLink {
   created_at: Generated<Timestamp>;
   id: ColumnType<string, never, never>;
+  /**
+   * Type of profile (cv_institutionnel, cv_site_labo, cv_hal, academia…).
+   */
   kind: string;
   person_id: string;
   url: string;
 }
 
 export interface PersonThesis {
+  /**
+   * Fuzzy date: the year only when theses.fr gives 1 January.
+   */
   defended_on: string | null;
   discipline: Generated<string>;
   institution: Generated<string>;
+  /**
+   * National thesis number (theses.fr), or manual-<n> for a thesis typed by hand.
+   */
   nnt: string;
   person_id: string;
+  /**
+   * theses.fr or manual; a manual thesis is never overwritten by the sync.
+   */
   source: Generated<string>;
   status: string;
   title: Generated<string>;
@@ -537,74 +1029,161 @@ export interface PersonThesis {
 export interface PersonThesisCheck {
   checked_at: Generated<Timestamp>;
   error: Generated<string>;
+  /**
+   * Theses found as author (0 when theses.fr does not know the person).
+   */
   found: Generated<number>;
+  /**
+   * IdRef queried: a new IdRef makes the person due again.
+   */
   idref: string;
   person_id: string;
 }
 
 export interface RefCorpsGrade {
+  /**
+   * Category of the grade.
+   */
   category: string | null;
   code: string;
+  /**
+   * Fields without a normalized column.
+   */
   extra: Generated<Json>;
   label: string | null;
 }
 
 export interface Report {
   created_at: Generated<Timestamp | null>;
+  /**
+   * Blocks, filters and options of the report (JSON).
+   */
   definition: Json;
+  /**
+   * Soft deletion.
+   */
   deleted_at: Timestamp | null;
   description: string | null;
   extra: Generated<Json>;
   id: Generated<Int8>;
   legacy_grist_id: number | null;
   name: string;
+  /**
+   * Account of the author.
+   */
   owner: string;
+  /**
+   * Offered to every user as a template.
+   */
   published_template: Generated<boolean>;
+  /**
+   * Template the report was created from.
+   */
   template_id: string | null;
   updated_at: Generated<Timestamp | null>;
+  /**
+   * private, or instance (readable by every user). Shares to named accounts are in report_share.
+   */
   visibility: Generated<string>;
 }
 
 export interface ReportGeneration {
+  /**
+   * Texts written by the language model for the report.
+   */
   ai_texts: Json | null;
+  /**
+   * Date of the data used.
+   */
   data_date: string | null;
+  /**
+   * Definition of the report at generation time.
+   */
   definition_snapshot: Json | null;
   extra: Generated<Json>;
   generated_at: Generated<Timestamp | null>;
   generated_by: string | null;
   id: Generated<Int8>;
   legacy_grist_id: number | null;
+  /**
+   * File of the archived PDF (REPORT_PDF_DIR).
+   */
   pdf_ref: string | null;
+  /**
+   * Publications covered.
+   */
   publication_count: number | null;
   report_id: Int8;
+  /**
+   * The archived PDF of this generation is readable by the readers of the report.
+   */
   shared_frozen: Generated<boolean>;
 }
 
 export interface ReportShare {
   granted_at: Generated<Timestamp | null>;
   granted_by: string | null;
+  /**
+   * Account the report is shared with.
+   */
   grantee: string;
   id: Generated<Int8>;
   legacy_grist_id: number | null;
   report_id: Int8;
+  /**
+   * viewer or editor.
+   */
   role: string;
 }
 
 export interface Structure {
   acronym: string | null;
   created_at: Generated<Timestamp>;
+  /**
+   * Institution the structure belongs to.
+   */
   establishment_id: Int8 | null;
+  /**
+   * Other fields of the structure record (HAL collection, UAI, ISNI, Wikidata, Scopus, lifecycle…); the identifier fields are projections of structure_identifier.
+   */
   extra: Generated<Json>;
   id: Generated<Int8>;
+  /**
+   * Projection of the confirmed primary IdRef of structure_identifier.
+   */
   idref: string | null;
+  /**
+   * Row id in the former Grist table: the S-<id> of URLs and saved reports.
+   */
   legacy_grist_id: number | null;
+  /**
+   * 4 institution, 3 grouping (faculty, department, pole), 2 lab, 1 team.
+   */
   level: string | null;
+  /**
+   * Local code: supann code of the institution, or T-<n> for a structure created in Druid.
+   */
   local_id: string;
   name: string | null;
+  /**
+   * Legal nature.
+   */
   nature: string | null;
+  /**
+   * Parent structure in the tree (the lab of a team).
+   */
   parent_id: Int8 | null;
+  /**
+   * Projection of the confirmed primary RNSR of structure_identifier.
+   */
   rnsr: string | null;
+  /**
+   * Projection of the confirmed primary ROR of structure_identifier.
+   */
   ror: string | null;
+  /**
+   * Type label (UMR, EA, UAR…).
+   */
   type: string | null;
   updated_at: Generated<Timestamp>;
   url: string | null;
@@ -615,13 +1194,28 @@ export interface StructureAlignmentCandidate {
   created_at: Generated<Timestamp>;
   decided_at: Timestamp | null;
   decided_by: string | null;
+  /**
+   * pending, accepted or rejected.
+   */
   decision: Generated<string>;
+  /**
+   * What the user needs to decide: label, acronym, city, supervising institutions, works count, closed record…
+   */
   evidence: Generated<Json>;
   id: Generated<Int8>;
+  /**
+   * search (new identifiers) or verify (existing ones).
+   */
   mode: string;
   note: string | null;
   score: Numeric | null;
+  /**
+   * Last time the job proposed it.
+   */
   seen_at: Generated<Timestamp>;
+  /**
+   * The job's reading of the score: strong, medium, weak, or conflict.
+   */
   strength: string;
   structure_id: Int8;
   type: string;
@@ -638,14 +1232,26 @@ export interface StructureAlignmentSearch {
 }
 
 export interface StructureIdentifier {
+  /**
+   * What the verification saw (label, closed record, links…).
+   */
   check_result: Json | null;
+  /**
+   * Last verification by the alignment job.
+   */
   checked_at: Timestamp | null;
   created_at: Generated<Timestamp>;
   decided_by: string | null;
   id: Generated<Int8>;
   is_primary: Generated<boolean>;
   note: string | null;
+  /**
+   * manual, import, migration, alignment (accepted candidate) or bridge.
+   */
   source: Generated<string>;
+  /**
+   * confirmed = in use (exports, ETL); rejected = refused by a user, never proposed again.
+   */
   status: Generated<string>;
   structure_id: Int8;
   type: string;
@@ -654,48 +1260,105 @@ export interface StructureIdentifier {
 }
 
 export interface SyncState {
+  /**
+   * Fields the last run changed.
+   */
   changed_fields: Generated<string[]>;
   last_run: string | null;
   person_id: string;
+  /**
+   * Name of the sync.
+   */
   source: string;
 }
 
 export interface Task {
   assignee: string | null;
+  /**
+   * Database the task is about (IdRef, ORCID, HAL, OpenAlex, Scopus, Annuaire…).
+   */
   base: string | null;
+  /**
+   * How it is carried out: lot_abes, correspondant_idref, email_chercheur, support_externe, interne.
+   */
   channel: string | null;
   created_at: Generated<Timestamp | null>;
   created_by: string | null;
   description: string | null;
   done_at: Timestamp | null;
   done_by: string | null;
+  /**
+   * Fields without a normalized column.
+   */
   extra: Generated<Json>;
   id: Generated<Int8>;
+  /**
+   * Key of the situation detected (<type>:<uid>…): a rule never creates the same task twice.
+   */
   key: string | null;
+  /**
+   * Lab of the person at creation.
+   */
   lab: string | null;
   legacy_grist_id: number | null;
+  /**
+   * Link to the external record to fix.
+   */
   link: string | null;
+  /**
+   * Record (membership row) the task names; falls back on person_id when the membership is gone.
+   */
   membership_id: Int8 | null;
+  /**
+   * manuel, or regle:<rule> for a task created by a detection rule.
+   */
   origin: string | null;
   person_id: string | null;
+  /**
+   * Name of the person at creation.
+   */
   person_name: string | null;
   priority: Generated<string>;
+  /**
+   * What was done.
+   */
   resolution: string | null;
+  /**
+   * a_faire, en_cours, en_attente, fait, abandonnee, or resolue_auto (the rule no longer sees the situation).
+   */
   status: Generated<string>;
   taken_at: Timestamp | null;
   taken_by: string | null;
   title: string;
+  /**
+   * Task type (lib/tasks.ts): idref_fusionner, orcid_deux_ids, annuaire_doublon…
+   */
   type: string;
+  /**
+   * uid of the person, kept when the record is deleted.
+   */
   uid: string | null;
   updated_at: Generated<Timestamp>;
+  /**
+   * Last time the detection rule saw the situation still present.
+   */
   verified_at: Timestamp | null;
+  /**
+   * Why the task waits (en_attente).
+   */
   waiting_reason: string | null;
 }
 
 export interface TaskEvent {
+  /**
+   * creation, prise_en_charge, email_prepare, en_attente, fait, abandon, reouverture, reassignation, modification, commentaire or resolution_auto.
+   */
   action: string;
   at: Generated<Timestamp | null>;
   author: string | null;
+  /**
+   * Free text or the new value.
+   */
   detail: string | null;
   extra: Generated<Json>;
   id: Generated<Int8>;
