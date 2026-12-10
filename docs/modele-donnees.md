@@ -106,7 +106,8 @@ saisie dans la fiche). Pour les champs **fusionnés par source**, chacune garde 
    l'auteur de la correction connaissait déjà (`acknowledged`) n'en ouvre pas.
 
 Les champs fusionnés aujourd'hui : `birth_date`, `civility`, `corps_grade`, `employment_type`, `employer_id`,
-`employment_start`, `employment_end`. L'ordre des sources se règle par instance (Administration › Sources des fiches) ;
+`employment_start`, `employment_end`, `no_research_duty` (case « Sans obligation de recherche », voir
+[l'annuaire](domaines/annuaire.md#sans-obligation-de-recherche)). L'ordre des sources se règle par instance (Administration › Sources des fiches) ;
 une migration qui ajoute les valeurs par défaut d'un champ ne touche jamais un rang personnalisé (`customized`).
 
 Les **identifiants** suivent le même principe sans projection : `person_identifier` est la liste qu'affiche la fiche,

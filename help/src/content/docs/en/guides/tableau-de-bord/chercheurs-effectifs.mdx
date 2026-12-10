@@ -69,7 +69,12 @@ the chosen population and the method note. Each chart can also be exported as an
 
 - **Research FTE**: the value entered in the record (« Employment & contract » card).
   Otherwise, a default from the grade, flagged « estimated »: teacher-researcher 0.5,
-  researcher 1, support staff 0. A research FTE of 0 entered in the record is kept.
+  researcher 1. A research FTE of 0 entered in the record is kept. A record whose
+  [No research duty](/en/donnees/obligation-de-recherche/) box is ticked counts for 0, whatever FTE is entered.
+- **Research staff without research FTE**: engineers, technicians and other support grades
+  whose box is not ticked get no default. Without an FTE entered, they are out of the rate, and
+  the card gives their number (« research staff without a research FTE ») so that the
+  laboratory fills in the FTE or ticks the box.
 - **PhD students and emeriti never count in the rate**, even with a research FTE, nor do the
   members without research FTE. They stay in the headcount and the pyramid.
 - **Presence**: each year only counts for the share spent in the lab, from the membership

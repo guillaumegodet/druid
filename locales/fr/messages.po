@@ -63,133 +63,133 @@ msgstr "Erreur lors du rattachement LDAP"
 msgid "LDAP attachment interrupted after {0} record(s) written — {1}"
 msgstr "Rattachement LDAP interrompu après {0} fiche(s) écrite(s) — {1}"
 
-#: App.tsx:503
-#: App.tsx:510
+#: App.tsx:502
+#: App.tsx:509
 msgid "Server error"
 msgstr "Erreur serveur"
 
 #. placeholder {0}: sData.count
 #. placeholder {1}: pData.count
 #. placeholder {2}: pData.skipped ? t`, ${pData.skipped} skipped (no uid)` : ''
-#: App.tsx:511
+#: App.tsx:510
 msgid "SoVisu+ files updated: {0} structures (structures.csv), {1} people (people.csv){2}."
 msgstr "Fichiers SoVisu+ mis à jour : {0} structures (structures.csv), {1} personnes (people.csv){2}."
 
 #. placeholder {0}: pData.skipped
-#: App.tsx:511
+#: App.tsx:510
 msgid ", {0} skipped (no uid)"
 msgstr ", {0} ignorée(s) (sans uid)"
 
-#: App.tsx:513
+#: App.tsx:512
 msgid "Error synchronizing with SoVisu+"
 msgstr "Erreur lors de la synchronisation SoVisu+"
 
-#: App.tsx:523
+#: App.tsx:522
 msgid "LDAP synchronization: unavailable on this instance (no server job) — the comparison on the existing cache can still be viewed."
 msgstr "Synchronisation LDAP : indisponible sur cette instance (pas de job serveur) — la comparaison sur le cache existant reste consultable."
 
 #. placeholder {0}: trig.status
-#: App.tsx:533
+#: App.tsx:532
 msgid "LDAP synchronization trigger failed: {0}"
 msgstr "Déclenchement synchronisation LDAP : {0}"
 
-#: App.tsx:547
+#: App.tsx:546
 msgid "Error during the LDAP synchronization"
 msgstr "Erreur lors de la synchronisation LDAP"
 
-#: App.tsx:559
+#: App.tsx:558
 msgid "LDAP update applied: {updated} record(s) written to the directory."
 msgstr "Mise à jour LDAP appliquée : {updated} fiche(s) écrite(s) dans l'Annuaire."
 
-#: App.tsx:561
+#: App.tsx:560
 msgid "Error writing the LDAP updates"
 msgstr "Erreur lors de l'écriture des mises à jour LDAP"
 
 #. placeholder {0}: err.updated
 #. placeholder {1}: apiErrorText(err)
-#: App.tsx:568
+#: App.tsx:567
 msgid "LDAP write interrupted after {0} record(s) written — {1}"
 msgstr "Écriture LDAP interrompue après {0} fiche(s) écrite(s) — {1}"
 
 #. placeholder {0}: entries.length
-#: App.tsx:602
+#: App.tsx:601
 msgid "Validation applied: {0} record(s) written to the directory."
 msgstr "Validation appliquée : {0} fiche(s) écrite(s) dans l'Annuaire."
 
-#: App.tsx:604
+#: App.tsx:603
 msgid "Error applying the validations"
 msgstr "Erreur lors de l'application des validations"
 
-#: App.tsx:617
+#: App.tsx:616
 msgid "This record has no directory row: validation impossible."
 msgstr "Cette fiche n'a pas de ligne dans l'Annuaire : validation impossible."
 
-#: App.tsx:629
+#: App.tsx:628
 msgid "Error validating the record"
 msgstr "Erreur lors de la validation de la fiche"
 
-#: App.tsx:648
+#: App.tsx:647
 #: components/researchers/BulkDepartureModal.tsx:94
 msgid "Error while saving"
 msgstr "Erreur lors de l'enregistrement"
 
-#: App.tsx:657
+#: App.tsx:656
 msgid "This record has no directory row."
 msgstr "Cette fiche n'a pas de ligne dans l’annuaire."
 
-#: App.tsx:662
+#: App.tsx:661
 msgid "Error deleting the record"
 msgstr "Erreur lors de la suppression de la fiche"
 
-#: App.tsx:695
+#: App.tsx:694
 msgid "Error computing the LDAP structures diff"
 msgstr "Erreur lors du calcul du diff structures LDAP"
 
-#: App.tsx:709
+#: App.tsx:708
 msgid "LDAP structures: {updated} updated, {created} created in the directory."
 msgstr "Structures LDAP : {updated} mise(s) à jour, {created} création(s) dans l'Annuaire."
 
-#: App.tsx:711
+#: App.tsx:710
 msgid "Error writing the LDAP structures"
 msgstr "Erreur lors de l'écriture des structures LDAP"
 
-#: App.tsx:733
+#: App.tsx:732
 msgid "Error saving the structure"
 msgstr "Erreur lors de l'enregistrement de la structure"
 
-#: App.tsx:742
+#: App.tsx:741
 msgid "Profile {candidateId} flagged “Mixed identity” for {displayName}.\n"
 "Note (optional): who owns what, what should be split…"
 msgstr "Profil {candidateId} marqué « Identité mêlée » pour {displayName}.\n"
 "Note (facultative) : qui possède quoi, ce qu'il faudrait scinder…"
 
-#: App.tsx:751
+#: App.tsx:750
 msgid "Error loading the unified view"
 msgstr "Erreur lors du chargement de la vue unifiée"
 
-#: App.tsx:759
+#: App.tsx:758
 msgid "Unified alignment: unavailable on this instance (no server job to launch a run) — the review of already computed candidates can still be viewed."
 msgstr "Alignement unifié : indisponible sur cette instance (pas de job serveur pour lancer un run) — la revue des candidats déjà calculés reste consultable."
 
-#: App.tsx:773
+#: App.tsx:772
 msgid "Error during the unified alignment"
 msgstr "Erreur lors de l'alignement unifié"
 
-#: App.tsx:790
-#: App.tsx:806
+#: App.tsx:789
+#: App.tsx:805
 msgid "Error writing (unified view)"
 msgstr "Erreur lors de l'écriture (vue unifiée)"
 
-#: App.tsx:839
+#: App.tsx:838
 msgid "Error rejecting the candidate"
 msgstr "Erreur lors du rejet du candidat"
 
-#: App.tsx:1003
+#: App.tsx:1002
 msgid "Loading dashboard…"
 msgstr "Chargement du tableau de bord…"
 
-#: App.tsx:1024
-#: App.tsx:1037
+#: App.tsx:1023
+#: App.tsx:1036
 #: components/admin/EstablishmentAdmin.tsx:86
 #: components/admin/SourcePrioritiesAdmin.tsx:83
 #: components/dashboard/CallCandidates.tsx:127
@@ -211,20 +211,20 @@ msgstr "Chargement du tableau de bord…"
 msgid "Loading…"
 msgstr "Chargement…"
 
-#: App.tsx:1047
+#: App.tsx:1046
 msgid "View not found"
 msgstr "Vue introuvable"
 
-#: App.tsx:1071
+#: App.tsx:1070
 msgid "Your account has a “lab” right, but no directory record carries your identifier with a current laboratory — contact an administrator to have your record updated."
 msgstr "Votre compte a un droit « labo », mais aucune fiche de l'Annuaire ne porte votre identifiant avec un laboratoire en cours — contactez un administrateur pour faire mettre à jour votre fiche."
 
-#: App.tsx:1075
+#: App.tsx:1074
 msgid "No scope has been assigned to you in Druid yet — contact an administrator to attach you to a structure (Keycloak group <0>labo_viewer</0>, or <1>dashboard_viewer</1> under your lab)."
 msgstr "Aucun périmètre ne vous a été attribué dans Druid pour l'instant — contactez un administrateur pour qu'il vous rattache à une structure (groupe Keycloak <0>labo_viewer</0> ou <1>dashboard_viewer</1> sous votre labo)."
 
 #. placeholder {0}: UNIFIED_ALIGN_SOURCES.filter((s) => unifiedProgress?.[s]?.running).length
-#: App.tsx:1126
+#: App.tsx:1125
 msgid "Unified alignment: {0} source(s) running"
 msgstr "Alignement unifié : {0} référentiel(s) en cours"
 
@@ -7365,8 +7365,8 @@ msgid "All brackets {0}"
 msgstr "Ensemble {0}"
 
 #: components/dashboard/StaffSection.tsx:265
-msgid "Rate = publications ÷ (research FTE × years of presence in the lab over the period). Age = publication year − birth year. A publication counts once in each age bracket where it has an author present that year. PhD students, emeriti and members without research FTE are out of the rate. Research FTE: value of the Annuaire, otherwise default from the grade (teacher-researcher 0.5, researcher 1, support staff 0), flagged as estimated. Brackets of fewer than 3 people are merged with a neighbour. Authors are matched to members by name: a member publishing under another spelling counts 0. The current year stops at the reference date. « All brackets » counts each publication once: it is lower than the sum of the brackets, and its rate may lie below most of them (a publication co-signed by two brackets counts in each)."
-msgstr "Taux = publications ÷ (ETP recherche × années de présence au labo sur la période). Âge = année de publication − année de naissance. Une publication compte une fois dans chaque tranche d'âge où elle a un auteur présent cette année-là. Les doctorants, les émérites et les membres sans ETP recherche sont hors du taux. ETP recherche : valeur de l'Annuaire, sinon valeur par défaut selon le grade (enseignant-chercheur 0,5, chercheur 1, personnel d'appui 0), signalée comme estimée. Les tranches de moins de 3 personnes sont fusionnées avec une voisine. Les auteurs sont rapprochés des membres par le nom : un membre qui publie sous une autre graphie compte 0. L'année en cours s'arrête à la date de référence. « Toutes tranches » compte chaque publication une seule fois : le total est inférieur à la somme des tranches, et son taux peut être sous la plupart d'entre elles (une publication cosignée par deux tranches compte dans chacune)."
+msgid "Rate = publications ÷ (research FTE × years of presence in the lab over the period). Age = publication year − birth year. A publication counts once in each age bracket where it has an author present that year. PhD students, emeriti and members without research FTE are out of the rate. Research FTE: value of the Annuaire, otherwise default from the grade (teacher-researcher 0.5, researcher 1; no default for support grades), flagged as estimated; 0 when « No research duty » is ticked. Brackets of fewer than 3 people are merged with a neighbour. Authors are matched to members by name: a member publishing under another spelling counts 0. The current year stops at the reference date. « All brackets » counts each publication once: it is lower than the sum of the brackets, and its rate may lie below most of them (a publication co-signed by two brackets counts in each)."
+msgstr "Taux = publications ÷ (ETP recherche × années de présence au labo sur la période). Âge = année de publication − année de naissance. Une publication compte une fois dans chaque tranche d'âge où elle a un auteur présent cette année-là. Les doctorants, les émérites et les membres sans ETP recherche sont hors du taux. ETP recherche : valeur de l'Annuaire, sinon valeur par défaut selon le grade (enseignant-chercheur 0,5, chercheur 1 ; aucune pour les corps d'appui), signalée comme estimée ; 0 quand « Sans obligation de recherche » est cochée. Les tranches de moins de 3 personnes sont fusionnées avec une voisine. Les auteurs sont rapprochés des membres par le nom : un membre qui publie sous une autre graphie compte 0. L'année en cours s'arrête à la date de référence. « Toutes tranches » compte chaque publication une seule fois : le total est inférieur à la somme des tranches, et son taux peut être sous la plupart d'entre elles (une publication cosignée par deux tranches compte dans chacune)."
 
 #: components/dashboard/StaffSection.tsx:280
 msgid "Population"

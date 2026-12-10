@@ -30,6 +30,8 @@ détail.
   lui donne un grade propre (MCFEM, DREM, PREM). → [Statuts des personnes](/donnees/statuts-des-personnes/#émérites-et-retraités)
 - **Emploi** : le contrat de travail : employeur, grade, dates de début et de fin. À ne pas confondre
   avec l'appartenance.
+- **Sans obligation de recherche** : case de la fiche qui distingue le personnel d'appui (cochée) du personnel de
+  recherche (décochée). → [Obligation de recherche](/donnees/obligation-de-recherche/)
 - **Appartenance** : le lien daté entre une personne et une structure (laboratoire, équipe), indépendant du
   contrat de travail. → [Appartenances et rattachement](/donnees/appartenances-rattachement/)
 - **Rattachement principal** : l'appartenance qui compte pour la signature des publications et pour l'export vers

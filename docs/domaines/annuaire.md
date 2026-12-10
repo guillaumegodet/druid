@@ -23,6 +23,7 @@ script. Les tables et leurs liens sont décrits dans le [modèle de données](..
 | `lib/directory/institutionWrite.ts` | contrôles des établissements |
 | `lib/directory/siteImport.ts`, `lib/directory/peopleImport.ts` | import du site d'un labo, import d'un tableur |
 | `lib/presence.ts`, `lib/validation.ts`, `lib/emeritus.ts` | statut en trois axes, validation, éméritat |
+| `lib/researchDuty.ts`, `lib/researchDutyFilter.ts`, `lib/directory/pg/researchDutyBackfill.ts` | case « Sans obligation de recherche » : valeurs des sources, « à vérifier », reprise |
 | `lib/directory/pg/storage.ts` | assemblage, commun au serveur Node et aux Pages Functions |
 
 À l'écran : l'onglet **Chercheurs** (liste et fiche), **Structures**, **Administration › Établissements** et
@@ -133,6 +134,28 @@ script. Les tables et leurs liens sont décrits dans le [modèle de données](..
 18. Chaque import appliqué ouvre un lot (`import_batch`). Les valeurs qu'il a apportées aux champs fusionnés en portent
     le numéro, et **Annuler l'import** les retire puis recalcule les fiches ; les fiches, appartenances et identifiants
     créés restent.
+
+### Sans obligation de recherche
+
+19. **La case** (`person.no_research_duty`, nullable) est un champ fusionné par source. NULL = aucune source, lu comme
+    décoché par l'API (`employment.noResearchDuty`). Ordre par défaut (migration `20261210150000`) : `lab_file` 40,
+    `site` 50, `hr_file` 60, `grade_rule` 80, `legacy` 90 ; le labo passe avant la liste RH, à l'inverse des autres
+    champs, parce que lui seul sait lesquels de ses ingénieurs font de la recherche.
+20. **`grade_rule`** (`noResearchDutyFromGrade`) : décoché pour les enseignants-chercheurs, chercheurs, post-doctorants,
+    doctorants et émérites, coché pour les administratifs et les bibliothèques, rien pour les autres corps (ingénieurs,
+    techniciens, PH, PRAG, contractuels). Recalculé à chaque changement du grade ou du type d'emploi
+    (`reprojectField`). **`hr_file`** (`noResearchDutyFromPopulationType`) ne fait que décocher. **`legacy`** = l'ancien
+    libellé `LIB_TYPE_EMPLOI`, repris une fois le 2026-12-10 puis supprimé (migration `20261211090000`).
+21. **« À vérifier »** (`isResearchDutyUnverified`) : aucune source, ou seulement `legacy`. Le bouton « Confirmer » de la
+    fiche et l'action groupée (`PATCH /api/v1/people/no-research-duty`, limitée au labo pour un droit labo) écrivent
+    toujours une valeur `manual` ; une fiche réenregistrée sans toucher la case n'écrit rien.
+22. **Imports** : colonne optionnelle d'un tableur (`noResearchDuty`, alias « Sans obligation de recherche »,
+    « Personnel d'appui »), champ optionnel du document d'import de site, jamais déduit de la catégorie du parseur. Une
+    case « à vérifier » compte comme vide : la valeur importée est un complément.
+23. **Usages** : groupe `hors_recherche` des pages d'alignement (`alignGroupOf`, aussi `scripts/lib/align_common.cjs`) ;
+    colonne des exports de la liste et ligne de la fiche PDF ; option `excludeNoResearchDuty` de l'export ABES (cochée
+    par défaut) ; option `exclude_no_research_duty` de la console ETL (druid-biblio écarte alors ces fiches des
+    effectifs) ; ETP recherche à 0 dans druid-biblio et hors du compte « sans ETP » du tableau de bord.
 
 ## Tâches planifiées liées
 

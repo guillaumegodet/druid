@@ -8,6 +8,24 @@ sidebar:
 The changes in Druid you may notice, month by month. Some features only exist on the
 instances that have them (see [Instances and features](/en/donnees/instances-fonctionnalites/)).
 
+## December 2026
+
+### People
+
+- **« No research duty » box** in the Employment & contract card of the record: it tells the support staff from
+  the research staff and replaces the former HR label. A box nobody has checked shows **To verify**, with a
+  **Confirm** button. In the list: **Research duty** filter (More filters) and a bulk action to tick or untick
+  the selected records. Files of people accept a « Sans obligation de recherche » column. See
+  [Research duty](/en/donnees/obligation-de-recherche/).
+- The box puts the records in the **No research duty** tab of the alignment pages, is added to the list exports,
+  and the ABES export leaves the ticked records out by default.
+
+### Dashboard
+
+- **Research FTE**: a record ticked « No research duty » counts for 0; engineers and technicians not ticked no
+  longer get an FTE estimated at 0, and the card says how many research staff have no research FTE. See
+  [Read the staff](/en/guides/tableau-de-bord/chercheurs-effectifs/#method).
+
 ## October 2026
 
 ### Dashboard

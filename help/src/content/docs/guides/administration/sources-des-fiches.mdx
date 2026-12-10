@@ -13,8 +13,8 @@ import QuiOu from '../../../../components/QuiOu.astro';
 	disponibilite="instances sur PostgreSQL"
 />
 
-L'état civil et l'emploi d'une fiche (date de naissance, grade, civilité, type d'emploi, employeur, dates d'emploi)
-gardent la valeur de **chaque source** : annuaire LDAP, fichier RH, annuaire partenaire, site du labo, fichier d'un
+L'état civil et l'emploi d'une fiche (date de naissance, grade, civilité, type d'emploi, employeur, dates d'emploi,
+case **Sans obligation de recherche**) gardent la valeur de **chaque source** : annuaire LDAP, fichier RH, annuaire partenaire, site du labo, fichier d'un
 labo. La fiche affiche celle de la **source la plus fiable** qui en donne une. Cette page règle cet ordre, champ par
 champ.
 
@@ -29,6 +29,10 @@ Un **profil de départ** remplit l'ordre de tous les champs d'un coup : « Unive
 par défaut) ou « Sans LDAP » (l'export RH d'abord). Il reste à prévisualiser et enregistrer chaque champ.
 
 **Exporter (JSON)** télécharge les ordres en vigueur, par exemple pour les reprendre sur une autre instance.
+
+Pour la case **Sans obligation de recherche**, l'ordre par défaut met le fichier d'un labo et le site du labo avant
+le fichier RH : c'est le laboratoire qui sait lesquels de ses ingénieurs font de la recherche (voir
+[Obligation de recherche](/donnees/obligation-de-recherche/#doù-vient-sa-valeur)).
 
 ## Ce qui ne se règle pas
 

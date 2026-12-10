@@ -70,7 +70,12 @@ s'exporte aussi en image (voir [Exporter des données et des rapports](/guides/t
 
 - **ETP recherche** : la valeur saisie dans la fiche (carte « Emploi & contrat »). À défaut,
   une valeur par défaut selon le grade, signalée « estimée » : enseignant-chercheur 0,5,
-  chercheur 1, personnel d'appui 0. Un ETP recherche de 0 saisi dans la fiche est respecté.
+  chercheur 1. Un ETP recherche de 0 saisi dans la fiche est respecté. Une fiche dont la case
+  [Sans obligation de recherche](/donnees/obligation-de-recherche/) est cochée compte pour 0, quel que soit l'ETP saisi.
+- **Personnels de recherche sans ETP recherche** : ingénieurs, techniciens et autres corps
+  d'appui dont la case n'est pas cochée n'ont pas de valeur par défaut. Sans ETP saisi, ils sont
+  hors du taux, et la carte en donne le nombre (« personnels de recherche sans ETP recherche »)
+  pour que le laboratoire complète l'ETP ou coche la case.
 - **Doctorants et émérites ne comptent jamais dans le taux**, même avec un ETP recherche, ni
   les membres sans ETP recherche. Ils restent dans les effectifs et la pyramide.
 - **Présence** : chaque année ne compte que pour la part passée au labo, d'après les dates
