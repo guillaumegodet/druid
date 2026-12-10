@@ -15,6 +15,7 @@
     "lint:comments": "node scripts/tests/check_comments_lang.cjs --strict",
     "test:watch": "vitest",
     "merge:doublons": "mkdir -p scripts/.build && esbuild scripts/merge_doublons.ts --bundle --platform=node --format=cjs --outfile=scripts/.build/merge_doublons.cjs --log-level=warning && node scripts/.build/merge_doublons.cjs",
+    "build:consolidate": "mkdir -p scripts/.build && esbuild scripts/consolidate_values.ts --bundle --platform=node --format=cjs --external:pg-native --outfile=scripts/.build/consolidate_values.cjs --log-level=warning",
     "normalize:emeritus": "mkdir -p scripts/.build && esbuild scripts/normalize_emeritus.ts --bundle --platform=node --format=cjs --outfile=scripts/.build/normalize_emeritus.cjs --log-level=warning && node scripts/.build/normalize_emeritus.cjs",
     "export:abes": "mkdir -p scripts/.build && esbuild scripts/export_abes.ts --bundle --platform=node --format=cjs --external:xlsx --outfile=scripts/.build/export_abes.cjs --log-level=warning && node scripts/.build/export_abes.cjs",
     "db:migrate": "dbmate --migrations-dir db/migrations --no-dump-schema up",
