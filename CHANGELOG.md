@@ -15,12 +15,24 @@ données à exécuter au déploiement).
 ### Ajouté
 - **Champ « Sans obligation de recherche »** (modèle seulement) : colonne `person.no_research_duty`, fusionnée par
   source comme le grade (fichier du labo et site avant la liste RH, puis le corps, puis l'ancien libellé RH), exposée
-  par l'API (`employment.noResearchDuty`, provenance). Vide pour l'instant : la reprise, la fiche, les imports et les
-  pages d'alignement suivront. Il remplacera `LIB_TYPE_EMPLOI`.
+  par l'API (`employment.noResearchDuty`, provenance). La fiche, les imports et les pages d'alignement suivront. Il
+  remplacera `LIB_TYPE_EMPLOI`.
+- **« Sans obligation de recherche » d'après le corps** : à chaque changement du corps ou du type d'emploi (LDAP,
+  import, fiche, fusion), la valeur par défaut suit : décochée pour les enseignants-chercheurs, chercheurs,
+  post-docs, associés, doctorants et émérites, cochée pour les corps administratifs et de bibliothèque, aucune pour
+  les ingénieurs, techniciens, PH, PRAG et contractuels sans corps (au labo de décider).
+- **Reprise** `scripts/backfill_no_research_duty.ts` (simulation par défaut, `--apply`) : ancien libellé
+  `LIB_TYPE_EMPLOI` et valeur d'après le corps, chacun dans un lot d'import annulable.
 
 ### Modifié
 - **Pages d'alignement** : le groupe « Personnel » devient « Personnel de recherche », pour le distinguer des
   doctorants et du personnel sans obligation de recherche (onglet, fenêtre « Rechercher partout… », aide).
+
+### Migration
+- **Reprise « Sans obligation de recherche »**, après le déploiement : `node scripts/.build/backfill_no_research_duty.cjs`
+  (simulation, chiffres exacts), puis avec `--apply`. Sur une copie de la prod de Nantes du 2026-12-10 : 15 s, 3 703
+  valeurs de l'ancien libellé et 5 391 d'après le corps ; parmi les 8 073 membres actuels, 1 135 cochés, 5 341
+  décochés par une source, 1 597 sans source. Rejouable ; chaque source s'annule depuis la liste des imports.
 
 ## [3.0.0] — 2026-12-10
 
