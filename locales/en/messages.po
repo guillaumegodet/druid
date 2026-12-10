@@ -198,7 +198,7 @@ msgstr "Loading dashboard…"
 #: components/dashboard/NetworkTab.tsx:361
 #: components/dashboard/NewsletterPanel.tsx:277
 #: components/dashboard/PairsSection.tsx:340
-#: components/etl/EtlConsolePage.tsx:444
+#: components/etl/EtlConsolePage.tsx:447
 #: components/reports/HistoryDialog.tsx:75
 #: components/reports/ReportEditor.tsx:275
 #: components/reports/ReportsPage.tsx:134
@@ -650,7 +650,7 @@ msgstr "Cross-cutting selections of researchers (scientific council, projects, c
 #: components/admin/CallsProgrammesAdmin.tsx:158
 #: components/dashboard/PairsSection.tsx:81
 #: components/dashboard/pairsKpis.ts:40
-#: components/researchers/ListHeader.tsx:146
+#: components/researchers/ListHeader.tsx:149
 #: components/researchers/ResearcherPairsSection.tsx:69
 msgid "New"
 msgstr "New"
@@ -1017,7 +1017,7 @@ msgid "Saving…"
 msgstr "Saving…"
 
 #: components/StructureList.tsx:198
-#: components/etl/EtlConsolePage.tsx:354
+#: components/etl/EtlConsolePage.tsx:357
 msgid "Acronym"
 msgstr "Acronym"
 
@@ -1061,17 +1061,17 @@ msgid "Create a structure (team, unit, faculty, institution) in the directory"
 msgstr "Create a structure (team, unit, faculty, institution) in the directory"
 
 #: components/StructureList.tsx:250
-#: components/researchers/ListHeader.tsx:76
+#: components/researchers/ListHeader.tsx:79
 msgid "Export"
 msgstr "Export"
 
 #: components/StructureList.tsx:269
-#: components/researchers/ListHeader.tsx:103
+#: components/researchers/ListHeader.tsx:106
 msgid "Synchronise"
 msgstr "Synchronise"
 
 #: components/StructureList.tsx:278
-#: components/researchers/ListHeader.tsx:109
+#: components/researchers/ListHeader.tsx:112
 msgid "Force directory refresh"
 msgstr "Force directory refresh"
 
@@ -1488,7 +1488,7 @@ msgstr "Remove these keys? The features that use them stop at once."
 
 #: components/admin/ClientKeys.tsx:123
 #: components/dashboard/MarketShareSection.tsx:232
-#: components/etl/EtlConsolePage.tsx:474
+#: components/etl/EtlConsolePage.tsx:477
 #: components/reports/ShareDialog.tsx:128
 msgid "Remove"
 msgstr "Remove"
@@ -5822,7 +5822,7 @@ msgstr "Citations (already received)"
 
 #: components/dashboard/NewsTab.tsx:601
 #: components/dashboard/NewsTab.tsx:683
-#: components/researchers/AbesExportModal.tsx:230
+#: components/researchers/AbesExportModal.tsx:234
 #: components/researchers/FilterPanel.tsx:263
 #: components/researchers/LdapCandidatesPage.tsx:187
 #: components/researchers/LdapMovesPanel.tsx:170
@@ -6909,7 +6909,7 @@ msgid "None"
 msgstr "None"
 
 #: components/dashboard/ResearchersTab.tsx:208
-#: components/researchers/AbesExportModal.tsx:229
+#: components/researchers/AbesExportModal.tsx:233
 #: components/researchers/FilterPanel.tsx:302
 #: components/researchers/PeopleFileImport.tsx:14
 #: components/researchers/ResearcherTable.tsx:88
@@ -10497,245 +10497,249 @@ msgstr "Signature charter compliance"
 msgid "of the {0} analysable publications"
 msgstr "of the {0} analysable publications"
 
-#: components/etl/EtlConsolePage.tsx:190
+#: components/etl/EtlConsolePage.tsx:193
 msgid "ETL API unreachable"
 msgstr "ETL API unreachable"
 
-#: components/etl/EtlConsolePage.tsx:221
+#: components/etl/EtlConsolePage.tsx:224
 msgid "Structure could not be read"
 msgstr "Structure could not be read"
 
 #. placeholder {0}: d.config.acronym
 #. placeholder {1}: d.slug
-#: components/etl/EtlConsolePage.tsx:255
+#: components/etl/EtlConsolePage.tsx:258
 msgid "Structure “{0}” created (data/{1}/config.yaml). Run the regeneration to produce its data."
 msgstr "Structure “{0}” created (data/{1}/config.yaml). Run the regeneration to produce its data."
 
-#: components/etl/EtlConsolePage.tsx:256
+#: components/etl/EtlConsolePage.tsx:259
 msgid "Configuration saved. Hidden tabs and identity are picked up by the dashboard without regeneration."
 msgstr "Configuration saved. Hidden tabs and identity are picked up by the dashboard without regeneration."
 
-#: components/etl/EtlConsolePage.tsx:259
+#: components/etl/EtlConsolePage.tsx:262
 #: components/groups/AuthorResolveModal.tsx:64
 msgid "Save error"
 msgstr "Save error"
 
-#: components/etl/EtlConsolePage.tsx:280
+#: components/etl/EtlConsolePage.tsx:283
 #: components/groups/GroupDashboardSection.tsx:106
 msgid "Error at launch"
 msgstr "Error at launch"
 
-#: components/etl/EtlConsolePage.tsx:311
+#: components/etl/EtlConsolePage.tsx:314
 msgid "Structure to configure"
 msgstr "Structure to configure"
 
-#: components/etl/EtlConsolePage.tsx:313
+#: components/etl/EtlConsolePage.tsx:316
 msgid "➕ New structure"
 msgstr "➕ New structure"
 
 #. placeholder {0}: fmtDate(files.dashboard.updatedAt)
-#: components/etl/EtlConsolePage.tsx:323
+#: components/etl/EtlConsolePage.tsx:326
 msgid "Dashboard as of {0}"
 msgstr "Dashboard as of {0}"
 
-#: components/etl/EtlConsolePage.tsx:324
+#: components/etl/EtlConsolePage.tsx:327
 msgid "No dashboard generated yet"
 msgstr "No dashboard generated yet"
 
-#: components/etl/EtlConsolePage.tsx:329
+#: components/etl/EtlConsolePage.tsx:332
 #: components/groups/GroupDashboardSection.tsx:181
 msgid "View the dashboard"
 msgstr "View the dashboard"
 
-#: components/etl/EtlConsolePage.tsx:339
+#: components/etl/EtlConsolePage.tsx:342
 msgid "An ETL is already running for “{otherJob}” — one at a time; the regeneration will have to wait for it to finish."
 msgstr "An ETL is already running for “{otherJob}” — one at a time; the regeneration will have to wait for it to finish."
 
-#: components/etl/EtlConsolePage.tsx:346
+#: components/etl/EtlConsolePage.tsx:349
 msgid "1. Structure identity"
 msgstr "1. Structure identity"
 
-#: components/etl/EtlConsolePage.tsx:349
-#: components/etl/EtlConsolePage.tsx:473
+#: components/etl/EtlConsolePage.tsx:352
+#: components/etl/EtlConsolePage.tsx:476
 msgid "Full name"
 msgstr "Full name"
 
-#: components/etl/EtlConsolePage.tsx:351
+#: components/etl/EtlConsolePage.tsx:354
 msgid "Laboratoire de Psychologie des Pays de la Loire"
 msgstr "Laboratoire de Psychologie des Pays de la Loire"
 
-#: components/etl/EtlConsolePage.tsx:359
+#: components/etl/EtlConsolePage.tsx:362
 msgid "OpenAlex institution ID(s) — several IDs separated by “|” for a cluster"
 msgstr "OpenAlex institution ID(s) — several IDs separated by “|” for a cluster"
 
-#: components/etl/EtlConsolePage.tsx:365
+#: components/etl/EtlConsolePage.tsx:368
 msgid "Start year"
 msgstr "Start year"
 
-#: components/etl/EtlConsolePage.tsx:370
+#: components/etl/EtlConsolePage.tsx:373
 msgid "End year"
 msgstr "End year"
 
-#: components/etl/EtlConsolePage.tsx:376
+#: components/etl/EtlConsolePage.tsx:379
 msgid "Research FTE (0 = ratios hidden)"
 msgstr "Research FTE (0 = ratios hidden)"
 
-#: components/etl/EtlConsolePage.tsx:381
+#: components/etl/EtlConsolePage.tsx:384
 msgid "Contact email (OpenAlex polite pool)"
 msgstr "Contact email (OpenAlex polite pool)"
 
-#: components/etl/EtlConsolePage.tsx:385
+#: components/etl/EtlConsolePage.tsx:388
 msgid "Term for internal groupings"
 msgstr "Term for internal groupings"
 
-#: components/etl/EtlConsolePage.tsx:395
+#: components/etl/EtlConsolePage.tsx:398
 msgid "2. Data sources"
 msgstr "2. Data sources"
 
-#: components/etl/EtlConsolePage.tsx:397
+#: components/etl/EtlConsolePage.tsx:400
 msgid "BSO dump URL (downloaded automatically at generation)"
 msgstr "BSO dump URL (downloaded automatically at generation)"
 
-#: components/etl/EtlConsolePage.tsx:402
+#: components/etl/EtlConsolePage.tsx:405
 msgid "BSO affiliation markers (one per line: acronym, name, RNSR/UAI number…)"
 msgstr "BSO affiliation markers (one per line: acronym, name, RNSR/UAI number…)"
 
-#: components/etl/EtlConsolePage.tsx:408
+#: components/etl/EtlConsolePage.tsx:411
 #: components/structures/IdentifiersTab.tsx:155
 msgid "HAL collection"
 msgstr "HAL collection"
 
-#: components/etl/EtlConsolePage.tsx:413
+#: components/etl/EtlConsolePage.tsx:416
 msgid "HAL from year (0 = whole period)"
 msgstr "HAL from year (0 = whole period)"
 
-#: components/etl/EtlConsolePage.tsx:418
+#: components/etl/EtlConsolePage.tsx:421
 msgid "CRISalid structure uid (graph)"
 msgstr "CRISalid structure uid (graph)"
 
-#: components/etl/EtlConsolePage.tsx:424
+#: components/etl/EtlConsolePage.tsx:427
 msgid "Staff (Directory, validated researchers), Scimago quartiles and journal access (Nantilus + ISTEX) are handled automatically at each generation."
 msgstr "Staff (Directory, validated researchers), Scimago quartiles and journal access (Nantilus + ISTEX) are handled automatically at each generation."
 
-#: components/etl/EtlConsolePage.tsx:426
+#: components/etl/EtlConsolePage.tsx:429
 msgid "Nantilus HLM export missing: the “journal access” step will be skipped."
 msgstr "Nantilus HLM export missing: the “journal access” step will be skipped."
 
-#: components/etl/EtlConsolePage.tsx:433
+#: components/etl/EtlConsolePage.tsx:436
 msgid "3. Directory"
 msgstr "3. Directory"
 
-#: components/etl/EtlConsolePage.tsx:435
+#: components/etl/EtlConsolePage.tsx:438
 msgid "Acronym in the Directory (LABO field)"
 msgstr "Acronym in the Directory (LABO field)"
 
-#: components/etl/EtlConsolePage.tsx:442
+#: components/etl/EtlConsolePage.tsx:445
 msgid "Teams read from the Directory (structures, read-only)"
 msgstr "Teams read from the Directory (structures, read-only)"
 
-#: components/etl/EtlConsolePage.tsx:447
+#: components/etl/EtlConsolePage.tsx:450
 msgid "No team found in the Directory for this structure (auto-discovered from the staff list)."
 msgstr "No team found in the Directory for this structure (auto-discovered from the staff list)."
 
-#: components/etl/EtlConsolePage.tsx:464
+#: components/etl/EtlConsolePage.tsx:467
 msgid "4. Sub-structures and display"
 msgstr "4. Sub-structures and display"
 
-#: components/etl/EtlConsolePage.tsx:467
+#: components/etl/EtlConsolePage.tsx:470
 msgid "Composite institution: one row per laboratory (OpenAlex ID starting with I) for the per-lab breakdown."
 msgstr "Composite institution: one row per laboratory (OpenAlex ID starting with I) for the per-lab breakdown."
 
-#: components/etl/EtlConsolePage.tsx:482
+#: components/etl/EtlConsolePage.tsx:485
 msgid "Add a sub-structure"
 msgstr "Add a sub-structure"
 
-#: components/etl/EtlConsolePage.tsx:487
+#: components/etl/EtlConsolePage.tsx:490
 msgid "Tabs hidden in the dashboard (applied without regeneration)"
 msgstr "Tabs hidden in the dashboard (applied without regeneration)"
 
-#: components/etl/EtlConsolePage.tsx:500
+#: components/etl/EtlConsolePage.tsx:503
 msgid "Restrict the corpus to publications with at least one author from the staff list"
 msgstr "Restrict the corpus to publications with at least one author from the staff list"
 
-#: components/etl/EtlConsolePage.tsx:503
+#: components/etl/EtlConsolePage.tsx:508
+msgid "Leave staff with no research duty out of the staff list (applied at the next staff synchronization)"
+msgstr "Leave staff with no research duty out of the staff list (applied at the next staff synchronization)"
+
+#: components/etl/EtlConsolePage.tsx:511
 msgid "Signature charter template (empty = built-in template for the acronym)"
 msgstr "Signature charter template (empty = built-in template for the acronym)"
 
-#: components/etl/EtlConsolePage.tsx:505
+#: components/etl/EtlConsolePage.tsx:513
 msgid "Nantes Université, …, ACRONYM, UMR XXXX, F-44000 Nantes, France"
 msgstr "Nantes Université, …, ACRONYM, UMR XXXX, F-44000 Nantes, France"
 
-#: components/etl/EtlConsolePage.tsx:514
+#: components/etl/EtlConsolePage.tsx:522
 msgid "Create the structure"
 msgstr "Create the structure"
 
-#: components/etl/EtlConsolePage.tsx:514
+#: components/etl/EtlConsolePage.tsx:522
 msgid "Save the configuration"
 msgstr "Save the configuration"
 
-#: components/etl/EtlConsolePage.tsx:518
+#: components/etl/EtlConsolePage.tsx:526
 msgid "Save and regenerate the data"
 msgstr "Save and regenerate the data"
 
-#: components/etl/EtlConsolePage.tsx:522
+#: components/etl/EtlConsolePage.tsx:530
 msgid "Re-download the BSO dump"
 msgstr "Re-download the BSO dump"
 
-#: components/etl/EtlConsolePage.tsx:525
+#: components/etl/EtlConsolePage.tsx:533
 msgid "Unsaved changes"
 msgstr "Unsaved changes"
 
-#: components/etl/EtlConsolePage.tsx:541
+#: components/etl/EtlConsolePage.tsx:549
 msgid "Log of the last generation"
 msgstr "Log of the last generation"
 
 #. placeholder {0}: fmtDate(status?.startedAt)
-#: components/etl/EtlConsolePage.tsx:543
+#: components/etl/EtlConsolePage.tsx:551
 msgid "Running since {0}"
 msgstr "Running since {0}"
 
 #. placeholder {0}: fmtDate(status?.endedAt)
-#: components/etl/EtlConsolePage.tsx:544
+#: components/etl/EtlConsolePage.tsx:552
 msgid "Finished on {0}"
 msgstr "Finished on {0}"
 
 #. placeholder {0}: fmtDate(status?.endedAt)
-#: components/etl/EtlConsolePage.tsx:545
+#: components/etl/EtlConsolePage.tsx:553
 msgid "Failed on {0}"
 msgstr "Failed on {0}"
 
-#: components/etl/EtlConsolePage.tsx:546
+#: components/etl/EtlConsolePage.tsx:554
 msgid "Never run from this console"
 msgstr "Never run from this console"
 
 #. placeholder {0}: status?.warnings?.length
-#: components/etl/EtlConsolePage.tsx:552
+#: components/etl/EtlConsolePage.tsx:560
 msgid "{0} warning(s) — see the log."
 msgstr "{0} warning(s) — see the log."
 
-#: components/etl/EtlConsolePage.tsx:556
+#: components/etl/EtlConsolePage.tsx:564
 msgid "— no log —"
 msgstr "— no log —"
 
-#: components/etl/EtlConsolePage.tsx:560
+#: components/etl/EtlConsolePage.tsx:568
 msgid "Structure files"
 msgstr "Structure files"
 
-#: components/etl/EtlConsolePage.tsx:563
-#: components/etl/EtlConsolePage.tsx:565
-#: components/etl/EtlConsolePage.tsx:568
 #: components/etl/EtlConsolePage.tsx:571
 #: components/etl/EtlConsolePage.tsx:573
+#: components/etl/EtlConsolePage.tsx:576
+#: components/etl/EtlConsolePage.tsx:579
+#: components/etl/EtlConsolePage.tsx:581
 msgid "missing"
 msgstr "missing"
 
 #. placeholder {0}: files.effectifs.rows ?? 0
 #. placeholder {1}: fmtDate(files.effectifs.updatedAt)
-#: components/etl/EtlConsolePage.tsx:568
+#: components/etl/EtlConsolePage.tsx:576
 msgid "{0} members — {1}"
 msgstr "{0} members — {1}"
 
-#: components/etl/EtlConsolePage.tsx:570
+#: components/etl/EtlConsolePage.tsx:578
 msgid "BSO dump"
 msgstr "BSO dump"
 
@@ -11547,126 +11551,130 @@ msgid "Offered to everyone in « New report », on the structure and period they
 msgstr "Offered to everyone in « New report », on the structure and period they choose."
 
 #. placeholder {0}: apiErrorText(e)
-#: components/researchers/AbesExportModal.tsx:142
+#: components/researchers/AbesExportModal.tsx:145
 msgid "Records marked, but the ABES tasks could not be closed: {0}"
 msgstr "Records marked, but the ABES tasks could not be closed: {0}"
 
-#: components/researchers/AbesExportModal.tsx:161
+#: components/researchers/AbesExportModal.tsx:164
 msgid "ABES export — IdRef enrichment"
 msgstr "ABES export — IdRef enrichment"
 
 #. placeholder {0}: researchers.length
-#: components/researchers/AbesExportModal.tsx:163
+#: components/researchers/AbesExportModal.tsx:166
 msgid "Identifiers (035), affiliations (510) and notes (340) known to Druid but missing from IdRef records. Scope = the filtered list ({0} records)."
 msgstr "Identifiers (035), affiliations (510) and notes (340) known to Druid but missing from IdRef records. Scope = the filtered list ({0} records)."
 
-#: components/researchers/AbesExportModal.tsx:178
+#: components/researchers/AbesExportModal.tsx:181
 msgid "Validated records only"
 msgstr "Validated records only"
 
-#: components/researchers/AbesExportModal.tsx:179
+#: components/researchers/AbesExportModal.tsx:182
 msgid "Exclude PhD students and adjuncts"
 msgstr "Exclude PhD students and adjuncts"
 
-#: components/researchers/AbesExportModal.tsx:180
+#: components/researchers/AbesExportModal.tsx:183
+msgid "Exclude staff with no research duty"
+msgstr "Exclude staff with no research duty"
+
+#: components/researchers/AbesExportModal.tsx:184
 msgid "Propose 340 notes"
 msgstr "Propose 340 notes"
 
-#: components/researchers/AbesExportModal.tsx:181
+#: components/researchers/AbesExportModal.tsx:185
 msgid "“No record” sheet (people without IdRef)"
 msgstr "“No record” sheet (people without IdRef)"
 
-#: components/researchers/AbesExportModal.tsx:182
+#: components/researchers/AbesExportModal.tsx:186
 msgid "Include rows already sent"
 msgstr "Include rows already sent"
 
-#: components/researchers/AbesExportModal.tsx:184
+#: components/researchers/AbesExportModal.tsx:188
 msgid "Employer Nantes Université, status INTERNE, validated records"
 msgstr "Employer Nantes Université, status INTERNE, validated records"
 
-#: components/researchers/AbesExportModal.tsx:185
+#: components/researchers/AbesExportModal.tsx:189
 msgid "Preset “Nantes U validated”"
 msgstr "Preset “Nantes U validated”"
 
-#: components/researchers/AbesExportModal.tsx:192
+#: components/researchers/AbesExportModal.tsx:196
 msgid "Loading structures, institutions and the IdRef cache…"
 msgstr "Loading structures, institutions and the IdRef cache…"
 
-#: components/researchers/AbesExportModal.tsx:197
+#: components/researchers/AbesExportModal.tsx:201
 msgid "records in scope"
 msgstr "records in scope"
 
-#: components/researchers/AbesExportModal.tsx:198
+#: components/researchers/AbesExportModal.tsx:202
 msgid "with IdRef"
 msgstr "with IdRef"
 
-#: components/researchers/AbesExportModal.tsx:199
+#: components/researchers/AbesExportModal.tsx:203
 msgid "rows to send"
 msgstr "rows to send"
 
-#: components/researchers/AbesExportModal.tsx:200
+#: components/researchers/AbesExportModal.tsx:204
 #: components/researchers/UnifiedAlignPage.tsx:702
 msgid "conflicts"
 msgstr "conflicts"
 
-#: components/researchers/AbesExportModal.tsx:201
+#: components/researchers/AbesExportModal.tsx:205
 msgid "record not re-read"
 msgstr "record not re-read"
 
-#: components/researchers/AbesExportModal.tsx:202
+#: components/researchers/AbesExportModal.tsx:206
 msgid "already sent"
 msgstr "already sent"
 
-#: components/researchers/AbesExportModal.tsx:203
+#: components/researchers/AbesExportModal.tsx:207
 msgid "structures to create"
 msgstr "structures to create"
 
 #. placeholder {0}: diff.stats.sansCache
-#: components/researchers/AbesExportModal.tsx:208
+#: components/researchers/AbesExportModal.tsx:212
 msgid "{0} records have an IdRef but their notice has not been re-read: run “Align IdRef → Verify existing” then reopen this export."
 msgstr "{0} records have an IdRef but their notice has not been re-read: run “Align IdRef → Verify existing” then reopen this export."
 
-#: components/researchers/AbesExportModal.tsx:224
+#: components/researchers/AbesExportModal.tsx:228
 #: components/researchers/UnifiedAlignPage.tsx:730
 msgid "Person"
 msgstr "Person"
 
-#: components/researchers/AbesExportModal.tsx:232
+#: components/researchers/AbesExportModal.tsx:236
 #: lib/tasks.ts:118
 msgid "Comment"
 msgstr "Comment"
 
-#: components/researchers/AbesExportModal.tsx:250
+#: components/researchers/AbesExportModal.tsx:254
 msgid "No row to send with these options."
 msgstr "No row to send with these options."
 
 #. placeholder {0}: preview.length
 #. placeholder {1}: diff.enrichissements.length
-#: components/researchers/AbesExportModal.tsx:256
+#: components/researchers/AbesExportModal.tsx:260
 msgid "Preview of the first {0} rows out of {1}."
 msgstr "Preview of the first {0} rows out of {1}."
 
-#: components/researchers/AbesExportModal.tsx:268
+#: components/researchers/AbesExportModal.tsx:272
 msgid "{marked} records marked as sent on {extractionDate}."
 msgstr "{marked} records marked as sent on {extractionDate}."
 
-#: components/researchers/AbesExportModal.tsx:269
+#: components/researchers/AbesExportModal.tsx:273
 msgid "{tasksClosed} « ABES batch » task(s) closed."
 msgstr "{tasksClosed} « ABES batch » task(s) closed."
 
-#: components/researchers/AbesExportModal.tsx:272
+#: components/researchers/AbesExportModal.tsx:276
 msgid "Workbook: sheets enrichissements, conflits, sans_notice, structures."
 msgstr "Workbook: sheets enrichissements, conflits, sans_notice, structures."
 
-#: components/researchers/AbesExportModal.tsx:274
+#: components/researchers/AbesExportModal.tsx:278
 msgid "Format and action vocabulary"
 msgstr "Format and action vocabulary"
 
-#: components/researchers/AbesExportModal.tsx:280
+#: components/researchers/AbesExportModal.tsx:284
 msgid "XLSX workbook"
 msgstr "XLSX workbook"
 
-#: components/researchers/AbesExportModal.tsx:283
+#: components/researchers/AbesExportModal.tsx:287
 msgid "Mark as sent"
 msgstr "Mark as sent"
 
@@ -12009,6 +12017,7 @@ msgstr "Search the missing identifiers"
 #: components/researchers/FilterPanel.tsx:180
 #: components/researchers/FilterPanel.tsx:237
 #: components/researchers/GeneralTab.tsx:155
+#: components/researchers/ListHeader.tsx:58
 #: components/researchers/PeopleFileImport.tsx:16
 #: components/researchers/ResearcherTable.tsx:123
 #: components/researchers/SiteImportReview.tsx:14
@@ -12026,7 +12035,7 @@ msgstr "Scope: all structures"
 
 #: components/researchers/AlignLaunchModal.tsx:101
 #: components/researchers/FilterPanel.tsx:181
-#: components/researchers/ListHeader.tsx:63
+#: components/researchers/ListHeader.tsx:66
 msgid "Research staff"
 msgstr "Research staff"
 
@@ -12043,7 +12052,7 @@ msgid "All records of the scope (full rerun)"
 msgstr "All records of the scope (full rerun)"
 
 #: components/researchers/AlignLaunchModal.tsx:129
-#: components/researchers/ListHeader.tsx:140
+#: components/researchers/ListHeader.tsx:143
 #: components/researchers/TodoPage.tsx:66
 msgid "To process"
 msgstr "To process"
@@ -13613,34 +13622,44 @@ msgstr "Apply ({0})"
 msgid "Email"
 msgstr "Email"
 
-#: components/researchers/ListHeader.tsx:69
+#: components/researchers/ListHeader.tsx:58
+#: components/researchers/MergeResearchersModal.tsx:89
+msgid "yes"
+msgstr "yes"
+
+#: components/researchers/ListHeader.tsx:58
+#: components/researchers/MergeResearchersModal.tsx:89
+msgid "no"
+msgstr "no"
+
+#: components/researchers/ListHeader.tsx:72
 msgid "Management and validation of researcher identities"
 msgstr "Management and validation of researcher identities"
 
-#: components/researchers/ListHeader.tsx:92
+#: components/researchers/ListHeader.tsx:95
 msgid "Identifiers, affiliations and notes missing from IdRef records, for ABES"
 msgstr "Identifiers, affiliations and notes missing from IdRef records, for ABES"
 
-#: components/researchers/ListHeader.tsx:94
+#: components/researchers/ListHeader.tsx:97
 msgid "ABES export (IdRef)"
 msgstr "ABES export (IdRef)"
 
-#: components/researchers/ListHeader.tsx:117
+#: components/researchers/ListHeader.tsx:120
 #: components/researchers/ValidationImportReview.tsx:76
 msgid "Import a validated list"
 msgstr "Import a validated list"
 
-#: components/researchers/ListHeader.tsx:123
+#: components/researchers/ListHeader.tsx:126
 #: components/researchers/PeopleFileImport.tsx:162
 msgid "Import researchers from a file"
 msgstr "Import researchers from a file"
 
-#: components/researchers/ListHeader.tsx:129
+#: components/researchers/ListHeader.tsx:132
 #: components/researchers/SiteImportReview.tsx:117
 msgid "Import a lab website directory"
 msgstr "Import a lab website directory"
 
-#: components/researchers/ListHeader.tsx:138
+#: components/researchers/ListHeader.tsx:141
 msgid "Duplicates to merge or qualify, and tasks to carry out outside Druid (IdRef, ORCID, HAL…)"
 msgstr "Duplicates to merge or qualify, and tasks to carry out outside Druid (IdRef, ORCID, HAL…)"
 
@@ -13683,14 +13702,6 @@ msgstr "restored (G-{0})"
 #: components/researchers/MergeResearchersModal.tsx:55
 msgid "One of the two records cannot be found in the directory (already merged or deleted?)"
 msgstr "One of the two records cannot be found in the directory (already merged or deleted?)"
-
-#: components/researchers/MergeResearchersModal.tsx:89
-msgid "yes"
-msgstr "yes"
-
-#: components/researchers/MergeResearchersModal.tsx:89
-msgid "no"
-msgstr "no"
 
 #: components/researchers/MergeResearchersModal.tsx:95
 msgid "the manually validated row wins"
@@ -15225,8 +15236,8 @@ msgid "No research duty ({0})"
 msgstr "No research duty ({0})"
 
 #: components/researchers/UnifiedAlignPage.tsx:631
-msgid "Permanent or non-permanent staff with no statutory research duty (LIB_TYPE_EMPLOI) — may hold researcher identifiers, but aligning them is a low priority, as for PhD students"
-msgstr "Permanent or non-permanent staff with no statutory research duty (LIB_TYPE_EMPLOI) — may hold researcher identifiers, but aligning them is a low priority, as for PhD students"
+msgid "Records with the « No research duty » box ticked (support staff) — they may hold researcher identifiers, but aligning them is a low priority, as for PhD students"
+msgstr "Records with the « No research duty » box ticked (support staff) — they may hold researcher identifiers, but aligning them is a low priority, as for PhD students"
 
 #: components/researchers/UnifiedAlignPage.tsx:635
 msgid "Choose the sources, see the number of records and the cost, then start the search on the filtered lab and group"

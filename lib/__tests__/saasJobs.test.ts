@@ -44,7 +44,7 @@ describe('estimate of a people run', () => {
     rec(1, { uid_dyna: 'u1', LABO: 'LS2N', ORCID: '', IdHAL: '', OpenAlex_ids: '', ID_SCOPUS: 0 }),
     rec(2, { uid_dyna: 'u2', LABO: 'LS2N', ORCID: '0000-0000-0000-0000', IdHAL: 'x', OpenAlex_ids: 'A1234567', ID_SCOPUS: 123456 }),
     rec(3, { LABO: 'GEM', TYPE_EMPLOI: 'DOCTORANT', ORCID: '', IdHAL_i: '42', OpenAlex_ids: '', statut_dyna: 'DEPART' }),
-    rec(4, { LABO: 'GEM', LIB_TYPE_EMPLOI: "Personnel n'ayant pas d'obligation statutaire de recherche", ORCID: '', ID_SCOPUS: 'absent' }),
+    rec(4, { LABO: 'GEM', no_research_duty: true, ORCID: '', ID_SCOPUS: 'absent' }),
   ];
   it('eligible and pending per source, groups and labs', () => {
     expect(alignGroupOf(alignTargetOf(records[2]))).toBe('doctorants');

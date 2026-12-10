@@ -36,6 +36,8 @@ export interface AbesExportOptions {
   validatedOnly?: boolean;
   /** Employment types to exclude (column `TYPE_EMPLOI`, e.g. DOCTORANT, VACATAIRE), compared in uppercase. */
   excludeEmploymentTypes?: string[];
+  /** Leave out the records whose « No research duty » box is ticked (support staff). */
+  excludeNoResearchDuty?: boolean;
   /** Produce the `sans_notice` sheet (records without IdRef but with another strong identifier). */
   includeSansNotice?: boolean;
   /** Propose 340 notes (otherwise only 035 + 510). */
@@ -298,6 +300,7 @@ const inScope = (r: Researcher, o: AbesExportOptions): boolean => {
     const t = String(r.employment?.contractType || '').toUpperCase();
     if (o.excludeEmploymentTypes.some((x) => t === x.toUpperCase())) return false;
   }
+  if (o.excludeNoResearchDuty && r.employment?.noResearchDuty === true) return false;
   return true;
 };
 

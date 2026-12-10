@@ -27,10 +27,18 @@ données à exécuter au déploiement).
   (annulable), seulement quand elle est retenue à la revue : complément d'une case que personne n'a vérifiée,
   différence cochée, ou création. Une case cochée à la main reste ; la valeur contraire de l'import devient un
   conflit à revoir.
+- **Exports** : colonne « Sans obligation de recherche » dans les exports CSV et Excel de la liste (pour écarter ces
+  personnels, filtrer la liste avant d'exporter) ; option « Exclure les personnels sans obligation de recherche »
+  de l'export ABES, cochée par défaut ; option de la console ETL qui les exclut des effectifs envoyés au tableau de
+  bord d'une structure (décochée par défaut, prise en compte par druid-biblio à la synchronisation des effectifs).
 
 ### Modifié
 - **Liste des chercheurs** : sous le nom, le corps et une pastille « Sans obligation de recherche » remplacent
   l'ancien libellé RH (`LIB_TYPE_EMPLOI`).
+- **Pages d'alignement** : l'onglet « Sans obligation de recherche » (et l'estimation des groupes, y compris pour les
+  instances SaaS) lit la case de la fiche au lieu de l'ancien libellé RH ; « Personnel de recherche » regroupe toutes
+  les autres fiches hors doctorants.
+- **Fiche PDF** : la ligne « Typologie » (ancien libellé RH) laisse place à « Sans obligation de recherche ».
 
 ## [3.1.0] — 2026-12-10
 

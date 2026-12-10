@@ -22,7 +22,8 @@ interface AlignTarget {
   scopus: string;
   labo: string;
   typeEmploi: string;
-  libTypeEmploi: string;
+  /** « Sans obligation de recherche » box (lib/researchDuty.ts). */
+  noResearchDuty: boolean;
   statut: string;
 }
 
@@ -33,7 +34,7 @@ export const alignTargetOf = (rec: { id: number; fields: Record<string, any> }):
   return {
     recId: rec.id, key: s(f.uid_dyna) || `g${rec.id}`, first: s(f.Prenom), last: s(f.Nom), idref: s(f.IdRef), orcid: s(f.ORCID),
     idhal: s(f.IdHAL), idhalI: s(f.IdHAL_i), openalexIds: s(f.OpenAlex_ids), scopus: s(f.ID_SCOPUS), labo: s(f.LABO),
-    typeEmploi: s(f.TYPE_EMPLOI), libTypeEmploi: s(f.LIB_TYPE_EMPLOI), statut: s(f.statut_dyna),
+    typeEmploi: s(f.TYPE_EMPLOI), noResearchDuty: f.no_research_duty === true, statut: s(f.statut_dyna),
   };
 };
 
@@ -81,7 +82,7 @@ const ALIGN_COST: Record<PeopleAlignSource, Partial<Record<AlignRunMode, Record<
 };
 
 const isDoctorant = (p: AlignTarget) => p.typeEmploi.trim().toUpperCase() === 'DOCTORANT';
-const isHorsRecherche = (p: AlignTarget) => /n'ayant pas d'obligation statutaire de recherche/i.test(p.libTypeEmploi.replace(/[’‘]/g, "'"));
+const isHorsRecherche = (p: AlignTarget) => p.noResearchDuty;
 export const alignGroupOf = (p: AlignTarget): 'personnel' | 'doctorants' | 'hors_recherche' => (isDoctorant(p) ? 'doctorants' : isHorsRecherche(p) ? 'hors_recherche' : 'personnel');
 
 interface EstimateScope { mode: AlignRunMode; labo?: string; group?: string }

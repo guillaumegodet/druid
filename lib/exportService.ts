@@ -152,7 +152,7 @@ export const ExportService = {
         ['Employeur', researcher.employment.employer],
         ['Type de contrat', researcher.employment.contractType || 'N/A'],
         ['Grade', researcher.employment.grade || 'N/A'],
-        ['Typologie', researcher.employment.internalTypology || 'N/A'],
+        ['Sans obligation de recherche', researcher.employment.noResearchDuty ? 'Oui' : 'Non'],
       ],
       theme: 'grid',
       styles: { fontSize: 10 }

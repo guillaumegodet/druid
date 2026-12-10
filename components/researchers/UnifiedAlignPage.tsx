@@ -628,7 +628,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
             {groupBtn('personnel', <Users className="w-3.5 h-3.5" />, <Trans>Research staff ({groupCounts.personnel})</Trans>)}
             {groupBtn('doctorants', <GraduationCap className="w-3.5 h-3.5" />, <Trans>PhD students ({groupCounts.doctorants})</Trans>)}
             {groupBtn('hors_recherche', <Briefcase className="w-3.5 h-3.5" />, <Trans>No research duty ({groupCounts.hors_recherche})</Trans>,
-              t`Permanent or non-permanent staff with no statutory research duty (LIB_TYPE_EMPLOI) — may hold researcher identifiers, but aligning them is a low priority, as for PhD students`)}
+              t`Records with the « No research duty » box ticked (support staff) — they may hold researcher identifiers, but aligning them is a low priority, as for PhD students`)}
           </div>
           <div className="flex-1" />
           {canRun && <PixelBtn onClick={confirmRerun} disabled={anyRunning} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong"

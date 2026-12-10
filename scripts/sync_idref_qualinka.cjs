@@ -64,8 +64,8 @@ const FORCE = hasFlag('force');                          // --force: reprocesses
 const LABO_FILTER = (getArg('labo', '') || '').trim().toUpperCase(); // `--labo=SIGLE`: only processes this lab (`LABO` column)
 // --group=personnel|doctorants|hors_recherche: scopes the active tab of the Alignement IdRef page.
 // « doctorants » = TYPE_EMPLOI=DOCTORANT (LIB_TYPE_EMPLOI is NOT reliable for this sort: empty for
-// almost all PhD students in the Nantes Annuaire, checked 2026-09-07); « hors_recherche » = HR label
-// « Personnel [non] titulaire n'ayant pas d'obligation statutaire de recherche »; « personnel » = the rest.
+// almost all PhD students in the Nantes Annuaire, checked 2026-09-07); « hors_recherche » = the « Sans obligation
+// de recherche » box (lib/researchDuty.ts); « personnel » = the rest.
 // Applied by selectTargets (scripts/lib/align_targets.cjs) with alignGroupOf of scripts/lib/align_common.cjs.
 const GROUP_FILTER = (getArg('group', '') || '').trim().toLowerCase();
 const RECORD = parseInt(getArg('record', '0'), 10) || 0;   // --record=<Grist row>: that record only, even if already processed
@@ -369,7 +369,7 @@ async function enrichIdentifiers(ppn) {
 // (computeIdrefAlignDiff finds the record by its id, not by uid_dyna).
 async function fetchAnnuaire() {
   // common.fetchAnnuaire() already returns recId/key/uid/first/last/idref/labo/orcid/idhal/
-  // typeEmploi/libTypeEmploi (superset schema of the
+  // typeEmploi/noResearchDuty (superset schema of the
   // Centrale fork merge); only the filter (a name is enough, uid not required) is specific to this alignment.
   return (await common.fetchAnnuaire()).filter((p) => p.first || p.last);
 }

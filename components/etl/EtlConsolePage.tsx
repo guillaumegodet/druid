@@ -32,6 +32,7 @@ interface FormState {
   sous_structures: SousStructure[];
   druid_tabs_hidden: string[];
   filter_to_effectifs: boolean;
+  exclude_no_research_duty: boolean;
   directory_labo_acronyme: string;
   charte_modele: string;
 }
@@ -40,7 +41,7 @@ const EMPTY_FORM: FormState = {
   name: '', acronym: '', openalex_id: '', year_from: 2020, year_to: currentYear, etpr: 0,
   mailto: '', team_label: 'équipe', bso_markers: '', bso_url: '', hal_collection: '',
   hal_year_from: 0, crisalid_structure_uid: '', sous_structures: [], druid_tabs_hidden: [],
-  filter_to_effectifs: false, directory_labo_acronyme: '', charte_modele: '',
+  filter_to_effectifs: false, exclude_no_research_duty: false, directory_labo_acronyme: '', charte_modele: '',
 };
 
 /** Acronym of the structure in the directory; `grist` is the former name, read for one version (D6). */
@@ -63,6 +64,7 @@ const fromConfig = (c: StructureConfig): FormState => ({
   sous_structures: (c.sous_structures || []).map((s) => ({ id: s.id || '', acronym: s.acronym || '', name: s.name || '' })),
   druid_tabs_hidden: c.druid_tabs_hidden || [],
   filter_to_effectifs: Boolean(c.filter_to_effectifs),
+  exclude_no_research_duty: Boolean(c.exclude_no_research_duty),
   directory_labo_acronyme: directoryLab(c),
   charte_modele: c.charte?.modele || '',
 });
@@ -84,6 +86,7 @@ const toPayload = (f: FormState): StructureConfigPayload => ({
   sous_structures: f.sous_structures,
   druid_tabs_hidden: f.druid_tabs_hidden,
   filter_to_effectifs: f.filter_to_effectifs,
+  exclude_no_research_duty: f.exclude_no_research_duty,
   directory: { labo_acronyme: f.directory_labo_acronyme },
   charte: { modele: f.charte_modele },
 });
@@ -498,6 +501,11 @@ export const EtlConsolePage: React.FC<{
           <label className="flex items-center gap-2 text-[12.5px] text-ink dark:text-[#f5f2ea]">
             <input type="checkbox" checked={form.filter_to_effectifs} onChange={(e) => update('filter_to_effectifs', e.target.checked)} disabled={busy} />
             <Trans>Restrict the corpus to publications with at least one author from the staff list</Trans>
+          </label>
+          {/* D9 of the no-research-duty plan: off by default so that existing reports do not move. */}
+          <label className="flex items-center gap-2 text-[12.5px] text-ink dark:text-[#f5f2ea]">
+            <input type="checkbox" checked={form.exclude_no_research_duty} onChange={(e) => update('exclude_no_research_duty', e.target.checked)} disabled={busy} />
+            <Trans>Leave staff with no research duty out of the staff list (applied at the next staff synchronization)</Trans>
           </label>
           <label className={labelCls}>
             <Trans>Signature charter template (empty = built-in template for the acronym)</Trans>

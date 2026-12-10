@@ -55,6 +55,8 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
 
   const [validatedOnly, setValidatedOnly] = useState(true);
   const [excludePhdStudents, setExcludeDoctorants] = useState(true);
+  // D9 of the no-research-duty plan: support staff have no IdRef authority to enrich, ticked by default.
+  const [excludeNoResearchDuty, setExcludeNoResearchDuty] = useState(true);
   const [proposeNotes, setProposeNotes] = useState(true);
   const [includeSansNotice, setIncludeSansNotice] = useState(false);
   const [includeAlreadySent, setIncludeAlreadySent] = useState(false);
@@ -90,12 +92,13 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
       extractionDate,
       validatedOnly,
       excludeEmploymentTypes: excludePhdStudents ? ['DOCTORANT', 'VACATAIRE'] : [],
+      excludeNoResearchDuty,
       proposeNotes,
       includeSansNotice,
       alreadySent: sentHashes,
       includeAlreadySent,
     });
-  }, [researchers, structures, etablissements, cache, alreadySent, validatedOnly, excludePhdStudents, proposeNotes, includeSansNotice, includeAlreadySent, extractionDate]);
+  }, [researchers, structures, etablissements, cache, alreadySent, validatedOnly, excludePhdStudents, excludeNoResearchDuty, proposeNotes, includeSansNotice, includeAlreadySent, extractionDate]);
 
   const fileBase = `abes-idref-${extractionDate}`;
 
@@ -177,6 +180,7 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <label className={checkbox}><input type="checkbox" checked={validatedOnly} onChange={(e) => setValidatedOnly(e.target.checked)} /> <Trans>Validated records only</Trans></label>
             <label className={checkbox}><input type="checkbox" checked={excludePhdStudents} onChange={(e) => setExcludeDoctorants(e.target.checked)} /> <Trans>Exclude PhD students and adjuncts</Trans></label>
+            <label className={checkbox}><input type="checkbox" checked={excludeNoResearchDuty} onChange={(e) => setExcludeNoResearchDuty(e.target.checked)} /> <Trans>Exclude staff with no research duty</Trans></label>
             <label className={checkbox}><input type="checkbox" checked={proposeNotes} onChange={(e) => setProposeNotes(e.target.checked)} /> <Trans>Propose 340 notes</Trans></label>
             <label className={checkbox}><input type="checkbox" checked={includeSansNotice} onChange={(e) => setIncludeSansNotice(e.target.checked)} /> <Trans>“No record” sheet (people without IdRef)</Trans></label>
             <label className={checkbox}><input type="checkbox" checked={includeAlreadySent} onChange={(e) => setIncludeAlreadySent(e.target.checked)} /> <Trans>Include rows already sent</Trans></label>
