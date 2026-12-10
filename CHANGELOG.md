@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.2.0] — 2026-12-10
+
 ### Ajouté
 - **Case « Sans obligation de recherche » sur la fiche** (carte Emploi) : cochée ou décochée à la main, elle
   l'emporte sur les imports ; la source de la valeur est affichée, avec le retour aux sources. Une valeur que personne
