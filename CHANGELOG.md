@@ -12,6 +12,19 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Ajouté
+- **Case « Sans obligation de recherche » sur la fiche** (carte Emploi) : cochée ou décochée à la main, elle
+  l'emporte sur les imports ; la source de la valeur est affichée, avec le retour aux sources. Une valeur que personne
+  n'a vérifiée (aucune source, ou seulement l'ancien libellé RH) porte la mention « À vérifier » et un bouton
+  « Confirmer ».
+- **Liste des chercheurs** : filtre « Obligation de recherche » (sans obligation, personnel de recherche, à vérifier)
+  dans « Plus de filtres », et action groupée « Sans obligation de recherche » (cocher ou décocher la sélection, dans
+  le périmètre de son labo pour un correspondant). Route `PATCH /api/v1/people/no-research-duty`.
+
+### Modifié
+- **Liste des chercheurs** : sous le nom, le corps et une pastille « Sans obligation de recherche » remplacent
+  l'ancien libellé RH (`LIB_TYPE_EMPLOI`).
+
 ## [3.1.0] — 2026-12-10
 
 ### Ajouté

@@ -7,6 +7,7 @@ import { useUrlState } from './useUrlState';
 import { fuzzyDateLowerBound, fuzzyDateUpperBound } from '../lib/dates';
 import { matchesMembershipFilter } from '../lib/membershipFilter';
 import { matchesTeamFilter, primaryTeams } from '../lib/teamFilter';
+import { matchesResearchDutyFilter } from '../lib/researchDutyFilter';
 import {
   INTERNAL_SHORTCUT, filtersFromLegacyStatus, matchesEmployerFilter, matchesLdapAccountFilter, matchesPresenceFilter, presenceRank,
 } from '../lib/presenceFilter';
@@ -64,6 +65,8 @@ export function useResearcherFilters(researchers: Researcher[], parcoursSignals:
   const [filterContractTypes, setFilterContractTypes] = useState<string[]>([]);
   const [filterPoles, setFilterPoles] = useState<string[]>([]);
   const [filterParcours, setFilterParcours] = useState<string[]>([]);
+  // « Sans obligation de recherche » (lib/researchDutyFilter.ts): checked / unchecked / to verify.
+  const [filterResearchDuty, setFilterResearchDuty] = useState<string[]>([]);
   const [filterDateStart, setFilterDateStart] = useState('');
   const [filterDateEnd, setFilterDateEnd] = useState('');
   const [idFilters, setIdFilters] = useState<IdFilters>({ orcid: false, hal: false, idref: false, scopus: false });
@@ -73,7 +76,7 @@ export function useResearcherFilters(researchers: Researcher[], parcoursSignals:
   const splitFilter = (v: string) => (v ? v.split(',').filter(Boolean) : []);
 
   const { setUrlState } = useUrlState(
-    { search: '', presence: '', ldap: '', status: '', validation: '', employer: '', lab: '', team: '', membership: '', grade: '', contractType: '', pole: '', parcours: '' },
+    { search: '', presence: '', ldap: '', status: '', validation: '', employer: '', lab: '', team: '', membership: '', grade: '', contractType: '', pole: '', parcours: '', duty: '' },
     (newState) => {
       if (newState.search !== undefined) setSearchTerm(newState.search || '');
       if (newState.presence !== undefined) setFilterPresence(splitFilter(newState.presence || ''));
@@ -87,6 +90,7 @@ export function useResearcherFilters(researchers: Researcher[], parcoursSignals:
       if (newState.contractType !== undefined) setFilterContractTypes(splitFilter(newState.contractType || ''));
       if (newState.pole !== undefined) setFilterPoles(splitFilter(newState.pole || ''));
       if (newState.parcours !== undefined) setFilterParcours(splitFilter(newState.parcours || ''));
+      if (newState.duty !== undefined) setFilterResearchDuty(splitFilter(newState.duty || ''));
       // Links bookmarked before the three axes (?status=INTERNE…): translated, unless the new parameters are set.
       if (newState.status) {
         const legacy = filtersFromLegacyStatus(splitFilter(newState.status));
@@ -158,6 +162,7 @@ export function useResearcherFilters(researchers: Researcher[], parcoursSignals:
     const matchesGrade = filterGrades.length === 0 || filterGrades.includes(r.employment.grade || '');
     const matchesContractType = filterContractTypes.length === 0 || filterContractTypes.includes(r.employment.contractType || '');
     const matchesPole = filterPoles.length === 0 || filterPoles.includes(r.nuFields?.pole || '');
+    const matchesResearchDuty = matchesResearchDutyFilter(r, filterResearchDuty);
     // Fuzzy dates (lib/dates.ts): compare on the period bounds so `2026` overlaps the whole year.
     const researcherArrival = fuzzyDateLowerBound(r.employment.startDate) || r.employment.startDate;
     const researcherDeparture = fuzzyDateUpperBound(r.employment.endDate) || r.employment.endDate;
@@ -172,8 +177,8 @@ export function useResearcherFilters(researchers: Researcher[], parcoursSignals:
     const key = affiliationHistoryKey(r);
     const matchesParcours = !parcoursSignals || matchesParcoursFilter(key ? parcoursSignals[key] : undefined, filterParcours);
     return matchesSearch && matchesPresence && matchesValidation && matchesEmployer && matchesLab && matchesTeam && matchesMembership && matchesGrade &&
-      matchesContractType && matchesPole && matchesPeriod && matchesIds && matchesParcours;
-  }), [enrichedResearchers, searchTerm, filterPresence, filterLdap, filterValidation, filterEmployers, filterLabs, filterTeams, filterMemberships, filterGrades, filterContractTypes, filterPoles, filterDateStart, filterDateEnd, idFilters, now, parcoursSignals, filterParcours]);
+      matchesContractType && matchesPole && matchesResearchDuty && matchesPeriod && matchesIds && matchesParcours;
+  }), [enrichedResearchers, searchTerm, filterPresence, filterLdap, filterValidation, filterEmployers, filterLabs, filterTeams, filterMemberships, filterGrades, filterContractTypes, filterPoles, filterResearchDuty, filterDateStart, filterDateEnd, idFilters, now, parcoursSignals, filterParcours]);
 
   // Counter of the « Career path » filter options, over every record of the list (not the filtered ones).
   const parcoursCount = useMemo(
@@ -216,7 +221,7 @@ export function useResearcherFilters(researchers: Researcher[], parcoursSignals:
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchTerm, filterPresence, filterLdap, filterValidation, filterEmployers, filterLabs, filterTeams, filterMemberships, filterGrades, filterContractTypes, filterPoles, filterDateStart, filterDateEnd, filterParcours]);
+  }, [searchTerm, filterPresence, filterLdap, filterValidation, filterEmployers, filterLabs, filterTeams, filterMemberships, filterGrades, filterContractTypes, filterPoles, filterResearchDuty, filterDateStart, filterDateEnd, filterParcours]);
 
   const handleSort = (key: SortKey) => {
     setSortConfig(prev => ({
@@ -244,13 +249,14 @@ export function useResearcherFilters(researchers: Researcher[], parcoursSignals:
   const updateContractTypes = (vals: string[]) => { setFilterContractTypes(vals); setUrlState({ contractType: vals.join(',') }); };
   const updatePoles = (vals: string[]) => { setFilterPoles(vals); setUrlState({ pole: vals.join(',') }); };
   const updateParcours = (vals: string[]) => { setFilterParcours(vals); setUrlState({ parcours: vals.join(',') }); };
+  const updateResearchDuty = (vals: string[]) => { setFilterResearchDuty(vals); setUrlState({ duty: vals.join(',') }); };
   /** « Clear all » of the filter bar: every filter except the search, in a single URL update. */
   const clearFilters = () => {
     setFilterPresence([]); setFilterLdap([]); setFilterValidation([]); setFilterEmployers([]); setFilterLabs([]); setFilterTeams([]);
     setFilterMemberships([]); setFilterGrades([]); setFilterContractTypes([]); setFilterPoles([]);
-    setFilterParcours([]); setFilterDateStart(''); setFilterDateEnd('');
+    setFilterParcours([]); setFilterResearchDuty([]); setFilterDateStart(''); setFilterDateEnd('');
     setIdFilters({ orcid: false, hal: false, idref: false, scopus: false });
-    setUrlState({ presence: '', ldap: '', status: '', validation: '', employer: '', lab: '', team: '', membership: '', grade: '', contractType: '', pole: '', parcours: '' });
+    setUrlState({ presence: '', ldap: '', status: '', validation: '', employer: '', lab: '', team: '', membership: '', grade: '', contractType: '', pole: '', parcours: '', duty: '' });
   };
 
   return {
@@ -266,6 +272,7 @@ export function useResearcherFilters(researchers: Researcher[], parcoursSignals:
     filterGrades, updateGrades,
     filterContractTypes, updateContractTypes,
     filterPoles, updatePoles,
+    filterResearchDuty, updateResearchDuty,
     filterParcours, updateParcours, parcoursCount,
     filterDateStart, setFilterDateStart,
     filterDateEnd, setFilterDateEnd,

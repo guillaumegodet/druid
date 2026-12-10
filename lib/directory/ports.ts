@@ -147,6 +147,8 @@ export interface DirectoryCommands {
   createPerson(researcher: Researcher, ctx: CommandContext): Promise<{ recordId: number }>;
   updatePerson(recordId: number, researcher: Researcher, ctx: CommandContext): Promise<void>;
   setGroups(entries: { recordId: number; groups: string[] }[], ctx: CommandContext): Promise<void>;
+  /** « Sans obligation de recherche » ticked or unticked by hand on several records (one manual value per person). */
+  setNoResearchDuty(recordIds: number[], value: boolean, ctx: CommandContext): Promise<{ updated: number }>;
   setOpenalexId(recordId: number, openalexId: string, ctx: CommandContext): Promise<void>;
   applyValidations(entries: { recordId: number; validation: ValidationInfo }[], ctx: CommandContext): Promise<number>;
   markAbesSent(entries: { recordId: number; hash: string }[], date: string, ctx: CommandContext): Promise<number>;

@@ -203,7 +203,7 @@ msgstr "Chargement du tableau de bord…"
 #: components/reports/ReportEditor.tsx:275
 #: components/reports/ReportsPage.tsx:134
 #: components/researchers/AffiliationHistorySection.tsx:211
-#: components/researchers/GeneralTab.tsx:87
+#: components/researchers/GeneralTab.tsx:92
 #: components/researchers/IdentifierSourcesPanel.tsx:74
 #: components/researchers/MergeLogPanel.tsx:69
 #: components/researchers/TasksPage.tsx:489
@@ -574,7 +574,7 @@ msgid "Loading the directory…"
 msgstr "Chargement de l'annuaire…"
 
 #: components/GroupList.tsx:83
-#: components/ResearcherList.tsx:144
+#: components/ResearcherList.tsx:146
 msgid "Error saving groups."
 msgstr "Erreur d'enregistrement des groupes."
 
@@ -660,7 +660,7 @@ msgid "Search for a group…"
 msgstr "Rechercher un groupe…"
 
 #: components/GroupList.tsx:220
-#: components/researchers/FilterPanel.tsx:209
+#: components/researchers/FilterPanel.tsx:223
 msgid "Group"
 msgstr "Groupe"
 
@@ -932,6 +932,10 @@ msgstr "Revalider"
 msgid "Validate"
 msgstr "Valider"
 
+#: components/ResearcherList.tsx:166
+msgid "Error saving « No research duty »."
+msgstr "Erreur lors de l’enregistrement de « Sans obligation de recherche »."
+
 #: components/Sidebar.tsx:104
 #: components/Sidebar.tsx:222
 msgid "Alignment tools"
@@ -1174,7 +1178,7 @@ msgid "No structure found."
 msgstr "Aucune structure trouvée."
 
 #: components/StructureList.tsx:505
-#: components/researchers/ResearcherTable.tsx:172
+#: components/researchers/ResearcherTable.tsx:180
 msgid "Page <0>{currentPage}</0> / <1>{totalPages}</1>"
 msgstr "Page <0>{currentPage}</0> / <1>{totalPages}</1>"
 
@@ -2145,7 +2149,7 @@ msgstr "Ajouter un appel"
 #: components/researchers/AlignLaunchModal.tsx:104
 #: components/researchers/BulkDepartureModal.tsx:113
 #: components/researchers/BulkDepartureModal.tsx:165
-#: components/researchers/GeneralTab.tsx:84
+#: components/researchers/GeneralTab.tsx:89
 #: components/researchers/IdentifierSourcesPanel.tsx:29
 #: components/researchers/IdentifierSourcesPanel.tsx:29
 #: components/researchers/PeopleFileImport.tsx:160
@@ -2433,7 +2437,7 @@ msgstr "écarté"
 
 #: components/admin/ManualCallsAdmin.tsx:555
 #: components/dashboard/NewsletterPanel.tsx:32
-#: components/researchers/FilterPanel.tsx:150
+#: components/researchers/FilterPanel.tsx:158
 #: components/researchers/LdapVerifyPanel.tsx:124
 #: components/researchers/PresenceBadge.tsx:92
 msgid "Validated"
@@ -3357,7 +3361,7 @@ msgstr "Retirer cette université"
 #: components/dashboard/NewsTab.tsx:669
 #: components/dashboard/PartnerInstitutionPicker.tsx:137
 #: components/dashboard/PublicationsListTab.tsx:265
-#: components/researchers/FilterPanel.tsx:308
+#: components/researchers/FilterPanel.tsx:344
 msgid "Clear all"
 msgstr "Tout effacer"
 
@@ -3820,7 +3824,7 @@ msgstr "À vérifier"
 
 #: components/dashboard/CallCandidates.tsx:147
 #: components/dashboard/CallCandidates.tsx:177
-#: components/researchers/FilterPanel.tsx:272
+#: components/researchers/FilterPanel.tsx:308
 #: lib/fieldConflicts.ts:87
 #: lib/importConflicts.ts:63
 msgid "Grade"
@@ -4982,7 +4986,7 @@ msgstr "Citations"
 #: components/dashboard/PublicationsListTab.tsx:327
 #: components/researchers/AffiliationsTable.tsx:235
 #: components/researchers/AffiliationsTable.tsx:275
-#: components/researchers/FilterPanel.tsx:235
+#: components/researchers/FilterPanel.tsx:271
 #: components/researchers/PeopleFileImport.tsx:14
 #: components/researchers/SiteImportReview.tsx:13
 #: lib/importConflicts.ts:74
@@ -5378,7 +5382,7 @@ msgstr "Dernière collecte : {0}."
 #: components/reports/HistoryDialog.tsx:102
 #: components/reports/NewReportDialog.tsx:234
 #: components/reports/ReportControls.tsx:83
-#: components/researchers/FilterPanel.tsx:186
+#: components/researchers/FilterPanel.tsx:200
 msgid "Period"
 msgstr "Période"
 
@@ -5819,7 +5823,7 @@ msgstr "Citations (déjà reçues)"
 #: components/dashboard/NewsTab.tsx:601
 #: components/dashboard/NewsTab.tsx:683
 #: components/researchers/AbesExportModal.tsx:230
-#: components/researchers/FilterPanel.tsx:227
+#: components/researchers/FilterPanel.tsx:263
 #: components/researchers/LdapCandidatesPage.tsx:187
 #: components/researchers/LdapMovesPanel.tsx:170
 #: components/researchers/LdapMovesPanel.tsx:223
@@ -6802,9 +6806,9 @@ msgid "Lab"
 msgstr "Laboratoire"
 
 #: components/dashboard/PublicationsListTab.tsx:339
-#: components/researchers/FilterPanel.tsx:183
-#: components/researchers/FilterPanel.tsx:335
-#: components/researchers/GeneralTab.tsx:503
+#: components/researchers/FilterPanel.tsx:196
+#: components/researchers/FilterPanel.tsx:372
+#: components/researchers/GeneralTab.tsx:573
 #: lib/fieldConflicts.ts:89
 #: lib/importConflicts.ts:64
 msgid "Employment type"
@@ -6906,7 +6910,7 @@ msgstr "Aucune"
 
 #: components/dashboard/ResearchersTab.tsx:208
 #: components/researchers/AbesExportModal.tsx:229
-#: components/researchers/FilterPanel.tsx:266
+#: components/researchers/FilterPanel.tsx:302
 #: components/researchers/PeopleFileImport.tsx:14
 #: components/researchers/ResearcherTable.tsx:88
 #: lib/fieldConflicts.ts:90
@@ -7263,7 +7267,7 @@ msgid "Presets"
 msgstr "Raccourcis"
 
 #: components/dashboard/StaffSection.tsx:96
-#: components/researchers/FilterPanel.tsx:243
+#: components/researchers/FilterPanel.tsx:279
 msgid "Membership"
 msgstr "Appartenance"
 
@@ -7276,7 +7280,7 @@ msgid "From the grade, else the employment type"
 msgstr "D'après le grade, sinon le type d'emploi"
 
 #: components/dashboard/StaffSection.tsx:114
-#: components/researchers/FilterPanel.tsx:258
+#: components/researchers/FilterPanel.tsx:294
 #: components/researchers/ResearcherTable.tsx:92
 msgid "Presence"
 msgstr "Présence"
@@ -7370,7 +7374,7 @@ msgstr "Population"
 
 #: components/dashboard/StaffSection.tsx:295
 #: components/dashboard/StaffSection.tsx:311
-#: components/researchers/GeneralTab.tsx:573
+#: components/researchers/GeneralTab.tsx:644
 msgid "Research FTE"
 msgstr "ETP recherche"
 
@@ -11743,8 +11747,8 @@ msgid "ORCID ({nOrcid} positions)"
 msgstr "ORCID ({nOrcid} postes)"
 
 #: components/researchers/AffiliationHistorySection.tsx:193
-#: components/researchers/FilterPanel.tsx:182
-#: components/researchers/FilterPanel.tsx:323
+#: components/researchers/FilterPanel.tsx:195
+#: components/researchers/FilterPanel.tsx:359
 msgid "Career path"
 msgstr "Parcours"
 
@@ -12002,6 +12006,10 @@ msgid "Search the missing identifiers"
 msgstr "Rechercher les identifiants manquants"
 
 #: components/researchers/AlignLaunchModal.tsx:101
+#: components/researchers/FilterPanel.tsx:180
+#: components/researchers/FilterPanel.tsx:237
+#: components/researchers/GeneralTab.tsx:155
+#: components/researchers/ResearcherTable.tsx:123
 #: lib/fieldConflicts.ts:93
 msgid "No research duty"
 msgstr "Sans obligation de recherche"
@@ -12015,6 +12023,7 @@ msgid "Scope: all structures"
 msgstr "Périmètre : toutes les structures"
 
 #: components/researchers/AlignLaunchModal.tsx:101
+#: components/researchers/FilterPanel.tsx:181
 #: components/researchers/ListHeader.tsx:63
 msgid "Research staff"
 msgstr "Personnel de recherche"
@@ -12418,7 +12427,7 @@ msgid "Undetermined case: remembered so it stops coming back at every review, no
 msgstr "Cas indéterminé : mémorisé pour ne plus revenir à chaque revue, sans rôle posé."
 
 #: components/researchers/DuplicateQualifyPanel.tsx:60
-#: components/researchers/GeneralTab.tsx:76
+#: components/researchers/GeneralTab.tsx:81
 msgctxt "needs rework"
 msgid "To review"
 msgstr "À revoir"
@@ -12489,12 +12498,12 @@ msgid "Keep the correction"
 msgstr "Garder la correction"
 
 #: components/researchers/FieldConflictsPage.tsx:189
-#: components/researchers/GeneralTab.tsx:103
+#: components/researchers/GeneralTab.tsx:108
 msgid "The correction is removed: the most trusted source gives the value."
 msgstr "La correction est retirée : la source la plus fiable donne la valeur."
 
 #: components/researchers/FieldConflictsPage.tsx:190
-#: components/researchers/GeneralTab.tsx:104
+#: components/researchers/GeneralTab.tsx:109
 msgid "Back to the sources"
 msgstr "Revenir aux sources"
 
@@ -12539,135 +12548,162 @@ msgstr "Retirer ces {n} valeurs ?"
 msgid "Cancel this import's values"
 msgstr "Annuler les valeurs de cet import"
 
-#: components/researchers/FilterPanel.tsx:144
-#: components/researchers/FilterPanel.tsx:147
-#: components/researchers/FilterPanel.tsx:160
+#: components/researchers/FilterPanel.tsx:152
+#: components/researchers/FilterPanel.tsx:155
+#: components/researchers/FilterPanel.tsx:168
 msgid "Not specified"
 msgstr "Non renseigné"
 
-#: components/researchers/FilterPanel.tsx:151
+#: components/researchers/FilterPanel.tsx:159
 msgid "Validated (expired)"
 msgstr "Validé (périmé)"
 
-#: components/researchers/FilterPanel.tsx:152
+#: components/researchers/FilterPanel.tsx:160
 msgid "Not validated"
 msgstr "Non validé"
 
-#: components/researchers/FilterPanel.tsx:158
+#: components/researchers/FilterPanel.tsx:166
 msgid "Home institution"
 msgstr "Établissement"
 
-#: components/researchers/FilterPanel.tsx:159
+#: components/researchers/FilterPanel.tsx:167
 msgid "Other employers"
 msgstr "Autres employeurs"
 
-#: components/researchers/FilterPanel.tsx:166
+#: components/researchers/FilterPanel.tsx:174
 msgid "Probable departure ({nDepart})"
 msgstr "Départ probable ({nDepart})"
 
-#: components/researchers/FilterPanel.tsx:167
+#: components/researchers/FilterPanel.tsx:175
 msgid "Confirmed departure ({nConfirmed})"
 msgstr "Départ confirmé ({nConfirmed})"
 
-#: components/researchers/FilterPanel.tsx:168
+#: components/researchers/FilterPanel.tsx:176
 msgid "Inconsistent status ({nIncoherent})"
 msgstr "Statut incohérent ({nIncoherent})"
 
-#: components/researchers/FilterPanel.tsx:169
+#: components/researchers/FilterPanel.tsx:177
 msgid "Identifiers to check ({nSuspect})"
 msgstr "Identifiants à vérifier ({nSuspect})"
 
-#: components/researchers/FilterPanel.tsx:180
-#: components/researchers/FilterPanel.tsx:317
+#: components/researchers/FilterPanel.tsx:182
+#: components/researchers/GeneralTab.tsx:168
+msgctxt "research duty"
+msgid "To verify"
+msgstr "À vérifier"
+
+#: components/researchers/FilterPanel.tsx:193
+#: components/researchers/FilterPanel.tsx:353
 #: components/researchers/LdapMovesPanel.tsx:225
 msgid "LDAP account"
 msgstr "Compte LDAP"
 
-#: components/researchers/FilterPanel.tsx:181
-#: components/researchers/FilterPanel.tsx:320
+#: components/researchers/FilterPanel.tsx:194
+#: components/researchers/FilterPanel.tsx:356
 msgid "Validation"
 msgstr "Validation"
 
-#: components/researchers/FilterPanel.tsx:184
-#: components/researchers/FilterPanel.tsx:325
-#: components/researchers/GeneralTab.tsx:610
+#: components/researchers/FilterPanel.tsx:197
+#: components/researchers/FilterPanel.tsx:361
+msgid "Research duty"
+msgstr "Obligation de recherche"
+
+#: components/researchers/FilterPanel.tsx:198
+#: components/researchers/FilterPanel.tsx:362
+#: components/researchers/GeneralTab.tsx:681
 msgid "Cluster"
 msgstr "Pôle"
 
-#: components/researchers/FilterPanel.tsx:185
+#: components/researchers/FilterPanel.tsx:199
 #: components/researchers/ResearcherTable.tsx:89
 #: lib/importConflicts.ts:98
 msgid "Identifiers"
 msgstr "Identifiants"
 
-#: components/researchers/FilterPanel.tsx:200
+#: components/researchers/FilterPanel.tsx:214
 msgid "Search for a researcher, a lab, an identifier…"
 msgstr "Rechercher un chercheur, un labo, un identifiant…"
 
-#: components/researchers/FilterPanel.tsx:214
+#: components/researchers/FilterPanel.tsx:228
 msgid "Merge the two selected records"
 msgstr "Fusionner les deux fiches sélectionnées"
 
-#: components/researchers/FilterPanel.tsx:214
+#: components/researchers/FilterPanel.tsx:228
 msgid "Select exactly two records to merge"
 msgstr "Sélectionnez exactement deux fiches à fusionner"
 
-#: components/researchers/FilterPanel.tsx:217
+#: components/researchers/FilterPanel.tsx:231
 #: components/structures/LifecycleTab.tsx:135
 msgctxt "noun"
 msgid "Merge"
 msgstr "Fusion"
 
-#: components/researchers/FilterPanel.tsx:228
+#: components/researchers/FilterPanel.tsx:236
+msgid "Tick or untick « No research duty » on the selected records"
+msgstr "Cocher ou décocher « Sans obligation de recherche » sur les fiches sélectionnées"
+
+#: components/researchers/FilterPanel.tsx:245
+msgid "Tick for the {selectedCount} selected records"
+msgstr "Cocher pour les {selectedCount} fiches sélectionnées"
+
+#: components/researchers/FilterPanel.tsx:245
+msgid "Untick for the {selectedCount} selected records (research staff)"
+msgstr "Décocher pour les {selectedCount} fiches sélectionnées (personnel de recherche)"
+
+#: components/researchers/FilterPanel.tsx:249
+msgid "Recorded as checked by you: the imports no longer change it."
+msgstr "Enregistré comme vérifié par vous : les imports ne le modifient plus."
+
+#: components/researchers/FilterPanel.tsx:264
 msgid "Lab of the primary affiliation"
 msgstr "Labo de l'affiliation principale"
 
-#: components/researchers/FilterPanel.tsx:236
+#: components/researchers/FilterPanel.tsx:272
 msgid "Team of the primary affiliation (follows the Lab filter)"
 msgstr "Équipe du rattachement principal (suit le filtre Labo)"
 
-#: components/researchers/FilterPanel.tsx:244
+#: components/researchers/FilterPanel.tsx:280
 msgid "Membership type in the lab of the primary affiliation"
 msgstr "Type d'appartenance au labo de l'affiliation principale"
 
-#: components/researchers/FilterPanel.tsx:253
+#: components/researchers/FilterPanel.tsx:289
 msgid "Present and employed by the institution"
 msgstr "Présents et employés par l’établissement"
 
-#: components/researchers/FilterPanel.tsx:253
+#: components/researchers/FilterPanel.tsx:289
 msgid "Internal staff"
 msgstr "Personnels internes"
 
-#: components/researchers/FilterPanel.tsx:259
+#: components/researchers/FilterPanel.tsx:295
 msgid "Presence in the unit: present, leaving (end announced), left"
 msgstr "Présence dans l’unité : présent, départ (fin annoncée), parti"
 
-#: components/researchers/FilterPanel.tsx:289
+#: components/researchers/FilterPanel.tsx:325
 msgid "Fewer filters"
 msgstr "Moins de filtres"
 
-#: components/researchers/FilterPanel.tsx:289
+#: components/researchers/FilterPanel.tsx:325
 msgid "More filters"
 msgstr "Plus de filtres"
 
 #. placeholder {0}: f.label
-#: components/researchers/FilterPanel.tsx:300
+#: components/researchers/FilterPanel.tsx:336
 msgid "Remove the filter {0}"
 msgstr "Retirer le filtre {0}"
 
-#: components/researchers/FilterPanel.tsx:326
+#: components/researchers/FilterPanel.tsx:363
 msgid "Identifiers present"
 msgstr "Identifiants présents"
 
-#: components/researchers/FilterPanel.tsx:328
+#: components/researchers/FilterPanel.tsx:365
 msgid "Employment period"
 msgstr "Période d'emploi"
 
-#: components/researchers/FilterPanel.tsx:330
+#: components/researchers/FilterPanel.tsx:367
 msgid "Start of the period"
 msgstr "Début de la période"
 
-#: components/researchers/FilterPanel.tsx:332
+#: components/researchers/FilterPanel.tsx:369
 msgid "End of the period"
 msgstr "Fin de la période"
 
@@ -12683,213 +12719,242 @@ msgstr "Date non reconnue : saisir AAAA-MM-JJ, AAAA-MM ou AAAA"
 msgid "Pick a full date from the calendar"
 msgstr "Choisir une date complète dans le calendrier"
 
-#: components/researchers/GeneralTab.tsx:41
+#: components/researchers/GeneralTab.tsx:46
 msgid "Manual correction by {by} on {on}: it wins over the imports and the LDAP."
 msgstr "Correction manuelle de {by} le {on} : elle l’emporte sur les imports et le LDAP."
 
-#: components/researchers/GeneralTab.tsx:42
+#: components/researchers/GeneralTab.tsx:47
 msgid "Value given by this source. Typing another value makes it a manual correction."
 msgstr "Valeur donnée par cette source. Saisir une autre valeur en fait une correction manuelle."
 
-#: components/researchers/GeneralTab.tsx:64
+#: components/researchers/GeneralTab.tsx:69
 msgid "changed since the correction"
 msgstr "a changé depuis la correction"
 
-#: components/researchers/GeneralTab.tsx:65
+#: components/researchers/GeneralTab.tsx:70
 msgid "new since the correction"
 msgstr "nouvelle depuis la correction"
 
-#: components/researchers/GeneralTab.tsx:65
+#: components/researchers/GeneralTab.tsx:70
 msgid "seen when correcting"
 msgstr "vue lors de la correction"
 
-#: components/researchers/GeneralTab.tsx:66
+#: components/researchers/GeneralTab.tsx:71
 msgid "less trusted"
 msgstr "moins fiable"
 
-#: components/researchers/GeneralTab.tsx:74
+#: components/researchers/GeneralTab.tsx:79
 msgid "A source changed its value since the correction: to review in To do › Source conflicts."
 msgstr "Une source a changé de valeur depuis la correction : à revoir dans À traiter › Conflits de sources."
 
-#: components/researchers/GeneralTab.tsx:80
-#: components/researchers/GeneralTab.tsx:83
+#: components/researchers/GeneralTab.tsx:85
+#: components/researchers/GeneralTab.tsx:88
 msgid "Sources of the value"
 msgstr "Sources de la valeur"
 
-#: components/researchers/GeneralTab.tsx:88
+#: components/researchers/GeneralTab.tsx:93
 msgid "No source recorded yet."
 msgstr "Aucune source enregistrée pour l’instant."
 
-#: components/researchers/GeneralTab.tsx:214
+#: components/researchers/GeneralTab.tsx:152
+msgid "Support staff who take no part in research (project setup, administration…). Ticked: set apart from the research staff in the alignment pages and, on request, in the exports."
+msgstr "Personnel d’appui qui ne participe pas aux travaux de recherche (montage de projets, administration…). Cochée : la fiche est mise à part du personnel de recherche dans les pages d’alignement et, sur demande, dans les exports."
+
+#: components/researchers/GeneralTab.tsx:159
+msgid "ticked"
+msgstr "cochée"
+
+#: components/researchers/GeneralTab.tsx:159
+msgid "unticked"
+msgstr "décochée"
+
+#: components/researchers/GeneralTab.tsx:166
+msgid "Nobody checked this box yet (no source, or only the former HR label). Tick it or confirm it as it is."
+msgstr "Personne n’a encore vérifié cette case (aucune source, ou seulement l’ancien libellé RH). Cochez-la ou confirmez-la telle quelle."
+
+#: components/researchers/GeneralTab.tsx:173
+msgid "Record that this person has no research duty"
+msgstr "Enregistrer que cette personne n’a pas d’obligation de recherche"
+
+#: components/researchers/GeneralTab.tsx:173
+msgid "Record that this person is research staff"
+msgstr "Enregistrer que cette personne fait partie du personnel de recherche"
+
+#: components/researchers/GeneralTab.tsx:174
+msgctxt "research duty"
+msgid "Confirm"
+msgstr "Confirmer"
+
+#: components/researchers/GeneralTab.tsx:284
 msgid "Researcher identifiers"
 msgstr "Identifiants chercheur"
 
-#: components/researchers/GeneralTab.tsx:268
+#: components/researchers/GeneralTab.tsx:338
 msgid "HAL numeric identifier (idHal_i)"
 msgstr "Identifiant numérique HAL (idHal_i)"
 
-#: components/researchers/GeneralTab.tsx:279
+#: components/researchers/GeneralTab.tsx:349
 msgid "Digits only, e.g. 123456"
 msgstr "Numérique, ex. 123456"
 
-#: components/researchers/GeneralTab.tsx:286
+#: components/researchers/GeneralTab.tsx:356
 msgid "Only the primary IdHAL_i is sent to CRISalid and harvested"
 msgstr "Seul l’IdHAL_i principal est transmis à CRISalid et moissonné"
 
-#: components/researchers/GeneralTab.tsx:287
+#: components/researchers/GeneralTab.tsx:357
 msgid "Other IdHAL_i (not harvested)"
 msgstr "Autres IdHAL_i (non moissonnés)"
 
-#: components/researchers/GeneralTab.tsx:291
+#: components/researchers/GeneralTab.tsx:361
 msgid "e.g. 123456|654321"
 msgstr "ex. 123456|654321"
 
-#: components/researchers/GeneralTab.tsx:307
+#: components/researchers/GeneralTab.tsx:377
 msgid "Make it the primary IdHAL_i (the one harvested by CRISalid)"
 msgstr "En faire l’IdHAL_i principal (celui que CRISalid moissonne)"
 
-#: components/researchers/GeneralTab.tsx:309
+#: components/researchers/GeneralTab.tsx:379
 #: components/structures/IdentifiersTab.tsx:76
 #: components/structures/StructureAlignPanel.tsx:178
 msgid "make primary"
 msgstr "définir comme principal"
 
-#: components/researchers/GeneralTab.tsx:339
+#: components/researchers/GeneralTab.tsx:409
 msgid "Read-only: maintained by the OpenAlex alignment"
 msgstr "Lecture seule : tenu à jour par l’alignement OpenAlex"
 
-#: components/researchers/GeneralTab.tsx:354
+#: components/researchers/GeneralTab.tsx:424
 msgid "Author ID confirmed by hand (group dashboards)"
 msgstr "Identifiant auteur confirmé à la main (tableaux de bord de groupe)"
 
-#: components/researchers/GeneralTab.tsx:362
+#: components/researchers/GeneralTab.tsx:432
 msgid "No OpenAlex author ID"
 msgstr "Aucun identifiant auteur OpenAlex"
 
-#: components/researchers/GeneralTab.tsx:390
+#: components/researchers/GeneralTab.tsx:460
 msgid "Personal details"
 msgstr "État civil"
 
-#: components/researchers/GeneralTab.tsx:396
+#: components/researchers/GeneralTab.tsx:466
 msgctxt "honorific"
 msgid "Title"
 msgstr "Civilité"
 
-#: components/researchers/GeneralTab.tsx:409
+#: components/researchers/GeneralTab.tsx:479
 #: components/researchers/PeopleFileImport.tsx:14
 msgid "Last name"
 msgstr "Nom d'usage"
 
-#: components/researchers/GeneralTab.tsx:413
+#: components/researchers/GeneralTab.tsx:483
 #: components/researchers/PeopleFileImport.tsx:14
 msgid "First name"
 msgstr "Prénom"
 
-#: components/researchers/GeneralTab.tsx:417
+#: components/researchers/GeneralTab.tsx:487
 #: lib/importConflicts.ts:66
 msgid "Nationality"
 msgstr "Nationalité"
 
-#: components/researchers/GeneralTab.tsx:421
+#: components/researchers/GeneralTab.tsx:491
 #: lib/fieldConflicts.ts:86
 #: lib/importConflicts.ts:65
 msgid "Date of birth"
 msgstr "Date de naissance"
 
-#: components/researchers/GeneralTab.tsx:432
+#: components/researchers/GeneralTab.tsx:502
 msgid "Date of birth: YYYY-MM-DD, or YYYY-MM / YYYY when only the month or the year is known."
 msgstr "Date de naissance : AAAA-MM-JJ, ou AAAA-MM / AAAA si seuls le mois ou l’année sont connus."
 
-#: components/researchers/GeneralTab.tsx:439
+#: components/researchers/GeneralTab.tsx:509
 #: components/researchers/LdapUidLookup.tsx:49
 msgid "UID (Dyna)"
 msgstr "UID (Dyna)"
 
-#: components/researchers/GeneralTab.tsx:452
+#: components/researchers/GeneralTab.tsx:522
 msgid "HR staff number (Mangue), from LDAP or the HR lists — read-only"
 msgstr "Numéro d'agent RH (Mangue), issu du LDAP ou des listes RH — non modifiable"
 
-#: components/researchers/GeneralTab.tsx:452
+#: components/researchers/GeneralTab.tsx:522
 msgid "Staff number"
 msgstr "N° agent"
 
-#: components/researchers/GeneralTab.tsx:461
+#: components/researchers/GeneralTab.tsx:531
 msgid "Employment & contract"
 msgstr "Emploi & contrat"
 
-#: components/researchers/GeneralTab.tsx:465
+#: components/researchers/GeneralTab.tsx:535
 msgid "Employing institution"
 msgstr "Établissement employeur"
 
-#: components/researchers/GeneralTab.tsx:479
+#: components/researchers/GeneralTab.tsx:549
 msgid "— None —"
 msgstr "— Aucun —"
 
 #. placeholder {0}: researcher.employment.employer
-#: components/researchers/GeneralTab.tsx:481
+#: components/researchers/GeneralTab.tsx:551
 msgid "{0} (not in list)"
 msgstr "{0} (hors liste)"
 
-#: components/researchers/GeneralTab.tsx:489
+#: components/researchers/GeneralTab.tsx:559
 msgid "Grade / Rank"
 msgstr "Grade / Corps"
 
-#: components/researchers/GeneralTab.tsx:515
+#: components/researchers/GeneralTab.tsx:585
 #: components/researchers/GradeSelect.tsx:23
 msgid "— Undefined —"
 msgstr "— Non défini —"
 
-#: components/researchers/GeneralTab.tsx:541
+#: components/researchers/GeneralTab.tsx:611
 #: lib/fieldConflicts.ts:91
 #: lib/importConflicts.ts:71
 msgid "Employment start"
 msgstr "Début d'emploi"
 
-#: components/researchers/GeneralTab.tsx:541
+#: components/researchers/GeneralTab.tsx:611
 msgid "Contract / employment dates (employment_* fields), distinct from the lab membership dates entered in the Memberships card. Imprecise dates accepted: YYYY or YYYY-MM."
 msgstr "Dates du contrat / de l'emploi (champs employment_*), distinctes des dates d'appartenance au labo saisies dans la carte Appartenances. Date imprécise acceptée : AAAA ou AAAA-MM."
 
-#: components/researchers/GeneralTab.tsx:554
+#: components/researchers/GeneralTab.tsx:624
 #: lib/fieldConflicts.ts:92
 #: lib/importConflicts.ts:72
 msgid "Employment end"
 msgstr "Fin d'emploi"
 
-#: components/researchers/GeneralTab.tsx:554
+#: components/researchers/GeneralTab.tsx:624
 msgid "Contract / employment end (YYYY, YYYY-MM or YYYY-MM-DD). For an external record (no LDAP state), a past date switches the status to « Left »; with a past membership end as well, « Left » applies even to a validated record."
 msgstr "Fin de contrat / d'emploi (AAAA, AAAA-MM ou AAAA-MM-JJ). Pour une fiche externe (sans état LDAP), une date passée fait passer le statut à « Parti » ; avec une fin d'appartenance passée aussi, « Parti » s'applique même à une fiche validée."
 
-#: components/researchers/GeneralTab.tsx:569
+#: components/researchers/GeneralTab.tsx:640
 msgid "Share of a full-time position (0 to 1, e.g. 0.5). Empty = not provided."
 msgstr "Part d'un temps plein (0 à 1, ex. 0,5). Vide = non renseigné."
 
-#: components/researchers/GeneralTab.tsx:569
+#: components/researchers/GeneralTab.tsx:640
 msgid "FTE (working time)"
 msgstr "ETP (quotité)"
 
-#: components/researchers/GeneralTab.tsx:573
+#: components/researchers/GeneralTab.tsx:644
 msgid "Research full-time equivalent (0 to 1): usually 0.5 for a teacher-researcher, 1 for a full-time researcher. Empty = not provided (a default from the grade will be used in the dashboard); 0 = no research time."
 msgstr "Équivalent temps plein recherche (0 à 1) : en général 0,5 pour un enseignant-chercheur, 1 pour un chercheur à temps plein. Vide = non renseigné (le tableau de bord appliquera une valeur par défaut selon le grade) ; 0 = aucun temps de recherche."
 
-#: components/researchers/GeneralTab.tsx:587
+#: components/researchers/GeneralTab.tsx:658
 msgid "Accredited to supervise research (HDR)"
 msgstr "Habilité à diriger des recherches (HDR)"
 
-#: components/researchers/GeneralTab.tsx:592
+#: components/researchers/GeneralTab.tsx:663
 #: lib/importConflicts.ts:68
 msgid "HDR year"
 msgstr "Année HDR"
 
-#: components/researchers/GeneralTab.tsx:614
+#: components/researchers/GeneralTab.tsx:685
 msgid "Faculty"
 msgstr "Composante"
 
-#: components/researchers/GeneralTab.tsx:618
+#: components/researchers/GeneralTab.tsx:689
 #: lib/importConflicts.ts:70
 msgid "Doctoral school"
 msgstr "ED de rattachement"
 
-#: components/researchers/GeneralTab.tsx:622
+#: components/researchers/GeneralTab.tsx:693
 msgid "Location (site)"
 msgstr "Localisation (site)"
 
@@ -14138,23 +14203,27 @@ msgstr "Appartenance"
 msgid "Probable departure (career path)"
 msgstr "Départ probable (parcours)"
 
-#: components/researchers/ResearcherTable.tsx:144
+#: components/researchers/ResearcherTable.tsx:121
+msgid "Support staff: set apart from the research staff"
+msgstr "Personnel d’appui : mis à part du personnel de recherche"
+
+#: components/researchers/ResearcherTable.tsx:152
 msgid "Employer not specified"
 msgstr "Employeur non renseigné"
 
-#: components/researchers/ResearcherTable.tsx:161
+#: components/researchers/ResearcherTable.tsx:169
 msgid "Loading the records…"
 msgstr "Chargement des fiches…"
 
-#: components/researchers/ResearcherTable.tsx:165
+#: components/researchers/ResearcherTable.tsx:173
 msgid "No researcher found."
 msgstr "Aucun chercheur trouvé."
 
-#: components/researchers/ResearcherTable.tsx:180
+#: components/researchers/ResearcherTable.tsx:188
 msgid "Prev."
 msgstr "Préc."
 
-#: components/researchers/ResearcherTable.tsx:206
+#: components/researchers/ResearcherTable.tsx:214
 msgctxt "short"
 msgid "Next"
 msgstr "Suiv."

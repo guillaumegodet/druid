@@ -93,6 +93,9 @@ export const DirectoryApi = {
   dropFieldCorrection: (recordId: number, field: string) =>
     send<{ value: string | null; provenance: FieldProvenance }>('POST', `people/${recordId}/field-sources/${encodeURIComponent(field)}/drop`),
   setGroups: (entries: { recordId: number; groups: string[] }[]): Promise<unknown> => send('PATCH', 'people/groups', { entries }),
+  /** « Sans obligation de recherche » ticked (true) or unticked (false) by hand on several records → persons updated. */
+  setNoResearchDuty: (recordIds: number[], value: boolean) =>
+    send<{ updated: number }>('PATCH', 'people/no-research-duty', { recordIds, value }),
   setOpenalexId: (recordId: number, openalexId: string): Promise<unknown> =>
     send('PATCH', `people/${recordId}/openalex-id`, { openalexId }),
   applyValidations: (entries: { recordId: number; validation: ValidationInfo }[]): Promise<unknown> =>

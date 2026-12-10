@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, Filter, Users, Merge, SlidersHorizontal, X } from 'lucide-react';
+import { Search, Filter, Users, Merge, SlidersHorizontal, X, FlaskConicalOff } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { MEMBERSHIP_TYPES } from '../../types';
 import { MultiSelectFilter } from './MultiSelectFilter';
@@ -7,6 +7,7 @@ import { LDAP_ACCOUNT_LABELS, MEMBERSHIP_LABELS, PRESENCE_LABELS } from '../../l
 import { EMPLOYER_EXTERNAL, EMPLOYER_HOME, EMPLOYER_NONE, LDAP_ACCOUNT_VALUES, PRESENCE_VALUES, isInternalShortcut } from '../../lib/presenceFilter';
 import { MEMBERSHIP_NONE } from '../../lib/membershipFilter';
 import { TEAM_NONE } from '../../lib/teamFilter';
+import { RESEARCH_DUTY_CHECKED, RESEARCH_DUTY_UNCHECKED, RESEARCH_DUTY_UNVERIFIED } from '../../lib/researchDutyFilter';
 import type { IdFilters } from '../../hooks/useResearcherFilters';
 import { canWrite, hasCapability } from '../../lib/auth';
 
@@ -39,6 +40,9 @@ interface FilterPanelProps {
   onContractTypeChange: (vals: string[]) => void;
   filterPoles: string[];
   onPoleChange: (vals: string[]) => void;
+  /** « Sans obligation de recherche » (lib/researchDutyFilter.ts): checked, unchecked, to verify. */
+  filterResearchDuty: string[];
+  onResearchDutyChange: (vals: string[]) => void;
   /** « Career path » filter (docs/domaines/binomes-reseau.md); counts null = hidden. */
   filterParcours?: string[];
   onParcoursChange?: (vals: string[]) => void;
@@ -63,6 +67,8 @@ interface FilterPanelProps {
    * selected — null if the selection does not lend itself to it (button disabled). */
   mergeRowIds: [number, number] | null;
   onMergeResearchers?: (rowIds: [number, number]) => void;
+  /** Ticks (true) or unticks (false) « Sans obligation de recherche » on the selection; absent = no such action. */
+  onSetNoResearchDuty?: (value: boolean) => void;
 }
 
 type Option = { value: string; label: string };
@@ -126,16 +132,18 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
   filterGrades, onGradeChange,
   filterContractTypes, onContractTypeChange,
   filterPoles, onPoleChange,
+  filterResearchDuty, onResearchDutyChange,
   filterParcours = [], onParcoursChange, parcoursCount = null,
   filterDateStart, filterDateEnd, onDateStartChange, onDateEndChange,
   idFilters, onIdFiltersChange,
   onClearFilters,
   employers, labs, teams, grades, contractTypes, poles,
   selectedCount, onOpenGroupModal,
-  mergeRowIds, onMergeResearchers,
+  mergeRowIds, onMergeResearchers, onSetNoResearchDuty,
 }) => {
   const { t } = useLingui();
   const [moreOpen, setMoreOpen] = useState(false);
+  const [dutyMenuOpen, setDutyMenuOpen] = useState(false);
   const { depart: nDepart = 0, depart_confirme: nConfirmed = 0, statut_incoherent: nIncoherent = 0, identifiant_suspect: nSuspect = 0 } = parcoursCount || {};
   const hasStatusValidation = hasCapability('HAS_STATUS_VALIDATION');
   const showParcours = !!parcoursCount && !!onParcoursChange;
@@ -168,6 +176,11 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
     { value: 'statut_incoherent', label: t`Inconsistent status (${nIncoherent})` },
     { value: 'identifiant_suspect', label: t`Identifiers to check (${nSuspect})` },
   ];
+  const researchDutyOptions: Option[] = [
+    { value: RESEARCH_DUTY_CHECKED, label: t`No research duty` },
+    { value: RESEARCH_DUTY_UNCHECKED, label: t`Research staff` },
+    { value: RESEARCH_DUTY_UNVERIFIED, label: t({ message: 'To verify', context: 'research duty' }) },
+  ];
   const idOptions: Option[] = ID_KEYS.map((k) => ({ value: k, label: ID_LABELS[k] }));
   const selectedIds = ID_KEYS.filter((k) => idFilters[k]);
   const setSelectedIds = (vals: string[]) =>
@@ -181,6 +194,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
     ...(hasStatusValidation && filterValidation.length ? [{ key: 'validation', label: t`Validation`, value: labelsOf(validationOptions, filterValidation), clear: () => onValidationChange([]) }] : []),
     ...(showParcours && filterParcours.length ? [{ key: 'parcours', label: t`Career path`, value: labelsOf(parcoursOptions, filterParcours), clear: () => onParcoursChange!([]) }] : []),
     ...(filterContractTypes.length ? [{ key: 'contract', label: t`Employment type`, value: filterContractTypes.join(', '), clear: () => onContractTypeChange([]) }] : []),
+    ...(filterResearchDuty.length ? [{ key: 'duty', label: t`Research duty`, value: labelsOf(researchDutyOptions, filterResearchDuty), clear: () => onResearchDutyChange([]) }] : []),
     ...(filterPoles.length ? [{ key: 'pole', label: t`Cluster`, value: filterPoles.join(', '), clear: () => onPoleChange([]) }] : []),
     ...(selectedIds.length ? [{ key: 'ids', label: t`Identifiers`, value: labelsOf(idOptions, selectedIds), clear: () => setSelectedIds([]) }] : []),
     ...(filterDateStart || filterDateEnd ? [{ key: 'period', label: t`Period`, value: `${filterDateStart || '…'} → ${filterDateEnd || '…'}`, clear: () => { onDateStartChange(''); onDateEndChange(''); } }] : []),
@@ -216,6 +230,28 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
           >
             <Merge className="w-3.5 h-3.5" /> <Trans context="noun">Merge</Trans>
           </button>
+          {onSetNoResearchDuty && (
+            <div className="relative">
+              <button type="button" onClick={() => setDutyMenuOpen((v) => !v)} aria-expanded={dutyMenuOpen} className="btn-pill h-10"
+                title={t`Tick or untick « No research duty » on the selected records`}>
+                <FlaskConicalOff className="w-3.5 h-3.5" /> <Trans>No research duty</Trans>
+              </button>
+              {dutyMenuOpen && (
+                <div role="menu" className="absolute right-0 top-full mt-1 z-20 w-72 rounded-xl border border-ink/10 dark:border-white/15 bg-white dark:bg-[#24221f] shadow-lg p-1.5 text-[13px]">
+                  {[true, false].map((value) => (
+                    <button key={String(value)} type="button" role="menuitem"
+                      onClick={() => { setDutyMenuOpen(false); onSetNoResearchDuty(value); }}
+                      className="w-full text-left px-3 py-2 rounded-lg hover:bg-accent/15 text-ink dark:text-[#f5f2ea]">
+                      {value ? t`Tick for the ${selectedCount} selected records` : t`Untick for the ${selectedCount} selected records (research staff)`}
+                    </button>
+                  ))}
+                  <p className="px-3 pt-1 pb-1.5 text-[11.5px] text-muted dark:text-[#8f897c]">
+                    <Trans>Recorded as checked by you: the imports no longer change it.</Trans>
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -322,6 +358,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
         {showParcours && (
           <ChipGroup label={t`Career path`} options={parcoursOptions} selected={filterParcours} onChange={onParcoursChange!} />
         )}
+        <ChipGroup label={t`Research duty`} options={researchDutyOptions} selected={filterResearchDuty} onChange={onResearchDutyChange} />
         <ChipGroup label={t`Cluster`} options={toOptions(poles)} selected={filterPoles} onChange={onPoleChange} />
         <ChipGroup label={t`Identifiers present`} options={idOptions} selected={selectedIds} onChange={setSelectedIds} />
         <div>

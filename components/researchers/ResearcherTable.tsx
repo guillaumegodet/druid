@@ -115,7 +115,15 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
                         </span>
                       )}
                     </div>
-                    <div className="text-xs text-muted-light dark:text-[#8f897c]">{person.employment.internalTypology || '—'}</div>
+                    <div className="text-xs text-muted-light dark:text-[#8f897c] flex items-center gap-1.5">
+                      <span>{person.employment.grade || '—'}</span>
+                      {person.employment.noResearchDuty && (
+                        <span title={t`Support staff: set apart from the research staff`}
+                          className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-bold uppercase bg-ink/5 text-muted dark:bg-white/10 dark:text-[#c9c3b5]">
+                          <Trans>No research duty</Trans>
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
               </td>

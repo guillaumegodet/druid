@@ -1,5 +1,5 @@
 import React from 'react';
-import { Lock, ExternalLink, AlertTriangle, Undo2, X } from 'lucide-react';
+import { Lock, ExternalLink, AlertTriangle, Undo2, X, Check } from 'lucide-react';
 import { Researcher, Affiliation, type FieldProvenance, type FieldSourceDetail } from '../../types';
 import { DirectoryApi } from '../../lib/directoryApi';
 import { sourceName } from '../../lib/fieldConflicts';
@@ -12,6 +12,8 @@ import { useFteColumns } from '../../hooks/useFteColumns';
 import { LdapUidLookup, LdapLookupOutcome } from './LdapUidLookup';
 import { ThesisInfo } from './ThesisInfo';
 import { halIdNumSearchUrl, promoteHalIdNum, secondaryHalIdNums } from '../../lib/halIds';
+import { isResearchDutyUnverified, manualResearchDutyProvenance } from '../../lib/researchDutyFilter';
+import { getUserInfo } from '../../lib/auth';
 import { Trans, useLingui } from '@lingui/react/macro';
 
 /**
@@ -21,12 +23,15 @@ import { Trans, useLingui } from '@lingui/react/macro';
  * and, for a correction on a writable record, « Back to the sources ».
  */
 /** Fields merged by source (lib/directory/pg/fieldValues.ts MergedField). */
-type MergedFieldCode = 'birth_date' | 'corps_grade' | 'civility' | 'employment_type' | 'employer_id' | 'employment_start' | 'employment_end';
+type MergedFieldCode = 'birth_date' | 'corps_grade' | 'civility' | 'employment_type' | 'employer_id' | 'employment_start' | 'employment_end'
+  | 'no_research_duty';
 
 const ProvenanceBadge: React.FC<{
   provenance: FieldProvenance; field: MergedFieldCode; recordId?: number; canCorrect?: boolean;
   onDropped?: (value: string | null, provenance: FieldProvenance) => void;
-}> = ({ provenance, field, recordId, canCorrect, onDropped }) => {
+  /** Readable form of a stored value in the sources panel (e.g. yes / no for a box). */
+  formatValue?: (value: string) => string;
+}> = ({ provenance, field, recordId, canCorrect, onDropped, formatValue }) => {
   const { t, i18n } = useLingui();
   const [open, setOpen] = React.useState(false);
   const [sources, setSources] = React.useState<FieldSourceDetail[] | null>(null);
@@ -91,7 +96,7 @@ const ProvenanceBadge: React.FC<{
               {sources.map((s) => (
                 <li key={s.source} className="flex flex-wrap items-baseline gap-x-2">
                   <span className={`font-semibold ${s.source === provenance.source ? 'text-primary dark:text-primary-light' : 'text-ink dark:text-[#f5f2ea]'}`}>{nameOf(s.source)}</span>
-                  <span className="text-ink dark:text-[#f5f2ea]">{s.value ?? '∅'}</span>
+                  <span className="text-ink dark:text-[#f5f2ea]">{s.value === null ? '∅' : formatValue ? formatValue(s.value) : s.value}</span>
                   <span className="text-muted">{s.observedAt.slice(0, 10)}{s.source === 'manual' && s.assertedBy ? ` · ${s.assertedBy}` : ''}</span>
                   {kindText(s.kind) && <span className="text-muted italic">{kindText(s.kind)}</span>}
                 </li>
@@ -107,6 +112,71 @@ const ProvenanceBadge: React.FC<{
         </div>
       )}
     </span>
+  );
+};
+
+/**
+ * « Sans obligation de recherche » (person.no_research_duty, lib/researchDuty.ts): a box in the Employment card. Ticking
+ * or unticking it is a manual correction saved with the record. A value nobody checked (no source, or the former HR
+ * label) is flagged « To verify », with « Confirm » to record the box as it is without saving the whole record.
+ */
+const NoResearchDutyField: React.FC<{
+  researcher: Researcher; canCorrect: boolean;
+  onUpdateField: (field: string, value: any, subObject?: string) => void;
+}> = ({ researcher, canCorrect, onUpdateField }) => {
+  const { t } = useLingui();
+  const [busy, setBusy] = React.useState(false);
+  const [error, setError] = React.useState('');
+  const provenance = researcher.fieldProvenance?.noResearchDuty;
+  const checked = researcher.employment.noResearchDuty === true;
+  // Box changed since the record was read: saving the record records it, nothing to confirm.
+  const edited = !!researcher.fieldProvenance && checked !== (provenance?.value === 'true');
+  const unverified = !!researcher.fieldProvenance && !edited && isResearchDutyUnverified(researcher);
+  const recordId = researcher.gristRowId;
+  const setProvenance = (next: FieldProvenance) => onUpdateField('fieldProvenance', { ...researcher.fieldProvenance, noResearchDuty: next });
+  const confirm = async () => {
+    if (!recordId) return;
+    setBusy(true);
+    setError('');
+    try {
+      await DirectoryApi.setNoResearchDuty([recordId], checked);
+      const user = getUserInfo();
+      setProvenance(manualResearchDutyProvenance(checked, user.email || user.name || null));
+    } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
+    finally { setBusy(false); }
+  };
+  return (
+    <div className="md:col-span-2">
+      <div className="flex flex-wrap items-center gap-2">
+        <label className="flex items-center gap-3 cursor-pointer"
+          title={t`Support staff who take no part in research (project setup, administration…). Ticked: set apart from the research staff in the alignment pages and, on request, in the exports.`}>
+          <input type="checkbox" checked={checked} onChange={(e) => onUpdateField('noResearchDuty', e.target.checked, 'employment')}
+            className="w-4 h-4 rounded accent-ink dark:accent-accent" />
+          <span className="text-[13px] font-semibold text-[#4b473e] dark:text-[#e7e2d6]"><Trans>No research duty</Trans></span>
+        </label>
+        {provenance && !edited && (
+          <ProvenanceBadge provenance={provenance} field="no_research_duty" recordId={recordId} canCorrect={canCorrect}
+            formatValue={(v) => (v === 'true' ? t`ticked` : v === 'false' ? t`unticked` : v)}
+            onDropped={(value, next) => {
+              onUpdateField('noResearchDuty', value === 'true', 'employment');
+              setProvenance(next);
+            }} />
+        )}
+        {unverified && (
+          <span title={t`Nobody checked this box yet (no source, or only the former HR label). Tick it or confirm it as it is.`}
+            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
+            <AlertTriangle className="w-2.5 h-2.5" />{t({ message: 'To verify', context: 'research duty' })}
+          </span>
+        )}
+        {unverified && canCorrect && recordId && (
+          <button type="button" disabled={busy} onClick={confirm} className="btn-pill h-7 text-[11px]"
+            title={checked ? t`Record that this person has no research duty` : t`Record that this person is research staff`}>
+            <Check className="w-3 h-3" /> <Trans context="research duty">Confirm</Trans>
+          </button>
+        )}
+      </div>
+      {error && <p className="text-[12px] text-[#b23b3b] dark:text-[#f08c8c] mt-1">{error}</p>}
+    </div>
   );
 };
 
@@ -563,6 +633,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
                  <FuzzyDateInput value={researcher.employment.endDate || ''} onChange={(d) => onUpdateField('endDate', d, 'employment')} className={secInput} wrapperClassName="w-full" />
                </div>
              </div>
+             <NoResearchDutyField researcher={researcher} canCorrect={canCorrect} onUpdateField={onUpdateField} />
              {showFte && (
                <div className="grid grid-cols-2 gap-4">
                  <div>
