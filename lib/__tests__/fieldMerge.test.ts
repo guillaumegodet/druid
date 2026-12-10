@@ -110,6 +110,16 @@ describe('fieldMerge — writes', () => {
     expect(() => normalizeFieldValue('birth_date', '31/02/1980')).toThrow(FieldValueError);
   });
 
+  it('« Sans obligation de recherche »: a yes / no box where « no » is a value, not an empty one', () => {
+    for (const yes of [true, 'true', 'oui', 'Oui', 'yes', 'x', 'X', '1', 'vrai']) expect(normalizeFieldValue('no_research_duty', yes)).toBe('true');
+    for (const no of [false, 'false', 'non', 'NON', 'no', '0', 'faux']) expect(normalizeFieldValue('no_research_duty', no)).toBe('false');
+    for (const empty of [null, undefined, '', '  ']) expect(normalizeFieldValue('no_research_duty', empty)).toBeNull();
+    expect(() => normalizeFieldValue('no_research_duty', 'peut-être')).toThrow(FieldValueError);
+    // The lab file (rank 40) wins over the default from the grade (80), even when it says « false ».
+    const r = resolveField('no_research_duty', [src('grade_rule', 'true'), src('lab_file', 'false')], new Map([['lab_file', 40], ['grade_rule', 80]]));
+    expect(r).toMatchObject({ value: 'false', source: 'lab_file' });
+  });
+
   it('a re-import of the same value only moves observedAt', () => {
     const first = observe(null, { field: 'corps_grade', source: 'ldap', value: 'MCF', now: T1 });
     expect(first.changed).toBe(true);

@@ -848,6 +848,10 @@ export interface Person {
   legacy_grist_id: number | null;
   nationality: string | null;
   /**
+   * No statutory research duty (« Sans obligation de recherche »): support staff left out of the research staff. NULL = no source has said; read as false. Merged by source.
+   */
+  no_research_duty: boolean | null;
+  /**
    * Free notes of the managers and dated lines appended by the syncs and imports (MAJ LDAP, Arbitrage, Fusion…).
    */
   note: string | null;

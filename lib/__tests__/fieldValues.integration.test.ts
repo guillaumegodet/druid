@@ -197,6 +197,28 @@ describe.skipIf(!url)('person_field_value', () => {
     });
   });
 
+  it('« Sans obligation de recherche »: NULL until a source says, then the boolean projection; the seed adds nothing', async () => {
+    await inRollback(async (trx) => {
+      const id = await person(trx);
+      const box = async () => (await trx.selectFrom('person').select('no_research_duty').where('id', '=', id).executeTakeFirstOrThrow()).no_research_duty;
+      expect(await box()).toBeNull();
+      // The column is empty everywhere: a seed must not record « false » for every person.
+      await sql`SELECT seed_person_field_value('seed test')`.execute(trx);
+      expect(await trx.selectFrom('person_field_value').select('source').where('person_id', '=', id).where('field', '=', 'no_research_duty').execute()).toEqual([]);
+
+      await observeFieldValue(trx, { personId: id, field: 'no_research_duty', source: 'legacy', value: 'oui', now: '2026-01-01T00:00:00Z' });
+      expect(await box()).toBe(true);
+      // The lab says the person does research: « false » is a value, and the lab comes before the former label.
+      const lab = await observeFieldValue(trx, { personId: id, field: 'no_research_duty', source: 'lab_file', value: 'non', now: '2026-02-01T00:00:00Z' });
+      expect(lab).toMatchObject({ value: 'false', source: 'lab_file' });
+      expect(await box()).toBe(false);
+      await correctFieldValue(trx, id, 'no_research_duty', true, 'marie.dupont', '2026-03-01T00:00:00Z');
+      expect(await box()).toBe(true);
+      await dropFieldCorrection(trx, id, 'no_research_duty');
+      expect(await box()).toBe(false);
+    });
+  });
+
   it('two sources cannot share a rank for the same field', async () => {
     await inRollback(async (trx) => {
       await sql`SAVEPOINT s`.execute(trx);

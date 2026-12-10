@@ -85,6 +85,7 @@ export interface Employment {
   endDate?: string;
   fte?: number | null;         // Overall FTE (« quotité agent »), 0-1; null = not provided (lib/fte.ts)
   researchFte?: number | null; // Research FTE, 0-1; null = not provided, 0 = no research time
+  noResearchDuty?: boolean; // « Sans obligation de recherche »: support staff, set apart from the research staff
   ldapFields?: string[];   // Fields whose value comes from LDAP (not editable in the app)
 }
 
@@ -220,6 +221,7 @@ export interface Researcher {
   fieldProvenance?: {
     birthDate?: FieldProvenance; grade?: FieldProvenance; civility?: FieldProvenance; contractType?: FieldProvenance;
     employer?: FieldProvenance; employmentStart?: FieldProvenance; employmentEnd?: FieldProvenance;
+    noResearchDuty?: FieldProvenance;
   };
   lastSync?: string;       // Date of the last update from an external source
   validation?: ValidationInfo; // Manual reliability layer (takes precedence over the derived status)

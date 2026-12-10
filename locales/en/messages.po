@@ -2402,7 +2402,7 @@ msgstr "Row"
 #: components/dashboard/NewsTab.tsx:681
 #: components/dashboard/PublicationsListTab.tsx:438
 #: components/dashboard/report/reportTables.ts:57
-#: lib/fieldConflicts.ts:87
+#: lib/fieldConflicts.ts:88
 #: lib/importConflicts.ts:62
 msgid "Title"
 msgstr "Title"
@@ -3821,7 +3821,7 @@ msgstr "To check"
 #: components/dashboard/CallCandidates.tsx:147
 #: components/dashboard/CallCandidates.tsx:177
 #: components/researchers/FilterPanel.tsx:272
-#: lib/fieldConflicts.ts:86
+#: lib/fieldConflicts.ts:87
 #: lib/importConflicts.ts:63
 msgid "Grade"
 msgstr "Grade"
@@ -6805,7 +6805,7 @@ msgstr "Lab"
 #: components/researchers/FilterPanel.tsx:183
 #: components/researchers/FilterPanel.tsx:335
 #: components/researchers/GeneralTab.tsx:503
-#: lib/fieldConflicts.ts:88
+#: lib/fieldConflicts.ts:89
 #: lib/importConflicts.ts:64
 msgid "Employment type"
 msgstr "Employment type"
@@ -6909,7 +6909,7 @@ msgstr "None"
 #: components/researchers/FilterPanel.tsx:266
 #: components/researchers/PeopleFileImport.tsx:14
 #: components/researchers/ResearcherTable.tsx:88
-#: lib/fieldConflicts.ts:89
+#: lib/fieldConflicts.ts:90
 #: lib/importConflicts.ts:73
 msgid "Employer"
 msgstr "Employer"
@@ -12002,6 +12002,11 @@ msgid "Search the missing identifiers"
 msgstr "Search the missing identifiers"
 
 #: components/researchers/AlignLaunchModal.tsx:101
+#: lib/fieldConflicts.ts:93
+msgid "No research duty"
+msgstr "No research duty"
+
+#: components/researchers/AlignLaunchModal.tsx:101
 msgid "Scope: {labo}"
 msgstr "Scope: {labo}"
 
@@ -12010,8 +12015,9 @@ msgid "Scope: all structures"
 msgstr "Scope: all structures"
 
 #: components/researchers/AlignLaunchModal.tsx:101
-msgid "No research duty"
-msgstr "No research duty"
+#: components/researchers/ListHeader.tsx:63
+msgid "Research staff"
+msgstr "Research staff"
 
 #: components/researchers/AlignLaunchModal.tsx:110
 msgid "Counting the records to process…"
@@ -12785,7 +12791,7 @@ msgid "Nationality"
 msgstr "Nationality"
 
 #: components/researchers/GeneralTab.tsx:421
-#: lib/fieldConflicts.ts:85
+#: lib/fieldConflicts.ts:86
 #: lib/importConflicts.ts:65
 msgid "Date of birth"
 msgstr "Date of birth"
@@ -12834,7 +12840,7 @@ msgid "— Undefined —"
 msgstr "— Undefined —"
 
 #: components/researchers/GeneralTab.tsx:541
-#: lib/fieldConflicts.ts:90
+#: lib/fieldConflicts.ts:91
 #: lib/importConflicts.ts:71
 msgid "Employment start"
 msgstr "Employment start"
@@ -12844,7 +12850,7 @@ msgid "Contract / employment dates (employment_* fields), distinct from the lab 
 msgstr "Contract / employment dates (employment_* fields), distinct from the lab membership dates entered in the Memberships card. Imprecise dates accepted: YYYY or YYYY-MM."
 
 #: components/researchers/GeneralTab.tsx:554
-#: lib/fieldConflicts.ts:91
+#: lib/fieldConflicts.ts:92
 #: lib/importConflicts.ts:72
 msgid "Employment end"
 msgstr "Employment end"
@@ -13536,11 +13542,6 @@ msgstr "Apply ({0})"
 msgid "Email"
 msgstr "Email"
 
-#: components/researchers/AlignLaunchModal.tsx:101
-#: components/researchers/ListHeader.tsx:63
-msgid "Research staff"
-msgstr "Research staff"
-
 #: components/researchers/ListHeader.tsx:69
 msgid "Management and validation of researcher identities"
 msgstr "Management and validation of researcher identities"
@@ -13765,7 +13766,7 @@ msgid "Clear selection"
 msgstr "Clear selection"
 
 #: components/researchers/PeopleFileImport.tsx:15
-#: lib/fieldConflicts.ts:63
+#: lib/fieldConflicts.ts:64
 #: lib/importConflicts.ts:81
 msgid "IdRef"
 msgstr "IdRef"
@@ -17713,10 +17714,14 @@ msgid "Before tracking"
 msgstr "Before tracking"
 
 #: lib/fieldConflicts.ts:62
+msgid "From the grade"
+msgstr "From the grade"
+
+#: lib/fieldConflicts.ts:63
 msgid "Merged record"
 msgstr "Merged record"
 
-#: lib/fieldConflicts.ts:75
+#: lib/fieldConflicts.ts:76
 msgid "Grist copy of {month}/{year}"
 msgstr "Grist copy of {month}/{year}"
 

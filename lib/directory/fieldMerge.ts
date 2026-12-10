@@ -105,6 +105,22 @@ const civilityRule: FieldRule = {
   },
 };
 
+// Yes / no box: 'true' or 'false' ('false' is a value, not an empty one: a source that says « does research »).
+// Accepts the forms of a file or a form (oui / non, yes / no, x, 1 / 0).
+const TRUE_WORDS = new Set(['true', 'oui', 'yes', 'o', 'y', 'x', '1', 'vrai']);
+const FALSE_WORDS = new Set(['false', 'non', 'no', 'n', '0', 'faux']);
+export const booleanRule: FieldRule = {
+  normalize: (raw) => {
+    if (raw === null || raw === undefined) return '';
+    if (typeof raw === 'boolean') return raw ? 'true' : 'false';
+    const s = String(raw).trim().toLowerCase();
+    if (!s) return '';
+    return TRUE_WORDS.has(s) ? 'true' : FALSE_WORDS.has(s) ? 'false' : null;
+  },
+  compatible: (a, b) => a === b,
+  precision: () => 0,
+};
+
 const FIELD_RULES: Record<string, FieldRule> = {
   birth_date: fuzzyDateRule,
   corps_grade: { ...textRule, normalize: (raw) => (raw === null || raw === undefined ? '' : String(raw).trim().toUpperCase()) },
@@ -120,6 +136,9 @@ const FIELD_RULES: Record<string, FieldRule> = {
   // Employment dates: reduced-precision dates, like the birth date (lib/dates.ts).
   employment_start: fuzzyDateRule,
   employment_end: fuzzyDateRule,
+  // « Sans obligation de recherche »: support staff, set apart from the research staff in the alignment pages and
+  // left out of the exports on request. Projected on a nullable boolean column (NULL = no source has said).
+  no_research_duty: booleanRule,
 };
 
 const ruleOf = (field: string): FieldRule => FIELD_RULES[field] ?? textRule;

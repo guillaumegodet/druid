@@ -13,10 +13,12 @@ import {
 
 /** Column of `person` written by the projection, per merged field. */
 /** Fields merged by source, and the `person` column each is projected on (same name). */
-export type MergedField = 'birth_date' | 'corps_grade' | 'civility' | 'employment_type' | 'employer_id' | 'employment_start' | 'employment_end';
+export type MergedField = 'birth_date' | 'corps_grade' | 'civility' | 'employment_type' | 'employer_id' | 'employment_start' | 'employment_end'
+  | 'no_research_duty';
 const PERSON_COLUMN: Record<string, MergedField> = {
   birth_date: 'birth_date', corps_grade: 'corps_grade', civility: 'civility', employment_type: 'employment_type',
   employer_id: 'employer_id', employment_start: 'employment_start', employment_end: 'employment_end',
+  no_research_duty: 'no_research_duty',
 };
 
 const assertMerged = (field: string): void => {
