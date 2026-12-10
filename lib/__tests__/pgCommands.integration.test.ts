@@ -275,6 +275,24 @@ describe.skipIf(!url)('PostgreSQL commands: memberships, teams, identifiers, del
     expect(got.empty).toBe(0);
   });
 
+  it('a new team spelled otherwise takes its members, and their label becomes its acronym', async () => {
+    const directory = transformDirectory(gristDirectoryFixture());
+    const got: Record<string, unknown> = {};
+    await expect(db!.transaction().execute(async (trx) => {
+      await sql`SELECT pg_advisory_xact_lock(726104)`.execute(trx);
+      await loadDirectory(trx, directory.rows, directory.report);
+      const repo = createPgDirectoryRepository({ db: trx });
+      const commands = createPgDirectoryCommands({ db: trx, repository: repo, today: TODAY });
+      // Membership 101 (LAB1) is labelled « TEAMA|Free team »: the team is created as « FREE-TEAM ».
+      const { id } = await commands.createStructure({ acronym: 'FREE-TEAM', level: '1', parentStructure: 'LAB1' } as any, ctxOf());
+      got.links = (await sql<{ membership_id: string }>`SELECT membership_id FROM membership_team WHERE team_structure_id = ${id.slice(2)}`.execute(trx)).rows;
+      got.labels = (await trx.selectFrom('membership').select('team_labels').where('id', '=', '101').executeTakeFirstOrThrow()).team_labels;
+      throw new Rollback();
+    })).rejects.toBeInstanceOf(Rollback);
+    expect(got.links).toEqual([{ membership_id: '101' }]);
+    expect(got.labels).toEqual(['TEAMA', 'FREE-TEAM']);
+  });
+
   it('secondary HAL identifiers are idhal_i rows without is_primary, swapped with the primary one in place (IdHAL_i plan, lot 1)', async () => {
     const directory = transformDirectory(gristDirectoryFixture());
     const got: Record<string, unknown> = {};

@@ -17,6 +17,8 @@
 import { z } from 'zod';
 import { StructureLevel, type Researcher, type Structure } from '../../types';
 import type { Institution } from './gristMapping';
+import { canonicalGrade } from '../gradeAliases';
+import { sameTeamLabels } from './teamLabels';
 import { employerResolver, lazyImportBatch, newTeamOf, normLab, normName, typingOf, validationOf, type SiteImportCommands, type SitePerson } from './siteImport';
 
 // ── Reading the sheet ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -141,6 +143,8 @@ const cleanRow = (row: PeopleImportRow): { row: PeopleImportRow; warnings: strin
     if (!out[field]) warnings.push(field);
   };
   check('email', emailOf); check('orcid', orcidOf); check('idref', idrefOf); check('halId', halIdOf);
+  // The grade as it will be stored (lib/gradeAliases.ts): the review shows « Post-doc », not the file's « POST-DOC ».
+  if (row.grade) out.grade = String(canonicalGrade(row.grade));
   return { row: out, warnings };
 };
 
@@ -149,6 +153,9 @@ export type PeopleImportUpdateField = 'email' | 'grade' | 'employer' | 'team' | 
 const PEOPLE_IMPORT_UPDATE_FIELDS: PeopleImportUpdateField[] = ['email', 'grade', 'employer', 'team', 'orcid', 'idref', 'halId'];
 /** Identifiers are only added, never replaced: a different one is a question for the alignment pages. */
 const COMPLEMENT_ONLY: PeopleImportUpdateField[] = ['orcid', 'idref', 'halId'];
+/** Same value in the file and the record: without case, and teams on their acronyms (« MELUHSINE » = « MÉLUHSINE »). */
+const sameFileValue = (field: PeopleImportUpdateField, current: string, file: string): boolean =>
+  (field === 'team' ? sameTeamLabels(current, file) : current.toLowerCase() === file.toLowerCase());
 type PeopleMatchedBy = 'uid' | 'email' | 'orcid' | 'idref' | 'halId' | 'name' | 'firstName' | 'lastName';
 
 export interface PeopleImportCreation {
@@ -368,7 +375,7 @@ export function planPeopleImport(input: { source: string; rows: PeopleImportRow[
           if (!file) continue;
           const current = currentOf(r, row.lab, field).trim();
           if (!current) complements.push({ field, value: file });
-          else if (current.toLowerCase() !== file.toLowerCase() && !COMPLEMENT_ONLY.includes(field)) differences.push({ field, current, file });
+          else if (!sameFileValue(field, current, file) && !COMPLEMENT_ONLY.includes(field)) differences.push({ field, current, file });
         }
         if (complements.length || differences.length) plan.updates.push({ index: i, researcherId: r.id, name: r.displayName, matchedBy: by, lab: row.lab, complements, differences });
         else plan.unchanged++;

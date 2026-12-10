@@ -21,6 +21,8 @@
 import { z } from 'zod';
 import { MEMBERSHIP_TYPES, StructureLevel, type MembershipType, type Researcher, type Structure } from '../../types';
 import type { Institution } from './gristMapping';
+import { canonicalGrade } from '../gradeAliases';
+import { sameTeamLabels } from './teamLabels';
 
 const SITE_IMPORT_FORMAT = 'druid-site-import';
 
@@ -132,9 +134,14 @@ export const normName = (s: unknown): string =>
 export const normLab = (s: unknown): string =>
   String(s ?? '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/²/g, '2').replace(/[^a-z0-9]/g, '');
 
-/** Same value for the import: an email compared without case (« Ali.Assaf@… » = « ali.assaf@… »). */
-const sameValue = (field: SiteField, a: string, b: string): boolean =>
-  (field === 'email' ? a.toLowerCase() === b.toLowerCase() : a === b);
+/** Same value for the import: an email compared without case (« Ali.Assaf@… » = « ali.assaf@… »), a grade on its
+ * code (« POST-DOC » = « Post-doc »), teams on their acronyms (« CODEx » = « CODEX »). */
+const sameValue = (field: SiteField, a: string, b: string): boolean => {
+  if (field === 'email') return a.toLowerCase() === b.toLowerCase();
+  if (field === 'grade') return canonicalGrade(a) === canonicalGrade(b);
+  if (field === 'team') return sameTeamLabels(a, b);
+  return a === b;
+};
 
 /** Compatible first names: one starts with the other, or same first word. */
 const firstNamesMatch = (a: string, b: string): boolean =>
@@ -146,12 +153,12 @@ export const typingOf = (p: SitePerson): { grade: string; employmentType: string
   let grade = '';
   let employmentType = '';
   if (position.includes('post') && position.includes('doc')) {
-    grade = 'POST-DOC';
+    grade = 'Post-doc';
     employmentType = 'Ch_aut';
   } else if (['doctora', 'phd', 'these', 'thèse'].some((t) => position.includes(t)) || p.role === 'Doctorant/Post-doc') {
     employmentType = 'DOCTORANT';
   }
-  if (p.grade) grade = p.grade;
+  if (p.grade) grade = String(canonicalGrade(p.grade));
   return { grade, employmentType };
 };
 

@@ -116,6 +116,16 @@ describe('plan', () => {
     expect(u.complements).toEqual([]);
     expect(u.differences).toEqual([{ field: 'grade', current: 'CR', file: 'DR' }]);
   });
+
+  it('reads the grade as it will be stored, and does not report another spelling of a grade or a team as a difference', () => {
+    const plan2 = planPeopleImport({ source: '', rows: [
+      row({ lastName: 'Petit', firstName: 'Olivier', lab: 'LAB-A', grade: 'POST-DOC', team: 'ia' }),
+      row({ lastName: 'Nouveau', firstName: 'Sam', lab: 'LAB-A', grade: 'pr1' }),
+    ] }, [researcher('petit-o', 'Petit', 'Olivier', 'LAB-A', { grade: 'Post-doc', team: 'IA' })], INSTITUTIONS, STRUCTURES);
+    expect(plan2.updates).toEqual([]);
+    expect(plan2.unchanged).toBe(1);
+    expect(plan2.creations[0]).toMatchObject({ grade: 'PR' });
+  });
 });
 
 describe('application', () => {

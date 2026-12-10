@@ -163,6 +163,12 @@ describe('site import — complements, differences, presence', () => {
     ]);
   });
 
+  it('does not report another spelling of a grade or a team as a difference', () => {
+    const people = [researcher('durand-a', 'Durand', 'Alice', { team: 'EQ1|EQ2', grade: 'Post-doc', rowId: 11 })];
+    const plan = planSiteImport(doc([{ lastName: 'Durand', firstName: 'Alice', team: 'eq2 | Eq1', grade: 'POST-DOC' }]), people, INSTITUTIONS);
+    expect(plan.matches[0].differences).toEqual([]);
+  });
+
   it('proposes the unvalidated members present on the site, lists the absent ones (qualified secondary ones excepted)', () => {
     const people = [
       researcher('durand-a', 'Durand', 'Alice', { validated: false }),
@@ -183,7 +189,8 @@ describe('site import — complements, differences, presence', () => {
 describe('site import — typing and employer', () => {
   it('types the new records like sync_annuaire', () => {
     const p = (position: string, role = '', grade = '') => typingOf({ position, role, grade } as any);
-    expect(p('Post-doctorant')).toEqual({ grade: 'POST-DOC', employmentType: 'Ch_aut' });
+    expect(p('Post-doctorant')).toEqual({ grade: 'Post-doc', employmentType: 'Ch_aut' });
+    expect(p('Chercheur', 'Chercheur', 'pr1')).toEqual({ grade: 'PR', employmentType: '' });
     expect(p('Doctorante')).toEqual({ grade: '', employmentType: 'DOCTORANT' });
     expect(p('', 'Doctorant/Post-doc')).toEqual({ grade: '', employmentType: 'DOCTORANT' });
     expect(p('Maître de conférences', 'Chercheur', 'MCF')).toEqual({ grade: 'MCF', employmentType: '' });
@@ -248,7 +255,7 @@ describe('site import — application (lot 8 d3)', () => {
     const created = calls[0].researcher!;
     expect(created).toMatchObject({
       lastName: 'Nouveau', annuaireUrl: 'https://lab/annuaire/noe', importSource: 'Site LAB-A',
-      employment: { employer: 'ORGANISME', grade: 'POST-DOC', contractType: 'Ch_aut' },
+      employment: { employer: 'ORGANISME', grade: 'Post-doc', contractType: 'Ch_aut' },
       affiliations: [{ structureName: 'Lab-A', isPrimary: true }],
       validation: { validated: true, validatedStatus: 'PRESENT', validationSource: 'Site LAB-A', validatedBy: 'admin-x' },
     });
