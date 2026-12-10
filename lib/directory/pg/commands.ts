@@ -27,7 +27,7 @@ import { prepareInstitutionWrite } from '../institutionWrite';
 import { buildDeletionLogRow, buildMergeLogRow } from '../../mergeLog';
 import { actorOf, liftRejection, readIdentifierSources, recordIdentifierValues, rejectedValues, rememberRemovedIdentifiers } from './identifierProvenance';
 import { SOURCE_PROFILES, SourceOrderError, applySourceOrder, previewSourceOrder, readSourceOrders } from './sourcePriorities';
-import { dropFieldCorrection as dropCorrection, moveFieldValues, readFieldSources, writeMergedField } from './fieldValues';
+import { correctFieldValue, dropFieldCorrection as dropCorrection, moveFieldValues, readFieldSources, writeMergedField } from './fieldValues';
 import { FieldValueError, MERGED_FIELDS } from '../fieldMerge';
 import { resolveGrade } from '../../emeritus';
 import { OPENALEX_AUTHOR_SOURCE, linkTeamLabels, loadPersonParts, readRecordFields, resolveStructures, writeHalIdNumSecondaries, writeRecordFields } from './recordFields';
@@ -243,6 +243,8 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
     // An unreadable date is refused (400), not taken as a cleared field. A civility outside F / M stays in `extra`
     // (personColumns) and counts as none here.
     const civility = String(r.civility || '').trim().toUpperCase();
+    // Box as the record showed it, read before the grade below can change it (lib/researchDuty.ts).
+    const dutyBefore = (await trx.selectFrom('person').select('no_research_duty').where('id', '=', personId).executeTakeFirst())?.no_research_duty === true;
     const chosen = {
       birth_date: blank(r.birthDate) ? null : fuzzy(r.birthDate) ?? r.birthDate,
       corps_grade: orNull(r.employment?.grade),
@@ -296,6 +298,20 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
         throw new ApiError(400, e.message);
       }
     }
+    await writeNoResearchDuty(trx, personId, r, dutyBefore);
+  };
+  /**
+   * « Sans obligation de recherche » (no_research_duty): a box, so a record without any value shows it unchecked and
+   * sends `false` back. Only a box the person ticked or unticked is a manual correction; a record saved as it was
+   * read writes nothing, even when the grade gives a value in the same save.
+   */
+  const writeNoResearchDuty = async (trx: Transaction<DB>, personId: string, r: Researcher, before: boolean) => {
+    const duty = r.employment?.noResearchDuty;
+    if (typeof duty !== 'boolean') return;
+    const read = r.fieldProvenance ? r.fieldProvenance.noResearchDuty?.value === 'true' : before;
+    if (duty === read) return;
+    if (before !== read) throw new ApiError(409, 'A value of this record was changed meanwhile: reload the record before correcting it');
+    await correctFieldValue(trx, personId, 'no_research_duty', String(duty), (await actorOf(trx)).actor || 'unknown');
   };
   /** An invalid order of sources is a 400. */
   const orderCall = async <T>(fn: () => Promise<T>): Promise<T> => {
@@ -567,6 +583,17 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
           .where('id', '=', personOf.get(e.recordId)!).execute();
       }
       ctx.audit({ table: 'Annuaire', kind: 'update', rows: valid.map((e) => e.recordId), fields: ['groupes'], count: valid.length });
+    }),
+
+    setNoResearchDuty: (recordIds, value, ctx) => writing(ctx, async (trx) => {
+      const rows = await membershipsInScope(trx, ctx.scope, recordIds);
+      const persons = [...new Set(rows.map((m) => m.person_id))];
+      const by = (await actorOf(trx)).actor || 'unknown';
+      // Always a manual value, even when it is the one shown: ticking or confirming the box is what tells a checked
+      // person apart from one nobody looked at (lib/researchDutyFilter.ts).
+      for (const personId of persons) await correctFieldValue(trx, personId, 'no_research_duty', String(value), by);
+      if (rows.length) ctx.audit({ table: 'Annuaire', kind: 'update', rows: rows.map((m) => Number(m.id)), fields: ['no_research_duty'], count: rows.length });
+      return { updated: persons.length };
     }),
 
     setOpenalexId: (recordId, openalexId, ctx) => writing(ctx, async (trx) => {

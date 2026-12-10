@@ -115,6 +115,7 @@ const PeopleImportPreviewBody = z.object({ input: PeopleImportInputSchema });
 const PeopleImportApplyBody = z.object({ input: PeopleImportInputSchema, selection: PeopleImportSelectionSchema });
 const GroupsBody = z.object({ entries: z.array(z.object({ recordId: RecordId, groups: z.array(z.string()) })) });
 const OpenalexBody = z.object({ openalexId: z.string() });
+const NoResearchDutyBody = z.object({ recordIds: z.array(RecordId).min(1).max(5000), value: z.boolean() });
 const ValidationsBody = z.object({ entries: z.array(z.object({ recordId: RecordId, validation: z.looseObject({}) })) });
 const AbesBody = z.object({
   entries: z.array(z.object({ recordId: RecordId, hash: z.string().min(1) })),
@@ -136,6 +137,7 @@ export const REQUEST_BODIES = {
   LdapStructuresBody,
   MergeBody,
   NewsletterPatchBody,
+  NoResearchDutyBody,
   OpenalexBody,
   PeopleImportApplyBody,
   PeopleImportPreviewBody,
@@ -320,6 +322,12 @@ export const createDirectoryApi = (): Hono<Env> => {
     if (!body) return c.json({ error: 'Invalid record' }, 400, NO_STORE);
     await c.env.commands!.setGroups(body.entries, ctxOf(c));
     return c.json({ ok: true }, 200, NO_STORE);
+  });
+  // Ticks or unticks « Sans obligation de recherche » on several records ({ recordIds, value }) → { updated } persons.
+  writes.patch('/people/no-research-duty', async (c) => {
+    const body = await bodyOf(c, NoResearchDutyBody);
+    if (!body) return c.json({ error: 'Invalid record' }, 400, NO_STORE);
+    return c.json(await c.env.commands!.setNoResearchDuty(body.recordIds, body.value, ctxOf(c)), 200, NO_STORE);
   });
   // Validates the presence or the memberships of several records from a reliable list → { updated }.
   writes.post('/people/validations', async (c) => {

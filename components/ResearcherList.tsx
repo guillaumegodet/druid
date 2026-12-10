@@ -11,7 +11,9 @@ import { useCompactHeader } from '../hooks/useCompactHeader';
 import { ResearcherTable } from './researchers/ResearcherTable';
 import { GroupModal } from './researchers/GroupModal';
 import { apiErrorText } from '../lib/apiErrors';
-import { hasCapability } from '../lib/auth';
+import { canWrite, getUserInfo, hasCapability } from '../lib/auth';
+import { DirectoryApi } from '../lib/directoryApi';
+import { manualResearchDutyProvenance } from '../lib/researchDutyFilter';
 import { fetchAffiliationSignals, isProbableDeparture, type AhSignalsByKey } from '../lib/affiliationHistory';
 
 /**
@@ -145,6 +147,26 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
     }
   };
 
+  /** Ticks or unticks « Sans obligation de recherche » on the selection: one manual value per person. */
+  const handleSetNoResearchDuty = async (value: boolean) => {
+    const chosen = researchers.filter((r) => selectedIds.has(r.id));
+    const recordIds = chosen.map((r) => r.gristRowId).filter((n): n is number => typeof n === 'number');
+    if (!recordIds.length) return;
+    const user = getUserInfo();
+    const provenance = manualResearchDutyProvenance(value, user.email || user.name || null);
+    const prev = researchers;
+    setResearchers((rs) => rs.map((r) => (selectedIds.has(r.id)
+      ? { ...r, employment: { ...r.employment, noResearchDuty: value }, fieldProvenance: { ...r.fieldProvenance, noResearchDuty: provenance } }
+      : r)));
+    setSelectedIds(new Set());
+    try {
+      await DirectoryApi.setNoResearchDuty(recordIds, value);
+    } catch (e) {
+      setResearchers(prev);
+      window.alert(e instanceof Error ? apiErrorText(e) : t`Error saving « No research duty ».`);
+    }
+  };
+
   const { compact, onScrollCapture } = useCompactHeader();
   return (
     <div className="flex flex-col h-full relative" onScrollCapture={onScrollCapture}>
@@ -218,6 +240,8 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
           onContractTypeChange={filters.updateContractTypes}
           filterPoles={filters.filterPoles}
           onPoleChange={filters.updatePoles}
+          filterResearchDuty={filters.filterResearchDuty}
+          onResearchDutyChange={filters.updateResearchDuty}
           filterParcours={filters.filterParcours}
           onParcoursChange={filters.updateParcours}
           parcoursCount={filters.parcoursCount}
@@ -238,6 +262,7 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
           onOpenGroupModal={() => setIsGroupModalOpen(true)}
           mergeRowIds={mergeRowIds}
           onMergeResearchers={onMergeResearchers}
+          onSetNoResearchDuty={canWrite() ? handleSetNoResearchDuty : undefined}
         />
 
         <div className="glass-card overflow-hidden">
