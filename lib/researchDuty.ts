@@ -7,7 +7,7 @@
  *   without a corps get no default: their lab says it (lab file, lab website, record).
  * - `legacy`: the former HR label `LIB_TYPE_EMPLOI`, a Grist leftover taken over once on 2026-12-10 (« … n'ayant pas
  *   d'obligation statutaire de recherche » ⇒ true, « Enseignant-chercheur … » and « Chercheur … » ⇒ false), then
- *   removed. Its observations stay, at the lowest rank: any other source wins over them.
+ *   no longer read (its column is dropped one release later). Its observations stay, at the lowest rank: any other source wins over them.
  *
  * Values are the normalized forms of the field: 'true', 'false', or null (no value).
  *

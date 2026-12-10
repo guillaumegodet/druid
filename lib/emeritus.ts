@@ -5,7 +5,7 @@
  *
  * Finding of 2026-09-15: emeritus status was scattered over three Annuaire columns — `Corps_grade`
  * (PREM/DREM for only a third of the records), `TYPE_EMPLOI` (« PROFESSEUR EMERITE », « EMERITE »,
- * HR category from LDAP) and the former HR label `LIB_TYPE_EMPLOI` (« EMERITE », removed on 2026-12-11: every
+ * HR category from LDAP) and the former HR label `LIB_TYPE_EMPLOI` (« EMERITE », no longer read since 2026-12-11: every
  * record it marked carries an emeritus corps). LDAP itself separates
  * the two: dynaCategorie = PROFESSEUR EMERITE but supannEmpCorps = original corps (300 → PR), which
  * the sync copied into Corps_grade.

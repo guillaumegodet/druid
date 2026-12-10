@@ -31,11 +31,8 @@ données à exécuter au déploiement).
   `backfill_no_research_duty`, qui n'enregistre plus que la valeur d'après le corps. Les valeurs déjà reprises
   (source `legacy`) restent, au rang le plus bas, et s'annulent toujours avec leur lot d'import. Un instantané du
   journal des fusions qui porte encore le champ l'ignore à la restauration ; le chargement d'un document Grist ne
-  l'importe plus.
-
-### Migration
-- `20261211090000_drop_person_employment_type_label` supprime la colonne. **Faire une sauvegarde de la base avant** :
-  les libellés ne sont gardés nulle part ailleurs (le retour arrière recrée la colonne vide).
+  l'importe plus. La colonne reste en base pendant cette version (règle « ajouter avant de retirer » : la version
+  précédente la lit encore) ; elle sera supprimée par la version suivante.
 
 ## [3.2.0] — 2026-12-10
 

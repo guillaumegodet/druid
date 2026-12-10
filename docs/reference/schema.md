@@ -581,6 +581,7 @@ One person of the directory (researcher, doctoral student, staff). The columns o
 | `birth_date` | `fuzzy_date` | ∅ |  | Fuzzy date (YYYY, YYYY-MM or YYYY-MM-DD). Merged by source. |
 | `corps_grade` | `text` | ∅ |  | Corps / grade code (MCF, PR, CRCN…). Not a foreign key of ref_corps_grade: some values are off-list. Merged by source. |
 | `employment_type` | `text` | ∅ |  | Employment type code of the HR system. Merged by source. |
+| `employment_type_label` | `text` | ∅ |  | Label of employment_type as the HR system gives it. |
 | `hdr` | `text` | ∅ |  | Habilitation to supervise research (HDR), as typed. |
 | `hdr_year` | `integer` | ∅ |  | Year of the HDR. |
 | `doctoral_school` | `text` | ∅ |  |  |
