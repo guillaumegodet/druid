@@ -398,7 +398,8 @@ async function fetchAnnuaire() {
       openalexManual: f.openalex_author_id || '',
       labo: f.LABO || '',
       typeEmploi: f.TYPE_EMPLOI || '',
-      libTypeEmploi: f.LIB_TYPE_EMPLOI || '',
+      // « Sans obligation de recherche » box (lib/researchDuty.ts), read only.
+      noResearchDuty: f.no_research_duty === true,
       statut: f.statut_dyna || '',
       dataSource: f.Data_source || '',
       commentaires: f.Commentaires || '',
@@ -408,12 +409,11 @@ async function fetchAnnuaire() {
 
 /** PhD student (TYPE_EMPLOI) — « Doctorants » tab of the alignment pages. */
 const isDoctorantEmployment = (p) => String(p.typeEmploi || '').trim().toUpperCase() === 'DOCTORANT';
-/** Staff without statutory research duty (HR label LIB_TYPE_EMPLOI « Personnel [non] titulaire
- * n'ayant pas d'obligation statutaire de recherche ») — « Sans obligation de recherche » tab. Like the
- * PhD students: may have researcher identifiers, but the alignment is a low priority. */
-const isHorsRechercheEmployment = (p) => /n'ayant pas d'obligation statutaire de recherche/i.test(String(p.libTypeEmploi || '').replace(/[’‘]/g, "'"));
+/** Staff without research duty (the « Sans obligation de recherche » box, lib/researchDuty.ts) — tab of the same
+ * name. Like the PhD students: may have researcher identifiers, but the alignment is a low priority. */
+const isHorsRechercheEmployment = (p) => p.noResearchDuty === true;
 /** Alignment group of a record: 'doctorants' (TYPE_EMPLOI, takes precedence) > 'hors_recherche' > 'personnel'.
- * Same logic as alignGroupOf in lib/gristService.ts (front-end side). */
+ * Same logic as alignGroupOf in lib/directory/alignments.ts and lib/saas/alignEstimate.ts. */
 const alignGroupOf = (p) => (isDoctorantEmployment(p) ? 'doctorants' : isHorsRechercheEmployment(p) ? 'hors_recherche' : 'personnel');
 const ALIGN_GROUPS = ['personnel', 'doctorants', 'hors_recherche'];
 

@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 const { selectTargets, parseIds, scopusIdOf, scopusMarkedAbsent } = createRequire(import.meta.url)('../../scripts/lib/align_targets.cjs');
 
 // Records as align_common.fetchAnnuaire() shapes them.
-const person = (key: string, extra: Record<string, unknown> = {}) => ({ key, uid: key, first: 'Jean', last: key.toUpperCase(), labo: 'LS2N', typeEmploi: '', libTypeEmploi: '', statut: '', ...extra });
+const person = (key: string, extra: Record<string, unknown> = {}) => ({ key, uid: key, first: 'Jean', last: key.toUpperCase(), labo: 'LS2N', typeEmploi: '', noResearchDuty: false, statut: '', ...extra });
 const keys = (list: { key: string }[]) => list.map((p) => p.key);
 
 describe('scripts/lib/align_targets.cjs — records an alignment run processes', () => {

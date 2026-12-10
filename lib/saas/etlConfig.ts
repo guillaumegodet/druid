@@ -78,6 +78,7 @@ export const etlLabsOf = (structures: Structure[], { historyYears, mailto, home 
       tabs_hidden: ['benchmark'],
       druid_tabs_hidden: [],
       filter_to_effectifs: false,
+      exclude_no_research_duty: false,
       etpr: 0,
       team_aliases: {},
       directory: { labo_acronyme: acronym },

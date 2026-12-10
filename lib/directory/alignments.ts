@@ -542,8 +542,7 @@ export function traceColumnsFor(cols: AnnuaireColumnMeta[], label: string, today
 /** Group of a record on the alignment pages (IdRef / ORCID / HAL / OpenAlex): tabs
  * « Personnel de recherche » / « Doctorants » / « Sans obligation de recherche ». The last two are low priorities
  * (records rarely holding researcher identifiers, or whose alignment matters less) isolated
- * so as not to drown the research staff. Same logic as alignGroupOf in
- * scripts/lib/align_common.cjs (--group filter of the scripts). */
+ * so as not to drown the research staff. Same logic as alignGroupOf in lib/saas/alignEstimate.ts. */
 export type AlignGroup = 'personnel' | 'doctorants' | 'hors_recherche';
 
 
@@ -551,10 +550,8 @@ export type AlignGroup = 'personnel' | 'doctorants' | 'hors_recherche';
  * is empty for almost every PhD student in the Nantes Annuaire (checked 2026-09-07: 187/192 empty). */
 const isDoctorantTypology = (f: any): boolean => String(f?.['TYPE_EMPLOI'] || '').trim().toUpperCase() === 'DOCTORANT';
 
-/** Staff without statutory research duty — HR label `LIB_TYPE_EMPLOI` « Personnel titulaire /
- * non titulaire n'ayant pas d'obligation statutaire de recherche » (~1,200 records in the Nantes Annuaire). */
-const isNonResearchTypology = (f: any): boolean =>
-  /n'ayant pas d'obligation statutaire de recherche/i.test(String(f?.['LIB_TYPE_EMPLOI'] || '').replace(/[’‘]/g, "'"));
+/** Staff without research duty — the « Sans obligation de recherche » box (`no_research_duty`, lib/researchDuty.ts). */
+const isNonResearchTypology = (f: any): boolean => f?.['no_research_duty'] === true;
 
 /** PhD student (TYPE_EMPLOI, takes precedence) > no research duty > staff. */
 export const alignGroupOf = (f: any): AlignGroup =>

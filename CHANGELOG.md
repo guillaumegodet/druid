@@ -27,10 +27,21 @@ données à exécuter au déploiement).
   (annulable), seulement quand elle est retenue à la revue : complément d'une case que personne n'a vérifiée,
   différence cochée, ou création. Une case cochée à la main reste ; la valeur contraire de l'import devient un
   conflit à revoir.
+- **Exports** : colonne « Sans obligation de recherche » dans les exports CSV et Excel de la liste (pour écarter ces
+  personnels, filtrer la liste avant d'exporter) ; option « Exclure les personnels sans obligation de recherche »
+  de l'export ABES, cochée par défaut ; option de la console ETL qui les exclut des effectifs envoyés au tableau de
+  bord d'une structure (décochée par défaut, prise en compte par druid-biblio à la synchronisation des effectifs).
 
 ### Modifié
 - **Liste des chercheurs** : sous le nom, le corps et une pastille « Sans obligation de recherche » remplacent
   l'ancien libellé RH (`LIB_TYPE_EMPLOI`).
+- **Pages d'alignement** : l'onglet « Sans obligation de recherche » (et l'estimation des groupes, y compris pour les
+  instances SaaS) lit la case de la fiche au lieu de l'ancien libellé RH ; « Personnel de recherche » regroupe toutes
+  les autres fiches hors doctorants.
+- **Fiche PDF** : la ligne « Typologie » (ancien libellé RH) laisse place à « Sans obligation de recherche ».
+- **Tableau de bord, onglet Chercheurs** : la carte « ETP recherche » indique le nombre de personnels de recherche
+  sans ETP recherche, hors du taux (ingénieurs et techniciens dont la case n'est pas cochée et l'ETP pas saisi, que
+  druid-biblio n'estime plus à 0).
 - **Typologie des grades = nomenclature HCÉRES** (celle de cdb, qui lit la colonne `position` de people.csv),
   complétée des codes propres à Druid (Doctorant, Chercheur_Asso, Chercheur_inv, ChC, Benevole, CREM) : 80 codes
   au lieu de 59 dans le menu d'édition du grade. Nouveaux codes : ATER, Stag, PAR_CDD, PAR_CDI, Autre_PAR, EC_CDD,

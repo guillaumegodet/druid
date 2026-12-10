@@ -53,6 +53,9 @@ export const ListHeader: React.FC<ListHeaderProps> = ({
       [t`Email`]: r.email,
       [t`Status`]: r.status,
       [t`Lab`]: r.affiliations[0]?.structureName || '',
+      // D9 of the no-research-duty plan: the column says who is support staff; to leave them out,
+      // filter the list first (« Research duty » filter), the export follows the list.
+      [t`No research duty`]: r.employment.noResearchDuty ? t`yes` : t`no`,
     }));
 
   return (

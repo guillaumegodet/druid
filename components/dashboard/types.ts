@@ -208,6 +208,8 @@ export interface MemberMeta {
   /** Research FTE, 0-1: Annuaire value, or grade default when `researchFteEstimated`. */
   researchFte?: number | null;
   researchFteEstimated?: boolean;
+  /** « Sans obligation de recherche » box of the record (support staff, research FTE 0); exports since 2026-12-10. */
+  noResearchDuty?: boolean;
   /** Birth year — authenticated export only (null in the anonymized variant). */
   birthYear?: number | null;
   /** Membership dates (YYYY, YYYY-MM or YYYY-MM-DD). */

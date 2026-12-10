@@ -32,6 +32,8 @@ export interface StructureConfig {
   sous_structures: SousStructure[];
   druid_tabs_hidden: string[];
   filter_to_effectifs: boolean;
+  /** Leave the records whose « No research duty » box is ticked out of the staff list (effectifs.csv). */
+  exclude_no_research_duty?: boolean;
   directory: { labo_acronyme: string };
   /** Former name of `directory`, still sent by druid-biblio for one version after the Grist removal
    * (docs/decisions/0001-postgresql-seul-stockage.md). */

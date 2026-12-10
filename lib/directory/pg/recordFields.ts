@@ -76,6 +76,8 @@ export const readRecordFields = (p: Record<string, any>, m: Record<string, any>,
   out[FTE_COLUMNS.fte] = p.fte_ratio === null || p.fte_ratio === undefined ? null : Number(p.fte_ratio);
   out[FTE_COLUMNS.researchFte] = p.fte_research === null || p.fte_research === undefined ? null : Number(p.fte_research);
   out.validated = !!p.presence_validated;
+  // « Sans obligation de recherche » (lib/researchDuty.ts): read only here, written by its sources (fieldValues.ts).
+  out.no_research_duty = p.no_research_duty === true;
   out.validated_status = has(e, 'validated_status') ? e.validated_status : (p.presence_status ?? '');
   out.validation_date = has(e, 'validation_date') ? e.validation_date : epochOf(p.presence_validated_on);
   out.validation_scope = (p.presence_validation_scope || []).join(',');
@@ -245,6 +247,8 @@ export const writeRecordFields = async (trx: Transaction<DB>, personId: string, 
       case FTE_COLUMNS.fte: set.fte_ratio = parseFteCell(value); continue;
       case FTE_COLUMNS.researchFte: set.fte_research = parseFteCell(value); continue;
       case 'validated': set.presence_validated = value === true || value === 'true' || value === 1; continue;
+      // Read only (merged by source): a record written back with it does not keep it in `extra`.
+      case 'no_research_duty': done(field); continue;
       case 'validated_status': {
         const s = normStatus(value);
         set.presence_status = s ?? null;

@@ -3534,7 +3534,7 @@ app.get('/api/researchers/:key/suggestions', async (req, res) => {
     openalex: [...new Set(rows.flatMap((f) => splitIdList(f.OpenAlex_ids)).filter((x) => /^A\d+$/i.test(x)))],
     employmentStart: rows.map((f) => gristDateText(f.employment_start_date)).filter(Boolean).sort()[0] || '',
     ended: recordEnded(rows, todayIso),
-    horsRecherche: rows.every((f) => isHorsRechercheEmployment({ libTypeEmploi: f.LIB_TYPE_EMPLOI })),
+    horsRecherche: rows.every((f) => isHorsRechercheEmployment({ noResearchDuty: f.no_research_duty === true })),
     member: rows.some((f) => String(f.LABO || '').trim()),
   };
   // Employed by the institution: its Employeur reference, or no employer and an uid of the LDAP directory.
@@ -3690,8 +3690,8 @@ app.get('/api/sync-idref-trigger', requireEstablishmentScope, (req, res) => {
   // than a global run.
   const labo = String(req.query.labo || '').trim().slice(0, 120);
   // ?group=personnel|doctorants|hors_recherche: scopes the active tab of the IdRef alignment page —
-  // « Doctorants » (TYPE_EMPLOI=DOCTORANT) and « Sans obligation de recherche » (LIB_TYPE_EMPLOI
-  // « …n'ayant pas d'obligation statutaire de recherche ») are isolated low priorities;
+  // « Doctorants » (TYPE_EMPLOI=DOCTORANT) and « Sans obligation de recherche » (the box of the record,
+  // person.no_research_duty) are isolated low priorities;
   // « Personnel de recherche » = the rest. Incremental whatever the scope (decision D2 of 2026-09-30,
   // docs/domaines/alignements.md): ?force=1 to reprocess the cached records.
   const group = ALIGN_GROUPS.includes(req.query.group) ? req.query.group : '';

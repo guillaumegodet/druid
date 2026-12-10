@@ -418,7 +418,8 @@ interface StaffKpis {
   researchFte: number;
   /** Part of `researchFte` coming from grade defaults. */
   estimatedResearchFte: number;
-  /** Members other than PhD students and emeriti with no research FTE (null): unknown grades. */
+  /** Members other than PhD students and emeriti with no research FTE (null): unknown grades, and support grades
+   * (engineers, technicians…) whose « No research duty » box is unticked and FTE not entered (druid-biblio, D10). */
   withoutResearchFte: number;
   /** Publications per research FTE and per year (rate of the whole population, D2-D4). */
   publicationsPerFteYear: number | null;
@@ -436,7 +437,7 @@ export function staffKpis(perMember: MemberPublications[], staff: StaffMember[],
     headcount: staff.length,
     researchFte: sum((m) => m.researchFte ?? 0),
     estimatedResearchFte: sum((m) => (m.researchFteEstimated ? m.researchFte ?? 0 : 0)),
-    withoutResearchFte: inRate.filter((m) => m.researchFte === null || m.researchFte === undefined).length,
+    withoutResearchFte: inRate.filter((m) => !m.noResearchDuty && (m.researchFte === null || m.researchFte === undefined)).length,
     publicationsPerFteYear: rate.overall.rate,
     publishingShare: matched.length ? matched.filter((m) => m.count > 0).length / matched.length : null,
     unmatched: perMember.length - matched.length,

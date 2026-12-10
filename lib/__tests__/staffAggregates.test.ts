@@ -201,4 +201,10 @@ describe('publicationsPerMember and staffKpis', () => {
     expect(k.unmatched).toBe(0);
     expect(k.publicationsPerFteYear).toBeGreaterThan(0);
   });
+
+  it('a ticked « No research duty » box is not counted as research staff without a research FTE', () => {
+    const withSupport = [...staff, { ...staff[staff.length - 1], key: 'support', label: 'Support', noResearchDuty: true, researchFte: null }];
+    const k = staffKpis(per, withSupport, publicationRateByAge(pubs, withSupport, RANGE, AS_OF, 1));
+    expect(k.withoutResearchFte).toBe(1);
+  });
 });
