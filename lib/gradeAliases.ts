@@ -10,8 +10,9 @@
  * A value matched by neither is returned trimmed, unchanged: it is out of the typology, and where it belongs is a
  * decision to take value by value, not a spelling.
  *
- * Spellings and steps only, for now. Synonyms (TCH → TECH…) and the values out of the typology come later, as
- * aliases added here once decided.
+ * The aliases also bring the local codes of the sources into the typology: synonyms (TCH → TECH), support staff on
+ * contract (CT.A, CDI.B, Cadre_* → PAR_CDD / PAR_CDI, the A/B/C category is not kept), interns (→ Stag). What is left
+ * out is a free value to sort by hand.
  */
 import { GRADE_TYPOLOGY } from './gradeTypology';
 import { normalizeAcronym } from './normalize';
@@ -36,6 +37,19 @@ export const GRADE_ALIASES: Readonly<Record<string, string>> = {
   'IE HC': 'IE',
   'PUPH1': 'PUPH', 'PUPH2': 'PUPH', 'PUPHEX': 'PUPH',
   'MCUPH1': 'MCUPH', 'MCUPH2': 'MCUPH', 'MCUPHHC': 'MCUPH',
+  // Synonyms
+  'TCH': 'TECH', 'TCE': 'TECH',
+  'TSH': 'TEC', // senior hospital technician
+  'INGH': 'Igh',
+  'MAST': 'PAST', 'Maître de Conférences Associé': 'PAST',
+  // Staff on contract, category not kept
+  'CT.A': 'PAR_CDD', 'CT.B': 'PAR_CDD', 'CT.C': 'PAR_CDD', 'CDD': 'PAR_CDD', 'Autre_AP': 'PAR_CDD',
+  'CDI.A': 'PAR_CDI', 'CDI.B': 'PAR_CDI', 'CDI.C': 'PAR_CDI', 'CDI': 'PAR_CDI',
+  'Cadre_confirmé': 'PAR_CDI', 'Cadre_EPIC': 'PAR_CDI', 'Cadre_supérieur': 'PAR_CDI',
+  'Ch_contractuel': 'Ch_CDD',
+  // Interns and apprentices
+  'STAGIAIRE': 'Stag', 'ETUDIANT STAGIAIRE': 'Stag',
+  'Apprenti': 'Autre_PAR',
 };
 
 /** Codes of the typology, in its order. */

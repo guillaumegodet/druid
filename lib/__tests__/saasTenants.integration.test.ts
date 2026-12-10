@@ -98,9 +98,11 @@ describe.skipIf(!url)('tenants on a database', () => {
       await withActor(alpha, 'test', (trx) => trx.insertInto('structure').values({ local_id: 'L1', acronym: 'LAB1', name: 'Lab one' }).execute());
       expect((await alpha.selectFrom('structure').selectAll().execute()).map((s) => s.acronym)).toEqual(['LAB1']);
       expect(await beta.selectFrom('structure').selectAll().execute()).toEqual([]);
-      const audited = await alpha.selectFrom('audit_log').select(['table_name', 'actor']).execute();
+      // The migrations load the reference list of the grades in every schema: those rows are left out.
+      const audited = await alpha.selectFrom('audit_log').select(['table_name', 'actor'])
+        .where('table_name', '!=', 'ref_corps_grade').execute();
       expect(audited).toEqual([{ table_name: 'structure', actor: 'test' }]);
-      expect(await beta.selectFrom('audit_log').selectAll().execute()).toEqual([]);
+      expect(await beta.selectFrom('audit_log').selectAll().where('table_name', '!=', 'ref_corps_grade').execute()).toEqual([]);
       // The schema of the other tenant is not reachable by name either from a schema-bound client.
       const other = schemaOf('zz-beta-test');
       const cross = await sql<{ n: number }>`SELECT count(*)::int AS n FROM ${sql.raw(`"${other}"`)}.structure`.execute(alpha);

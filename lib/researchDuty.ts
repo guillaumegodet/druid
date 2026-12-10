@@ -19,11 +19,11 @@ const code = (v: unknown): string =>
 // Teacher-researchers, tenured or not, hospital-university staff included.
 const TEACHER_RESEARCHER = /^(PR|PR\d|PREX|PR CE\d?|PUPH\w*|MCF|MCF\d|MCFHC|MCF HC|MCF CE|MCFEX|MCUPH\w*|MCU|MC_AUTMIN|PR_AUTMIN|PHYS|ASTRO|PHYS_ADJ|ASTRO_ADJ|ATER|ECC|PAST|PAST\/CH_ASSOCIE|MAST|MCF CONTRACTUEL|AUTRE_EC|EC_CDD|EC_CDI|CHPJ|CPJ|CCA|AHU|PHU|MAITRE DE CONFERENCES ASSOCIE)$/;
 // Researchers, tenured or not: post-docs, associates and invited researchers included.
-const RESEARCHER = /^(DR|DR\d|DREX|CR|CR\d|CRCN|CRHC|CR HC|DR CNRS|CR CNRS|POST-DOC|CHERCHEUR POST-DOCTORANT|CH_CONTRACTUEL|CHC|CH_ASSOCIE|CH_INVITE|CHERCHEUR_INV|CHERCHEUR_ASSO|AUTRE_CH|CHERCHEUR IRHC|PROF CHAIRE INDUSTRIELLE)$/;
+const RESEARCHER = /^(DR|DR\d|DREX|CR|CR\d|CRCN|CRHC|CR HC|DR CNRS|CR CNRS|POST-DOC|CHERCHEUR POST-DOCTORANT|CH_CONTRACTUEL|CHC|CH_ASSOCIE|CH_INVITE|CHERCHEUR_INV|CHERCHEUR_ASSO|AUTRE_CH|CHERCHEUR IRHC|PROF CHAIRE INDUSTRIELLE|CH_CDD|CH_CDI|CJC|CS-CEA|CS-CEA-NP|INVITE)$/;
 const PHD_STUDENT = /^DOCTORANT$/;
 const EMERITUS = /^(PREM|MCFEM|DREM|CREM)$/;
 // Administrative and library staff (the only grades that settle « no research duty » on their own).
-const ADMINISTRATIVE = /^(ADJAENES|SAENES|AAE|ATRF\w*|BIB|BIBAS|ASBIB|MABIB|SEC|ASPM)$/;
+const ADMINISTRATIVE = /^(ADJAENES|SAENES|ADAENES|ADMAENES|AAE|ATRF\w*|BIB|BIBAS|ASBIB|MABIB|SEC|ASPM)$/;
 
 /** Default from the grade (and the employment type, for PhD students): 'true', 'false', or null when it does not settle it. */
 export const noResearchDutyFromGrade = (grade: unknown, employmentType?: unknown): 'true' | 'false' | null => {

@@ -24,6 +24,19 @@ données à exécuter au déploiement).
 ### Modifié
 - **Liste des chercheurs** : sous le nom, le corps et une pastille « Sans obligation de recherche » remplacent
   l'ancien libellé RH (`LIB_TYPE_EMPLOI`).
+- **Typologie des grades = nomenclature HCÉRES** (celle de cdb, qui lit la colonne `position` de people.csv),
+  complétée des codes propres à Druid (Doctorant, Chercheur_Asso, Chercheur_inv, ChC, Benevole, CREM) : 80 codes
+  au lieu de 59 dans le menu d'édition du grade. Nouveaux codes : ATER, Stag, PAR_CDD, PAR_CDI, Autre_PAR, EC_CDD,
+  EC_CDI, Ch_CDD, Ch_CDI, CJC, Invité, PATP, Docteur, CBIB, CPAT, SAENES, ADAENES, ADMAENES, CS-CEA et codes CEA.
+- **Codes locaux ramenés à la typologie** à chaque écriture : TCH/TCE → TECH, TSH → TEC, INGH → Igh, MAST → PAST ;
+  CT.A/B/C, CDD, Autre_AP → PAR_CDD ; CDI.A/B/C, CDI, Cadre_* → PAR_CDI (la catégorie A/B/C n'est pas gardée) ;
+  Ch_contractuel → Ch_CDD ; STAGIAIRE → Stag ; Apprenti → Autre_PAR.
+- **LDAP** : un ATER est lu `ATER` (et non plus `ECC`) ; les fiches concernées changent à la prochaine
+  synchronisation.
+
+### Migration
+- `20261210180000_ref_corps_grade_hceres` recharge `ref_corps_grade` depuis la typologie (l'ancien chargement Grist
+  était décalé). Puis relancer `consolidate_values` (à blanc, puis `--apply`) pour reprendre les grades déjà en base.
 
 ## [3.1.0] — 2026-12-10
 
