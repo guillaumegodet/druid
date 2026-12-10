@@ -159,6 +159,8 @@ describe.skipIf(!url)('record and fields merged by source', () => {
         { field: 'corps_grade', source: 'lab_file', value: 'MCF' },
         { field: 'corps_grade', source: 'manual', value: 'PR' },
         { field: 'corps_grade', source: 'merged_record', value: 'DR' },
+        // Default from the grade of « Sans obligation de recherche » (lib/researchDuty.ts), following the grade shown.
+        { field: 'no_research_duty', source: 'grade_rule', value: 'false' },
       ]);
       const shown = await trx.selectFrom('person').select(['birth_date', 'corps_grade']).where('id', '=', kept.id).executeTakeFirstOrThrow();
       expect(shown).toEqual({ birth_date: '1980-05-12', corps_grade: 'PR' });

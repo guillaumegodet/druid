@@ -5,6 +5,7 @@
 import { sql, type Transaction } from 'kysely';
 import type { DB } from '../../db/schema.gen';
 import { resolveGrade } from '../../emeritus';
+import { noResearchDutyFromGrade } from '../../researchDuty';
 import type { FieldProvenance, FieldSourceDetail } from '../../../types';
 import {
   MANUAL_SOURCE, MERGED_FIELDS, correct, keepCorrection, normalizeFieldValue, observe, resolveField,
@@ -77,11 +78,35 @@ export const reprojectField = async (trx: Transaction<DB>, personId: string, fie
   const fieldRanks = ranks ?? (await readSourceRanks(trx)).get(field) ?? new Map();
   const resolution = resolveField(field, await readFieldValues(trx, personId, field), fieldRanks);
   const column = PERSON_COLUMN[field];
-  await trx.updateTable('person').set({ [column]: resolution.value } as any)
+  const updated = await trx.updateTable('person').set({ [column]: resolution.value } as any)
     .where('id', '=', personId)
     .where(column, 'is distinct from', resolution.value as any)
     .execute();
+  // The grade or the employment type moved (LDAP, import, record, merge): its default for « Sans obligation de
+  // recherche » follows.
+  if (GRADE_RULE_INPUTS.has(field) && updated.some((u) => Number(u.numUpdatedRows) > 0)) await observeGradeRule(trx, personId);
   return resolution;
+};
+
+/** Source of the default from the grade of no_research_duty (lib/researchDuty.ts). */
+export const GRADE_RULE_SOURCE = 'grade_rule';
+const GRADE_RULE_INPUTS = new Set(['corps_grade', 'employment_type']);
+
+/**
+ * Observes the default from the grade of no_research_duty, from the grade and the employment type the record shows.
+ * A grade that does not settle it clears a previous default (a null observation), and records nothing when there
+ * was none. Returns null when nothing was observed.
+ */
+export const observeGradeRule = async (trx: Transaction<DB>, personId: string, opts: { importBatchId?: string | null; now?: string; ranks?: SourceRanks } = {}) => {
+  const p = await trx.selectFrom('person').select(['corps_grade', 'employment_type']).where('id', '=', personId).executeTakeFirst();
+  if (!p) return null;
+  const value = noResearchDutyFromGrade(p.corps_grade, p.employment_type);
+  if (value === null) {
+    const previous = await trx.selectFrom('person_field_value').select('value')
+      .where('person_id', '=', personId).where('field', '=', 'no_research_duty').where('source', '=', GRADE_RULE_SOURCE).executeTakeFirst();
+    if (!previous || previous.value === null) return null;
+  }
+  return observeFieldValue(trx, { personId, field: 'no_research_duty', source: GRADE_RULE_SOURCE, value, ...opts });
 };
 
 interface ObserveArgs {

@@ -148,7 +148,8 @@ describe.skipIf(!url)('person_field_value', () => {
         .returning('id').executeTakeFirstOrThrow()).id;
       await observeFieldValue(trx, { personId: id, field: 'corps_grade', source: 'hr_file', value: 'PR' });
       await writeMergedField(trx, id, 'corps_grade', { value: 'PREM', explicit: true });
-      expect(await trx.selectFrom('person_field_value').select('source').where('person_id', '=', id).execute()).toEqual([{ source: 'hr_file' }]);
+      expect(await trx.selectFrom('person_field_value').select('source').where('person_id', '=', id).where('field', '=', 'corps_grade').execute())
+        .toEqual([{ source: 'hr_file' }]);
     });
   });
 
@@ -216,6 +217,34 @@ describe.skipIf(!url)('person_field_value', () => {
       expect(await box()).toBe(true);
       await dropFieldCorrection(trx, id, 'no_research_duty');
       expect(await box()).toBe(false);
+    });
+  });
+
+  it('« Sans obligation de recherche » follows the grade: a default from the grade, cleared by a grade that does not settle it', async () => {
+    await inRollback(async (trx) => {
+      const id = await person(trx);
+      const box = async () => (await trx.selectFrom('person').select('no_research_duty').where('id', '=', id).executeTakeFirstOrThrow()).no_research_duty;
+      const gradeRule = async () => (await trx.selectFrom('person_field_value').select('value')
+        .where('person_id', '=', id).where('field', '=', 'no_research_duty').where('source', '=', 'grade_rule').executeTakeFirst())?.value;
+      await observeFieldValue(trx, { personId: id, field: 'corps_grade', source: 'ldap', value: 'ADJAENES', now: '2026-01-01T00:00:00Z' });
+      expect([await gradeRule(), await box()]).toEqual(['true', true]);
+      await observeFieldValue(trx, { personId: id, field: 'corps_grade', source: 'ldap', value: 'MCF', now: '2026-02-01T00:00:00Z' });
+      expect([await gradeRule(), await box()]).toEqual(['false', false]);
+      // An engineer: the grade no longer settles it, the default is withdrawn (no value, read as unchecked).
+      await observeFieldValue(trx, { personId: id, field: 'corps_grade', source: 'ldap', value: 'IR', now: '2026-03-01T00:00:00Z' });
+      expect([await gradeRule(), await box()]).toEqual([null, null]);
+      // The lab's answer stays whatever the grade does next.
+      await observeFieldValue(trx, { personId: id, field: 'no_research_duty', source: 'lab_file', value: 'oui', now: '2026-04-01T00:00:00Z' });
+      await observeFieldValue(trx, { personId: id, field: 'corps_grade', source: 'ldap', value: 'PR', now: '2026-05-01T00:00:00Z' });
+      expect([await gradeRule(), await box()]).toEqual(['false', true]);
+    });
+  });
+
+  it('a record without a grade that settles it gets no default row', async () => {
+    await inRollback(async (trx) => {
+      const id = await person(trx);
+      await observeFieldValue(trx, { personId: id, field: 'corps_grade', source: 'ldap', value: 'TCH', now: '2026-01-01T00:00:00Z' });
+      expect(await trx.selectFrom('person_field_value').select('source').where('person_id', '=', id).where('field', '=', 'no_research_duty').execute()).toEqual([]);
     });
   });
 
