@@ -616,8 +616,8 @@ msgstr "The group will be kept as soon as it has at least one member."
 #: components/researchers/ImportConflictsPage.tsx:149
 #: components/researchers/ImportConflictsPage.tsx:220
 #: components/researchers/MergeResearchersModal.tsx:302
-#: components/researchers/PeopleFileImport.tsx:299
-#: components/researchers/SiteImportReview.tsx:323
+#: components/researchers/PeopleFileImport.tsx:303
+#: components/researchers/SiteImportReview.tsx:325
 #: components/researchers/SuggestionsSection.tsx:189
 #: components/researchers/TaskForm.tsx:164
 #: components/researchers/TasksPage.tsx:443
@@ -2152,10 +2152,10 @@ msgstr "Add a call"
 #: components/researchers/GeneralTab.tsx:89
 #: components/researchers/IdentifierSourcesPanel.tsx:29
 #: components/researchers/IdentifierSourcesPanel.tsx:29
-#: components/researchers/PeopleFileImport.tsx:160
-#: components/researchers/PeopleFileImport.tsx:299
-#: components/researchers/SiteImportReview.tsx:117
-#: components/researchers/SiteImportReview.tsx:323
+#: components/researchers/PeopleFileImport.tsx:164
+#: components/researchers/PeopleFileImport.tsx:303
+#: components/researchers/SiteImportReview.tsx:119
+#: components/researchers/SiteImportReview.tsx:325
 #: components/researchers/UnifiedAlignPage.tsx:748
 #: components/saas/PlanOffer.tsx:84
 #: components/saas/PlanOffer.tsx:90
@@ -2423,7 +2423,7 @@ msgstr "{valid, plural, one {Import # call} other {Import # calls}}"
 #: components/admin/ManualCallsAdmin.tsx:548
 #: components/dashboard/MediaMentionsPanel.tsx:555
 #: components/researchers/MergeResearchersModal.tsx:192
-#: components/researchers/SiteImportReview.tsx:312
+#: components/researchers/SiteImportReview.tsx:314
 msgid "validated"
 msgstr "validated"
 
@@ -12009,7 +12009,9 @@ msgstr "Search the missing identifiers"
 #: components/researchers/FilterPanel.tsx:180
 #: components/researchers/FilterPanel.tsx:237
 #: components/researchers/GeneralTab.tsx:155
+#: components/researchers/PeopleFileImport.tsx:16
 #: components/researchers/ResearcherTable.tsx:123
+#: components/researchers/SiteImportReview.tsx:14
 #: lib/fieldConflicts.ts:93
 msgid "No research duty"
 msgstr "No research duty"
@@ -12761,10 +12763,14 @@ msgid "Support staff who take no part in research (project setup, administration
 msgstr "Support staff who take no part in research (project setup, administration…). Ticked: set apart from the research staff in the alignment pages and, on request, in the exports."
 
 #: components/researchers/GeneralTab.tsx:159
+#: components/researchers/PeopleFileImport.tsx:56
+#: components/researchers/SiteImportReview.tsx:94
 msgid "ticked"
 msgstr "ticked"
 
 #: components/researchers/GeneralTab.tsx:159
+#: components/researchers/PeopleFileImport.tsx:56
+#: components/researchers/SiteImportReview.tsx:94
 msgid "unticked"
 msgstr "unticked"
 
@@ -13625,12 +13631,12 @@ msgid "Import a validated list"
 msgstr "Import a validated list"
 
 #: components/researchers/ListHeader.tsx:123
-#: components/researchers/PeopleFileImport.tsx:158
+#: components/researchers/PeopleFileImport.tsx:162
 msgid "Import researchers from a file"
 msgstr "Import researchers from a file"
 
 #: components/researchers/ListHeader.tsx:129
-#: components/researchers/SiteImportReview.tsx:115
+#: components/researchers/SiteImportReview.tsx:117
 msgid "Import a lab website directory"
 msgstr "Import a lab website directory"
 
@@ -13854,178 +13860,178 @@ msgstr "Corps / grade"
 msgid "Local identifier"
 msgstr "Local identifier"
 
-#: components/researchers/PeopleFileImport.tsx:18
+#: components/researchers/PeopleFileImport.tsx:19
 msgid "no last name"
 msgstr "no last name"
 
-#: components/researchers/PeopleFileImport.tsx:18
+#: components/researchers/PeopleFileImport.tsx:19
 msgid "no lab"
 msgstr "no lab"
 
-#: components/researchers/PeopleFileImport.tsx:18
+#: components/researchers/PeopleFileImport.tsx:19
 msgid "lab not in the directory"
 msgstr "lab not in the directory"
 
-#: components/researchers/PeopleFileImport.tsx:18
+#: components/researchers/PeopleFileImport.tsx:19
 msgid "same person twice in this lab"
 msgstr "same person twice in this lab"
 
-#: components/researchers/PeopleFileImport.tsx:66
+#: components/researchers/PeopleFileImport.tsx:70
 msgid "File {name}"
 msgstr "File {name}"
 
-#: components/researchers/PeopleFileImport.tsx:106
+#: components/researchers/PeopleFileImport.tsx:110
 msgid "This file could not be read: save it as .xlsx or .csv."
 msgstr "This file could not be read: save it as .xlsx or .csv."
 
-#: components/researchers/PeopleFileImport.tsx:112
+#: components/researchers/PeopleFileImport.tsx:116
 msgid "The file has no rows under its headers."
 msgstr "The file has no rows under its headers."
 
-#: components/researchers/PeopleFileImport.tsx:122
+#: components/researchers/PeopleFileImport.tsx:126
 #: components/researchers/SiteImportReview.tsx:63
 msgid "The file could not be read."
 msgstr "The file could not be read."
 
-#: components/researchers/PeopleFileImport.tsx:147
-#: components/researchers/SiteImportReview.tsx:102
+#: components/researchers/PeopleFileImport.tsx:151
+#: components/researchers/SiteImportReview.tsx:104
 msgid "The import could not be applied."
 msgstr "The import could not be applied."
 
-#: components/researchers/PeopleFileImport.tsx:168
+#: components/researchers/PeopleFileImport.tsx:172
 msgid "One row per person and lab: last name, first name, lab acronym, and if you have them the email, team, employer, position, corps-grade and identifiers. Druid recognizes the usual headers, matches the people it already has and shows what it will do: nothing is written before you apply."
 msgstr "One row per person and lab: last name, first name, lab acronym, and if you have them the email, team, employer, position, corps-grade and identifiers. Druid recognizes the usual headers, matches the people it already has and shows what it will do: nothing is written before you apply."
 
-#: components/researchers/PeopleFileImport.tsx:171
+#: components/researchers/PeopleFileImport.tsx:175
 msgid "Template (.xlsx)"
 msgstr "Template (.xlsx)"
 
-#: components/researchers/PeopleFileImport.tsx:172
+#: components/researchers/PeopleFileImport.tsx:176
 msgid "Template (.csv)"
 msgstr "Template (.csv)"
 
-#: components/researchers/PeopleFileImport.tsx:174
+#: components/researchers/PeopleFileImport.tsx:178
 msgid "Choose the file (.xlsx, .csv)"
 msgstr "Choose the file (.xlsx, .csv)"
 
-#: components/researchers/PeopleFileImport.tsx:179
-#: components/researchers/SiteImportReview.tsx:132
+#: components/researchers/PeopleFileImport.tsx:183
+#: components/researchers/SiteImportReview.tsx:134
 msgid "Working…"
 msgstr "Working…"
 
-#: components/researchers/PeopleFileImport.tsx:185
+#: components/researchers/PeopleFileImport.tsx:189
 msgid "Columns read"
 msgstr "Columns read"
 
-#: components/researchers/PeopleFileImport.tsx:189
+#: components/researchers/PeopleFileImport.tsx:193
 msgid "Column ignored"
 msgstr "Column ignored"
 
 #. placeholder {0}: reading.missing.map((f) => t(FIELD_LABELS[f])).join(', ')
-#: components/researchers/PeopleFileImport.tsx:196
+#: components/researchers/PeopleFileImport.tsx:200
 msgid "Required column not found: {0}. Use the headers of the template."
 msgstr "Required column not found: {0}. Use the headers of the template."
 
-#: components/researchers/PeopleFileImport.tsx:204
-#: components/researchers/SiteImportReview.tsx:140
+#: components/researchers/PeopleFileImport.tsx:208
+#: components/researchers/SiteImportReview.tsx:142
 msgid "Import applied"
 msgstr "Import applied"
 
 #. placeholder {0}: result.created
-#: components/researchers/PeopleFileImport.tsx:206
+#: components/researchers/PeopleFileImport.tsx:210
 msgid "{0, plural, one {# record created} other {# records created}}"
 msgstr "{0, plural, one {# record created} other {# records created}}"
 
 #. placeholder {0}: result.joined
-#: components/researchers/PeopleFileImport.tsx:206
+#: components/researchers/PeopleFileImport.tsx:210
 msgid "{0, plural, one {# membership added} other {# memberships added}}"
 msgstr "{0, plural, one {# membership added} other {# memberships added}}"
 
 #. placeholder {0}: result.updated
-#: components/researchers/PeopleFileImport.tsx:206
+#: components/researchers/PeopleFileImport.tsx:210
 msgid "{0, plural, one {# record completed} other {# records completed}}"
 msgstr "{0, plural, one {# record completed} other {# records completed}}"
 
 #. placeholder {0}: result.teamsCreated
-#: components/researchers/PeopleFileImport.tsx:206
+#: components/researchers/PeopleFileImport.tsx:210
 msgid "{0, plural, one {# team created} other {# teams created}}"
 msgstr "{0, plural, one {# team created} other {# teams created}}"
 
 #. placeholder {0}: result.stale
-#: components/researchers/PeopleFileImport.tsx:208
+#: components/researchers/PeopleFileImport.tsx:212
 msgid "{0, plural, one {# item no longer applied (the directory changed since the preview)} other {# items no longer applied (the directory changed since the preview)}}"
 msgstr "{0, plural, one {# item no longer applied (the directory changed since the preview)} other {# items no longer applied (the directory changed since the preview)}}"
 
 #. placeholder {0}: plan.rowCount
-#: components/researchers/PeopleFileImport.tsx:216
+#: components/researchers/PeopleFileImport.tsx:220
 msgid "{0, plural, one {# row read} other {# rows read}}"
 msgstr "{0, plural, one {# row read} other {# rows read}}"
 
 #. placeholder {0}: plan.creations.length
-#: components/researchers/PeopleFileImport.tsx:216
+#: components/researchers/PeopleFileImport.tsx:220
 msgid "{0, plural, one {# new person} other {# new people}}"
 msgstr "{0, plural, one {# new person} other {# new people}}"
 
 #. placeholder {0}: plan.joins.length
-#: components/researchers/PeopleFileImport.tsx:216
+#: components/researchers/PeopleFileImport.tsx:220
 msgid "{0, plural, one {# new membership} other {# new memberships}}"
 msgstr "{0, plural, one {# new membership} other {# new memberships}}"
 
 #. placeholder {0}: plan.updates.length
-#: components/researchers/PeopleFileImport.tsx:216
+#: components/researchers/PeopleFileImport.tsx:220
 msgid "{0, plural, one {# person to complete} other {# people to complete}}"
 msgstr "{0, plural, one {# person to complete} other {# people to complete}}"
 
 #. placeholder {0}: plan.unchanged
-#: components/researchers/PeopleFileImport.tsx:216
+#: components/researchers/PeopleFileImport.tsx:220
 msgid "{0, plural, one {# already up to date} other {# already up to date}}"
 msgstr "{0, plural, one {# already up to date} other {# already up to date}}"
 
-#: components/researchers/PeopleFileImport.tsx:219
+#: components/researchers/PeopleFileImport.tsx:223
 msgid "Teams to create"
 msgstr "Teams to create"
 
-#: components/researchers/PeopleFileImport.tsx:220
-#: components/researchers/PeopleFileImport.tsx:228
+#: components/researchers/PeopleFileImport.tsx:224
+#: components/researchers/PeopleFileImport.tsx:232
 msgid "All / none"
 msgstr "All / none"
 
-#: components/researchers/PeopleFileImport.tsx:227
+#: components/researchers/PeopleFileImport.tsx:231
 msgid "People to create"
 msgstr "People to create"
 
-#: components/researchers/PeopleFileImport.tsx:237
+#: components/researchers/PeopleFileImport.tsx:241
 msgid "Memberships to add to existing records"
 msgstr "Memberships to add to existing records"
 
-#: components/researchers/PeopleFileImport.tsx:246
+#: components/researchers/PeopleFileImport.tsx:250
 msgid "Values to add (Druid has none)"
 msgstr "Values to add (Druid has none)"
 
-#: components/researchers/PeopleFileImport.tsx:262
+#: components/researchers/PeopleFileImport.tsx:266
 msgid "Differences (tick when the file is right)"
 msgstr "Differences (tick when the file is right)"
 
-#: components/researchers/PeopleFileImport.tsx:278
+#: components/researchers/PeopleFileImport.tsx:282
 msgid "Ambiguous (homonyms in the lab: left out)"
 msgstr "Ambiguous (homonyms in the lab: left out)"
 
-#: components/researchers/PeopleFileImport.tsx:282
+#: components/researchers/PeopleFileImport.tsx:286
 msgid "Rows left out"
 msgstr "Rows left out"
 
 #. placeholder {0}: r.index + 2
 #. placeholder {0}: w.index + 2
-#: components/researchers/PeopleFileImport.tsx:283
 #: components/researchers/PeopleFileImport.tsx:287
+#: components/researchers/PeopleFileImport.tsx:291
 msgid "Row {0}"
 msgstr "Row {0}"
 
-#: components/researchers/PeopleFileImport.tsx:286
+#: components/researchers/PeopleFileImport.tsx:290
 msgid "Values not recognized (ignored)"
 msgstr "Values not recognized (ignored)"
 
-#: components/researchers/PeopleFileImport.tsx:287
+#: components/researchers/PeopleFileImport.tsx:291
 #: lib/chartExport.ts:60
 #: lib/chartExport.ts:116
 #: lib/chartExport.ts:153
@@ -14037,11 +14043,11 @@ msgstr "Values not recognized (ignored)"
 msgid "Value"
 msgstr "Value"
 
-#: components/researchers/PeopleFileImport.tsx:292
+#: components/researchers/PeopleFileImport.tsx:296
 msgid "Mark the created records as validated (this list is the establishment's reference)"
 msgstr "Mark the created records as validated (this list is the establishment's reference)"
 
-#: components/researchers/PeopleFileImport.tsx:303
+#: components/researchers/PeopleFileImport.tsx:307
 msgid "{total, plural, one {Apply # change} other {Apply # changes}}"
 msgstr "{total, plural, one {Apply # change} other {Apply # changes}}"
 
@@ -14251,106 +14257,106 @@ msgstr "Photo"
 msgid "This file is not JSON."
 msgstr "This file is not JSON."
 
-#: components/researchers/SiteImportReview.tsx:125
+#: components/researchers/SiteImportReview.tsx:127
 msgid "File produced from the lab's website by the « sync-annuaire-site » skill of druid-biblio (export mode). Nothing is written before you apply."
 msgstr "File produced from the lab's website by the « sync-annuaire-site » skill of druid-biblio (export mode). Nothing is written before you apply."
 
-#: components/researchers/SiteImportReview.tsx:128
+#: components/researchers/SiteImportReview.tsx:130
 msgid "Choose the file (.json)"
 msgstr "Choose the file (.json)"
 
 #. placeholder {0}: result.teamsCreated
-#: components/researchers/SiteImportReview.tsx:141
+#: components/researchers/SiteImportReview.tsx:143
 msgid "{0, plural, one {# team created.} other {# teams created.}}"
 msgstr "{0, plural, one {# team created.} other {# teams created.}}"
 
 #. placeholder {0}: result.created
 #. placeholder {1}: result.updated
 #. placeholder {2}: result.validated
-#: components/researchers/SiteImportReview.tsx:142
+#: components/researchers/SiteImportReview.tsx:144
 msgid "{0} created, {1} updated, {2} validated."
 msgstr "{0} created, {1} updated, {2} validated."
 
 #. placeholder {0}: result.stale
-#: components/researchers/SiteImportReview.tsx:143
+#: components/researchers/SiteImportReview.tsx:145
 msgid "{0, plural, one {# item skipped: the directory changed since the preview.} other {# items skipped: the directory changed since the preview.}}"
 msgstr "{0, plural, one {# item skipped: the directory changed since the preview.} other {# items skipped: the directory changed since the preview.}}"
 
 #. placeholder {0}: plan.lab
 #. placeholder {1}: plan.siteCount
 #. placeholder {2}: plan.labCount
-#: components/researchers/SiteImportReview.tsx:152
+#: components/researchers/SiteImportReview.tsx:154
 msgid "{0}: {1} on the site, {2} in Druid"
 msgstr "{0}: {1} on the site, {2} in Druid"
 
 #. placeholder {0}: plan.teams.toCreate.length
-#: components/researchers/SiteImportReview.tsx:160
+#: components/researchers/SiteImportReview.tsx:162
 msgid "{0, plural, one {# team to create} other {# teams to create}}"
 msgstr "{0, plural, one {# team to create} other {# teams to create}}"
 
-#: components/researchers/SiteImportReview.tsx:169
+#: components/researchers/SiteImportReview.tsx:171
 msgid "site page"
 msgstr "site page"
 
-#: components/researchers/SiteImportReview.tsx:175
+#: components/researchers/SiteImportReview.tsx:177
 msgid "Created before the records: the members already labelled with a team are attached to it."
 msgstr "Created before the records: the members already labelled with a team are attached to it."
 
 #. placeholder {0}: plan.lab
 #. placeholder {1}: plan.teams.unknownLabels.join(', ')
-#: components/researchers/SiteImportReview.tsx:182
+#: components/researchers/SiteImportReview.tsx:184
 msgid "Team labels of the site that match no team of {0} (kept as free labels): {1}"
 msgstr "Team labels of the site that match no team of {0} (kept as free labels): {1}"
 
 #. placeholder {0}: plan.creations.length
-#: components/researchers/SiteImportReview.tsx:189
+#: components/researchers/SiteImportReview.tsx:191
 msgid "{0, plural, one {# person to create (not validated)} other {# people to create (not validated)}}"
 msgstr "{0, plural, one {# person to create (not validated)} other {# people to create (not validated)}}"
 
 #. placeholder {0}: c.sameEmailLabs.join(', ')
-#: components/researchers/SiteImportReview.tsx:199
+#: components/researchers/SiteImportReview.tsx:201
 msgid "Same email already in {0}: probably the same person (multi-affiliation)."
 msgstr "Same email already in {0}: probably the same person (multi-affiliation)."
 
-#: components/researchers/SiteImportReview.tsx:207
+#: components/researchers/SiteImportReview.tsx:209
 msgid "Validate the created records too (the site is a reliable list)"
 msgstr "Validate the created records too (the site is a reliable list)"
 
 #. placeholder {0}: withComplements.length
-#: components/researchers/SiteImportReview.tsx:215
+#: components/researchers/SiteImportReview.tsx:217
 msgid "{0, plural, one {# record to complete (empty fields)} other {# records to complete (empty fields)}}"
 msgstr "{0, plural, one {# record to complete (empty fields)} other {# records to complete (empty fields)}}"
 
 #. placeholder {0}: withDifferences.length
-#: components/researchers/SiteImportReview.tsx:238
+#: components/researchers/SiteImportReview.tsx:240
 msgid "{0, plural, one {# record differs from the site — tick where the site is right} other {# records differ from the site — tick where the site is right}}"
 msgstr "{0, plural, one {# record differs from the site — tick where the site is right} other {# records differ from the site — tick where the site is right}}"
 
 #. placeholder {0}: t(FIELD_LABELS[f])
-#: components/researchers/SiteImportReview.tsx:243
+#: components/researchers/SiteImportReview.tsx:245
 msgid "all: {0}"
 msgstr "all: {0}"
 
 #. placeholder {0}: toValidate.length
-#: components/researchers/SiteImportReview.tsx:268
+#: components/researchers/SiteImportReview.tsx:270
 msgid "{0, plural, one {# member present on the site, not validated} other {# members present on the site, not validated}}"
 msgstr "{0, plural, one {# member present on the site, not validated} other {# members present on the site, not validated}}"
 
-#: components/researchers/SiteImportReview.tsx:273
+#: components/researchers/SiteImportReview.tsx:275
 msgid "validate all"
 msgstr "validate all"
 
 #. placeholder {0}: plan.ambiguous.length
-#: components/researchers/SiteImportReview.tsx:290
+#: components/researchers/SiteImportReview.tsx:292
 msgid "{0, plural, one {# homonym left out (to handle on the record)} other {# homonyms left out (to handle on the records)}}"
 msgstr "{0, plural, one {# homonym left out (to handle on the record)} other {# homonyms left out (to handle on the records)}}"
 
 #. placeholder {0}: plan.absent.length
-#: components/researchers/SiteImportReview.tsx:306
+#: components/researchers/SiteImportReview.tsx:308
 msgid "{0, plural, one {# member absent from the site (departure? other spelling?) — nothing is changed} other {# members absent from the site (departures? other spellings?) — nothing is changed}}"
 msgstr "{0, plural, one {# member absent from the site (departure? other spelling?) — nothing is changed} other {# members absent from the site (departures? other spellings?) — nothing is changed}}"
 
-#: components/researchers/SiteImportReview.tsx:327
+#: components/researchers/SiteImportReview.tsx:329
 msgid "{total, plural, one {Apply (# record)} other {Apply (# records)}}"
 msgstr "{total, plural, one {Apply (# record)} other {Apply (# records)}}"
 

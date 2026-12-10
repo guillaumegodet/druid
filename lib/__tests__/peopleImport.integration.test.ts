@@ -24,7 +24,7 @@ class Rollback extends Error {}
 const ALL: DirectoryScope = { all: true, labAnchors: [] };
 const ctx: CommandContext = { scope: ALL, actor: 'import-test', audit: () => {} };
 const row = (r: Partial<PeopleImportRow>): PeopleImportRow =>
-  ({ lastName: '', firstName: '', lab: '', email: '', team: '', employer: '', position: '', grade: '', orcid: '', idref: '', halId: '', uid: '', ...r });
+  ({ lastName: '', firstName: '', lab: '', email: '', team: '', employer: '', position: '', grade: '', orcid: '', idref: '', halId: '', uid: '', noResearchDuty: '', ...r });
 
 describe.skipIf(!url)('people import on PostgreSQL', () => {
   it('writes one record per person, its memberships grouped without uid', async () => {

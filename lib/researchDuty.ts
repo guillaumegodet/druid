@@ -10,7 +10,11 @@
  *   « Chercheur … » (false). Lowest rank: any other source wins over it.
  *
  * Values are the normalized forms of the field: 'true', 'false', or null (no value).
+ *
+ * The imports read the box from their own data: a cell of a lab file or a lab website document (`lab_file`, `site`),
+ * and the « Type de population » of the HR list (`hr_file`, decision D6: it only says who does research).
  */
+import { booleanRule } from './directory/fieldMerge';
 
 /** Grade code in a comparable form: accents removed, upper case, single spaces. */
 const code = (v: unknown): string =>
@@ -40,4 +44,16 @@ export const noResearchDutyFromLegacyLabel = (label: unknown): 'true' | 'false' 
   if (/n'ayant pas d'obligation statutaire de recherche/i.test(s)) return 'true';
   if (/^(Enseignant-chercheur|Chercheur)\b/i.test(s)) return 'false';
   return null;
+};
+
+/** A cell that says « Sans obligation de recherche » (oui / non, x, 1 / 0, true / false…): 'true', 'false', '' when
+ * empty, null when it cannot be read. */
+export const noResearchDutyFromCell = (cell: unknown): 'true' | 'false' | '' | null =>
+  booleanRule.normalize(cell) as 'true' | 'false' | '' | null;
+
+/** « Type de population » of the HR list: teacher-researchers, researchers and PhD students do research ('false');
+ * « ITA-BIATSS » and anything else say nothing (null), the lab decides. */
+export const noResearchDutyFromPopulationType = (type: unknown): 'false' | null => {
+  const s = String(type ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
+  return /^(enseignant[- ]chercheur|chercheur|doctorant)/.test(s) ? 'false' : null;
 };

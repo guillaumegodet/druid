@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { noResearchDutyFromGrade, noResearchDutyFromLegacyLabel } from '../researchDuty';
+import { noResearchDutyFromCell, noResearchDutyFromGrade, noResearchDutyFromLegacyLabel, noResearchDutyFromPopulationType } from '../researchDuty';
 
 describe('« Sans obligation de recherche » — default from the grade', () => {
   it('teacher-researchers, researchers, post-docs, associates, PhD students and emeriti do research', () => {
@@ -30,5 +30,21 @@ describe('« Sans obligation de recherche » — former HR label', () => {
     expect(noResearchDutyFromLegacyLabel('Enseignant-chercheur titulaire')).toBe('false');
     expect(noResearchDutyFromLegacyLabel('Chercheur non titulaire')).toBe('false');
     for (const l of ['EMERITE', 'MC ENSA Nantes', 'CDD', '', null]) expect(noResearchDutyFromLegacyLabel(l), String(l)).toBeNull();
+  });
+});
+
+describe('« Sans obligation de recherche » — what the imports read', () => {
+  it('reads a file or site cell as a box', () => {
+    expect(['oui', 'X', '1', 'true', 'Vrai'].map(noResearchDutyFromCell)).toEqual(['true', 'true', 'true', 'true', 'true']);
+    expect(['non', '0', 'false', 'N'].map(noResearchDutyFromCell)).toEqual(['false', 'false', 'false', 'false']);
+    expect(noResearchDutyFromCell('  ')).toBe('');
+    expect(noResearchDutyFromCell('peut-être')).toBeNull();
+  });
+  it('reads the « Type de population » of the HR list: only research staff and PhD students say something', () => {
+    expect(noResearchDutyFromPopulationType('Enseignant-chercheur et assimilé')).toBe('false');
+    expect(noResearchDutyFromPopulationType('Chercheur et assimilé')).toBe('false');
+    expect(noResearchDutyFromPopulationType('Doctorant')).toBe('false');
+    expect(noResearchDutyFromPopulationType('ITA-BIATSS')).toBeNull();
+    expect(noResearchDutyFromPopulationType('')).toBeNull();
   });
 });

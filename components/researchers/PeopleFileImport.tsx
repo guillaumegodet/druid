@@ -13,12 +13,13 @@ import {
 const FIELD_LABELS: Record<PeopleImportField, MessageDescriptor> = {
   lastName: msg`Last name`, firstName: msg`First name`, lab: msg`Lab`, email: msg`Email`, team: msg`Team`, employer: msg`Employer`,
   position: msg`Position`, grade: msg`Corps / grade`, orcid: msg`ORCID`, idref: msg`IdRef`, halId: msg`IdHAL`, uid: msg`Local identifier`,
+  noResearchDuty: msg`No research duty`,
 };
 const REJECT_LABELS: Record<PeopleImportPlan['rejected'][number]['reason'], MessageDescriptor> = {
   lastName: msg`no last name`, lab: msg`no lab`, unknownLab: msg`lab not in the directory`, duplicate: msg`same person twice in this lab`,
 };
 /** Headers of the template, in the order of the columns (French: the establishments' files are). */
-const TEMPLATE_HEADERS = ['Nom', 'Prénom', 'Laboratoire', 'E-mail', 'Équipe', 'Employeur', 'Fonction', 'Corps-grade', 'ORCID', 'IdRef', 'IdHAL'];
+const TEMPLATE_HEADERS = ['Nom', 'Prénom', 'Laboratoire', 'E-mail', 'Équipe', 'Employeur', 'Fonction', 'Corps-grade', 'ORCID', 'IdRef', 'IdHAL', 'Sans obligation de recherche'];
 
 const panel = 'rounded-card bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/70 dark:border-white/10 shadow-soft overflow-hidden';
 const panelHead = 'px-4 py-2 text-[12px] font-semibold flex items-center gap-1.5 border-b border-ink/5 dark:border-white/5 cursor-pointer select-none';
@@ -50,6 +51,9 @@ const Section: React.FC<{ icon: React.ReactNode; title: React.ReactNode; count: 
  */
 export const PeopleFileImport: React.FC<PeopleFileImportProps> = ({ onClose, onApplied }) => {
   const { t } = useLingui();
+  /** Value shown for a field: the « No research duty » box as ticked / unticked, the others as written. */
+  const shown = (field: PeopleImportUpdateField, value: string) =>
+    (field === 'noResearchDuty' ? (value === 'true' ? t`ticked` : value === 'false' ? t`unticked` : value) : value);
   const [fileName, setFileName] = useState('');
   const [reading, setReading] = useState<SheetReading | null>(null);
   const [plan, setPlan] = useState<PeopleImportPlan | null>(null);
@@ -251,7 +255,7 @@ export const PeopleFileImport: React.FC<PeopleFileImportProps> = ({ onClose, onA
                       {u.complements.map((c) => (
                         <label key={c.field} className="inline-flex items-center gap-1">
                           <input type="checkbox" className={box} checked={fields.has(fieldKey(u.index, c.field))} onChange={() => toggle(fields, fieldKey(u.index, c.field), setFields)} />
-                          <span className="text-muted">{t(FIELD_LABELS[c.field])} :</span> {c.value}
+                          <span className="text-muted">{t(FIELD_LABELS[c.field])} :</span> {shown(c.field, c.value)}
                         </label>
                       ))}
                     </span>
@@ -267,7 +271,7 @@ export const PeopleFileImport: React.FC<PeopleFileImportProps> = ({ onClose, onA
                       {u.differences.map((d) => (
                         <label key={d.field} className="inline-flex items-center gap-1">
                           <input type="checkbox" className={box} checked={fields.has(fieldKey(u.index, d.field))} onChange={() => toggle(fields, fieldKey(u.index, d.field), setFields)} />
-                          <span className="text-muted">{t(FIELD_LABELS[d.field])} :</span> {d.current} → <strong>{d.file}</strong>
+                          <span className="text-muted">{t(FIELD_LABELS[d.field])} :</span> {shown(d.field, d.current)} → <strong>{shown(d.field, d.file)}</strong>
                         </label>
                       ))}
                     </span>

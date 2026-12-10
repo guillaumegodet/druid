@@ -11,7 +11,7 @@ import type { MembershipType } from '../../types';
 
 const FIELD_LABELS: Record<SiteField, MessageDescriptor> = {
   email: msg`Email`, team: msg`Team`, profileUrl: msg`Profile page`, directoryUrl: msg`Directory page`,
-  grade: msg`Corps / grade`, photoUrl: msg`Photo`, membershipType: msg`Membership type`,
+  grade: msg`Corps / grade`, photoUrl: msg`Photo`, membershipType: msg`Membership type`, noResearchDuty: msg`No research duty`,
 };
 
 interface SiteImportReviewProps {
@@ -87,9 +87,11 @@ export const SiteImportReview: React.FC<SiteImportReviewProps> = ({ onClose, onA
 
   const selectedFields = [...fields].map((k) => { const [i, f] = k.split(':'); return { index: Number(i), field: f as SiteField }; });
   const total = teams.size + creations.size + new Set(selectedFields.map((f) => f.index)).size + validate.size;
-  /** Value shown for a field: the membership type by its label, the others as written. */
+  /** Value shown for a field: the membership type by its label, the « No research duty » box as ticked / unticked,
+   * the others as written. */
   const shown = (field: SiteField, value: string) =>
-    (field === 'membershipType' && MEMBERSHIP_LABELS[value as MembershipType] ? t(MEMBERSHIP_LABELS[value as MembershipType]) : value);
+    (field === 'membershipType' && MEMBERSHIP_LABELS[value as MembershipType] ? t(MEMBERSHIP_LABELS[value as MembershipType])
+      : field === 'noResearchDuty' ? (value === 'true' ? t`ticked` : value === 'false' ? t`unticked` : value) : value);
 
   const apply = async () => {
     if (!plan || !document) return;

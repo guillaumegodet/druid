@@ -27,7 +27,7 @@ import { prepareInstitutionWrite } from '../institutionWrite';
 import { buildDeletionLogRow, buildMergeLogRow } from '../../mergeLog';
 import { actorOf, liftRejection, readIdentifierSources, recordIdentifierValues, rejectedValues, rememberRemovedIdentifiers } from './identifierProvenance';
 import { SOURCE_PROFILES, SourceOrderError, applySourceOrder, previewSourceOrder, readSourceOrders } from './sourcePriorities';
-import { correctFieldValue, dropFieldCorrection as dropCorrection, moveFieldValues, readFieldSources, writeMergedField } from './fieldValues';
+import { correctFieldValue, dropFieldCorrection as dropCorrection, moveFieldValues, observeFieldValue, readFieldSources, writeMergedField } from './fieldValues';
 import { FieldValueError, MERGED_FIELDS } from '../fieldMerge';
 import { resolveGrade } from '../../emeritus';
 import { OPENALEX_AUTHOR_SOURCE, linkTeamLabels, loadPersonParts, readRecordFields, resolveStructures, writeHalIdNumSecondaries, writeRecordFields } from './recordFields';
@@ -298,18 +298,31 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
         throw new ApiError(400, e.message);
       }
     }
-    await writeNoResearchDuty(trx, personId, r, dutyBefore);
+    await writeNoResearchDuty(trx, personId, r, dutyBefore, obs);
   };
   /**
    * « Sans obligation de recherche » (no_research_duty): a box, so a record without any value shows it unchecked and
    * sends `false` back. Only a box the person ticked or unticked is a manual correction; a record saved as it was
-   * read writes nothing, even when the grade gives a value in the same save.
+   * read writes nothing, even when the grade gives a value in the same save. The value an import reports is stored
+   * under its source first (lab file, lab website): it is the import's, not a correction of the person running it.
    */
-  const writeNoResearchDuty = async (trx: Transaction<DB>, personId: string, r: Researcher, before: boolean) => {
+  const writeNoResearchDuty = async (trx: Transaction<DB>, personId: string, r: Researcher, before: boolean, obs?: CommandContext['fieldObservation']) => {
+    let resolved: string | null | undefined;
+    if (obs && Object.prototype.hasOwnProperty.call(obs.values, 'no_research_duty')) {
+      try {
+        resolved = (await observeFieldValue(trx, {
+          personId, field: 'no_research_duty', source: obs.source, value: obs.values.no_research_duty, importBatchId: obs.importBatchId,
+        })).value;
+      } catch (e) {
+        if (!(e instanceof FieldValueError)) throw e;
+        throw new ApiError(400, e.message);
+      }
+    }
     const duty = r.employment?.noResearchDuty;
     if (typeof duty !== 'boolean') return;
     const read = r.fieldProvenance ? r.fieldProvenance.noResearchDuty?.value === 'true' : before;
     if (duty === read) return;
+    if (resolved !== undefined && (resolved === 'true') === duty) return;
     if (before !== read) throw new ApiError(409, 'A value of this record was changed meanwhile: reload the record before correcting it');
     await correctFieldValue(trx, personId, 'no_research_duty', String(duty), (await actorOf(trx)).actor || 'unknown');
   };

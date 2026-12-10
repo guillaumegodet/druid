@@ -276,3 +276,23 @@ describe('site import — application (lot 8 d3)', () => {
     expect(calls).toEqual([]);
   });
 });
+
+describe('site import — « Sans obligation de recherche »', () => {
+  const unverified = { ...researcher('durand-a', 'Durand', 'Alice', { rowId: 11 }), fieldProvenance: {} } as Researcher;
+  const checked = {
+    ...researcher('martin-b', 'Martin', 'Bruno', { rowId: 12 }),
+    fieldProvenance: { noResearchDuty: { source: 'manual', refinedBy: null, conflicts: 0, value: 'true' } },
+  } as unknown as Researcher;
+  it('reads only an explicit value of the file, never the parser\'s role', () => {
+    const d = doc([
+      { lastName: 'Durand', firstName: 'Alice', noResearchDuty: 'oui' },
+      { lastName: 'Martin', firstName: 'Bruno', noResearchDuty: 'non', role: 'Support' },
+      { lastName: 'Neuf', firstName: 'Nina', role: 'Support' },
+    ]);
+    expect(d.people.map((p) => p.noResearchDuty)).toEqual(['true', 'false', '']);
+    const plan = planSiteImport(d, [unverified, checked], INSTITUTIONS, STRUCTURES);
+    expect(plan.matches[0].complements).toContainEqual({ field: 'noResearchDuty', value: 'true' });
+    expect(plan.matches[1].differences).toContainEqual({ field: 'noResearchDuty', current: 'true', site: 'false' });
+    expect(plan.creations[0].person.noResearchDuty).toBe('');
+  });
+});
