@@ -309,7 +309,11 @@ export const StaffSection: React.FC<{
         <KpiCard label={t`Headcount`} value={fmt(kpis.headcount)} icon={<Users className="w-5 h-5" />} color={theme.series[3]}
           hint={filter.presence === 'period' ? t`Former members: ${staff.filter((m) => m.former).length}` : undefined} />
         <KpiCard label={t`Research FTE`} value={fmt(kpis.researchFte, 1)} icon={<Gauge className="w-5 h-5" />} color={theme.series[5]}
-          hint={kpis.estimatedResearchFte > 0 ? t`of which ${fmt(kpis.estimatedResearchFte, 1)} estimated from the grade` : t`PhD students and emeriti excluded`} />
+          hint={[
+            kpis.estimatedResearchFte > 0 ? t`of which ${fmt(kpis.estimatedResearchFte, 1)} estimated from the grade` : t`PhD students and emeriti excluded`,
+            // D10 of the no-research-duty plan: research staff whose FTE nobody entered are out of the rate, said here.
+            kpis.withoutResearchFte > 0 ? t`${kpis.withoutResearchFte} research staff without a research FTE (out of the rate)` : '',
+          ].filter(Boolean).join(' · ')} />
         <KpiCard label={t`Publications / research FTE / year`} value={kpis.publicationsPerFteYear === null ? '—' : fmt(kpis.publicationsPerFteYear, 2)}
           icon={<TrendingUp className="w-5 h-5" />} color={theme.series[2]} hint={periodLabel}
           onClick={onOpenList && rate.overall.authorYears.length ? () => openBracket('overall', rate.overall.authorYears) : undefined} />

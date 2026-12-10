@@ -39,6 +39,9 @@ données à exécuter au déploiement).
   instances SaaS) lit la case de la fiche au lieu de l'ancien libellé RH ; « Personnel de recherche » regroupe toutes
   les autres fiches hors doctorants.
 - **Fiche PDF** : la ligne « Typologie » (ancien libellé RH) laisse place à « Sans obligation de recherche ».
+- **Tableau de bord, onglet Chercheurs** : la carte « ETP recherche » indique le nombre de personnels de recherche
+  sans ETP recherche, hors du taux (ingénieurs et techniciens dont la case n'est pas cochée et l'ETP pas saisi, que
+  druid-biblio n'estime plus à 0).
 
 ## [3.1.0] — 2026-12-10
 

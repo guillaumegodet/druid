@@ -2957,7 +2957,7 @@ msgstr "Types de publication par axe stratégique"
 #: components/dashboard/SdgTab.tsx:281
 #: components/dashboard/SdgTab.tsx:407
 #: components/dashboard/StaffSection.tsx:254
-#: components/dashboard/StaffSection.tsx:379
+#: components/dashboard/StaffSection.tsx:383
 #: components/dashboard/charts/WorldChoroplethChart.tsx:58
 #: components/dashboard/charts/YearlyEvolutionChart.tsx:41
 #: components/dashboard/dashboardNav.ts:65
@@ -4680,7 +4680,7 @@ msgstr "Description"
 
 #: components/dashboard/EChartCard.tsx:276
 #: components/dashboard/StaffSection.tsx:281
-#: components/dashboard/StaffSection.tsx:414
+#: components/dashboard/StaffSection.tsx:418
 #: components/dashboard/report/pdfDoc.ts:359
 msgid "Method"
 msgstr "Méthode"
@@ -7315,7 +7315,7 @@ msgstr "membres actuels"
 
 #: components/dashboard/StaffSection.tsx:161
 #: components/dashboard/StaffSection.tsx:278
-#: components/dashboard/StaffSection.tsx:386
+#: components/dashboard/StaffSection.tsx:390
 msgid "All brackets"
 msgstr "Toutes tranches"
 
@@ -7355,7 +7355,7 @@ msgid "{0} people"
 msgstr "{0} personne(s)"
 
 #: components/dashboard/StaffSection.tsx:185
-#: components/dashboard/StaffSection.tsx:313
+#: components/dashboard/StaffSection.tsx:317
 msgid "Publications / research FTE / year"
 msgstr "Publications / ETP recherche / an"
 
@@ -7389,114 +7389,119 @@ msgstr "Anciens membres : {0}"
 
 #. placeholder {0}: fmt(b.estimatedFteYears, 1)
 #. placeholder {0}: fmt(kpis.estimatedResearchFte, 1)
-#: components/dashboard/StaffSection.tsx:312
-#: components/dashboard/StaffSection.tsx:388
+#: components/dashboard/StaffSection.tsx:313
+#: components/dashboard/StaffSection.tsx:392
 msgid "of which {0} estimated from the grade"
 msgstr "dont {0} estimés selon le grade"
 
-#: components/dashboard/StaffSection.tsx:312
+#: components/dashboard/StaffSection.tsx:313
 msgid "PhD students and emeriti excluded"
 msgstr "hors doctorants et émérites"
 
-#: components/dashboard/StaffSection.tsx:316
+#. placeholder {0}: kpis.withoutResearchFte
+#: components/dashboard/StaffSection.tsx:315
+msgid "{0} research staff without a research FTE (out of the rate)"
+msgstr "{0} personnels de recherche sans ETP recherche (hors du taux)"
+
+#: components/dashboard/StaffSection.tsx:320
 msgid "Publishing members"
 msgstr "Membres publiants"
 
 #. placeholder {0}: kpis.unmatched
-#: components/dashboard/StaffSection.tsx:318
+#: components/dashboard/StaffSection.tsx:322
 msgid "Without matched author (excluded): {0}"
 msgstr "Sans auteur rapproché (exclus) : {0}"
 
-#: components/dashboard/StaffSection.tsx:323
+#: components/dashboard/StaffSection.tsx:327
 msgid "Publication rate by age bracket"
 msgstr "Taux de publication par tranche d'âge"
 
-#: components/dashboard/StaffSection.tsx:324
+#: components/dashboard/StaffSection.tsx:328
 msgid "Publications per research FTE and per year, {periodLabel} — age at publication; PhD students and emeriti excluded"
 msgstr "Publications par ETP recherche et par an, {periodLabel} — âge à la publication ; hors doctorants et émérites"
 
-#: components/dashboard/StaffSection.tsx:329
-#: components/dashboard/StaffSection.tsx:339
+#: components/dashboard/StaffSection.tsx:333
+#: components/dashboard/StaffSection.tsx:343
 msgid "No research FTE in this population (missing values, or only PhD students and emeriti)."
 msgstr "Aucun ETP recherche dans cette population (valeurs manquantes, ou seulement des doctorants et des émérites)."
 
-#: components/dashboard/StaffSection.tsx:333
+#: components/dashboard/StaffSection.tsx:337
 msgid "Publications by age bracket and year"
 msgstr "Publications par tranche d'âge et par année"
 
-#: components/dashboard/StaffSection.tsx:334
+#: components/dashboard/StaffSection.tsx:338
 msgid "A publication counts once in each bracket where it has an author"
 msgstr "Une publication compte une fois dans chaque tranche où elle a un auteur"
 
-#: components/dashboard/StaffSection.tsx:342
+#: components/dashboard/StaffSection.tsx:346
 msgid "Age pyramid"
 msgstr "Pyramide des âges"
 
-#: components/dashboard/StaffSection.tsx:343
+#: components/dashboard/StaffSection.tsx:347
 msgid "Age in {currentYear}, by category"
 msgstr "Âge en {currentYear}, par catégorie"
 
-#: components/dashboard/StaffSection.tsx:349
+#: components/dashboard/StaffSection.tsx:353
 msgid "Too few people with a known birth year to show the ages."
 msgstr "Trop peu de personnes avec une année de naissance connue pour afficher les âges."
 
-#: components/dashboard/StaffSection.tsx:352
+#: components/dashboard/StaffSection.tsx:356
 msgid "Publications per member"
 msgstr "Publications par membre"
 
 #. placeholder {0}: distribution.unmatched
-#: components/dashboard/StaffSection.tsx:354
+#: components/dashboard/StaffSection.tsx:358
 msgid "Members by number of publications over {periodLabel} — without matched author (left out): {0}"
 msgstr "Membres selon leur nombre de publications sur {periodLabel} — sans auteur rapproché (écartés) : {0}"
 
-#: components/dashboard/StaffSection.tsx:355
+#: components/dashboard/StaffSection.tsx:359
 msgid "Members by number of publications over {periodLabel}"
 msgstr "Membres selon leur nombre de publications sur {periodLabel}"
 
-#: components/dashboard/StaffSection.tsx:366
+#: components/dashboard/StaffSection.tsx:370
 msgid "Rate by age bracket — table"
 msgstr "Taux par tranche d'âge — tableau"
 
-#: components/dashboard/StaffSection.tsx:369
+#: components/dashboard/StaffSection.tsx:373
 msgid "Download CSV"
 msgstr "Télécharger le CSV"
 
-#: components/dashboard/StaffSection.tsx:376
+#: components/dashboard/StaffSection.tsx:380
 msgid "Age bracket"
 msgstr "Tranche d'âge"
 
-#: components/dashboard/StaffSection.tsx:377
+#: components/dashboard/StaffSection.tsx:381
 msgid "Number of people"
 msgstr "Personnes"
 
-#: components/dashboard/StaffSection.tsx:378
+#: components/dashboard/StaffSection.tsx:382
 msgid "Research FTE-years"
 msgstr "Années-ETP recherche"
 
-#: components/dashboard/StaffSection.tsx:380
+#: components/dashboard/StaffSection.tsx:384
 msgid "Publications / FTE / year"
 msgstr "Publications / ETP / an"
 
-#: components/dashboard/StaffSection.tsx:405
+#: components/dashboard/StaffSection.tsx:409
 msgid "Population: {populationLabel}."
 msgstr "Population : {populationLabel}."
 
 #. placeholder {0}: rate.excluded.phdOrEmeritus
 #. placeholder {1}: rate.excluded.noResearchFte
-#: components/dashboard/StaffSection.tsx:407
+#: components/dashboard/StaffSection.tsx:411
 msgid "Out of the rate: PhD students or emeriti ({0}), without research FTE ({1})."
 msgstr "Hors du taux : doctorants ou émérites ({0}), sans ETP recherche ({1})."
 
-#: components/dashboard/StaffSection.tsx:409
+#: components/dashboard/StaffSection.tsx:413
 msgid "Unknown age not shown: {masked} (fewer than 3 people)."
 msgstr "Âge inconnu non affiché : {masked} (moins de 3 personnes)."
 
 #. placeholder {0}: rate.excluded.undatedFormer
-#: components/dashboard/StaffSection.tsx:410
+#: components/dashboard/StaffSection.tsx:414
 msgid "Former members without end date (left out): {0}."
 msgstr "Anciens membres sans date de fin (écartés) : {0}."
 
-#: components/dashboard/StaffSection.tsx:411
+#: components/dashboard/StaffSection.tsx:415
 msgid "* includes research FTE estimated from the grade."
 msgstr "* inclut des ETP recherche estimés selon le grade."
 
