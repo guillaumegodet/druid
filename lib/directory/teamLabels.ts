@@ -2,7 +2,8 @@
  * @file teamLabels.ts
  * @description Team labels of a membership rewritten as the acronym of the team structure they already resolve to.
  * `resolveStructures` (pg/recordFields.ts) links « CODEx » to the team CODEX of the lab (comparison on
- * `normalizeAcronym`), but the label stays as typed, and the « Team » filter offers both spellings.
+ * `normalizeAcronym`) and stores the acronym; labels stored before that kept the spelling typed, and the « Team »
+ * filter offered both spellings (scripts/consolidate_values.ts rewrites them).
  *
  * A label is rewritten only when exactly one team of the membership's lab bears the same normalized acronym — the
  * rule of `resolveStructures`. A label naming no team of the lab (E1, SC, a former team…) is left as is: lot 4 of
@@ -45,4 +46,16 @@ export const canonicalTeamLabels = (labels: readonly string[], labTeams: readonl
   }
   const changed = after.length !== labels.length || after.some((v, i) => v !== labels[i]);
   return changed ? { before: [...labels], after, teamIds: [...new Set(teamIds)] } : null;
+};
+
+/** Labels of a cell or a stored value: « A|B », « A | B », « A; B », « A, B ». */
+const labelsOf = (s: string): string[] => s.split(/[|;,]/).map((t) => t.trim()).filter(Boolean);
+
+/**
+ * Same teams on both sides, compared on their normalized acronyms and in any order: an import does not report
+ * « CODEx » against « CODEX », nor « A | B » against « B|A », as a difference.
+ */
+export const sameTeamLabels = (a: string, b: string): boolean => {
+  const keys = (s: string) => [...new Set(labelsOf(s).map(normalizeAcronym))].sort().join('|');
+  return keys(a) === keys(b);
 };

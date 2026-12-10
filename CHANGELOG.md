@@ -21,6 +21,11 @@ données à exécuter au déploiement).
 ### Modifié
 - **Pages d'alignement** : le groupe « Personnel » devient « Personnel de recherche », pour le distinguer des
   doctorants et du personnel sans obligation de recherche (onglet, fenêtre « Rechercher partout… », aide).
+- **Grades et équipes écrits sous une seule forme** : tout grade enregistré (LDAP, imports, fiche, arbitrages) prend
+  le code de la typologie, quelle que soit la graphie de la source (`DOCTORANT` → `Doctorant`, `pr1` → `PR`) ; une
+  valeur hors typologie reste telle quelle au lieu d'être mise en majuscules. Un libellé d'équipe rattaché à une
+  équipe du labo prend l'acronyme de cette équipe (saisie, imports, création d'une équipe). Les imports de fichier et
+  de site ne signalent plus comme écart une autre graphie du même grade ou de la même équipe.
 
 ### Migration
 - **Graphies des grades et des équipes** (`scripts/consolidate_values.ts`, à blanc par défaut, `--apply` pour

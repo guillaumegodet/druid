@@ -17,6 +17,7 @@
  */
 import { normalizeFuzzyDate } from '../dates';
 import { normalizeCivility } from '../civility';
+import { canonicalGrade } from '../gradeAliases';
 
 export const MANUAL_SOURCE = 'manual';
 
@@ -123,7 +124,9 @@ export const booleanRule: FieldRule = {
 
 const FIELD_RULES: Record<string, FieldRule> = {
   birth_date: fuzzyDateRule,
-  corps_grade: { ...textRule, normalize: (raw) => (raw === null || raw === undefined ? '' : String(raw).trim().toUpperCase()) },
+  // Grade: the code of the typology whatever the spelling a source writes (« mcf », « DOCTORANT », « PR1 »: lib/gradeAliases.ts);
+  // a value out of the typology is kept as written, so that a new record does not add an upper-case variant of it.
+  corps_grade: { ...textRule, normalize: (raw) => (raw === null || raw === undefined ? '' : String(canonicalGrade(String(raw)))) },
   civility: civilityRule,
   // Employment type: the LDAP category (« TITULAIRE », « CDD UNIVERSITE ») or the type a site or file gives; compared
   // without case.

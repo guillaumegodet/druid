@@ -184,7 +184,7 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
     const links = await structureLinks(trx, lab, teams);
     return {
       values: {
-        lab_label: lab || null, team_labels: teams, start_date: fuzzy(a?.startDate), end_date: fuzzy(a?.endDate),
+        lab_label: lab || null, team_labels: links.labels, start_date: fuzzy(a?.startDate), end_date: fuzzy(a?.endDate),
         type: orNull(a?.membershipType), structure_id: links.structureId,
       },
       teamIds: links.teamIds,

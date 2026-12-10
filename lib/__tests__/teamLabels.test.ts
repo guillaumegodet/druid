@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { canonicalTeamLabels } from '../directory/teamLabels';
+import { canonicalTeamLabels, sameTeamLabels } from '../directory/teamLabels';
 
 const teams = [
   { id: '1', acronym: 'ALPHA' },
@@ -33,5 +33,15 @@ describe('canonicalTeamLabels', () => {
 
   it('changes nothing for a lab without teams', () => {
     expect(canonicalTeamLabels(['Alpha'], [])).toBeNull();
+  });
+});
+
+describe('sameTeamLabels', () => {
+  it('compares the teams on their normalized acronyms, in any order and with any separator', () => {
+    expect(sameTeamLabels('CODEX', 'CODEx')).toBe(true);
+    expect(sameTeamLabels('MÉLUHSINE', 'MELUHSINE')).toBe(true);
+    expect(sameTeamLabels('A|B', 'b ; a')).toBe(true);
+    expect(sameTeamLabels('A|B', 'A')).toBe(false);
+    expect(sameTeamLabels('', '')).toBe(true);
   });
 });

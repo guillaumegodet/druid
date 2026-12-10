@@ -107,6 +107,12 @@ describe('fieldMerge — writes', () => {
     expect(normalizeFieldValue('birth_date', '12/05/1980')).toBe('1980-05-12');
     expect(normalizeFieldValue('birth_date', '')).toBeNull();
     expect(normalizeFieldValue('corps_grade', ' mcf ')).toBe('MCF');
+    // The code of the typology whatever the spelling, a step brought back to its corps; any other value as written.
+    expect(normalizeFieldValue('corps_grade', 'DOCTORANT')).toBe('Doctorant');
+    expect(normalizeFieldValue('corps_grade', 'post-doc')).toBe('Post-doc');
+    expect(normalizeFieldValue('corps_grade', 'MC_AUTMIN')).toBe('MC_AutMin');
+    expect(normalizeFieldValue('corps_grade', 'PR1')).toBe('PR');
+    expect(normalizeFieldValue('corps_grade', ' Autre statut maison ')).toBe('Autre statut maison');
     expect(() => normalizeFieldValue('birth_date', '31/02/1980')).toThrow(FieldValueError);
   });
 

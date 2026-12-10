@@ -8,6 +8,7 @@
 import { sql, Transaction } from 'kysely';
 import type { DB } from '../../db/schema.gen';
 import { normalizeAcronym } from '../../normalize';
+import { canonicalTeamLabels } from '../teamLabels';
 import { normalizeFuzzyDate } from '../../dates';
 import { normStatus, parseValidationScope } from '../../validation';
 import { HR_ID_COLUMN, normalizeHrId } from '../../hrId';
@@ -371,8 +372,9 @@ export const writeRecordFields = async (trx: Transaction<DB>, personId: string, 
       const current = await trx.selectFrom('membership').select(['lab_label', 'team_labels']).where('id', '=', membershipId).executeTakeFirstOrThrow();
       const lab = 'lab_label' in membership ? membership.lab_label : current.lab_label;
       const teams: string[] = 'team_labels' in membership ? membership.team_labels : current.team_labels;
-      const { structureId, teamIds } = await resolveStructures(trx, String(lab || ''), teams);
+      const { structureId, teamIds, labels } = await resolveStructures(trx, String(lab || ''), teams);
       membership.structure_id = structureId;
+      membership.team_labels = labels;
       await trx.deleteFrom('membership_team').where('membership_id', '=', membershipId).execute();
       if (teamIds.length) await trx.insertInto('membership_team').values(teamIds.map((t) => ({ membership_id: membershipId, team_structure_id: t }))).execute();
     }
@@ -385,8 +387,10 @@ export const writeRecordFields = async (trx: Transaction<DB>, personId: string, 
  * membership: the generic codes of the lab rosters (E1, E2…) exist in several labs, and the one lab that declares
  * them as structures must not receive the members of the others. Without a resolved lab, a label is linked when
  * exactly one structure bears that acronym.
+ * `labels` are the labels to store: a linked label becomes the acronym of its team (« CODEx » → « CODEX »), so that
+ * the « Team » filter offers one spelling; the others stay as typed. Duplicates removed.
  */
-export const resolveStructures = async (trx: Transaction<DB>, lab: string, teams: string[]): Promise<{ structureId: string | null; teamIds: string[] }> => {
+export const resolveStructures = async (trx: Transaction<DB>, lab: string, teams: string[]): Promise<{ structureId: string | null; teamIds: string[]; labels: string[] }> => {
   const rows = await trx.selectFrom('structure').select(['id', 'acronym', 'parent_id']).orderBy('id').execute();
   const byAcronym = new Map<string, typeof rows>();
   for (const r of rows) {
@@ -396,12 +400,14 @@ export const resolveStructures = async (trx: Transaction<DB>, lab: string, teams
     byAcronym.get(k)!.push(r);
   }
   const structureId = lab && lab.toLowerCase() !== 'zzz' ? byAcronym.get(normalizeAcronym(lab))?.[0]?.id ?? null : null;
-  const teamIds = teams.map((t) => {
+  const resolved = teams.map((t) => {
     const all = byAcronym.get(normalizeAcronym(t)) || [];
     const candidates = structureId === null ? all : all.filter((s) => s.parent_id === structureId);
-    return candidates.length === 1 ? candidates[0].id : null;
-  }).filter((id): id is string => id !== null && id !== structureId);
-  return { structureId, teamIds: [...new Set(teamIds)] };
+    const team = candidates.length === 1 && candidates[0].id !== structureId ? candidates[0] : null;
+    return { id: team?.id ?? null, label: team?.acronym ? String(team.acronym) : t };
+  });
+  const teamIds = resolved.map((r) => r.id).filter((id): id is string => id !== null);
+  return { structureId, teamIds: [...new Set(teamIds)], labels: [...new Set(resolved.map((r) => r.label))] };
 };
 
 /**
@@ -412,9 +418,15 @@ export const linkTeamLabels = async (trx: Transaction<DB>, teamId: number): Prom
   const team = await trx.selectFrom('structure').select(['acronym', 'parent_id', 'level']).where('id', '=', String(teamId)).executeTakeFirst();
   if (!team?.parent_id || !team.acronym || team.level !== '1') return [];
   const key = normalizeAcronym(team.acronym);
-  const ids = (await trx.selectFrom('membership').select(['id', 'team_labels']).where('structure_id', '=', team.parent_id).execute())
-    .filter((m) => (m.team_labels || []).some((t) => normalizeAcronym(t) === key)).map((m) => m.id);
+  const matching = (await trx.selectFrom('membership').select(['id', 'team_labels']).where('structure_id', '=', team.parent_id).execute())
+    .filter((m) => (m.team_labels || []).some((t) => normalizeAcronym(t) === key));
+  const ids = matching.map((m) => m.id);
   if (!ids.length) return [];
+  // The labels take the team's acronym, as resolveStructures writes them.
+  for (const m of matching) {
+    const change = canonicalTeamLabels(m.team_labels || [], [{ id: String(teamId), acronym: team.acronym }]);
+    if (change) await trx.updateTable('membership').set({ team_labels: change.after }).where('id', '=', m.id).execute();
+  }
   await trx.insertInto('membership_team').values(ids.map((id) => ({ membership_id: id, team_structure_id: String(teamId) })))
     .onConflict((oc) => oc.doNothing()).execute();
   return ids.map(Number);
