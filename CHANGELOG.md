@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.1.0] — 2026-12-10
+
 ### Ajouté
 - **Champ « Sans obligation de recherche »** (modèle seulement) : colonne `person.no_research_duty`, fusionnée par
   source comme le grade (fichier du labo et site avant la liste RH, puis le corps, puis l'ancien libellé RH), exposée
