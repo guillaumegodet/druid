@@ -59,6 +59,7 @@ export const SOURCE_LABELS: Record<string, MessageDescriptor> = {
   site: msg`Lab website`,
   partner_directory: msg`Partner directory`,
   legacy: msg`Before tracking`,
+  grade_rule: msg`From the grade`,
   merged_record: msg`Merged record`,
   idref: msg`IdRef`,
 };
@@ -89,6 +90,7 @@ export const MERGED_FIELD_LABELS: Record<string, MessageDescriptor> = {
   employer_id: msg`Employer`,
   employment_start: msg`Employment start`,
   employment_end: msg`Employment end`,
+  no_research_duty: msg`No research duty`,
 };
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {

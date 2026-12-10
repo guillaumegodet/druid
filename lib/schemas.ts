@@ -46,6 +46,7 @@ export const EmploymentSchema = z.object({
   // writes null over the Grist value (same trap as membershipType, fix 73537d2).
   fte: z.number().min(0).max(1).optional().nullable(),
   researchFte: z.number().min(0).max(1).optional().nullable(),
+  noResearchDuty: z.boolean().optional(),
   ldapFields: z.array(z.string()).optional().default([]),
 });
 
@@ -145,7 +146,7 @@ export const ResearcherSchema = z.object({
     birthDate: FieldProvenanceSchema.optional(), grade: FieldProvenanceSchema.optional(),
     civility: FieldProvenanceSchema.optional(), contractType: FieldProvenanceSchema.optional(),
     employer: FieldProvenanceSchema.optional(), employmentStart: FieldProvenanceSchema.optional(),
-    employmentEnd: FieldProvenanceSchema.optional(),
+    employmentEnd: FieldProvenanceSchema.optional(), noResearchDuty: FieldProvenanceSchema.optional(),
   }).optional(),
   lastSync: z.string().optional().nullable(),
   validation: ValidationInfoSchema.optional(),

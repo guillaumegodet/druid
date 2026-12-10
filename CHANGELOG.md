@@ -12,6 +12,12 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Ajouté
+- **Champ « Sans obligation de recherche »** (modèle seulement) : colonne `person.no_research_duty`, fusionnée par
+  source comme le grade (fichier du labo et site avant la liste RH, puis le corps, puis l'ancien libellé RH), exposée
+  par l'API (`employment.noResearchDuty`, provenance). Vide pour l'instant : la reprise, la fiche, les imports et les
+  pages d'alignement suivront. Il remplacera `LIB_TYPE_EMPLOI`.
+
 ### Modifié
 - **Pages d'alignement** : le groupe « Personnel » devient « Personnel de recherche », pour le distinguer des
   doctorants et du personnel sans obligation de recherche (onglet, fenêtre « Rechercher partout… », aide).

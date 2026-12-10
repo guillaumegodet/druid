@@ -608,6 +608,7 @@ One person of the directory (researcher, doctoral student, staff). The columns o
 | `legacy_grist_id` | `integer` | ∅ |  | Row id in the former Grist directory (traceability). |
 | `created_at` | `timestamp with time zone` |  | `now()` |  |
 | `updated_at` | `timestamp with time zone` |  | `now()` |  |
+| `no_research_duty` | `boolean` | ∅ |  | No statutory research duty (« Sans obligation de recherche »): support staff left out of the research staff. NULL = no source has said; read as false. Merged by source. |
 
 ## person_field_value
 

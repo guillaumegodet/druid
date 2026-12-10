@@ -41,6 +41,8 @@ export interface DirectoryRow {
   provenance?: Record<string, FieldProvenance>;
   employmentType: string | null;
   employmentTypeLabel: string | null;
+  /** « Sans obligation de recherche » box (PostgreSQL; false when no source has said, and on Grist). */
+  noResearchDuty?: boolean;
   /** Employer: id of the institution (0 = none), or a label typed in place of a reference. */
   employer: number | string | null;
   /** Canonical reduced-precision dates, '' when none. */
@@ -287,6 +289,7 @@ export function mapDirectoryRows(rows: DirectoryRow[], employers: EmployerIndex,
           ...(ldapGrade !== null && !merged ? ['grade'] : []),
         ],
         internalTypology: row.employmentTypeLabel || '',
+        noResearchDuty: row.noResearchDuty === true,
         startDate: row.employmentStart,
         endDate: row.employmentEnd,
         // Optional columns (lib/fte.ts): absent or empty → null, a real 0 is kept.
@@ -311,6 +314,7 @@ export function mapDirectoryRows(rows: DirectoryRow[], employers: EmployerIndex,
         ...(merged.employer_id ? { employer: merged.employer_id } : {}),
         ...(merged.employment_start ? { employmentStart: merged.employment_start } : {}),
         ...(merged.employment_end ? { employmentEnd: merged.employment_end } : {}),
+        ...(merged.no_research_duty ? { noResearchDuty: merged.no_research_duty } : {}),
       } } : {}),
       groups: row.groups,
       identifiers: { ...row.identifiers },
