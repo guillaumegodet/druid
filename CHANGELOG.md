@@ -22,6 +22,13 @@ données à exécuter au déploiement).
 - **Pages d'alignement** : le groupe « Personnel » devient « Personnel de recherche », pour le distinguer des
   doctorants et du personnel sans obligation de recherche (onglet, fenêtre « Rechercher partout… », aide).
 
+### Migration
+- **Graphies des grades et des équipes** (`scripts/consolidate_values.ts`, à blanc par défaut, `--apply` pour
+  écrire) : ramène les grades à leur code de la typologie (`DOCTORANT` → `Doctorant`, `POST-DOC` → `Post-doc`…) et
+  les échelons à leur corps (`PR1` → `PR`, `MCFHC` → `MCF`…), dans chaque source et sur la fiche ; réécrit un libellé
+  d'équipe avec l'acronyme de l'équipe qu'il désigne déjà (`CODEx` → `CODEX`). Une seule transaction, journalisée
+  sous `job:consolidate_values`. À lancer une fois, hors release.
+
 ## [3.0.0] — 2026-12-10
 
 ### Retiré
