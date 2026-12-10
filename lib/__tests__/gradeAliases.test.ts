@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { GRADE_ALIASES, TYPOLOGY_CODES, canonicalGrade, isTypologyCode } from '../gradeAliases';
 import { normalizeAcronym } from '../normalize';
+import { noResearchDutyFromGrade } from '../researchDuty';
 
 describe('canonicalGrade', () => {
   it('writes a typology code as the typology does, whatever the case and punctuation', () => {
@@ -32,9 +33,37 @@ describe('canonicalGrade', () => {
     expect(canonicalGrade('IE HC')).toBe('IE');
   });
 
-  it('keeps a value out of lot 1 unchanged (synonyms and values out of the typology are decisions)', () => {
-    for (const v of ['TCH', 'INGH', 'CT.A', 'CDI.A', 'STAGIAIRE', 'ATER', 'Ch_contractuel', 'PAST/CH_ASSOCIE', 'C-INNOV', 'Cadre supérieur']) {
+  it('maps the synonyms to the typology code', () => {
+    expect(canonicalGrade('TCH')).toBe('TECH');
+    expect(canonicalGrade('TCE')).toBe('TECH');
+    expect(canonicalGrade('TSH')).toBe('TEC');
+    expect(canonicalGrade('INGH')).toBe('Igh');
+    expect(canonicalGrade('MAST')).toBe('PAST');
+    expect(canonicalGrade('Maître de Conférences Associé')).toBe('PAST');
+  });
+
+  it('files staff on contract, interns and ATER under the HCÉRES codes', () => {
+    for (const v of ['CT.A', 'CT.B', 'CT.C', 'CDD', 'Autre_AP']) expect(canonicalGrade(v)).toBe('PAR_CDD');
+    for (const v of ['CDI.A', 'CDI.C', 'CDI', 'Cadre_confirmé', 'Cadre_EPIC', 'Cadre_supérieur', 'Cadre supérieur']) {
+      expect(canonicalGrade(v)).toBe('PAR_CDI');
+    }
+    expect(canonicalGrade('Ch_contractuel')).toBe('Ch_CDD');
+    expect(canonicalGrade('STAGIAIRE')).toBe('Stag');
+    expect(canonicalGrade('ETUDIANT STAGIAIRE')).toBe('Stag');
+    expect(canonicalGrade('Apprenti')).toBe('Autre_PAR');
+    expect(canonicalGrade('ATER')).toBe('ATER');
+    expect(canonicalGrade('Ater')).toBe('ATER');
+  });
+
+  it('keeps a value nobody can file by its spelling unchanged', () => {
+    for (const v of ['PAST/CH_ASSOCIE', 'MCU', 'C-INNOV', 'DIRP', 'Enseignante', 'Prof chaire industrielle']) {
       expect(canonicalGrade(v)).toBe(v);
+    }
+  });
+
+  it('gives the same « no research duty » default before and after (the grade_rule values stay true)', () => {
+    for (const [alias, code] of Object.entries(GRADE_ALIASES)) {
+      expect([alias, noResearchDutyFromGrade(code)]).toEqual([alias, noResearchDutyFromGrade(alias)]);
     }
   });
 

@@ -8,6 +8,7 @@ import { sql, Transaction } from 'kysely';
 import type { DB } from '../db/schema.gen';
 import type { DirectoryRows, MigrationReport } from './directory';
 import type { WorkRows } from './work';
+import { gradeReferenceRows } from '../gradeTypology';
 
 /** Tables the directory import fills, in dependency order. */
 export const DIRECTORY_TABLES = [
@@ -58,7 +59,9 @@ export const loadDirectory = async (trx: Transaction<DB>, rows: DirectoryRows, r
   for (const t of DIRECTORY_TABLES) await sql`ALTER TABLE ${sql.table(t)} DISABLE TRIGGER USER`.execute(trx);
 
   const establishments = await insertMapped(trx, 'establishment', rows.establishment.map(plain));
-  await insertAll(trx, 'ref_corps_grade', rows.ref_corps_grade.map(plain));
+  // No grade table in the source (the demo): the typology of the application, as the migration loads it.
+  const grades = rows.ref_corps_grade.length ? rows.ref_corps_grade.map(plain) : gradeReferenceRows();
+  await insertAll(trx, 'ref_corps_grade', grades);
   const structures = await insertMapped(trx, 'structure', rows.structure.map(plain));
   for (const s of rows.structure.filter((x) => x.$parent !== null)) {
     await trx.updateTable('structure').set({ parent_id: structures.get(s.$parent!)! })
