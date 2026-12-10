@@ -12,6 +12,10 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Modifié
+- **Pages d'alignement** : le groupe « Personnel » devient « Personnel de recherche », pour le distinguer des
+  doctorants et du personnel sans obligation de recherche (onglet, fenêtre « Rechercher partout… », aide).
+
 ## [3.0.0] — 2026-12-10
 
 ### Retiré

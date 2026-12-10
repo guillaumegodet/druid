@@ -540,7 +540,7 @@ export function traceColumnsFor(cols: AnnuaireColumnMeta[], label: string, today
 }
 
 /** Group of a record on the alignment pages (IdRef / ORCID / HAL / OpenAlex): tabs
- * « Personnel » / « Doctorants » / « Sans obligation de recherche ». The last two are low priorities
+ * « Personnel de recherche » / « Doctorants » / « Sans obligation de recherche ». The last two are low priorities
  * (records rarely holding researcher identifiers, or whose alignment matters less) isolated
  * so as not to drown the research staff. Same logic as alignGroupOf in
  * scripts/lib/align_common.cjs (--group filter of the scripts). */

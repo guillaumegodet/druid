@@ -37,7 +37,7 @@ Before looking for missing ones, make sure the existing ones are right.
 
 1. Select **Find missing**, then **Search everywhere**. Let the search run (from a few
    minutes to more than an hour).
-2. Start with the **Staff** tab; **PhD students** and staff with **No research duty** come
+2. Start with the **Research staff** tab; **PhD students** and staff with **No research duty** come
    next.
 
 ## Step 4 — Validate the strong candidates

@@ -98,7 +98,7 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
               {mode === 'verify' ? <Trans>Check the existing identifiers</Trans> : <Trans>Search the missing identifiers</Trans>}
             </h2>
             <p className="text-[12.5px] text-muted dark:text-[#8f897c]">
-              {labo ? t`Scope: ${labo}` : t`Scope: all structures`} · {group === 'doctorants' ? t`PhD students` : group === 'hors_recherche' ? t`No research duty` : t`Staff`}
+              {labo ? t`Scope: ${labo}` : t`Scope: all structures`} · {group === 'doctorants' ? t`PhD students` : group === 'hors_recherche' ? t`No research duty` : t`Research staff`}
             </p>
           </div>
           <button type="button" onClick={onClose} className="p-1.5 rounded-full hover:bg-white/70 dark:hover:bg-white/10" aria-label={t`Close`}><X className="w-4 h-4" /></button>

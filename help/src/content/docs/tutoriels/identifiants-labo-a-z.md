@@ -38,7 +38,7 @@ Avant de chercher les manquants, assurez-vous que ceux qui existent sont justes.
 
 1. Sélectionnez **Rechercher manquants**, puis **Rechercher partout**. Laissez la recherche
    tourner (de quelques minutes à plus d'une heure).
-2. Commencez par l'onglet **Personnel** ; les **Doctorants** et le personnel **Sans
+2. Commencez par l'onglet **Personnel de recherche** ; les **Doctorants** et le personnel **Sans
    obligation de recherche** viennent ensuite.
 
 ## Étape 4 — Valider les candidats forts

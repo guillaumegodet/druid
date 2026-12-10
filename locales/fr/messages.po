@@ -12013,10 +12013,6 @@ msgstr "Périmètre : toutes les structures"
 msgid "No research duty"
 msgstr "Sans obligation de recherche"
 
-#: components/researchers/AlignLaunchModal.tsx:101
-msgid "Staff"
-msgstr "Personnel"
-
 #: components/researchers/AlignLaunchModal.tsx:110
 msgid "Counting the records to process…"
 msgstr "Décompte des fiches à traiter…"
@@ -13540,6 +13536,7 @@ msgstr "Appliquer ({0})"
 msgid "Email"
 msgstr "Email"
 
+#: components/researchers/AlignLaunchModal.tsx:101
 #: components/researchers/ListHeader.tsx:63
 msgid "Research staff"
 msgstr "Personnel de recherche"
@@ -15138,8 +15135,8 @@ msgstr "Toutes les structures"
 
 #. placeholder {0}: groupCounts.personnel
 #: components/researchers/UnifiedAlignPage.tsx:628
-msgid "Staff ({0})"
-msgstr "Personnel ({0})"
+msgid "Research staff ({0})"
+msgstr "Personnel de recherche ({0})"
 
 #. placeholder {0}: groupCounts.doctorants
 #: components/researchers/UnifiedAlignPage.tsx:629

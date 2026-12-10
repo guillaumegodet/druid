@@ -3679,7 +3679,7 @@ const stopBackgroundRun = (label, progressPath) => {
   return true;
 };
 
-// Groups of the alignment pages (« Personnel » / « Doctorants » / « Sans obligation de recherche » tabs) —
+// Groups of the alignment pages (« Personnel de recherche » / « Doctorants » / « Sans obligation de recherche » tabs) —
 // same list as scripts/lib/align_common.cjs::ALIGN_GROUPS and lib/gristService.ts::AlignGroup.
 const ALIGN_GROUPS = ['personnel', 'doctorants', 'hors_recherche'];
 
@@ -3692,7 +3692,7 @@ app.get('/api/sync-idref-trigger', requireEstablishmentScope, (req, res) => {
   // ?group=personnel|doctorants|hors_recherche: scopes the active tab of the IdRef alignment page —
   // « Doctorants » (TYPE_EMPLOI=DOCTORANT) and « Sans obligation de recherche » (LIB_TYPE_EMPLOI
   // « …n'ayant pas d'obligation statutaire de recherche ») are isolated low priorities;
-  // « Personnel » = the rest. Incremental whatever the scope (decision D2 of 2026-09-30,
+  // « Personnel de recherche » = the rest. Incremental whatever the scope (decision D2 of 2026-09-30,
   // docs/domaines/alignements.md): ?force=1 to reprocess the cached records.
   const group = ALIGN_GROUPS.includes(req.query.group) ? req.query.group : '';
   // Refuse if a run is already in progress (unreadable progress: start anyway)

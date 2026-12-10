@@ -12013,10 +12013,6 @@ msgstr "Scope: all structures"
 msgid "No research duty"
 msgstr "No research duty"
 
-#: components/researchers/AlignLaunchModal.tsx:101
-msgid "Staff"
-msgstr "Staff"
-
 #: components/researchers/AlignLaunchModal.tsx:110
 msgid "Counting the records to process…"
 msgstr "Counting the records to process…"
@@ -13540,6 +13536,7 @@ msgstr "Apply ({0})"
 msgid "Email"
 msgstr "Email"
 
+#: components/researchers/AlignLaunchModal.tsx:101
 #: components/researchers/ListHeader.tsx:63
 msgid "Research staff"
 msgstr "Research staff"
@@ -15138,8 +15135,8 @@ msgstr "All structures"
 
 #. placeholder {0}: groupCounts.personnel
 #: components/researchers/UnifiedAlignPage.tsx:628
-msgid "Staff ({0})"
-msgstr "Staff ({0})"
+msgid "Research staff ({0})"
+msgstr "Research staff ({0})"
 
 #. placeholder {0}: groupCounts.doctorants
 #: components/researchers/UnifiedAlignPage.tsx:629
