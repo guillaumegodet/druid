@@ -249,7 +249,7 @@ export const writeRecordFields = async (trx: Transaction<DB>, personId: string, 
       case 'validated': set.presence_validated = value === true || value === 'true' || value === 1; continue;
       // Read only (merged by source): a record written back with it does not keep it in `extra`.
       case 'no_research_duty': done(field); continue;
-      // Removed column (former HR label, replaced by « Sans obligation de recherche »): a merge log snapshot may
+      // Retired field (former HR label, replaced by « Sans obligation de recherche »): a merge log snapshot may
       // still carry it; it is dropped.
       case 'LIB_TYPE_EMPLOI': done(field); continue;
       case 'validated_status': {

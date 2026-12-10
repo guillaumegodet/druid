@@ -2,7 +2,7 @@
  * Take-over of « Sans obligation de recherche » (person.no_research_duty): records the default from the grade (source
  * `grade_rule`) for every person, then prints what the records of the current members show
  * (lib/directory/pg/researchDutyBackfill.ts). The former HR label (source `legacy`) was taken over by the first run,
- * on 2026-12-10; its column is gone.
+ * on 2026-12-10; the label is no longer read.
  *
  * Simulation by default: everything runs in a transaction that is rolled back, so the figures are exact. --apply
  * writes, audited as `job:backfill-no-research-duty`, under one import batch (« Cancel an import » in

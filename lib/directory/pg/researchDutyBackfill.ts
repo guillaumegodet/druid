@@ -2,8 +2,8 @@
 // from the grade (`grade_rule`, lib/researchDuty.ts), then reports what the records show. Run by
 // scripts/backfill_no_research_duty.ts, in simulation (rolled back) unless asked to write.
 //
-// The first run (2026-12-10) also recorded the former HR label `LIB_TYPE_EMPLOI` as source `legacy`; the column is
-// gone since, its observations stay (and can still be cancelled with their import batch).
+// The first run (2026-12-10) also recorded the former HR label `LIB_TYPE_EMPLOI` as source `legacy`; the label is
+// no longer read since, its observations stay (and can still be cancelled with their import batch).
 //
 // Replayable: a second run changes nothing (an unchanged observation only moves observed_at). The run writes under
 // its own import batch, so that « Cancel an import » (Administration › Record sources) removes it; an empty batch is
