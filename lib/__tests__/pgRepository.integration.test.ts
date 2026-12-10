@@ -34,6 +34,14 @@ const withoutMergedMarks = (x: unknown) => JSON.parse(JSON.stringify(x ?? null),
   if (Array.isArray(rest.ldapFields)) rest.ldapFields = rest.ldapFields.filter((f: string) => !['birthDate', 'grade', 'contractType'].includes(f));
   return rest;
 });
+/**
+ * `lastSync` is the date of the read (`new Date()` in lib/directory/people.ts): blanked in the snapshot, which otherwise
+ * fails the day after it was written. Its format is checked separately.
+ */
+const withoutSyncDate = (x: unknown) => JSON.parse(JSON.stringify(x ?? null), (_k, v) => {
+  if (!v || typeof v !== 'object' || Array.isArray(v) || !('lastSync' in v)) return v;
+  return { ...v, lastSync: '' };
+});
 /** PostgreSQL as in production: the stored values seeded as sources, then the LDAP values observed. */
 const mergeBySource = async (trx: any, ldapCache: Record<string, any>) => {
   await sql`SELECT seed_person_field_value('contract')`.execute(trx);
@@ -83,7 +91,8 @@ describe.skipIf(!url)('DirectoryRepository reads', () => {
     // The record says where its merged values come from: the parse of mapDirectoryRows must keep the field
     // (v2.19.0 shipped without it: no provenance label in the record).
     expect(people.find((p) => p.id === 'dupont-a')?.fieldProvenance?.birthDate).toMatchObject({ source: 'ldap', conflicts: 0 });
-    expect(Object.fromEntries(Object.entries(got).map(([name, read]) => [name, withoutMergedMarks(read)]))).toMatchSnapshot();
+    expect(people.map((p) => p.lastSync)).toEqual(people.map(() => expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/)));
+    expect(Object.fromEntries(Object.entries(got).map(([name, read]) => [name, withoutSyncDate(withoutMergedMarks(read))]))).toMatchSnapshot();
     expect(updatedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
   });
 
