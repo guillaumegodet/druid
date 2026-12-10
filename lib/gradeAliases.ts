@@ -7,10 +7,11 @@
  * Two rules, in this order:
  *   1. a known alias (a spelling or a step of a corps, GRADE_ALIASES), compared on its normalized key;
  *   2. the code of GRADE_TYPOLOGY whose normalized key is the same (case, accents and punctuation ignored).
- * A value matched by neither is returned trimmed, unchanged: it is out of the typology and a decision of the
- * consolidation plan (druid-internal docs/plan-consolidation-valeurs.md, lots 3 and later).
+ * A value matched by neither is returned trimmed, unchanged: it is out of the typology, and where it belongs is a
+ * decision to take value by value, not a spelling.
  *
- * Lot 1 of that plan: spellings and steps only. Synonyms (TCH → TECH…) and the values out of the typology come later.
+ * Spellings and steps only, for now. Synonyms (TCH → TECH…) and the values out of the typology come later, as
+ * aliases added here once decided.
  */
 import { GRADE_TYPOLOGY } from './gradeTypology';
 import { normalizeAcronym } from './normalize';

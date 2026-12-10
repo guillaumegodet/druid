@@ -1,6 +1,6 @@
 /**
- * Consolidation of the values offered by the filters of the researcher list, lot 1 (druid-internal
- * docs/plan-consolidation-valeurs.md):
+ * Consolidation of the values offered by the filters of the researcher list (one option per distinct stored value,
+ * hooks/useResearcherFilters.ts), first step:
  *   - grades: the spellings and steps of GRADE_ALIASES and of the typology (lib/gradeAliases.ts), in
  *     person_field_value (every source, and the values a manual correction acknowledged) and in person.corps_grade,
  *     so that the merge by source does not bring the former spelling back;
