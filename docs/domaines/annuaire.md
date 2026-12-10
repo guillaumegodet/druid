@@ -155,9 +155,11 @@ CRISalid le lisent chaque nuit (voir [Tâches planifiées](../exploitation/tache
   sans portée n'y compte pas (alors que `lib/validation.ts` la lit comme « statut et rattachement »), et sans cache LDAP
   elle tient tout uid réel pour « parti ». Elle laisse de côté, volontairement, la règle du retraité (voir son
   en-tête). Toute modification de la règle se reporte dans les deux.
-- **L'établissement « maison » est écrit en dur** : `HOME_EMPLOYER` dans `lib/validation.ts` (et sa copie dans
-  `scripts/sync_tasks.cjs`) désigne Nantes Université. L'axe employeur (`home` / `external`) et la lecture des comptes
-  LDAP hébergés en dépendent ; une autre instance doit le savoir.
+- **L'établissement « maison » est écrit en dur** : `HOME_EMPLOYER` dans `scripts/lib/home_employer.mjs` désigne
+  Nantes Université. L'axe employeur (`home` / `external`) et la lecture des comptes LDAP hébergés en dépendent ; une
+  autre instance doit le savoir. Ce module ES est la seule définition : `lib/validation.ts` le réexporte et
+  `scripts/sync_tasks.cjs` le charge par `require()` (Node 24). Il est rangé sous `scripts/lib/` parce que l'image
+  Docker embarque `scripts/` mais pas `lib/`.
 - Les noms des champs de la fiche (`Nom`, `LABO`, `uid_dyna`, `Corps_grade`…) sont ceux des anciennes colonnes Grist :
   l'API, le journal des fusions et l'assistant de fusion parlent encore ce format (`lib/directory/pg/recordFields.ts`).
 - Une valeur que la migration depuis Grist n'a pas pu lire est restée dans `extra` sous son nom de colonne Grist ; elle
