@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { noResearchDutyFromCell, noResearchDutyFromGrade, noResearchDutyFromLegacyLabel, noResearchDutyFromPopulationType } from '../researchDuty';
+import { noResearchDutyFromCell, noResearchDutyFromGrade, noResearchDutyFromPopulationType } from '../researchDuty';
 
 describe('« Sans obligation de recherche » — default from the grade', () => {
   it('teacher-researchers, researchers, post-docs, associates, PhD students and emeriti do research', () => {
@@ -20,16 +20,6 @@ describe('« Sans obligation de recherche » — default from the grade', () => 
     for (const g of ['IR', 'IE', 'AI', 'TCH', 'TECH', 'AJT', 'INGH', 'PH', 'PRAG', 'CT.A', 'CDI.A', 'CDD', 'CADRE_CONFIRMé', 'BÉNÉVOLE', 'DIR', '', null]) {
       expect(noResearchDutyFromGrade(g), String(g)).toBeNull();
     }
-  });
-});
-
-describe('« Sans obligation de recherche » — former HR label', () => {
-  it('reads the label of the former directory', () => {
-    expect(noResearchDutyFromLegacyLabel("Personnel titulaire n'ayant pas d'obligation statutaire de recherche")).toBe('true');
-    expect(noResearchDutyFromLegacyLabel('Personnel non titulaire n’ayant pas d’obligation statutaire de recherche')).toBe('true');
-    expect(noResearchDutyFromLegacyLabel('Enseignant-chercheur titulaire')).toBe('false');
-    expect(noResearchDutyFromLegacyLabel('Chercheur non titulaire')).toBe('false');
-    for (const l of ['EMERITE', 'MC ENSA Nantes', 'CDD', '', null]) expect(noResearchDutyFromLegacyLabel(l), String(l)).toBeNull();
   });
 });
 

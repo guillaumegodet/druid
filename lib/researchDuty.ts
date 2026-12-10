@@ -5,9 +5,9 @@
  *   post-docs, associates, PhD students and emeriti do research (false); administrative and library staff do not
  *   (true). Engineers, technicians, hospital practitioners, secondary-school teachers, managers and contract staff
  *   without a corps get no default: their lab says it (lab file, lab website, record).
- * - `legacy`: the former HR label `LIB_TYPE_EMPLOI` (employment_type_label), a Grist leftover that no source feeds
- *   any more: « … n'ayant pas d'obligation statutaire de recherche » (true), « Enseignant-chercheur … » and
- *   « Chercheur … » (false). Lowest rank: any other source wins over it.
+ * - `legacy`: the former HR label `LIB_TYPE_EMPLOI`, a Grist leftover taken over once on 2026-12-10 (« … n'ayant pas
+ *   d'obligation statutaire de recherche » ⇒ true, « Enseignant-chercheur … » and « Chercheur … » ⇒ false), then
+ *   removed. Its observations stay, at the lowest rank: any other source wins over them.
  *
  * Values are the normalized forms of the field: 'true', 'false', or null (no value).
  *
@@ -35,14 +35,6 @@ export const noResearchDutyFromGrade = (grade: unknown, employmentType?: unknown
   if (code(employmentType) === 'DOCTORANT' || PHD_STUDENT.test(g)) return 'false';
   if (TEACHER_RESEARCHER.test(g) || RESEARCHER.test(g) || EMERITUS.test(g)) return 'false';
   if (ADMINISTRATIVE.test(g)) return 'true';
-  return null;
-};
-
-/** Value of the former HR label `LIB_TYPE_EMPLOI`: 'true', 'false', or null (empty, « EMERITE », free text). */
-export const noResearchDutyFromLegacyLabel = (label: unknown): 'true' | 'false' | null => {
-  const s = String(label ?? '').replace(/[’‘]/g, "'").trim();
-  if (/n'ayant pas d'obligation statutaire de recherche/i.test(s)) return 'true';
-  if (/^(Enseignant-chercheur|Chercheur)\b/i.test(s)) return 'false';
   return null;
 };
 

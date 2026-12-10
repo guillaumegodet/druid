@@ -1,15 +1,16 @@
 /**
- * Take-over of « Sans obligation de recherche » (person.no_research_duty): records the former HR label
- * `LIB_TYPE_EMPLOI` (source `legacy`) and the default from the grade (source `grade_rule`) for every person, then
- * prints what the records of the current members show (lib/directory/pg/researchDutyBackfill.ts).
+ * Take-over of « Sans obligation de recherche » (person.no_research_duty): records the default from the grade (source
+ * `grade_rule`) for every person, then prints what the records of the current members show
+ * (lib/directory/pg/researchDutyBackfill.ts). The former HR label (source `legacy`) was taken over by the first run,
+ * on 2026-12-10; its column is gone.
  *
  * Simulation by default: everything runs in a transaction that is rolled back, so the figures are exact. --apply
- * writes, audited as `job:backfill-no-research-duty`, under one import batch per source (« Cancel an import » in
+ * writes, audited as `job:backfill-no-research-duty`, under one import batch (« Cancel an import » in
  * Administration › Record sources removes it). Replayable: a second run writes nothing.
  *
  * Usage (env DRUID_DATABASE_URL):
  *   node scripts/.build/backfill_no_research_duty.cjs [--apply] [--out=report.csv]
- * --out writes one line per person (id, value, source, grade, former label): no names, but keep it out of git.
+ * --out writes one line per person (id, value, source, grade): no names, but keep it out of git.
  */
 import { writeFileSync } from 'node:fs';
 import { sql } from 'kysely';
@@ -27,7 +28,7 @@ const print = (r: ResearchDutyBackfillReport, apply: boolean) => {
   const sum = (o: Record<string, number>) => Object.values(o).reduce((a, b) => a + b, 0);
   const m = r.members;
   console.log(`[backfill_no_research_duty] ${apply ? 'APPLIED' : 'simulation (nothing written)'}: ${r.persons} records`);
-  console.log(`  observations that change a value: legacy ${r.written.legacy}, grade_rule ${r.written.grade_rule}`);
+  console.log(`  observations that change a value: grade_rule ${r.written.grade_rule}`);
   if (apply) console.log(`  import batches: ${Object.entries(r.batches).map(([s, id]) => `${s} #${id}`).join(', ') || 'none'}`);
   console.log(`  current members: ${m.total}`);
   console.log(`    checked « Sans obligation de recherche »: ${sum(m.checked)} (${fmt(m.checked)})`);
@@ -57,8 +58,8 @@ async function main() {
   print(report, apply);
   if (out) {
     const r = report as ResearchDutyBackfillReport;
-    writeFileSync(out, ['person_id;value;source;grade;legacy_label', ...r.rows.map((x) =>
-      [x.personId, x.value ?? '', x.source ?? '', x.grade, x.legacyLabel].map(csvCell).join(';'))].join('\n') + '\n');
+    writeFileSync(out, ['person_id;value;source;grade', ...r.rows.map((x) =>
+      [x.personId, x.value ?? '', x.source ?? '', x.grade].map(csvCell).join(';'))].join('\n') + '\n');
     console.log(`  detail: ${out}`);
   }
   await closeDatabases().catch(() => {});

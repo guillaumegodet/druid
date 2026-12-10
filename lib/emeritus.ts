@@ -5,7 +5,8 @@
  *
  * Finding of 2026-09-15: emeritus status was scattered over three Annuaire columns — `Corps_grade`
  * (PREM/DREM for only a third of the records), `TYPE_EMPLOI` (« PROFESSEUR EMERITE », « EMERITE »,
- * HR category from LDAP) and `LIB_TYPE_EMPLOI` (« EMERITE », DRPI source). LDAP itself separates
+ * HR category from LDAP) and the former HR label `LIB_TYPE_EMPLOI` (« EMERITE », removed on 2026-12-11: every
+ * record it marked carries an emeritus corps). LDAP itself separates
  * the two: dynaCategorie = PROFESSEUR EMERITE but supannEmpCorps = original corps (300 → PR), which
  * the sync copied into Corps_grade.
  *
@@ -13,7 +14,7 @@
  * in its own right carried by `Corps_grade`, hence by `position` in people.csv — three target codes:
  * MCFEM (associate professors), DREM (research directors), PREM (all other emeriti).
  * CREM is still recognized on read as an emeritus trace but is no longer produced.
- * TYPE_EMPLOI and LIB_TYPE_EMPLOI remain source values (traceability), left unchanged.
+ * TYPE_EMPLOI remains a source value (traceability), left unchanged.
  *
  * Pure module (no network / DOM access).
  */
@@ -39,7 +40,6 @@ const isRetireeLabel = (label: any): boolean => /^RETRAITE/.test(norm(label));
 export interface EmeritusSignals {
   grade?: any;          // Corps_grade (or already resolved LDAP grade)
   typeEmploi?: any;     // TYPE_EMPLOI
-  libTypeEmploi?: any;  // LIB_TYPE_EMPLOI (DRPI)
   ldapCategory?: any;  // dynaCategorie from the LDAP cache ('' when external employer: LDAP ignored)
 }
 
@@ -47,7 +47,6 @@ export interface EmeritusSignals {
 export const hasEmeritusTrace = (s: EmeritusSignals): boolean =>
   isEmeritusGrade(s.grade)
   || isEmeritusLabel(s.typeEmploi)
-  || isEmeritusLabel(s.libTypeEmploi)
   || isEmeritusLabel(s.ldapCategory);
 
 /**

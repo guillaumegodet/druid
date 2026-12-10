@@ -63,14 +63,14 @@ describe('alignGroupOf', () => {
     expect(alignGroupOf({ TYPE_EMPLOI: 'DOCTORANT' })).toBe('doctorants');
   });
 
-  it('no research duty: the « Sans obligation de recherche » box, not the former HR label', () => {
+  it('no research duty: the « Sans obligation de recherche » box', () => {
     expect(alignGroupOf({ no_research_duty: true })).toBe('hors_recherche');
-    expect(alignGroupOf({ LIB_TYPE_EMPLOI: "Personnel n'ayant pas d'obligation statutaire de recherche" })).toBe('personnel');
+    expect(alignGroupOf({ no_research_duty: false })).toBe('personnel');
   });
 
   it('staff by default', () => {
     expect(alignGroupOf({})).toBe('personnel');
-    expect(alignGroupOf({ TYPE_EMPLOI: 'MCF', LIB_TYPE_EMPLOI: 'Maître de conférences' })).toBe('personnel');
+    expect(alignGroupOf({ TYPE_EMPLOI: 'MCF' })).toBe('personnel');
   });
 
   it('PhD student takes precedence over the « sans obligation de recherche » box', () => {

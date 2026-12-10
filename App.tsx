@@ -467,7 +467,6 @@ function App() {
         employer: '',
         contractType: '',
         grade: '',
-        internalTypology: '',
         startDate: '',
         endDate: '',
       },

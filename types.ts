@@ -79,7 +79,6 @@ export interface Employment {
   institutionId?: string;  // UAI code of the paying institution
   contractType?: string;   // Tenured, contract staff, etc.
   grade?: string;          // Corps / grade (e.g. PU, MCF, DR, CR)
-  internalTypology?: string; // Internal category (researcher, teacher-researcher, PhD student)
   cnu?: string;            // Section of the Conseil National des Universités
   startDate?: string;
   endDate?: string;

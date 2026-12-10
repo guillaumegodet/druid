@@ -40,7 +40,6 @@ export interface DirectoryRow {
    *  them: the LDAP values are a source of the merge (lib/directory/pg/ldapObserve.ts). Absent on Grist. */
   provenance?: Record<string, FieldProvenance>;
   employmentType: string | null;
-  employmentTypeLabel: string | null;
   /** « Sans obligation de recherche » box (PostgreSQL; false when no source has said, and on Grist). */
   noResearchDuty?: boolean;
   /** Employer: id of the institution (0 = none), or a label typed in place of a reference. */
@@ -238,7 +237,7 @@ export function mapDirectoryRows(rows: DirectoryRow[], employers: EmployerIndex,
     // Merged by source (PostgreSQL): the stored grade is already the merge of the LDAP and the other sources.
     const baseGrade: string = (merged ? null : ldapGrade) ?? row.corpsGrade ?? '';
     const emeritusSignals: EmeritusSignals = {
-      grade: baseGrade, typeEmploi: row.employmentType, libTypeEmploi: row.employmentTypeLabel, ldapCategory,
+      grade: baseGrade, typeEmploi: row.employmentType, ldapCategory,
     };
     const finalGrade = resolveGrade(baseGrade, emeritusSignals);
 
@@ -288,7 +287,6 @@ export function mapDirectoryRows(rows: DirectoryRow[], employers: EmployerIndex,
           ...(ldapCategory && !merged ? ['contractType'] : []),
           ...(ldapGrade !== null && !merged ? ['grade'] : []),
         ],
-        internalTypology: row.employmentTypeLabel || '',
         noResearchDuty: row.noResearchDuty === true,
         startDate: row.employmentStart,
         endDate: row.employmentEnd,

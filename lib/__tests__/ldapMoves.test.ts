@@ -36,7 +36,7 @@ const researcher = (uid: string, status = ResearcherStatus.INTERNE): Researcher 
   email: '',
   birthDate: '',
   status,
-  employment: { employer: '', contractType: '', grade: '', internalTypology: '', startDate: '', endDate: '' },
+  employment: { employer: '', contractType: '', grade: '', startDate: '', endDate: '' },
   affiliations: [],
   groups: [],
   identifiers: {},

@@ -89,9 +89,9 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 | `LDAP_BIND_PASSWORD` | scripts, serveur |  | [oui](../exploitation/configuration.md) | `scripts/lib/ldap_common.cjs:21`, `server.cjs:3286` |
 | `LDAP_URL` | scripts, serveur |  | [oui](../exploitation/configuration.md) | `scripts/lib/ldap_common.cjs:12`, `server.cjs:97` |
 | `MERGE_AUTHOR` | scripts | `merge_doublons (script)` |  | `scripts/merge_doublons.ts:25` |
-| `NEO4J_HTTP_URL` | scripts, serveur | `http://localhost:7474` | [oui](../exploitation/configuration.md) | `scripts/lib/affiliation_sources.cjs:59`, `scripts/sync_idref_qualinka.cjs:190`, `scripts/sync_openalex.cjs:102`, `server.cjs:110` |
-| `NEO4J_PASSWORD` | scripts | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/lib/affiliation_sources.cjs:59`, `scripts/sync_idref_qualinka.cjs:193`, `scripts/sync_openalex.cjs:105` |
-| `NEO4J_USER` | scripts | `neo4j` | [oui](../exploitation/configuration.md) | `scripts/lib/affiliation_sources.cjs:59`, `scripts/sync_idref_qualinka.cjs:194`, `scripts/sync_openalex.cjs:106` |
+| `NEO4J_HTTP_URL` | scripts, serveur | `http://localhost:7474` | [oui](../exploitation/configuration.md) | `scripts/lib/affiliation_sources.cjs:59`, `scripts/sync_idref_qualinka.cjs:189`, `scripts/sync_openalex.cjs:102`, `server.cjs:110` |
+| `NEO4J_PASSWORD` | scripts | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/lib/affiliation_sources.cjs:59`, `scripts/sync_idref_qualinka.cjs:192`, `scripts/sync_openalex.cjs:105` |
+| `NEO4J_USER` | scripts | `neo4j` | [oui](../exploitation/configuration.md) | `scripts/lib/affiliation_sources.cjs:59`, `scripts/sync_idref_qualinka.cjs:193`, `scripts/sync_openalex.cjs:106` |
 | `NETWORK_SOURCE_SLUG` | serveur | `univ-nantes` |  | `server.cjs:965` |
 | `NO_PROXY` | bibliothèque, scripts | *(vide)* | [oui](../exploitation/configuration.md) | `lib/calls/callDocument.ts:71`, `scripts/lib/align_common.cjs:151`, `scripts/sync_openalex.cjs:76` |
 | `OPENALEX_ALIGN_USE_KEY` | scripts | *(vide)* |  | `scripts/sync_openalex.cjs:79` |

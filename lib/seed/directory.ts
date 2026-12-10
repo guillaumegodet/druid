@@ -28,7 +28,7 @@ export interface StructureRow {
 export interface PersonRow {
   id: string; legacy_grist_id: number; uid: string | null; last_name: string; first_name: string | null;
   civility: string | null; email: string | null; nationality: string | null; birth_date: string | null;
-  corps_grade: string | null; employment_type: string | null; employment_type_label: string | null; hdr: string | null;
+  corps_grade: string | null; employment_type: string | null; hdr: string | null;
   hdr_year: number | null; doctoral_school: string | null; employment_start: string | null; employment_end: string | null;
   ldap_state: string | null; hr_id: string | null; fte_ratio: number | null; fte_research: number | null;
   photo_url: string | null; directory_url: string | null; presence_validated: boolean; presence_status: string | null;
@@ -117,7 +117,7 @@ export interface MigrationReport {
 // ── Annuaire columns ─────────────────────────────────────────────────────────────────────────────────────────────
 const PERSON_COLUMNS = [
   'uid_dyna', 'Nom', 'Prenom', 'Civilite', 'Email', 'Nationalite', 'DATE_DE_NAISSANCE_JJ_MM_AAAA', 'Corps_grade', 'TYPE_EMPLOI',
-  'LIB_TYPE_EMPLOI', 'HDR', 'ANNEE_HDR', 'ED_de_rattachement', 'Employeur', 'employment_start_date', 'employment_end_date',
+  'HDR', 'ANNEE_HDR', 'ED_de_rattachement', 'Employeur', 'employment_start_date', 'employment_end_date',
   'statut_dyna', 'N_ID_UNIV_NANTES_revu_SI_RH_MANGUE_', 'etp_quotite', 'etp_recherche', 'photo_url', 'annuaire_url',
   'validated', 'validated_status', 'validation_date', 'validation_source', 'validation_scope', 'validated_by',
 ] as const;
@@ -139,10 +139,12 @@ const EXTRA_COLUMNS = [
 ] as const;
 /** Formula columns, recomputed from the rest: not imported. */
 const DERIVED_COLUMNS = ['institution_identifier', 'Alignement_annuaire'] as const;
+/** Retired columns: not imported. `LIB_TYPE_EMPLOI` (former HR label) is replaced by « Sans obligation de recherche ». */
+const RETIRED_COLUMNS = ['LIB_TYPE_EMPLOI'] as const;
 
 const KNOWN_COLUMNS = new Set<string>([
   ...PERSON_COLUMNS, ...MERGED_COLUMNS, ...Object.keys(IDENTIFIER_COLUMNS), ...LINK_COLUMNS, ...MEMBERSHIP_COLUMNS,
-  ...EXTRA_COLUMNS, ...DERIVED_COLUMNS, ...SYNC_SOURCES.flatMap((s) => [`${s}_derniere_maj`, `${s}_champs_modifies`]),
+  ...EXTRA_COLUMNS, ...DERIVED_COLUMNS, ...RETIRED_COLUMNS, ...SYNC_SOURCES.flatMap((s) => [`${s}_derniere_maj`, `${s}_champs_modifies`]),
 ]);
 const isTechnicalColumn = (c: string) => c === 'manualSort' || c.startsWith('gristHelper_');
 
@@ -400,7 +402,7 @@ export const transformDirectory = (input: GristDirectoryInput, now = () => new D
       id, legacy_grist_id: kept.id, uid: key.startsWith('u:') ? String(f.uid_dyna).trim() : null,
       last_name: String(f.Nom ?? ''), first_name: text(f.Prenom), civility, email: text(f.Email),
       nationality: text(f.Nationalite), birth_date: birth, corps_grade: text(f.Corps_grade), employment_type: text(f.TYPE_EMPLOI),
-      employment_type_label: text(f.LIB_TYPE_EMPLOI), hdr: text(f.HDR), hdr_year: hdrYear, doctoral_school: text(f.ED_de_rattachement),
+      hdr: text(f.HDR), hdr_year: hdrYear, doctoral_school: text(f.ED_de_rattachement),
       employment_start: fuzzy('employment_start_date'), employment_end: fuzzy('employment_end_date'),
       ldap_state: text(f.statut_dyna), hr_id: hrId, fte_ratio: num(f.etp_quotite), fte_research: num(f.etp_recherche),
       photo_url: text(f.photo_url), directory_url: text(f.annuaire_url),

@@ -11,7 +11,7 @@ import type { Researcher } from '../../types';
 const researcher = (over: Partial<Researcher> = {}): Researcher => ({
   id: 'durand-a', uid: 'durand-a', gristRowId: 1, civility: 'F', lastName: 'Durand', firstName: 'Alice',
   displayName: 'DURAND Alice', email: 'alice@example.org', nationality: '', birthDate: '',
-  employment: { employer: 'Université Exemple', institutionId: '', contractType: '', grade: '', internalTypology: '', startDate: '', endDate: '' },
+  employment: { employer: 'Université Exemple', institutionId: '', contractType: '', grade: '', startDate: '', endDate: '' },
   affiliations: [{ structureName: 'LAB-A', team: '', startDate: '2020', endDate: '', isPrimary: true }],
   identifiers: { orcid: '', idref: '', halId: '', scopusId: '' },
   ...over,

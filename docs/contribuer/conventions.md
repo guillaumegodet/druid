@@ -24,7 +24,7 @@ décrite dans [CONTRIBUTING.md](../../CONTRIBUTING.md).
   Un `context` distingue deux traductions d'un même texte anglais (`Closed` → « Fermé » / « Fermée »).
   `lib/__tests__/i18nSourceLang.test.ts` refuse un identifiant en français.
 - **Une valeur de donnée citée dans un commentaire reste telle quelle**, en français si la donnée l'est : statuts
-  (« Parti », « Départ »), noms de colonnes (`Corps_grade`, `LIB_TYPE_EMPLOI`), libellés d'onglets
+  (« Parti », « Départ »), noms de colonnes (`Corps_grade`, `TYPE_EMPLOI`), libellés d'onglets
   (« Sans obligation de recherche »). Les mettre entre « » ou entre accents graves : le vérificateur les ignore.
 - Les identifiants déjà en français (`labo`, `doublons`, `annuaire`…) ne sont pas renommés ; les nouveaux identifiants
   sont en anglais.

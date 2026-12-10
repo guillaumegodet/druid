@@ -63,8 +63,7 @@ const LIMIT = parseInt(getArg('limit', '0'), 10) || 0;   // 0 = no limit (proces
 const FORCE = hasFlag('force');                          // --force: reprocesses even the records already in the cache
 const LABO_FILTER = (getArg('labo', '') || '').trim().toUpperCase(); // `--labo=SIGLE`: only processes this lab (`LABO` column)
 // --group=personnel|doctorants|hors_recherche: scopes the active tab of the Alignement IdRef page.
-// « doctorants » = TYPE_EMPLOI=DOCTORANT (LIB_TYPE_EMPLOI is NOT reliable for this sort: empty for
-// almost all PhD students in the Nantes Annuaire, checked 2026-09-07); « hors_recherche » = the « Sans obligation
+// « doctorants » = TYPE_EMPLOI=DOCTORANT; « hors_recherche » = the « Sans obligation
 // de recherche » box (lib/researchDuty.ts); « personnel » = the rest.
 // Applied by selectTargets (scripts/lib/align_targets.cjs) with alignGroupOf of scripts/lib/align_common.cjs.
 const GROUP_FILTER = (getArg('group', '') || '').trim().toLowerCase();

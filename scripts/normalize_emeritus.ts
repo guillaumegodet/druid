@@ -1,9 +1,9 @@
 /**
  * @file normalize_emeritus.ts
  * @description Normalization of emeritus status in the directory (decision of 2026-09-15):
- * every record carrying a trace of emeritus status (Corps_grade, TYPE_EMPLOI or LIB_TYPE_EMPLOI) receives
+ * every record carrying a trace of emeritus status (Corps_grade, TYPE_EMPLOI or the LDAP category) receives
  * in `Corps_grade` the emeritus code of its original corps (MCFEM / DREM / otherwise PREM,
- * single rule: lib/emeritus.ts). TYPE_EMPLOI and LIB_TYPE_EMPLOI are not modified.
+ * single rule: lib/emeritus.ts). TYPE_EMPLOI is not modified.
  *
  * Usage (from src/, env DRUID_DATABASE_URL: the PostgreSQL table view of the jobs, lib/directory/jobStorage.ts):
  *   npm run normalize:emeritus                 → dry-run, JSON plan on --out (default scripts/.build/emeritus_plan.json)
@@ -29,7 +29,7 @@ const LDAP_PATH = opt('--ldap');
 
 interface PlanItem {
   rowId: number; uid: string; name: string; labo: string;
-  before: string; after: string; typeEmploi: string; libTypeEmploi: string; ldapCategory: string; ldapCorps: string;
+  before: string; after: string; typeEmploi: string; ldapCategory: string; ldapCorps: string;
   reason: string;
 }
 
@@ -46,7 +46,7 @@ async function main() {
     const f = r.fields;
     const uid = String(f['uid_dyna'] || '');
     const l = uid ? ldap[uid] : undefined;
-    const signals = { grade: f['Corps_grade'], typeEmploi: f['TYPE_EMPLOI'], libTypeEmploi: f['LIB_TYPE_EMPLOI'], ldapCategory: l?.categorie };
+    const signals = { grade: f['Corps_grade'], typeEmploi: f['TYPE_EMPLOI'], ldapCategory: l?.categorie };
     if (!hasEmeritusTrace(signals)) continue;
     const before = String(f['Corps_grade'] || '').trim();
     // Base corps: Corps_grade, otherwise the mapped LDAP corps (fallback), then TYPE_EMPLOI (« PROFESSEUR EMERITE » ⇒ PREM).
@@ -57,7 +57,7 @@ async function main() {
     const after: string = emeritusGradeFor(before || ldapBase || '');
     const item: PlanItem = {
       rowId: r.id, uid, name: `${String(f['Nom'] || '').toUpperCase()} ${f['Prenom'] || ''}`.trim(), labo: String(f['LABO'] || ''),
-      before, after, typeEmploi: String(f['TYPE_EMPLOI'] || ''), libTypeEmploi: String(f['LIB_TYPE_EMPLOI'] || ''),
+      before, after, typeEmploi: String(f['TYPE_EMPLOI'] || ''),
       ldapCategory: String(l?.categorie || ''), ldapCorps: String(l?.empCorps || ''),
       reason: after === before ? 'déjà normalisé' : `${before || '∅'} → ${after}`,
     };
@@ -93,7 +93,7 @@ async function main() {
   for (const r of records) byId[r.id] = r.fields;
   const patch = changes.map((c) => {
     const curCom = String(byId[c.rowId]?.['Commentaires'] || '');
-    const note = `[${today}] Éméritat : Corps_grade ${c.before || '∅'} → ${c.after} (normalisation, trace : ${[c.typeEmploi, c.libTypeEmploi, c.ldapCategory].filter(Boolean).join(' / ')})`;
+    const note = `[${today}] Éméritat : Corps_grade ${c.before || '∅'} → ${c.after} (normalisation, trace : ${[c.typeEmploi, c.ldapCategory].filter(Boolean).join(' / ')})`;
     return { id: c.rowId, fields: { Corps_grade: c.after, Commentaires: curCom ? `${curCom}\n${note}` : note } };
   });
   for (let i = 0; i < patch.length; i += 100) {
