@@ -81,6 +81,8 @@ try { require('dotenv').config(); } catch { /* dotenv optional */ }
 const fs = require('fs');
 const common = require('./lib/align_common.cjs');
 const schema = require('./lib/tasks_schema.cjs');
+// Home institution, shared with lib/validation.ts (ES module loaded by require(), Node 24).
+const { normEmployer, isExternalEmployer } = require('./lib/home_employer.mjs');
 
 const APPLY = common.hasFlag('apply');
 const AUTHOR = 'druid:regles';
@@ -336,18 +338,10 @@ function ldapUidSwitches(annuaire, ldap) {
 }
 
 // ── Hosted account of another employer (D3) ─────────────────────────────────────
-/** Home institution, as lib/validation.ts HOME_EMPLOYER (this CommonJS script cannot import it). */
-const HOME_UAI = '0442953W';
-const HOME_NAME = 'NANTES UNIVERSITE';
-const normEmployer = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
-/** Employer filled in and other than the home institution (UAI first, else the label) — lib/validation.ts isExternalEmployer. */
+/** Employer referenced by an Annuaire row, filled in and other than the home institution (UAI first, else the label). */
 const isExternalEmployerRef = (ref, etablissements) => {
   const e = (etablissements || {})[ref];
-  if (!e) return false;
-  const name = normEmployer(e.Employeur);
-  const uai = String(e.UAI || '').trim().toUpperCase();
-  if ((!name || name === 'NON RENSEIGNE') && !uai) return false;
-  return uai ? uai !== HOME_UAI : name !== HOME_NAME;
+  return !!e && isExternalEmployer(e.Employeur, e.UAI);
 };
 /** Employer filled in, home institution included (« non renseigné » = not filled) — lib/presence.ts employerKindOf. */
 const employerLabelRef = (ref, etablissements) => {

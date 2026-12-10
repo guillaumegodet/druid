@@ -99,8 +99,11 @@ de la documentation relie de son côté les termes de l'interface aux noms du co
 Le code de l'application est en TypeScript (`lib/`, `server/`, `components/`) ; les scripts planifiés de `scripts/`
 sont en grande partie en CommonJS (`.cjs`) et tournent avec `node`, sans compilation. L'image Docker n'embarque pas
 `lib/` : seulement `scripts/`, `server.cjs`, le bundle `server-api.cjs` et le front construit (`Dockerfile`). Un script
-ne peut donc pas importer `lib/` directement. Deux pratiques existent :
+ne peut donc pas importer `lib/` directement. Trois pratiques, par ordre de préférence :
 
+- **un module ES dans `scripts/lib/`** (`.mjs`, sans dépendance), que le TypeScript importe ou réexporte et qu'un
+  script CommonJS charge par `require()` (Node 24) : une seule source, sans build. C'est le cas de l'établissement
+  « maison », `scripts/lib/home_employer.mjs`, réexporté par `lib/validation.ts` ;
 - **passer par le bundle** `server-api.cjs` (construit par `npm run build:server` depuis `server/apiV1.ts`), comme
   `scripts/lib/storage.cjs` pour l'accès à l'annuaire : une seule source, mais le script exige un build ;
 - **à défaut, une copie**, signalée par un commentaire qui nomme l'original (« ported from
