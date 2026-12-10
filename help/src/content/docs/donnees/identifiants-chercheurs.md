@@ -73,7 +73,7 @@ pas.
 
 | Onglet | Qui |
 |---|---|
-| **Personnel** | Enseignants-chercheurs, chercheurs et autres personnels de recherche. |
+| **Personnel de recherche** | Enseignants-chercheurs, chercheurs et autres personnels de recherche. |
 | **Doctorants** | Les doctorants. |
 | **Sans obligation de recherche** | Personnels sans obligation statutaire de recherche : ils peuvent avoir des identifiants, mais c'est une priorité basse. |
 
