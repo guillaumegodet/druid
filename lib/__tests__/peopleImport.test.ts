@@ -25,7 +25,7 @@ const researcher = (id: string, last: string, first: string, lab: string, opts: 
 } as unknown as Researcher);
 
 const row = (r: Partial<PeopleImportRow>): PeopleImportRow =>
-  ({ lastName: '', firstName: '', lab: '', email: '', team: '', employer: '', position: '', grade: '', orcid: '', idref: '', halId: '', uid: '', ...r });
+  ({ lastName: '', firstName: '', lab: '', email: '', team: '', employer: '', position: '', grade: '', orcid: '', idref: '', halId: '', uid: '', noResearchDuty: '', ...r });
 
 describe('reading the sheet', () => {
   it('recognizes French and English headers, ignores the others, keeps the first column of a field', () => {
@@ -57,6 +57,38 @@ describe('reading the sheet', () => {
     expect(idrefOf('1234')).toBe('');
     expect(halIdOf('https://cv.hal.science/lea-durand')).toBe('lea-durand');
     expect(teamsOfCell('IA | Réseaux; IA')).toEqual(['IA', 'Réseaux']);
+  });
+});
+
+describe('« Sans obligation de recherche » column', () => {
+  const unverified = { ...researcher('durand-l', 'Durand', 'Léa', 'LAB-A', { rowId: 10 }), fieldProvenance: {} } as Researcher;
+  const fromGrade = {
+    ...researcher('martin-p', 'Martin', 'Paul', 'LAB-A', { rowId: 11 }),
+    employment: { employer: '', grade: 'MCF', noResearchDuty: false },
+    fieldProvenance: { noResearchDuty: { source: 'grade_rule', refinedBy: null, conflicts: 0, value: 'false' } },
+  } as unknown as Researcher;
+  const plan = planPeopleImport({ source: 'Fichier test', rows: [
+    /* 0 */ row({ lastName: 'Durand', firstName: 'Léa', lab: 'LAB-A', noResearchDuty: 'x' }),
+    /* 1 */ row({ lastName: 'Martin', firstName: 'Paul', lab: 'LAB-A', noResearchDuty: 'oui' }),
+    /* 2 */ row({ lastName: 'Nouveau', firstName: 'Sam', lab: 'LAB-A', noResearchDuty: 'Non' }),
+    /* 3 */ row({ lastName: 'Autre', firstName: 'Ana', lab: 'LAB-A', noResearchDuty: 'peut-être' }),
+  ] }, [unverified, fromGrade], INSTITUTIONS, STRUCTURES);
+
+  it('recognizes the column', () => {
+    expect(fieldOfHeader('Sans obligation de recherche')).toBe('noResearchDuty');
+    expect(fieldOfHeader("Personnel d'appui")).toBe('noResearchDuty');
+  });
+  it('completes a box nobody checked, and reports a box the grade settled otherwise as a difference', () => {
+    expect(plan.updates.find((u) => u.index === 0)?.complements).toEqual([{ field: 'noResearchDuty', value: 'true' }]);
+    expect(plan.updates.find((u) => u.index === 1)?.differences).toEqual([{ field: 'noResearchDuty', current: 'false', file: 'true' }]);
+  });
+  it('gives the box to a creation, and reports a cell it cannot read', () => {
+    expect(plan.creations.find((c) => c.index === 2)?.noResearchDuty).toBe('false');
+    expect(plan.creations.find((c) => c.index === 3)?.noResearchDuty).toBe('');
+    expect(plan.warnings).toEqual([{ index: 3, field: 'noResearchDuty', value: 'peut-être' }]);
+  });
+  it('never writes the box on the record (it is stored as the file\'s value)', () => {
+    expect(withImport(unverified, [], [{ lab: 'LAB-A', field: 'noResearchDuty', value: 'true' }]).employment.noResearchDuty).toBeUndefined();
   });
 });
 

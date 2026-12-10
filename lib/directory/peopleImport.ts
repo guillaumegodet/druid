@@ -18,11 +18,13 @@ import { z } from 'zod';
 import { StructureLevel, type Researcher, type Structure } from '../../types';
 import type { Institution } from './gristMapping';
 import { canonicalGrade } from '../gradeAliases';
+import { noResearchDutyFromCell } from '../researchDuty';
+import { isResearchDutyUnverified } from '../researchDutyFilter';
 import { sameTeamLabels } from './teamLabels';
 import { employerResolver, lazyImportBatch, newTeamOf, normLab, normName, typingOf, validationOf, type SiteImportCommands, type SitePerson } from './siteImport';
 
 // ── Reading the sheet ─────────────────────────────────────────────────────────────────────────────────────────────────
-export const PEOPLE_IMPORT_FIELDS = ['lastName', 'firstName', 'lab', 'email', 'team', 'employer', 'position', 'grade', 'orcid', 'idref', 'halId', 'uid'] as const;
+export const PEOPLE_IMPORT_FIELDS = ['lastName', 'firstName', 'lab', 'email', 'team', 'employer', 'position', 'grade', 'orcid', 'idref', 'halId', 'uid', 'noResearchDuty'] as const;
 export type PeopleImportField = typeof PEOPLE_IMPORT_FIELDS[number];
 
 /** Header spellings recognized for each field (compared without case, accents, spaces or punctuation). */
@@ -39,6 +41,8 @@ const HEADER_ALIASES: Record<PeopleImportField, string[]> = {
   idref: ['idref', 'ppn', 'ididref'],
   halId: ['idhal', 'halid', 'hal'],
   uid: ['uid', 'login', 'identifiantlocal', 'identifiantldap'],
+  // « Sans obligation de recherche » (lib/researchDuty.ts): oui / non, x, 1 / 0.
+  noResearchDuty: ['sansobligationderecherche', 'personneldappui', 'appuialarecherche', 'noresearchduty', 'supportstaff'],
 };
 
 const normHeader = (s: unknown): string =>
@@ -143,14 +147,18 @@ const cleanRow = (row: PeopleImportRow): { row: PeopleImportRow; warnings: strin
     if (!out[field]) warnings.push(field);
   };
   check('email', emailOf); check('orcid', orcidOf); check('idref', idrefOf); check('halId', halIdOf);
+  if (row.noResearchDuty) {
+    out.noResearchDuty = noResearchDutyFromCell(row.noResearchDuty) ?? '';
+    if (!out.noResearchDuty) warnings.push('noResearchDuty');
+  }
   // The grade as it will be stored (lib/gradeAliases.ts): the review shows « Post-doc », not the file's « POST-DOC ».
   if (row.grade) out.grade = String(canonicalGrade(row.grade));
   return { row: out, warnings };
 };
 
 // ── Plan ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
-export type PeopleImportUpdateField = 'email' | 'grade' | 'employer' | 'team' | 'orcid' | 'idref' | 'halId';
-const PEOPLE_IMPORT_UPDATE_FIELDS: PeopleImportUpdateField[] = ['email', 'grade', 'employer', 'team', 'orcid', 'idref', 'halId'];
+export type PeopleImportUpdateField = 'email' | 'grade' | 'employer' | 'team' | 'orcid' | 'idref' | 'halId' | 'noResearchDuty';
+const PEOPLE_IMPORT_UPDATE_FIELDS: PeopleImportUpdateField[] = ['email', 'grade', 'employer', 'team', 'orcid', 'idref', 'halId', 'noResearchDuty'];
 /** Identifiers are only added, never replaced: a different one is a question for the alignment pages. */
 const COMPLEMENT_ONLY: PeopleImportUpdateField[] = ['orcid', 'idref', 'halId'];
 /** Same value in the file and the record: without case, and teams on their acronyms (« MELUHSINE » = « MÉLUHSINE »). */
@@ -173,6 +181,8 @@ export interface PeopleImportCreation {
   employer: string;
   identifiers: { orcid: string; idref: string; halId: string };
   uid: string;
+  /** « Sans obligation de recherche » given by the file: 'true', 'false' or '' (lib/researchDuty.ts). */
+  noResearchDuty: string;
 }
 export interface PeopleImportJoin {
   /** Row of the new membership. */
@@ -226,6 +236,8 @@ const currentOf = (r: Researcher, lab: string, field: PeopleImportUpdateField): 
     case 'orcid': return r.identifiers?.orcid || '';
     case 'idref': return r.identifiers?.idref || '';
     case 'halId': return r.identifiers?.halId || '';
+    // A box nobody checked counts as empty: the file's value is then a complement, which verifies it.
+    case 'noResearchDuty': return isResearchDutyUnverified(r) ? '' : r.fieldProvenance?.noResearchDuty?.value || '';
   }
 };
 
@@ -391,6 +403,7 @@ export function planPeopleImport(input: { source: string; rows: PeopleImportRow[
       labs: firstOfLab.map((i) => ({ lab: rows[i].lab, team: teamsOfCell(rows[i].team).join(' | ') })),
       ...typingOf({ ...person, role: '' } as SitePerson), employer: resolveEmployer(pick('employer')),
       identifiers: { orcid: pick('orcid'), idref: pick('idref'), halId: pick('halId') }, uid: pick('uid'),
+      noResearchDuty: pick('noResearchDuty'),
     });
   }
   plan.teams = [...teamsToCreate.values()].sort((a, b) => a.lab.localeCompare(b.lab) || a.acronym.localeCompare(b.acronym));
@@ -444,7 +457,8 @@ const newPersonOf = (c: PeopleImportCreation, source: string, validation: Return
  * docs/decisions/0010-provenance-par-champ.md; the nature of the file — HR, lab, partner directory — is decision D3).
  */
 const PEOPLE_IMPORT_SOURCE = 'lab_file';
-const fileObservation = (ctx: any, values: { corps_grade?: string; employment_type?: string; employer_id?: string }, importBatchId: string | null = null) => {
+type FileValues = { corps_grade?: string; employment_type?: string; employer_id?: string; no_research_duty?: string };
+const fileObservation = (ctx: any, values: FileValues, importBatchId: string | null = null) => {
   const given = Object.fromEntries(Object.entries(values).filter(([, v]) => !!v));
   // Identifiers it completes carry the import's source too (lot 4 b), with or without merged values.
   const withSource = { ...ctx, identifierSource: PEOPLE_IMPORT_SOURCE };
@@ -462,6 +476,8 @@ export const withImport = (r: Researcher, joins: PeopleImportJoin[], fields: { l
     else if (field === 'grade') out.employment = { ...out.employment, grade: value };
     else if (field === 'employer') out.employment = { ...out.employment, employer: value };
     else if (field === 'team') { const a = out.affiliations.find((x) => normLab(x.structureName) === normLab(lab)); if (a) a.team = value; }
+    // Stored as the file's value (fileObservation), not written on the record: it is no manual correction.
+    else if (field === 'noResearchDuty') continue;
     else out.identifiers = { ...(out.identifiers || {}), [field]: value };
   }
   return out;
@@ -480,7 +496,7 @@ export async function applyPeopleImport(args: {
   const plan = planPeopleImport(input, people, institutions, structures);
   const source = input.source || 'Import de fichier';
   const batchOf = lazyImportBatch(commands, PEOPLE_IMPORT_SOURCE, source, ctx);
-  const observing = async (values: { corps_grade?: string; employment_type?: string; employer_id?: string }) =>
+  const observing = async (values: FileValues) =>
     fileObservation(ctx, values, Object.values(values).some(Boolean) ? await batchOf() : null);
   const result: PeopleImportResult = { teamsCreated: 0, created: 0, joined: 0, updated: 0, stale: 0, errors: [] };
   const fail = (index: number, name: string, e: unknown) => result.errors.push({ index, name, error: e instanceof Error ? e.message : String(e) });
@@ -501,7 +517,7 @@ export async function applyPeopleImport(args: {
     if (!c) { result.stale++; continue; }
     const person = newPersonOf(c, source, selection.validateNew ? validationOf('PRESENT', source, today, actor) : null);
     try {
-      const withGrade = await observing({ corps_grade: c.grade, employment_type: c.employmentType, employer_id: c.employer });
+      const withGrade = await observing({ corps_grade: c.grade, employment_type: c.employmentType, employer_id: c.employer, no_research_duty: c.noResearchDuty });
       const { recordId } = await commands.createPerson({ ...person, affiliations: person.affiliations.slice(0, 1) }, withGrade);
       result.created++;
       if (person.affiliations.length > 1) {
@@ -544,7 +560,10 @@ export async function applyPeopleImport(args: {
         .flatMap((u) => [...u.complements.map((c) => (c.field === field ? c.value : '')), ...u.differences.map((d) => (d.field === field ? d.file : ''))])
         .find(Boolean);
       const fileGrade = fileValue('grade');
-      await commands.updatePerson(r.gristRowId, withImport(r, w.joins, w.fields), await observing({ corps_grade: fileGrade, employer_id: fileValue('employer') }));
+      // The box only when the reviewer kept it: the lab file outranks every other source of this field.
+      const keptDuty = w.fields.find((f) => f.field === 'noResearchDuty')?.value;
+      await commands.updatePerson(r.gristRowId, withImport(r, w.joins, w.fields),
+        await observing({ corps_grade: fileGrade, employer_id: fileValue('employer'), no_research_duty: keptDuty }));
       result.joined += w.joins.length;
       if (w.fields.length) result.updated++;
     } catch (e) { fail(w.index, w.name, e); }

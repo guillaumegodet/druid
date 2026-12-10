@@ -4451,6 +4451,11 @@
                       "default": "",
                       "type": "string",
                       "maxLength": 2000
+                    },
+                    "noResearchDuty": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
                     }
                   }
                 }
@@ -4513,7 +4518,8 @@
                         "team",
                         "orcid",
                         "idref",
-                        "halId"
+                        "halId",
+                        "noResearchDuty"
                       ]
                     }
                   },
@@ -4609,6 +4615,11 @@
                       "maxLength": 2000
                     },
                     "uid": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "noResearchDuty": {
                       "default": "",
                       "type": "string",
                       "maxLength": 2000
@@ -4811,6 +4822,11 @@
                       "default": "",
                       "type": "string",
                       "maxLength": 2000
+                    },
+                    "noResearchDuty": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
                     }
                   },
                   "required": [
@@ -4903,7 +4919,8 @@
                         "directoryUrl",
                         "grade",
                         "photoUrl",
-                        "membershipType"
+                        "membershipType",
+                        "noResearchDuty"
                       ]
                     }
                   },
@@ -5041,6 +5058,11 @@
                       "maxLength": 2000
                     },
                     "membershipType": {
+                      "default": "",
+                      "type": "string",
+                      "maxLength": 2000
+                    },
+                    "noResearchDuty": {
                       "default": "",
                       "type": "string",
                       "maxLength": 2000

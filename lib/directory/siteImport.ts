@@ -22,6 +22,8 @@ import { z } from 'zod';
 import { MEMBERSHIP_TYPES, StructureLevel, type MembershipType, type Researcher, type Structure } from '../../types';
 import type { Institution } from './gristMapping';
 import { canonicalGrade } from '../gradeAliases';
+import { noResearchDutyFromCell } from '../researchDuty';
+import { isResearchDutyUnverified } from '../researchDutyFilter';
 import { sameTeamLabels } from './teamLabels';
 
 const SITE_IMPORT_FORMAT = 'druid-site-import';
@@ -49,6 +51,9 @@ export const SitePersonSchema = z.object({
   uid: Text,
   /** Membership type in the lab (cdb vocabulary: stat_mmb, assoc_mmb…) when the site tells it; any other value = ''. */
   membershipType: Text.transform((v): MembershipType | '' => ((MEMBERSHIP_TYPES as string[]).includes(v) ? v as MembershipType : '')),
+  /** « Sans obligation de recherche » when the site says it (a « support staff » page, not a guess from the grade or
+   * the parser's `role`): oui / non, true / false…; anything else = ''. */
+  noResearchDuty: Text.transform((v) => noResearchDutyFromCell(v) ?? ''),
 });
 export type SitePerson = z.infer<typeof SitePersonSchema>;
 
@@ -75,8 +80,8 @@ export const SiteImportDocumentSchema = z.object({
 type SiteImportDocument = z.infer<typeof SiteImportDocumentSchema>;
 
 /** Fields the import may fill in (complement) or replace (difference ticked by the user). */
-export type SiteField = 'email' | 'team' | 'profileUrl' | 'directoryUrl' | 'grade' | 'photoUrl' | 'membershipType';
-const SITE_FIELDS: SiteField[] = ['email', 'team', 'profileUrl', 'directoryUrl', 'grade', 'photoUrl', 'membershipType'];
+export type SiteField = 'email' | 'team' | 'profileUrl' | 'directoryUrl' | 'grade' | 'photoUrl' | 'membershipType' | 'noResearchDuty';
+const SITE_FIELDS: SiteField[] = ['email', 'team', 'profileUrl', 'directoryUrl', 'grade', 'photoUrl', 'membershipType', 'noResearchDuty'];
 /** Fields never overwritten: a photo is only added where there is none. */
 const COMPLEMENT_ONLY: SiteField[] = ['photoUrl'];
 
@@ -172,6 +177,8 @@ const currentValue = (r: Researcher, m: { team: string; membershipType: string }
     case 'directoryUrl': return r.annuaireUrl || '';
     case 'grade': return r.employment?.grade || '';
     case 'photoUrl': return r.photoUrl || '';
+    // A box nobody checked counts as empty: the site's value is then a complement, which verifies it.
+    case 'noResearchDuty': return isResearchDutyUnverified(r) ? '' : r.fieldProvenance?.noResearchDuty?.value || '';
   }
 };
 
@@ -377,7 +384,8 @@ const presenceOfSite = (status: string): 'PRESENT' | 'DEPART' | 'PARTI' => {
  * Command context of a write that also reports the grade read on the site (source `site` of the fields merged by source,
  * docs/decisions/0010-provenance-par-champ.md): stored as the site's value even when the reviewer did not keep it.
  */
-const siteObservation = (ctx: any, values: { corps_grade?: string; employment_type?: string; employer_id?: string }, importBatchId: string | null = null) => {
+type SiteValues = { corps_grade?: string; employment_type?: string; employer_id?: string; no_research_duty?: string };
+const siteObservation = (ctx: any, values: SiteValues, importBatchId: string | null = null) => {
   const given = Object.fromEntries(Object.entries(values).filter(([, v]) => !!v));
   // Identifiers it completes carry the import's source too (lot 4 b), with or without merged values.
   const withSource = { ...ctx, identifierSource: 'site' };
@@ -409,6 +417,8 @@ const withSiteFields = (r: Researcher, lab: string, p: SitePerson, fields: SiteF
     else if (field === 'directoryUrl') out.annuaireUrl = v;
     else if (field === 'grade') out.employment = { ...out.employment, grade: v };
     else if (field === 'photoUrl') out.photoUrl = v;
+    // Stored as the site's value (siteObservation), not written on the record: it is no manual correction.
+    else if (field === 'noResearchDuty') continue;
     else if (field === 'team' || field === 'membershipType') {
       const a = out.affiliations.find((x) => normLab(x.structureName) === normLab(lab));
       if (a && field === 'team') a.team = v;
@@ -452,7 +462,7 @@ export async function applySiteImport(args: {
   const plan = planSiteImport(doc, people, institutions, structures);
   const source = doc.source || `Site ${doc.lab}`;
   const batchOf = lazyImportBatch(commands, 'site', source, ctx);
-  const observing = async (values: { corps_grade?: string; employment_type?: string; employer_id?: string }) =>
+  const observing = async (values: SiteValues) =>
     siteObservation(ctx, values, Object.values(values).some(Boolean) ? await batchOf() : null);
   // Lab label as the directory writes it (the file may differ in case or accents).
   const lab = people.flatMap((r) => r.affiliations || []).find((a) => normLab(a.structureName) === normLab(doc.lab))?.structureName || doc.lab;
@@ -480,6 +490,7 @@ export async function applySiteImport(args: {
       const created = newResearcherOf(c, lab, source, selection.validateNew ? validationOf(c.person.status, source, today, actor) : null);
       await commands.createPerson(created, await observing({
         corps_grade: created.employment?.grade, employment_type: created.employment?.contractType, employer_id: created.employment?.employer,
+        no_research_duty: c.person.noResearchDuty,
       }));
       result.created++;
     } catch (e) { fail(index, `${c.person.firstName} ${c.person.lastName}`.trim(), e); }
@@ -498,7 +509,10 @@ export async function applySiteImport(args: {
     const r = byId.get(m.researcherId);
     try {
       if (!r?.gristRowId) throw new Error('record without row id');
-      await commands.updatePerson(r.gristRowId, withSiteFields(r, lab, m.person, kept), await observing({ corps_grade: m.person.grade }));
+      // The box only when the reviewer kept it (the site outranks the HR list and the grade for this field).
+      await commands.updatePerson(r.gristRowId, withSiteFields(r, lab, m.person, kept), await observing({
+        corps_grade: m.person.grade, ...(kept.includes('noResearchDuty') ? { no_research_duty: m.person.noResearchDuty } : {}),
+      }));
       result.updated++;
     } catch (e) { fail(index, m.name, e); }
   }

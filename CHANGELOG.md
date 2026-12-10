@@ -20,6 +20,13 @@ données à exécuter au déploiement).
 - **Liste des chercheurs** : filtre « Obligation de recherche » (sans obligation, personnel de recherche, à vérifier)
   dans « Plus de filtres », et action groupée « Sans obligation de recherche » (cocher ou décocher la sélection, dans
   le périmètre de son labo pour un correspondant). Route `PATCH /api/v1/people/no-research-duty`.
+- **« Sans obligation de recherche » dans les imports** : colonne optionnelle du fichier de personnes (« Sans
+  obligation de recherche », « Personnel d'appui » ; oui / non, x, 1 / 0, colonne ajoutée au modèle) et champ
+  optionnel `noResearchDuty` du document d'import de site (seulement quand le site le dit, jamais déduit de la
+  catégorie du parseur). La valeur est enregistrée comme celle du fichier ou du site, dans le lot d'import
+  (annulable), seulement quand elle est retenue à la revue : complément d'une case que personne n'a vérifiée,
+  différence cochée, ou création. Une case cochée à la main reste ; la valeur contraire de l'import devient un
+  conflit à revoir.
 
 ### Modifié
 - **Liste des chercheurs** : sous le nom, le corps et une pastille « Sans obligation de recherche » remplacent
