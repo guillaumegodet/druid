@@ -75,7 +75,7 @@ pas.
 |---|---|
 | **Personnel de recherche** | Enseignants-chercheurs, chercheurs et autres personnels de recherche. |
 | **Doctorants** | Les doctorants. |
-| **Sans obligation de recherche** | Personnels sans obligation statutaire de recherche : ils peuvent avoir des identifiants, mais c'est une priorité basse. |
+| **Sans obligation de recherche** | Fiches dont la case [Sans obligation de recherche](/donnees/obligation-de-recherche/) est cochée (personnel d'appui) : elles peuvent avoir des identifiants, mais c'est une priorité basse. |
 
 ## Ce que Druid fait de votre décision
 

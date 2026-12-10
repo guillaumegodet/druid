@@ -9,6 +9,24 @@ Les évolutions de Druid que vous pouvez remarquer, mois par mois. Certaines fon
 n'existent que sur les instances qui en disposent (voir
 [Instances et fonctionnalités](/donnees/instances-fonctionnalites/)).
 
+## Décembre 2026
+
+### Personnes
+
+- **Case « Sans obligation de recherche »** dans la carte Emploi & contrat de la fiche : elle distingue le
+  personnel d'appui du personnel de recherche et remplace l'ancien libellé RH. Une case que personne n'a vérifiée
+  porte la mention **À vérifier**, avec un bouton **Confirmer**. Dans la liste : filtre **Obligation de
+  recherche** (Plus de filtres) et action groupée pour cocher ou décocher les fiches sélectionnées. Les fichiers de
+  personnes acceptent une colonne « Sans obligation de recherche ». Voir [Obligation de recherche](/donnees/obligation-de-recherche/).
+- La case range les fiches dans l'onglet **Sans obligation de recherche** des pages d'alignement, s'ajoute aux
+  exports de la liste, et l'export ABES écarte par défaut les fiches cochées.
+
+### Tableau de bord
+
+- **ETP recherche** : une fiche cochée « Sans obligation de recherche » compte pour 0 ; les ingénieurs et
+  techniciens non cochés n'ont plus d'ETP estimé à 0, et la carte indique combien de personnels de recherche n'ont
+  pas d'ETP recherche. Voir [Lire les effectifs](/guides/tableau-de-bord/chercheurs-effectifs/#méthode).
+
 ## Octobre 2026
 
 ### Tableau de bord

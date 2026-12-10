@@ -29,6 +29,8 @@ Terms are grouped by theme. Each definition links to the page that explains it i
   them a grade of their own (MCFEM, DREM, PREM). → [Statuses of people](/en/donnees/statuts-des-personnes/#emeritus-and-retired-staff)
 - **Employment**: the employment contract: employer, grade, start and end dates. Not to be
   confused with membership.
+- **No research duty**: box of the record that tells the support staff (ticked) from the research staff
+  (unticked). → [Research duty](/en/donnees/obligation-de-recherche/)
 - **Membership**: the dated link between a person and a structure (laboratory, team),
   independent of the employment contract. → [Memberships and affiliation](/en/donnees/appartenances-rattachement/)
 - **Primary affiliation**: the membership that counts for the affiliation of publications

@@ -43,7 +43,7 @@ d'aide.
 |---|---|
 | **Identifiants chercheur** | IdRef, ORCID, IdHAL et son numéro, Scopus, profils OpenAlex. Chaque identifiant est un lien vers le profil. |
 | **État civil** | Civilité, nom, nom d'usage, prénom, date de naissance, nationalité, UID. |
-| **Emploi & contrat** | Établissement employeur, grade / corps, type d'emploi, dates de début et de fin d'emploi, **ETP (quotité)** et **ETP recherche** (de 0 à 1 ; vide = non renseigné, 0 = aucun temps de recherche — utilisés par le [taux de publication par ETP](/guides/tableau-de-bord/chercheurs-effectifs/)), HDR et année d'obtention ; dessous, la **thèse** soutenue lue sur [theses.fr](https://theses.fr) par l'IdRef de la fiche (année, établissement, discipline). |
+| **Emploi & contrat** | Établissement employeur, grade / corps, type d'emploi, dates de début et de fin d'emploi, **ETP (quotité)** et **ETP recherche** (de 0 à 1 ; vide = non renseigné, 0 = aucun temps de recherche — utilisés par le [taux de publication par ETP](/guides/tableau-de-bord/chercheurs-effectifs/)), case **Sans obligation de recherche** (personnel d'appui, voir [Obligation de recherche](/donnees/obligation-de-recherche/)), HDR et année d'obtention ; dessous, la **thèse** soutenue lue sur [theses.fr](https://theses.fr) par l'IdRef de la fiche (année, établissement, discipline). |
 | **Pôle, composante, école doctorale, site** | Rattachements administratifs de la personne. |
 | **Appartenances & historique** | Les laboratoires et équipes de la personne, avec le rattachement principal, le type et les dates d'appartenance. |
 | **Appels à projets** | Instances sur PostgreSQL, quand la personne a été retenue sur au moins un appel : les appels où ses publications la rapprochent d'un appel thématique (force, justification, publications, boutons d'avis), appels ouverts d'abord ; avec un droit établissement, les appels réservés à une étape de carrière auxquels sa date de thèse la rend **éligible** ou **à vérifier**. Voir [Repérer les appels à projets](/guides/tableau-de-bord/appels-a-projets/#sur-la-fiche-dun-chercheur). |
@@ -58,8 +58,8 @@ d'aide.
 
 ### D'où viennent les valeurs d'état civil et d'emploi
 
-Sur les instances sur PostgreSQL, la date de naissance, le grade, la civilité, le type d'emploi, l'employeur et
-les dates d'emploi gardent la valeur de **chaque source** : annuaire
+Sur les instances sur PostgreSQL, la date de naissance, le grade, la civilité, le type d'emploi, l'employeur,
+les dates d'emploi et la case **Sans obligation de recherche** gardent la valeur de **chaque source** : annuaire
 LDAP, fichier RH, annuaire partenaire, site du labo, fichier d'un labo. La fiche affiche la valeur
 de la source la plus fiable, et une étiquette à côté du nom du champ indique laquelle (**LDAP**,
 **Fichier RH**, **Site du labo**…).

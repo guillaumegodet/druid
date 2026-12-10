@@ -12,6 +12,18 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Ajouté
+- **Aide : page « Obligation de recherche »** (Comprendre les données, FR et EN) : sens de la case, ordre des
+  sources, valeur d'après le corps, « À vérifier », saisie en masse (action groupée, fichier de personnes, site),
+  effets sur les alignements, les exports, le tableau de bord et la console ETL. Renvois depuis la fiche, la liste,
+  l'alignement, l'export ABES, la console ETL, les effectifs, les sources des fiches, le glossaire et les Nouveautés.
+  Documentation technique : règles 19-23 de `docs/domaines/annuaire.md`.
+
+### Corrigé
+- **Note de méthode des effectifs** (tableau de bord) : elle annonçait un ETP recherche par défaut de 0 pour le
+  personnel d'appui ; les corps d'appui n'ont plus de valeur par défaut, et une fiche cochée « Sans obligation de
+  recherche » compte pour 0.
+
 ### Retiré
 - **Ancien libellé RH `LIB_TYPE_EMPLOI`** (colonne `person.employment_type_label`), reste de Grist qu'aucune source
   n'alimentait plus : la case « Sans obligation de recherche » le remplace. Il n'est plus lu nulle part : ni comme

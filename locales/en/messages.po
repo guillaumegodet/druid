@@ -63,133 +63,133 @@ msgstr "Error attaching LDAP records"
 msgid "LDAP attachment interrupted after {0} record(s) written — {1}"
 msgstr "LDAP attachment interrupted after {0} record(s) written — {1}"
 
-#: App.tsx:503
-#: App.tsx:510
+#: App.tsx:502
+#: App.tsx:509
 msgid "Server error"
 msgstr "Server error"
 
 #. placeholder {0}: sData.count
 #. placeholder {1}: pData.count
 #. placeholder {2}: pData.skipped ? t`, ${pData.skipped} skipped (no uid)` : ''
-#: App.tsx:511
+#: App.tsx:510
 msgid "SoVisu+ files updated: {0} structures (structures.csv), {1} people (people.csv){2}."
 msgstr "SoVisu+ files updated: {0} structures (structures.csv), {1} people (people.csv){2}."
 
 #. placeholder {0}: pData.skipped
-#: App.tsx:511
+#: App.tsx:510
 msgid ", {0} skipped (no uid)"
 msgstr ", {0} skipped (no uid)"
 
-#: App.tsx:513
+#: App.tsx:512
 msgid "Error synchronizing with SoVisu+"
 msgstr "Error synchronizing with SoVisu+"
 
-#: App.tsx:523
+#: App.tsx:522
 msgid "LDAP synchronization: unavailable on this instance (no server job) — the comparison on the existing cache can still be viewed."
 msgstr "LDAP synchronization: unavailable on this instance (no server job) — the comparison on the existing cache can still be viewed."
 
 #. placeholder {0}: trig.status
-#: App.tsx:533
+#: App.tsx:532
 msgid "LDAP synchronization trigger failed: {0}"
 msgstr "LDAP synchronization trigger failed: {0}"
 
-#: App.tsx:547
+#: App.tsx:546
 msgid "Error during the LDAP synchronization"
 msgstr "Error during the LDAP synchronization"
 
-#: App.tsx:559
+#: App.tsx:558
 msgid "LDAP update applied: {updated} record(s) written to the directory."
 msgstr "LDAP update applied: {updated} record(s) written to the directory."
 
-#: App.tsx:561
+#: App.tsx:560
 msgid "Error writing the LDAP updates"
 msgstr "Error writing the LDAP updates"
 
 #. placeholder {0}: err.updated
 #. placeholder {1}: apiErrorText(err)
-#: App.tsx:568
+#: App.tsx:567
 msgid "LDAP write interrupted after {0} record(s) written — {1}"
 msgstr "LDAP write interrupted after {0} record(s) written — {1}"
 
 #. placeholder {0}: entries.length
-#: App.tsx:602
+#: App.tsx:601
 msgid "Validation applied: {0} record(s) written to the directory."
 msgstr "Validation applied: {0} record(s) written to the directory."
 
-#: App.tsx:604
+#: App.tsx:603
 msgid "Error applying the validations"
 msgstr "Error applying the validations"
 
-#: App.tsx:617
+#: App.tsx:616
 msgid "This record has no directory row: validation impossible."
 msgstr "This record has no directory row: validation impossible."
 
-#: App.tsx:629
+#: App.tsx:628
 msgid "Error validating the record"
 msgstr "Error validating the record"
 
-#: App.tsx:648
+#: App.tsx:647
 #: components/researchers/BulkDepartureModal.tsx:94
 msgid "Error while saving"
 msgstr "Error while saving"
 
-#: App.tsx:657
+#: App.tsx:656
 msgid "This record has no directory row."
 msgstr "This record has no directory row."
 
-#: App.tsx:662
+#: App.tsx:661
 msgid "Error deleting the record"
 msgstr "Error deleting the record"
 
-#: App.tsx:695
+#: App.tsx:694
 msgid "Error computing the LDAP structures diff"
 msgstr "Error computing the LDAP structures diff"
 
-#: App.tsx:709
+#: App.tsx:708
 msgid "LDAP structures: {updated} updated, {created} created in the directory."
 msgstr "LDAP structures: {updated} updated, {created} created in the directory."
 
-#: App.tsx:711
+#: App.tsx:710
 msgid "Error writing the LDAP structures"
 msgstr "Error writing the LDAP structures"
 
-#: App.tsx:733
+#: App.tsx:732
 msgid "Error saving the structure"
 msgstr "Error saving the structure"
 
-#: App.tsx:742
+#: App.tsx:741
 msgid "Profile {candidateId} flagged “Mixed identity” for {displayName}.\n"
 "Note (optional): who owns what, what should be split…"
 msgstr "Profile {candidateId} flagged “Mixed identity” for {displayName}.\n"
 "Note (optional): who owns what, what should be split…"
 
-#: App.tsx:751
+#: App.tsx:750
 msgid "Error loading the unified view"
 msgstr "Error loading the unified view"
 
-#: App.tsx:759
+#: App.tsx:758
 msgid "Unified alignment: unavailable on this instance (no server job to launch a run) — the review of already computed candidates can still be viewed."
 msgstr "Unified alignment: unavailable on this instance (no server job to launch a run) — the review of already computed candidates can still be viewed."
 
-#: App.tsx:773
+#: App.tsx:772
 msgid "Error during the unified alignment"
 msgstr "Error during the unified alignment"
 
-#: App.tsx:790
-#: App.tsx:806
+#: App.tsx:789
+#: App.tsx:805
 msgid "Error writing (unified view)"
 msgstr "Error writing (unified view)"
 
-#: App.tsx:839
+#: App.tsx:838
 msgid "Error rejecting the candidate"
 msgstr "Error rejecting the candidate"
 
-#: App.tsx:1003
+#: App.tsx:1002
 msgid "Loading dashboard…"
 msgstr "Loading dashboard…"
 
-#: App.tsx:1024
-#: App.tsx:1037
+#: App.tsx:1023
+#: App.tsx:1036
 #: components/admin/EstablishmentAdmin.tsx:86
 #: components/admin/SourcePrioritiesAdmin.tsx:83
 #: components/dashboard/CallCandidates.tsx:127
@@ -211,20 +211,20 @@ msgstr "Loading dashboard…"
 msgid "Loading…"
 msgstr "Loading…"
 
-#: App.tsx:1047
+#: App.tsx:1046
 msgid "View not found"
 msgstr "View not found"
 
-#: App.tsx:1071
+#: App.tsx:1070
 msgid "Your account has a “lab” right, but no directory record carries your identifier with a current laboratory — contact an administrator to have your record updated."
 msgstr "Your account has a “lab” right, but no directory record carries your identifier with a current laboratory — contact an administrator to have your record updated."
 
-#: App.tsx:1075
+#: App.tsx:1074
 msgid "No scope has been assigned to you in Druid yet — contact an administrator to attach you to a structure (Keycloak group <0>labo_viewer</0>, or <1>dashboard_viewer</1> under your lab)."
 msgstr "No scope has been assigned to you in Druid yet — contact an administrator to attach you to a structure (Keycloak group <0>labo_viewer</0>, or <1>dashboard_viewer</1> under your lab)."
 
 #. placeholder {0}: UNIFIED_ALIGN_SOURCES.filter((s) => unifiedProgress?.[s]?.running).length
-#: App.tsx:1126
+#: App.tsx:1125
 msgid "Unified alignment: {0} source(s) running"
 msgstr "Unified alignment: {0} source(s) running"
 
@@ -7365,8 +7365,8 @@ msgid "All brackets {0}"
 msgstr "All brackets {0}"
 
 #: components/dashboard/StaffSection.tsx:265
-msgid "Rate = publications ÷ (research FTE × years of presence in the lab over the period). Age = publication year − birth year. A publication counts once in each age bracket where it has an author present that year. PhD students, emeriti and members without research FTE are out of the rate. Research FTE: value of the Annuaire, otherwise default from the grade (teacher-researcher 0.5, researcher 1, support staff 0), flagged as estimated. Brackets of fewer than 3 people are merged with a neighbour. Authors are matched to members by name: a member publishing under another spelling counts 0. The current year stops at the reference date. « All brackets » counts each publication once: it is lower than the sum of the brackets, and its rate may lie below most of them (a publication co-signed by two brackets counts in each)."
-msgstr "Rate = publications ÷ (research FTE × years of presence in the lab over the period). Age = publication year − birth year. A publication counts once in each age bracket where it has an author present that year. PhD students, emeriti and members without research FTE are out of the rate. Research FTE: value of the Annuaire, otherwise default from the grade (teacher-researcher 0.5, researcher 1, support staff 0), flagged as estimated. Brackets of fewer than 3 people are merged with a neighbour. Authors are matched to members by name: a member publishing under another spelling counts 0. The current year stops at the reference date. « All brackets » counts each publication once: it is lower than the sum of the brackets, and its rate may lie below most of them (a publication co-signed by two brackets counts in each)."
+msgid "Rate = publications ÷ (research FTE × years of presence in the lab over the period). Age = publication year − birth year. A publication counts once in each age bracket where it has an author present that year. PhD students, emeriti and members without research FTE are out of the rate. Research FTE: value of the Annuaire, otherwise default from the grade (teacher-researcher 0.5, researcher 1; no default for support grades), flagged as estimated; 0 when « No research duty » is ticked. Brackets of fewer than 3 people are merged with a neighbour. Authors are matched to members by name: a member publishing under another spelling counts 0. The current year stops at the reference date. « All brackets » counts each publication once: it is lower than the sum of the brackets, and its rate may lie below most of them (a publication co-signed by two brackets counts in each)."
+msgstr "Rate = publications ÷ (research FTE × years of presence in the lab over the period). Age = publication year − birth year. A publication counts once in each age bracket where it has an author present that year. PhD students, emeriti and members without research FTE are out of the rate. Research FTE: value of the Annuaire, otherwise default from the grade (teacher-researcher 0.5, researcher 1; no default for support grades), flagged as estimated; 0 when « No research duty » is ticked. Brackets of fewer than 3 people are merged with a neighbour. Authors are matched to members by name: a member publishing under another spelling counts 0. The current year stops at the reference date. « All brackets » counts each publication once: it is lower than the sum of the brackets, and its rate may lie below most of them (a publication co-signed by two brackets counts in each)."
 
 #: components/dashboard/StaffSection.tsx:280
 msgid "Population"

@@ -14,7 +14,7 @@ import QuiOu from '../../../../../components/QuiOu.astro';
 />
 
 The civil status and the employment of a record (date of birth, grade, title, employment type, employer, employment
-dates) keep the value of **each source**: LDAP directory, HR file, partner directory, lab website, lab file. The record
+dates, **No research duty** box) keep the value of **each source**: LDAP directory, HR file, partner directory, lab website, lab file. The record
 shows the value of the **most trusted source** that gives one. This page sets that order, field by field.
 
 ## Change the order of a field
@@ -28,6 +28,9 @@ A **starting profile** fills the order of every field at once: « University wit
 order) or « Without LDAP » (the HR export first). Each field still has to be previewed and saved.
 
 **Export (JSON)** downloads the orders in force, for example to reuse them on another instance.
+
+For the **No research duty** box, the default order puts the lab file and the lab website before the HR file: the
+laboratory knows which of its engineers do research (see [Research duty](/en/donnees/obligation-de-recherche/#where-its-value-comes-from)).
 
 ## What cannot be set
 

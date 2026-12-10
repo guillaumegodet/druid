@@ -51,7 +51,7 @@ recherche) et l'onglet **Structures**. Tout l'alignement demande le droit établ
 3. Un seul passage par source à la fois (409 sinon) ; **Arrêter** interrompt le script, les fiches non traitées
    restent à faire.
 4. Les fiches se rangent en trois groupes, qui sont les onglets de la page : **Doctorants** (`TYPE_EMPLOI`
-   doctorant), **Sans obligation de recherche** (libellé RH correspondant), **Personnel de recherche** pour les autres. Les deux
+   doctorant), **Sans obligation de recherche** (case `no_research_duty` cochée, voir [l'annuaire](annuaire.md#sans-obligation-de-recherche)), **Personnel de recherche** pour les autres. Les deux
    premiers sont moins prioritaires et ne noient pas le personnel de recherche.
 
 ### La page

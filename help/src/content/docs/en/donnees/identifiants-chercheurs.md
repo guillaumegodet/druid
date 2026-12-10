@@ -71,7 +71,7 @@ a record that is already complete, or for which nothing was found, does not appe
 |---|---|
 | **Research staff** | Academics, researchers and other research staff. |
 | **PhD students** | PhD students. |
-| **No research duty** | Staff with no statutory research duty: they can have identifiers, but it is a low priority. |
+| **No research duty** | Records whose [No research duty](/en/donnees/obligation-de-recherche/) box is ticked (support staff): they can have identifiers, but it is a low priority. |
 
 ## What Druid does with your decision
 
