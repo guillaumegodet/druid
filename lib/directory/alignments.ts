@@ -546,8 +546,7 @@ export function traceColumnsFor(cols: AnnuaireColumnMeta[], label: string, today
 export type AlignGroup = 'personnel' | 'doctorants' | 'hors_recherche';
 
 
-/** PhD student — the raw `TYPE_EMPLOI` code (e.g. 'DOCTORANT') is reliable; `LIB_TYPE_EMPLOI` (HR label)
- * is empty for almost every PhD student in the Nantes Annuaire (checked 2026-09-07: 187/192 empty). */
+/** PhD student — the raw `TYPE_EMPLOI` code (e.g. 'DOCTORANT'). */
 const isDoctorantTypology = (f: any): boolean => String(f?.['TYPE_EMPLOI'] || '').trim().toUpperCase() === 'DOCTORANT';
 
 /** Staff without research duty — the « Sans obligation de recherche » box (`no_research_duty`, lib/researchDuty.ts). */

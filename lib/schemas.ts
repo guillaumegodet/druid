@@ -38,7 +38,6 @@ export const EmploymentSchema = z.object({
   employer: z.string().default(''),
   contractType: z.string().optional().nullable(),
   grade: z.string().optional().nullable(),
-  internalTypology: z.string().optional().nullable(),
   cnu: z.string().optional().nullable(),
   startDate: z.string().optional().nullable(),
   endDate: z.string().optional().nullable(),

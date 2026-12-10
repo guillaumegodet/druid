@@ -16,7 +16,7 @@ import type { FieldProvenance } from '../../../types';
 export interface PgPerson {
   id: string; uid: string | null; last_name: string; first_name: string | null; civility: string | null;
   email: string | null; nationality: string | null; birth_date: string | null; corps_grade: string | null;
-  employment_type: string | null; employment_type_label: string | null; no_research_duty?: boolean | null;
+  employment_type: string | null; no_research_duty?: boolean | null;
   hdr: string | null; hdr_year: number | null;
   employer_id: string | number | null; employment_start: string | null; employment_end: string | null;
   hr_id: string | null; fte_ratio: string | number | null; fte_research: string | number | null;
@@ -79,7 +79,6 @@ export const pgDirectoryRow = (p: PgPerson, m: PgMembership, x: PersonExtras): D
     corpsGrade: p.corps_grade,
     provenance: x.provenance ?? {},
     employmentType: p.employment_type,
-    employmentTypeLabel: p.employment_type_label,
     noResearchDuty: p.no_research_duty === true,
     // A label typed in place of a reference is what the record shows (kept by the import even when resolved).
     employer: has(e, 'Employeur') && typeof e.Employeur === 'string' ? e.Employeur : employer,

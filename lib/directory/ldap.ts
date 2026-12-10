@@ -153,7 +153,7 @@ export interface RecordPatch { id: number; fields: Record<string, any> }
  */
 export const ldapGradeTarget = (e: any, f: Record<string, any>): string => {
   const ldapBase = ldapGradeFor(e.categorie, e.empCorps, f['Corps_grade']);
-  const gradeSignals: EmeritusSignals = { grade: f['Corps_grade'], typeEmploi: f['TYPE_EMPLOI'], libTypeEmploi: f['LIB_TYPE_EMPLOI'], ldapCategory: e.categorie };
+  const gradeSignals: EmeritusSignals = { grade: f['Corps_grade'], typeEmploi: f['TYPE_EMPLOI'], ldapCategory: e.categorie };
   return hasEmeritusTrace(gradeSignals) ? resolveGrade(ldapBase ?? f['Corps_grade'] ?? '', gradeSignals) : (ldapBase || '');
 };
 

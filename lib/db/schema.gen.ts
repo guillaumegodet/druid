@@ -808,10 +808,6 @@ export interface Person {
    */
   employment_type: string | null;
   /**
-   * Label of employment_type as the HR system gives it.
-   */
-  employment_type_label: string | null;
-  /**
    * Fields without a normalized column, by field name of the record.
    */
   extra: Generated<Json>;

@@ -252,7 +252,7 @@ const same = (a: string | null, b: string | null) => (a ?? '').toLowerCase() ===
 export const writeMergedField = async (trx: Transaction<DB>, personId: string, field: string, w: MergedWrite): Promise<FieldResolution | null> => {
   assertMerged(field);
   const column = PERSON_COLUMN[field];
-  const person = await trx.selectFrom('person').select([column, 'employment_type', 'employment_type_label'] as any)
+  const person = await trx.selectFrom('person').select([column, 'employment_type'] as any)
     .where('id', '=', personId).executeTakeFirstOrThrow() as any;
   const shown = (person[column] ?? null) as string | null;
   const target = normalizeFieldValue(field, w.value);
@@ -261,7 +261,7 @@ export const writeMergedField = async (trx: Transaction<DB>, personId: string, f
   }) : null;
   if (!w.explicit || same(target, shown)) return resolution;
   if (field === 'corps_grade' && shown && same(target, resolveGrade(shown, {
-    grade: shown, typeEmploi: person.employment_type, libTypeEmploi: person.employment_type_label,
+    grade: shown, typeEmploi: person.employment_type,
   }))) return resolution;
   if (resolution && same(target, resolution.value)) return resolution;
   const by = (await sql<{ actor: string | null }>`SELECT nullif(current_setting('druid.actor', true), '') AS actor`.execute(trx)).rows[0]?.actor;

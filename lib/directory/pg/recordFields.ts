@@ -27,7 +27,7 @@ const OPENALEX_LIST_SOURCE = 'grist:OpenAlex_ids';
 /** Person text columns, by record field. */
 const PERSON_TEXT: Record<string, string> = {
   Nom: 'last_name', Prenom: 'first_name', Email: 'email', Nationalite: 'nationality', Corps_grade: 'corps_grade',
-  TYPE_EMPLOI: 'employment_type', LIB_TYPE_EMPLOI: 'employment_type_label', HDR: 'hdr', ED_de_rattachement: 'doctoral_school',
+  TYPE_EMPLOI: 'employment_type', HDR: 'hdr', ED_de_rattachement: 'doctoral_school',
   statut_dyna: 'ldap_state', photo_url: 'photo_url', annuaire_url: 'directory_url', validation_source: 'presence_validation_source',
   validated_by: 'presence_validated_by', Commentaires: 'note',
 };
@@ -249,6 +249,9 @@ export const writeRecordFields = async (trx: Transaction<DB>, personId: string, 
       case 'validated': set.presence_validated = value === true || value === 'true' || value === 1; continue;
       // Read only (merged by source): a record written back with it does not keep it in `extra`.
       case 'no_research_duty': done(field); continue;
+      // Removed column (former HR label, replaced by « Sans obligation de recherche »): a merge log snapshot may
+      // still carry it; it is dropped.
+      case 'LIB_TYPE_EMPLOI': done(field); continue;
       case 'validated_status': {
         const s = normStatus(value);
         set.presence_status = s ?? null;

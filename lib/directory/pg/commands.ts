@@ -53,7 +53,7 @@ const MEMBERSHIP_FIELDS = ['LABO', 'team', 'affiliation_start_date', 'affiliatio
  * form which optional fields the instance has (FTE, staff number) and the merge assistant which fields it may write.
  */
 export const RECORD_FIELDS: AnnuaireColumnMeta[] = [
-  ...['uid_dyna', 'Nom', 'Prenom', 'Civilite', 'Email', 'Nationalite', 'Corps_grade', 'TYPE_EMPLOI', 'LIB_TYPE_EMPLOI', 'HDR', 'ANNEE_HDR',
+  ...['uid_dyna', 'Nom', 'Prenom', 'Civilite', 'Email', 'Nationalite', 'Corps_grade', 'TYPE_EMPLOI', 'HDR', 'ANNEE_HDR',
     'ED_de_rattachement', 'statut_dyna', 'photo_url', 'annuaire_url', 'LABO', 'team', 'rattachement', 'membership_type', 'groupes',
     'ORCID', 'IdRef', 'IdRef_nom_valide', 'IdHAL', 'IdHAL_i', 'IdHAL_i_secondaires', 'OpenAlex_ids', 'openalex_author_id', 'Bluesky', 'Mastodon', 'YouTube',
     'Podcast_flux', 'Blog', 'LinkedIn', 'CV_institutionnel', 'CV_site_labo', 'CV_pdf_docx_', 'CV_HAL', 'Academia', 'Researchgate',
@@ -286,7 +286,7 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
         const current = ((await trx.selectFrom('person').select(field).where('id', '=', personId).executeTakeFirst()) as any)?.[field] ?? null;
         if (!sameText(current, read.value)) {
           const untouched = sameText(chosen[field], read.value) || (field === 'corps_grade' && read.value
-            && sameText(chosen[field], resolveGrade(read.value, { grade: read.value, typeEmploi: r.employment?.contractType, libTypeEmploi: r.employment?.internalTypology })));
+            && sameText(chosen[field], resolveGrade(read.value, { grade: read.value, typeEmploi: r.employment?.contractType })));
           if (untouched) continue;
           throw new ApiError(409, 'A value of this record was changed meanwhile: reload the record before correcting it');
         }

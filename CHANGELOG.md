@@ -12,6 +12,19 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Retiré
+- **Ancien libellé RH `LIB_TYPE_EMPLOI`** (colonne `person.employment_type_label`), reste de Grist qu'aucune source
+  n'alimentait plus : la case « Sans obligation de recherche » le remplace. Il n'est plus lu nulle part : ni comme
+  trace d'éméritat (les 92 fiches « EMERITE » de Nantes ont toutes un corps d'émérite), ni par la reprise
+  `backfill_no_research_duty`, qui n'enregistre plus que la valeur d'après le corps. Les valeurs déjà reprises
+  (source `legacy`) restent, au rang le plus bas, et s'annulent toujours avec leur lot d'import. Un instantané du
+  journal des fusions qui porte encore le champ l'ignore à la restauration ; le chargement d'un document Grist ne
+  l'importe plus.
+
+### Migration
+- `20261211090000_drop_person_employment_type_label` supprime la colonne. **Faire une sauvegarde de la base avant** :
+  les libellés ne sont gardés nulle part ailleurs (le retour arrière recrée la colonne vide).
+
 ## [3.2.0] — 2026-12-10
 
 ### Ajouté

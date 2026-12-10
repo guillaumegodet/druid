@@ -33,7 +33,7 @@ interface LdapObserveSummary {
  */
 export const observeLdapFields = async (db: Db, cache: Record<string, any>, chunk = 200): Promise<LdapObserveSummary> => {
   const persons = await db.selectFrom('person as p').leftJoin('establishment as e', 'e.id', 'p.employer_id')
-    .select(['p.id', 'p.uid', 'p.corps_grade', 'p.employment_type', 'p.employment_type_label', 'p.extra', 'e.name as employer_name', 'e.uai as employer_uai'])
+    .select(['p.id', 'p.uid', 'p.corps_grade', 'p.employment_type', 'p.extra', 'e.name as employer_name', 'e.uai as employer_uai'])
     .where('p.uid', 'is not', null).orderBy('p.id').execute();
   const withEntry = persons.filter((p) => p.uid && !p.uid.startsWith('ext_') && cache[p.uid] && typeof cache[p.uid] === 'object');
   const summary: LdapObserveSummary = { persons: withEntry.length, changed: 0, removed: 0, invalid: 0 };
@@ -76,7 +76,7 @@ export const observeLdapFields = async (db: Db, cache: Record<string, any>, chun
           }
         } else {
           await observeOne('corps_grade', ldapGradeTarget(entry, {
-            Corps_grade: p.corps_grade ?? '', TYPE_EMPLOI: p.employment_type ?? '', LIB_TYPE_EMPLOI: p.employment_type_label ?? '',
+            Corps_grade: p.corps_grade ?? '', TYPE_EMPLOI: p.employment_type ?? '',
           }));
           await observeOne('employment_type', entry.categorie ?? '');
           // Employment end (« [datefin=…] » of supannEmpProfil): only when the LDAP gives one. No end in the LDAP is not

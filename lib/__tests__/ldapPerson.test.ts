@@ -11,7 +11,7 @@ const blank = (): Researcher => ({
   email: '',
   birthDate: '',
   status: ResearcherStatus.EXTERNE,
-  employment: { employer: '', contractType: '', grade: '', internalTypology: '', startDate: '', endDate: '' },
+  employment: { employer: '', contractType: '', grade: '', startDate: '', endDate: '' },
   affiliations: [{ structureName: '', team: '', startDate: '', isPrimary: true }],
   groups: [],
   identifiers: {},
