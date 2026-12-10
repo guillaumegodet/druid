@@ -1,4 +1,15 @@
-export const GRADE_TYPOLOGY = [
+/**
+ * Typology of the grades (corps_grade): the HCÉRES nomenclature that the CRISalid directory (cdb,
+ * `conf/employee_types.yml`) uses to read the `position` column of people.csv, in its order and with its codes, plus
+ * the codes Druid needs and the nomenclature lacks (`hceres: false`). A grade out of the nomenclature reaches SoVisu+
+ * without a position until cdb gains it.
+ */
+type GradeItem = { code: string; libelle: string; hceres?: false };
+
+export const GRADE_TYPOLOGY: ReadonlyArray<{
+  categorie: string;
+  sous_categories: ReadonlyArray<{ nom: string; items: ReadonlyArray<GradeItem> }>;
+}> = [
   {
     categorie: "Enseignants-chercheurs et assimilés",
     sous_categories: [
@@ -33,8 +44,10 @@ export const GRADE_TYPOLOGY = [
           { code: "PHU", libelle: "Praticien hospitalier universitaire" },
           { code: "ECC", libelle: "Enseignant-chercheur contractuel (dont contrats LRU)" },
           { code: "PAST", libelle: "Enseignant-chercheur associé (MC, PR à temps partiel ou plein)" },
-          { code: "Autre_EC", libelle: "Autre statut" },
           { code: "ChPJ", libelle: "Chaire de professeur junior" },
+          { code: "EC_CDD", libelle: "Enseignant-chercheur en CDD, catégorie non précisée" },
+          { code: "EC_CDI", libelle: "Enseignant-chercheur en CDI, catégorie non précisée" },
+          { code: "Autre_EC", libelle: "Autre statut" },
         ],
       },
     ],
@@ -43,23 +56,39 @@ export const GRADE_TYPOLOGY = [
     categorie: "Chercheurs et assimilés",
     sous_categories: [
       {
-        nom: "Chercheurs des EPST (Organismes de recherche)",
+        nom: "Chercheurs des EPST, EPIC et autres organismes",
         items: [
           { code: "DR", libelle: "Directeur de recherche" },
           { code: "CR", libelle: "Chargé de recherche" },
+          { code: "CS-CEA", libelle: "Cadre scientifique CEA" },
+        ],
+      },
+      {
+        nom: "Conservateurs",
+        items: [
+          { code: "CBIB", libelle: "Conservateur des bibliothèques" },
+          { code: "CPAT", libelle: "Conservateur du patrimoine" },
         ],
       },
       {
         nom: "Chercheurs non titulaires, émérites et autres",
         items: [
           { code: "DREM", libelle: "Directeur de recherche émérite" },
-          { code: "CREM", libelle: "Chargé de recherche émérite" },
+          { code: "CREM", libelle: "Chargé de recherche émérite", hceres: false },
+          { code: "CS-CEA-NP", libelle: "Cadre scientifique CEA - non permanent" },
+          { code: "CJC", libelle: "Contrat jeune chercheur (CDD 3 / 5 ans, ATIP-Avenir)" },
+          { code: "ATER", libelle: "Attaché temporaire d'enseignement et de recherche" },
           { code: "Post-doc", libelle: "Chercheur post-doctoral" },
-          { code: "Doctorant", libelle: "Doctorant avec mission de recherche" },
-          { code: "Chercheur_inv", libelle: "Chercheur invité" },
-          { code: "ChC", libelle: "Chercheur contractuel" },
-          { code: "Chercheur_Asso", libelle: "Chercheur associé" },
-          { code: "Benevole", libelle: "Chercheur bénévole" },
+          { code: "Doctorant", libelle: "Doctorant avec mission de recherche", hceres: false },
+          { code: "Docteur", libelle: "Docteur en médecine, pharmacie, etc." },
+          { code: "Invité", libelle: "Visiteur : professeur ou chercheur invité (au moins 3 mois dans l'unité)" },
+          { code: "Chercheur_inv", libelle: "Chercheur invité", hceres: false },
+          { code: "PATP", libelle: "Personnel associé à temps partiel (convention d'accueil)" },
+          { code: "Ch_CDD", libelle: "Chercheur en CDD, catégorie non précisée" },
+          { code: "Ch_CDI", libelle: "Chercheur en CDI, catégorie non précisée" },
+          { code: "ChC", libelle: "Chercheur contractuel", hceres: false },
+          { code: "Chercheur_Asso", libelle: "Chercheur associé", hceres: false },
+          { code: "Benevole", libelle: "Chercheur bénévole", hceres: false },
           { code: "Autre_Ch", libelle: "Autre statut" },
         ],
       },
@@ -76,14 +105,25 @@ export const GRADE_TYPOLOGY = [
         ],
       },
       {
-        nom: "Personnels d'appui à la recherche",
+        nom: "Personnels techniques et administratifs d'appui à la recherche",
         items: [
           { code: "IR", libelle: "Ingénieur de recherche ou assimilé" },
           { code: "IE", libelle: "Ingénieur d'études ou assimilé" },
           { code: "AI", libelle: "Assistant ingénieur ou assimilé" },
           { code: "TECH", libelle: "Technicien de recherche ou assimilé" },
           { code: "AJT", libelle: "Adjoints et agents techniques, administratifs" },
+          { code: "ADMAENES", libelle: "Administrateur de l'éducation nationale et de l'enseignement supérieur (CASU)" },
+          { code: "ADAENES", libelle: "Attaché d'administration de l'éducation nationale et de l'enseignement supérieur" },
+          { code: "SAENES", libelle: "Secrétaire administratif de l'éducation nationale et de l'enseignement supérieur" },
           { code: "ADJAENES", libelle: "Adjoint administratif des administrations de l'État" },
+        ],
+      },
+      {
+        nom: "Personnels d'appui à la recherche CEA",
+        items: [
+          { code: "NCS-CEA", libelle: "Non cadre scientifique CEA" },
+          { code: "CA-CEA", libelle: "Cadre administratif CEA" },
+          { code: "NCA-CEA", libelle: "Non cadre administratif CEA" },
         ],
       },
       {
@@ -111,9 +151,37 @@ export const GRADE_TYPOLOGY = [
           { code: "CP", libelle: "Chef de projet" },
         ],
       },
+      {
+        nom: "Personnels d'appui à la recherche non titulaires",
+        items: [
+          { code: "PAR_CDD", libelle: "Personnel d'appui à la recherche en CDD, catégorie non précisée" },
+          { code: "PAR_CDI", libelle: "Personnel d'appui à la recherche en CDI, catégorie non précisée" },
+          { code: "Autre_PAR", libelle: "Autre statut" },
+        ],
+      },
+      {
+        nom: "Personnels d'appui à la recherche CEA - non permanents",
+        items: [
+          { code: "NCS-CEA_NP", libelle: "Non cadre scientifique CEA - non permanent" },
+          { code: "CA-CEA-NP", libelle: "Cadre administratif CEA - non permanent" },
+          { code: "NCA-CEA-NP", libelle: "Non cadre administratif CEA - non permanent" },
+        ],
+      },
+      {
+        nom: "Stagiaires",
+        items: [
+          { code: "Stag", libelle: "Stagiaire BTS, M1 ou M2 présent au moins 3 mois dans l'unité" },
+        ],
+      },
     ],
   },
-] as const;
+];
+
+/** Rows of `ref_corps_grade`: one per code, category = « category › sub-category », extra.hceres = in the nomenclature. */
+export const gradeReferenceRows = (): Array<{ code: string; label: string; category: string; extra: { hceres: boolean } }> =>
+  GRADE_TYPOLOGY.flatMap((cat) => cat.sous_categories.flatMap((scat) => scat.items.map((item) => ({
+    code: item.code, label: item.libelle, category: `${cat.categorie} › ${scat.nom}`, extra: { hceres: item.hceres !== false },
+  }))));
 
 
 export const findGradeByCode = (code: string) => {
@@ -189,7 +257,7 @@ const NCORPS_TO_GRADE: Record<string, string | null> = {
   'DR':    'DR',
   'H04':   'IR',
   'H05':   'IR',
-  'ATER':  'ECC',
+  'ATER':  'ATER',
 
   // Not mappable in the typology
   'VN':    null,
