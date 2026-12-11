@@ -12,6 +12,19 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Retiré
+- **Ancienne validation de présence** (décision 0017) : route `POST /api/v1/people/validations`, champ `validation`
+  des fiches de l'API (dont `validation.validated`, remplacé depuis 3.6.0 par `affiliations[].confirmation`), bloc
+  « validation » de l'assistant de fusion et badge « validée » des lignes comparées. L'éligibilité aux appels à projets
+  écarte les personnes dont l'emploi est terminé, et non plus celles validées « Parti ». Les jeux de données (démo,
+  tests) traduisent une fiche validée en appartenances confirmées.
+- Script `scripts/migrations/017-departure-without-date.cjs`, passé en prod avec la 3.6.0.
+
+### Migration
+- Nouvelle table `person_presence_validation_2026` (`20261212110000_person_presence_validation_archive.sql`) :
+  copie des colonnes `person.presence_*`, que plus rien ne lit. Ajout seul ; les colonnes seront supprimées une
+  version plus tard.
+
 ## [3.7.0] — 2026-12-11
 
 ### Ajouté
