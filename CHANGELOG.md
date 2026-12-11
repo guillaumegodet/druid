@@ -27,7 +27,8 @@ données à exécuter au déploiement).
 - **Synthèse de « Mon suivi »** (`GET /api/follow-up/summary`) : pour chaque laboratoire suivi, le nombre d'actions
   par famille (tâches, identifiants proposés et cas à examiner de l'alignement, arrivées LDAP sans fiche), la
   confirmation des appartenances et les cas réglés sur 30 jours, selon les rôles tenus. Le décompte d'alignement et
-  les arrivées LDAP sont mis en cache. Rien ne change encore à l'écran.
+  les arrivées LDAP sont mis en cache, recalculés en arrière-plan et préparés au démarrage du serveur. Rien ne change
+  encore à l'écran.
 
 ### Migration
 - Nouvelle table `lab_follower` (`20261212100000_lab_follower.sql`), vide au départ : aucune reprise de données.

@@ -150,10 +150,12 @@ Les règles de détection lisent aussi les caches des alignements et le cache LD
     non confirmées, celles qui ont commencé depuis moins d'un an. C'est une jauge, pas une liste de tâches.
 22. **Réglés sur 30 jours** : tâches faites à la main, tâches fermées par les règles, candidats d'alignement tranchés,
     appartenances confirmées.
-23. Le décompte d'alignement (1,5 à 4 s) est gardé tant qu'aucun cache d'alignement ne change ; une écriture dans
-    l'annuaire le fait recalculer, au plus une fois toutes les cinq minutes. Les arrivées LDAP sont gardées six
-    heures. Un seul calcul tourne à la fois ; si l'alignement ou le LDAP échouent, la synthèse répond sans eux
-    (`alignmentAt` ou `arrivalsAt` à `null`).
+23. Le décompte d'alignement (environ 8 s sur l'annuaire de Nantes) est gardé tant qu'aucun cache d'alignement ne
+    change ; une écriture dans l'annuaire le fait recalculer, au plus une fois toutes les cinq minutes. Les arrivées
+    LDAP sont gardées six heures. Un décompte périmé est servi pendant que le nouveau se calcule en arrière-plan :
+    seul le tout premier appel attend, et le serveur les calcule une minute après son démarrage. Un seul calcul
+    tourne à la fois ; si l'alignement ou le LDAP échouent, la synthèse répond sans eux (`alignmentAt` ou
+    `arrivalsAt` à `null`).
 
 ## Tâches planifiées liées
 

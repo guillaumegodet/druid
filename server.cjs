@@ -4060,6 +4060,13 @@ if (require.main === module) {
     console.log(`Druid ${BUILD_INFO.version} (${BUILD_INFO.sha || 'unknown commit'}, built ${BUILD_INFO.builtAt}) `
       + `running on http://0.0.0.0:${PORT} — environment: ${DRUID_ENV}`);
   });
+  // « Mon suivi »: the alignment count and the LDAP arrivals ready before the first page (one minute after the start,
+  // once the server serves; about 10 s of work in the background).
+  if (serverStorage?.followUpSummary && CAPABILITIES.HAS_FOLLOW_UP) {
+    setTimeout(() => {
+      serverStorage.followUpSummary.warm().catch((err) => console.error('[follow-up] warm-up failed:', err.message));
+    }, 60 * 1000).unref();
+  }
 
   // Log files reopened after a rotation by the host (logrotate postrotate: docker kill -s HUP <container>).
   process.on('SIGHUP', () => activity.reopen());

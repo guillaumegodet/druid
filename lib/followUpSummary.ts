@@ -2,10 +2,12 @@
 // family (the cards), the confirmation of its memberships (a gauge), and what was settled over the last 30 days.
 //
 // - Tasks, confirmations and alignment decisions: SQL, at each call.
-// - Alignment cases: the unified diff of both modes (1.5 to 3.7 s on the Nantes directory) is counted for every lab at
-//   once and kept until an alignment cache or the directory changes — at most once every few minutes while people
-//   write, so that a page load never waits on every write.
+// - Alignment cases: the unified diff of both modes (about 8 s with the records on the Nantes directory) is counted for
+//   every lab at once and kept until an alignment cache or the directory changes — at most once every few minutes
+//   while people write.
 // - LDAP arrivals: live directory searches, kept a few hours.
+// Both are served stale while a new count runs in the background: only the very first call waits (`warm` at the
+// server start avoids even that).
 import { sql, type Kysely } from 'kysely';
 import type { DB } from './db/schema.gen';
 import { Presence, StructureLevel, type Researcher } from '../types';
@@ -173,24 +175,29 @@ export function createFollowUpSummary({ db, repository, align, alignStamp, ldapA
     const row = await db.selectFrom('audit_log').select(sql<string>`id::text`.as('key')).orderBy('id', 'desc').limit(1).executeTakeFirst();
     return row?.key ?? '0';
   };
-  const countAlignmentNow = singleFlight(async () => {
-    const key = `${alignStamp?.() ?? ''}|${await directoryVersion()}`;
-    const t = now().getTime();
-    const stampChanged = alignCache && alignCache.key.split('|')[0] !== key.split('|')[0];
-    if (alignCache && (alignCache.key === key || (!stampChanged && t - alignCache.at < ALIGN_MIN_AGE_MS))) return alignCache;
+  const alignmentKey = async () => `${alignStamp?.() ?? ''}|${await directoryVersion()}`;
+  const recountAlignment = singleFlight(async () => {
+    const key = await alignmentKey();
     const ctx = { scope: allScope, audit: () => {} };
     const modes: AlignMode[] = ['search', 'verify'];
     const diffs = await Promise.all(modes.map((mode) => align!.unifiedDiff(UNIFIED_ALIGN_SOURCES, mode, ctx)));
     const people = (await repository.people(allScope)).items;
-    alignCache = { key, at: t, perLab: countAlignment(diffs.map((d) => d.rows), people, todayIso(now())) };
+    alignCache = { key, at: now().getTime(), perLab: countAlignment(diffs.map((d) => d.rows), people, todayIso(now())) };
     return alignCache;
   });
+  const countAlignmentNow = async () => {
+    if (!alignCache) return recountAlignment();
+    const key = await alignmentKey();
+    const stampChanged = alignCache.key.split('|')[0] !== key.split('|')[0];
+    const stale = alignCache.key !== key && (stampChanged || now().getTime() - alignCache.at >= ALIGN_MIN_AGE_MS);
+    if (stale) recountAlignment().catch((err) => console.error('[follow-up] alignment count failed:', err instanceof Error ? err.message : err));
+    return alignCache;
+  };
 
   // ── LDAP arrivals, kept a few hours ──
   let arrivalsCache: { at: number; since: string; perLab: Counter } | null = null;
-  const countArrivalsNow = singleFlight(async () => {
+  const recountArrivals = singleFlight(async () => {
     const t = now().getTime();
-    if (arrivalsCache && t - arrivalsCache.at < ARRIVALS_TTL_MS) return arrivalsCache;
     const since = monthsAgo(now(), RECENT_MONTHS);
     const [accounts, people, structures] = await Promise.all([ldapArrivals!(since), repository.people(allScope), repository.structures()]);
     const knownUids = new Set(people.items.map((r) => String(r.uid || '').trim().toLowerCase()).filter(Boolean));
@@ -202,6 +209,13 @@ export function createFollowUpSummary({ db, repository, align, alignStamp, ldapA
     arrivalsCache = { at: t, since, perLab: countArrivals(accounts, knownUids, labByCode) };
     return arrivalsCache;
   });
+  const countArrivalsNow = async () => {
+    if (!arrivalsCache) return recountArrivals();
+    if (now().getTime() - arrivalsCache.at >= ARRIVALS_TTL_MS) {
+      recountArrivals().catch((err) => console.error('[follow-up] LDAP arrivals failed:', err instanceof Error ? err.message : err));
+    }
+    return arrivalsCache;
+  };
 
   /** Tasks per lab and family: open ones, and those settled over the last days (by hand / by the rules). */
   const countTasks = async (since: Date) => {
@@ -299,5 +313,13 @@ export function createFollowUpSummary({ db, repository, align, alignStamp, ldapA
     };
   };
 
-  return { summary };
+  /** Counts the alignment and the LDAP arrivals ahead of the first page (server start). */
+  const warm = async (): Promise<void> => {
+    await Promise.all([
+      align ? countAlignmentNow().catch(() => null) : null,
+      ldapArrivals ? countArrivalsNow().catch(() => null) : null,
+    ]);
+  };
+
+  return { summary, warm };
 }

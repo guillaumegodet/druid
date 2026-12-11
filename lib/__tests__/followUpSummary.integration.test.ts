@@ -44,6 +44,7 @@ describe.skipIf(!url)('summary of the follow-up (PostgreSQL)', () => {
       const unifiedDiff = vi.fn(async (_s: unknown, mode: string) => ({ rows: mode === 'search' ? [{ id: 'G-1', labo: 'TSUMLAB', sources: { orcid: { status: 'strong' } } }] : [] }));
       const ldapArrivals = vi.fn(async () => [{ uid: 'test-sum-new', categorie: 'TITULAIRE', affectationPrincipale: 'TEST-SUM', affectationCodes: [] }]);
       const people = [{ gristRowId: 1, uid: 'test-sum-ana', presence: Presence.PRESENT, affiliations: [{ structureName: 'TSUMLAB', startDate: '2010' }] }];
+      let stamp = 'stamp-1';
       const store = createFollowUpSummary({
         db: trx as never,
         repository: {
@@ -51,7 +52,7 @@ describe.skipIf(!url)('summary of the follow-up (PostgreSQL)', () => {
           structures: async () => ({ items: [{ acronym: 'TSUMLAB', level: StructureLevel.ENTITE, localId: 'TEST-SUM' }] as never, updatedAt: '' }),
         },
         align: { unifiedDiff: unifiedDiff as never },
-        alignStamp: () => 'stamp-1',
+        alignStamp: () => stamp,
         ldapArrivals,
       });
 
@@ -76,6 +77,12 @@ describe.skipIf(!url)('summary of the follow-up (PostgreSQL)', () => {
       // Alignment and LDAP read once: the caches and the directory did not change.
       expect(unifiedDiff).toHaveBeenCalledTimes(2);
       expect(ldapArrivals).toHaveBeenCalledTimes(1);
+
+      // A new alignment cache: the previous count is served while a new one runs in the background.
+      stamp = 'stamp-2';
+      const stale = await store.summary([{ lab: 'TSUMLAB', structureId: Number(lab.id), name: null, roles: ['identifiers'] }]);
+      expect(stale.alignmentAt).toBe(both.alignmentAt);
+      await vi.waitFor(() => expect(unifiedDiff).toHaveBeenCalledTimes(4));
     });
   });
 });
