@@ -7,7 +7,8 @@
 // macro (bundled in server-api.cjs).
 import { Presence, type MembershipType, type Researcher } from '../types';
 import { normalizeAcronym } from './normalize';
-import { fuzzyDateLowerBound, fuzzyDatePrecision, fuzzyDateUpperBound, fuzzyDateYear, todayIso } from './dates';
+import { fuzzyDateLowerBound, fuzzyDateUpperBound, fuzzyDateYear, todayIso } from './dates';
+import { isArrivalDateSufficient } from '../scripts/lib/follow_up.mjs';
 import { hasEmeritusTrace } from './emeritus';
 
 type Membership = NonNullable<Researcher['affiliations']>[number];
@@ -25,15 +26,8 @@ const QUALITY_THRESHOLDS: Record<QualityIndicator, number | null> = {
   membership_type: 0.95, arrival_date: 0.95, team: 0.95, employer: 0.95, orcid: null, idhal: null, idref: null,
 };
 
-/** From this year on, an arrival date needs the month at least; before, the year is enough. */
-const ARRIVAL_DATE_FULL_FROM = 2020;
-
-/** Is the arrival date of a membership precise enough (D12)? */
-export const isArrivalDateSufficient = (value: unknown): boolean => {
-  const precision = fuzzyDatePrecision(value);
-  if (!precision) return false;
-  return precision !== 'year' || Number(fuzzyDateYear(value)) < ARRIVAL_DATE_FULL_FROM;
-};
+/** Shared with the task rules of scripts/sync_tasks.cjs (« new arrivals to complete »). */
+export { isArrivalDateSufficient };
 
 /** Groups of the proposals, by field. */
 export type MembershipTypeGroup = 'tenured' | 'phd_student' | 'partner';

@@ -75,6 +75,8 @@ export const TASK_TYPES = {
   annuaire_appartenance_a_qualifier: { base: 'Annuaire', canal: 'interne', email: false, label: msg`Directory — affiliations to qualify (main row, concurrent or successive)` },
   annuaire_depart_sans_date: { base: 'Annuaire', canal: 'interne', email: false, label: msg`Directory — departure announced without a date: enter the membership end or confirm` },
   annuaire_double_rattachement: { base: 'Annuaire', canal: 'interne', email: false, label: msg`Directory — two labs for one person: main membership, is the other one current?` },
+  annuaire_arrivee_a_completer: { base: 'Annuaire', canal: 'interne', email: false, label: msg`Directory — new arrival to complete: membership type, arrival date or team` },
+  annuaire_depart_a_dater: { base: 'Annuaire', canal: 'interne', email: false, label: msg`Directory — departure without a date: enter the end of the membership` },
   autre: { base: 'Autre', canal: 'interne', email: false, label: msg`Other` },
 } as const satisfies Record<string, TaskTypeMeta>;
 

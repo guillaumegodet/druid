@@ -12,7 +12,7 @@ import { TASK_FAMILIES as FAMILIES, familyOfTaskType as familyOf, audienceOfTask
 
 export type FollowUpAudience = 'management' | 'identifiers' | 'central';
 /** Families counted from the open tasks (ids of scripts/lib/follow_up.mjs TASK_FAMILIES). */
-export type TaskFamily = 'departures' | 'undated_departures' | 'still_here' | 'new_doctors' | 'records' | 'contact' | 'doubtful' | 'central';
+export type TaskFamily = 'new_arrivals' | 'departures' | 'undated_departures' | 'still_here' | 'new_doctors' | 'records' | 'contact' | 'doubtful' | 'central';
 /** Families counted from the alignment diff and the LDAP moves. */
 export type AlignFamily = 'proposed' | 'review';
 export type FollowUpFamily = Exclude<TaskFamily, 'central'> | AlignFamily | 'arrivals';

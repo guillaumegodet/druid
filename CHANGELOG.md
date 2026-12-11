@@ -19,6 +19,10 @@ données à exécuter au déploiement).
   recherche ; seuil de 95 % (date d'arrivée au mois depuis 2020). Druid propose le type d'appartenance d'après le type
   d'emploi et la date d'arrivée d'après le début d'emploi ; le correspondant confirme un groupe en une fois, ou répond
   « inconnu » pour que la valeur ne soit plus demandée.
+- **Tâches « nouvel arrivant à compléter » et « départ sans date »** (règles `arrivee_a_completer` et `depart_a_dater`
+  de la détection nocturne, carte « Mon suivi » de la gestion du laboratoire) : appartenance commencée depuis moins
+  d'un an à laquelle il manque le type, la date d'arrivée ou l'équipe ; personne comptée partie ou sur le départ
+  (compte LDAP, retraite) dont la fiche n'a aucune date de fin. Chaque tâche se ferme seule une fois la fiche complétée.
 
 ### Migration
 - Table `membership_unknown` (`20261212120000_membership_unknown.sql`, réponses « inconnu » des indicateurs de

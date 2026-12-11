@@ -64,6 +64,14 @@
  *                    only matters while the record carries an LDAP uid — without one (`ext_` or empty),
  *                    lib/presence.ts isHomeStaff already counts the person outside the institution. Closed as
  *                    `resolue_auto` once the record has no LDAP uid, has an employer, is gone, or was deleted.
+ *   arrivee_a_completer  membership started less than a year ago (start date, or row created since then — the rows of
+ *                    the first load of the directory do not count) that misses its membership type, its arrival date
+ *                    (the month at least since 2020) or its team (in a lab that uses teams), and that the lab did not
+ *                    answer « unknown » (table Appartenances_suivi). One task per membership (key `m<row>`); closed
+ *                    once filled in, or a year after the arrival (the quality indicators of « Mon suivi » take over).
+ *   depart_a_dater   person Druid counts gone or leaving from a source without a date (LDAP account gone or closing,
+ *                    retirement) whose record has no end at all (neither employment nor membership): the membership end
+ *                    to enter. Closed once a date is entered or the person counts present again.
  *   abes_orcid       Annuaire ORCID missing from the IdRef record (lot ABES channel)
  *   abes_idhal       Annuaire IdHAL missing from the IdRef record (lot ABES channel)
  *
@@ -84,11 +92,12 @@ const schema = require('./lib/tasks_schema.cjs');
 // Home institution, shared with lib/homeEmployer.ts (ES module loaded by require(), Node 24).
 const { normEmployer, isExternalEmployer } = require('./lib/home_employer.mjs');
 const { presenceFromFacts, isRetireeWithoutEmeritus } = require('./lib/presence.mjs');
+const { isArrivalDateSufficient } = require('./lib/follow_up.mjs');
 
 const APPLY = common.hasFlag('apply');
 const AUTHOR = 'druid:regles';
 const PROGRESS_PATH = common.getArg('progress', 'tasks_detect_progress.json');
-const DEFAULT_RULES = ['orcid_deux_ids', 'hal_deux_idhal', 'scopus_deux_ids', 'rh_depart', 'annuaire_ids_partages', 'uid_ldap_disponible', 'hebergement_fin', 'parcours_depart', 'parcours_statut_incoherent', 'parcours_identifiant_suspect', 'doctorant_these', 'employeur_a_renseigner', 'appartenance_a_qualifier'];
+const DEFAULT_RULES = ['orcid_deux_ids', 'hal_deux_idhal', 'scopus_deux_ids', 'rh_depart', 'annuaire_ids_partages', 'uid_ldap_disponible', 'hebergement_fin', 'parcours_depart', 'parcours_statut_incoherent', 'parcours_identifiant_suspect', 'doctorant_these', 'employeur_a_renseigner', 'appartenance_a_qualifier', 'arrivee_a_completer', 'depart_a_dater'];
 const RULES_ARG = String(common.getArg('rules', '') || '').split(',').map((s) => s.trim()).filter(Boolean);
 const today = common.today();
 const defaultSince = () => { const d = new Date(); d.setMonth(d.getMonth() - 12); return d.toISOString().slice(0, 10); };
@@ -552,6 +561,74 @@ function departDescription(sig) {
   }
 }
 
+// ── « Mon suivi »: new arrivals to complete, departures without a date (docs/domaines/taches-doublons.md) ──
+/** An arrival is recent for a year: the manager still has the information at hand. */
+const ARRIVAL_RECENT_MONTHS = 12;
+const monthsBefore = (day, months) => { const d = new Date(`${day}T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() - months); return d.toISOString().slice(0, 10); };
+/** Lower bound of a fuzzy date (« 2025 » → 2025-01-01), '' when not a date — lib/dates.ts fuzzyDateLowerBound. */
+const fuzzyLower = (v) => {
+  const m = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(fuzzyOf(v));
+  return m ? `${m[1]}-${m[2] || '01'}-${m[3] || '01'}` : '';
+};
+/** Directory row that is a current membership of a lab: not historical, not parked, not ended, person not gone. */
+const isCurrentRow = (rec, ctx) => {
+  const f = rec.fields;
+  if (String(f.rattachement || '').trim().toUpperCase() === 'HISTORIQUE') return false;
+  if (PARKING.has(String(f.LABO || '').trim().toUpperCase())) return false;
+  const end = fuzzyUpper(f.affiliation_end_date);
+  if (end && end < today) return false;
+  return presenceOf(f, ctx).presence !== 'PARTI';
+};
+const ARRIVAL_GAPS = {
+  membership_type: 'type d’appartenance',
+  arrival_date: 'date d’arrivée (au mois près)',
+  team: 'équipe',
+};
+/**
+ * What a recent arrival misses, or null when the row is not a recent current membership: { gaps, since }. The day the
+ * first rows were loaded (oldest `created_on`) dates nothing: the rows of the first load are not arrivals.
+ */
+function arrivalGaps(rec, ctx) {
+  if (!isCurrentRow(rec, ctx)) return null;
+  const f = rec.fields;
+  const follow = ctx.appartenances[rec.id] || {};
+  const from = monthsBefore(today, ARRIVAL_RECENT_MONTHS);
+  const start = fuzzyLower(f.affiliation_start_date);
+  const created = String(follow.created_on || '');
+  const recentStart = !!start && start >= from && start <= today;
+  const recentRow = !start && !!created && created >= from && created > ctx.firstLoadDay;
+  if (!recentStart && !recentRow) return null;
+  const unknown = new Set(String(follow.unknown || '').split('|').filter(Boolean));
+  const lab = String(f.LABO || '').trim().toUpperCase();
+  const gaps = [];
+  if (!String(f.membership_type || '').trim() && !unknown.has('membership_type')) gaps.push('membership_type');
+  if (!isArrivalDateSufficient(fuzzyOf(f.affiliation_start_date)) && !unknown.has('arrival_date')) gaps.push('arrival_date');
+  if (ctx.labsWithTeams.has(lab) && !String(f.team || '').trim() && !unknown.has('team')) gaps.push('team');
+  return { gaps, since: recentStart ? `arrivée le ${frDate(fuzzyOf(f.affiliation_start_date))}` : `fiche créée le ${frDate(created)}` };
+}
+function arrivalSettled(rec, ctx) {
+  if (!rec) return 'Fiche supprimée de l’Annuaire.';
+  const g = arrivalGaps(rec, ctx);
+  if (!g) return 'Arrivée de plus d’un an, ou appartenance terminée : les indicateurs de qualité de « Mon suivi » prennent le relais.';
+  return g.gaps.length ? '' : 'Appartenance complétée (ou valeurs déclarées inconnues par le laboratoire).';
+}
+/** Presence reasons that come with no date: LDAP account gone or closing, retirement. */
+const UNDATED_REASONS = new Set(['ldap_gone', 'ldap_closing', 'retired']);
+const undatedDeparture = (rec, ctx) => {
+  const f = rec.fields;
+  if (String(f.rattachement || '').trim().toUpperCase() === 'HISTORIQUE' || PARKING.has(String(f.LABO || '').trim().toUpperCase())) return null;
+  if (fuzzyOf(f.employment_end_date) || fuzzyOf(f.affiliation_end_date)) return null;
+  const p = presenceOf(f, ctx);
+  return UNDATED_REASONS.has(p.reason) ? p : null;
+};
+function departureDatedSettled(rec, ctx) {
+  if (!rec) return 'Fiche supprimée de l’Annuaire.';
+  const f = rec.fields;
+  if (fuzzyOf(f.affiliation_end_date) || fuzzyOf(f.employment_end_date)) return 'Date de fin saisie.';
+  if (presenceOf(f, ctx).presence === 'PRESENT') return 'Druid compte de nouveau la personne présente.';
+  return '';
+}
+
 const RULES = {
   orcid_deux_ids: {
     type: 'orcid_deux_ids',
@@ -863,6 +940,52 @@ const RULES = {
       return out;
     },
   },
+  arrivee_a_completer: {
+    type: 'annuaire_arrivee_a_completer',
+    // ldap + etablissements: the presence reads them (empty ⇒ skipped, not every uid « gone »).
+    sources: ['appartenances', 'ldap', 'etablissements'],
+    settled: arrivalSettled,
+    detect(ctx) {
+      const out = [];
+      for (const rec of ctx.annuaire) {
+        const g = arrivalGaps(rec, ctx);
+        if (!g || !g.gaps.length) continue;
+        const f = rec.fields;
+        out.push({
+          key: `m${rec.id}`, rec,
+          description: [
+            `Nouvel arrivant au ${f.LABO} (${g.since}) ; à compléter : ${g.gaps.map((x) => ARRIVAL_GAPS[x]).join(', ')}.`,
+            'À faire : compléter l’appartenance sur la fiche. La tâche se ferme seule une fois tout renseigné.',
+          ].join('\n'),
+          lien: druidRecordUrl(rec.key),
+        });
+      }
+      return out;
+    },
+  },
+  depart_a_dater: {
+    type: 'annuaire_depart_a_dater',
+    sources: ['ldap', 'etablissements'],
+    settled: departureDatedSettled,
+    detect(ctx) {
+      const out = [];
+      for (const rec of ctx.annuaire) {
+        const p = undatedDeparture(rec, ctx);
+        if (!p) continue;
+        const l = ctx.ldap[String(rec.fields.uid_dyna || '').trim()];
+        const hint = p.reason === 'ldap_closing' && l && l.dateFin ? ` (fin annoncée par le LDAP : ${l.dateFin})` : '';
+        out.push({
+          key: rec.key, rec,
+          description: [
+            `Druid compte la personne ${p.presence === 'PARTI' ? 'partie' : 'sur le départ'} (${p.why}${hint}), mais la fiche n’a aucune date de fin, ni d’emploi ni d’appartenance.`,
+            'À faire : saisir la fin d’appartenance (« Déclarer un départ » sur la fiche). La tâche se ferme seule une fois la date saisie.',
+          ].join('\n'),
+          lien: druidRecordUrl(rec.key),
+        });
+      }
+      return out;
+    },
+  },
   abes_orcid: {
     type: 'idref_ajouter_orcid',
     sources: ['idref'],
@@ -893,6 +1016,13 @@ const RULES = {
   },
 };
 
+/** Derived context of the « Mon suivi » rules: the day of the first load, the labs that use teams. */
+function followUpContext(ctx) {
+  const days = Object.values(ctx.appartenances || {}).map((a) => String(a.created_on || '')).filter(Boolean).sort();
+  const labsWithTeams = new Set(ctx.annuaire.filter((r) => String(r.fields.team || '').trim()).map((r) => String(r.fields.LABO || '').trim().toUpperCase()));
+  return { firstLoadDay: days[0] || '', labsWithTeams };
+}
+
 // ── Run ────────────────────────────────────────────────────────────────────
 async function main() {
   const rules = RULES_ARG.length ? RULES_ARG : DEFAULT_RULES;
@@ -916,11 +1046,16 @@ async function main() {
       .then((records) => Object.fromEntries((records || []).map((r) => [r.id, r.fields])))
       .catch((e) => { console.warn(`[tasks] Etablissements unreadable (${e.message})`); return {}; }),
     parcours: loadJson(PARCOURS_INDEX),
+    // Creation day and « unknown » answers of each membership (arrivee_a_completer): empty ⇒ the rule is skipped.
+    appartenances: await common.gristRecords('Appartenances_suivi')
+      .then((records) => Object.fromEntries((records || []).map((r) => [r.id, r.fields])))
+      .catch(() => ({})),
     // PhD of the people (doctorant_these): PostgreSQL instances only; elsewhere empty ⇒ the rule is skipped.
     theses: await common.gristRecords('Theses')
       .then(thesesByRow)
       .catch(() => ({})),
   };
+  Object.assign(ctx, followUpContext(ctx));
   let existing = [];
   try { existing = (await common.gristRecords(schema.TASKS_TABLE)) || []; }
   catch (e) { if (APPLY) throw e; console.log(`[tasks] table ${schema.TASKS_TABLE} unreadable (${e.message}) — dry-run continues with no existing task`); }
@@ -1033,7 +1168,7 @@ async function main() {
   writeProgress({ running: false, total: rules.length, done, ...stats, startedAt: nowIso, finishedAt: new Date().toISOString() });
 }
 
-module.exports = { RULES, DEFAULT_RULES, unqualifiedGroups, employerTaskSettled, presenceOf, thesesByRow, endsByKey, plausible, openNantesAffiliations, nameMatch, sharedIdentifierGroups, ldapUidSwitches };
+module.exports = { RULES, DEFAULT_RULES, followUpContext, unqualifiedGroups, employerTaskSettled, presenceOf, thesesByRow, endsByKey, plausible, openNantesAffiliations, nameMatch, sharedIdentifierGroups, ldapUidSwitches };
 
 if (require.main === module) {
   main().catch((e) => {

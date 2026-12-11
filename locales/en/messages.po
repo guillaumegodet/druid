@@ -18732,3 +18732,35 @@ msgstr "Error during the {lbl} alignment"
 #: lib/unifiedAlignRuns.ts:153
 msgid "Estimate failed: {0}"
 msgstr "Estimate failed: {0}"
+
+#: lib/followUp.ts:31
+msgid "{n, plural, one {new arrival to complete} other {new arrivals to complete}}"
+msgstr "{n, plural, one {new arrival to complete} other {new arrivals to complete}}"
+
+#: lib/followUp.ts:32
+msgid "Joined less than a year ago: membership type, arrival date or team missing"
+msgstr "Joined less than a year ago: membership type, arrival date or team missing"
+
+#: lib/followUp.ts:120
+msgid "Druid counts this person as gone or leaving (university account closed or closing, retirement), but the record has no end date."
+msgstr "Druid counts this person as gone or leaving (university account closed or closing, retirement), but the record has no end date."
+
+#: lib/followUp.ts:121
+msgid "Enter the end of the membership."
+msgstr "Enter the end of the membership."
+
+#: lib/followUp.ts:124
+msgid "This person joined the lab less than a year ago and the membership misses its type, arrival date or team."
+msgstr "This person joined the lab less than a year ago and the membership misses its type, arrival date or team."
+
+#: lib/followUp.ts:125
+msgid "Complete the membership on the record (the task lists what is missing)."
+msgstr "Complete the membership on the record (the task lists what is missing)."
+
+#: lib/tasks.ts:78
+msgid "Directory — new arrival to complete: membership type, arrival date or team"
+msgstr "Directory — new arrival to complete: membership type, arrival date or team"
+
+#: lib/tasks.ts:79
+msgid "Directory — departure without a date: enter the end of the membership"
+msgstr "Directory — departure without a date: enter the end of the membership"

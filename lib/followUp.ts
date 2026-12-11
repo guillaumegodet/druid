@@ -26,6 +26,11 @@ export const FOLLOW_UP_CARDS: Record<FollowUpFamily, FollowUpCard> = {
     title: (n) => plural(n, { one: 'arrival to add', other: 'arrivals to add' }),
     hint: msg`University accounts created in your lab with no Druid record yet`,
   },
+  new_arrivals: {
+    audience: 'management',
+    title: (n) => plural(n, { one: 'new arrival to complete', other: 'new arrivals to complete' }),
+    hint: msg`Joined less than a year ago: membership type, arrival date or team missing`,
+  },
   departures: {
     audience: 'management',
     title: (n) => plural(n, { one: 'departure to confirm', other: 'departures to confirm' }),
@@ -110,6 +115,14 @@ export const TASK_GUIDANCE: Partial<Record<TaskType, { why: MessageDescriptor; t
   annuaire_depart_sans_date: {
     why: msg`A list said this person was leaving, but gave no date.`,
     todo: msg`Enter the end of the membership, or confirm the membership if the person stays.`,
+  },
+  annuaire_depart_a_dater: {
+    why: msg`Druid counts this person as gone or leaving (university account closed or closing, retirement), but the record has no end date.`,
+    todo: msg`Enter the end of the membership.`,
+  },
+  annuaire_arrivee_a_completer: {
+    why: msg`This person joined the lab less than a year ago and the membership misses its type, arrival date or team.`,
+    todo: msg`Complete the membership on the record (the task lists what is missing).`,
   },
   parcours_statut_incoherent: {
     why: msg`The record is closed, yet this person recently published with the lab.`,
