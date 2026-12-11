@@ -27,6 +27,7 @@ export interface PgPerson {
 export interface PgMembership {
   id: string | number; person_id: string; lab_label: string | null; type: string | null; role: string | null;
   start_date: string | null; end_date: string | null; team_labels: string[];
+  confirmed_on?: string | null; confirmed_source?: string | null; confirmed_by?: string | null;
 }
 export interface PgIdentifier { person_id: string; scheme: string; value: string; is_primary: boolean; source: string | null }
 export interface PgLink { person_id: string; kind: string; url: string }
@@ -98,6 +99,11 @@ export const pgDirectoryRow = (p: PgPerson, m: PgMembership, x: PersonExtras): D
     membershipStart: m.start_date ?? fromGristFuzzyDate(raw('affiliation_start_date')),
     membershipEnd: m.end_date ?? fromGristFuzzyDate(raw('affiliation_end_date')),
     membershipType: (MEMBERSHIP_TYPES as string[]).includes(String(m.type || '')) ? (m.type as MembershipType) : undefined,
+    ...(m.confirmed_on ? { membershipConfirmation: {
+      date: String(m.confirmed_on).slice(0, 10),  // `date` columns are read as text (lib/db/core.ts)
+      ...(m.confirmed_source ? { source: m.confirmed_source } : {}),
+      ...(m.confirmed_by ? { by: m.confirmed_by } : {}),
+    } } : {}),
     role: role as RattachementRole | '',
     groups: String(e.groupes || '').split('|').map((g) => g.trim()).filter(Boolean),
     identifiers: {

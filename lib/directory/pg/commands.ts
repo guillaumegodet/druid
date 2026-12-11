@@ -9,7 +9,7 @@
 // written. Duplicates and merges (lot 6 c) work on the record fields of the API (lib/directory/pg/recordFields.ts): the
 // merge assistant reads and patches them, the merge log keeps them as snapshots.
 import { sql, Transaction } from 'kysely';
-import type { Affiliation, Researcher } from '../../../types';
+import type { Affiliation, MembershipConfirmation, Researcher } from '../../../types';
 import type { DB } from '../../db/schema.gen';
 import type { Db } from '../../db/client';
 import { ApiError } from '../errors';
@@ -110,6 +110,14 @@ const BASE_MERGED_SCHEMES = new Set(['orcid', 'idref', 'idhal', 'idhal_i', 'scop
 const EXTRA_OF_SCHEME: Record<string, string[]> = { scopus: ['ID_SCOPUS'] };
 
 /** Validation columns of a person (same rules as validationToGristFields: not validated → everything cleared). */
+/** Membership columns of a confirmation (null = not confirmed); its author defaults to the writing account. */
+const confirmationColumns = (c: MembershipConfirmation | null | undefined, actor?: string) => {
+  if (!c) return { confirmed_on: null, confirmed_source: null, confirmed_by: null };
+  const date = isoDate(c.date);
+  if (!date) throw new ApiError(400, 'Invalid date');
+  return { confirmed_on: date, confirmed_source: orNull(c.source), confirmed_by: orNull(c.by) ?? orNull(actor) };
+};
+
 const validationColumns = (v: ValidationInfo | undefined) => (!v || !v.validated
   ? { presence_validated: false, presence_status: null, presence_validated_on: null, presence_validation_source: null,
     presence_validation_scope: [] as string[], presence_validated_by: null }
@@ -632,8 +640,25 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
       for (const e of valid) {
         await trx.updateTable('person').set({ ...validationColumns(e.validation), extra: sql`extra - 'validated_status' - 'validation_date'` as any } as any)
           .where('id', '=', personOf.get(e.recordId)!).execute();
+        // While the presence validation remains, a validation also confirms the membership of the list's row, so that
+        // the confirmations (membership.confirmed_on) stay as complete as the validations they replace.
+        const v = e.validation;
+        await trx.updateTable('membership').set(confirmationColumns(v?.validated
+          ? { date: v.validationDate || todayIso(), source: v.validationSource, by: v.validatedBy } : null, ctx.actor))
+          .where('id', '=', String(e.recordId)).execute();
       }
       ctx.audit({ table: 'Annuaire', kind: 'update', rows: valid.map((e) => e.recordId), count: valid.length });
+      return valid.length;
+    }),
+
+    confirmMemberships: (entries, ctx) => writing(ctx, async (trx) => {
+      const valid = entries.filter((e) => isRowId(e.recordId));
+      if (valid.length === 0) return 0;
+      await membershipsInScope(trx, ctx.scope, valid.map((e) => e.recordId));
+      for (const e of valid) {
+        await trx.updateTable('membership').set(confirmationColumns(e.confirmation, ctx.actor)).where('id', '=', String(e.recordId)).execute();
+      }
+      ctx.audit({ table: 'Annuaire', kind: 'update', rows: valid.map((e) => e.recordId), fields: ['confirmed_on', 'confirmed_source', 'confirmed_by'], count: valid.length });
       return valid.length;
     }),
 

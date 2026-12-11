@@ -117,6 +117,12 @@ const GroupsBody = z.object({ entries: z.array(z.object({ recordId: RecordId, gr
 const OpenalexBody = z.object({ openalexId: z.string() });
 const NoResearchDutyBody = z.object({ recordIds: z.array(RecordId).min(1).max(5000), value: z.boolean() });
 const ValidationsBody = z.object({ entries: z.array(z.object({ recordId: RecordId, validation: z.looseObject({}) })) });
+const ConfirmationsBody = z.object({
+  entries: z.array(z.object({
+    recordId: RecordId,
+    confirmation: z.object({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), source: z.string().optional(), by: z.string().optional() }).nullable(),
+  })),
+});
 const AbesBody = z.object({
   entries: z.array(z.object({ recordId: RecordId, hash: z.string().min(1) })),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -128,6 +134,7 @@ export const REQUEST_BODIES = {
   AlignRedirectionBody,
   AlignRejectBody,
   AxisReviewBody,
+  ConfirmationsBody,
   DeletionBody,
   GroupsBody,
   InstitutionBody,
@@ -334,6 +341,12 @@ export const createDirectoryApi = (): Hono<Env> => {
     const body = await bodyOf(c, ValidationsBody);
     if (!body) return c.json({ error: 'Invalid record' }, 400, NO_STORE);
     return c.json({ updated: await c.env.commands!.applyValidations(body.entries as any, ctxOf(c)) }, 200, NO_STORE);
+  });
+  // Confirms (or unconfirms, `confirmation: null`) memberships from a reliable list → { updated } memberships.
+  writes.post('/people/confirmations', async (c) => {
+    const body = await bodyOf(c, ConfirmationsBody);
+    if (!body) return c.json({ error: 'Invalid record' }, 400, NO_STORE);
+    return c.json({ updated: await c.env.commands!.confirmMemberships(body.entries, ctxOf(c)) }, 200, NO_STORE);
   });
   // Updates a record (the full Researcher object; fields merged by source become manual corrections).
   writes.put('/people/:recordId', async (c) => {

@@ -32,6 +32,8 @@ export const AffiliationSchema = z.object({
   membershipType: z.enum(MEMBERSHIP_TYPES as [MembershipType, ...MembershipType[]]).optional(),
   role: z.enum(['PRINCIPAL', 'SECONDAIRE', 'HISTORIQUE']).optional(),
   gristRowId: z.number().optional(),
+  // Declared for the same reason as membershipType: an undeclared key would vanish on read.
+  confirmation: z.object({ date: z.string(), source: z.string().optional(), by: z.string().optional() }).optional(),
 });
 
 export const EmploymentSchema = z.object({
