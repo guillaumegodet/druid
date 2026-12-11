@@ -76,7 +76,7 @@ seule).
      dont les publications ne citent jamais l'établissement (`parcours_*`, d'après le job du parcours des chercheurs) ;
    - **thèse** : doctorant dont la thèse est soutenue (`doctorant_these`) ;
    - **qualification** : personne à plusieurs lignes non qualifiées (`appartenance_a_qualifier`) ;
-   - **« Mon suivi »** : nouvel arrivant à compléter (`arrivee_a_completer`, une tâche par appartenance commencée
+   - **« Mon suivi »** : nouvel arrivant dont l'appartenance est incomplète (`arrivee_a_completer`, une tâche par appartenance commencée
      depuis moins d'un an, ou créée depuis moins d'un an hors chargement initial de l'annuaire, à laquelle il manque
      le type, la date d'arrivée au mois près ou l'équipe, hors réponses « inconnu ») ; départ sans date
      (`depart_a_dater`, personne comptée partie ou sur le départ par le compte LDAP ou la retraite, sans aucune date
