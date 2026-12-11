@@ -12,6 +12,36 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Modifié
+- **Présence déduite des sources seules** ([décision 0017](docs/decisions/0017-presence-deduite-des-sources.md), qui
+  remplace la 0009) : plus aucun statut saisi ne l'emporte. Fin d'appartenance passée ⇒ Parti (de ce labo, même si
+  l'emploi continue) ; retraité sans éméritat ⇒ Parti ; compte LDAP disparu ⇒ Parti, en fermeture ⇒ Départ ; fin
+  d'emploi passée ⇒ Parti, dans les trois mois ⇒ Départ ; fin d'appartenance dans les trois mois ⇒ Départ. La règle est
+  partagée par Druid et `sync_tasks.cjs` (`scripts/lib/presence.mjs`). Mesuré sur la prod : 217 appartenances sur 8 583
+  changent de présence, les effectifs de la bibliométrie passent de 5 356 à 5 219.
+- **Confirmation au lieu de validation** : « Confirmée » / « À reconfirmer » (au-delà de 18 mois), avec la liste, la
+  date et l'auteur, remplace « Validé » et « Périmé » dans la liste, l'en-tête de fiche et chaque appartenance ; le filtre
+  Validation devient Confirmation (les anciennes valeurs d'URL restent lues).
+- **Importer une liste fiable** (remplace « Importer une liste validée ») : sur l'appartenance du labo choisi, présent ⇒
+  confirmation ; parti ⇒ fin d'appartenance (date de la ligne, sinon de la liste) ; départ ⇒ fin d'appartenance à la
+  date de la ligne, obligatoire. Un présent dont la fin d'emploi est passée est signalé, avec une case décochée pour
+  l'effacer.
+- **Fiche** : « Confirmer l'appartenance » et « Déclarer un départ » (date exigée) remplacent « Valider la fiche ».
+- **Imports de site et de tableur** : ils confirment les appartenances au lieu de valider les fiches.
+- **Départs en lot** (tâches de parcours) : ils écrivent la fin d'appartenance, plus la fin d'emploi.
+- **Doublons et fusions** : la ligne principale proposée est l'appartenance confirmée la plus récente. **Export ABES** :
+  « fiches dont l'appartenance est confirmée ». **Revue LDAP** : plus de marque « validé ».
+- **API** : `validation.validated` de `GET /api/v1/people` est désormais calculé (au moins une appartenance non terminée
+  confirmée) ; plus rien n'écrit les colonnes `person.presence_*`, retirées dans une version ultérieure.
+  `POST /api/v1/people/confirmations` accepte aussi `endDate` et `clearEmploymentEnd`.
+
+### Migration
+- Après le déploiement : `node scripts/migrations/017-departure-without-date.cjs` (depuis le répertoire des caches des
+  jobs, simulation par défaut), puis avec `--apply`. Il ouvre une tâche « Départ annoncé sans date » pour chaque départ
+  validé sans aucune date, que la nouvelle règle compte de nouveau présent (7 à Nantes). Idempotent.
+- druid-biblio : les effectifs suivent la nouvelle présence au prochain ETL (fiches parties dans
+  `effectifs_partis.csv`).
+
 ## [3.5.0] — 2026-12-11
 
 ### Ajouté

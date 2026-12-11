@@ -5216,7 +5216,7 @@ msgstr "Audition"
 #: components/dashboard/NewsTab.tsx:127
 #: components/dashboard/StaffTab.tsx:152
 #: components/dashboard/fundersAggregates.ts:42
-#: lib/tasks.ts:76
+#: lib/tasks.ts:77
 msgid "Other"
 msgstr "Autre"
 
@@ -11603,7 +11603,7 @@ msgid "Person"
 msgstr "Personne"
 
 #: components/researchers/AbesExportModal.tsx:236
-#: lib/tasks.ts:118
+#: lib/tasks.ts:119
 msgid "Comment"
 msgstr "Commentaire"
 
@@ -15021,7 +15021,7 @@ msgid "Assigned"
 msgstr "Assigné"
 
 #: components/researchers/TasksPage.tsx:254
-#: lib/tasks.ts:109
+#: lib/tasks.ts:110
 msgid "Created"
 msgstr "Créée"
 
@@ -15054,7 +15054,7 @@ msgid "Resume"
 msgstr "Reprendre"
 
 #: components/researchers/TasksPage.tsx:355
-#: lib/tasks.ts:112
+#: lib/tasks.ts:113
 msgid "Put on hold"
 msgstr "Mettre en attente"
 
@@ -15172,7 +15172,7 @@ msgid "Add a comment…"
 msgstr "Ajouter un commentaire…"
 
 #: components/researchers/TasksPage.tsx:542
-#: lib/tasks.ts:88
+#: lib/tasks.ts:89
 msgid "Email to the researcher"
 msgstr "Email au chercheur"
 
@@ -15190,7 +15190,7 @@ msgid "Defended {0}"
 msgstr "Soutenue {0}"
 
 #: components/researchers/ThesisInfo.tsx:57
-#: lib/tasks.ts:95
+#: lib/tasks.ts:96
 msgid "In progress"
 msgstr "En cours"
 
@@ -18273,77 +18273,81 @@ msgstr "Annuaire — doctorant avec une thèse ancienne sur son IdRef : homonyme
 msgid "Directory — affiliations to qualify (main row, concurrent or successive)"
 msgstr "Annuaire — appartenances à qualifier (ligne principale, simultanées ou successives)"
 
-#: lib/tasks.ts:86
+#: lib/tasks.ts:76
+msgid "Directory — departure announced without a date: enter the membership end or confirm"
+msgstr "Annuaire — départ annoncé sans date : saisir la fin d’appartenance ou confirmer"
+
+#: lib/tasks.ts:87
 msgid "Authorities correspondent (IdRef)"
 msgstr "Correspondante autorités (IdRef)"
 
-#: lib/tasks.ts:87
+#: lib/tasks.ts:88
 msgid "ABES batch (export)"
 msgstr "Lot ABES (export)"
 
-#: lib/tasks.ts:89
+#: lib/tasks.ts:90
 msgid "External support (provider)"
 msgstr "Support externe (fournisseur)"
 
-#: lib/tasks.ts:90
+#: lib/tasks.ts:91
 msgid "Internal (Druid)"
 msgstr "Interne (Druid)"
 
-#: lib/tasks.ts:94
+#: lib/tasks.ts:95
 msgid "To do"
 msgstr "À faire"
 
-#: lib/tasks.ts:96
+#: lib/tasks.ts:97
 msgid "Waiting"
 msgstr "En attente"
 
-#: lib/tasks.ts:97
-#: lib/tasks.ts:113
+#: lib/tasks.ts:98
+#: lib/tasks.ts:114
 msgid "Done"
 msgstr "Fait"
 
-#: lib/tasks.ts:98
-#: lib/tasks.ts:114
+#: lib/tasks.ts:99
+#: lib/tasks.ts:115
 msgid "Dropped"
 msgstr "Abandonnée"
 
-#: lib/tasks.ts:99
+#: lib/tasks.ts:100
 msgid "Resolved (verified)"
 msgstr "Résolue (vérifiée)"
 
-#: lib/tasks.ts:103
+#: lib/tasks.ts:104
 msgid "Low"
 msgstr "Basse"
 
-#: lib/tasks.ts:104
+#: lib/tasks.ts:105
 msgid "Normal"
 msgstr "Normale"
 
-#: lib/tasks.ts:105
+#: lib/tasks.ts:106
 msgid "High"
 msgstr "Haute"
 
-#: lib/tasks.ts:110
+#: lib/tasks.ts:111
 msgid "Taken over"
 msgstr "Prise en charge"
 
-#: lib/tasks.ts:111
+#: lib/tasks.ts:112
 msgid "Email prepared"
 msgstr "Email préparé"
 
-#: lib/tasks.ts:115
+#: lib/tasks.ts:116
 msgid "Reopened"
 msgstr "Réouverte"
 
-#: lib/tasks.ts:116
+#: lib/tasks.ts:117
 msgid "Reassigned"
 msgstr "Réassignée"
 
-#: lib/tasks.ts:117
+#: lib/tasks.ts:118
 msgid "Edited"
 msgstr "Modifiée"
 
-#: lib/tasks.ts:119
+#: lib/tasks.ts:120
 msgid "Resolved automatically"
 msgstr "Résolue automatiquement"
 

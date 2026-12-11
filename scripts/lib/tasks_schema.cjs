@@ -93,6 +93,9 @@ const TASK_TYPES = {
   annuaire_doctorant_these_ancienne: { base: 'Annuaire', canal: 'interne', email: false },
   // Person on several directory rows not qualified yet (rule appartenance_a_qualifier, formerly the « Doublons » tab).
   annuaire_appartenance_a_qualifier: { base: 'Annuaire', canal: 'interne', email: false },
+  // Departure validated without any date, present again once the presence comes from the dates only (decision 0017,
+  // scripts/migrations/017-departure-without-date.cjs): the membership end to enter, or the membership to confirm.
+  annuaire_depart_sans_date: { base: 'Annuaire', canal: 'interne', email: false },
   autre: { base: 'Autre', canal: 'interne', email: false },
 };
 
@@ -148,6 +151,7 @@ const TITLES_FR = {
   annuaire_doctorant_docteur: 'Doctorant ayant soutenu sa thèse : mettre à jour le statut',
   annuaire_doctorant_these_ancienne: 'Doctorant avec une thèse ancienne sur son IdRef : homonyme ?',
   annuaire_appartenance_a_qualifier: 'Plusieurs appartenances à qualifier (ligne principale, simultanées ou successives)',
+  annuaire_depart_sans_date: 'Départ annoncé sans date : saisir la fin d’appartenance ou confirmer',
   autre: 'Autre',
 };
 
