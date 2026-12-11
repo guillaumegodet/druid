@@ -5,6 +5,7 @@
 import { AuthorMeta, DashboardPublication } from './types';
 import { YearRange } from './overviewAggregates';
 import { TEAM_UNKNOWN } from './structureAggregates';
+import { inRangePubs, inYear } from './yearRange';
 
 const QUARTILES = ['Q1', 'Q2', 'Q3', 'Q4'];
 
@@ -32,9 +33,6 @@ interface ImpactAggregates {
   fwciHistogram: { label: string; count: number }[];
 }
 
-function inYear(p: DashboardPublication, r: YearRange): boolean {
-  return typeof p.year === 'number' && p.year >= r.start && p.year <= r.end;
-}
 
 export function aggregateImpact(
   pubs: DashboardPublication[],
@@ -127,10 +125,7 @@ function aggregateImpactByGroup(
 ): ImpactGroupRow[] {
   const inRange = pubs.filter(
     (p) =>
-      typeof p.year === 'number' &&
-      p.year >= range.start &&
-      p.year <= range.end &&
-      typeof p.fwci === 'number',
+      inYear(p, range) && typeof p.fwci === 'number',
   );
 
   const acc = new Map<string, { sum: number; n: number; top1: number; top10: number }>();
@@ -207,9 +202,7 @@ export function topPublicationRows(
   kind: TopTableKind,
 ): TopPublicationRow[] {
   const byId = new Map(authors.map((a) => [a.id, a.label]));
-  const inRange = pubs.filter(
-    (p) => typeof p.year === 'number' && p.year >= range.start && p.year <= range.end,
-  );
+  const inRange = inRangePubs(pubs, range);
 
   let subset: DashboardPublication[];
   if (kind === 'top1') subset = inRange.filter((p) => p.isTop1Percent === true);

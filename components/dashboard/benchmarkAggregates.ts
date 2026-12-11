@@ -17,16 +17,12 @@ import { DashboardPublication } from './types';
 import { BenchmarkTopicsReference, BenchmarkLeiden, BenchmarkLeidenIndicator } from './types';
 import { YearRange } from './overviewAggregates';
 import { CONSORTIA } from './consortia';
+import { inRangePubs } from './yearRange';
 
 /** Below this number of publications, the specialization index of a subfield
  * is too noisy (small counts) to be presented as a "signature". */
 export const MIN_SIGNATURE_COUNT = 10;
 
-function inRangePubs(pubs: DashboardPublication[], range: YearRange): DashboardPublication[] {
-  return pubs.filter(
-    (p) => typeof p.year === 'number' && p.year >= range.start && p.year <= range.end,
-  );
-}
 
 interface SubfieldShare {
   key: string;

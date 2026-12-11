@@ -8,6 +8,7 @@
 import { DashboardPublication } from './types';
 import { YearRange } from './overviewAggregates';
 import { StackedByYear, ResearcherItem } from './structureAggregates';
+import { inRangePubs } from './yearRange';
 
 /** Fixed display order of the sources (= color slot, merge priority). */
 const SOURCE_ORDER = ['crisalid', 'bso', 'openalex', 'hal'];
@@ -93,9 +94,7 @@ export function aggregateSources(
   pubs: DashboardPublication[],
   range: YearRange,
 ): SourcesAggregates {
-  const inRange = pubs.filter(
-    (p) => typeof p.year === 'number' && p.year >= range.start && p.year <= range.end,
-  );
+  const inRange = inRangePubs(pubs, range);
   const withSrc = inRange.filter((p) => (p.sources?.length ?? 0) > 0);
 
   const sourceDbCount = new Map<string, number>();

@@ -22,6 +22,7 @@ import type { ReportDefinition } from './definition';
 import type { ResolvedBlock } from './resolveReport';
 import { restrictDataset } from './restrictDataset';
 import { fmtNumber } from '../../../lib/format';
+import { inRangePubs } from '../yearRange';
 
 type AiTask = 'executive' | 'domains';
 
@@ -56,8 +57,6 @@ async function callAi<T>(body: object): Promise<T & { model: string }> {
   return data as T & { model: string };
 }
 
-const inRange = (d: DashboardDataset, r: { start: number; end: number }) =>
-  d.publications.filter((p) => typeof p.year === 'number' && p.year >= r.start && p.year <= r.end);
 
 /** Labels the prompts need: the structure, and the partners named by the block filters. */
 function labels(rb: ResolvedBlock) {
@@ -106,7 +105,7 @@ export async function generateDomainsText(
 ): Promise<AiResult> {
   const ds = rb.dataset!;
   const range = rb.scope!.range;
-  const pubs = inRange(ds, range);
+  const pubs = inRangePubs(ds.publications, range);
   const { structureLabel, partnerLabel } = labels(rb);
   const topicCounts = new Map<string, number>();
   for (const p of pubs) for (const t of new Set(p.topics)) topicCounts.set(t, (topicCounts.get(t) ?? 0) + 1);

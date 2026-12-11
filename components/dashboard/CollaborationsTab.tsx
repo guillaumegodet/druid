@@ -34,6 +34,7 @@ import { numberLocale } from '../../lib/i18n';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
+import { subTabClass } from './subTabClass';
 
 /** Stable color per collaboration category (consistent between donut and evolution). */
 function typologyColors(t: VizTheme): Record<string, string> {
@@ -349,18 +350,11 @@ export const CollaborationsTab: React.FC<{
     { key: 'partners', label: tr`Partner institutions` },
   ];
 
-  const subBtn = (active: boolean) =>
-    `pill px-3 py-1 text-xs transition-colors cursor-pointer ${
-      active
-        ? 'bg-accent text-ink shadow-nav-active'
-        : 'bg-white/50 dark:bg-white/5 text-muted dark:text-[#c3beb0] hover:bg-white dark:hover:bg-white/10'
-    }`;
-
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-1.5">
         {subTabs.map(({ key, label }) => (
-          <button key={key} type="button" className={subBtn(sub === key)} onClick={() => setSub(key)}>
+          <button key={key} type="button" className={subTabClass(sub === key)} onClick={() => setSub(key)}>
             {label}
           </button>
         ))}

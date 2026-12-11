@@ -16,6 +16,7 @@ import { doiUrl } from '../../lib/doi';
 import { sdgLabel } from './sdg';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { saveCsv } from '../../lib/download';
+import { inYear } from './yearRange';
 
 const PAGE_SIZE = 50;
 const JOURNAL_DATALIST_MAX = 400;
@@ -108,7 +109,7 @@ export const PublicationsListTab: React.FC<{
   const rows = useMemo(
     () =>
       dataset.publications
-        .filter((p) => typeof p.year === 'number' && p.year >= range.start && p.year <= range.end)
+        .filter((p) => inYear(p, range))
         .filter((p) => matchesFilters(p, filters, ctx))
         .sort(
           (a, b) => (b.year ?? 0) - (a.year ?? 0) || (a.title ?? '').localeCompare(b.title ?? ''),

@@ -10,6 +10,7 @@ import { SDGS, sdgShortLabel, sdgsOf } from './sdg';
 import { StackedByCategory, StackedByYear, TEAM_UNKNOWN } from './structureAggregates';
 import { DashboardPublication } from './types';
 import { ratioPct } from '../../lib/format';
+import { inRangePubs } from './yearRange';
 
 /** Goals kept as their own series in the yearly evolution; the rest is folded into « Other SDGs ». */
 export const SDG_TOP_SERIES = 6;
@@ -73,7 +74,7 @@ export function aggregateSdgs(
   options: SdgOptions = {},
 ): SdgAggregates {
   const excluded = new Set(options.exclude ?? []);
-  const inRange = pubs.filter((p) => typeof p.year === 'number' && p.year >= range.start && p.year <= range.end);
+  const inRange = inRangePubs(pubs, range);
   const goalsOf = (p: DashboardPublication) => sdgsOf(p).filter((g) => !excluded.has(g));
   const total = inRange.length;
 

@@ -7,12 +7,8 @@ import { msg } from '@lingui/core/macro';
 import { DashboardPublication } from './types';
 import { CountItem, YearRange } from './overviewAggregates';
 import { TEAM_UNKNOWN, StackedByYear, StackedByCategory } from './structureAggregates';
+import { inRangePubs } from './yearRange';
 
-function inRangePubs(pubs: DashboardPublication[], range: YearRange): DashboardPublication[] {
-  return pubs.filter(
-    (p) => typeof p.year === 'number' && p.year >= range.start && p.year <= range.end,
-  );
-}
 
 // ── Journals (full port of the Streamlit _tab_journals) ───────────────────────
 

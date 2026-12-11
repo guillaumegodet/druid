@@ -11,13 +11,12 @@ import { median, type PartnerKpiContext } from './partnerKpis';
 import { aggregateCharte, aggregateJournals } from './phase4Aggregates';
 import type { DashboardDataset, DashboardPublication } from './types';
 import { fmtNumber, ratioPct } from '../../lib/format';
+import { inRangePubs } from './yearRange';
 
 const OPEN = new Set(['diamond', 'gold', 'green', 'hybrid', 'bronze']);
 /** Exported document type of journal articles (data value). */
 const ARTICLE_TYPE = 'Article de revue';
 const two = (x: number | null) => (x == null ? '—' : fmtNumber(x, 2));
-const inRange = (pubs: DashboardPublication[], r: YearRange) =>
-  pubs.filter((p) => typeof p.year === 'number' && p.year >= r.start && p.year <= r.end);
 const fwcis = (pubs: DashboardPublication[]) => pubs.flatMap((p) => (typeof p.fwci === 'number' ? [p.fwci] : []));
 const top10Share = (pubs: DashboardPublication[]) => {
   const known = pubs.filter((p) => typeof p.fwci === 'number');
@@ -30,9 +29,9 @@ const top10Share = (pubs: DashboardPublication[]) => {
  * structure's publications that acknowledge no funder.
  */
 export function fundingKpiItems(dataset: DashboardDataset, range: YearRange, ctx: PartnerKpiContext): KpiItem[] {
-  const pubs = inRange(dataset.publications, range);
+  const pubs = inRangePubs(dataset.publications, range);
   const funded = pubs.filter(hasFunding);
-  const whole = inRange(ctx.source?.publications ?? dataset.publications, range);
+  const whole = inRangePubs(ctx.source?.publications ?? dataset.publications, range);
   // Impact compared on journal articles only: half of the unfunded publications of univ-nantes have a
   // FWCI of 0 (chapters, conference papers, « Autre »), which made the comparison meaningless
   // (median 1.29 vs 0.00; articles: 1.56 vs 0.62 — checked on the real corpus, 2026-09-28).
@@ -71,7 +70,7 @@ export function fundingKpiItems(dataset: DashboardDataset, range: YearRange, ctx
 
 /** Journals: where the structure publishes, quartiles, open access, NU access, APC, charter. */
 export function journalsKpiItems(dataset: DashboardDataset, range: YearRange): KpiItem[] {
-  const pubs = inRange(dataset.publications, range);
+  const pubs = inRangePubs(dataset.publications, range);
   const j = aggregateJournals(dataset.publications, range);
   const withQuartile = pubs.filter((p) => p.sjrQuartile);
   const q1 = ratioPct(withQuartile.filter((p) => p.sjrQuartile === 'Q1').length, withQuartile.length);

@@ -10,6 +10,7 @@ import { unitsOfDataset } from '../collabAggregates';
 import type { PairsResponse } from '../pairsApi';
 import { pairAuthorLabel, pairTrendLabel } from '../pairsKpis';
 import type { DashboardDataset } from '../types';
+import { inYear } from '../yearRange';
 
 interface TableColumn {
   label: MessageDescriptor;
@@ -47,7 +48,7 @@ export const REPORT_TABLES: Record<string, ReportTable> = {
       if (!dataset) return EMPTY_ROWS;
       const units = unitsOfDataset(dataset);
       const pubs = dataset.publications
-        .filter((p) => typeof p.year === 'number' && p.year >= range.start && p.year <= range.end)
+        .filter((p) => inYear(p, range))
         .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || (a.title ?? '').localeCompare(b.title ?? ''));
       const shown = pubs.slice(0, limit);
       const labsOf = (p: (typeof pubs)[number]) => units.of(p).join(', ');
