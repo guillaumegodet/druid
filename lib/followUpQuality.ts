@@ -22,12 +22,12 @@ export type QualityIndicator = typeof QUALITY_INDICATORS[number];
 
 /** Share of filled values expected (D12); null: a coverage shown without a threshold (the identifiers). Adjustable by
  * the central team: one place. */
-export const QUALITY_THRESHOLDS: Record<QualityIndicator, number | null> = {
+const QUALITY_THRESHOLDS: Record<QualityIndicator, number | null> = {
   membership_type: 0.95, arrival_date: 0.95, team: 0.95, employer: 0.95, orcid: null, idhal: null, idref: null,
 };
 
 /** From this year on, an arrival date needs the month at least; before, the year is enough. */
-export const ARRIVAL_DATE_FULL_FROM = 2020;
+const ARRIVAL_DATE_FULL_FROM = 2020;
 
 /** Is the arrival date of a membership precise enough (D12)? */
 export const isArrivalDateSufficient = (value: unknown): boolean => {
@@ -114,7 +114,7 @@ export const membershipIdOf = (r: Researcher, a: Membership): number | null => {
 const nameOf = (r: Researcher) => r.displayName || [r.lastName, r.firstName].filter(Boolean).join(' ');
 
 /** Current memberships of the wanted labs (key: normalized acronym), with their record. */
-export const currentMembersByLab = (people: Researcher[], labs: Iterable<string>, today: string) => {
+const currentMembersByLab = (people: Researcher[], labs: Iterable<string>, today: string) => {
   const wanted = new Set([...labs].map(labKey));
   const out = new Map<string, { r: Researcher; a: Membership }[]>();
   for (const r of people) {
