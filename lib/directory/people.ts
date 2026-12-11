@@ -3,7 +3,7 @@
 // overrides, grouping of qualified multi-row people, public ids. Both stores feed them the same `DirectoryRow`
 // view: the Grist Annuaire rows (gristMapping.ts) and the PostgreSQL people and memberships (lib/directory/pg/).
 // Moved from gristMapping.mapAnnuaireRecords, rules unchanged. Pure.
-import { Researcher, MembershipType, type FieldProvenance } from '../../types';
+import { Researcher, MembershipType, type FieldProvenance, type MembershipConfirmation } from '../../types';
 import { getPoleFromLab } from '../mappings';
 import { ResearcherListSchema } from '../schemas';
 import { ldapGradeFor, resolveGrade, isRetireeWithoutEmeritus, EmeritusSignals } from '../emeritus';
@@ -58,6 +58,8 @@ export interface DirectoryRow {
   membershipStart: string;
   membershipEnd: string;
   membershipType: MembershipType | undefined;
+  /** Confirmation of the membership by a reliable list, absent when none (PostgreSQL only). */
+  membershipConfirmation?: MembershipConfirmation;
   role: RattachementRole | '';
   groups: string[];
   identifiers: { orcid: string; idref: string; halId: string; halIdNum: string; halIdNumSecondary: string; scopusId: string; openalexId: string; openalexIds: string };
@@ -301,6 +303,7 @@ export function mapDirectoryRows(rows: DirectoryRow[], employers: EmployerIndex,
         startDate: row.membershipStart,
         endDate: row.membershipEnd,
         membershipType: row.membershipType,
+        ...(row.membershipConfirmation ? { confirmation: row.membershipConfirmation } : {}),
         isPrimary: true
       }],
       ldapFields: [...(birthDateFromLdap ? ['birthDate'] : [])],

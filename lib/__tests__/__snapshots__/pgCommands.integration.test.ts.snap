@@ -125,6 +125,11 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
     {
       "affiliations": [
         {
+          "confirmation": {
+            "by": "contract",
+            "date": "2026-12-08",
+            "source": "Liste DRPI du 08/12/2026",
+          },
           "endDate": "",
           "gristRowId": 101,
           "isPrimary": true,
@@ -233,6 +238,11 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
     {
       "affiliations": [
         {
+          "confirmation": {
+            "by": "gestionnaire",
+            "date": "2026-12-01",
+            "source": "Site LAB2",
+          },
           "endDate": "",
           "isPrimary": true,
           "membershipType": undefined,
@@ -1109,12 +1119,40 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       1,
       1,
     ],
-    "state": "27074458d5367921",
+    "state": "92ce7bac351495d3",
     "step": "groups, OpenAlex author id, validations, ABES marks",
   },
   {
+    "result": [
+      2,
+      1,
+      "400 Invalid date",
+      "403 Rows outside scope or unknown: Annuaire",
+      [
+        [
+          101,
+          {
+            "by": "contract",
+            "date": "2026-12-08",
+            "source": "Liste DRPI du 08/12/2026",
+          },
+        ],
+        [
+          105,
+          {
+            "by": "gestionnaire",
+            "date": "2026-12-01",
+            "source": "Site LAB2",
+          },
+        ],
+      ],
+    ],
+    "state": "f0fb46f660005f27",
+    "step": "confirm memberships (author = the account by default), unconfirm one, refuse a bad date or a lab out of scope",
+  },
+  {
     "result": "S-17",
-    "state": "69deefd9a0ba7caf",
+    "state": "9f4d978f1f2f4250",
     "step": "create a structure, then update it",
   },
   {
@@ -1131,7 +1169,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       "403 Institutions require the institution right",
       8,
     ],
-    "state": "69deefd9a0ba7caf",
+    "state": "9f4d978f1f2f4250",
     "step": "create an employing institution, update it, refuse a duplicate (row ids differ: fields compared)",
   },
   {
@@ -1150,7 +1188,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       },
       "400 Qualification: primary row required",
     ],
-    "state": "3cc402e5da6d1dcd",
+    "state": "affd54c38c0664ae",
     "step": "qualify concomitant, unqualify, qualify successive with an end, then « à revoir »",
   },
   {
@@ -1161,7 +1199,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       },
       "404 Record not found in the directory: uid nobody",
     ],
-    "state": "c1b96ce77866acab",
+    "state": "7e2778dd8ca2ee2f",
     "step": "uid switch: refused onto a uid in use, then done",
   },
   {
@@ -1179,7 +1217,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         "restoredRowId": 115,
       },
     },
-    "state": "5e94c1a914894e3e",
+    "state": "621d6ee0ed4850d3",
     "step": "merge the duplicate row as the assistant does (proposal → patch), then restore it",
   },
   {
@@ -1191,7 +1229,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       "404 Merge: one of the records no longer exists in the directory",
       "404 Merge not found: 9999",
     ],
-    "state": "e1f51890ec9d5ab9",
+    "state": "8409a8158fe8310c",
     "step": "merge two different people (the absorbed person goes), refusals",
   },
   {
@@ -1200,7 +1238,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         "logId": 25,
       },
     ],
-    "state": "3c9254e6f2e2df8a",
+    "state": "b452c071fc584e39",
     "step": "merge where the kept row takes the uid and the ORCID of the absorbed person",
   },
   {
@@ -1210,7 +1248,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       "403 Write outside scope: LABO",
       "403 Rows outside scope or unknown: Annuaire",
     ],
-    "state": "dabe7b018c9018ee",
+    "state": "6570b2568db1d779",
     "step": "lab right: write inside its lab, refused outside",
   },
 ]

@@ -622,6 +622,18 @@ export interface InboundGraphAction {
 }
 
 export interface Membership {
+  /**
+   * Account that confirmed the membership.
+   */
+  confirmed_by: string | null;
+  /**
+   * Day a reliable list (lab list, HR list, lab website) confirmed this membership; NULL = not confirmed. Bounds the staff of the bibliometrics, never the presence.
+   */
+  confirmed_on: string | null;
+  /**
+   * Where the confirmation comes from (name and date of the list).
+   */
+  confirmed_source: string | null;
   created_at: Generated<Timestamp>;
   /**
    * Decision of the Duplicates page on this row (CONCOMITANT <date> <user>…).

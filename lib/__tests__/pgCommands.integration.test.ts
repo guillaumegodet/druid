@@ -110,6 +110,17 @@ const STEPS: [string, Step][] = [
     await s.commands.applyValidations([{ recordId: 104, validation: { validated: true, validatedStatus: 'PARTI' as any, validationDate: '2026-10-02', validationScope: ['statut', 'rattachement'] } as any }], ctxOf()),
     await s.commands.markAbesSent([{ recordId: 105, hash: 'abc123' }], '2026-10-09', ctxOf()),
   ]],
+  ['confirm memberships (author = the account by default), unconfirm one, refuse a bad date or a lab out of scope', async (s) => [
+    await s.commands.confirmMemberships([
+      { recordId: 101, confirmation: { date: '2026-12-08', source: 'Liste DRPI du 08/12/2026' } },
+      { recordId: 105, confirmation: { date: '2026-12-01', source: 'Site LAB2', by: 'gestionnaire' } },
+    ], ctxOf()),
+    await s.commands.confirmMemberships([{ recordId: 104, confirmation: null }], ctxOf()),
+    await s.commands.confirmMemberships([{ recordId: 101, confirmation: { date: 'hier' } }], ctxOf()).catch((e) => `${e.status} ${e.message}`),
+    await s.commands.confirmMemberships([{ recordId: 105, confirmation: { date: '2026-12-01' } }], ctxOf({ all: false, labAnchors: ['nolab'] }))
+      .catch((e) => `${e.status} ${e.message}`),
+    (await s.repo.people(ALL)).items.flatMap((p) => p.affiliations.filter((a) => a.confirmation).map((a) => [a.gristRowId ?? p.gristRowId, a.confirmation])),
+  ]],
   ['create a structure, then update it', async (s) => {
     const { id } = await s.commands.createStructure({ acronym: 'NEWLAB', officialName: 'Nouveau laboratoire', level: '4', type: 'UMR', nature: 'PUBLIC',
       parentStructure: 'LAB1', localId: 'U-NEWLAB' } as any, ctxOf());

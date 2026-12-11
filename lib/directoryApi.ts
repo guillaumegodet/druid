@@ -2,7 +2,7 @@
 // reads the storage (Grist today, PostgreSQL later for the directory), maps it to the
 // Druid model and keeps only what the user's rights allow: the browser no longer reads the raw rows.
 import { t } from '@lingui/core/macro';
-import type { FieldProvenance, FieldSourceDetail, IdentifierSourceDetail, Researcher, Structure } from '../types';
+import type { FieldProvenance, FieldSourceDetail, IdentifierSourceDetail, MembershipConfirmation, Researcher, Structure } from '../types';
 import type { SourceOrderEffectView, SourceOrders } from './directory/ports';
 import type { ValidationInfo } from './validation';
 import type { AnnuaireColumnMeta } from './directory/annuaireWrite';
@@ -100,6 +100,8 @@ export const DirectoryApi = {
     send('PATCH', `people/${recordId}/openalex-id`, { openalexId }),
   applyValidations: (entries: { recordId: number; validation: ValidationInfo }[]): Promise<unknown> =>
     send('POST', 'people/validations', { entries }),
+  confirmMemberships: async (entries: { recordId: number; confirmation: MembershipConfirmation | null }[]): Promise<number> =>
+    (await send<{ updated: number }>('POST', 'people/confirmations', { entries })).updated,
   markAbesSent: async (entries: { recordId: number; hash: string }[], date: string): Promise<number> =>
     (await send<{ updated: number }>('POST', 'abes-exports', { entries, date })).updated,
   duplicates: (): Promise<DuplicatesDiff> => fetchJson('duplicates'),

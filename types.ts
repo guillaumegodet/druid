@@ -65,6 +65,16 @@ export interface Affiliation {
   role?: AffiliationRole;
   /** Original Annuaire row of this membership (multiple rows grouped by uid). */
   gristRowId?: number;
+  /** A reliable list confirmed this membership (one lab's list says nothing of another lab): bounds the staff of the
+   *  bibliometrics and the ABES export, never the presence, which the sources give. Absent = not confirmed. */
+  confirmation?: MembershipConfirmation;
+}
+
+/** Confirmation of a membership by a reliable list: day (YYYY-MM-DD), list, account. */
+export interface MembershipConfirmation {
+  date: string;
+  source?: string;
+  by?: string;
 }
 
 export type AffiliationRole = 'PRINCIPAL' | 'SECONDAIRE' | 'HISTORIQUE';

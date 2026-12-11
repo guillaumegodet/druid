@@ -501,6 +501,9 @@ Membership of a person in a lab (affiliation), with its dates. A person has one 
 | `updated_at` | `timestamp with time zone` |  | `now()` |  |
 | `team_labels` | `text[]` |  | `'{}'::text[]` | Team names as typed (kept even when they resolve to a team structure in membership_team). |
 | `duplicate_decision` | `text` | ∅ |  | Decision of the Duplicates page on this row (CONCOMITANT &lt;date&gt; &lt;user&gt;…). |
+| `confirmed_on` | `date` | ∅ |  | Day a reliable list (lab list, HR list, lab website) confirmed this membership; NULL = not confirmed. Bounds the staff of the bibliometrics, never the presence. |
+| `confirmed_source` | `text` | ∅ |  | Where the confirmation comes from (name and date of the list). |
+| `confirmed_by` | `text` | ∅ |  | Account that confirmed the membership. |
 
 ## membership_team
 

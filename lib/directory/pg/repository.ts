@@ -45,7 +45,7 @@ export const createPgDirectoryRepository = ({ db, loadLdapCache }: PgDirectoryRe
   const loadRows = async () => {
     const [persons, memberships, identifiers, checks, links, establishments, provenance] = await Promise.all([
       db.selectFrom('person').selectAll().execute(),
-      db.selectFrom('membership').select(['id', 'person_id', 'lab_label', 'type', 'role', 'start_date', 'end_date', 'team_labels']).orderBy('id').execute(),
+      db.selectFrom('membership').select(['id', 'person_id', 'lab_label', 'type', 'role', 'start_date', 'end_date', 'team_labels', 'confirmed_on', 'confirmed_source', 'confirmed_by']).orderBy('id').execute(),
       db.selectFrom('person_identifier').select(['person_id', 'scheme', 'value', 'is_primary', 'source']).orderBy('id').execute(),
       db.selectFrom('person_identifier_check').select(['person_id', 'scheme', 'result']).execute(),
       db.selectFrom('person_link').select(['person_id', 'kind', 'url']).orderBy('id').execute(),
