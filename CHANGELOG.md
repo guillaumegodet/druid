@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.6.0] — 2026-12-11
+
 ### Modifié
 - **Présence déduite des sources seules** ([décision 0017](docs/decisions/0017-presence-deduite-des-sources.md), qui
   remplace la 0009) : plus aucun statut saisi ne l'emporte. Fin d'appartenance passée ⇒ Parti (de ce labo, même si
