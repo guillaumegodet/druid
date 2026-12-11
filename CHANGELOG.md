@@ -19,6 +19,14 @@ données à exécuter au déploiement).
   change encore à l'écran.
 - Type de tâche **« Annuaire — deux laboratoires pour une personne »** (`annuaire_double_rattachement`) : appartenance
   principale à choisir quand une liste fiable place une personne dans deux laboratoires.
+- **Portefeuille de suivi des laboratoires** (Administration › Gestion des droits › Suivi des laboratoires, super
+  admins) : désigner qui suit quel laboratoire, au titre de la gestion (arrivées, départs, fiches) ou des identifiants
+  (identifiants des chercheurs, alignement), par laboratoire et par personne, avec les laboratoires sans
+  correspondant. À la connexion suivante, les laboratoires du portefeuille rejoignent le périmètre de la personne.
+  Capacité `HAS_FOLLOW_UP` (fausse sur Cloudflare).
+
+### Migration
+- Nouvelle table `lab_follower` (`20261212100000_lab_follower.sql`), vide au départ : aucune reprise de données.
 
 ## [3.6.0] — 2026-12-11
 

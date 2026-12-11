@@ -60,6 +60,8 @@ export const CAPABILITIES = {
   HAS_FIELD_SOURCES: false,
   // Deletion of a record, restorable from the merge log: PostgreSQL storage (set per instance below).
   HAS_RECORD_DELETE: false,
+  // Follow-up portfolio of the « Mon suivi » page: lab_follower and the login of server.cjs (no Functions port).
+  HAS_FOLLOW_UP: false,
   // Calls for proposals, theses of the records (functions/api/calls, functions/api/researchers/*): PostgreSQL storage
   // (set per instance below). The « My project » assistant needs the LLM and embedding services of the Node server.
   HAS_CALLS: false,

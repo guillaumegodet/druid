@@ -20,6 +20,7 @@ import { inboundOverview } from '../lib/graph/inboundPg';
 import { connectGraphBus } from '../lib/graph/bus';
 import { createCallsStore } from '../lib/calls/pg';
 import { createPairFeedbackStore } from '../lib/pairs/feedback';
+import { createLabFollowerStore } from '../lib/labFollowers';
 import { createThesisStore } from '../lib/thesisStore';
 import { createEligibilityStore } from '../lib/calls/eligibilityStore';
 import { createManualCallsStore } from '../lib/calls/manualStore';
@@ -218,6 +219,9 @@ export const createServerStorage = (options: ApiV1Options) => {
     calls: createCallsStore(db),
     /** Opinions on the suggested connections between researchers (docs/domaines/binomes-reseau.md), PostgreSQL only. */
     pairFeedback: createPairFeedbackStore(db),
+    /** Follow-up portfolio of the « Mon suivi » page: who follows which lab, and for what (Administration › Access
+     * rights, login). PostgreSQL only. */
+    labFollowers: createLabFollowerStore(db),
     /** Doctoral theses of the researchers, read from theses.fr (scripts/sync_theses.ts, plan-funding-calls lot 5). */
     theses: createThesisStore(db),
     /** Candidates of the calls reserved by career stage (lib/calls/eligibility.ts), institution right only. */

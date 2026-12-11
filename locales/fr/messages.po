@@ -199,6 +199,7 @@ msgstr "Chargement du tableau de bord…"
 #: components/researchers/IdentifierSourcesPanel.tsx:74
 #: components/researchers/MergeLogPanel.tsx:68
 #: components/researchers/TasksPage.tsx:488
+#: components/rights/FollowUpAdmin.tsx:141
 #: components/structures/IdentifiersTab.tsx:52
 msgid "Loading…"
 msgstr "Chargement…"
@@ -669,7 +670,7 @@ msgstr "Brouillon"
 #. placeholder {0}: rows.length
 #: components/GroupList.tsx:250
 #: components/dashboard/TeamsTab.tsx:123
-#: components/rights/RightsPage.tsx:196
+#: components/rights/RightsPage.tsx:201
 msgid "{0, plural, one {# member} other {# members}}"
 msgstr "{0, plural, one {# membre} other {# membres}}"
 
@@ -1574,7 +1575,7 @@ msgid "Delete in 30 days"
 msgstr "Supprimer dans 30 jours"
 
 #: components/admin/EstablishmentAdmin.tsx:57
-#: components/rights/RightsPage.tsx:68
+#: components/rights/RightsPage.tsx:71
 msgid "Administrator"
 msgstr "Administrateur"
 
@@ -1692,6 +1693,7 @@ msgstr "E-mail"
 
 #: components/admin/EstablishmentAdmin.tsx:172
 #: components/admin/EstablishmentAdmin.tsx:230
+#: components/rights/FollowUpAdmin.tsx:125
 msgid "Role"
 msgstr "Rôle"
 
@@ -2006,6 +2008,7 @@ msgstr "Le nom est ce que la fiche affiche dans son menu déroulant « Établiss
 #: components/reports/AddToReportDialog.tsx:195
 #: components/reports/ShareDialog.tsx:154
 #: components/researchers/AffiliationsTable.tsx:115
+#: components/rights/FollowUpAdmin.tsx:132
 #: components/structures/IdentifiersTab.tsx:86
 #: components/structures/IdentifiersTab.tsx:94
 #: components/structures/StructureAlignPanel.tsx:197
@@ -3442,7 +3445,7 @@ msgstr "Erreur HTTP {0}"
 #: components/dashboard/BenchmarkTab.tsx:1085
 #: components/dashboard/BenchmarkTab.tsx:1149
 #: components/dashboard/SdgTab.tsx:215
-#: components/rights/RightsPage.tsx:144
+#: components/rights/RightsPage.tsx:149
 msgid "Unknown error"
 msgstr "Erreur inconnue"
 
@@ -5787,6 +5790,8 @@ msgstr "Citations (déjà reçues)"
 #: components/researchers/OffReferencePage.tsx:88
 #: components/researchers/PeopleFileImport.tsx:15
 #: components/researchers/TasksPage.tsx:170
+#: components/rights/FollowUpAdmin.tsx:118
+#: components/rights/FollowUpAdmin.tsx:170
 #: components/structures/StructureAlignPanel.tsx:398
 #: lib/importConflicts.ts:75
 msgid "Lab"
@@ -12618,6 +12623,7 @@ msgstr "Pôle"
 
 #: components/researchers/FilterPanel.tsx:215
 #: components/researchers/ResearcherTable.tsx:89
+#: components/rights/FollowUpAdmin.tsx:14
 #: lib/importConflicts.ts:98
 msgid "Identifiers"
 msgstr "Identifiants"
@@ -15753,108 +15759,174 @@ msgstr "profil vide"
 msgid "Profiles already in the directory — the candidate will be added to this list"
 msgstr "Profils déjà dans l'Annuaire — le candidat sera ajouté à cette liste"
 
-#: components/rights/RightsPage.tsx:70
+#: components/rights/FollowUpAdmin.tsx:13
+msgid "Management"
+msgstr "Gestion"
+
+#: components/rights/FollowUpAdmin.tsx:13
+msgid "Arrivals, departures and records of the lab (administrative manager)."
+msgstr "Arrivées, départs et fiches du laboratoire (gestionnaire administratif)."
+
+#: components/rights/FollowUpAdmin.tsx:14
+msgid "Researcher identifiers and alignment (HAL correspondent of the library)."
+msgstr "Identifiants des chercheurs et alignement (correspondant HAL de la bibliothèque)."
+
+#: components/rights/FollowUpAdmin.tsx:103
+msgid "Name the correspondents who follow each lab on the « Mon suivi » page. The labs join their scope at their next login. The lab right derived from one's own directory record never names a correspondent."
+msgstr "Désignez les correspondants qui suivent chaque laboratoire dans la rubrique « Mon suivi ». Les laboratoires rejoignent leur périmètre à leur prochaine connexion. Le droit labo tiré de sa propre fiche ne fait jamais de quelqu'un un correspondant."
+
+#: components/rights/FollowUpAdmin.tsx:113
+msgid "Login"
+msgstr "Identifiant"
+
+#: components/rights/FollowUpAdmin.tsx:115
+msgid "directory uid"
+msgstr "uid de l'annuaire"
+
+#: components/rights/FollowUpAdmin.tsx:120
+msgid "Choose a lab"
+msgstr "Choisir un laboratoire"
+
+#: components/rights/FollowUpAdmin.tsx:148
+msgid "By lab"
+msgstr "Par laboratoire"
+
+#: components/rights/FollowUpAdmin.tsx:152
+msgid "By person"
+msgstr "Par personne"
+
+#: components/rights/FollowUpAdmin.tsx:155
+msgid "{missing, plural, =0 {Every lab with staff has a correspondent.} one {# lab with staff has no correspondent.} other {# labs with staff have no correspondent.}}"
+msgstr "{missing, plural, =0 {Chaque laboratoire avec des effectifs a un correspondant.} one {# laboratoire avec des effectifs n'a pas de correspondant.} other {# laboratoires avec des effectifs n'ont pas de correspondant.}}"
+
+#: components/rights/FollowUpAdmin.tsx:160
+msgid "Only labs without a correspondent"
+msgstr "Seulement les laboratoires sans correspondant"
+
+#: components/rights/FollowUpAdmin.tsx:171
+msgid "Staff"
+msgstr "Effectif"
+
+#: components/rights/FollowUpAdmin.tsx:192
+#: components/rights/FollowUpAdmin.tsx:220
+msgid "Withdraw"
+msgstr "Retirer"
+
+#: components/rights/FollowUpAdmin.tsx:208
+msgid "Nobody follows a lab yet."
+msgstr "Personne ne suit encore de laboratoire."
+
+#. placeholder {0}: f.addedBy
+#: components/rights/FollowUpAdmin.tsx:218
+msgid "Named by {0}"
+msgstr "Désigné par {0}"
+
+#: components/rights/RightsPage.tsx:73
 msgid "All rights on the scope. At institution level (root), equivalent to a global administrator — this role is what grants access to this tab."
 msgstr "Tous les droits sur le périmètre. Au niveau établissement (racine), équivaut à un administrateur global — c'est ce rôle qui donne accès à cet onglet."
 
-#: components/rights/RightsPage.tsx:75
+#: components/rights/RightsPage.tsx:78
 msgid "Dashboard viewer"
 msgstr "Lecteur de tableaux de bord"
 
-#: components/rights/RightsPage.tsx:77
+#: components/rights/RightsPage.tsx:80
 msgid "Read access to the Directory, Structures and the bibliometric dashboard (Dashboard/Benchmark) of the scope. Role proposed by Druid, modelled on document_viewer/project_viewer."
 msgstr "Lecture de l'Annuaire, des Structures et du tableau de bord bibliométrique (Dashboard/Benchmark) du périmètre. Rôle proposé par Druid, sur le modèle de document_viewer/project_viewer."
 
-#: components/rights/RightsPage.tsx:82
+#: components/rights/RightsPage.tsx:85
 msgid "Own-laboratory viewer"
 msgstr "Lecteur de son laboratoire"
 
-#: components/rights/RightsPage.tsx:84
+#: components/rights/RightsPage.tsx:87
 msgid "Staff and dashboard limited to one's own laboratory, derived from one's directory record (rows carrying the identifier, current memberships). Implicit right: any signed-in user without another Druid right has it by default — the group does not need to be filled."
 msgstr "Personnel et tableau de bord limités à son propre laboratoire, déduit de sa fiche Annuaire (lignes portant son identifiant, appartenances en cours). Droit implicite : tout utilisateur connecté sans autre droit Druid l'a d'office — le groupe n'a pas besoin d'être rempli."
 
-#: components/rights/RightsPage.tsx:89
+#: components/rights/RightsPage.tsx:92
 msgid "Document viewer"
 msgstr "Lecteur de documents"
 
-#: components/rights/RightsPage.tsx:90
+#: components/rights/RightsPage.tsx:93
 msgid "Views the publications and reports of the scope (SoVisu+)."
 msgstr "Consulte les publications et signalements du périmètre (SoVisu+)."
 
-#: components/rights/RightsPage.tsx:95
+#: components/rights/RightsPage.tsx:98
 msgid "Document editor"
 msgstr "Éditeur de documents"
 
-#: components/rights/RightsPage.tsx:96
+#: components/rights/RightsPage.tsx:99
 msgid "Corrects, validates and deposits the publications of the scope (SoVisu+)."
 msgstr "Corrige, valide et dépose les publications du périmètre (SoVisu+)."
 
-#: components/rights/RightsPage.tsx:101
+#: components/rights/RightsPage.tsx:104
 msgid "Account manager"
 msgstr "Gestionnaire de comptes"
 
-#: components/rights/RightsPage.tsx:102
+#: components/rights/RightsPage.tsx:105
 msgid "Creates, edits and merges the accounts and identifiers of people in the scope (SoVisu+)."
 msgstr "Crée, modifie et fusionne les comptes et identifiants des personnes du périmètre (SoVisu+)."
 
-#: components/rights/RightsPage.tsx:107
+#: components/rights/RightsPage.tsx:110
 msgid "Project viewer"
 msgstr "Lecteur de projets"
 
-#: components/rights/RightsPage.tsx:108
+#: components/rights/RightsPage.tsx:111
 msgid "Views the research projects of the scope (Projects)."
 msgstr "Consulte les projets de recherche du périmètre (Projects)."
 
-#: components/rights/RightsPage.tsx:113
+#: components/rights/RightsPage.tsx:116
 msgid "Project editor"
 msgstr "Éditeur de projets"
 
-#: components/rights/RightsPage.tsx:114
+#: components/rights/RightsPage.tsx:117
 msgid "Creates and edits the research projects of the scope (Projects)."
 msgstr "Crée et modifie les projets de recherche du périmètre (Projects)."
 
-#: components/rights/RightsPage.tsx:159
+#: components/rights/RightsPage.tsx:164
 msgid "institution"
 msgstr "établissement"
 
-#: components/rights/RightsPage.tsx:167
+#: components/rights/RightsPage.tsx:172
 msgid "No user with a right recognised by Druid."
 msgstr "Aucun utilisateur avec un droit reconnu par Druid."
 
-#: components/rights/RightsPage.tsx:216
+#: components/rights/RightsPage.tsx:221
 msgid "No subgroup."
 msgstr "Aucun sous-groupe."
 
-#: components/rights/RightsPage.tsx:239
+#: components/rights/RightsPage.tsx:244
 msgid "interpreted by Druid"
 msgstr "interprété par Druid"
 
-#: components/rights/RightsPage.tsx:239
+#: components/rights/RightsPage.tsx:244
 msgid "other app"
 msgstr "autre appli"
 
-#: components/rights/RightsPage.tsx:257
+#: components/rights/RightsPage.tsx:266
 msgid "Users"
 msgstr "Utilisateurs"
 
-#: components/rights/RightsPage.tsx:258
+#: components/rights/RightsPage.tsx:267
 msgid "Keycloak groups"
 msgstr "Groupes Keycloak"
 
-#: components/rights/RightsPage.tsx:259
+#: components/rights/RightsPage.tsx:268
 msgid "Roles"
 msgstr "Rôles"
 
-#: components/rights/RightsPage.tsx:267
+#: components/rights/RightsPage.tsx:270
+msgid "Lab follow-up"
+msgstr "Suivi des laboratoires"
+
+#: components/rights/RightsPage.tsx:278
 msgid "Read-only — mirrors the group tree of the Keycloak realm <0>crisalid-inst</0> under the institution. Rights are assigned (adding or removing a user from a group) in the Keycloak console, not here."
 msgstr "Lecture seule — reflète l'arborescence de groupes du realm Keycloak <0>crisalid-inst</0> sous l'établissement. L'assignation d'un droit (ajout/retrait d'un utilisateur à un groupe) se fait dans la console Keycloak, pas ici."
 
-#: components/rights/RightsPage.tsx:290
+#: components/rights/RightsPage.tsx:303
 msgid "Querying Keycloak…"
 msgstr "Interrogation de Keycloak…"
 
 #. placeholder {0}: tab === 'users' ? users.error : groups.error
-#: components/rights/RightsPage.tsx:295
+#: components/rights/RightsPage.tsx:308
 msgid "Keycloak unavailable ({0}) — check the KEYCLOAK_ADMIN_CLIENT_ID/SECRET config and that the institution group exists."
 msgstr "Keycloak indisponible ({0}) — vérifiez la config KEYCLOAK_ADMIN_CLIENT_ID/SECRET et que le groupe établissement existe."
 
@@ -17840,34 +17912,50 @@ msgid "LDAP directory unreachable"
 msgstr "Annuaire LDAP injoignable"
 
 #: lib/apiErrors.ts:301
+msgid "Follow-up portfolio unavailable"
+msgstr "Portefeuille de suivi indisponible"
+
+#: lib/apiErrors.ts:302
+msgid "Invalid username"
+msgstr "Identifiant invalide"
+
+#: lib/apiErrors.ts:303
+msgid "Invalid role"
+msgstr "Rôle invalide"
+
+#: lib/apiErrors.ts:304
+msgid "Invalid structure"
+msgstr "Structure invalide"
+
+#: lib/apiErrors.ts:306
 msgid "Invalid date"
 msgstr "Date invalide"
 
-#: lib/apiErrors.ts:303
+#: lib/apiErrors.ts:308
 msgid "No network data"
 msgstr "Pas de données de réseau"
 
-#: lib/apiErrors.ts:304
+#: lib/apiErrors.ts:309
 msgid "Unreadable network data"
 msgstr "Données de réseau illisibles"
 
-#: lib/apiErrors.ts:305
+#: lib/apiErrors.ts:310
 msgid "Structure not in the university network"
 msgstr "Structure absente du réseau de l'université"
 
-#: lib/apiErrors.ts:306
+#: lib/apiErrors.ts:311
 msgid "Invalid node ids"
 msgstr "Identifiants de nœuds invalides"
 
-#: lib/apiErrors.ts:308
+#: lib/apiErrors.ts:313
 msgid "Failed to fetch"
 msgstr "Serveur injoignable (réseau)"
 
-#: lib/apiErrors.ts:309
+#: lib/apiErrors.ts:314
 msgid "NetworkError when attempting to fetch resource."
 msgstr "Erreur réseau lors de l'appel au serveur."
 
-#: lib/apiErrors.ts:310
+#: lib/apiErrors.ts:315
 msgid "Load failed"
 msgstr "Chargement impossible (réseau)"
 

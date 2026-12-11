@@ -18,6 +18,9 @@ interface DruidAccess {
   /** LABO acronyms found in the Annuaire for this account (generic lab right). */
   annuaireLabs: string[];
   allowedSlugs: 'all' | string[];
+  /** Follow-up portfolio (« Mon suivi »): labs a super admin named the person on, with their roles there. Their labs
+   * are in allowedSlugs. Absent where the instance has no portfolio (HAS_FOLLOW_UP). */
+  follows?: { structureId: number; lab: string; roles: ('management' | 'identifiers')[] }[];
 }
 
 /** Capabilities derived from the config present on the instance (see
@@ -75,6 +78,9 @@ interface DruidCapabilities {
   /** « Delete the record » on the record of a researcher (institution right), restorable from the merge log:
    * PostgreSQL storage, every runtime. */
   HAS_RECORD_DELETE: boolean;
+  /** Follow-up portfolio of the « Mon suivi » page (Administration › Access rights › Lab follow-up): the lab_follower
+   * table and the login of server.cjs — false on Cloudflare. */
+  HAS_FOLLOW_UP: boolean;
   /** Public read-only instance (demo on Cloudflare, docs/decisions/0005-depot-public-et-garde.md):
    * the Grist proxy refuses every write and the UI hides editing. Unlike the HAS_* flags it
    * removes features; false everywhere except where READ_ONLY=true is configured. */
@@ -132,6 +138,7 @@ const EMPTY_CAPABILITIES: DruidCapabilities = {
   HAS_STRUCTURE_IDS: false,
   HAS_FIELD_SOURCES: false,
   HAS_RECORD_DELETE: false,
+  HAS_FOLLOW_UP: false,
   READ_ONLY: false,
 };
 
@@ -246,7 +253,8 @@ export const adminTabsFor = (): AdminTab[] => {
   // Cloudflare Functions (Centrale) → tab removed rather than crashing on data that never
   // arrives (merge of the Centrale fork, 2026-09-18).
   if (getRoles().includes('admin') && hasCapability('HAS_ETL_API')) tabs.push('console');
-  if (isSuperAdmin() && hasCapability('HAS_KEYCLOAK_ADMIN')) tabs.push('rights');
+  // Keycloak groups (read-only) and the follow-up portfolio of the « Mon suivi » page.
+  if (isSuperAdmin() && (hasCapability('HAS_KEYCLOAK_ADMIN') || hasCapability('HAS_FOLLOW_UP'))) tabs.push('rights');
   if (canAdminMediaSources()) tabs.push('media');           // media monitoring sources
   if (canUseEstablishmentTools() && canWrite()) tabs.push('institutions');   // employing institutions (dropdown of the record form)
   if (canUseEstablishmentTools() && hasCapability('HAS_CALLS')) tabs.push('calls');

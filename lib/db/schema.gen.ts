@@ -621,6 +621,24 @@ export interface InboundGraphAction {
   value: string | null;
 }
 
+export interface LabFollower {
+  added_at: Generated<Timestamp>;
+  /**
+   * Super admin who named the person.
+   */
+  added_by: string;
+  id: Generated<Int8>;
+  /**
+   * management (arrivals, departures, records) or identifiers (researcher identifiers, alignment).
+   */
+  role: string;
+  structure_id: Int8;
+  /**
+   * Login of the person (Keycloak preferred_username), lower case.
+   */
+  username: string;
+}
+
 export interface Membership {
   /**
    * Account that confirmed the membership.
@@ -1403,6 +1421,7 @@ export interface DB {
   import_batch: ImportBatch;
   import_row: ImportRow;
   inbound_graph_action: InboundGraphAction;
+  lab_follower: LabFollower;
   membership: Membership;
   membership_team: MembershipTeam;
   merge_log: MergeLog;

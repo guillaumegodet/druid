@@ -1,5 +1,6 @@
 // « Gestion des droits » tab (super admin only, see DashboardPage.tsx).
-// Read-only: browsing the Keycloak group tree under the
+// The « Lab follow-up » sub-tab names the correspondents of the « Mon suivi » page (FollowUpAdmin.tsx): the only
+// rights set here, in Druid's own table. The other sub-tabs are read-only: browsing the Keycloak group tree under the
 // institution (server.cjs proxy /api/admin/rights/* → service account
 // druid-rights-viewer). Actual rights assignment stays in the Keycloak
 // console — see the CRISalid reference mockup:
@@ -13,13 +14,15 @@
 // interprets only two roles: `admin` (super admin) and `dashboard_viewer`
 // (read Annuaire/Structures/Dashboard), see server.cjs parseDruidAccess.
 import React, { useEffect, useMemo, useState } from 'react';
-import { Users, FolderTree, Shield, ChevronRight, AlertCircle } from 'lucide-react';
+import { Users, FolderTree, Shield, ChevronRight, AlertCircle, Compass } from 'lucide-react';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { apiErrorText } from '../../lib/apiErrors';
+import { hasCapability } from '../../lib/auth';
+import { FollowUpAdmin } from './FollowUpAdmin';
 
-type RightsTab = 'users' | 'groups' | 'roles';
+type RightsTab = 'users' | 'groups' | 'roles' | 'followUp';
 
 interface RightsUser {
   id: string;
@@ -126,12 +129,14 @@ const parseGroupPath = (groupPath: string) => {
   return { role, scopeLabel, isEstablishment };
 };
 
-const useJson = <T,>(url: string) => {
+/** JSON of a read-only route; nothing is fetched while `url` is null. */
+const useJson = <T,>(url: string | null) => {
   const { t } = useLingui();
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(url !== null);
   useEffect(() => {
+    if (url === null) return undefined;
     let cancelled = false;
     setLoading(true);
     setError(null);
@@ -248,26 +253,32 @@ const RolesTab: React.FC = () => {
 
 export const RightsPage: React.FC = () => {
   const { t } = useLingui();
-  const [tab, setTab] = useState<RightsTab>('users');
-  const users = useJson<{ users: RightsUser[] }>('/api/admin/rights/users');
-  const groups = useJson<GroupTree>('/api/admin/rights/groups');
+  // Keycloak groups (read-only, HAS_KEYCLOAK_ADMIN) and the follow-up portfolio of « Mon suivi » (HAS_FOLLOW_UP).
+  const keycloak = hasCapability('HAS_KEYCLOAK_ADMIN');
+  const followUp = hasCapability('HAS_FOLLOW_UP');
+  const [tab, setTab] = useState<RightsTab>(keycloak ? 'users' : 'followUp');
+  const users = useJson<{ users: RightsUser[] }>(keycloak ? '/api/admin/rights/users' : null);
+  const groups = useJson<GroupTree>(keycloak ? '/api/admin/rights/groups' : null);
 
   const subTabs = useMemo(
     () => [
-      { key: 'users' as const, label: t`Users`, icon: Users },
-      { key: 'groups' as const, label: t`Keycloak groups`, icon: FolderTree },
-      { key: 'roles' as const, label: t`Roles`, icon: Shield },
+      ...(keycloak ? [
+        { key: 'users' as const, label: t`Users`, icon: Users },
+        { key: 'groups' as const, label: t`Keycloak groups`, icon: FolderTree },
+        { key: 'roles' as const, label: t`Roles`, icon: Shield },
+      ] : []),
+      ...(followUp ? [{ key: 'followUp' as const, label: t`Lab follow-up`, icon: Compass }] : []),
     ],
-    [t],
+    [t, keycloak, followUp],
   );
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-muted-light dark:text-[#8f897c] leading-snug">
+      {tab !== 'followUp' && <p className="text-sm text-muted-light dark:text-[#8f897c] leading-snug">
         <Trans>
           Read-only — mirrors the group tree of the Keycloak realm <code className="font-mono text-xs">crisalid-inst</code> under the institution. Rights are assigned (adding or removing a user from a group) in the Keycloak console, not here.
         </Trans>
-      </p>
+      </p>}
 
       <div className="flex flex-wrap gap-1.5">
         {subTabs.map(({ key, label, icon: Icon }) => (
@@ -282,7 +293,9 @@ export const RightsPage: React.FC = () => {
         ))}
       </div>
 
-      {tab === 'roles' ? (
+      {tab === 'followUp' ? (
+        <FollowUpAdmin />
+      ) : tab === 'roles' ? (
         <RolesTab />
       ) : (
         <>

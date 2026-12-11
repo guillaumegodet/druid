@@ -297,6 +297,11 @@ export const API_ERRORS = [
   msg`Invalid uid`,
   msg`No LDAP entry for this uid`,
   msg`LDAP directory unreachable`,
+  // Follow-up portfolio of the « Mon suivi » page (Administration › Access rights)
+  msg`Follow-up portfolio unavailable`,
+  msg`Invalid username`,
+  msg`Invalid role`,
+  msg`Invalid structure`,
   // LDAP arrivals and departures since a date
   msg`Invalid date`,
   // inter-lab « Réseau » (docs/domaines/binomes-reseau.md)
