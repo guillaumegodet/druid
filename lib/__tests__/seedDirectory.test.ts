@@ -38,7 +38,6 @@ describe('Grist → PostgreSQL transformation', () => {
     expect(a.id).toBe(personUuid('u:dupont-a'));
     expect(a.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
     expect([a.legacy_grist_id, a.last_name, a.civility, a.birth_date, a.employment_start, a.employment_end, a.hdr_year, a.hr_id]).toEqual([101, 'Dupont', 'F', '1980-05-04', '2015', '2030-06', 2012, '12345']);
-    expect([a.presence_validated, a.presence_status, a.presence_validated_on, a.presence_validation_scope]).toEqual([true, 'PRESENT', '2026-09-01', ['statut', 'rattachement']]);
     expect([a.fte_ratio, a.fte_research, a.$employer, a.sources]).toEqual([1, 0.5, 1, ['LDAP', 'IDREF', 'HAL']]);
     expect(a.note).toBe('[G-101]\n[2026-09-01] MAJ LDAP\n\n[G-102]\nNote manuelle');
     expect(a.extra).toEqual({ Personnel_heberge_dans_les_locaux_de_Nantes_Universite: 'Oui', Mystery_column: 'x', 'affiliation_end_date@G-102': '2024-13' });
@@ -64,15 +63,14 @@ describe('Grist → PostgreSQL transformation', () => {
 
   it('sentinels, typed text and unknown values: kept in extra, reported', () => {
     const b = person(null, 103);
-    expect([b.civility, b.$employer, b.hr_id, b.hdr_year, b.employment_end, b.presence_status]).toEqual(['M', 2, null, null, null, 'PARTI']);
+    expect([b.civility, b.$employer, b.hr_id, b.hdr_year, b.employment_end]).toEqual(['M', 2, null, null, null]);
     expect(b.extra).toEqual({ Employeur: 'cnrs', N_ID_UNIV_NANTES_revu_SI_RH_MANGUE_: '#N/A', ANNEE_HDR: 'N/A', employment_end_date: '2026-02-30' });
     const c = person('ext_durand-c');
-    expect([c.civility, c.$employer, c.presence_status, c.hr_id]).toEqual([null, null, null, null]);
-    expect(c.extra).toEqual({ Civilite: 'Dr', Employeur: 999, validated_status: 'NOPE' });
+    expect([c.civility, c.$employer, c.hr_id]).toEqual([null, null, null]);
+    expect(c.extra).toEqual({ Civilite: 'Dr', Employeur: 999 });
     expect(codes('employer_resolved_by_label').map((i) => i.rows)).toEqual([[103]]);
     expect(codes('employer_duplicate_row').length).toBe(0); // 102 is not the kept row of its person
     expect(codes('employer_unresolved').map((i) => i.rows)).toEqual([[104]]);
-    expect(codes('presence_status_legacy').map((i) => i.rows)).toEqual([[101]]);
     expect(codes('civility_normalized').map((i) => i.rows)).toEqual([[101, 103]]);
     expect(codes('sentinel_zero').map((i) => [i.columns, i.rows])).toEqual([[['N_ID_UNIV_NANTES_revu_SI_RH_MANGUE_'], [104]], [['DATE_DE_NAISSANCE_JJ_MM_AAAA'], [104]]]);
     expect(codes('date_invalid')).toEqual([]);
@@ -99,6 +97,27 @@ describe('Grist → PostgreSQL transformation', () => {
       [105, 'LAB2', 15, null, ['TEAMA'], [16], null, null], // TEAMA of LAB2, not the one of LAB1
     ]);
     expect([codes('lab_parking').length, codes('lab_unresolved').length, codes('team_unresolved').length, codes('fuzzy_date_invalid').length]).toEqual([2, 1, 1, 2]);
+  });
+
+  it('a validated record confirms its memberships that have not ended (decision 0017), the others stay unconfirmed', () => {
+    expect(rows.membership.map((m) => [m.legacy_grist_id, m.confirmed_on, m.confirmed_source, m.confirmed_by])).toEqual([
+      [101, '2026-09-01', null, null],
+      [102, '2026-09-01', null, null], // same person: the validation is the record's
+      [103, null, null, null],
+      [104, null, null, null],
+      [105, null, null, null],
+    ]);
+    const ended = transformDirectory({
+      Annuaire: [
+        row(1, { uid_dyna: 'x-y', Nom: 'X', rattachement: 'PRINCIPAL', validated: true, validation_source: 'Liste LAB1', validated_by: 'gest' }),
+        row(2, { uid_dyna: 'x-y', Nom: 'X', affiliation_end_date: '2025-12' }),
+      ],
+      Structures: [], Etablissements: [], Corps_Categorie: [],
+    }, () => '2026-10-09T00:00:00.000Z');
+    expect(ended.rows.membership.map((m) => [m.legacy_grist_id, m.confirmed_on, m.confirmed_source, m.confirmed_by])).toEqual([
+      [1, '2026-06-18', 'Liste LAB1', 'gest'], // no validation date: the day the validation layer was created
+      [2, null, null, null], // ended before today
+    ]);
   });
 
   it('links and sync traces', () => {

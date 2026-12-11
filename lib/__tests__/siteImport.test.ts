@@ -278,7 +278,6 @@ describe('site import — application (lot 8 d3)', () => {
       employment: { employer: 'ORGANISME', grade: 'Post-doc', contractType: 'Ch_aut' },
       affiliations: [{ structureName: 'Lab-A', isPrimary: true }],
     });
-    expect(created.validation).toBeUndefined();
     // The lab's membership gets the site's teams; the rest of the record is untouched.
     expect(calls[1]).toMatchObject({ recordId: 11, researcher: { profiles: { cvSiteLabo: 'https://lab/durand' } } });
     expect(calls[1].researcher!.affiliations[0].team).toBe('EQ1|EQ2');

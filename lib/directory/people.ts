@@ -3,11 +3,11 @@
 // overrides, grouping of qualified multi-row people, public ids. Both stores feed them the same `DirectoryRow`
 // view: the Grist Annuaire rows (gristMapping.ts) and the PostgreSQL people and memberships (lib/directory/pg/).
 // Moved from gristMapping.mapAnnuaireRecords, rules unchanged. Pure.
-import { Researcher, MembershipType, type FieldProvenance, type MembershipConfirmation, type ValidationInfo } from '../../types';
+import { Researcher, MembershipType, type FieldProvenance, type MembershipConfirmation } from '../../types';
 import { getPoleFromLab } from '../mappings';
 import { ResearcherListSchema } from '../schemas';
 import { ldapGradeFor, resolveGrade, isRetireeWithoutEmeritus, EmeritusSignals } from '../emeritus';
-import { isExternalEmployer } from '../validation';
+import { isExternalEmployer } from '../homeEmployer';
 import { normalizeCivility } from '../civility';
 import { derivePresence, employerKindOf, ldapAccountOf, legacyStatus, PresenceInput } from '../presence';
 
@@ -50,9 +50,6 @@ export interface DirectoryRow {
   hrId: string;
   fte: number | null;
   researchFte: number | null;
-  validation: ValidationInfo;
-  /** Validated status as stored (PRESENT / DEPART / PARTI, INTERNE / EXTERNE before 2026-10-07). */
-  validatedStatus: unknown;
   lab: string;
   team: string;
   membershipStart: string;
@@ -327,7 +324,6 @@ export function mapDirectoryRows(rows: DirectoryRow[], employers: EmployerIndex,
         hdr: row.hdr === 'OUI',
         hdrYear: row.hdrYear as any,
       },
-      validation: row.validation,
       lastSync: new Date().toISOString().split('T')[0],
     };
   });

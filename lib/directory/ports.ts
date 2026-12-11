@@ -3,7 +3,7 @@
 // PostgreSQL (lib/directory/pg/*); the Grist one, kept since the migration
 // (docs/decisions/0001-postgresql-seul-stockage.md), was
 // removed with the Grist storage. Types only: no module imports an implementation through this file.
-import type { FieldProvenance, FieldSourceDetail, IdentifierSourceDetail, MembershipConfirmation, MembershipListEntry, Researcher, Structure, ValidationInfo } from '../../types';
+import type { FieldProvenance, FieldSourceDetail, IdentifierSourceDetail, MembershipConfirmation, MembershipListEntry, Researcher, Structure } from '../../types';
 import type { DuplicatesDiff } from './duplicates';
 import type { AbesExportMark, GristRecord, Institution, MergeLogEntry } from './gristMapping';
 import type { AnnuaireColumnMeta } from './annuaireWrite';
@@ -151,7 +151,6 @@ export interface DirectoryCommands {
   /** « Sans obligation de recherche » ticked or unticked by hand on several records (one manual value per person). */
   setNoResearchDuty(recordIds: number[], value: boolean, ctx: CommandContext): Promise<{ updated: number }>;
   setOpenalexId(recordId: number, openalexId: string, ctx: CommandContext): Promise<void>;
-  applyValidations(entries: { recordId: number; validation: ValidationInfo }[], ctx: CommandContext): Promise<number>;
   /** Writes what a reliable list says of memberships (`recordId` = the membership): a confirmation (`null` removes it,
    *  absent leaves it), and/or a membership end (fuzzy date: a departure from the lab). Returns the memberships written. */
   confirmMemberships(entries: MembershipListEntry[], ctx: CommandContext): Promise<number>;

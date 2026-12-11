@@ -10,12 +10,10 @@ import type { DB } from '../../db/schema.gen';
 import { normalizeAcronym } from '../../normalize';
 import { canonicalTeamLabels } from '../teamLabels';
 import { normalizeFuzzyDate } from '../../dates';
-import { normStatus, parseValidationScope } from '../../validation';
 import { HR_ID_COLUMN, normalizeHrId } from '../../hrId';
 import { parseFteCell, FTE_COLUMNS } from '../../fte';
 import { fromGristDate, fromGristFuzzyDate } from '../gristMapping';
 import { HAL_ID_NUM_SECONDARY_COLUMN, joinHalIdNums, normalizeHalIdNum, secondaryHalIdNums, sortHalIdNums } from '../../halIds';
-import { toGristEpoch } from '../annuaireWrite';
 import type { PgIdentifier, PgLink } from './directoryRows';
 import { MERGED_RECORD_FIELDS, writeMergedField } from './fieldValues';
 import { actorOf, identifierSourceOf, recordIdentifierValues, rejectedValues } from './identifierProvenance';
@@ -28,8 +26,7 @@ const OPENALEX_LIST_SOURCE = 'grist:OpenAlex_ids';
 const PERSON_TEXT: Record<string, string> = {
   Nom: 'last_name', Prenom: 'first_name', Email: 'email', Nationalite: 'nationality', Corps_grade: 'corps_grade',
   TYPE_EMPLOI: 'employment_type', HDR: 'hdr', ED_de_rattachement: 'doctoral_school',
-  statut_dyna: 'ldap_state', photo_url: 'photo_url', annuaire_url: 'directory_url', validation_source: 'presence_validation_source',
-  validated_by: 'presence_validated_by', Commentaires: 'note',
+  statut_dyna: 'ldap_state', photo_url: 'photo_url', annuaire_url: 'directory_url', Commentaires: 'note',
 };
 /** Primary identifiers, by record field. */
 const IDENTIFIER_FIELDS: Record<string, string> = {
@@ -47,7 +44,6 @@ const ROLES = ['PRINCIPAL', 'SECONDAIRE', 'HISTORIQUE'];
 
 const blank = (v: unknown) => v === null || v === undefined || (typeof v === 'string' && v.trim() === '');
 const has = (o: Record<string, any>, k: string) => Object.prototype.hasOwnProperty.call(o, k);
-const epochOf = (iso: string | null) => (iso ? toGristEpoch(iso) : null);
 
 /** What a person carries besides its own columns (loaded once for a set of people). */
 interface PersonParts {
@@ -75,12 +71,8 @@ export const readRecordFields = (p: Record<string, any>, m: Record<string, any>,
   out[HR_ID_COLUMN] = has(e, HR_ID_COLUMN) ? e[HR_ID_COLUMN] : (p.hr_id ? Number(p.hr_id) : 0);
   out[FTE_COLUMNS.fte] = p.fte_ratio === null || p.fte_ratio === undefined ? null : Number(p.fte_ratio);
   out[FTE_COLUMNS.researchFte] = p.fte_research === null || p.fte_research === undefined ? null : Number(p.fte_research);
-  out.validated = !!p.presence_validated;
   // « Sans obligation de recherche » (lib/researchDuty.ts): read only here, written by its sources (fieldValues.ts).
   out.no_research_duty = p.no_research_duty === true;
-  out.validated_status = has(e, 'validated_status') ? e.validated_status : (p.presence_status ?? '');
-  out.validation_date = has(e, 'validation_date') ? e.validation_date : epochOf(p.presence_validated_on);
-  out.validation_scope = (p.presence_validation_scope || []).join(',');
   out.Data_source = (p.sources || []).join('|');
   for (const s of SYNC_SOURCES) {
     const t = parts.sync.find((x) => x.source === s.toLowerCase());
@@ -231,11 +223,6 @@ export const writeRecordFields = async (trx: Transaction<DB>, personId: string, 
     if (PERSON_TEXT[field]) { set[PERSON_TEXT[field]] = field === 'Nom' ? String(value ?? '') : (blank(value) ? null : String(value)); continue; }
     switch (field) {
       case 'uid_dyna': set.uid = blank(value) ? null : String(value).trim(); continue;
-      case 'validation_date': {
-        const d = blank(value) || value === 0 ? '' : fromGristDate(value);
-        if (!d || (/^\d{4}-\d{2}-\d{2}$/.test(d) && normalizeFuzzyDate(d) === d)) { set.presence_validated_on = d || null; done(field); } else { set.presence_validated_on = null; keep(field, value); }
-        continue;
-      }
       case 'ANNEE_HDR':
         if (blank(value)) { set.hdr_year = null; done(field); } else if (/^\s*\d{4}\s*$/.test(String(value))) { set.hdr_year = Number(String(value).trim()); done(field); }
         else { set.hdr_year = null; keep(field, value); }
@@ -248,20 +235,16 @@ export const writeRecordFields = async (trx: Transaction<DB>, personId: string, 
       }
       case FTE_COLUMNS.fte: set.fte_ratio = parseFteCell(value); continue;
       case FTE_COLUMNS.researchFte: set.fte_research = parseFteCell(value); continue;
-      case 'validated': set.presence_validated = value === true || value === 'true' || value === 1; continue;
       // Read only (merged by source): a record written back with it does not keep it in `extra`.
       case 'no_research_duty': done(field); continue;
       case 'confirmed_on': done(field); continue;
       // Retired field (former HR label, replaced by « Sans obligation de recherche »): a merge log snapshot may
       // still carry it; it is dropped.
       case 'LIB_TYPE_EMPLOI': done(field); continue;
-      case 'validated_status': {
-        const s = normStatus(value);
-        set.presence_status = s ?? null;
-        if (s || blank(value)) done(field); else keep(field, value);
-        continue;
-      }
-      case 'validation_scope': set.presence_validation_scope = blank(value) ? [] : parseValidationScope(value); continue;
+      // Former presence validation (decision 0017), archived in person_presence_validation_2026: a merge log snapshot
+      // may still carry it; it is dropped.
+      case 'validated': case 'validated_status': case 'validation_date': case 'validation_scope': case 'validation_source':
+      case 'validated_by': done(field); continue;
       case 'Data_source': set.sources = blank(value) ? [] : [...new Set(String(value).split(/[|,]/).map((x) => x.trim()).filter(Boolean))]; continue;
       case 'LABO': membership.lab_label = blank(value) ? null : String(value); continue;
       case 'team': membership.team_labels = blank(value) ? [] : String(value).split('|').map((t) => t.trim()).filter(Boolean); continue;

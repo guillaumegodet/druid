@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { X, GitMerge, RefreshCw, ArrowLeftRight, AlertTriangle, ShieldCheck, ChevronDown, ChevronRight } from 'lucide-react';
+import { X, GitMerge, RefreshCw, ArrowLeftRight, AlertTriangle, ChevronDown, ChevronRight } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { GristService, AnnuaireColumnMeta, gristDateToIso } from '../../lib/gristService';
 import { buildMergeProposal, pickDefaultKeep, resolveMergeFields, MergeProposal, MergeField, MergeChoice, MergeRow } from '../../lib/mergeProposal';
@@ -19,7 +19,7 @@ interface MergeResearchersModalProps {
 /** Columns shown first in the comparison. */
 const FIELD_ORDER = [
   'Nom', 'Prenom', 'Civilite', 'uid_dyna', 'Email', 'LABO', 'team', 'Employeur', 'Corps_grade', 'TYPE_EMPLOI',
-  'statut_dyna', 'HDR', 'validated', 'IdRef', 'IdHAL', 'ORCID', 'ID_SCOPUS', 'OpenAlex_ids', 'openalex_author_id',
+  'statut_dyna', 'HDR', 'IdRef', 'IdHAL', 'ORCID', 'ID_SCOPUS', 'OpenAlex_ids', 'openalex_author_id',
 ];
 
 /**
@@ -92,7 +92,6 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
   };
   const reasonLabel = (r: string): string => {
     switch (r) {
-      case 'validated': return t`the manually validated row wins`;
       case 'ldap_active': return t`active LDAP account (the other one is closing)`;
       case 'confirmed': return t`the confirmed membership wins`;
       case 'confirmation_date': return t`most recent confirmation`;
@@ -190,7 +189,6 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
                         <span className="font-mono">G-{r.rowId}</span>
                         <span>{String(f['LABO'] || '∅')}</span>
                         {f['uid_dyna'] && <span className="font-mono">{String(f['uid_dyna'])}</span>}
-                        {f['validated'] && <span className="inline-flex items-center gap-1 text-[#1f7a4d] dark:text-[#5fd39a]"><ShieldCheck className="w-3 h-3" /> <Trans>validated</Trans></span>}
                         <span className="truncate max-w-full" title={String(f['Data_source'] || '')}>{String(f['Data_source'] || '—')}</span>
                       </div>
                     </button>
@@ -229,14 +227,10 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
                       </thead>
                       <tbody>
                         {decisions.map((f) => {
-                          const editable = f.kind === 'conflict' || f.kind === 'validation';
+                          const editable = f.kind === 'conflict';
                           const cell = (side: 'keep' | 'drop', v: any) => {
                             const active = f.choice === side || f.choice === 'both';
-                            const label = f.kind === 'validation'
-                              ? (side === 'keep' ? effective.keep : effective.drop).fields['validated']
-                                ? t`validated (${fmt('validation_source', (side === 'keep' ? effective.keep : effective.drop).fields['validation_source']) || '—'}, ${fmt('validation_date', (side === 'keep' ? effective.keep : effective.drop).fields['validation_date']) || '—'})`
-                                : t`not validated`
-                              : fmt(f.col, v);
+                            const label = fmt(f.col, v);
                             return (
                               <td className="py-1.5 pr-3 align-top">
                                 <label className={`flex items-start gap-2 rounded-md px-2 py-1 ${active ? 'bg-accent/20 dark:bg-accent/10' : ''} ${editable ? 'cursor-pointer' : ''}`}>
@@ -255,7 +249,7 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
                                 <div className="text-[11px] text-muted-faint" title={f.col}>
                                   {f.kind === 'fill' && <Trans>fill-in</Trans>}
                                   {f.kind === 'concat' && <Trans>union</Trans>}
-                                  {(f.kind === 'conflict' || f.kind === 'validation') && <span>{t`conflict`} · {reasonLabel(f.reason)}</span>}
+                                  {f.kind === 'conflict' && <span>{t`conflict`} · {reasonLabel(f.reason)}</span>}
                                 </div>
                               </td>
                               {cell('keep', f.keepValue)}

@@ -179,7 +179,7 @@ CRISalid le lisent chaque nuit (voir [Tâches planifiées](../exploitation/tache
 - `lib/__tests__/pgCommands.integration.test.ts` : commandes de la fiche, des structures, des établissements ;
 - `pgRepository.integration.test.ts`, `pgFieldSources.integration.test.ts`, `pgIdentifierProvenance.integration.test.ts`,
   `pgSourcePriorities.integration.test.ts`, `pgImportUndo.integration.test.ts` (base PostgreSQL, `npm run test:db`) ;
-- `fieldMerge.test.ts`, `presence.test.ts`, `validation.test.ts`, `dates.test.ts`, `institutionWrite.test.ts`,
+- `fieldMerge.test.ts`, `presence.test.ts`, `homeEmployer.test.ts`, `dates.test.ts`, `institutionWrite.test.ts`,
   `siteImport.test.ts`, `peopleImport.test.ts`, `resolveStructures.test.ts`, `structureHierarchy.test.ts`.
 
 ## Pièges connus
@@ -189,7 +189,7 @@ CRISalid le lisent chaque nuit (voir [Tâches planifiées](../exploitation/tache
   appelant lit ses propres cellules et lui passe des dates déjà ramenées à leur dernier jour possible.
 - **L'établissement « maison » est écrit en dur** : `HOME_EMPLOYER` dans `scripts/lib/home_employer.mjs` désigne
   Nantes Université. L'axe employeur (`home` / `external`) et la lecture des comptes LDAP hébergés en dépendent ; une
-  autre instance doit le savoir. Ce module ES est la seule définition : `lib/validation.ts` le réexporte et
+  autre instance doit le savoir. Ce module ES est la seule définition : `lib/homeEmployer.ts` le réexporte et
   `scripts/sync_tasks.cjs` le charge par `require()` (Node 24). Il est rangé sous `scripts/lib/` parce que l'image
   Docker embarque `scripts/` mais pas `lib/`.
 - Les noms des champs de la fiche (`Nom`, `LABO`, `uid_dyna`, `Corps_grade`…) sont ceux des anciennes colonnes Grist :

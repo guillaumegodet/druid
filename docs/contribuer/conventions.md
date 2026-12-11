@@ -103,7 +103,7 @@ ne peut donc pas importer `lib/` directement. Trois pratiques, par ordre de pré
 
 - **un module ES dans `scripts/lib/`** (`.mjs`, sans dépendance), que le TypeScript importe ou réexporte et qu'un
   script CommonJS charge par `require()` (Node 24) : une seule source, sans build. C'est le cas de l'établissement
-  « maison », `scripts/lib/home_employer.mjs`, réexporté par `lib/validation.ts` ;
+  « maison », `scripts/lib/home_employer.mjs`, réexporté par `lib/homeEmployer.ts` ;
 - **passer par le bundle** `server-api.cjs` (construit par `npm run build:server` depuis `server/apiV1.ts`), comme
   `scripts/lib/storage.cjs` pour l'accès à l'annuaire : une seule source, mais le script exige un build ;
 - **à défaut, une copie**, signalée par un commentaire qui nomme l'original (« ported from

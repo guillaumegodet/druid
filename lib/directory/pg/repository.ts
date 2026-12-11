@@ -16,8 +16,7 @@ import { mapDirectoryRows } from '../people';
 import { mapStructureRecords, type AbesExportMark, type Institution, type MergeLogEntry } from '../gristMapping';
 import type { DirectoryRepository, DirectoryScope, LdapCacheSnapshot } from '../ports';
 import { readFieldProvenance } from './fieldValues';
-import { pgConfirmedPeople, pgDirectoryRow, pgEmployerIndex, type PgIdentifier, type PgLink, type PgMembership, type PgPerson } from './directoryRows';
-import { todayIso } from '../../dates';
+import { pgDirectoryRow, pgEmployerIndex, type PgIdentifier, type PgLink, type PgMembership, type PgPerson } from './directoryRows';
 
 interface PgDirectoryRepositoryOptions {
   db: Db;
@@ -62,7 +61,6 @@ export const createPgDirectoryRepository = ({ db, loadLdapCache }: PgDirectoryRe
     const idsOf = byPerson(identifiers as PgIdentifier[]);
     const linksOf = byPerson(links as PgLink[]);
     const absent = new Set(checks.filter((c) => c.scheme === 'scopus' && c.result === 'absent').map((c) => c.person_id));
-    const confirmed = pgConfirmedPeople(memberships as unknown as PgMembership[], todayIso());
     return {
       employers: pgEmployerIndex(establishments as any),
       rows: (memberships as unknown as PgMembership[]).map((m) => ({
@@ -70,7 +68,7 @@ export const createPgDirectoryRepository = ({ db, loadLdapCache }: PgDirectoryRe
         person: personOf.get(m.person_id)!,
         row: pgDirectoryRow(personOf.get(m.person_id)!, m, {
           identifiers: idsOf.get(m.person_id) || [], scopusAbsent: absent.has(m.person_id), links: linksOf.get(m.person_id) || [],
-          provenance: provenance.get(m.person_id) ?? {}, confirmed: confirmed.has(m.person_id),
+          provenance: provenance.get(m.person_id) ?? {},
         }),
       })),
     };

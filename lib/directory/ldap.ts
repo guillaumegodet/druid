@@ -6,7 +6,7 @@
 import { Presence } from '../../types';
 import { normalizeCivility } from '../civility';
 import { ldapGradeFor, resolveGrade, hasEmeritusTrace, EmeritusSignals } from '../emeritus';
-import { isExternalEmployer } from '../validation';
+import { isExternalEmployer } from '../homeEmployer';
 import { fuzzyDateUpperBound } from '../dates';
 import { HR_ID_COLUMN, hrIdCell, hrIdProposal } from '../hrId';
 import { STATUT_DYNA_MAP } from '../ldapCodes';

@@ -1048,6 +1048,38 @@ export interface PersonLink {
   url: string;
 }
 
+export interface PersonPresenceValidation2026 {
+  /**
+   * When the row was copied.
+   */
+  archived_at: Generated<Timestamp>;
+  person_id: string;
+  /**
+   * Former person.presence_status: validated presence (PRESENT, DEPART, PARTI).
+   */
+  status: string | null;
+  /**
+   * Former person.presence_validated.
+   */
+  validated: boolean;
+  /**
+   * Former person.presence_validated_by.
+   */
+  validated_by: string | null;
+  /**
+   * Former person.presence_validated_on.
+   */
+  validated_on: string | null;
+  /**
+   * Former person.presence_validation_scope (statut, rattachement).
+   */
+  validation_scope: string[];
+  /**
+   * Former person.presence_validation_source: the reliable list.
+   */
+  validation_source: string | null;
+}
+
 export interface PersonThesis {
   /**
    * Fuzzy date: the year only when theses.fr gives 1 January.
@@ -1446,6 +1478,7 @@ export interface DB {
   person_identifier_check: PersonIdentifierCheck;
   person_identifier_source: PersonIdentifierSource;
   person_link: PersonLink;
+  person_presence_validation_2026: PersonPresenceValidation2026;
   person_thesis: PersonThesis;
   person_thesis_check: PersonThesisCheck;
   ref_corps_grade: RefCorpsGrade;

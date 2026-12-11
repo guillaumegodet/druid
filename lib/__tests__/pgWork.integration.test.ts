@@ -48,7 +48,7 @@ const recordView = (rows: { rowId: number; fields: Record<string, any> }[]) => r
   fields: Object.fromEntries(Object.entries(r.fields)
     .filter(([k]) => !['institution_identifier', 'Alignement_annuaire'].includes(k))
     .map(([k, v]) => [k, k === 'Civilite' ? ({ MME: 'F', 'M.': 'M' } as Record<string, string>)[String(v).toUpperCase()] ?? v
-      : k === 'validated_status' && ['INTERNE', 'EXTERNE'].includes(String(v)) ? 'PRESENT' : typeof v === 'string' ? v.trim() : v ?? ''])
+      : typeof v === 'string' ? v.trim() : v ?? ''])
     .filter(([, v]) => v !== '' && v !== null && v !== 0 && v !== false)
     .sort(([a], [b]) => a.localeCompare(b))),
 }));
