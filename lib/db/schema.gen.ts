@@ -711,6 +711,19 @@ export interface MembershipTeam {
   team_structure_id: Int8;
 }
 
+export interface MembershipUnknown {
+  /**
+   * membership_type, arrival_date or team.
+   */
+  field: string;
+  membership_id: Int8;
+  set_at: Generated<Timestamp>;
+  /**
+   * Account that answered « unknown ».
+   */
+  set_by: string;
+}
+
 export interface MergeLog {
   author: string | null;
   /**
@@ -1456,6 +1469,7 @@ export interface DB {
   lab_follower: LabFollower;
   membership: Membership;
   membership_team: MembershipTeam;
+  membership_unknown: MembershipUnknown;
   merge_log: MergeLog;
   newsletter_item: NewsletterItem;
   person: Person;

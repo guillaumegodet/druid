@@ -12,6 +12,18 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Ajouté
+- **Indicateurs de qualité de « Mon suivi »** (API `/api/v1/follow-up/quality`, `/proposals`, `/unknown`, pas encore
+  d'écran) : par laboratoire, part des appartenances en cours dont le type, la date d'arrivée et l'équipe sont
+  renseignés, part des personnes avec un employeur, couverture ORCID, IdHAL et IdRef des personnes avec obligation de
+  recherche ; seuil de 95 % (date d'arrivée au mois depuis 2020). Druid propose le type d'appartenance d'après le type
+  d'emploi et la date d'arrivée d'après le début d'emploi ; le correspondant confirme un groupe en une fois, ou répond
+  « inconnu » pour que la valeur ne soit plus demandée.
+
+### Migration
+- Table `membership_unknown` (`20261212120000_membership_unknown.sql`, réponses « inconnu » des indicateurs de
+  « Mon suivi »), auditée.
+
 ## [3.8.0] — 2026-12-11
 
 ### Retiré
