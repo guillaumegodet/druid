@@ -5216,7 +5216,7 @@ msgstr "Audition"
 #: components/dashboard/NewsTab.tsx:128
 #: components/dashboard/StaffTab.tsx:150
 #: components/dashboard/fundersAggregates.ts:43
-#: lib/tasks.ts:77
+#: lib/tasks.ts:78
 msgid "Other"
 msgstr "Autre"
 
@@ -11603,7 +11603,7 @@ msgid "Person"
 msgstr "Personne"
 
 #: components/researchers/AbesExportModal.tsx:236
-#: lib/tasks.ts:119
+#: lib/tasks.ts:120
 msgid "Comment"
 msgstr "Commentaire"
 
@@ -15021,7 +15021,7 @@ msgid "Assigned"
 msgstr "Assigné"
 
 #: components/researchers/TasksPage.tsx:253
-#: lib/tasks.ts:110
+#: lib/tasks.ts:111
 msgid "Created"
 msgstr "Créée"
 
@@ -15054,7 +15054,7 @@ msgid "Resume"
 msgstr "Reprendre"
 
 #: components/researchers/TasksPage.tsx:354
-#: lib/tasks.ts:113
+#: lib/tasks.ts:114
 msgid "Put on hold"
 msgstr "Mettre en attente"
 
@@ -15172,7 +15172,7 @@ msgid "Add a comment…"
 msgstr "Ajouter un commentaire…"
 
 #: components/researchers/TasksPage.tsx:541
-#: lib/tasks.ts:89
+#: lib/tasks.ts:90
 msgid "Email to the researcher"
 msgstr "Email au chercheur"
 
@@ -15190,7 +15190,7 @@ msgid "Defended {0}"
 msgstr "Soutenue {0}"
 
 #: components/researchers/ThesisInfo.tsx:57
-#: lib/tasks.ts:96
+#: lib/tasks.ts:97
 msgid "In progress"
 msgstr "En cours"
 
@@ -17973,6 +17973,306 @@ msgstr "Fiche fusionnée"
 msgid "Grist copy of {month}/{year}"
 msgstr "Copie Grist de {month}/{year}"
 
+#: lib/followUp.ts:41
+msgid "{n, plural, one {arrival to add} other {arrivals to add}}"
+msgstr "{n, plural, one {arrivée à rattacher} other {arrivées à rattacher}}"
+
+#: lib/followUp.ts:42
+msgid "University accounts created in your lab with no Druid record yet"
+msgstr "Comptes de l’université créés dans votre laboratoire, sans fiche Druid"
+
+#: lib/followUp.ts:46
+msgid "{n, plural, one {departure to confirm} other {departures to confirm}}"
+msgstr "{n, plural, one {départ à confirmer} other {départs à confirmer}}"
+
+#: lib/followUp.ts:47
+msgid "A source says the person left or is leaving: enter the date"
+msgstr "Une source indique un départ : saisir la date"
+
+#: lib/followUp.ts:51
+msgid "{n, plural, one {departure without a date} other {departures without a date}}"
+msgstr "{n, plural, one {départ sans date} other {départs sans date}}"
+
+#: lib/followUp.ts:52
+msgid "The person left, but the end of the membership is missing"
+msgstr "La personne est partie, mais la fin d’appartenance manque"
+
+#: lib/followUp.ts:56
+msgid "{n, plural, one {person still in the lab?} other {people still in the lab?}}"
+msgstr "{n, plural, one {personne toujours dans le laboratoire ?} other {personnes toujours dans le laboratoire ?}}"
+
+#: lib/followUp.ts:57
+msgid "Shown as gone, but recently publishing with the lab"
+msgstr "Indiquée partie, mais publie encore avec le laboratoire"
+
+#: lib/followUp.ts:61
+msgid "{n, plural, one {PhD student now a doctor} other {PhD students now doctors}}"
+msgstr "{n, plural, one {doctorant devenu docteur} other {doctorants devenus docteurs}}"
+
+#: lib/followUp.ts:62
+msgid "Thesis defended: did they leave or stay with a new status?"
+msgstr "Thèse soutenue : départ, ou nouveau statut ?"
+
+#: lib/followUp.ts:66
+msgid "{n, plural, one {record to complete} other {records to complete}}"
+msgstr "{n, plural, one {fiche à compléter} other {fiches à compléter}}"
+
+#: lib/followUp.ts:67
+msgid "Employer, main lab or end of employment to enter"
+msgstr "Employeur, laboratoire principal ou fin d’emploi à saisir"
+
+#: lib/followUp.ts:71
+msgid "{n, plural, one {identifier proposed} other {identifiers proposed}}"
+msgstr "{n, plural, one {identifiant proposé} other {identifiants proposés}}"
+
+#: lib/followUp.ts:72
+msgid "Reliable matches: one click each"
+msgstr "Propositions sûres : un clic chacune"
+
+#: lib/followUp.ts:76
+msgid "{n, plural, one {case to review} other {cases to review}}"
+msgstr "{n, plural, one {cas à examiner} other {cas à examiner}}"
+
+#: lib/followUp.ts:77
+msgid "Several candidates with a clue, diverging names or identifiers"
+msgstr "Plusieurs candidats avec un indice, noms ou identifiants divergents"
+
+#: lib/followUp.ts:81
+msgid "{n, plural, one {researcher to contact} other {researchers to contact}}"
+msgstr "{n, plural, one {chercheur à contacter} other {chercheurs à contacter}}"
+
+#: lib/followUp.ts:82
+msgid "Two ORCID, two IdHAL, a profile to fix: a ready-to-copy email"
+msgstr "Deux ORCID, deux IdHAL, un profil à corriger : un courriel prêt à copier"
+
+#: lib/followUp.ts:86
+msgid "{n, plural, one {doubtful identifier} other {doubtful identifiers}}"
+msgstr "{n, plural, one {identifiant douteux} other {identifiants douteux}}"
+
+#: lib/followUp.ts:87
+msgid "An identifier that may belong to a namesake"
+msgstr "Un identifiant qui appartient peut-être à un homonyme"
+
+#: lib/followUp.ts:94
+msgid "Several sources (ORCID, publications, university account) show that this person left the lab."
+msgstr "Plusieurs sources (ORCID, publications, compte de l’université) montrent que cette personne a quitté le laboratoire."
+
+#: lib/followUp.ts:95
+msgid "Confirm the departure with its date. The year or the month is enough."
+msgstr "Confirmer le départ avec sa date. L’année ou le mois suffisent."
+
+#: lib/followUp.ts:98
+msgid "The person's ORCID profile shows a position elsewhere, or the end of the position here."
+msgstr "Le profil ORCID de la personne indique un poste ailleurs, ou la fin du poste ici."
+
+#: lib/followUp.ts:99
+#: lib/followUp.ts:103
+#: lib/followUp.ts:123
+msgid "Confirm the departure with its date, or say the person is still in the lab."
+msgstr "Confirmer le départ avec sa date, ou indiquer que la personne est toujours dans le laboratoire."
+
+#: lib/followUp.ts:102
+msgid "The recent publications of this person are signed with another institution."
+msgstr "Les publications récentes de cette personne sont signées avec un autre établissement."
+
+#: lib/followUp.ts:106
+msgid "Human resources reported the departure of this person."
+msgstr "Les ressources humaines ont signalé le départ de cette personne."
+
+#: lib/followUp.ts:107
+#: lib/followUp.ts:115
+msgid "Confirm the departure with its date."
+msgstr "Confirmer le départ avec sa date."
+
+#: lib/followUp.ts:110
+msgid "Human resources reported the retirement of this person."
+msgstr "Les ressources humaines ont signalé le départ à la retraite de cette personne."
+
+#: lib/followUp.ts:111
+msgid "Confirm the departure with its date, unless the person stays as emeritus."
+msgstr "Confirmer le départ avec sa date, sauf si la personne reste comme émérite."
+
+#: lib/followUp.ts:114
+msgid "Human resources reported the transfer of this person."
+msgstr "Les ressources humaines ont signalé la mutation de cette personne."
+
+#: lib/followUp.ts:118
+msgid "Human resources reported the death of this person."
+msgstr "Les ressources humaines ont signalé le décès de cette personne."
+
+#: lib/followUp.ts:119
+msgid "Enter the date; the record is then shown as gone."
+msgstr "Saisir la date ; la fiche apparaît ensuite comme partie."
+
+#: lib/followUp.ts:122
+msgid "The university account of this person, employed elsewhere and hosted here, is closing."
+msgstr "Le compte de l’université de cette personne, employée ailleurs et hébergée ici, est en fermeture."
+
+#: lib/followUp.ts:126
+msgid "A list said this person was leaving, but gave no date."
+msgstr "Une liste annonçait le départ de cette personne, sans date."
+
+#: lib/followUp.ts:127
+msgid "Enter the end of the membership, or confirm the membership if the person stays."
+msgstr "Saisir la fin d’appartenance, ou confirmer l’appartenance si la personne reste."
+
+#: lib/followUp.ts:130
+msgid "The record is closed, yet this person recently published with the lab."
+msgstr "La fiche est close, mais cette personne a publié récemment avec le laboratoire."
+
+#: lib/followUp.ts:131
+msgid "If the person came back, enter the date of return; otherwise close this task."
+msgstr "Si la personne est revenue, saisir la date de retour ; sinon, fermer cette tâche."
+
+#: lib/followUp.ts:134
+msgid "This PhD student defended the thesis (theses.fr)."
+msgstr "Ce doctorant a soutenu sa thèse (theses.fr)."
+
+#: lib/followUp.ts:135
+msgid "Say whether the person left the lab (date proposed: the defence) or stays with a new status."
+msgstr "Indiquer si la personne a quitté le laboratoire (date proposée : la soutenance) ou si elle reste avec un nouveau statut."
+
+#: lib/followUp.ts:138
+msgid "The record has no employer, so Druid cannot tell whether the person is staff of the university."
+msgstr "La fiche n’a pas d’employeur : Druid ne peut pas savoir si la personne est un personnel de l’université."
+
+#: lib/followUp.ts:139
+msgid "Enter the employer."
+msgstr "Saisir l’employeur."
+
+#: lib/followUp.ts:142
+msgid "This person appears in several labs and Druid does not know which membership is the main one."
+msgstr "Cette personne figure dans plusieurs laboratoires et Druid ne sait pas quelle appartenance est la principale."
+
+#: lib/followUp.ts:143
+msgid "Choose the main membership; say whether the others are current or ended."
+msgstr "Choisir l’appartenance principale ; indiquer si les autres sont en cours ou terminées."
+
+#: lib/followUp.ts:146
+msgid "A source gives an end of employment that the record does not have."
+msgstr "Une source donne une fin d’emploi absente de la fiche."
+
+#: lib/followUp.ts:147
+msgid "Enter the end of employment."
+msgstr "Saisir la fin d’emploi."
+
+#: lib/followUp.ts:150
+msgid "A reliable list places this person in two labs."
+msgstr "Une liste fiable place cette personne dans deux laboratoires."
+
+#: lib/followUp.ts:151
+msgid "Choose the main membership; enter the end of the other one if it is over."
+msgstr "Choisir l’appartenance principale ; saisir la fin de l’autre si elle est terminée."
+
+#: lib/followUp.ts:154
+msgid "This researcher has two ORCID profiles."
+msgstr "Ce chercheur a deux profils ORCID."
+
+#: lib/followUp.ts:155
+msgid "Send the ready-to-copy email asking the researcher to merge them."
+msgstr "Envoyer le courriel prêt à copier qui lui demande de les fusionner."
+
+#: lib/followUp.ts:158
+msgid "This researcher has no ORCID."
+msgstr "Ce chercheur n’a pas d’ORCID."
+
+#: lib/followUp.ts:159
+#: lib/followUp.ts:179
+msgid "Send the ready-to-copy email inviting the researcher to create one."
+msgstr "Envoyer le courriel prêt à copier qui l’invite à en créer un."
+
+#: lib/followUp.ts:162
+msgid "The ORCID profile of this researcher shows only a name."
+msgstr "Le profil ORCID de ce chercheur ne contient que son nom."
+
+#: lib/followUp.ts:163
+msgid "Send the ready-to-copy email inviting the researcher to complete it."
+msgstr "Envoyer le courriel prêt à copier qui l’invite à le compléter."
+
+#: lib/followUp.ts:166
+msgid "The ORCID profile of this researcher does not mention the position here."
+msgstr "Le profil ORCID de ce chercheur ne mentionne pas son poste ici."
+
+#: lib/followUp.ts:167
+msgid "Send the ready-to-copy email asking the researcher to add it."
+msgstr "Envoyer le courriel prêt à copier qui lui demande de l’ajouter."
+
+#: lib/followUp.ts:170
+msgid "The Scopus profile of this researcher is not linked to the ORCID profile."
+msgstr "Le profil Scopus de ce chercheur n’est pas relié à son profil ORCID."
+
+#: lib/followUp.ts:171
+msgid "Send the ready-to-copy email asking the researcher to link them."
+msgstr "Envoyer le courriel prêt à copier qui lui demande de les relier."
+
+#: lib/followUp.ts:174
+msgid "This researcher has two IdHAL."
+msgstr "Ce chercheur a deux IdHAL."
+
+#: lib/followUp.ts:175
+msgid "Send the ready-to-copy email; the merge is made by the HAL support."
+msgstr "Envoyer le courriel prêt à copier ; la fusion est faite par le support HAL."
+
+#: lib/followUp.ts:178
+msgid "This researcher has no IdHAL."
+msgstr "Ce chercheur n’a pas d’IdHAL."
+
+#: lib/followUp.ts:182
+msgid "The HAL profile of this researcher shows an old affiliation."
+msgstr "Le profil HAL de ce chercheur indique une affiliation ancienne."
+
+#: lib/followUp.ts:183
+msgid "Send the ready-to-copy email asking the researcher to update it."
+msgstr "Envoyer le courriel prêt à copier qui lui demande de la mettre à jour."
+
+#: lib/followUp.ts:186
+msgid "The publications of this researcher are split between several OpenAlex profiles."
+msgstr "Les publications de ce chercheur sont réparties entre plusieurs profils OpenAlex."
+
+#: lib/followUp.ts:187
+msgid "Send the ready-to-copy email explaining how to claim and merge them."
+msgstr "Envoyer le courriel prêt à copier qui explique comment les revendiquer et les fusionner."
+
+#: lib/followUp.ts:190
+msgid "This researcher has two Scopus author profiles."
+msgstr "Ce chercheur a deux profils d’auteur Scopus."
+
+#: lib/followUp.ts:191
+msgid "Send the ready-to-copy email; the merge is requested from Scopus."
+msgstr "Envoyer le courriel prêt à copier ; la fusion est demandée à Scopus."
+
+#: lib/followUp.ts:194
+msgid "The Scopus profile of this researcher mixes in someone else's publications."
+msgstr "Le profil Scopus de ce chercheur mélange les publications d’une autre personne."
+
+#: lib/followUp.ts:195
+msgid "Send the ready-to-copy email asking the researcher to request the fix."
+msgstr "Envoyer le courriel prêt à copier qui lui demande de faire corriger le profil."
+
+#: lib/followUp.ts:198
+msgid "The publications behind these identifiers never mention the university: they may belong to a namesake."
+msgstr "Les publications de ces identifiants ne mentionnent jamais l’université : ils appartiennent peut-être à un homonyme."
+
+#: lib/followUp.ts:199
+msgid "Check the identifier; remove it from the record if it is not this person's."
+msgstr "Vérifier l’identifiant ; le retirer de la fiche s’il n’est pas celui de cette personne."
+
+#: lib/followUp.ts:202
+msgid "The IdRef of this PhD student holds a thesis defended long ago: it may be a namesake."
+msgstr "L’IdRef de ce doctorant porte une thèse soutenue il y a longtemps : c’est peut-être un homonyme."
+
+#: lib/followUp.ts:203
+msgid "Check the IdRef; remove it from the record if it is not this person's."
+msgstr "Vérifier l’IdRef ; le retirer de la fiche s’il n’est pas celui de cette personne."
+
+#: lib/followUp.ts:206
+msgid "The same identifier is on two records of different people."
+msgstr "Le même identifiant figure sur les fiches de deux personnes différentes."
+
+#: lib/followUp.ts:207
+msgid "Remove it from the record of the person it does not belong to."
+msgstr "Le retirer de la fiche de la personne à qui il n’appartient pas."
+
 #: lib/gristService.ts:219
 msgid "Invalid ID"
 msgstr "ID invalide"
@@ -18277,77 +18577,81 @@ msgstr "Annuaire — appartenances à qualifier (ligne principale, simultanées 
 msgid "Directory — departure announced without a date: enter the membership end or confirm"
 msgstr "Annuaire — départ annoncé sans date : saisir la fin d’appartenance ou confirmer"
 
-#: lib/tasks.ts:87
+#: lib/tasks.ts:77
+msgid "Directory — two labs for one person: main membership, is the other one current?"
+msgstr "Annuaire — deux laboratoires pour une personne : appartenance principale, l’autre est-elle en cours ?"
+
+#: lib/tasks.ts:88
 msgid "Authorities correspondent (IdRef)"
 msgstr "Correspondante autorités (IdRef)"
 
-#: lib/tasks.ts:88
+#: lib/tasks.ts:89
 msgid "ABES batch (export)"
 msgstr "Lot ABES (export)"
 
-#: lib/tasks.ts:90
+#: lib/tasks.ts:91
 msgid "External support (provider)"
 msgstr "Support externe (fournisseur)"
 
-#: lib/tasks.ts:91
+#: lib/tasks.ts:92
 msgid "Internal (Druid)"
 msgstr "Interne (Druid)"
 
-#: lib/tasks.ts:95
+#: lib/tasks.ts:96
 msgid "To do"
 msgstr "À faire"
 
-#: lib/tasks.ts:97
+#: lib/tasks.ts:98
 msgid "Waiting"
 msgstr "En attente"
 
-#: lib/tasks.ts:98
-#: lib/tasks.ts:114
+#: lib/tasks.ts:99
+#: lib/tasks.ts:115
 msgid "Done"
 msgstr "Fait"
 
-#: lib/tasks.ts:99
-#: lib/tasks.ts:115
+#: lib/tasks.ts:100
+#: lib/tasks.ts:116
 msgid "Dropped"
 msgstr "Abandonnée"
 
-#: lib/tasks.ts:100
+#: lib/tasks.ts:101
 msgid "Resolved (verified)"
 msgstr "Résolue (vérifiée)"
 
-#: lib/tasks.ts:104
+#: lib/tasks.ts:105
 msgid "Low"
 msgstr "Basse"
 
-#: lib/tasks.ts:105
+#: lib/tasks.ts:106
 msgid "Normal"
 msgstr "Normale"
 
-#: lib/tasks.ts:106
+#: lib/tasks.ts:107
 msgid "High"
 msgstr "Haute"
 
-#: lib/tasks.ts:111
+#: lib/tasks.ts:112
 msgid "Taken over"
 msgstr "Prise en charge"
 
-#: lib/tasks.ts:112
+#: lib/tasks.ts:113
 msgid "Email prepared"
 msgstr "Email préparé"
 
-#: lib/tasks.ts:116
+#: lib/tasks.ts:117
 msgid "Reopened"
 msgstr "Réouverte"
 
-#: lib/tasks.ts:117
+#: lib/tasks.ts:118
 msgid "Reassigned"
 msgstr "Réassignée"
 
-#: lib/tasks.ts:118
+#: lib/tasks.ts:119
 msgid "Edited"
 msgstr "Modifiée"
 
-#: lib/tasks.ts:120
+#: lib/tasks.ts:121
 msgid "Resolved automatically"
 msgstr "Résolue automatiquement"
 

@@ -21,6 +21,7 @@ rubrique est réservée aux administrateurs.
 |---|---|
 | `scripts/sync_tasks.cjs` | règles de détection : crée, vérifie, ferme les tâches |
 | `scripts/lib/tasks_schema.cjs`, `lib/tasks.ts` | types de tâche, statuts, transitions (les deux fichiers portent les mêmes identifiants) |
+| `scripts/lib/follow_up.mjs`, `lib/followUp.ts` | « Mon suivi » : famille et public de chaque type de tâche (gestion du laboratoire, identifiants, équipe centrale), cartes, textes « pourquoi » et « que faire », familles d'alignement |
 | `scripts/lib/work_services.cjs` | ce que font les routes « À traiter » de `server.cjs` |
 | `lib/work/pg/workPorts.ts` | tâches, arbitrages et journaux sur PostgreSQL |
 | `lib/directory/duplicates.ts` | groupes de lignes qui partagent un uid |
