@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Sparkles, Search, X } from 'lucide-react';
+import { Sparkles, X } from 'lucide-react';
 import { DashboardDataset, DashboardPublication } from './types';
 import { YearRange } from './overviewAggregates';
 import { PubFilters } from './publicationFilters';
@@ -18,6 +18,7 @@ import { YearlyEvolutionChart } from './charts/YearlyEvolutionChart';
 import { numberLocale } from '../../lib/i18n';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
+import { ThemeKeyAdder } from './ThemeKeyAdder';
 
 /**
  * Thematic AI analysis — step 1 « cadrage » (phase 3): free input of a
@@ -49,7 +50,6 @@ const ThemeFraming: React.FC<{
   const [analyzedFor, setAnalyzedFor] = useState<string | null>(null);
   const [themeKeys, setThemeKeys] = useState<string[] | null>(null);
   const [themeDomains, setThemeDomains] = useState<string[]>([]);
-  const [addQuery, setAddQuery] = useState('');
   const [synthStatus, setSynthStatus] = useState<'idle' | 'loading' | 'error'>('idle');
   const [synthError, setSynthError] = useState<string | null>(null);
   const [synthResult, setSynthResult] = useState<{
@@ -137,14 +137,7 @@ const ThemeFraming: React.FC<{
     }
   };
 
-  const addable = useMemo(() => {
-    const q = addQuery.trim().toLowerCase();
-    if (q.length < 2 || themeKeys == null) return [];
-    const selected = new Set(themeKeys);
-    return [...candidates.subfields, ...candidates.topics]
-      .filter((k) => !selected.has(k) && k.toLowerCase().includes(q))
-      .slice(0, 8);
-  }, [addQuery, candidates, themeKeys]);
+  const addCandidates = useMemo(() => [...candidates.subfields, ...candidates.topics], [candidates]);
 
   return (
     <div className="glass-card p-4 flex flex-col gap-3">
@@ -207,32 +200,12 @@ const ThemeFraming: React.FC<{
               ))}
             </div>
           )}
-          <div className="relative w-full max-w-sm">
-            <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-lighter" />
-            <input
-              className="input-soft !w-full !pl-7 py-1 text-xs"
-              placeholder={t`+ add a subject…`}
-              value={addQuery}
-              onChange={(e) => setAddQuery(e.target.value)}
-            />
-            {addable.length > 0 && (
-              <div className="absolute z-10 mt-1 w-full glass-card-strong p-1 flex flex-col gap-0.5 max-h-48 overflow-y-auto">
-                {addable.map((k) => (
-                  <button
-                    key={k}
-                    type="button"
-                    onClick={() => {
-                      setThemeKeys([...themeKeys, k]);
-                      setAddQuery('');
-                    }}
-                    className="text-left px-2.5 py-1 rounded-md text-xs text-ink dark:text-[#f5f2ea] hover:bg-accent/20 dark:hover:bg-accent/15 cursor-pointer"
-                  >
-                    {k}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+          <ThemeKeyAdder
+            candidates={addCandidates}
+            selected={themeKeys}
+            placeholder={t`+ add a subject…`}
+            onAdd={(k) => setThemeKeys([...themeKeys, k])}
+          />
 
           {themeKeys.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 pt-1">

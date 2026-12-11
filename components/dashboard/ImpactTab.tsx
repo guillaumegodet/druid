@@ -17,10 +17,11 @@ import { TopByYearChart } from './charts/TopByYearChart';
 import { FwciHistogramChart } from './charts/FwciHistogramChart';
 import { FwciMeanByGroupChart, TopByGroupChart } from './charts/ImpactGroupCharts';
 import { numberLocale } from '../../lib/i18n';
-import { doiUrl } from '../../lib/doi';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { saveCsv } from '../../lib/download';
 import { subTabClass } from './subTabClass';
+import { Pager, paginate } from './Pager';
+import { DoiTitle } from './DoiTitle';
 
 const TEAM_UNKNOWN = 'Non identifié';
 // Local name kept: it is the placeholder of a translated message.
@@ -129,9 +130,7 @@ const TopPublicationsTable: React.FC<{ dataset: DashboardDataset; range: YearRan
     () => topPublicationRows(dataset.publications, dataset.authors, range, kind),
     [dataset, range, kind],
   );
-  const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
-  const currentPage = Math.min(page, pageCount - 1);
-  const pageRows = rows.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
+  const { pageCount, currentPage, pageRows } = paginate(rows, page, PAGE_SIZE);
 
   const kinds: { key: TopTableKind; label: string }[] = [
     { key: 'top1', label: t`Top 1%` },
@@ -204,13 +203,7 @@ const TopPublicationsTable: React.FC<{ dataset: DashboardDataset; range: YearRan
                   <tr key={`${r.doi ?? r.title}-${i}`} className="border-t border-ink/5 dark:border-white/5 align-top">
                     <td className="px-3 py-2 font-semibold text-ink dark:text-[#f5f2ea]">{r.year}</td>
                     <td className="px-3 py-2 text-ink dark:text-[#f5f2ea]">
-                      {r.doi ? (
-                        <a href={doiUrl(r.doi) ?? undefined} target="_blank" rel="noreferrer" className="hover:underline">
-                          {r.title ?? r.doi}
-                        </a>
-                      ) : (
-                        r.title ?? '—'
-                      )}
+                      <DoiTitle title={r.title} doi={r.doi} />
                     </td>
                     <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{r.authors || '—'}</td>
                     <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{r.journal ?? '—'}</td>
@@ -226,19 +219,7 @@ const TopPublicationsTable: React.FC<{ dataset: DashboardDataset; range: YearRan
               </tbody>
             </table>
           </div>
-          {pageCount > 1 && (
-            <div className="flex items-center justify-between px-5 py-3 border-t border-ink/5 dark:border-white/5 text-sm text-muted dark:text-[#c3beb0]">
-              <button type="button" className="btn-pill px-3 py-1 text-[13px] disabled:opacity-40" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>
-                ← <Trans>Previous</Trans>
-              </button>
-              <span>
-                <Trans>Page {currentPage + 1} / {pageCount}</Trans>
-              </span>
-              <button type="button" className="btn-pill px-3 py-1 text-[13px] disabled:opacity-40" disabled={currentPage >= pageCount - 1} onClick={() => setPage(currentPage + 1)}>
-                <Trans>Next</Trans> →
-              </button>
-            </div>
-          )}
+          <Pager page={currentPage} pageCount={pageCount} onPage={setPage} />
         </>
       )}
     </div>
