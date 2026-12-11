@@ -60,7 +60,7 @@ const pgUrl = process.env.DATABASE_URL_APP;
 describe.skipIf(!pgUrl)('Centrale-only routes on PostgreSQL through Hyperdrive (lot 10 d)', () => {
   const instance = resolveInstance({}, parseInstanceConfig({
     slug: 'ecole', label: 'École fictive', target: 'cloudflare', domains: ['ecole.example.org'], access: 'cloudflare-access',
-    readOnly: false, storage: 'postgres', capabilities: { HAS_STATUS_VALIDATION: false }, features: { news: true, newsletter: true },
+    readOnly: false, storage: 'postgres', capabilities: { HAS_PRESENCE: false }, features: { news: true, newsletter: true },
     admins: [], openalexMailto: null, secrets: ['ILAAS_API_KEY'],
   }).config);
   const env = { HYPERDRIVE: { connectionString: pgUrl }, ILAAS_API_KEY: 'ki' };

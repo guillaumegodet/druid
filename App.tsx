@@ -832,7 +832,7 @@ function App() {
             onOpenDuplicates={isSuperAdmin() ? () => openTodo() : undefined}
             duplicatesCount={tasksState.openCount + conflictsState.openCount + fieldConflictsState.openCount}
             onMergeResearchers={writable ? (rowIds) => setMergeRowIds(rowIds) : undefined}
-            onImportReliableList={writable && hasCapability('HAS_STATUS_VALIDATION') ? () => setReliableListOpen(true) : undefined}
+            onImportReliableList={writable && hasCapability('HAS_PRESENCE') ? () => setReliableListOpen(true) : undefined}
             onImportSite={writable && canUseEstablishmentTools() ? () => setSiteImportOpen(true) : undefined}
             onImportFile={writable && canUseEstablishmentTools() ? () => setFileImportOpen(true) : undefined}
             onOpenStaffDashboard={dashboardSlugs.length > 0 ? openStaffDashboard : undefined}

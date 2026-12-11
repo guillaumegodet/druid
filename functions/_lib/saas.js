@@ -85,7 +85,8 @@ export const tenantInstance = ({ tenant, plan }) => {
     label: tenant.label,
     // Suspended or provisioning: readable by its members, no write anywhere (storage and UI).
     readOnly: tenant.status !== 'active',
-    statusValidation: !!settings.capabilities?.HAS_STATUS_VALIDATION,
+    // HAS_STATUS_VALIDATION: former name, still read for one version.
+    presence: !!(settings.capabilities?.HAS_PRESENCE ?? settings.capabilities?.HAS_STATUS_VALIDATION),
     storage: 'postgres',
     features: { news: false, newsletter: false },
     // Rights come from the members (functions/api/me.js), never from a list of admins.

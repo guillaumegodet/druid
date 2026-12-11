@@ -89,7 +89,7 @@ Optional technical variables, not described by the registry: `INSTANCES_REPO` (d
 `wrangler pages dev` only.
 
 **Overrides (transition only).** These variables are still honoured, field by field, when present and non-empty,
-and win over `instance.json`: `INSTANCE_LABEL`, `READ_ONLY`, `SHOW_STATUS_VALIDATION`, `ADMIN_EMAILS`,
+and win over `instance.json`: `INSTANCE_LABEL`, `READ_ONLY`, `SHOW_PRESENCE` (former name `SHOW_STATUS_VALIDATION`, still read for one version), `ADMIN_EMAILS`,
 `OPENALEX_MAILTO` (the Grist variables are no longer read since lot 12 a). The build log
 names each one found (« repeats instance.json » or « overrides instance.json »): remove it from the dashboard, after
 moving its value into `instance.json` when it differs. Without `instance.json` (instance not migrated yet), they

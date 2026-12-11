@@ -31,7 +31,7 @@ const pgReg = parseInstanceConfig(demoFile).config;
 const pgDemo = resolveInstance({}, pgReg);
 const privReg = parseInstanceConfig({
   slug: 'ecole', label: 'École fictive', target: 'cloudflare', domains: ['ecole.example.org'], access: 'cloudflare-access',
-  readOnly: false, storage: 'postgres', capabilities: { HAS_STATUS_VALIDATION: true }, features: { news: true, newsletter: false },
+  readOnly: false, storage: 'postgres', capabilities: { HAS_PRESENCE: true }, features: { news: true, newsletter: false },
   admins: ['admin@example.org'], openalexMailto: 'veille@example.org', secrets: [],
 }).config;
 const ecole = resolveInstance({}, privReg);
