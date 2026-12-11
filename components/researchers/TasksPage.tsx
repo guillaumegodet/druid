@@ -42,7 +42,7 @@ interface Props {
 
 type QualifyHandler = (args: { rowIds: number[]; principalRowId?: number; mode: QualifyMode; endDate?: string }) => Promise<void>;
 /** Rows of a person to qualify: one loaded record per unqualified directory row (lib/directory/people.ts groupQualifiedRows). */
-type QualifyRow = { gristRowId: number; name: string; labo: string; validated: boolean };
+type QualifyRow = { gristRowId: number; name: string; labo: string; confirmedOn: string };
 
 type StatusFilter = 'open' | 'all' | TaskStatus;
 const TASK_LAB_URL_KEY = 'taskLab';
@@ -137,7 +137,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
     const uid = x.uid_dyna.toLowerCase();
     return researchers.filter((r) => r.gristRowId && String(r.uid || '').toLowerCase() === uid).map((r) => ({
       gristRowId: r.gristRowId!, name: `${r.lastName.toUpperCase()} ${r.firstName}`.trim(),
-      labo: r.affiliations?.[0]?.structureName || '', validated: !!r.validation?.validated,
+      labo: r.affiliations?.[0]?.structureName || '', confirmedOn: r.affiliations?.[0]?.confirmation?.date || '',
     }));
   };
 

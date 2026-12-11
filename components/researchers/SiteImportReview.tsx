@@ -43,8 +43,8 @@ export const SiteImportReview: React.FC<SiteImportReviewProps> = ({ onClose, onA
   const [teams, setTeams] = useState<Set<string>>(new Set());
   const [creations, setCreations] = useState<Set<number>>(new Set());
   const [fields, setFields] = useState<Set<string>>(new Set());
-  const [validate, setValidate] = useState<Set<number>>(new Set());
-  const [validateNew, setValidateNew] = useState(false);
+  const [confirm, setConfirm] = useState<Set<number>>(new Set());
+  const [confirmNew, setConfirmNew] = useState(false);
 
   const loadFile = async (file: File) => {
     setError(''); setPlan(null); setResult(null); setFileName(file.name);
@@ -58,7 +58,7 @@ export const SiteImportReview: React.FC<SiteImportReviewProps> = ({ onClose, onA
       setTeams(new Set(p.teams.toCreate.map((tm) => tm.acronym)));
       setCreations(new Set(p.creations.map((c) => c.index)));
       setFields(new Set(p.matches.flatMap((m) => m.complements.map((c) => fieldKey(m.index, c.field)))));
-      setValidate(new Set());
+      setConfirm(new Set());
     } catch (err) {
       setError(apiErrorText(err) || t`The file could not be read.`);
     } finally {
@@ -74,7 +74,7 @@ export const SiteImportReview: React.FC<SiteImportReviewProps> = ({ onClose, onA
 
   const withComplements = useMemo(() => plan?.matches.filter((m) => m.complements.length) ?? [], [plan]);
   const withDifferences = useMemo(() => plan?.matches.filter((m) => m.differences.length) ?? [], [plan]);
-  const toValidate = useMemo(() => plan?.matches.filter((m) => m.toValidate) ?? [], [plan]);
+  const toConfirm = useMemo(() => plan?.matches.filter((m) => m.toConfirm) ?? [], [plan]);
   /** Fields with differences, to tick a whole field at once (« the site is right for the teams »). */
   const differenceFields = useMemo(() => [...new Set(withDifferences.flatMap((m) => m.differences.map((d) => d.field)))], [withDifferences]);
   const keysOfField = (field: SiteField) => withDifferences.filter((m) => m.differences.some((d) => d.field === field)).map((m) => fieldKey(m.index, field));
@@ -86,7 +86,7 @@ export const SiteImportReview: React.FC<SiteImportReviewProps> = ({ onClose, onA
   };
 
   const selectedFields = [...fields].map((k) => { const [i, f] = k.split(':'); return { index: Number(i), field: f as SiteField }; });
-  const total = teams.size + creations.size + new Set(selectedFields.map((f) => f.index)).size + validate.size;
+  const total = teams.size + creations.size + new Set(selectedFields.map((f) => f.index)).size + confirm.size;
   /** Value shown for a field: the membership type by its label, the « No research duty » box as ticked / unticked,
    * the others as written. */
   const shown = (field: SiteField, value: string) =>
@@ -95,7 +95,7 @@ export const SiteImportReview: React.FC<SiteImportReviewProps> = ({ onClose, onA
 
   const apply = async () => {
     if (!plan || !document) return;
-    const selection: SiteImportSelection = { teams: [...teams], creations: [...creations], fields: selectedFields, validate: [...validate], validateNew };
+    const selection: SiteImportSelection = { teams: [...teams], creations: [...creations], fields: selectedFields, confirm: [...confirm], confirmNew };
     setBusy(true); setError('');
     try {
       setResult(await DirectoryApi.siteImportApply(document, selection));
@@ -141,7 +141,7 @@ export const SiteImportReview: React.FC<SiteImportReviewProps> = ({ onClose, onA
             <div className={`${panel} p-4 space-y-1 text-[13px] text-ink dark:text-[#f5f2ea]`}>
               <p className="flex items-center gap-1.5 font-semibold"><CheckCircle2 className="w-4 h-4 text-[#1f7a4d] dark:text-[#5fd39a]" /> <Trans>Import applied</Trans></p>
               {result.teamsCreated > 0 && <p><Plural value={result.teamsCreated} one="# team created." other="# teams created." /></p>}
-              <p><Trans>{result.created} created, {result.updated} updated, {result.validated} validated.</Trans></p>
+              <p><Trans>{result.created} created, {result.updated} updated, {result.confirmed} memberships confirmed.</Trans></p>
               {result.stale > 0 && <p><Plural value={result.stale} one="# item skipped: the directory changed since the preview." other="# items skipped: the directory changed since the preview." /></p>}
               {result.errors.map((e) => <p key={`${e.index}-${e.name}`} className="text-[#b23b3b] dark:text-[#f08c8c]">{e.name} — {e.error}</p>)}
             </div>
@@ -205,8 +205,8 @@ export const SiteImportReview: React.FC<SiteImportReviewProps> = ({ onClose, onA
                     ))}
                   </div>
                   <label className="flex items-center gap-2 px-4 py-2 border-t border-ink/5 dark:border-white/5 text-[12.5px] font-semibold text-ink dark:text-[#f5f2ea] cursor-pointer">
-                    <input type="checkbox" className={box} checked={validateNew} onChange={(e) => setValidateNew(e.target.checked)} />
-                    <Trans>Validate the created records too (the site is a reliable list)</Trans>
+                    <input type="checkbox" className={box} checked={confirmNew} onChange={(e) => setConfirmNew(e.target.checked)} />
+                    <Trans>Confirm the membership of the created records too (the site is a reliable list)</Trans>
                   </label>
                 </div>
               )}
@@ -264,21 +264,21 @@ export const SiteImportReview: React.FC<SiteImportReviewProps> = ({ onClose, onA
                 </div>
               )}
 
-              {toValidate.length > 0 && (
+              {toConfirm.length > 0 && (
                 <div className={panel}>
                   <div className={`${panelHead} text-ink dark:text-[#f5f2ea] bg-white/50 dark:bg-white/5 flex-wrap`}>
-                    <ShieldCheck className="w-3.5 h-3.5" /> <Plural value={toValidate.length} one="# member present on the site, not validated" other="# members present on the site, not validated" />
+                    <ShieldCheck className="w-3.5 h-3.5" /> <Plural value={toConfirm.length} one="# member present on the site, membership not confirmed" other="# members present on the site, membership not confirmed" />
                     <span className="flex-1" />
                     <label className="inline-flex items-center gap-1 cursor-pointer">
-                      <input type="checkbox" className={box} checked={toValidate.every((m) => validate.has(m.index))}
-                        onChange={(e) => setValidate(e.target.checked ? new Set(toValidate.map((m) => m.index)) : new Set())} />
-                      <Trans>validate all</Trans>
+                      <input type="checkbox" className={box} checked={toConfirm.every((m) => confirm.has(m.index))}
+                        onChange={(e) => setConfirm(e.target.checked ? new Set(toConfirm.map((m) => m.index)) : new Set())} />
+                      <Trans>confirm all</Trans>
                     </label>
                   </div>
                   <div className="max-h-48 overflow-auto divide-y divide-ink/5 dark:divide-white/5">
-                    {toValidate.map((m) => (
+                    {toConfirm.map((m) => (
                       <label key={m.index} className={`${row} cursor-pointer hover:bg-accent/10`}>
-                        <input type="checkbox" className={box} checked={validate.has(m.index)} onChange={() => toggle(validate, m.index, setValidate)} />
+                        <input type="checkbox" className={box} checked={confirm.has(m.index)} onChange={() => toggle(confirm, m.index, setConfirm)} />
                         <span className="font-semibold">{m.name}</span>
                       </label>
                     ))}
@@ -311,7 +311,7 @@ export const SiteImportReview: React.FC<SiteImportReviewProps> = ({ onClose, onA
                     {plan.absent.map((a) => (
                       <div key={a.researcherId} className={row}>
                         <span className="font-semibold">{a.name}</span>
-                        <span className="text-muted dark:text-[#a8a293]">{[a.grade, a.team, a.validated ? t`validated` : ''].filter(Boolean).join(' · ')}</span>
+                        <span className="text-muted dark:text-[#a8a293]">{[a.grade, a.team, a.confirmed ? t`membership confirmed` : ''].filter(Boolean).join(' · ')}</span>
                       </div>
                     ))}
                   </div>

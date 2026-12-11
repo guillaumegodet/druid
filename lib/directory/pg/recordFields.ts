@@ -108,6 +108,8 @@ export const readRecordFields = (p: Record<string, any>, m: Record<string, any>,
   out.membership_type = m.type ?? '';
   out.rattachement = raw('rattachement') ?? (m.role ?? '');
   out.doublon_decision = m.duplicate_decision ?? '';
+  // Read only: written by the confirmations (POST people/confirmations), never by a record write.
+  out.confirmed_on = m.confirmed_on ? String(m.confirmed_on).slice(0, 10) : '';
   return out;
 };
 
@@ -249,6 +251,7 @@ export const writeRecordFields = async (trx: Transaction<DB>, personId: string, 
       case 'validated': set.presence_validated = value === true || value === 'true' || value === 1; continue;
       // Read only (merged by source): a record written back with it does not keep it in `extra`.
       case 'no_research_duty': done(field); continue;
+      case 'confirmed_on': done(field); continue;
       // Retired field (former HR label, replaced by « Sans obligation de recherche »): a merge log snapshot may
       // still carry it; it is dropped.
       case 'LIB_TYPE_EMPLOI': done(field); continue;

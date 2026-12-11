@@ -2,7 +2,8 @@
  * export_abes.ts — « enrichissement IdRef » export for ABES from the command line
  * (help/src/content/docs/guides/identifiants/export-abes.mdx). Same engine as the Druid modal (lib/abesExport.ts),
  * but the records are projected directly from the directory rows (without the front end's LDAP layer):
- *   status = `validated_status` if the record is validated, otherwise derived from `statut_dyna`;
+ *   status = derived from `statut_dyna` and the employment end (decision 0017: no validated status any more);
+ *   confirmation = `confirmed_on` of the membership row;
  *   employer = label from the Etablissements table; lab = LABO column (+ `rattachement`).
  * Reads the `idref_align_cache.json` cache produced by `scripts/sync_idref.cjs --mode=verify`.
  *
@@ -13,7 +14,7 @@
  *   --employer=NANTES UNIVERSITE   (repeatable; default: NANTES UNIVERSITE)
  *   --labo=LS2N                    (repeatable; default: all)
  *   --status=INTERNE               (repeatable; default: INTERNE)
- *   --all-validation               (default: validated records only)
+ *   --all-confirmation             (default: rows with a confirmed membership only; --all-validation still read)
  *   --keep-doctorants              (default: DOCTORANT and VACATAIRE excluded)
  *   --no-notes                     (default: 340 notes proposed)
  *   `--sans-notice`                (sans_notice sheet)
@@ -28,8 +29,6 @@ import { computeAbesDiff, AbesExportOptions, abesTaskTypes } from '../lib/abesEx
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const tasksSchema = require('./lib/tasks_schema.cjs');
 import { normalizeFuzzyDate, isFuzzyDatePast } from '../lib/dates';
-import { normStatus } from '../lib/validation';
-import { Presence } from '../types';
 import type { Researcher, Structure } from '../types';
 import type { Institution } from '../lib/gristService';
 import { jobContext, jobStorageFromEnv, JobStorage } from '../lib/directory/jobStorage';
@@ -56,7 +55,7 @@ const options: AbesExportOptions = {
   employers: employers.length ? employers : ['NANTES UNIVERSITE'],
   labos,
   statuses: statuses.length ? statuses : ['INTERNE'],
-  validatedOnly: !flag('all-validation'),
+  confirmedOnly: !flag('all-confirmation') && !flag('all-validation'),
   excludeEmploymentTypes: flag('keep-doctorants') ? [] : ['DOCTORANT', 'VACATAIRE'],
   proposeNotes: !flag('no-notes'),
   includeSansNotice: flag('sans-notice'),
@@ -91,11 +90,6 @@ async function main() {
     const id = uid || `g${r.id}`;
     rowIdByUid.set(id, r.id);
     if (f.ABES_export_hash) alreadySent[id] = String(f.ABES_export_hash);
-    const validated = f.validated === true;
-    // Validated presence (PRESENT / DEPART / PARTI; INTERNE / EXTERNE before 2026-10-07) → the status this
-    // CLI filters on: the employer filter (Nantes Université by default) carries the « internal » part.
-    const vp = normStatus(f.validated_status);
-    const vs = vp === Presence.PRESENT ? 'INTERNE' : vp || '';
     // A past Grist employment end counts as a departure even if statut_dyna (LDAP) is still ACTIF (LDAP
     // lagging): same rule as lib/gristService.ts::isEmploymentEnded, otherwise a departed employee is
     // exported to ABES as an active internal (medium review of scripts/, finding export_abes.ts).
@@ -104,13 +98,13 @@ async function main() {
     return {
       id, uid, gristRowId: r.id, civility: '', lastName: String(f.Nom || ''), firstName: String(f.Prenom || ''), displayName: `${f.Nom || ''} ${f.Prenom || ''}`.trim(),
       email: String(f.Email || ''), birthDate: gristDate(f.DATE_DE_NAISSANCE_JJ_MM_AAAA),
-      status: (validated && vs ? vs : derived) as Researcher['status'],
+      status: derived as Researcher['status'],
       employment: { employer: etabById.get(f.Employeur)?.name || '', grade: String(f.Corps_grade || ''), contractType: String(f.TYPE_EMPLOI || ''), startDate: gristDate(f.employment_start_date), endDate: gristDate(f.employment_end_date) },
       // Membership dates (affiliation_*_date, since 2026-09-14), employment start as a fallback like the app.
-      affiliations: [{ structureName: String(f.LABO || ''), team: String(f.team || ''), startDate: gristDate(f.affiliation_start_date) || gristDate(f.employment_start_date), endDate: gristDate(f.affiliation_end_date), isPrimary: true, role: f.rattachement || undefined }],
+      affiliations: [{ structureName: String(f.LABO || ''), team: String(f.team || ''), startDate: gristDate(f.affiliation_start_date) || gristDate(f.employment_start_date), endDate: gristDate(f.affiliation_end_date), isPrimary: true, role: f.rattachement || undefined,
+        ...(f.confirmed_on ? { confirmation: { date: String(f.confirmed_on) } } : {}) }],
       groups: [],
       identifiers: { orcid: String(f.ORCID || ''), idref: String(f.IdRef || ''), halId: String(f.IdHAL || ''), scopusId: f.ID_SCOPUS ? String(f.ID_SCOPUS) : '' },
-      validation: { validated, validationSource: String(f.validation_source || ''), validationScope: ['statut', 'rattachement'] },
     };
   });
 

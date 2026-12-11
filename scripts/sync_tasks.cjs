@@ -45,8 +45,8 @@
  *                    closing, end dates), and a publications-only signal once the home LDAP account is active
  *                    (docs/domaines/binomes-reseau.md)
  *   parcours_statut_incoherent  ended record still publishing locally / with an open ORCID position there; the ORCID
- *                    signal alone yields to a departure a reliable source confirms (validated list, home LDAP account
- *                    gone or closing): the ORCID profile is then out of date
+ *                    signal alone yields to a departure another source reports (home LDAP account gone or closing,
+ *                    retirement): the ORCID profile is then out of date
  *   parcours_identifiant_suspect  identifiers whose publications / Scopus profile never mention the
  *                    institution (alignment control); not for a person employed by another institution
  *   doctorant_these  record still a PhD student (TYPE_EMPLOI or Corps_grade DOCTORANT, not gone) whose IdRef has a
@@ -63,7 +63,7 @@
  *                    of migration 002 (records validated EXTERNE without employer, release 1.6.0): such a task
  *                    only matters while the record carries an LDAP uid — without one (`ext_` or empty),
  *                    lib/presence.ts isHomeStaff already counts the person outside the institution. Closed as
- *                    `resolue_auto` once the record has no LDAP uid, has an employer, is validated gone, or was deleted.
+ *                    `resolue_auto` once the record has no LDAP uid, has an employer, is gone, or was deleted.
  *   abes_orcid       Annuaire ORCID missing from the IdRef record (lot ABES channel)
  *   abes_idhal       Annuaire IdHAL missing from the IdRef record (lot ABES channel)
  *
@@ -83,6 +83,7 @@ const common = require('./lib/align_common.cjs');
 const schema = require('./lib/tasks_schema.cjs');
 // Home institution, shared with lib/validation.ts (ES module loaded by require(), Node 24).
 const { normEmployer, isExternalEmployer } = require('./lib/home_employer.mjs');
+const { presenceFromFacts, isRetireeWithoutEmeritus } = require('./lib/presence.mjs');
 
 const APPLY = common.hasFlag('apply');
 const AUTHOR = 'druid:regles';
@@ -389,15 +390,14 @@ function employerTaskSettled(rec, ctx) {
   const f = rec.fields;
   const employer = f.Employeur ? employerLabelRef(f.Employeur, ctx.etablissements) : '';
   if (employer) return `Employeur renseigné (${employer}).`;
-  if (/^PARTI$/i.test(String(f.validated_status || '').trim())) return 'Personne validée partie : l’employeur ne compte plus pour la présence.';
+  const p = presenceOf(f, ctx);
+  if (p.presence === 'PARTI') return `Druid compte la personne partie (${p.why}) : l’employeur ne compte plus pour la présence.`;
   const uid = String(f.uid_dyna || '').trim();
   if (uid && !uid.startsWith('ext_')) return '';
   return 'Fiche sans uid LDAP (ext_ ou vide) : Druid la compte déjà hors de l’établissement (externe), l’employeur n’est pas nécessaire.';
 }
 
-// ── Presence as Druid shows it (lib/presence.ts derivePresence, ported: this script cannot import TypeScript) ──
-/** An employment end this close is an announced departure (lib/presence.ts DEPARTURE_NOTICE_MONTHS). */
-const DEPARTURE_NOTICE_MONTHS = 3;
+// ── Presence as Druid shows it (scripts/lib/presence.mjs, the rule lib/presence.ts uses) ──
 /** Fuzzy date of a cell (YYYY, YYYY-MM, YYYY-MM-DD; Grist epoch seconds read as a day). */
 const fuzzyOf = (v) => (typeof v === 'number' && v ? new Date(v * 1000).toISOString().slice(0, 10) : String(v || '').trim());
 /** Last day a fuzzy date may mean (« 2027 » → 2027-12-31), '' when not a date — lib/dates.ts fuzzyDateUpperBound. */
@@ -408,16 +408,6 @@ const fuzzyUpper = (v) => {
   const day = m[3] ? Number(m[3]) : new Date(Date.UTC(Number(m[1]), month, 0)).getUTCDate();
   return `${m[1]}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 };
-const isPastFuzzy = (v) => { const u = fuzzyUpper(v); return !!u && u < today; };
-const monthsFromToday = (n) => { const d = new Date(`${today}T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 10); };
-const isTrueCell = (v) => v === true || v === 1 || v === 'true' || v === 'OUI' || v === 'oui' || v === 'yes';
-/** Presence set by a reliable list covering the status (lib/validation.ts normStatus), '' otherwise. */
-const validatedPresenceOf = (f) => {
-  if (!isTrueCell(f.validated) || !String(f.validation_scope || '').includes('statut')) return '';
-  const s = normEmployer(f.validated_status);
-  if (s === 'PRESENT' || s === 'INTERNE' || s === 'EXTERNE') return 'PRESENT';
-  return s === 'DEPART' || s === 'PARTI' ? s : '';
-};
 /** LDAP state of a record: 'none' (ext_ or no uid), 'gone' (uid absent from the cache), 'closing' (D) or 'active'. */
 const ldapStateOf = (f, ctx) => {
   const uid = String(f.uid_dyna || '').trim();
@@ -427,38 +417,36 @@ const ldapStateOf = (f, ctx) => {
   if (etat === undefined || etat === null) return 'gone';
   return String(etat).trim().toUpperCase().startsWith('D') ? 'closing' : 'active';
 };
-/** Departure the sources report (lib/presence.ts observedDeparture): { presence, why } or null. An employment end
- * that ended before `endsAfter` (date of a validation that saw the person still there) is skipped. */
-function observedDepartureOf(f, ctx, endsAfter) {
-  const uid = String(f.uid_dyna || '').trim();
-  if (!isExternalEmployerRef(f.Employeur, ctx.etablissements)) {
-    const l = ldapStateOf(f, ctx);
-    if (l === 'gone') return { presence: 'PARTI', why: `compte LDAP ${uid} disparu` };
-    if (l === 'closing') return { presence: 'DEPART', why: `compte LDAP ${uid} en fermeture` };
-  }
-  const end = fuzzyUpper(f.employment_end_date);
-  if (!end || (endsAfter && end < endsAfter)) return null;
-  if (end < today) return { presence: 'PARTI', why: 'fin d’emploi passée' };
-  if (end <= monthsFromToday(DEPARTURE_NOTICE_MONTHS)) return { presence: 'DEPART', why: 'fin d’emploi dans moins de 3 mois' };
-  return null;
-}
+/** Why the presence is what it is, in the words of the task texts (reasons of scripts/lib/presence.mjs). */
+const PRESENCE_WHY = {
+  membership_end_past: () => 'fin d’appartenance passée',
+  retired: () => 'retraité sans éméritat',
+  ldap_gone: (uid) => `compte LDAP ${uid} disparu`,
+  ldap_closing: (uid) => `compte LDAP ${uid} en fermeture`,
+  employment_end_past: () => 'fin d’emploi passée',
+  employment_end_soon: () => 'fin d’emploi dans moins de 3 mois',
+  membership_end_soon: () => 'fin d’appartenance dans moins de 3 mois',
+};
 
 /**
- * Presence of an Annuaire row as Druid computes it (same order as lib/presence.ts derivePresence, without the
- * « retired without emeritus » signal, which only makes this one see fewer departures): { presence, why }.
- * A validated presence yields to a departure the sources report since (rule 2 of 2026-12-08).
+ * Presence of an Annuaire row as Druid computes it (lib/presence.ts derivePresence, same module):
+ * { presence, reason, why }. An LDAP cache that is empty or missing says nothing, as in Druid.
  */
 function presenceOf(f, ctx) {
-  if (isPastFuzzy(f.employment_end_date) && isPastFuzzy(f.affiliation_end_date)) return { presence: 'PARTI', why: 'fins d’emploi et d’appartenance passées' };
-  const validated = validatedPresenceOf(f);
-  if (validated) {
-    const observed = observedDepartureOf(f, ctx, fuzzyUpper(f.validation_date));
-    if (observed && (validated === 'PRESENT' || (validated === 'DEPART' && observed.presence === 'PARTI'))) {
-      return { presence: observed.presence, why: `${observed.why}, après la présence validée` };
-    }
-    return { presence: validated, why: `présence validée${f.validation_source ? ` « ${f.validation_source} »` : ''}` };
-  }
-  return observedDepartureOf(f, ctx, '') || { presence: 'PRESENT', why: '' };
+  const uid = String(f.uid_dyna || '').trim();
+  const external = isExternalEmployerRef(f.Employeur, ctx.etablissements);
+  const l = uid ? ctx.ldap[uid] : undefined;
+  const ldapEtat = l === undefined || l === null ? undefined : (typeof l === 'string' ? l : l.etat);
+  const ldapCategory = !external && l && typeof l === 'object' ? l.categorie : '';
+  const r = presenceFromFacts({
+    today,
+    membershipEnd: fuzzyUpper(f.affiliation_end_date),
+    employmentEnd: fuzzyUpper(f.employment_end_date),
+    retireeWithoutEmeritus: isRetireeWithoutEmeritus({ grade: f.Corps_grade, typeEmploi: f.TYPE_EMPLOI, ldapCategory }),
+    readsLdap: !external && !!uid && !uid.startsWith('ext_') && Object.keys(ctx.ldap || {}).length > 0,
+    ldapEtat,
+  });
+  return { ...r, why: r.reason ? PRESENCE_WHY[r.reason](uid) : '' };
 }
 
 // ── Rules: detect(ctx) → [{ key, rec, description, lien, type? }] ─────────────────
@@ -512,20 +500,16 @@ function parcoursSettled(rec, ctx) {
 }
 /**
  * Ended record that ORCID still shows in a current position here (no local publication behind the signal): when a
- * reliable source already says the person left — a reliable list validating the departure, or the home LDAP account
- * gone or closing — the record is right and the ORCID profile is out of date: nothing to fix in Druid. The end dates
- * alone do not count (they are what the task questions), nor a validated presence (the end date is then the problem).
+ * source other than the end dates already says the person left — the home LDAP account gone or closing, or a
+ * retirement — the record is right and the ORCID profile is out of date: nothing to fix in Druid. The end dates alone
+ * do not count: they are what the task questions.
  */
 function incoherentSettled(rec, ctx) {
   if (!rec) return '';
   const sig = (ctx.parcours[rec.key]?.signals || []).find((x) => x.type === 'statut_incoherent');
   if (!sig || sig.lastLocal) return '';   // local publications after the end: the end date is probably too early
   const f = rec.fields;
-  const validated = validatedPresenceOf(f);
-  if (validated === 'PARTI' || validated === 'DEPART') {
-    return `Profil ORCID pas à jour : la personne est validée ${validated === 'PARTI' ? 'partie' : 'sur le départ'}${f.validation_source ? ` (« ${f.validation_source} »)` : ''} ; rien à corriger dans Druid.`;
-  }
-  if (validated) return '';
+  if (presenceOf(f, ctx).reason === 'retired') return 'Profil ORCID pas à jour : la personne est retraitée sans éméritat ; rien à corriger dans Druid.';
   if (isExternalEmployerRef(f.Employeur, ctx.etablissements)) return '';   // a hosted account says nothing
   const l = ldapStateOf(f, ctx);
   if (l === 'gone' || l === 'closing') return `Profil ORCID pas à jour : le compte LDAP ${f.uid_dyna} est ${l === 'gone' ? 'fermé' : 'en fermeture'} ; rien à corriger dans Druid.`;
@@ -720,9 +704,8 @@ const RULES = {
         if (!uid || uid.startsWith('ext_') || !isExternalEmployerRef(f.Employeur, ctx.etablissements)) continue;
         const l = ctx.ldap[uid];
         if (!l || !String(l.etat || '').toUpperCase().startsWith('D')) continue;
-        // An end already entered (employment or membership) settles it; so does a validated departure.
+        // An end already entered (employment or membership) settles it.
         if (f.employment_end_date || f.affiliation_end_date) continue;
-        if (/^(DEPART|PARTI)$/i.test(String(f.validated_status || '').trim())) continue;
         const employer = ctx.etablissements[f.Employeur].Employeur;
         out.push({
           key: rec.key, rec,
@@ -858,7 +841,6 @@ const RULES = {
         const f = rec.fields;
         const t = ctx.theses[rec.id];
         if (!t || !isPhdStudent(f)) continue;
-        if (/^PARTI$/i.test(String(f.validated_status || '').trim())) continue;   // gone: nothing to update
         const when = `${frDate(String(t.defended_on))}${t.institution ? ` (${t.institution})` : ''}`;
         const recent = String(t.defended_on) >= recentFrom.slice(0, String(t.defended_on).length);
         if (doctorantSettled(rec, ctx, recent ? 'annuaire_doctorant_docteur' : 'annuaire_doctorant_these_ancienne')) continue;
@@ -866,7 +848,7 @@ const RULES = {
           key: rec.key, rec, type: 'annuaire_doctorant_docteur',
           description: [
             `Thèse soutenue le ${when}, NNT ${t.nnt} (theses.fr, par l’IdRef de la fiche) ; la fiche indique toujours « doctorant ».`,
-            'À faire : mettre à jour le type d’emploi et le grade (post-doctorant, ATER, MCF…), ou, si la personne est partie, saisir la fin d’emploi et valider la présence « parti ». La tâche se ferme seule quand la fiche ne dit plus « doctorant » ou que Druid compte la personne partie ou sur le départ.',
+            'À faire : mettre à jour le type d’emploi et le grade (post-doctorant, ATER, MCF…), ou, si la personne est partie, saisir la fin d’emploi ou d’appartenance. La tâche se ferme seule quand la fiche ne dit plus « doctorant » ou que Druid compte la personne partie ou sur le départ.',
           ].join('\n'),
           lien: druidRecordUrl(rec.key),
         } : {

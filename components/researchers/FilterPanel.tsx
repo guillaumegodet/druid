@@ -169,10 +169,11 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
     ...MEMBERSHIP_TYPES.map((m) => ({ value: m, label: t(MEMBERSHIP_LABELS[m]) })),
     { value: MEMBERSHIP_NONE, label: t`Not specified` },
   ];
+  // Confirmation of the memberships by a reliable list (lib/confirmation.ts).
   const validationOptions: Option[] = [
-    { value: 'validated', label: t`Validated` },
-    { value: 'stale', label: t`Validated (expired)` },
-    { value: 'not_validated', label: t`Not validated` },
+    { value: 'confirmed', label: t`Confirmed` },
+    { value: 'to_reconfirm', label: t`To confirm again` },
+    { value: 'not_confirmed', label: t`Not confirmed` },
   ];
   const presenceOptions: Option[] = PRESENCE_VALUES.map((p) => ({ value: p, label: t(PRESENCE_LABELS[p]) }));
   const ldapOptions: Option[] = LDAP_ACCOUNT_VALUES.map((a) => ({ value: a, label: t(LDAP_ACCOUNT_LABELS[a]) }));
@@ -206,7 +207,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
     selected.map((v) => options.find((o) => o.value === v)?.label ?? v).join(', ');
   const hiddenActive: { key: string; label: string; value: string; clear: () => void }[] = [
     ...(showLdap && filterLdap.length ? [{ key: 'ldap', label: t`LDAP account`, value: labelsOf(ldapOptions, filterLdap), clear: () => onLdapChange([]) }] : []),
-    ...(hasStatusValidation && filterValidation.length ? [{ key: 'validation', label: t`Validation`, value: labelsOf(validationOptions, filterValidation), clear: () => onValidationChange([]) }] : []),
+    ...(hasStatusValidation && filterValidation.length ? [{ key: 'validation', label: t`Confirmation`, value: labelsOf(validationOptions, filterValidation), clear: () => onValidationChange([]) }] : []),
     ...(showParcours && filterParcours.length ? [{ key: 'parcours', label: t`Career path`, value: labelsOf(parcoursOptions, filterParcours), clear: () => onParcoursChange!([]) }] : []),
     ...(filterContractTypes.length ? [{ key: 'contract', label: t`Employment type`, value: filterContractTypes.join(', '), clear: () => onContractTypeChange([]) }] : []),
     ...(filterResearchDuty.length ? [{ key: 'duty', label: t`Research duty`, value: labelsOf(researchDutyOptions, filterResearchDuty), clear: () => onResearchDutyChange([]) }] : []),
@@ -368,7 +369,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
           <ChipGroup label={t`LDAP account`} options={ldapOptions} selected={filterLdap} onChange={onLdapChange} />
         )}
         {hasStatusValidation && (
-          <ChipGroup label={t`Validation`} options={validationOptions} selected={filterValidation} onChange={onValidationChange} />
+          <ChipGroup label={t`Confirmation`} options={validationOptions} selected={filterValidation} onChange={onValidationChange} />
         )}
         {showParcours && (
           <ChipGroup label={t`Career path`} options={parcoursOptions} selected={filterParcours} onChange={onParcoursChange!} />

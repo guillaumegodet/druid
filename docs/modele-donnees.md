@@ -76,18 +76,23 @@ Le statut d'une personne n'est pas une colonne : il se calcule sur trois axes in
 | présence dans l'unité | `PRESENT`, `DEPART` (départ annoncé), `PARTI` | calculée, voir ci-dessous |
 | compte LDAP | `active`, `closing`, `none` | le cache de la synchronisation LDAP, pour un uid qui n'est pas `ext_` |
 
-La **présence** se calcule dans cet ordre :
+La **présence** se déduit des sources seules ([décision 0017](decisions/0017-presence-deduite-des-sources.md)),
+dans cet ordre (`scripts/lib/presence.mjs`, partagé par `lib/presence.ts` et `scripts/sync_tasks.cjs`) :
 
-1. fin d'emploi **et** fin d'appartenance passées : `PARTI`, avant tout le reste ;
-2. une **validation** par une liste fiable (colonnes `presence_validated`, `presence_status`,
-   `presence_validated_on`, portée `presence_validation_scope` qui comprend `statut` ou est vide) donne sa valeur, sauf
-   départ constaté par les sources : compte LDAP disparu ou en fermeture (l'état du compte n'est pas daté : il
-   l'emporte quelle que soit la date de validation), ou fin d'emploi passée ou dans les trois mois et pas antérieure à
-   la validation ([décision 0009](decisions/0009-depart-constate-prioritaire.md)) ;
-3. retraité sans éméritat : `PARTI` ;
-4. départ signalé par les sources : compte LDAP disparu (`PARTI`) ou en fermeture (`DEPART`), sauf pour une personne
-   employée par un autre établissement ; fin d'emploi passée (`PARTI`) ou dans les trois mois (`DEPART`) ;
-5. sinon `PRESENT`.
+1. fin d'appartenance passée : `PARTI` (de cette unité, même si l'emploi continue) ;
+2. retraité sans éméritat : `PARTI` ;
+3. compte LDAP disparu (`PARTI`) ou en fermeture (`DEPART`), sauf pour une personne employée par un autre
+   établissement, et seulement si le cache LDAP est chargé ;
+4. fin d'emploi passée (`PARTI`) ou dans les trois mois (`DEPART`) ;
+5. fin d'appartenance dans les trois mois (`DEPART`) ;
+6. sinon `PRESENT`.
+
+Aucun statut saisi ne l'emporte. Une liste fiable **confirme les appartenances** qu'elle cite
+(`membership.confirmed_on`, `confirmed_source`, `confirmed_by`) : la confirmation délimite les effectifs des bilans
+bibliométriques et de l'export ABES, jamais la présence. Elle s'écrit par `POST people/confirmations`
+(`confirmMemberships`), qui porte aussi une fin d'appartenance et, sur demande, l'effacement d'une fin d'emploi
+(correction manuelle). Plus rien n'écrit les colonnes `person.presence_*` de l'ancienne validation ; l'API garde
+`validation.validated` le temps de la transition, **calculé** : au moins une appartenance non terminée confirmée.
 
 Un compte LDAP chez un autre employeur est un compte d'hébergement : il ne dit rien de la présence.
 

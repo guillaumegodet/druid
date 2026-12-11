@@ -8,7 +8,7 @@ import { StructureLevel, type Researcher, type Structure } from '../../types';
 import type { Institution } from '../directory/gristMapping';
 
 const researcher = (id: string, last: string, first: string, opts: Partial<{
-  uid: string; email: string; lab: string; team: string; role: string; validated: boolean; grade: string; membershipType: string;
+  uid: string; email: string; lab: string; team: string; role: string; confirmed: boolean; grade: string; membershipType: string;
   employer: string; photoUrl: string; cv: string; rowId: number; extra: { structureName: string; team: string; role?: string; gristRowId?: number }[];
 }> = {}): Researcher => ({
   id, uid: opts.uid ?? id, lastName: last, firstName: first, displayName: `${last.toUpperCase()} ${first}`,
@@ -16,12 +16,15 @@ const researcher = (id: string, last: string, first: string, opts: Partial<{
   photoUrl: opts.photoUrl ?? '', profiles: { cvSiteLabo: opts.cv ?? '' },
   employment: { employer: opts.employer ?? '', grade: opts.grade ?? '' },
   affiliations: [
-    { structureName: opts.lab ?? 'LAB-A', team: opts.team ?? '', startDate: '', isPrimary: true, role: opts.role as any, membershipType: opts.membershipType as any },
+    { structureName: opts.lab ?? 'LAB-A', team: opts.team ?? '', startDate: '', isPrimary: true, role: opts.role as any, membershipType: opts.membershipType as any,
+      ...(opts.confirmed ? { confirmation: { date: RECENT, source: 'Liste' } } : {}) },
     ...(opts.extra ?? []).map((e) => ({ ...e, startDate: '', isPrimary: false, role: e.role as any })),
   ],
   groups: [], identifiers: {},
-  validation: { validated: opts.validated ?? false, validationScope: [] },
 } as Researcher);
+
+/** A confirmation of the last days: never older than 18 months, whatever the day the tests run. */
+const RECENT = new Date().toISOString().slice(0, 10);
 
 const INSTITUTIONS: Institution[] = [
   { id: 1, name: 'UNIVERSITE EXEMPLE', label: 'Université Exemple', uai: '', ror: '', idref: '' },
@@ -90,7 +93,7 @@ describe('site import — teams and membership type (plan-binomes-chercheurs D11
       createStructure: async (st: Structure) => { calls.push({ op: 'team', arg: st }); return { id: 'S-900' }; },
       createPerson: async (r: Researcher) => { calls.push({ op: 'create', arg: r }); return { recordId: 501 }; },
       updatePerson: async (_id: number, r: Researcher) => { calls.push({ op: 'update', arg: r }); },
-      applyValidations: async (entries: any[]) => entries.length,
+      confirmMemberships: async (entries: any[]) => entries.length,
     };
     const file = doc([
       { lastName: 'Durand', firstName: 'Alice', membershipType: 'assoc_mmb' },
@@ -109,7 +112,7 @@ describe('site import — teams and membership type (plan-binomes-chercheurs D11
   });
 
   it('creates no team when the lab has no structure', async () => {
-    const commands = { createStructure: async () => ({ id: 'S-1' }), createPerson: async () => ({ recordId: 1 }), updatePerson: async () => {}, applyValidations: async () => 0 };
+    const commands = { createStructure: async () => ({ id: 'S-1' }), createPerson: async () => ({ recordId: 1 }), updatePerson: async () => {}, confirmMemberships: async () => 0 };
     const result = await applySiteImport({
       doc: doc([], [{ acronym: 'TH3' }]), selection: SiteImportSelectionSchema.parse({ teams: ['TH3'] }),
       people: PEOPLE, institutions: INSTITUTIONS, structures: [], commands, ctx: {}, today: '2026-10-19', actor: 'x',
@@ -180,20 +183,26 @@ describe('site import — complements, differences, presence', () => {
     expect(plan.matches[0].differences).toEqual([]);
   });
 
-  it('proposes the unvalidated members present on the site, lists the absent ones (qualified secondary ones excepted)', () => {
+  it('proposes the members present on the site whose membership is not confirmed, lists the absent ones (qualified secondary ones excepted)', () => {
     const people = [
-      researcher('durand-a', 'Durand', 'Alice', { validated: false }),
-      researcher('martin-b', 'Martin', 'Bruno', { validated: true }),
-      researcher('petit-c', 'Petit', 'Chloé', { validated: true }),
+      researcher('durand-a', 'Durand', 'Alice', { confirmed: false }),
+      researcher('martin-b', 'Martin', 'Bruno', { confirmed: true }),
+      researcher('petit-c', 'Petit', 'Chloé', { confirmed: true }),
+      researcher('vieux-g', 'Vieux', 'Gaston'),
+      researcher('parti-h', 'Parti', 'Hugo'),
       researcher('roux-e', 'Roux', 'Emma', { lab: 'LAB-B', extra: [{ structureName: 'LAB-A', team: '', role: 'SECONDAIRE', gristRowId: 99 }] }),
       researcher('leroy-f', 'Leroy', 'Félix', { role: 'HISTORIQUE' }),
     ];
     const plan = planSiteImport(doc([
       { lastName: 'Durand', firstName: 'Alice' }, { lastName: 'Martin', firstName: 'Bruno' }, { lastName: 'Roux', firstName: 'Emma' },
-    ]), people, INSTITUTIONS);
-    expect(plan.matches.map((m) => [m.researcherId, m.toValidate])).toEqual([['durand-a', true], ['martin-b', false], ['roux-e', false]]);
+      { lastName: 'Vieux', firstName: 'Gaston' }, { lastName: 'Parti', firstName: 'Hugo', status: 'PARTI' },
+    ]), people.map((r) => (r.id === 'vieux-g' ? { ...r, affiliations: [{ ...r.affiliations[0], confirmation: { date: '2020-01-15' } }] } : r)), INSTITUTIONS);
+    // A confirmation older than 18 months is proposed again; a person the site gives as left is not confirmed.
+    expect(plan.matches.map((m) => [m.researcherId, m.toConfirm])).toEqual([
+      ['durand-a', true], ['martin-b', false], ['roux-e', false], ['vieux-g', true], ['parti-h', false],
+    ]);
     expect(plan.matches[2].recordId).toBe(99);
-    expect(plan.absent.map((a) => [a.researcherId, a.validated])).toEqual([['petit-c', true]]);
+    expect(plan.absent.map((a) => [a.researcherId, a.confirmed])).toEqual([['petit-c', true]]);
   });
 });
 
@@ -236,12 +245,12 @@ describe('site import — application (lot 8 d3)', () => {
         if (researcher.lastName === 'Casse') throw new Error('Grist HTTP 500');
         calls.push({ op: 'update', recordId, researcher });
       },
-      applyValidations: async (entries: any[]) => { calls.push({ op: 'validate', entries }); return entries.length; },
+      confirmMemberships: async (entries: any[]) => { calls.push({ op: 'confirm', entries }); return entries.length; },
     };
   };
   const PEOPLE = [
     researcher('durand-a', 'Durand', 'Alice', { rowId: 11, team: 'EQ1', lab: 'Lab-A' }),
-    researcher('martin-b', 'Martin', 'Bruno', { rowId: 12, validated: true, grade: 'MCF' }),
+    researcher('martin-b', 'Martin', 'Bruno', { rowId: 12, confirmed: true, grade: 'MCF' }),
     researcher('casse-c', 'Casse', 'Carl', { rowId: 13 }),
   ];
   const DOC = doc([
@@ -255,32 +264,33 @@ describe('site import — application (lot 8 d3)', () => {
     commands, ctx: {}, today: '2026-10-09', actor: 'admin-x',
   }).then((result) => ({ result, calls: commands.calls }));
 
-  it('applies only what was ticked, in order: creations, field updates, then validations', async () => {
+  it('applies only what was ticked, in order: creations, field updates, then confirmations', async () => {
     const { result, calls } = await run({
-      creations: [2], validateNew: true,
+      creations: [2], confirmNew: true,
       fields: [{ index: 0, field: 'profileUrl' }, { index: 0, field: 'team' }, { index: 1, field: 'grade' }],
-      validate: [0],
+      confirm: [0],
     });
-    expect(result).toEqual({ teamsCreated: 0, created: 1, updated: 2, validated: 1, stale: 0, errors: [] });
-    expect(calls.map((c) => c.op)).toEqual(['create', 'update', 'update', 'validate']);
+    expect(result).toEqual({ teamsCreated: 0, created: 1, updated: 2, confirmed: 2, stale: 0, errors: [] });
+    expect(calls.map((c) => c.op)).toEqual(['create', 'update', 'update', 'confirm']);
     const created = calls[0].researcher!;
     expect(created).toMatchObject({
       lastName: 'Nouveau', annuaireUrl: 'https://lab/annuaire/noe', importSource: 'Site LAB-A',
       employment: { employer: 'ORGANISME', grade: 'Post-doc', contractType: 'Ch_aut' },
       affiliations: [{ structureName: 'Lab-A', isPrimary: true }],
-      validation: { validated: true, validatedStatus: 'PRESENT', validationSource: 'Site LAB-A', validatedBy: 'admin-x' },
     });
+    expect(created.validation).toBeUndefined();
     // The lab's membership gets the site's teams; the rest of the record is untouched.
     expect(calls[1]).toMatchObject({ recordId: 11, researcher: { profiles: { cvSiteLabo: 'https://lab/durand' } } });
     expect(calls[1].researcher!.affiliations[0].team).toBe('EQ1|EQ2');
     expect(calls[2].researcher!.employment.grade).toBe('PR');
-    expect(calls[3].entries).toEqual([{ recordId: 11, validation: expect.objectContaining({ validatedStatus: 'PRESENT', validationDate: '2026-10-09' }) }]);
+    const confirmation = { date: '2026-10-09', source: 'Site LAB-A', by: 'admin-x' };
+    expect(calls[3].entries).toEqual([{ recordId: 500, confirmation }, { recordId: 11, confirmation }]);
     expect(PEOPLE[0].affiliations[0].team).toBe('EQ1');
   });
 
   it('skips what the plan no longer offers and reports the failures without stopping', async () => {
     const { result, calls } = await run({
-      creations: [0], fields: [{ index: 1, field: 'email' }, { index: 3, field: 'email' }], validate: [1, 9],
+      creations: [0], fields: [{ index: 1, field: 'email' }, { index: 3, field: 'email' }], confirm: [1, 9],
     });
     expect(result.stale).toBe(4);
     expect(result.errors).toEqual([{ index: 3, name: 'CASSE Carl', error: 'Grist HTTP 500' }]);

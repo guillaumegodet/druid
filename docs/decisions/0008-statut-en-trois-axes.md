@@ -24,7 +24,9 @@ une tâche au lieu de déclarer un départ. Le raccourci « personnel interne »
 
 ## Conséquences
 
-- La validation par une liste fiable porte sur la présence (`PRESENT`, `DEPART`, `PARTI`).
+- ~~La validation par une liste fiable porte sur la présence (`PRESENT`, `DEPART`, `PARTI`).~~ Amendé le 2026-12-11
+  par [0017](0017-presence-deduite-des-sources.md) : une liste fiable confirme des appartenances et écrit des dates,
+  elle n'impose plus de présence.
 - Un compte LDAP chez un autre employeur est un compte d'hébergement : il ne dit rien de la présence.
 - Voir [le statut en trois axes](../modele-donnees.md#le-statut-en-trois-axes) et [LDAP](../domaines/ldap.md).
 

@@ -21,7 +21,7 @@ import { canonicalGrade, membershipTypeOfGrade } from '../gradeAliases';
 import { noResearchDutyFromCell } from '../researchDuty';
 import { isResearchDutyUnverified } from '../researchDutyFilter';
 import { sameTeamLabels } from './teamLabels';
-import { employerResolver, lazyImportBatch, newTeamOf, normLab, normName, typingOf, validationOf, type SiteImportCommands, type SitePerson } from './siteImport';
+import { employerResolver, lazyImportBatch, newTeamOf, normLab, normName, typingOf, confirmationOf, type SiteImportCommands, type SitePerson } from './siteImport';
 
 // ── Reading the sheet ─────────────────────────────────────────────────────────────────────────────────────────────────
 export const PEOPLE_IMPORT_FIELDS = ['lastName', 'firstName', 'lab', 'email', 'team', 'employer', 'position', 'grade', 'orcid', 'idref', 'halId', 'uid', 'noResearchDuty'] as const;
@@ -437,8 +437,8 @@ export const PeopleImportSelectionSchema = z.object({
   joins: z.array(z.number().int().min(0)).max(5000).default([]),
   /** Fields to write on matched members: complements and the differences ticked. */
   fields: z.array(z.object({ index: z.number().int().min(0), field: z.enum(PEOPLE_IMPORT_UPDATE_FIELDS as [PeopleImportUpdateField, ...PeopleImportUpdateField[]]) })).max(40000).default([]),
-  /** Mark the created records as validated (the list is the establishment's reference). */
-  validateNew: z.boolean().default(false),
+  /** Confirm the main membership of the created records (the list is the establishment's reference). */
+  confirmNew: z.boolean().default(false),
 });
 export type PeopleImportSelection = z.infer<typeof PeopleImportSelectionSchema>;
 
@@ -447,19 +447,20 @@ export interface PeopleImportResult {
   created: number;
   joined: number;
   updated: number;
+  /** Main memberships of the created records confirmed (`confirmNew`). */
+  confirmed: number;
   stale: number;
   errors: { index: number; name: string; error: string }[];
 }
 
 /** New record of a creation: its main lab first; the other labs are added by an update (one row per membership). */
-const newPersonOf = (c: PeopleImportCreation, source: string, validation: ReturnType<typeof validationOf> | null): Researcher => ({
+const newPersonOf = (c: PeopleImportCreation, source: string): Researcher => ({
   id: '', uid: c.uid, lastName: c.lastName, firstName: c.firstName, displayName: `${c.lastName.toUpperCase()} ${c.firstName}`.trim(),
   civility: '', email: c.email, status: '' as any,
   employment: { employer: c.employer, grade: c.grade, contractType: c.employmentType },
   affiliations: c.labs.map((l, i) => ({ structureName: l.lab, team: l.team, startDate: '', isPrimary: i === 0,
     ...(l.membershipType ? { membershipType: l.membershipType } : {}) })),
   groups: [], identifiers: Object.fromEntries(Object.entries(c.identifiers).filter(([, v]) => v)), photoUrl: '', annuaireUrl: '', profiles: {},
-  ...(validation ? { validation: validation as any } : {}),
   importSource: source,
 } as unknown as Researcher);
 
@@ -512,7 +513,8 @@ export async function applyPeopleImport(args: {
   const batchOf = lazyImportBatch(commands, PEOPLE_IMPORT_SOURCE, source, ctx);
   const observing = async (values: FileValues) =>
     fileObservation(ctx, values, Object.values(values).some(Boolean) ? await batchOf() : null);
-  const result: PeopleImportResult = { teamsCreated: 0, created: 0, joined: 0, updated: 0, stale: 0, errors: [] };
+  const result: PeopleImportResult = { teamsCreated: 0, created: 0, joined: 0, updated: 0, confirmed: 0, stale: 0, errors: [] };
+  const confirmations: { recordId: number; confirmation: ReturnType<typeof confirmationOf> }[] = [];
   const fail = (index: number, name: string, e: unknown) => result.errors.push({ index, name, error: e instanceof Error ? e.message : String(e) });
 
   const teams = new Map(plan.teams.map((t) => [teamKey(t.lab, t.acronym), t]));
@@ -529,11 +531,12 @@ export async function applyPeopleImport(args: {
   for (const index of new Set(selection.creations)) {
     const c = creations.get(index);
     if (!c) { result.stale++; continue; }
-    const person = newPersonOf(c, source, selection.validateNew ? validationOf('PRESENT', source, today, actor) : null);
+    const person = newPersonOf(c, source);
     try {
       const withGrade = await observing({ corps_grade: c.grade, employment_type: c.employmentType, employer_id: c.employer, no_research_duty: c.noResearchDuty });
       const { recordId } = await commands.createPerson({ ...person, affiliations: person.affiliations.slice(0, 1) }, withGrade);
       result.created++;
+      if (selection.confirmNew) confirmations.push({ recordId, confirmation: confirmationOf(source, today, actor) });
       if (person.affiliations.length > 1) {
         await commands.updatePerson(recordId, { ...person, gristRowId: recordId } as Researcher, withGrade);
         result.joined += person.affiliations.length - 1;
@@ -581,6 +584,9 @@ export async function applyPeopleImport(args: {
       result.joined += w.joins.length;
       if (w.fields.length) result.updated++;
     } catch (e) { fail(w.index, w.name, e); }
+  }
+  if (confirmations.length) {
+    try { result.confirmed = await commands.confirmMemberships(confirmations, ctx); } catch (e) { fail(-1, 'confirmations', e); }
   }
   return result;
 }

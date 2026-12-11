@@ -13,7 +13,7 @@ const CONCURRENCY = 4;
 
 type RowState =
   | { kind: 'loading' }
-  | { kind: 'ready'; researcher: Researcher; date: string }
+  | { kind: 'ready'; researcher: Researcher; date: string; recordIds: number[] }
   | { kind: 'skip'; reason: string };
 type Outcome = { kind: 'done' } | { kind: 'error'; message: string };
 
@@ -28,11 +28,16 @@ interface Props {
   onWritten: () => void;
 }
 
+/** Membership rows still open (no end entered): the ones a departure ends. */
+const openMemberships = (r: Researcher): number[] =>
+  r.affiliations.map((a, i) => (!a.endDate ? a.gristRowId ?? (i === 0 ? r.gristRowId : undefined) : undefined)).filter((id): id is number => !!id);
+
 /**
- * « Report the departures in batch » (Tasks tab of the to-do page): for each departure task, the employment end the career
- * path suggests (lib/affiliationHistory.ts suggestedEndDate, the same date as the « Report … as end of employment »
- * button of the record), to review and tick. Applying saves each record like the form does (GristService
- * updateResearcher: same write, same provenance « manual », same audit) and closes its task as done.
+ * « Report the departures in batch » (Tasks tab of the to-do page): for each departure task, the end date the career
+ * path suggests (lib/affiliationHistory.ts suggestedEndDate, the same date as the button of the record), to review
+ * and tick. Applying writes it as the **end of the open memberships** (POST people/confirmations, decision 0017: a
+ * departure from the lab is a membership end; the employment end stays for the departure from the institution, which
+ * the HR sources give) and closes the task as done.
  * Departures confirmed by several sources are ticked by default; those declared in ORCID only are left to tick.
  */
 export const BulkDepartureModal: React.FC<Props> = ({ tasks, resolveResearcher, onTransition, onClose, onWritten }) => {
@@ -48,14 +53,14 @@ export const BulkDepartureModal: React.FC<Props> = ({ tasks, resolveResearcher, 
     const load = async (task: Task): Promise<RowState> => {
       const researcher = resolveResearcher(task);
       if (!researcher) return { kind: 'skip', reason: t`Record not found in the loaded directory` };
-      if (researcher.employment?.endDate) return { kind: 'skip', reason: t`End of employment already entered (${researcher.employment.endDate})` };
-      if (researcher.employment?.ldapFields?.includes('endDate')) return { kind: 'skip', reason: t`End of employment set by the LDAP` };
+      const recordIds = openMemberships(researcher);
+      if (!recordIds.length) return { kind: 'skip', reason: t`End of membership already entered` };
       const key = affiliationHistoryKey(researcher);
       if (!key) return { kind: 'skip', reason: t`Record without key` };
       try {
         const { entry } = await AffiliationHistoryApi.get(key);
         const date = suggestedEndDate(entry.signals, researcher.employment?.endDate);
-        return date ? { kind: 'ready', researcher, date } : { kind: 'skip', reason: t`No end date proposed by the career path` };
+        return date ? { kind: 'ready', researcher, date, recordIds } : { kind: 'skip', reason: t`No end date proposed by the career path` };
       } catch (e) {
         return { kind: 'skip', reason: apiErrorText(e) || t`Career path unavailable` };
       }
@@ -86,9 +91,9 @@ export const BulkDepartureModal: React.FC<Props> = ({ tasks, resolveResearcher, 
       const row = rows[task.id];
       if (row.kind !== 'ready') continue;
       try {
-        await GristService.updateResearcher({ ...row.researcher, employment: { ...row.researcher.employment, endDate: row.date } });
+        await GristService.confirmMemberships(row.recordIds.map((recordId) => ({ recordId, endDate: row.date })));
         written++;
-        await onTransition(task.id, 'fait', { resolution: t`End of employment ${row.date} reported in batch from the career path` });
+        await onTransition(task.id, 'fait', { resolution: t`End of membership ${row.date} reported in batch from the career path` });
         setOutcomes((o) => ({ ...o, [task.id]: { kind: 'done' } }));
       } catch (e) {
         setOutcomes((o) => ({ ...o, [task.id]: { kind: 'error', message: apiErrorText(e) || t`Error while saving` } }));
@@ -107,7 +112,7 @@ export const BulkDepartureModal: React.FC<Props> = ({ tasks, resolveResearcher, 
             <CalendarCheck className="w-5 h-5 text-ink dark:text-accent" />
             <div>
               <h2 className="font-disp text-lg font-bold tracking-tight text-ink dark:text-[#f5f2ea]"><Trans>Report the departures in batch</Trans></h2>
-              <p className="text-[12px] text-muted-light dark:text-[#8f897c]"><Trans>End of employment proposed by the career path of each record (same date as the button of the record). Each ticked record is saved like the form does, and its task is closed as done.</Trans></p>
+              <p className="text-[12px] text-muted-light dark:text-[#8f897c]"><Trans>End date proposed by the career path of each record (same date as the button of the record). It is written as the end of the record's open memberships, and the task is closed as done.</Trans></p>
             </div>
           </div>
           <button onClick={onClose} disabled={applying} className="p-2 rounded-full hover:bg-ink/5 dark:hover:bg-white/10 text-muted dark:text-[#8f897c]" aria-label={t`Close`}><X className="w-5 h-5" /></button>

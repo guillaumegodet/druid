@@ -44,7 +44,7 @@ describe.skipIf(!url)('« Sans obligation de recherche » brought by the imports
         const plan = planPeopleImport(input, d.people, d.institutions, d.structures);
         const fields = plan.updates.flatMap((u) => (keep === 'complements' ? u.complements : u.differences).map((c) => ({ index: u.index, field: c.field })));
         await applyPeopleImport({
-          input, selection: { teams: [], creations: plan.creations.map((c) => c.index), joins: [], fields, validateNew: false },
+          input, selection: { teams: [], creations: plan.creations.map((c) => c.index), joins: [], fields, confirmNew: false },
           ...d, commands, ctx, today: '2026-12-10', actor: 'alice@example.org',
         });
         return fields.map((f) => f.field);

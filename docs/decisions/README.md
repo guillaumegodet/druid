@@ -32,7 +32,7 @@ Une décision n'est jamais effacée : quand une autre la remplace, sa fiche rest
 | 0006 | [L'anglais, langue source du code](0006-langue-source-anglaise.md) | 2026-09-23 | en vigueur |
 | 0007 | [Dates d'emploi et d'appartenance imprécises](0007-dates-imprecises.md) | 2026-09-22 | en vigueur |
 | 0008 | [Le statut d'une personne en trois axes](0008-statut-en-trois-axes.md) | 2026-10-07 | en vigueur |
-| 0009 | [Un départ constaté l'emporte sur une validation](0009-depart-constate-prioritaire.md) | 2026-12-08 | en vigueur |
+| 0009 | [Un départ constaté l'emporte sur une validation](0009-depart-constate-prioritaire.md) | 2026-12-08 | remplacée par [0017](0017-presence-deduite-des-sources.md) |
 | 0010 | [La provenance par champ](0010-provenance-par-champ.md) | 2026-11-24 | en vigueur |
 | 0011 | [Les pages d'alignement ne montrent que les fiches à traiter](0011-alignements-fiches-a-traiter.md) | 2026-09-21 | en vigueur |
 | 0012 | [Vers le graphe CRISalid, des retraits seulement](0012-graphe-retraits-seulement.md) | 2026-10-12 | en vigueur |
@@ -40,3 +40,4 @@ Une décision n'est jamais effacée : quand une autre la remplace, sa fiche rest
 | 0014 | [Le tableau de bord calcule dans le navigateur, sur un export](0014-tableau-de-bord-sur-exports.md) | 2026-09-10 | en vigueur |
 | 0015 | [Les droits viennent des groupes Keycloak de CRISalid](0015-droits-par-groupes-keycloak.md) | 2026-09-16 | en vigueur |
 | 0016 | [Déploiement partagé, un schéma PostgreSQL par établissement](0016-un-schema-par-etablissement.md) | 2026-10-21 | en vigueur |
+| 0017 | [Présence déduite des sources, appartenances confirmées](0017-presence-deduite-des-sources.md) | 2026-12-11 | en vigueur |

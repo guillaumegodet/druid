@@ -621,7 +621,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
                </div>
                <div>
                  <div className="flex items-center gap-2">
-                 <label className={secLabel} title={t`Contract / employment end (YYYY, YYYY-MM or YYYY-MM-DD). For an external record (no LDAP state), a past date switches the status to « Left »; with a past membership end as well, « Left » applies even to a validated record.`}><Trans>Employment end</Trans></label>
+                 <label className={secLabel} title={t`Contract / employment end (YYYY, YYYY-MM or YYYY-MM-DD): a past date switches the presence to « Left », a date within three months to « Leaving ». A departure from the lab only is a membership end (Affiliations card).`}><Trans>Employment end</Trans></label>
                  {researcher.fieldProvenance?.employmentEnd && (
                    <ProvenanceBadge provenance={researcher.fieldProvenance.employmentEnd} field="employment_end" recordId={researcher.gristRowId} canCorrect={canCorrect}
                      onDropped={(value, provenance) => {

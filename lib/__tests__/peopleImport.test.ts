@@ -182,7 +182,7 @@ describe('application', () => {
       createStructure: async (s: Structure) => { calls.push(`team ${s.parentStructure}/${s.acronym}`); return { id: 'x' }; },
       createPerson: async (r: Researcher) => { calls.push(`create ${r.lastName} ${r.affiliations.map((a) => a.structureName).join('+')}`); return { recordId: next++ }; },
       updatePerson: async (id: number, r: Researcher) => { calls.push(`update ${id} ${r.affiliations.map((a) => `${a.structureName}${a.isPrimary ? '*' : ''}`).join('+')} ${r.identifiers?.orcid ?? ''}`); },
-      applyValidations: async () => 0,
+      confirmMemberships: async (entries: { recordId: number }[]) => { calls.push(`confirm ${entries.map((e) => e.recordId).join(',')}`); return entries.length; },
     };
     const input = { source: 'Fichier test', rows: [
       row({ lastName: 'Nouveau', firstName: 'Sam', lab: 'LAB-A' }), row({ lastName: 'Nouveau', firstName: 'Sam', lab: 'LAB-B', team: 'NEW' }),
@@ -190,12 +190,12 @@ describe('application', () => {
     ] };
     const result = await applyPeopleImport({
       input, people, institutions: INSTITUTIONS, structures: STRUCTURES, commands, ctx: {}, today: '2026-11-10', actor: 't',
-      selection: { teams: [teamKey('LAB-B', 'NEW'), 'gone|X'], creations: [0], joins: [3], fields: [{ index: 2, field: 'orcid' }], validateNew: false },
+      selection: { teams: [teamKey('LAB-B', 'NEW'), 'gone|X'], creations: [0], joins: [3], fields: [{ index: 2, field: 'orcid' }], confirmNew: true },
     });
     expect(calls).toEqual([
-      'team LAB-B/NEW', 'create Nouveau LAB-A', 'update 100 LAB-A*+LAB-B ', 'update 10 LAB-A*+LAB-B 0000-0001-0000-0001',
+      'team LAB-B/NEW', 'create Nouveau LAB-A', 'update 100 LAB-A*+LAB-B ', 'update 10 LAB-A*+LAB-B 0000-0001-0000-0001', 'confirm 100',
     ]);
-    expect(result).toEqual({ teamsCreated: 1, created: 1, joined: 2, updated: 1, stale: 1, errors: [] });
+    expect(result).toEqual({ teamsCreated: 1, created: 1, joined: 2, updated: 1, confirmed: 1, stale: 1, errors: [] });
   });
 
   it('marks the first membership as the main one before adding another', () => {

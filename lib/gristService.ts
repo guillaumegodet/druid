@@ -1,8 +1,7 @@
 import { t } from '@lingui/core/macro';
-import { Researcher, Structure, StructureLevel } from '../types';
+import { MembershipListEntry, Researcher, Structure, StructureLevel } from '../types';
 import { purgeStoredDirectory } from './directoryStorage';
 
-import { ValidationInfo } from './validation';
 
 // --- LDAP sync: diff structures (Phase 1, read only) ---
 
@@ -150,18 +149,9 @@ export const GristService = {
     await DirectoryApi.setOpenalexId(gristRowId, openalexId);
   },
 
-  /**
-   * Applies a validation layer to several records in bulk (import of a
-   * reliable list). Grouped PATCH on the validation columns only, by
-   * gristRowId — does not touch the other fields of the record.
-   */
-  applyValidation: async (
-    entries: Array<{ gristRowId: number; validation: ValidationInfo }>,
-  ): Promise<void> => {
-    const valid = entries.filter((e) => e.gristRowId && !Number.isNaN(e.gristRowId));
-    if (valid.length === 0) return;
-    await DirectoryApi.applyValidations(valid.map((e) => ({ recordId: e.gristRowId, validation: e.validation })));
-  },
+  /** Writes what a reliable list or the record states about memberships (confirmation, membership end). */
+  confirmMemberships: async (entries: MembershipListEntry[]): Promise<number> =>
+    entries.length ? DirectoryApi.confirmMemberships(entries) : 0,
 
   /**
    * ABES export (help/src/content/docs/guides/identifiants/export-abes.mdx) — fingerprints of the rows already sent:

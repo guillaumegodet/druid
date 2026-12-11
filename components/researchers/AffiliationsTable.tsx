@@ -1,10 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Plus, Trash2, ExternalLink, X, Briefcase, Check } from 'lucide-react';
-import { Affiliation, MEMBERSHIP_TYPES, MembershipType } from '../../types';
+import { Plus, Trash2, ExternalLink, X, Briefcase, Check, ShieldCheck } from 'lucide-react';
+import { Affiliation, MEMBERSHIP_TYPES, MembershipType, type MembershipConfirmation } from '../../types';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { FuzzyDateInput } from './FuzzyDateInput';
 import { formatFuzzyDate } from '../../lib/dates';
 import { MEMBERSHIP_LABELS } from '../../lib/researcherLabels';
+
+/** « Confirmed on … » of a membership (lib/confirmation.ts), list and author in the tooltip. */
+const MembershipConfirmed: React.FC<{ confirmation: MembershipConfirmation }> = ({ confirmation }) => {
+  const { t } = useLingui();
+  const { source, by } = confirmation;
+  const when = formatFuzzyDate(confirmation.date);
+  const tooltip = [source ? t`Source: ${source}` : '', by ? t`By ${by}` : ''].filter(Boolean).join('\n');
+  return (
+    <span title={tooltip || undefined} className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[.06em] text-[#5fd39a]">
+      <ShieldCheck className="w-3.5 h-3.5" />{t`Confirmed on ${when}`}
+    </span>
+  );
+};
 
 /** Team option: name + parent lab (to filter by chosen structure). */
 export interface TeamOption {
@@ -199,8 +212,8 @@ export const AffiliationsTable: React.FC<AffiliationsTableProps> = ({
                     dark
                   />
                 </label>
-                {/* One click copies the membership end into the employment end (Emploi card): both
-                    past ⇒ status « Parti » whatever the validation (rule of 2026-09-22). */}
+                {/* One click copies the membership end into the employment end (Emploi card), when the person also
+                    left the institution. A past membership end alone already means « Parti » from this lab. */}
                 {onCopyEndDateToEmployment && aff.endDate && (
                   employmentEndDate === aff.endDate ? (
                     <span
@@ -222,6 +235,9 @@ export const AffiliationsTable: React.FC<AffiliationsTableProps> = ({
                     </button>
                   )
                 )}
+                {/* Confirmation of this membership by a reliable list (lib/confirmation.ts): bounds the staff of the
+                    bibliometrics, never the presence. Written by the list imports. */}
+                {aff.confirmation && <MembershipConfirmed confirmation={aff.confirmation} />}
               </div>
               {/* Rows 3+ — one row per team (Grist `team` column, « | » separator), without date:
                   Druid does not handle a period per team. Menu limited to the teams of the chosen lab. */}

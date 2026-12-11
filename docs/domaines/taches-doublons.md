@@ -98,9 +98,12 @@ Les règles de détection lisent aussi les caches des alignements et le cache LD
     1. une valeur remplie l'emporte sur une valeur vide ;
     2. les champs de trace (sources, commentaires, groupes) sont réunis ;
     3. le nom et le prénom sont ceux de la ligne LDAP (état civil), l'autre graphie va dans la note ;
-    4. le bloc de validation se garde entier : la ligne validée, sinon la validation la plus récente ;
-    5. pour un autre conflit : la ligne validée, puis celle dont le compte LDAP est actif quand l'autre ferme, puis la
-       validation la plus récente, puis la mise à jour LDAP la plus récente, puis la ligne gardée.
+    4. le bloc de l'ancienne validation (colonnes `presence_*`, jusqu'à leur retrait) se garde entier : la ligne
+       validée, sinon la règle suivante ;
+    5. pour un autre conflit : la ligne dont l'appartenance est confirmée, puis celle dont le compte LDAP est actif quand
+       l'autre ferme, puis la confirmation la plus récente, puis la mise à jour LDAP la plus récente, puis la ligne
+       gardée. La ligne gardée par défaut est celle de la confirmation la plus récente, comme la ligne principale
+       proposée à la qualification d'un doublon.
 12. **Fusionner** (`mergeRows`) écrit d'abord le journal (`merge_log` : la ligne absorbée entière et l'état d'avant de
     la ligne gardée), puis supprime l'appartenance absorbée, et sa personne si elle n'a plus d'autre appartenance — ses
     valeurs par source, corrections comprises, passent alors à la personne gardée. Le correctif s'écrit en dernier :
