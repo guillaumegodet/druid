@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.5.0] — 2026-12-11
+
 ### Ajouté
 - **Valeurs hors référentiel** (lot 6 de la consolidation des valeurs) : onglet de **À traiter** qui recense les grades
   hors typologie, les libellés d'équipe qui ne nomment aucune équipe déclarée sous le labo et les labos sans équipe
