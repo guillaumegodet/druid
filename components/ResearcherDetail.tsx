@@ -338,8 +338,8 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
               </span>
             )}
             <div className="absolute left-0 right-0 bottom-0 p-5">
-              {/* Presence + LDAP account + membership confirmation: configurable per instance (HAS_STATUS_VALIDATION). */}
-              {hasCapability('HAS_STATUS_VALIDATION') && (
+              {/* Presence + LDAP account + membership confirmation: configurable per instance (HAS_PRESENCE). */}
+              {hasCapability('HAS_PRESENCE') && (
                 <div className="flex flex-wrap items-center gap-2 mb-2.5">
                   {researcher.presence === Presence.PRESENT && <span className={`${heroStatusPill} bg-[rgba(46,160,102,.85)]`}>● {t(PRESENCE_LABELS[researcher.presence])}</span>}
                   {researcher.presence === Presence.DEPART && <span className={`${heroStatusPill} bg-[rgba(214,69,69,.85)]`}>● {t(PRESENCE_LABELS[researcher.presence])}</span>}

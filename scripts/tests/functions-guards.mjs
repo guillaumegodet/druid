@@ -52,15 +52,15 @@ check('anonymous, default instance label', w.name, 'Centrale Nantes');
 // Instance settings: registry absent = Pages variables and historical defaults
 const pick = (i) => ({ slug: i.slug, label: i.label, readOnly: i.readOnly });
 check('no registry: defaults', resolveInstance({}), {
-  slug: 'centrale', label: 'Centrale Nantes', readOnly: false, statusValidation: false, storage: 'postgres', postgres: { schema: null },
+  slug: 'centrale', label: 'Centrale Nantes', readOnly: false, presence: false, storage: 'postgres', postgres: { schema: null },
   features: { news: true, newsletter: true, network: false }, admins: [], openalexMailto: null, fromRegistry: false, shared: false,
 });
 check('no registry: demo variables', pick(resolveInstance({ DRUID_INSTANCE: 'demo', INSTANCE_LABEL: 'Université de Démonstration', READ_ONLY: 'TRUE' })),
   { slug: 'demo', label: 'Université de Démonstration', readOnly: true });
 check('no registry: news/newsletter only on centrale', resolveInstance({ DRUID_INSTANCE: 'demo' }).features, { news: false, newsletter: false, network: false });
 check('no registry: ADMIN_EMAILS', resolveInstance({ ADMIN_EMAILS: ' A@example.org,b@example.org ' }).admins, ['a@example.org', 'b@example.org']);
-check('capabilities default', [capabilitiesFor(resolveInstance({})).READ_ONLY, capabilitiesFor(resolveInstance({})).HAS_STATUS_VALIDATION], [false, false]);
-check('capabilities from variables', [capabilitiesFor(resolveInstance({ READ_ONLY: 'true' })).READ_ONLY, capabilitiesFor(resolveInstance({ SHOW_STATUS_VALIDATION: 'true' })).HAS_STATUS_VALIDATION], [true, true]);
+check('capabilities default', [capabilitiesFor(resolveInstance({})).READ_ONLY, capabilitiesFor(resolveInstance({})).HAS_PRESENCE], [false, false]);
+check('capabilities from variables', [capabilitiesFor(resolveInstance({ READ_ONLY: 'true' })).READ_ONLY, capabilitiesFor(resolveInstance({ SHOW_PRESENCE: 'true' })).HAS_PRESENCE], [true, true]);
 
 // Registry only (the demo instance.json of this repository, as validated by the build). Cloudflare instances are on
 // PostgreSQL only (docs/decisions/0001-postgresql-seul-stockage.md).
@@ -72,14 +72,14 @@ check('registry only: demo', [pick(demo), demo.storage, demo.postgres, demo.feat
 const ecoleRaw = {
   slug: 'ecole', label: 'École fictive', target: 'cloudflare', domains: ['ecole.example.org'], access: 'cloudflare-access',
   readOnly: false, storage: 'postgres',
-  capabilities: { HAS_STATUS_VALIDATION: true }, features: { news: true, newsletter: false, network: false },
+  capabilities: { HAS_PRESENCE: true }, features: { news: true, newsletter: false, network: false },
   admins: ['Admin@Example.org'], openalexMailto: 'veille@example.org', secrets: ['ILAAS_API_KEY'],
 };
 const privReg = parseInstanceConfig(ecoleRaw).config;
 const ecole = resolveInstance({}, privReg);
-check('registry only: private instance', [ecole.slug, ecole.readOnly, ecole.statusValidation, ecole.storage, ecole.postgres, ecole.features, ecole.admins, ecole.openalexMailto],
+check('registry only: private instance', [ecole.slug, ecole.readOnly, ecole.presence, ecole.storage, ecole.postgres, ecole.features, ecole.admins, ecole.openalexMailto],
   ['ecole', false, true, 'postgres', { schema: null }, { news: true, newsletter: false, network: false }, ['admin@example.org'], 'veille@example.org']);
-check('registry only: capabilities', [capabilitiesFor(ecole).HAS_STATUS_VALIDATION, capabilitiesFor(ecole).READ_ONLY, capabilitiesFor(ecole).HAS_LDAP], [true, false, false]);
+check('registry only: capabilities', [capabilitiesFor(ecole).HAS_PRESENCE, capabilitiesFor(ecole).READ_ONLY, capabilitiesFor(ecole).HAS_LDAP], [true, false, false]);
 // Calls for proposals and theses come with the PostgreSQL storage; the network, with a network.json shipped with the
 // dashboards (`features.network`); the « My project » assistant stays on the Node server.
 check('registry only: calls without the network', [ecole.features.network, capabilitiesFor(ecole).HAS_NETWORK_API, capabilitiesFor(ecole).HAS_CALLS, capabilitiesFor(ecole).HAS_CALLS_CHAT], [false, false, true, false]);
@@ -91,11 +91,17 @@ check('DRUID_STORAGE no longer read', [resolveInstance({}).storage, resolveInsta
 // Registry + Pages variables: a present, non-empty variable overrides its field; the Grist variables of the former
 // Pages projects are no longer read.
 const over = resolveInstance({
-  INSTANCE_LABEL: 'Autre nom', READ_ONLY: 'true', SHOW_STATUS_VALIDATION: 'false', ADMIN_EMAILS: 'c@example.org',
+  INSTANCE_LABEL: 'Autre nom', READ_ONLY: 'true', SHOW_PRESENCE: 'false', ADMIN_EMAILS: 'c@example.org',
   OPENALEX_MAILTO: 'autre@example.org', VITE_GRIST_DOC_ID: 'docOverride1', GRIST_API_BASE: 'https://g.example.org/api',
 }, privReg);
-check('registry + variables: overrides', [over.label, over.readOnly, over.statusValidation, over.admins, over.openalexMailto, 'grist' in over],
+check('registry + variables: overrides', [over.label, over.readOnly, over.presence, over.admins, over.openalexMailto, 'grist' in over],
   ['Autre nom', true, false, ['c@example.org'], 'autre@example.org', false]);
+// Former names of the presence capability, still read for one version.
+check('presence: former names still read', [
+  resolveInstance({ SHOW_STATUS_VALIDATION: 'true' }).presence,
+  resolveInstance({ SHOW_STATUS_VALIDATION: 'true', SHOW_PRESENCE: 'false' }).presence,
+  resolveInstance({}, { ...privReg, capabilities: { HAS_STATUS_VALIDATION: true } }).presence,
+], [true, false, true]);
 
 // Instance block of /api/me (front runtime settings, lot 6 a): nothing private, same for anonymous; no Grist field
 // (docs/decisions/0001-postgresql-seul-stockage.md).

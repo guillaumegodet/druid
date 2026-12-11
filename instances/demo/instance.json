@@ -13,7 +13,7 @@
     "schema": "i_demo"
   },
   "capabilities": {
-    "HAS_STATUS_VALIDATION": false
+    "HAS_PRESENCE": false
   },
   "features": {
     "news": false,

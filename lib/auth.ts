@@ -53,10 +53,10 @@ interface DruidCapabilities {
    * `align` mode of /api/sync-idref-trigger) — without it, IdRef alignment remains available
    * through the generic Solr pipeline (scripts/sync_idref.cjs, search/verify modes). */
   HAS_QUALINKA: boolean;
-  /** Derived internal/external status + manual validation layer (« Statut » column of the
-   * list, filters, reliability panel, import of a curated list). False for an instance
-   * that only enters its internal researchers and has no need to validate (Centrale). */
-  HAS_STATUS_VALIDATION: boolean;
+  /** Presence derived from the sources and membership confirmation (« Presence » column of the list, filters,
+   * confirmation panel of the record, import of a reliable list). False for an instance that only enters its internal
+   * researchers (Centrale). */
+  HAS_PRESENCE: boolean;
   /** « À traiter › Tâches » tab, « Report a correction » button
    * (docs/domaines/taches-doublons.md): /api/tasks routes of server.cjs — false on Cloudflare. */
   HAS_TASKS: boolean;
@@ -125,7 +125,7 @@ const EMPTY_CAPABILITIES: DruidCapabilities = {
   HAS_BENCHMARK: false,
   HAS_NETWORK_API: false,
   HAS_QUALINKA: false,
-  HAS_STATUS_VALIDATION: false,
+  HAS_PRESENCE: false,
   HAS_TASKS: false,
   HAS_CALLS: false,
   HAS_CALLS_CHAT: false,

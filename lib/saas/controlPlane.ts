@@ -239,7 +239,11 @@ export const capabilitiesForTenant = (
     ? tenant.settings.capabilities : {}) as Record<string, boolean>;
   const out: Record<string, boolean> = { ...base };
   for (const src of [plan?.capabilities || {}, overrides]) {
-    for (const [k, v] of Object.entries(src)) if (k in base) out[k] = !!v;
+    for (const [key, v] of Object.entries(src)) {
+      // HAS_STATUS_VALIDATION: former name of HAS_PRESENCE, still read for one version.
+      const k = key === 'HAS_STATUS_VALIDATION' ? 'HAS_PRESENCE' : key;
+      if (k in base) out[k] = !!v;
+    }
   }
   if (tenant.status !== 'active') out.READ_ONLY = true;
   return out;

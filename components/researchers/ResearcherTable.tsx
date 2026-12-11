@@ -87,9 +87,9 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
             <SortableHeader label={t({ message: `Affiliation`, context: "membership" })} sortKey="structureName" sortConfig={sortConfig} onSort={onSort} />
             <SortableHeader label={t`Employer`} sortKey="employer" sortConfig={sortConfig} onSort={onSort} />
             <th className="px-5 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c] border-b border-ink/5 dark:border-white/5"><Trans>Identifiers</Trans></th>
-            {/* Presence + LDAP account + validation: configurable per instance (HAS_STATUS_VALIDATION) —
+            {/* Presence + LDAP account + validation: configurable per instance (HAS_PRESENCE) —
                 irrelevant for an instance that only enters its present staff (Centrale). */}
-            {hasCapability('HAS_STATUS_VALIDATION') && <SortableHeader label={t`Presence`} sortKey="status" sortConfig={sortConfig} onSort={onSort} />}
+            {hasCapability('HAS_PRESENCE') && <SortableHeader label={t`Presence`} sortKey="status" sortConfig={sortConfig} onSort={onSort} />}
             <th className="relative px-5 py-4 border-b border-ink/5 dark:border-white/5" />
           </tr>
         </thead>
@@ -152,7 +152,7 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
                   : <span className="text-muted-faint dark:text-[#8f897c] font-normal" title={t`Employer not specified`}>—</span>}
               </td>
               <td className="px-5 py-4"><ResearcherIcons identifiers={person.identifiers} /></td>
-              {hasCapability('HAS_STATUS_VALIDATION') && <td className="px-5 py-4"><PresenceBadge presence={person.presence} ldapAccount={person.ldapAccount} affiliations={person.affiliations} /></td>}
+              {hasCapability('HAS_PRESENCE') && <td className="px-5 py-4"><PresenceBadge presence={person.presence} ldapAccount={person.ldapAccount} affiliations={person.affiliations} /></td>}
               <td className="px-5 py-4 text-right">
                 <button className="text-muted-faint hover:text-ink dark:text-[#8f897c] dark:hover:text-[#f5f2ea] transition-colors">
                   <MoreHorizontal className="w-5 h-5" />

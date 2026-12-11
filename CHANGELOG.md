@@ -20,6 +20,12 @@ données à exécuter au déploiement).
 - Type de tâche **« Annuaire — deux laboratoires pour une personne »** (`annuaire_double_rattachement`) : appartenance
   principale à choisir quand une liste fiable place une personne dans deux laboratoires.
 
+### Modifié
+- **Capacité `HAS_PRESENCE`** (ex-`HAS_STATUS_VALIDATION`) : elle affiche la colonne Présence, ses filtres et la
+  confirmation des appartenances, plus aucune validation. Variables renommées `HIDE_PRESENCE` (serveur) et
+  `SHOW_PRESENCE` (Pages). Les anciens noms (clé de `instance.json`, variables, réglages d'un tenant) restent lus
+  pendant une version ; un `instance.json` qui donne les deux noms avec des valeurs différentes est refusé.
+
 ## [3.6.0] — 2026-12-11
 
 ### Modifié

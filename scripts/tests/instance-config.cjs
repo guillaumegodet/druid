@@ -110,7 +110,11 @@ check('readOnly instance has no admin', rejects({ ...publicDemo(), access: 'clou
 check('admins only with Cloudflare Access', rejects({ ...docker(), admins: ['a@example.org'] }, 'admins only apply'), true);
 check('no Keycloak on Cloudflare', rejects({ ...privateCloudflare(), access: 'keycloak', admins: [] }, 'not available on target "cloudflare"'), true);
 check('structural capability not settable on Cloudflare', rejects({ ...privateCloudflare(), capabilities: { HAS_LDAP: true } }, 'HAS_LDAP'), true);
-check('tunable capability settable on Cloudflare', parseInstanceConfig({ ...privateCloudflare(), capabilities: { HAS_STATUS_VALIDATION: true } }).ok, true);
+check('tunable capability settable on Cloudflare', parseInstanceConfig({ ...privateCloudflare(), capabilities: { HAS_PRESENCE: true } }).ok, true);
+// HAS_STATUS_VALIDATION: former name of HAS_PRESENCE, still read for one version and renamed by the parser.
+check('former capability name renamed', parseInstanceConfig({ ...privateCloudflare(), capabilities: { HAS_STATUS_VALIDATION: true } }).config.capabilities, { HAS_PRESENCE: true });
+check('former and new capability names agreeing', parseInstanceConfig({ ...privateCloudflare(), capabilities: { HAS_STATUS_VALIDATION: false, HAS_PRESENCE: false } }).config.capabilities, { HAS_PRESENCE: false });
+check('former and new capability names disagreeing', parseInstanceConfig({ ...privateCloudflare(), capabilities: { HAS_STATUS_VALIDATION: true, HAS_PRESENCE: false } }).ok, false);
 check('deployment accepted on Cloudflare', parseInstanceConfig({ ...publicDemo(), deployment: 'druid-saas' }).config.deployment, 'druid-saas');
 check('deployment must be a Pages project name', rejects({ ...publicDemo(), deployment: 'Druid SaaS' }, 'deployment'), true);
 check('deployment only on Cloudflare', rejects({ ...docker(), deployment: 'druid-saas' }, 'deployment only exists'), true);
