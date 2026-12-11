@@ -145,8 +145,8 @@ script. Les tables et leurs liens sont décrits dans le [modèle de données](..
     doctorants et émérites, coché pour les administratifs et les bibliothèques, rien pour les autres corps (ingénieurs,
     techniciens, PH, PRAG, contractuels). Recalculé à chaque changement du grade ou du type d'emploi
     (`reprojectField`). **`hr_file`** (`noResearchDutyFromPopulationType`) ne fait que décocher. **`legacy`** = l'ancien
-    libellé `LIB_TYPE_EMPLOI`, repris une fois le 2026-12-10, plus lu ni écrit depuis ; la colonne `employment_type_label` reste une version de
-    plus (règle « ajouter avant de retirer ») avant sa suppression.
+    libellé `LIB_TYPE_EMPLOI`, repris une fois le 2026-12-10, plus lu ni écrit depuis v3.3.0 ; la colonne `employment_type_label` est supprimée
+    par la migration `20261211170000` (une version plus tard, règle « ajouter avant de retirer »).
 21. **« À vérifier »** (`isResearchDutyUnverified`) : aucune source, ou seulement `legacy`. Le bouton « Confirmer » de la
     fiche et l'action groupée (`PATCH /api/v1/people/no-research-duty`, limitée au labo pour un droit labo) écrivent
     toujours une valeur `manual` ; une fiche réenregistrée sans toucher la case n'écrit rien.

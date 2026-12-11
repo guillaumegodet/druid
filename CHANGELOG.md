@@ -24,12 +24,19 @@ données à exécuter au déploiement).
 - **« Sans obligation de recherche »** : un associé ou un invité sans corps est décoché d'office ; la valeur suit
   aussi un changement du type d'appartenance.
 
+### Retiré
+- **Colonne `person.employment_type_label`** (ancien libellé RH `LIB_TYPE_EMPLOI`), plus lue ni écrite depuis la
+  3.3.0 : supprimée de la base.
+
 ### Migration
 - `20261211100000_associates_membership_type` retire les 5 grades de `ref_corps_grade` et place la source
   `grade_rule` en tête du grade et du type d'emploi. Puis lancer `scripts/consolidate_associates.ts` (simulation, puis
   `--apply`) : grade associé/invité → type d'appartenance principale, grade = corps connu sinon vide ; règle des
   doctorants et valeur « Sans obligation de recherche » recalculées. **Après** le déploiement de druid-biblio qui lit
   les associés dans le type d'appartenance.
+- `20261211170000_drop_person_employment_type_label` supprime la colonne. **Faire une sauvegarde de la base avant** :
+  les libellés ne sont gardés nulle part ailleurs (le retour arrière recrée la colonne vide). La version précédente
+  (3.3.0) ne lit plus la colonne et tourne sur le schéma migré.
 
 ## [3.3.0] — 2026-12-10
 
