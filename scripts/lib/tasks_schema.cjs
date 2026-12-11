@@ -96,6 +96,8 @@ const TASK_TYPES = {
   // Departure validated without any date, present again once the presence comes from the dates only (decision 0017,
   // scripts/migrations/017-departure-without-date.cjs): the membership end to enter, or the membership to confirm.
   annuaire_depart_sans_date: { base: 'Annuaire', canal: 'interne', email: false },
+  // Person put in two labs by a reliable list (DRPI): which membership is the main one, is the other still current.
+  annuaire_double_rattachement: { base: 'Annuaire', canal: 'interne', email: false },
   autre: { base: 'Autre', canal: 'interne', email: false },
 };
 
@@ -152,6 +154,7 @@ const TITLES_FR = {
   annuaire_doctorant_these_ancienne: 'Doctorant avec une thèse ancienne sur son IdRef : homonyme ?',
   annuaire_appartenance_a_qualifier: 'Plusieurs appartenances à qualifier (ligne principale, simultanées ou successives)',
   annuaire_depart_sans_date: 'Départ annoncé sans date : saisir la fin d’appartenance ou confirmer',
+  annuaire_double_rattachement: 'Double rattachement à vérifier : appartenance principale, l’autre est-elle en cours ?',
   autre: 'Autre',
 };
 
