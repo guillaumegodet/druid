@@ -65,7 +65,7 @@ export const PeopleFileImport: React.FC<PeopleFileImportProps> = ({ onClose, onA
   const [creations, setCreations] = useState<Set<number>>(new Set());
   const [joins, setJoins] = useState<Set<number>>(new Set());
   const [fields, setFields] = useState<Set<string>>(new Set());
-  const [validateNew, setValidateNew] = useState(false);
+  const [confirmNew, setConfirmNew] = useState(false);
 
   /** Source written on the created records (« Fichier chercheurs.xlsx »). */
   const sourceOf = (name: string) => t`File ${name}`;
@@ -143,7 +143,7 @@ export const PeopleFileImport: React.FC<PeopleFileImportProps> = ({ onClose, onA
     if (!plan || !input) return;
     setBusy(true); setError('');
     try {
-      setResult(await DirectoryApi.peopleImportApply(input, { teams: [...teams], creations: [...creations], joins: [...joins], fields: selectedFields, validateNew }));
+      setResult(await DirectoryApi.peopleImportApply(input, { teams: [...teams], creations: [...creations], joins: [...joins], fields: selectedFields, confirmNew }));
       onApplied();
     } catch (err) {
       setError(apiErrorText(err) || t`The import could not be applied.`);
@@ -206,6 +206,7 @@ export const PeopleFileImport: React.FC<PeopleFileImportProps> = ({ onClose, onA
               <p className="flex items-center gap-1.5 font-semibold"><CheckCircle2 className="w-4 h-4 text-[#1f7a4d] dark:text-[#5fd39a]" /> <Trans>Import applied</Trans></p>
               <p>
                 <Plural value={result.created} one="# record created" other="# records created" /> · <Plural value={result.joined} one="# membership added" other="# memberships added" /> · <Plural value={result.updated} one="# record completed" other="# records completed" /> · <Plural value={result.teamsCreated} one="# team created" other="# teams created" />
+                {result.confirmed > 0 && <> · <Plural value={result.confirmed} one="# membership confirmed" other="# memberships confirmed" /></>}
               </p>
               {result.stale > 0 && <p className="text-muted"><Plural value={result.stale} one="# item no longer applied (the directory changed since the preview)" other="# items no longer applied (the directory changed since the preview)" /></p>}
               {result.errors.map((e, i) => <p key={i} className="text-[#b23b3b] dark:text-[#f08c8c]">{e.name} : {e.error}</p>)}
@@ -290,8 +291,8 @@ export const PeopleFileImport: React.FC<PeopleFileImportProps> = ({ onClose, onA
               </Section>
 
               <label className="flex items-center gap-2 text-[13px] text-ink dark:text-[#f5f2ea]">
-                <input type="checkbox" className={box} checked={validateNew} onChange={(e) => setValidateNew(e.target.checked)} />
-                <Trans>Mark the created records as validated (this list is the establishment's reference)</Trans>
+                <input type="checkbox" className={box} checked={confirmNew} onChange={(e) => setConfirmNew(e.target.checked)} />
+                <Trans>Confirm the main membership of the created records (this list is the establishment's reference)</Trans>
               </label>
             </div>
           )}

@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { ResearcherStatus } from '../../types';
 import {
-  Presence, derivePresence, employerKindOf, ldapAccountOf, presenceFromValidated, isHomeStaff, legacyStatus,
-  isValidationSuperseded, DEPARTURE_NOTICE_MONTHS,
+  Presence, derivePresence, employerKindOf, ldapAccountOf, isHomeStaff, legacyStatus, DEPARTURE_NOTICE_MONTHS,
 } from '../presence';
+import { presenceFromFacts } from '../../scripts/lib/presence.mjs';
 
 const today = '2026-10-07';
 const base = { employer: 'home' as const, hasRealUid: true, ldapEtat: 'N', today };
@@ -26,17 +26,6 @@ describe('ldapAccountOf', () => {
     expect(ldapAccountOf('dupont-j', undefined)).toBe('none');
     expect(ldapAccountOf('ext_dupont-j', 'N')).toBe('none');
     expect(ldapAccountOf('', 'N')).toBe('none');
-  });
-});
-
-describe('presenceFromValidated', () => {
-  it('reads the new values and the legacy ones (D5)', () => {
-    expect(presenceFromValidated('PRESENT')).toBe(Presence.PRESENT);
-    expect(presenceFromValidated('INTERNE')).toBe(Presence.PRESENT);
-    expect(presenceFromValidated('EXTERNE')).toBe(Presence.PRESENT);
-    expect(presenceFromValidated('Départ')).toBe(Presence.DEPART);
-    expect(presenceFromValidated('PARTI')).toBe(Presence.PARTI);
-    expect(presenceFromValidated('')).toBeUndefined();
   });
 });
 
@@ -68,32 +57,61 @@ describe('derivePresence', () => {
     expect(derivePresence({ ...base, employmentEnd: '2026' })).toBe(Presence.DEPART);
   });
 
-  it('validation above a present derivation, below the certain departure', () => {
-    expect(derivePresence({ ...base, validated: Presence.PARTI })).toBe(Presence.PARTI);
-    expect(derivePresence({ ...base, validated: Presence.DEPART })).toBe(Presence.DEPART);
-    expect(derivePresence({ ...base, employer: 'external', ldapEtat: undefined, validated: Presence.DEPART })).toBe(Presence.DEPART);
-    expect(derivePresence({ ...base, validated: Presence.PRESENT, employmentEnd: '2026-01', membershipEnd: '2026-02' })).toBe(Presence.PARTI);
+  it('a membership end past means gone from this unit, even while the employment goes on (D1)', () => {
+    expect(derivePresence({ ...base, membershipEnd: '2026-08-31' })).toBe(Presence.PARTI);
+    expect(derivePresence({ ...base, membershipEnd: '2026-08-31', employmentEnd: '2031-09-30' })).toBe(Presence.PARTI);
+    expect(derivePresence({ ...base, employer: 'external', membershipEnd: '2026-09' })).toBe(Presence.PARTI);
+    expect(derivePresence({ ...base, membershipEnd: '2026' })).toBe(Presence.DEPART);
   });
 
-  it('a validated presence yields to a departure the sources report (2026-12-08)', () => {
-    const present = { ...base, validated: Presence.PRESENT, validatedOn: '2026-07-02' };
-    expect(derivePresence({ ...present, ldapEtat: 'D' })).toBe(Presence.DEPART);
-    expect(derivePresence({ ...present, ldapEtat: undefined })).toBe(Presence.PARTI);
-    expect(derivePresence({ ...present, employmentEnd: '2026-08-31' })).toBe(Presence.PARTI);
-    expect(derivePresence({ ...present, employmentEnd: '2026-12-31' })).toBe(Presence.DEPART);
-    // Hosted account of another employer: still says nothing.
-    expect(derivePresence({ ...present, employer: 'external', ldapEtat: 'D' })).toBe(Presence.PRESENT);
-    // An end before the validation was known to the validator (contract renewed): the validation holds.
-    expect(derivePresence({ ...present, employmentEnd: '2026-06-30' })).toBe(Presence.PRESENT);
-    expect(derivePresence({ ...present, employmentEnd: '2026-06-30', validatedOn: undefined })).toBe(Presence.PARTI);
-    // A validated departure moves on to « gone », never back to « present ».
-    expect(derivePresence({ ...base, validated: Presence.DEPART, ldapEtat: undefined })).toBe(Presence.PARTI);
-    expect(derivePresence({ ...base, validated: Presence.PARTI, ldapEtat: 'D' })).toBe(Presence.PARTI);
+  it(`a membership end within ${DEPARTURE_NOTICE_MONTHS} months is an announced departure (D13)`, () => {
+    expect(derivePresence({ ...base, membershipEnd: '2026-12-31' })).toBe(Presence.DEPART);
+    expect(derivePresence({ ...base, membershipEnd: '2027-01-08' })).toBe(Presence.PRESENT);
+    // A departure from the institution, past or announced, is seen as well.
+    expect(derivePresence({ ...base, membershipEnd: '2027-06-30', employmentEnd: '2026-09-30' })).toBe(Presence.PARTI);
+    expect(derivePresence({ ...base, membershipEnd: '2027-06-30', employmentEnd: '2026-11-30' })).toBe(Presence.DEPART);
   });
 
-  it('retiree without emeritus status', () => {
+  it('retiree without emeritus status, whatever the LDAP account', () => {
     expect(derivePresence({ ...base, retireeWithoutEmeritus: true })).toBe(Presence.PARTI);
-    expect(derivePresence({ ...base, retireeWithoutEmeritus: true, validated: Presence.PRESENT })).toBe(Presence.PRESENT);
+    expect(derivePresence({ ...base, retireeWithoutEmeritus: true, ldapEtat: 'D' })).toBe(Presence.PARTI);
+  });
+});
+
+// The situations where the former validation decided, as measured on 2026-12-11 (anonymous): the sources now decide.
+describe('derivePresence without the validation (cases of the removal)', () => {
+  const today = '2026-12-11';
+  const home = { employer: 'home' as const, hasRealUid: true, ldapEtat: 'N', today };
+  it('A. an employment end past, even one older than a list that named the person, means gone (D5)', () => {
+    expect(derivePresence({ ...home, employmentEnd: '2026-06-30' })).toBe(Presence.PARTI);
+    expect(derivePresence({ ...home, hasRealUid: false, employmentEnd: '2025-08-31' })).toBe(Presence.PARTI);
+  });
+  it('B and C. a membership end past means gone, before or after a list that named the person', () => {
+    expect(derivePresence({ ...home, membershipEnd: '2026-08-31', employmentEnd: '2028-08-31' })).toBe(Presence.PARTI);
+  });
+  it('D. an LDAP account closing is an announced departure, a retirement a departure', () => {
+    expect(derivePresence({ ...home, ldapEtat: 'D' })).toBe(Presence.DEPART);
+    expect(derivePresence({ ...home, ldapEtat: 'D', retireeWithoutEmeritus: true })).toBe(Presence.PARTI);
+  });
+  it('G. a departure named by a list without any date is no longer shown: the person is present', () => {
+    expect(derivePresence({ ...home, employmentEnd: '2027-08-31' })).toBe(Presence.PRESENT);
+  });
+});
+
+describe('presenceFromFacts (rule shared with the task jobs)', () => {
+  const facts = { today: '2026-12-11', readsLdap: true, ldapEtat: 'N' };
+  it('gives the reason of the presence', () => {
+    expect(presenceFromFacts(facts)).toEqual({ presence: 'PRESENT', reason: '' });
+    expect(presenceFromFacts({ ...facts, membershipEnd: '2026-08-31' })).toEqual({ presence: 'PARTI', reason: 'membership_end_past' });
+    expect(presenceFromFacts({ ...facts, retireeWithoutEmeritus: true })).toEqual({ presence: 'PARTI', reason: 'retired' });
+    expect(presenceFromFacts({ ...facts, ldapEtat: undefined })).toEqual({ presence: 'PARTI', reason: 'ldap_gone' });
+    expect(presenceFromFacts({ ...facts, ldapEtat: 'D' })).toEqual({ presence: 'DEPART', reason: 'ldap_closing' });
+    expect(presenceFromFacts({ ...facts, employmentEnd: '2026-12-10' })).toEqual({ presence: 'PARTI', reason: 'employment_end_past' });
+    expect(presenceFromFacts({ ...facts, employmentEnd: '2027-03-11' })).toEqual({ presence: 'DEPART', reason: 'employment_end_soon' });
+    expect(presenceFromFacts({ ...facts, membershipEnd: '2027-03-11' })).toEqual({ presence: 'DEPART', reason: 'membership_end_soon' });
+  });
+  it('without readsLdap (another employer, no uid, no LDAP cache), an absence from LDAP says nothing', () => {
+    expect(presenceFromFacts({ ...facts, readsLdap: false, ldapEtat: undefined })).toEqual({ presence: 'PRESENT', reason: '' });
   });
 });
 
@@ -110,17 +128,5 @@ describe('isHomeStaff / legacyStatus', () => {
     expect(legacyStatus(Presence.PRESENT, 'unknown', 'none')).toBe(ResearcherStatus.EXTERNE);
     expect(legacyStatus(Presence.DEPART, 'external', 'none')).toBe(ResearcherStatus.DEPART);
     expect(legacyStatus(Presence.PARTI, 'home', 'active')).toBe(ResearcherStatus.PARTI);
-  });
-});
-
-describe('isValidationSuperseded', () => {
-  const v = (validatedStatus: Presence, scope: ('statut' | 'rattachement')[] = ['statut']) =>
-    ({ validated: true, validatedStatus, validationScope: scope });
-  it('the presence shown is not the validated one', () => {
-    expect(isValidationSuperseded(v(Presence.PRESENT), Presence.PARTI)).toBe(true);
-    expect(isValidationSuperseded(v(Presence.DEPART), Presence.PARTI)).toBe(true);
-    expect(isValidationSuperseded(v(Presence.PRESENT), Presence.PRESENT)).toBe(false);
-    expect(isValidationSuperseded(v(Presence.PRESENT, ['rattachement']), Presence.PARTI)).toBe(false);
-    expect(isValidationSuperseded(undefined, Presence.PARTI)).toBe(false);
   });
 });

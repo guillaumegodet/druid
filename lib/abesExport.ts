@@ -14,6 +14,7 @@ import type { Researcher, Structure, Affiliation } from '../types';
 import type { Institution, IdrefCandidate } from './gristService';
 import { findGradeByCode } from './gradeTypology';
 import { isFuzzyDatePast } from './dates';
+import { latestConfirmation } from './confirmation';
 
 // ── Business constants ────────────────────────────────────────────────────────
 /** Nantes Université (2022-....) and its predecessor Université de Nantes (1962-2021). */
@@ -32,8 +33,8 @@ export interface AbesExportOptions {
   labos?: string[];
   /** Resolved statuses (INTERNE, DEPART…); empty = all. */
   statuses?: string[];
-  /** Keep only validated records (`validated`). */
-  validatedOnly?: boolean;
+  /** Keep only the records with a confirmed membership that has not ended (decision 0017). */
+  confirmedOnly?: boolean;
   /** Employment types to exclude (column `TYPE_EMPLOI`, e.g. DOCTORANT, VACATAIRE), compared in uppercase. */
   excludeEmploymentTypes?: string[];
   /** Leave out the records whose « No research duty » box is ticked (support staff). */
@@ -291,11 +292,15 @@ const rowHash = (row: AbesRow): string => {
 const inList = (v: string, list?: string[]): boolean =>
   !list || list.length === 0 || list.map((x) => x.trim().toUpperCase()).includes(String(v || '').trim().toUpperCase());
 
+/** A membership confirmed and not ended on `today` (the export date). */
+const hasRunningConfirmation = (r: Researcher, today: string): boolean =>
+  (r.affiliations || []).some((a) => !!a.confirmation?.date && !isFuzzyDatePast(a.endDate ?? '', today));
+
 const inScope = (r: Researcher, o: AbesExportOptions): boolean => {
   if (!inList(r.employment?.employer || '', o.employers)) return false;
   if (o.labos && o.labos.length && !(r.affiliations || []).some((a) => inList(a.structureName, o.labos))) return false;
   if (!inList(r.status, o.statuses)) return false;
-  if (o.validatedOnly && !r.validation?.validated) return false;
+  if (o.confirmedOnly && !hasRunningConfirmation(r, o.extractionDate)) return false;
   if (o.excludeEmploymentTypes && o.excludeEmploymentTypes.length) {
     const t = String(r.employment?.contractType || '').toUpperCase();
     if (o.excludeEmploymentTypes.some((x) => t === x.toUpperCase())) return false;
@@ -370,6 +375,7 @@ export const computeAbesDiff = (
     if (!entry || entry.status === 'notice_error') { diff.stats.noticeIllisible += entry ? 1 : 0; diff.stats.sansCache += entry ? 0 : 1; continue; }
     if (!cand || !cand.affiliations || !cand.externalIds || ppnDigits(entry.ppn) !== ppn) { diff.stats.sansCache++; continue; }
 
+    const confirmation = latestConfirmation(r.affiliations);
     const nomDruid = `${r.firstName} ${r.lastName}`;
     if (cand.fullName && !shareToken(nomDruid, cand.fullName)) {
       diff.conflits.push({ ppn, nom: r.lastName, prenom: r.firstName, id_local: uid, champ: 'nom', valeur_idref: cand.nameIdref || cand.fullName, valeur_druid: nomDruid, source_druid: 'Annuaire', commentaire: 'aucun token de nom commun : IdRef probablement erroné, aucun enrichissement proposé' });
@@ -382,7 +388,7 @@ export const computeAbesDiff = (
       etab_ppn: '', etab_nom: '', etab_dates: '', etab_action: '', etab2_ppn: '', etab2_nom: '', etab2_dates: '', etab2_action: '',
       labo_ppn: '', labo_nom: '', labo_dates: '', labo_role: '', labo_action: '', labo2_ppn: '', labo2_nom: '', labo2_dates: '', labo2_role: '', labo2_action: '',
       note_340: '', note_340_action: '', fonction,
-      statut_druid: `${r.status}${r.validation?.validated ? ` (validé${r.validation.validationSource ? `, ${r.validation.validationSource}` : ''})` : ''}`,
+      statut_druid: `${r.status}${confirmation ? ` (appartenance confirmée le ${confirmation.date}${confirmation.source ? `, ${confirmation.source}` : ''})` : ''}`,
       date_extraction: today, commentaire: '',
     };
     const comments: string[] = [];

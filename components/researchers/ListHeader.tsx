@@ -23,7 +23,7 @@ interface ListHeaderProps {
    * « Nouveau »; n = pending duplicates + open tasks. */
   onOpenDuplicates?: () => void;
   duplicatesCount?: number;
-  onImportValidation?: () => void;
+  onImportReliableList?: () => void;
   /** Import of a lab website directory (lot 8 d): institution right, writable instance. */
   onImportSite?: () => void;
   onImportFile?: () => void;
@@ -39,7 +39,7 @@ interface ListHeaderProps {
  * ResearcherList.tsx (lot 3 of the multi-instance architecture plan, refactor sub-lot
  * ResearcherList). */
 export const ListHeader: React.FC<ListHeaderProps> = ({
-  count, compact, loading, onManualSync, onImportValidation, onImportSite, onImportFile, onOpenDuplicates, duplicatesCount = 0,
+  count, compact, loading, onManualSync, onImportReliableList, onImportSite, onImportFile, onOpenDuplicates, duplicatesCount = 0,
   onNewResearcher, showSyncMenu, onToggleSyncMenu, onCloseSyncMenu, sortedResearchers, onOpenAbesExport,
 }) => {
   const { t } = useLingui();
@@ -114,10 +114,10 @@ export const ListHeader: React.FC<ListHeaderProps> = ({
                 {/* Two entries only (docs/domaines/ldap.md): alignments
                     are in « Outils d'alignement », duplicates and tasks in the « À traiter » section (pill
                     below), the SoVisu+ export in Administration. */}
-                {onImportValidation && (
-                  <button onClick={() => { onCloseSyncMenu(); onImportValidation(); }} className={menuItem}>
+                {onImportReliableList && (
+                  <button onClick={() => { onCloseSyncMenu(); onImportReliableList(); }} className={menuItem}>
                     <CheckCircle className="w-4 h-4 text-[#1f7a4d] dark:text-[#5fd39a]" />
-                    <Trans>Import a validated list</Trans>
+                    <Trans>Import a reliable list</Trans>
                   </button>
                 )}
                 {onImportFile && (

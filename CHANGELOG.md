@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.5.0] — 2026-12-11
+
 ### Ajouté
 - **Valeurs hors référentiel** (lot 6 de la consolidation des valeurs) : onglet de **À traiter** qui recense les grades
   hors typologie, les libellés d'équipe qui ne nomment aucune équipe déclarée sous le labo et les labos sans équipe
@@ -21,6 +23,17 @@ données à exécuter au déploiement).
   libellés d'équipe qu'une table du labo nomme (`{ "<labo>": { "<libellé>": "<libellé à écrire>" } }` : « E1 - F Altare »
   → ALTARE, « 1 » → TH1, une seule graphie pour une équipe non déclarée) avant la résolution vers les équipes du labo,
   avec le lien `membership_team`. La table appartient à l'instance, pas au dépôt. Simulation par défaut.
+- **Appartenances confirmées** (premier pas du retrait de la validation de présence) : une liste fiable confirme les
+  appartenances qu'elle nomme (`membership.confirmed_on`, `confirmed_source`, `confirmed_by`). La confirmation borne
+  les effectifs de la bibliométrie et l'export ABES ; elle ne fixe jamais la présence. Lecture :
+  `affiliations[].confirmation` sur les fiches et `GET /api/v1/people` ; écriture : `POST /api/v1/people/confirmations`
+  (`null` retire la confirmation), journalisée. Pendant la transition, valider une fiche depuis une liste confirme aussi
+  l'appartenance de la ligne. Rien ne change encore à l'écran ni dans le calcul de la présence.
+
+### Migration
+- `20261212090000_membership_confirmation` ajoute les trois colonnes et recopie la validation de chaque personne
+  validée sur ses appartenances non terminées (les 18 validations sans date reçoivent le 2026-06-18). Ajout seulement :
+  la version précédente (3.4.0) tourne sur le schéma migré.
 
 ## [3.4.0] — 2026-12-11
 

@@ -20,21 +20,17 @@
  */
 import { getGradeFromNcorps } from './gradeTypology';
 
-export const EMERITUS_GRADES = ['PREM', 'MCFEM', 'DREM', 'CREM'] as const;
-type EmeritusGrade = (typeof EMERITUS_GRADES)[number];
+// The emeritus trace and the retirement test are shared with the task jobs (presence rule, scripts/lib/presence.mjs).
+import { EMERITUS_GRADES, hasEmeritusTrace as hasTrace, isRetireeWithoutEmeritus as retiree } from '../scripts/lib/presence.mjs';
+
+export { EMERITUS_GRADES };
+type EmeritusGrade = 'PREM' | 'MCFEM' | 'DREM' | 'CREM';
 
 const norm = (s: any): string =>
   String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().trim();
 
-/** The grade is already an emeritus code of the typology. */
-const isEmeritusGrade = (grade: any): grade is EmeritusGrade =>
-  (EMERITUS_GRADES as readonly string[]).includes(norm(grade));
-
 /** Category / employment type label expressing emeritus status (« PROFESSEUR EMERITE », « EMERITE »…). */
 const isEmeritusLabel = (label: any): boolean => /EMERIT/.test(norm(label));
-
-/** HR category « RETRAITE » (LDAP dynaCategorie or TYPE_EMPLOI). */
-const isRetireeLabel = (label: any): boolean => /^RETRAITE/.test(norm(label));
 
 /** Everything on a record that may carry a trace of emeritus status or retirement. */
 export interface EmeritusSignals {
@@ -44,10 +40,7 @@ export interface EmeritusSignals {
 }
 
 /** Is there an emeritus trace in at least one of the sources? */
-export const hasEmeritusTrace = (s: EmeritusSignals): boolean =>
-  isEmeritusGrade(s.grade)
-  || isEmeritusLabel(s.typeEmploi)
-  || isEmeritusLabel(s.ldapCategory);
+export const hasEmeritusTrace = (s: EmeritusSignals): boolean => hasTrace(s);
 
 /**
  * Emeritus code matching an original corps (simplified rule, decision of 2026-09-15):
@@ -86,5 +79,4 @@ export const resolveGrade = (baseGrade: any, s: EmeritusSignals): string => {
  * Retiree without emeritus status ⇒ « Parti » (decision of 2026-09-15): the HR category « RETRAITE »
  * (LDAP or TYPE_EMPLOI) takes precedence over the LDAP state, even if the account is still active (N).
  */
-export const isRetireeWithoutEmeritus = (s: EmeritusSignals): boolean =>
-  (isRetireeLabel(s.typeEmploi) || isRetireeLabel(s.ldapCategory)) && !hasEmeritusTrace(s);
+export const isRetireeWithoutEmeritus = (s: EmeritusSignals): boolean => retiree(s);

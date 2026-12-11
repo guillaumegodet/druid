@@ -1,7 +1,6 @@
 import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { type MembershipType } from '../types';
-import type { ValidationScope } from './validation';
 import { Presence, type LdapAccountState } from './presence';
 
 /**
@@ -23,11 +22,6 @@ export const LDAP_ACCOUNT_LABELS: Record<LdapAccountState, MessageDescriptor> = 
   active: msg`Active account`,
   closing: msg`Account closing`,
   none: msg`No account`,
-};
-
-export const VALIDATION_SCOPE_LABELS: Record<ValidationScope, MessageDescriptor> = {
-  statut: msg`status`,
-  rattachement: msg`affiliation`,
 };
 
 /** Labels of the cdb membership types (CRISalid vocabulary, exported as is in people.csv). */

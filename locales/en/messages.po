@@ -47,6 +47,7 @@ msgid ""
 "{0} skipped: uid already carried by another row of the same lab ({1}) — use “Merge”."
 msgstr ""
 "\n"
+"{0} skipped: uid already carried by another row of the same lab ({1}) — use “Merge”.\n"
 "{0} skipped: uid already carried by another row of the same lab ({1}) — use “Merge”."
 
 #: App.tsx:422
@@ -111,85 +112,76 @@ msgstr "Error writing the LDAP updates"
 msgid "LDAP write interrupted after {0} record(s) written — {1}"
 msgstr "LDAP write interrupted after {0} record(s) written — {1}"
 
-#. placeholder {0}: entries.length
-#: App.tsx:607
-msgid "Validation applied: {0} record(s) written to the directory."
-msgstr "Validation applied: {0} record(s) written to the directory."
+#: App.tsx:588
+msgid "List applied: {written} membership(s) written to the directory."
+msgstr "List applied: {written} membership(s) written to the directory."
 
-#: App.tsx:609
-msgid "Error applying the validations"
-msgstr "Error applying the validations"
+#: App.tsx:590
+msgid "Error applying the list"
+msgstr "Error applying the list"
 
-#: App.tsx:622
-msgid "This record has no directory row: validation impossible."
-msgstr "This record has no directory row: validation impossible."
-
-#: App.tsx:634
-msgid "Error validating the record"
-msgstr "Error validating the record"
-
-#: App.tsx:653
-#: components/researchers/BulkDepartureModal.tsx:94
+#: App.tsx:616
+#: components/researchers/BulkDepartureModal.tsx:99
 msgid "Error while saving"
 msgstr "Error while saving"
 
-#: App.tsx:662
+#: App.tsx:625
 msgid "This record has no directory row."
 msgstr "This record has no directory row."
 
-#: App.tsx:667
+#: App.tsx:630
 msgid "Error deleting the record"
 msgstr "Error deleting the record"
 
-#: App.tsx:700
+#: App.tsx:663
 msgid "Error computing the LDAP structures diff"
 msgstr "Error computing the LDAP structures diff"
 
-#: App.tsx:714
+#: App.tsx:677
 msgid "LDAP structures: {updated} updated, {created} created in the directory."
 msgstr "LDAP structures: {updated} updated, {created} created in the directory."
 
-#: App.tsx:716
+#: App.tsx:679
 msgid "Error writing the LDAP structures"
 msgstr "Error writing the LDAP structures"
 
-#: App.tsx:738
+#: App.tsx:701
 msgid "Error saving the structure"
 msgstr "Error saving the structure"
 
-#: App.tsx:747
+#: App.tsx:710
 msgid "Profile {candidateId} flagged “Mixed identity” for {displayName}.\n"
 "Note (optional): who owns what, what should be split…"
 msgstr "Profile {candidateId} flagged “Mixed identity” for {displayName}.\n"
 "Note (optional): who owns what, what should be split…"
 
-#: App.tsx:756
+#: App.tsx:719
 msgid "Error loading the unified view"
 msgstr "Error loading the unified view"
 
-#: App.tsx:764
+#: App.tsx:727
 msgid "Unified alignment: unavailable on this instance (no server job to launch a run) — the review of already computed candidates can still be viewed."
 msgstr "Unified alignment: unavailable on this instance (no server job to launch a run) — the review of already computed candidates can still be viewed."
 
-#: App.tsx:778
+#: App.tsx:741
 msgid "Error during the unified alignment"
 msgstr "Error during the unified alignment"
 
-#: App.tsx:795
-#: App.tsx:811
+#: App.tsx:758
+#: App.tsx:774
 msgid "Error writing (unified view)"
 msgstr "Error writing (unified view)"
 
-#: App.tsx:844
+#: App.tsx:807
 msgid "Error rejecting the candidate"
 msgstr "Error rejecting the candidate"
 
-#: App.tsx:1010
+#: App.tsx:973
 msgid "Loading dashboard…"
 msgstr "Loading dashboard…"
 
-#: App.tsx:1031
-#: App.tsx:1044
+#: App.tsx:994
+#: App.tsx:1007
 #: components/admin/EstablishmentAdmin.tsx:86
 #: components/admin/SourcePrioritiesAdmin.tsx:83
 #: components/dashboard/CallCandidates.tsx:123
@@ -211,20 +203,20 @@ msgstr "Loading dashboard…"
 msgid "Loading…"
 msgstr "Loading…"
 
-#: App.tsx:1054
+#: App.tsx:1017
 msgid "View not found"
 msgstr "View not found"
 
-#: App.tsx:1078
+#: App.tsx:1041
 msgid "Your account has a “lab” right, but no directory record carries your identifier with a current laboratory — contact an administrator to have your record updated."
 msgstr "Your account has a “lab” right, but no directory record carries your identifier with a current laboratory — contact an administrator to have your record updated."
 
-#: App.tsx:1082
+#: App.tsx:1045
 msgid "No scope has been assigned to you in Druid yet — contact an administrator to attach you to a structure (Keycloak group <0>labo_viewer</0>, or <1>dashboard_viewer</1> under your lab)."
 msgstr "No scope has been assigned to you in Druid yet — contact an administrator to attach you to a structure (Keycloak group <0>labo_viewer</0>, or <1>dashboard_viewer</1> under your lab)."
 
 #. placeholder {0}: UNIFIED_ALIGN_SOURCES.filter((s) => unifiedProgress?.[s]?.running).length
-#: App.tsx:1133
+#: App.tsx:1096
 msgid "Unified alignment: {0} source(s) running"
 msgstr "Unified alignment: {0} source(s) running"
 
@@ -595,9 +587,8 @@ msgid "The group will be kept as soon as it has at least one member."
 msgstr "The group will be kept as soon as it has at least one member."
 
 #: components/GroupList.tsx:167
-#: components/ResearcherDetail.tsx:321
-#: components/ResearcherDetail.tsx:501
-#: components/ResearcherDetail.tsx:608
+#: components/ResearcherDetail.tsx:292
+#: components/ResearcherDetail.tsx:472
 #: components/admin/InstitutionsAdmin.tsx:223
 #: components/admin/ManualCallsAdmin.tsx:328
 #: components/admin/SourcePrioritiesAdmin.tsx:136
@@ -608,15 +599,16 @@ msgstr "The group will be kept as soon as it has at least one member."
 #: components/reports/ReportsPage.tsx:188
 #: components/reports/ShareDialog.tsx:191
 #: components/researchers/AlignLaunchModal.tsx:188
-#: components/researchers/BulkDepartureModal.tsx:165
+#: components/researchers/BulkDepartureModal.tsx:170
 #: components/researchers/DeleteRecordModal.tsx:83
 #: components/researchers/FieldConflictsPage.tsx:199
 #: components/researchers/FieldConflictsPage.tsx:240
 #: components/researchers/GroupModal.tsx:64
 #: components/researchers/ImportConflictsPage.tsx:149
 #: components/researchers/ImportConflictsPage.tsx:220
-#: components/researchers/MergeResearchersModal.tsx:302
-#: components/researchers/PeopleFileImport.tsx:301
+#: components/researchers/MembershipConfirmPanel.tsx:146
+#: components/researchers/MergeResearchersModal.tsx:303
+#: components/researchers/PeopleFileImport.tsx:302
 #: components/researchers/SiteImportReview.tsx:325
 #: components/researchers/SuggestionsSection.tsx:189
 #: components/researchers/TaskForm.tsx:164
@@ -660,7 +652,7 @@ msgid "Search for a group…"
 msgstr "Search for a group…"
 
 #: components/GroupList.tsx:220
-#: components/researchers/FilterPanel.tsx:238
+#: components/researchers/FilterPanel.tsx:239
 msgid "Group"
 msgstr "Group"
 
@@ -718,91 +710,87 @@ msgstr "No member in this group"
 msgid "Help for this page (opens the help centre in a new tab)"
 msgstr "Help for this page (opens the help centre in a new tab)"
 
-#: components/ResearcherDetail.tsx:131
-msgid "Manual validation (Druid)"
-msgstr "Manual validation (Druid)"
-
 #. placeholder {0}: next.displayName
-#: components/ResearcherDetail.tsx:215
+#: components/ResearcherDetail.tsx:186
 msgid "Filled from LDAP: {0}."
 msgstr "Filled from LDAP: {0}."
 
-#: components/ResearcherDetail.tsx:218
+#: components/ResearcherDetail.tsx:189
 msgid "Employer not deducible from LDAP (hosted account, ambiguous corps): choose it under Employment & contract."
 msgstr "Employer not deducible from LDAP (hosted account, ambiguous corps): choose it under Employment & contract."
 
-#: components/ResearcherDetail.tsx:227
+#: components/ResearcherDetail.tsx:198
 msgid "Lab: {lab}."
 msgstr "Lab: {lab}."
 
 #. placeholder {0}: otherLabs.join(', ')
-#: components/ResearcherDetail.tsx:229
+#: components/ResearcherDetail.tsx:200
 msgid "Other labs in LDAP: {0} — add them as memberships if relevant."
 msgstr "Other labs in LDAP: {0} — add them as memberships if relevant."
 
-#: components/ResearcherDetail.tsx:231
+#: components/ResearcherDetail.tsx:202
 #: components/researchers/AlignLaunchModal.tsx:153
 msgid "none"
 msgstr "none"
 
-#: components/ResearcherDetail.tsx:232
+#: components/ResearcherDetail.tsx:203
 msgid "No known lab among the LDAP affectations (principal: {affectation}): choose it in Memberships."
 msgstr "No known lab among the LDAP affectations (principal: {affectation}): choose it in Memberships."
 
-#: components/ResearcherDetail.tsx:238
+#: components/ResearcherDetail.tsx:209
 msgid "This uid already has a directory record ({labs}): check it before creating a duplicate."
 msgstr "This uid already has a directory record ({labs}): check it before creating a duplicate."
 
-#: components/ResearcherDetail.tsx:264
+#: components/ResearcherDetail.tsx:235
 msgid "Back to the list"
 msgstr "Back to the list"
 
-#: components/ResearcherDetail.tsx:270
+#: components/ResearcherDetail.tsx:241
 #: components/Sidebar.tsx:158
 #: components/reports/ShareDialog.tsx:106
 #: components/researchers/UnifiedAlignPage.tsx:605
 msgid "People"
 msgstr "People"
 
-#: components/ResearcherDetail.tsx:282
+#: components/ResearcherDetail.tsx:253
 #: components/dashboard/dashboardNav.ts:97
 msgid "Directory"
 msgstr "Directory"
 
-#: components/ResearcherDetail.tsx:288
-msgid "Validated record — click to review / unvalidate"
-msgstr "Validated record — click to review / unvalidate"
+#. placeholder {0}: confirmation.date
+#: components/ResearcherDetail.tsx:259
+msgid "Membership confirmed on {0} — click to confirm again or declare a departure"
+msgstr "Membership confirmed on {0} — click to confirm again or declare a departure"
 
-#: components/ResearcherDetail.tsx:288
-msgid "Validate this record"
-msgstr "Validate this record"
+#: components/ResearcherDetail.tsx:259
+msgid "Confirm the membership or declare a departure"
+msgstr "Confirm the membership or declare a departure"
 
-#: components/ResearcherDetail.tsx:291
-msgid "Validated record"
-msgstr "Validated record"
+#: components/ResearcherDetail.tsx:262
+msgid "Membership confirmed"
+msgstr "Membership confirmed"
 
-#: components/ResearcherDetail.tsx:291
-#: components/ResearcherDetail.tsx:524
-msgid "Validate the record"
-msgstr "Validate the record"
+#: components/ResearcherDetail.tsx:262
+msgid "Confirm the membership"
+msgstr "Confirm the membership"
 
-#: components/ResearcherDetail.tsx:297
+#: components/ResearcherDetail.tsx:268
 msgid "Create a task to carry out outside Druid for this researcher (IdRef, ORCID, HAL…)"
 msgstr "Create a task to carry out outside Druid for this researcher (IdRef, ORCID, HAL…)"
 
-#: components/ResearcherDetail.tsx:300
+#: components/ResearcherDetail.tsx:271
 msgid "Report a correction"
 msgstr "Report a correction"
 
-#: components/ResearcherDetail.tsx:308
+#: components/ResearcherDetail.tsx:279
 msgid "Export PDF"
 msgstr "Export PDF"
 
-#: components/ResearcherDetail.tsx:314
+#: components/ResearcherDetail.tsx:285
 msgid "Delete this record and all its memberships (restorable from the merge log)"
 msgstr "Delete this record and all its memberships (restorable from the merge log)"
 
-#: components/ResearcherDetail.tsx:317
+#: components/ResearcherDetail.tsx:288
 #: components/admin/ManualCallsAdmin.tsx:646
 #: components/reports/ReportEditor.tsx:473
 #: components/reports/ReportsPage.tsx:195
@@ -811,11 +799,11 @@ msgstr "Delete this record and all its memberships (restorable from the merge lo
 msgid "Delete"
 msgstr "Delete"
 
-#: components/ResearcherDetail.tsx:326
+#: components/ResearcherDetail.tsx:297
 msgid "Create the record"
 msgstr "Create the record"
 
-#: components/ResearcherDetail.tsx:326
+#: components/ResearcherDetail.tsx:297
 #: components/StructureDetail.tsx:139
 #: components/admin/EstablishmentAdmin.tsx:275
 #: components/admin/InstitutionsAdmin.tsx:219
@@ -826,111 +814,52 @@ msgstr "Create the record"
 msgid "Save"
 msgstr "Save"
 
-#: components/ResearcherDetail.tsx:358
-#: components/ResearcherDetail.tsx:359
+#: components/ResearcherDetail.tsx:329
+#: components/ResearcherDetail.tsx:330
 msgid "Edit photo (URL)"
 msgstr "Edit photo (URL)"
 
-#: components/ResearcherDetail.tsx:366
+#: components/ResearcherDetail.tsx:337
 msgid "Photo unavailable"
 msgstr "Photo unavailable"
 
 #. placeholder {0}: researcher.uid || t`not provided`
 #. placeholder {1}: researcher.lastSync
-#: components/ResearcherDetail.tsx:384
+#: components/ResearcherDetail.tsx:355
 msgid "UID: {0} · Last sync: {1}"
 msgstr "UID: {0} · Last sync: {1}"
 
-#: components/ResearcherDetail.tsx:384
+#: components/ResearcherDetail.tsx:355
 msgid "not provided"
 msgstr "not provided"
 
-#: components/ResearcherDetail.tsx:452
+#: components/ResearcherDetail.tsx:423
 msgid "Profile photo"
 msgstr "Profile photo"
 
-#: components/ResearcherDetail.tsx:467
+#: components/ResearcherDetail.tsx:438
 msgid "Enter the address (http/https) of a public image: lab page, directory, HAL… Leave empty to fall back to the initials."
 msgstr "Enter the address (http/https) of a public image: lab page, directory, HAL… Leave empty to fall back to the initials."
 
-#: components/ResearcherDetail.tsx:472
+#: components/ResearcherDetail.tsx:443
 msgid "Photo URL"
 msgstr "Photo URL"
 
-#: components/ResearcherDetail.tsx:483
+#: components/ResearcherDetail.tsx:454
 msgid "The URL must start with http:// or https://."
 msgstr "The URL must start with http:// or https://."
 
-#: components/ResearcherDetail.tsx:487
+#: components/ResearcherDetail.tsx:458
 msgid "The change will be saved (photo_url field) when you click “Save”."
 msgstr "The change will be saved (photo_url field) when you click “Save”."
 
-#: components/ResearcherDetail.tsx:497
+#: components/ResearcherDetail.tsx:468
 msgid "Remove photo"
 msgstr "Remove photo"
 
-#: components/ResearcherDetail.tsx:503
+#: components/ResearcherDetail.tsx:474
 msgid "Apply"
 msgstr "Apply"
-
-#: components/ResearcherDetail.tsx:536
-msgid "Validated presence"
-msgstr "Validated presence"
-
-#: components/ResearcherDetail.tsx:550
-#: components/dashboard/MediaSourcesAdmin.tsx:217
-#: components/dashboard/PairSuggestionsSection.tsx:297
-#: components/dashboard/PairsSection.tsx:217
-#: components/reports/ReportEditor.tsx:789
-msgid "Scope"
-msgstr "Scope"
-
-#: components/ResearcherDetail.tsx:563
-#: components/admin/CallsProgrammesAdmin.tsx:107
-#: components/admin/CallsProgrammesAdmin.tsx:155
-#: components/researchers/AlignLaunchModal.tsx:128
-#: lib/chartExport.ts:214
-msgid "Source"
-msgstr "Source"
-
-#: components/ResearcherDetail.tsx:568
-msgid "E.g. 2026 lab survey, HR list…"
-msgstr "E.g. 2026 lab survey, HR list…"
-
-#: components/ResearcherDetail.tsx:576
-msgid "Date (auto)"
-msgstr "Date (auto)"
-
-#: components/ResearcherDetail.tsx:580
-msgid "Validated by (auto)"
-msgstr "Validated by (auto)"
-
-#. placeholder {0}: existingValidation.validationDate
-#. placeholder {1}: existingValidation.validatedBy
-#: components/ResearcherDetail.tsx:588
-msgid "Already validated on {0} by {1}."
-msgstr "Already validated on {0} by {1}."
-
-#. placeholder {0}: existingValidation.validationDate
-#: components/ResearcherDetail.tsx:589
-msgid "Already validated on {0}."
-msgstr "Already validated on {0}."
-
-#: components/ResearcherDetail.tsx:600
-msgid "Unvalidate"
-msgstr "Unvalidate"
-
-#: components/ResearcherDetail.tsx:616
-msgid "Revalidate"
-msgstr "Revalidate"
-
-#: components/ResearcherDetail.tsx:616
-#: components/admin/ManualCallsAdmin.tsx:636
-#: components/dashboard/MediaMentionsPanel.tsx:317
-#: components/dashboard/NewsletterPanel.tsx:388
-#: components/researchers/GroupModal.tsx:65
-msgid "Validate"
-msgstr "Validate"
 
 #: components/ResearcherList.tsx:170
 msgid "Error saving « No research duty »."
@@ -1339,6 +1268,14 @@ msgstr "Programme"
 #: components/admin/CallsProgrammesAdmin.tsx:106
 msgid "Matching"
 msgstr "Matching"
+
+#: components/admin/CallsProgrammesAdmin.tsx:107
+#: components/admin/CallsProgrammesAdmin.tsx:155
+#: components/researchers/AlignLaunchModal.tsx:128
+#: components/researchers/MembershipConfirmPanel.tsx:97
+#: lib/chartExport.ts:214
+msgid "Source"
+msgstr "Source"
 
 #: components/admin/CallsProgrammesAdmin.tsx:108
 #: components/dashboard/CallsTab.tsx:85
@@ -2068,7 +2005,7 @@ msgstr "The name is what the record form shows in its « Employing institution �
 #: components/admin/InstitutionsAdmin.tsx:159
 #: components/reports/AddToReportDialog.tsx:195
 #: components/reports/ShareDialog.tsx:154
-#: components/researchers/AffiliationsTable.tsx:102
+#: components/researchers/AffiliationsTable.tsx:115
 #: components/structures/IdentifiersTab.tsx:86
 #: components/structures/IdentifiersTab.tsx:94
 #: components/structures/StructureAlignPanel.tsx:196
@@ -2102,7 +2039,7 @@ msgstr "Records"
 
 #: components/admin/InstitutionsAdmin.tsx:254
 #: components/admin/ManualCallsAdmin.tsx:633
-#: components/researchers/ValidationImportReview.tsx:220
+#: components/researchers/ReliableListReview.tsx:253
 msgid "Edit"
 msgstr "Edit"
 
@@ -2150,13 +2087,13 @@ msgstr "Add a call"
 #: components/reports/ShareDialog.tsx:91
 #: components/researchers/AffiliationHistorySection.tsx:100
 #: components/researchers/AlignLaunchModal.tsx:104
-#: components/researchers/BulkDepartureModal.tsx:113
-#: components/researchers/BulkDepartureModal.tsx:165
+#: components/researchers/BulkDepartureModal.tsx:118
+#: components/researchers/BulkDepartureModal.tsx:170
 #: components/researchers/GeneralTab.tsx:89
 #: components/researchers/IdentifierSourcesPanel.tsx:29
 #: components/researchers/IdentifierSourcesPanel.tsx:29
 #: components/researchers/PeopleFileImport.tsx:162
-#: components/researchers/PeopleFileImport.tsx:301
+#: components/researchers/PeopleFileImport.tsx:302
 #: components/researchers/SiteImportReview.tsx:119
 #: components/researchers/SiteImportReview.tsx:325
 #: components/researchers/UnifiedAlignPage.tsx:748
@@ -2425,8 +2362,7 @@ msgstr "{valid, plural, one {Import # call} other {Import # calls}}"
 
 #: components/admin/ManualCallsAdmin.tsx:548
 #: components/dashboard/MediaMentionsPanel.tsx:555
-#: components/researchers/MergeResearchersModal.tsx:192
-#: components/researchers/SiteImportReview.tsx:314
+#: components/researchers/MergeResearchersModal.tsx:193
 msgid "validated"
 msgstr "validated"
 
@@ -2440,9 +2376,6 @@ msgstr "rejected"
 
 #: components/admin/ManualCallsAdmin.tsx:555
 #: components/dashboard/NewsletterPanel.tsx:32
-#: components/researchers/FilterPanel.tsx:173
-#: components/researchers/LdapVerifyPanel.tsx:124
-#: components/researchers/PresenceBadge.tsx:92
 msgid "Validated"
 msgstr "Validated"
 
@@ -2513,6 +2446,13 @@ msgstr "added by {0}"
 #: components/reports/ReportsPage.tsx:160
 msgid "by {0}"
 msgstr "by {0}"
+
+#: components/admin/ManualCallsAdmin.tsx:636
+#: components/dashboard/MediaMentionsPanel.tsx:317
+#: components/dashboard/NewsletterPanel.tsx:388
+#: components/researchers/GroupModal.tsx:65
+msgid "Validate"
+msgstr "Validate"
 
 #: components/admin/ManualCallsAdmin.tsx:639
 #: components/dashboard/MediaMentionsPanel.tsx:323
@@ -3014,6 +2954,8 @@ msgid "Corrected"
 msgstr "Corrected"
 
 #: components/dashboard/AxisReviewTable.tsx:130
+#: components/researchers/FilterPanel.tsx:174
+#: components/researchers/PresenceBadge.tsx:78
 #: components/structures/StructureAlignPanel.tsx:165
 msgid "Confirmed"
 msgstr "Confirmed"
@@ -3155,6 +3097,8 @@ msgstr "The automatic axis is right"
 #: components/dashboard/MediaSourcesAdmin.tsx:251
 #: components/researchers/FieldConflictsPage.tsx:238
 #: components/researchers/ImportConflictsPage.tsx:147
+#: components/researchers/MembershipConfirmPanel.tsx:87
+#: components/researchers/MembershipConfirmPanel.tsx:154
 #: components/researchers/alignAtoms.tsx:178
 msgid "Confirm"
 msgstr "Confirm"
@@ -3364,7 +3308,7 @@ msgstr "Remove this university"
 #: components/dashboard/NewsTab.tsx:669
 #: components/dashboard/PartnerInstitutionPicker.tsx:137
 #: components/dashboard/PublicationsListTab.tsx:265
-#: components/researchers/FilterPanel.tsx:359
+#: components/researchers/FilterPanel.tsx:360
 msgid "Clear all"
 msgstr "Clear all"
 
@@ -3827,7 +3771,7 @@ msgstr "To check"
 
 #: components/dashboard/CallCandidates.tsx:143
 #: components/dashboard/CallCandidates.tsx:173
-#: components/researchers/FilterPanel.tsx:323
+#: components/researchers/FilterPanel.tsx:324
 #: components/researchers/OffReferencePage.tsx:51
 #: lib/fieldConflicts.ts:87
 #: lib/importConflicts.ts:63
@@ -3862,14 +3806,13 @@ msgstr "From the date of the PhD on theses.fr only: the other conditions of the 
 msgid "No candidate matches these filters."
 msgstr "No candidate matches these filters."
 
-#. placeholder {0}: a.candidateIds.length
 #. placeholder {0}: a.candidates.length
 #. placeholder {0}: cell.ambiguous.candidates.length
+#. placeholder {0}: fill.length
 #: components/dashboard/CallCandidates.tsx:166
 #: components/researchers/LdapCandidatesPage.tsx:260
 #: components/researchers/UnifiedAlignPage.tsx:140
 #: components/researchers/UnifiedAlignPage.tsx:295
-#: components/researchers/ValidationImportReview.tsx:197
 msgid "{0, plural, one {# candidate} other {# candidates}}"
 msgstr "{0, plural, one {# candidate} other {# candidates}}"
 
@@ -3880,7 +3823,7 @@ msgstr "{0, plural, one {# candidate} other {# candidates}}"
 #: components/dashboard/PairsSection.tsx:351
 #: components/dashboard/report/reportTables.ts:77
 #: components/dashboard/report/reportTables.ts:78
-#: components/researchers/BulkDepartureModal.tsx:124
+#: components/researchers/BulkDepartureModal.tsx:129
 #: components/researchers/TaskForm.tsx:102
 #: components/researchers/TasksPage.tsx:249
 msgid "Researcher"
@@ -4988,9 +4931,9 @@ msgstr "Citations"
 #: components/dashboard/ImpactTab.tsx:205
 #: components/dashboard/MarketShareSection.tsx:24
 #: components/dashboard/PublicationsListTab.tsx:327
-#: components/researchers/AffiliationsTable.tsx:235
-#: components/researchers/AffiliationsTable.tsx:275
-#: components/researchers/FilterPanel.tsx:286
+#: components/researchers/AffiliationsTable.tsx:251
+#: components/researchers/AffiliationsTable.tsx:291
+#: components/researchers/FilterPanel.tsx:287
 #: components/researchers/PeopleFileImport.tsx:15
 #: components/researchers/SiteImportReview.tsx:13
 #: lib/importConflicts.ts:74
@@ -5386,7 +5329,7 @@ msgstr "Last collection: {0}."
 #: components/reports/HistoryDialog.tsx:102
 #: components/reports/NewReportDialog.tsx:234
 #: components/reports/ReportControls.tsx:83
-#: components/researchers/FilterPanel.tsx:215
+#: components/researchers/FilterPanel.tsx:216
 msgid "Period"
 msgstr "Period"
 
@@ -5472,6 +5415,13 @@ msgstr "Loading sources…"
 #: components/dashboard/MediaSourcesAdmin.tsx:214
 msgid "Health"
 msgstr "Health"
+
+#: components/dashboard/MediaSourcesAdmin.tsx:217
+#: components/dashboard/PairSuggestionsSection.tsx:297
+#: components/dashboard/PairsSection.tsx:217
+#: components/reports/ReportEditor.tsx:789
+msgid "Scope"
+msgstr "Scope"
 
 #: components/dashboard/MediaSourcesAdmin.tsx:242
 msgid "built-in"
@@ -5827,11 +5777,12 @@ msgstr "Citations (already received)"
 #: components/dashboard/NewsTab.tsx:601
 #: components/dashboard/NewsTab.tsx:683
 #: components/researchers/AbesExportModal.tsx:234
-#: components/researchers/FilterPanel.tsx:278
+#: components/researchers/FilterPanel.tsx:279
 #: components/researchers/LdapCandidatesPage.tsx:187
 #: components/researchers/LdapMovesPanel.tsx:170
 #: components/researchers/LdapMovesPanel.tsx:223
 #: components/researchers/ListHeader.tsx:55
+#: components/researchers/MembershipConfirmPanel.tsx:75
 #: components/researchers/OffReferencePage.tsx:69
 #: components/researchers/OffReferencePage.tsx:88
 #: components/researchers/PeopleFileImport.tsx:15
@@ -6812,8 +6763,8 @@ msgid "Lab"
 msgstr "Lab"
 
 #: components/dashboard/PublicationsListTab.tsx:339
-#: components/researchers/FilterPanel.tsx:211
-#: components/researchers/FilterPanel.tsx:387
+#: components/researchers/FilterPanel.tsx:212
+#: components/researchers/FilterPanel.tsx:388
 #: components/researchers/GeneralTab.tsx:573
 #: lib/fieldConflicts.ts:89
 #: lib/importConflicts.ts:64
@@ -6916,7 +6867,7 @@ msgstr "None"
 
 #: components/dashboard/ResearchersTab.tsx:208
 #: components/researchers/AbesExportModal.tsx:233
-#: components/researchers/FilterPanel.tsx:317
+#: components/researchers/FilterPanel.tsx:318
 #: components/researchers/PeopleFileImport.tsx:15
 #: components/researchers/ResearcherTable.tsx:88
 #: lib/fieldConflicts.ts:90
@@ -7273,7 +7224,8 @@ msgid "Presets"
 msgstr "Presets"
 
 #: components/dashboard/StaffSection.tsx:97
-#: components/researchers/FilterPanel.tsx:294
+#: components/researchers/FilterPanel.tsx:295
+#: components/researchers/MembershipConfirmPanel.tsx:65
 msgid "Membership"
 msgstr "Membership"
 
@@ -7286,7 +7238,7 @@ msgid "From the grade, else the employment type"
 msgstr "From the grade, else the employment type"
 
 #: components/dashboard/StaffSection.tsx:115
-#: components/researchers/FilterPanel.tsx:309
+#: components/researchers/FilterPanel.tsx:310
 #: components/researchers/ResearcherTable.tsx:92
 msgid "Presence"
 msgstr "Presence"
@@ -7567,7 +7519,7 @@ msgstr "Open the list in People"
 
 #: components/dashboard/StaffTab.tsx:230
 #: components/researchers/KeyFiguresStrip.tsx:25
-#: lib/researcherLabels.ts:16
+#: lib/researcherLabels.ts:15
 msgid "Present"
 msgstr "Present"
 
@@ -11374,7 +11326,7 @@ msgid "Couple of poles"
 msgstr "Couple of poles"
 
 #: components/reports/ReportEditor.tsx:790
-#: components/researchers/AffiliationsTable.tsx:167
+#: components/researchers/AffiliationsTable.tsx:180
 msgid "Lab membership"
 msgstr "Lab membership"
 
@@ -11576,8 +11528,8 @@ msgid "Identifiers (035), affiliations (510) and notes (340) known to Druid but 
 msgstr "Identifiers (035), affiliations (510) and notes (340) known to Druid but missing from IdRef records. Scope = the filtered list ({0} records)."
 
 #: components/researchers/AbesExportModal.tsx:181
-msgid "Validated records only"
-msgstr "Validated records only"
+msgid "Records with a confirmed membership only"
+msgstr "Records with a confirmed membership only"
 
 #: components/researchers/AbesExportModal.tsx:182
 msgid "Exclude PhD students and adjuncts"
@@ -11600,12 +11552,12 @@ msgid "Include rows already sent"
 msgstr "Include rows already sent"
 
 #: components/researchers/AbesExportModal.tsx:188
-msgid "Employer Nantes Université, status INTERNE, validated records"
-msgstr "Employer Nantes Université, status INTERNE, validated records"
+msgid "Employer Nantes Université, status INTERNE, confirmed memberships"
+msgstr "Employer Nantes Université, status INTERNE, confirmed memberships"
 
 #: components/researchers/AbesExportModal.tsx:189
-msgid "Preset “Nantes U validated”"
-msgstr "Preset “Nantes U validated”"
+msgid "Preset “Nantes U confirmed”"
+msgstr "Preset “Nantes U confirmed”"
 
 #: components/researchers/AbesExportModal.tsx:196
 msgid "Loading structures, institutions and the IdRef cache…"
@@ -11766,8 +11718,8 @@ msgid "ORCID ({nOrcid} positions)"
 msgstr "ORCID ({nOrcid} positions)"
 
 #: components/researchers/AffiliationHistorySection.tsx:193
-#: components/researchers/FilterPanel.tsx:210
-#: components/researchers/FilterPanel.tsx:374
+#: components/researchers/FilterPanel.tsx:211
+#: components/researchers/FilterPanel.tsx:375
 msgid "Career path"
 msgstr "Career path"
 
@@ -11881,123 +11833,137 @@ msgstr "Affiliations over time"
 msgid "Dots: publications of the year · bars: positions declared in ORCID · grey band: employment entered in Druid"
 msgstr "Dots: publications of the year · bars: positions declared in ORCID · grey band: employment entered in Druid"
 
-#: components/researchers/AffiliationsTable.tsx:40
+#: components/researchers/AffiliationsTable.tsx:14
+#: components/researchers/PresenceBadge.tsx:68
+msgid "Source: {source}"
+msgstr "Source: {source}"
+
+#: components/researchers/AffiliationsTable.tsx:14
+#: components/researchers/PresenceBadge.tsx:69
+msgid "By {by}"
+msgstr "By {by}"
+
+#: components/researchers/AffiliationsTable.tsx:17
+msgid "Confirmed on {when}"
+msgstr "Confirmed on {when}"
+
+#: components/researchers/AffiliationsTable.tsx:53
 msgid "{value} (not in list)"
 msgstr "{value} (not in list)"
 
-#: components/researchers/AffiliationsTable.tsx:97
+#: components/researchers/AffiliationsTable.tsx:110
 msgid "Affiliations & history"
 msgstr "Affiliations & history"
 
-#: components/researchers/AffiliationsTable.tsx:121
+#: components/researchers/AffiliationsTable.tsx:134
 msgid "Primary affiliation"
 msgstr "Primary affiliation"
 
-#: components/researchers/AffiliationsTable.tsx:126
-#: components/researchers/AffiliationsTable.tsx:126
+#: components/researchers/AffiliationsTable.tsx:139
+#: components/researchers/AffiliationsTable.tsx:139
 msgid "Make it the primary affiliation"
 msgstr "Make it the primary affiliation"
 
-#: components/researchers/AffiliationsTable.tsx:131
+#: components/researchers/AffiliationsTable.tsx:144
 msgid "Former affiliation (directory row qualified HISTORIQUE)"
 msgstr "Former affiliation (directory row qualified HISTORIQUE)"
 
-#: components/researchers/AffiliationsTable.tsx:131
+#: components/researchers/AffiliationsTable.tsx:144
 msgid "Concurrent affiliation (directory row qualified SECONDAIRE)"
 msgstr "Concurrent affiliation (directory row qualified SECONDAIRE)"
 
-#: components/researchers/AffiliationsTable.tsx:133
+#: components/researchers/AffiliationsTable.tsx:146
 msgid "former"
 msgstr "former"
 
-#: components/researchers/AffiliationsTable.tsx:133
+#: components/researchers/AffiliationsTable.tsx:146
 #: components/researchers/IdentifierSourcesPanel.tsx:86
 #: components/researchers/UnifiedAlignPage.tsx:77
 msgid "secondary"
 msgstr "secondary"
 
-#: components/researchers/AffiliationsTable.tsx:141
+#: components/researchers/AffiliationsTable.tsx:154
 msgid "— Structure —"
 msgstr "— Structure —"
 
-#: components/researchers/AffiliationsTable.tsx:150
+#: components/researchers/AffiliationsTable.tsx:163
 msgid "Show this structure's detailed record"
 msgstr "Show this structure's detailed record"
 
-#: components/researchers/AffiliationsTable.tsx:158
+#: components/researchers/AffiliationsTable.tsx:171
 #: components/structures/GovernanceTab.tsx:140
 msgid "Remove this affiliation"
 msgstr "Remove this affiliation"
 
-#: components/researchers/AffiliationsTable.tsx:172
+#: components/researchers/AffiliationsTable.tsx:185
 msgid "Membership type in the structure (CRISalid vocabulary, membership_type column of people.csv)"
 msgstr "Membership type in the structure (CRISalid vocabulary, membership_type column of people.csv)"
 
-#: components/researchers/AffiliationsTable.tsx:175
+#: components/researchers/AffiliationsTable.tsx:188
 msgid "— Membership type —"
 msgstr "— Membership type —"
 
-#: components/researchers/AffiliationsTable.tsx:181
+#: components/researchers/AffiliationsTable.tsx:194
 msgid "from"
 msgstr "from"
 
-#: components/researchers/AffiliationsTable.tsx:185
+#: components/researchers/AffiliationsTable.tsx:198
 msgid "Date of entry into the structure (not the hiring date) — YYYY, YYYY-MM or YYYY-MM-DD"
 msgstr "Date of entry into the structure (not the hiring date) — YYYY, YYYY-MM or YYYY-MM-DD"
 
-#: components/researchers/AffiliationsTable.tsx:192
+#: components/researchers/AffiliationsTable.tsx:205
 msgctxt "date range"
 msgid "to"
 msgstr "to"
 
-#: components/researchers/AffiliationsTable.tsx:196
+#: components/researchers/AffiliationsTable.tsx:209
 msgid "Date of leaving the structure — empty while the membership is ongoing — YYYY, YYYY-MM or YYYY-MM-DD"
 msgstr "Date of leaving the structure — empty while the membership is ongoing — YYYY, YYYY-MM or YYYY-MM-DD"
 
-#: components/researchers/AffiliationsTable.tsx:207
+#: components/researchers/AffiliationsTable.tsx:220
 msgid "The employment end (Employment card) is already set to this date"
 msgstr "The employment end (Employment card) is already set to this date"
 
-#: components/researchers/AffiliationsTable.tsx:210
+#: components/researchers/AffiliationsTable.tsx:223
 msgid "= employment end"
 msgstr "= employment end"
 
 #. placeholder {0}: formatFuzzyDate(employmentEndDate)
-#: components/researchers/AffiliationsTable.tsx:217
+#: components/researchers/AffiliationsTable.tsx:230
 msgid "Replace the employment end ({0}) with this date"
 msgstr "Replace the employment end ({0}) with this date"
 
-#: components/researchers/AffiliationsTable.tsx:218
+#: components/researchers/AffiliationsTable.tsx:231
 msgid "Copy this date as the employment end (Employment card)"
 msgstr "Copy this date as the employment end (Employment card)"
 
-#: components/researchers/AffiliationsTable.tsx:221
+#: components/researchers/AffiliationsTable.tsx:234
 msgid "→ employment end"
 msgstr "→ employment end"
 
 #. placeholder {0}: aff.structureName
-#: components/researchers/AffiliationsTable.tsx:245
+#: components/researchers/AffiliationsTable.tsx:261
 msgid "No known team for {0} in the Structures table"
 msgstr "No known team for {0} in the Structures table"
 
-#: components/researchers/AffiliationsTable.tsx:248
+#: components/researchers/AffiliationsTable.tsx:264
 msgid "— Team —"
 msgstr "— Team —"
 
 #. placeholder {0}: aff.structureName
-#: components/researchers/AffiliationsTable.tsx:254
+#: components/researchers/AffiliationsTable.tsx:270
 msgid "+ Add a team to {0}…"
 msgstr "+ Add a team to {0}…"
 
-#: components/researchers/AffiliationsTable.tsx:263
+#: components/researchers/AffiliationsTable.tsx:279
 msgid "Remove this team"
 msgstr "Remove this team"
 
-#: components/researchers/AffiliationsTable.tsx:272
+#: components/researchers/AffiliationsTable.tsx:288
 msgid "Add a team (several teams allowed within the same lab)"
 msgstr "Add a team (several teams allowed within the same lab)"
 
-#: components/researchers/AffiliationsTable.tsx:287
+#: components/researchers/AffiliationsTable.tsx:303
 msgid "No affiliation recorded."
 msgstr "No affiliation recorded."
 
@@ -12025,8 +11991,8 @@ msgid "Search the missing identifiers"
 msgstr "Search the missing identifiers"
 
 #: components/researchers/AlignLaunchModal.tsx:101
-#: components/researchers/FilterPanel.tsx:195
-#: components/researchers/FilterPanel.tsx:252
+#: components/researchers/FilterPanel.tsx:196
+#: components/researchers/FilterPanel.tsx:253
 #: components/researchers/GeneralTab.tsx:155
 #: components/researchers/ListHeader.tsx:58
 #: components/researchers/PeopleFileImport.tsx:17
@@ -12045,7 +12011,7 @@ msgid "Scope: all structures"
 msgstr "Scope: all structures"
 
 #: components/researchers/AlignLaunchModal.tsx:101
-#: components/researchers/FilterPanel.tsx:196
+#: components/researchers/FilterPanel.tsx:197
 #: components/researchers/ListHeader.tsx:66
 msgid "Research staff"
 msgstr "Research staff"
@@ -12135,79 +12101,74 @@ msgstr "Assigned to"
 msgid "{username} (not an administrator)"
 msgstr "{username} (not an administrator)"
 
-#: components/researchers/BulkDepartureModal.tsx:50
+#: components/researchers/BulkDepartureModal.tsx:55
 msgid "Record not found in the loaded directory"
 msgstr "Record not found in the loaded directory"
 
-#. placeholder {0}: researcher.employment.endDate
-#: components/researchers/BulkDepartureModal.tsx:51
-msgid "End of employment already entered ({0})"
-msgstr "End of employment already entered ({0})"
+#: components/researchers/BulkDepartureModal.tsx:57
+msgid "End of membership already entered"
+msgstr "End of membership already entered"
 
-#: components/researchers/BulkDepartureModal.tsx:52
-msgid "End of employment set by the LDAP"
-msgstr "End of employment set by the LDAP"
-
-#: components/researchers/BulkDepartureModal.tsx:54
+#: components/researchers/BulkDepartureModal.tsx:59
 msgid "Record without key"
 msgstr "Record without key"
 
-#: components/researchers/BulkDepartureModal.tsx:58
+#: components/researchers/BulkDepartureModal.tsx:63
 msgid "No end date proposed by the career path"
 msgstr "No end date proposed by the career path"
 
-#: components/researchers/BulkDepartureModal.tsx:60
+#: components/researchers/BulkDepartureModal.tsx:65
 msgid "Career path unavailable"
 msgstr "Career path unavailable"
 
 #. placeholder {0}: row.date
-#: components/researchers/BulkDepartureModal.tsx:91
-msgid "End of employment {0} reported in batch from the career path"
-msgstr "End of employment {0} reported in batch from the career path"
+#: components/researchers/BulkDepartureModal.tsx:96
+msgid "End of membership {0} reported in batch from the career path"
+msgstr "End of membership {0} reported in batch from the career path"
 
-#: components/researchers/BulkDepartureModal.tsx:109
+#: components/researchers/BulkDepartureModal.tsx:114
 msgid "Report the departures in batch"
 msgstr "Report the departures in batch"
 
-#: components/researchers/BulkDepartureModal.tsx:110
-msgid "End of employment proposed by the career path of each record (same date as the button of the record). Each ticked record is saved like the form does, and its task is closed as done."
-msgstr "End of employment proposed by the career path of each record (same date as the button of the record). Each ticked record is saved like the form does, and its task is closed as done."
+#: components/researchers/BulkDepartureModal.tsx:115
+msgid "End date proposed by the career path of each record (same date as the button of the record). It is written as the end of the record's open memberships, and the task is closed as done."
+msgstr "End date proposed by the career path of each record (same date as the button of the record). It is written as the end of the record's open memberships, and the task is closed as done."
 
-#: components/researchers/BulkDepartureModal.tsx:121
+#: components/researchers/BulkDepartureModal.tsx:126
 msgid "Tick all"
 msgstr "Tick all"
 
-#: components/researchers/BulkDepartureModal.tsx:125
+#: components/researchers/BulkDepartureModal.tsx:130
 msgid "Signal"
 msgstr "Signal"
 
-#: components/researchers/BulkDepartureModal.tsx:126
+#: components/researchers/BulkDepartureModal.tsx:131
 msgid "Proposed end"
 msgstr "Proposed end"
 
-#: components/researchers/BulkDepartureModal.tsx:147
+#: components/researchers/BulkDepartureModal.tsx:152
 msgid "reported"
 msgstr "reported"
 
-#: components/researchers/BulkDepartureModal.tsx:159
+#: components/researchers/BulkDepartureModal.tsx:164
 msgid "Reading the career paths…"
 msgstr "Reading the career paths…"
 
-#: components/researchers/BulkDepartureModal.tsx:160
+#: components/researchers/BulkDepartureModal.tsx:165
 msgid "{doneCount, plural, one {# record updated, its task closed.} other {# records updated, their tasks closed.}}"
 msgstr "{doneCount, plural, one {# record updated, its task closed.} other {# records updated, their tasks closed.}}"
 
 #. placeholder {0}: ready.length
-#: components/researchers/BulkDepartureModal.tsx:161
+#: components/researchers/BulkDepartureModal.tsx:166
 msgid "{0, plural, one {# record with a proposed date.} other {# records with a proposed date.}}"
 msgstr "{0, plural, one {# record with a proposed date.} other {# records with a proposed date.}}"
 
-#: components/researchers/BulkDepartureModal.tsx:170
+#: components/researchers/BulkDepartureModal.tsx:175
 msgid "Reporting…"
 msgstr "Reporting…"
 
 #. placeholder {0}: toApply.length
-#: components/researchers/BulkDepartureModal.tsx:170
+#: components/researchers/BulkDepartureModal.tsx:175
 msgid "{0, plural, one {Report # end date} other {Report # end dates}}"
 msgstr "{0, plural, one {Report # end date} other {Report # end dates}}"
 
@@ -12420,35 +12381,40 @@ msgstr "Declared accounts & profiles"
 msgid "No link declared."
 msgstr "No link declared."
 
-#: components/researchers/DuplicateQualifyPanel.tsx:31
+#: components/researchers/DuplicateQualifyPanel.tsx:34
 msgid "Main row:"
 msgstr "Main row:"
 
-#: components/researchers/DuplicateQualifyPanel.tsx:43
+#. placeholder {0}: r.confirmedOn
+#: components/researchers/DuplicateQualifyPanel.tsx:40
+msgid "Membership confirmed on {0}"
+msgstr "Membership confirmed on {0}"
+
+#: components/researchers/DuplicateQualifyPanel.tsx:46
 msgid "The person belongs to both labs at the same time: the other rows become SECONDAIRE."
 msgstr "The person belongs to both labs at the same time: the other rows become SECONDAIRE."
 
-#: components/researchers/DuplicateQualifyPanel.tsx:45
+#: components/researchers/DuplicateQualifyPanel.tsx:48
 msgid "Concurrent"
 msgstr "Concurrent"
 
-#: components/researchers/DuplicateQualifyPanel.tsx:49
+#: components/researchers/DuplicateQualifyPanel.tsx:52
 msgid "The person moved to another lab: the other rows become HISTORIQUE (optional end date)."
 msgstr "The person moved to another lab: the other rows become HISTORIQUE (optional end date)."
 
-#: components/researchers/DuplicateQualifyPanel.tsx:51
+#: components/researchers/DuplicateQualifyPanel.tsx:54
 msgid "Successive"
 msgstr "Successive"
 
-#: components/researchers/DuplicateQualifyPanel.tsx:54
+#: components/researchers/DuplicateQualifyPanel.tsx:57
 msgid "End date of the former affiliation (optional, leave empty if unknown)"
 msgstr "End date of the former affiliation (optional, leave empty if unknown)"
 
-#: components/researchers/DuplicateQualifyPanel.tsx:58
+#: components/researchers/DuplicateQualifyPanel.tsx:61
 msgid "Undetermined case: remembered so it stops coming back at every review, no role set."
 msgstr "Undetermined case: remembered so it stops coming back at every review, no role set."
 
-#: components/researchers/DuplicateQualifyPanel.tsx:60
+#: components/researchers/DuplicateQualifyPanel.tsx:63
 #: components/researchers/GeneralTab.tsx:81
 msgctxt "needs rework"
 msgid "To review"
@@ -12580,7 +12546,8 @@ msgstr "No team of this name is declared under the lab"
 
 #: components/researchers/FilterPanel.tsx:162
 #: components/researchers/FilterPanel.tsx:170
-#: components/researchers/FilterPanel.tsx:183
+#: components/researchers/FilterPanel.tsx:184
+#: components/researchers/ReliableListReview.tsx:138
 msgid "Not specified"
 msgstr "Not specified"
 
@@ -12588,156 +12555,157 @@ msgstr "Not specified"
 msgid "Not a code of the grade typology"
 msgstr "Not a code of the grade typology"
 
-#: components/researchers/FilterPanel.tsx:174
-msgid "Validated (expired)"
-msgstr "Validated (expired)"
-
 #: components/researchers/FilterPanel.tsx:175
-msgid "Not validated"
-msgstr "Not validated"
+#: components/researchers/PresenceBadge.tsx:78
+msgid "To confirm again"
+msgstr "To confirm again"
 
-#: components/researchers/FilterPanel.tsx:181
+#: components/researchers/FilterPanel.tsx:176
+msgid "Not confirmed"
+msgstr "Not confirmed"
+
+#: components/researchers/FilterPanel.tsx:182
 msgid "Home institution"
 msgstr "Home institution"
 
-#: components/researchers/FilterPanel.tsx:182
+#: components/researchers/FilterPanel.tsx:183
 msgid "Other employers"
 msgstr "Other employers"
 
-#: components/researchers/FilterPanel.tsx:189
+#: components/researchers/FilterPanel.tsx:190
 msgid "Probable departure ({nDepart})"
 msgstr "Probable departure ({nDepart})"
 
-#: components/researchers/FilterPanel.tsx:190
+#: components/researchers/FilterPanel.tsx:191
 msgid "Confirmed departure ({nConfirmed})"
 msgstr "Confirmed departure ({nConfirmed})"
 
-#: components/researchers/FilterPanel.tsx:191
+#: components/researchers/FilterPanel.tsx:192
 msgid "Inconsistent status ({nIncoherent})"
 msgstr "Inconsistent status ({nIncoherent})"
 
-#: components/researchers/FilterPanel.tsx:192
+#: components/researchers/FilterPanel.tsx:193
 msgid "Identifiers to check ({nSuspect})"
 msgstr "Identifiers to check ({nSuspect})"
 
-#: components/researchers/FilterPanel.tsx:197
+#: components/researchers/FilterPanel.tsx:198
 #: components/researchers/GeneralTab.tsx:168
 msgctxt "research duty"
 msgid "To verify"
 msgstr "To verify"
 
-#: components/researchers/FilterPanel.tsx:208
-#: components/researchers/FilterPanel.tsx:368
+#: components/researchers/FilterPanel.tsx:209
+#: components/researchers/FilterPanel.tsx:369
 #: components/researchers/LdapMovesPanel.tsx:225
 msgid "LDAP account"
 msgstr "LDAP account"
 
-#: components/researchers/FilterPanel.tsx:209
-#: components/researchers/FilterPanel.tsx:371
-msgid "Validation"
-msgstr "Validation"
-
-#: components/researchers/FilterPanel.tsx:212
-#: components/researchers/FilterPanel.tsx:376
-msgid "Research duty"
-msgstr "Research duty"
+#: components/researchers/FilterPanel.tsx:210
+#: components/researchers/FilterPanel.tsx:372
+msgid "Confirmation"
+msgstr "Confirmation"
 
 #: components/researchers/FilterPanel.tsx:213
 #: components/researchers/FilterPanel.tsx:377
+msgid "Research duty"
+msgstr "Research duty"
+
+#: components/researchers/FilterPanel.tsx:214
+#: components/researchers/FilterPanel.tsx:378
 #: components/researchers/GeneralTab.tsx:681
 msgid "Cluster"
 msgstr "Cluster"
 
-#: components/researchers/FilterPanel.tsx:214
+#: components/researchers/FilterPanel.tsx:215
 #: components/researchers/ResearcherTable.tsx:89
 #: lib/importConflicts.ts:98
 msgid "Identifiers"
 msgstr "Identifiers"
 
-#: components/researchers/FilterPanel.tsx:229
+#: components/researchers/FilterPanel.tsx:230
 msgid "Search for a researcher, a lab, an identifier…"
 msgstr "Search for a researcher, a lab, an identifier…"
 
-#: components/researchers/FilterPanel.tsx:243
+#: components/researchers/FilterPanel.tsx:244
 msgid "Merge the two selected records"
 msgstr "Merge the two selected records"
 
-#: components/researchers/FilterPanel.tsx:243
+#: components/researchers/FilterPanel.tsx:244
 msgid "Select exactly two records to merge"
 msgstr "Select exactly two records to merge"
 
-#: components/researchers/FilterPanel.tsx:246
+#: components/researchers/FilterPanel.tsx:247
 #: components/structures/LifecycleTab.tsx:135
 msgctxt "noun"
 msgid "Merge"
 msgstr "Merge"
 
-#: components/researchers/FilterPanel.tsx:251
+#: components/researchers/FilterPanel.tsx:252
 msgid "Tick or untick « No research duty » on the selected records"
 msgstr "Tick or untick « No research duty » on the selected records"
 
-#: components/researchers/FilterPanel.tsx:260
+#: components/researchers/FilterPanel.tsx:261
 msgid "Tick for the {selectedCount} selected records"
 msgstr "Tick for the {selectedCount} selected records"
 
-#: components/researchers/FilterPanel.tsx:260
+#: components/researchers/FilterPanel.tsx:261
 msgid "Untick for the {selectedCount} selected records (research staff)"
 msgstr "Untick for the {selectedCount} selected records (research staff)"
 
-#: components/researchers/FilterPanel.tsx:264
+#: components/researchers/FilterPanel.tsx:265
 msgid "Recorded as checked by you: the imports no longer change it."
 msgstr "Recorded as checked by you: the imports no longer change it."
 
-#: components/researchers/FilterPanel.tsx:279
+#: components/researchers/FilterPanel.tsx:280
 msgid "Lab of the primary affiliation"
 msgstr "Lab of the primary affiliation"
 
-#: components/researchers/FilterPanel.tsx:287
+#: components/researchers/FilterPanel.tsx:288
 msgid "Team of the primary affiliation (follows the Lab filter)"
 msgstr "Team of the primary affiliation (follows the Lab filter)"
 
-#: components/researchers/FilterPanel.tsx:295
+#: components/researchers/FilterPanel.tsx:296
 msgid "Membership type in the lab of the primary affiliation"
 msgstr "Membership type in the lab of the primary affiliation"
 
-#: components/researchers/FilterPanel.tsx:304
+#: components/researchers/FilterPanel.tsx:305
 msgid "Present and employed by the institution"
 msgstr "Present and employed by the institution"
 
-#: components/researchers/FilterPanel.tsx:304
+#: components/researchers/FilterPanel.tsx:305
 msgid "Internal staff"
 msgstr "Internal staff"
 
-#: components/researchers/FilterPanel.tsx:310
+#: components/researchers/FilterPanel.tsx:311
 msgid "Presence in the unit: present, leaving (end announced), left"
 msgstr "Presence in the unit: present, leaving (end announced), left"
 
-#: components/researchers/FilterPanel.tsx:340
+#: components/researchers/FilterPanel.tsx:341
 msgid "Fewer filters"
 msgstr "Fewer filters"
 
-#: components/researchers/FilterPanel.tsx:340
+#: components/researchers/FilterPanel.tsx:341
 msgid "More filters"
 msgstr "More filters"
 
 #. placeholder {0}: f.label
-#: components/researchers/FilterPanel.tsx:351
+#: components/researchers/FilterPanel.tsx:352
 msgid "Remove the filter {0}"
 msgstr "Remove the filter {0}"
 
-#: components/researchers/FilterPanel.tsx:378
+#: components/researchers/FilterPanel.tsx:379
 msgid "Identifiers present"
 msgstr "Identifiers present"
 
-#: components/researchers/FilterPanel.tsx:380
+#: components/researchers/FilterPanel.tsx:381
 msgid "Employment period"
 msgstr "Employment period"
 
-#: components/researchers/FilterPanel.tsx:382
+#: components/researchers/FilterPanel.tsx:383
 msgid "Start of the period"
 msgstr "Start of the period"
 
-#: components/researchers/FilterPanel.tsx:384
+#: components/researchers/FilterPanel.tsx:385
 msgid "End of the period"
 msgstr "End of the period"
 
@@ -12959,8 +12927,8 @@ msgid "Employment end"
 msgstr "Employment end"
 
 #: components/researchers/GeneralTab.tsx:624
-msgid "Contract / employment end (YYYY, YYYY-MM or YYYY-MM-DD). For an external record (no LDAP state), a past date switches the status to « Left »; with a past membership end as well, « Left » applies even to a validated record."
-msgstr "Contract / employment end (YYYY, YYYY-MM or YYYY-MM-DD). For an external record (no LDAP state), a past date switches the status to « Left »; with a past membership end as well, « Left » applies even to a validated record."
+msgid "Contract / employment end (YYYY, YYYY-MM or YYYY-MM-DD): a past date switches the presence to « Left », a date within three months to « Leaving ». A departure from the lab only is a membership end (Affiliations card)."
+msgstr "Contract / employment end (YYYY, YYYY-MM or YYYY-MM-DD): a past date switches the presence to « Left », a date within three months to « Leaving ». A departure from the lab only is a membership end (Affiliations card)."
 
 #: components/researchers/GeneralTab.tsx:640
 msgid "Share of a full-time position (0 to 1, e.g. 0.5). Empty = not provided."
@@ -13158,7 +13126,7 @@ msgid "Take {source} for this record"
 msgstr "Take {source} for this record"
 
 #: components/researchers/ImportConflictsPage.tsx:190
-#: components/researchers/MergeResearchersModal.tsx:224
+#: components/researchers/MergeResearchersModal.tsx:225
 msgid "Field"
 msgstr "Field"
 
@@ -13380,12 +13348,10 @@ msgid "(no email)"
 msgstr "(no email)"
 
 #: components/researchers/LdapCandidatesPage.tsx:212
-#: components/researchers/ValidationImportReview.tsx:177
 msgid "email"
 msgstr "email"
 
 #: components/researchers/LdapCandidatesPage.tsx:212
-#: components/researchers/ValidationImportReview.tsx:177
 msgid "name"
 msgstr "name"
 
@@ -13403,7 +13369,7 @@ msgid "duplicate of {0}"
 msgstr "duplicate of {0}"
 
 #: components/researchers/LdapCandidatesPage.tsx:228
-#: components/researchers/MergeResearchersModal.tsx:310
+#: components/researchers/MergeResearchersModal.tsx:311
 msgid "Merge"
 msgstr "Merge"
 
@@ -13602,29 +13568,25 @@ msgstr "The record holds another HR staff number than LDAP. Unchecked by default
 msgid "Different staff number"
 msgstr "Different staff number"
 
-#: components/researchers/LdapVerifyPanel.tsx:123
-msgid "Manually validated record"
-msgstr "Manually validated record"
-
 #. placeholder {0}: orphelins.length
-#: components/researchers/LdapVerifyPanel.tsx:145
+#: components/researchers/LdapVerifyPanel.tsx:141
 msgid "Orphans — record without LDAP uid ({0})"
 msgstr "Orphans — record without LDAP uid ({0})"
 
-#: components/researchers/LdapVerifyPanel.tsx:146
+#: components/researchers/LdapVerifyPanel.tsx:142
 msgid "The uid of these records no longer exists in LDAP: probable departure, to check on the record (status, end of employment)."
 msgstr "The uid of these records no longer exists in LDAP: probable departure, to check on the record (status, end of employment)."
 
-#: components/researchers/LdapVerifyPanel.tsx:148
+#: components/researchers/LdapVerifyPanel.tsx:144
 msgid "No orphan."
 msgstr "No orphan."
 
-#: components/researchers/LdapVerifyPanel.tsx:162
+#: components/researchers/LdapVerifyPanel.tsx:158
 #: components/researchers/UnifiedAlignPage.tsx:802
 msgid "Generated on {generatedAt}"
 msgstr "Generated on {generatedAt}"
 
-#: components/researchers/LdapVerifyPanel.tsx:166
+#: components/researchers/LdapVerifyPanel.tsx:162
 #: components/researchers/UnifiedAlignPage.tsx:806
 #: components/structures/StructureAlignPanel.tsx:453
 #: components/structures/StructuresLdapReview.tsx:134
@@ -13633,7 +13595,7 @@ msgstr "Writing…"
 
 #. placeholder {0}: selected.size
 #. placeholder {0}: updates.length
-#: components/researchers/LdapVerifyPanel.tsx:166
+#: components/researchers/LdapVerifyPanel.tsx:162
 #: components/researchers/UnifiedAlignPage.tsx:806
 msgid "Apply ({0})"
 msgstr "Apply ({0})"
@@ -13668,9 +13630,9 @@ msgid "ABES export (IdRef)"
 msgstr "ABES export (IdRef)"
 
 #: components/researchers/ListHeader.tsx:120
-#: components/researchers/ValidationImportReview.tsx:76
-msgid "Import a validated list"
-msgstr "Import a validated list"
+#: components/researchers/ReliableListReview.tsx:94
+msgid "Import a reliable list"
+msgstr "Import a reliable list"
 
 #: components/researchers/ListHeader.tsx:126
 #: components/researchers/PeopleFileImport.tsx:160
@@ -13685,6 +13647,79 @@ msgstr "Import a lab website directory"
 #: components/researchers/ListHeader.tsx:141
 msgid "Duplicates to merge or qualify, and tasks to carry out outside Druid (IdRef, ORCID, HAL…)"
 msgstr "Duplicates to merge or qualify, and tasks to carry out outside Druid (IdRef, ORCID, HAL…)"
+
+#: components/researchers/MembershipConfirmPanel.tsx:38
+msgid "Manual confirmation (Druid)"
+msgstr "Manual confirmation (Druid)"
+
+#: components/researchers/MembershipConfirmPanel.tsx:54
+msgid "Error writing the membership"
+msgstr "Error writing the membership"
+
+#. placeholder {0}: formatFuzzyDate(x.a.endDate)
+#: components/researchers/MembershipConfirmPanel.tsx:79
+msgid "until {0}"
+msgstr "until {0}"
+
+#: components/researchers/MembershipConfirmPanel.tsx:88
+msgid "Declare a departure"
+msgstr "Declare a departure"
+
+#: components/researchers/MembershipConfirmPanel.tsx:94
+msgid "Confirms that the person belongs to this lab today (a list, a check with the lab). The presence does not change: it follows from the dates."
+msgstr "Confirms that the person belongs to this lab today (a list, a check with the lab). The presence does not change: it follows from the dates."
+
+#: components/researchers/MembershipConfirmPanel.tsx:98
+msgid "E.g. 2026 lab survey, HR list…"
+msgstr "E.g. 2026 lab survey, HR list…"
+
+#: components/researchers/MembershipConfirmPanel.tsx:102
+msgid "Date (auto)"
+msgstr "Date (auto)"
+
+#: components/researchers/MembershipConfirmPanel.tsx:106
+msgid "Confirmed by (auto)"
+msgstr "Confirmed by (auto)"
+
+#. placeholder {0}: current.confirmation.date
+#. placeholder {1}: current.confirmation.by
+#: components/researchers/MembershipConfirmPanel.tsx:113
+msgid "Already confirmed on {0} by {1}."
+msgstr "Already confirmed on {0} by {1}."
+
+#. placeholder {0}: current.confirmation.date
+#: components/researchers/MembershipConfirmPanel.tsx:114
+msgid "Already confirmed on {0}."
+msgstr "Already confirmed on {0}."
+
+#: components/researchers/MembershipConfirmPanel.tsx:121
+msgid "Writes the end of the membership: a past date makes the person Left from this lab, a date within 3 months makes them Leaving. A departure from the institution (end of contract, retirement) is the employment end, on the General tab."
+msgstr "Writes the end of the membership: a past date makes the person Left from this lab, a date within 3 months makes them Leaving. A departure from the institution (end of contract, retirement) is the employment end, on the General tab."
+
+#: components/researchers/MembershipConfirmPanel.tsx:124
+msgid "End of membership (YYYY, YYYY-MM or YYYY-MM-DD)"
+msgstr "End of membership (YYYY, YYYY-MM or YYYY-MM-DD)"
+
+#: components/researchers/MembershipConfirmPanel.tsx:127
+msgid "This is not a date."
+msgstr "This is not a date."
+
+#. placeholder {0}: formatFuzzyDate(current.endDate)
+#: components/researchers/MembershipConfirmPanel.tsx:128
+msgid "Current end: {0}."
+msgstr "Current end: {0}."
+
+#: components/researchers/MembershipConfirmPanel.tsx:142
+msgid "Remove the confirmation"
+msgstr "Remove the confirmation"
+
+#: components/researchers/MembershipConfirmPanel.tsx:154
+msgid "Confirm again"
+msgstr "Confirm again"
+
+#: components/researchers/MembershipConfirmPanel.tsx:159
+msgid "Declare the departure"
+msgstr "Declare the departure"
 
 #. placeholder {0}: entry.dropped_rowid
 #. placeholder {1}: entry.Nom
@@ -13735,129 +13770,133 @@ msgid "active LDAP account (the other one is closing)"
 msgstr "active LDAP account (the other one is closing)"
 
 #: components/researchers/MergeResearchersModal.tsx:97
-msgid "most recent validation"
-msgstr "most recent validation"
+msgid "the confirmed membership wins"
+msgstr "the confirmed membership wins"
 
 #: components/researchers/MergeResearchersModal.tsx:98
+msgid "most recent confirmation"
+msgstr "most recent confirmation"
+
+#: components/researchers/MergeResearchersModal.tsx:99
 msgid "most recent LDAP update"
 msgstr "most recent LDAP update"
 
-#: components/researchers/MergeResearchersModal.tsx:99
+#: components/researchers/MergeResearchersModal.tsx:100
 msgid "civil-status spelling (LDAP row)"
 msgstr "civil-status spelling (LDAP row)"
 
-#: components/researchers/MergeResearchersModal.tsx:100
+#: components/researchers/MergeResearchersModal.tsx:101
 msgid "fills an empty field"
 msgstr "fills an empty field"
 
-#: components/researchers/MergeResearchersModal.tsx:101
+#: components/researchers/MergeResearchersModal.tsx:102
 msgid "most recent date"
 msgstr "most recent date"
 
-#: components/researchers/MergeResearchersModal.tsx:102
+#: components/researchers/MergeResearchersModal.tsx:103
 msgid "union of both values"
 msgstr "union of both values"
 
-#: components/researchers/MergeResearchersModal.tsx:103
+#: components/researchers/MergeResearchersModal.tsx:104
 msgid "default: kept row"
 msgstr "default: kept row"
 
-#: components/researchers/MergeResearchersModal.tsx:149
+#: components/researchers/MergeResearchersModal.tsx:150
 msgid "Merge two records"
 msgstr "Merge two records"
 
 #. placeholder {0}: series.position
 #. placeholder {1}: series.total
-#: components/researchers/MergeResearchersModal.tsx:150
+#: components/researchers/MergeResearchersModal.tsx:151
 msgid "pair {0} of {1}"
 msgstr "pair {0} of {1}"
 
-#: components/researchers/MergeResearchersModal.tsx:152
+#: components/researchers/MergeResearchersModal.tsx:153
 msgid "The kept row is completed, then the other one is deleted. The operation is logged in the merge log and can be restored."
 msgstr "The kept row is completed, then the other one is deleted. The operation is logged in the merge log and can be restored."
 
-#: components/researchers/MergeResearchersModal.tsx:164
+#: components/researchers/MergeResearchersModal.tsx:165
 msgid "Loading both rows…"
 msgstr "Loading both rows…"
 
-#: components/researchers/MergeResearchersModal.tsx:185
-#: components/researchers/MergeResearchersModal.tsx:225
+#: components/researchers/MergeResearchersModal.tsx:186
+#: components/researchers/MergeResearchersModal.tsx:226
 msgid "Kept"
 msgstr "Kept"
 
-#: components/researchers/MergeResearchersModal.tsx:185
-#: components/researchers/MergeResearchersModal.tsx:226
+#: components/researchers/MergeResearchersModal.tsx:186
+#: components/researchers/MergeResearchersModal.tsx:227
 msgid "Absorbed"
 msgstr "Absorbed"
 
-#: components/researchers/MergeResearchersModal.tsx:201
+#: components/researchers/MergeResearchersModal.tsx:202
 msgid "Click a record to make it the kept row (suggested: outside the holding area, then validated, then the most complete)."
 msgstr "Click a record to make it the kept row (suggested: outside the holding area, then validated, then the most complete)."
 
-#: components/researchers/MergeResearchersModal.tsx:207
+#: components/researchers/MergeResearchersModal.tsx:208
 msgid "The two rows do not share the same uid_dyna. I confirm they are the same person."
 msgstr "The two rows do not share the same uid_dyna. I confirm they are the same person."
 
 #. placeholder {0}: decisions.length
-#: components/researchers/MergeResearchersModal.tsx:214
+#: components/researchers/MergeResearchersModal.tsx:215
 msgid "Fields to decide ({0})"
 msgstr "Fields to decide ({0})"
 
-#: components/researchers/MergeResearchersModal.tsx:215
+#: components/researchers/MergeResearchersModal.tsx:216
 msgid "Suggested value pre-selected — change it if needed."
 msgstr "Suggested value pre-selected — change it if needed."
 
-#: components/researchers/MergeResearchersModal.tsx:218
+#: components/researchers/MergeResearchersModal.tsx:219
 msgid "No difference: the absorbed row adds nothing and will simply be deleted."
 msgstr "No difference: the absorbed row adds nothing and will simply be deleted."
 
 #. placeholder {0}: fmt('validation_source', (side === 'keep' ? effective.keep : effective.drop).fields['validation_source']) || '—'
 #. placeholder {1}: fmt('validation_date', (side === 'keep' ? effective.keep : effective.drop).fields['validation_date']) || '—'
-#: components/researchers/MergeResearchersModal.tsx:236
+#: components/researchers/MergeResearchersModal.tsx:237
 msgid "validated ({0}, {1})"
 msgstr "validated ({0}, {1})"
 
-#: components/researchers/MergeResearchersModal.tsx:237
+#: components/researchers/MergeResearchersModal.tsx:238
 msgid "not validated"
 msgstr "not validated"
 
-#: components/researchers/MergeResearchersModal.tsx:245
+#: components/researchers/MergeResearchersModal.tsx:246
 msgid "empty"
 msgstr "empty"
 
-#: components/researchers/MergeResearchersModal.tsx:255
+#: components/researchers/MergeResearchersModal.tsx:256
 msgid "fill-in"
 msgstr "fill-in"
 
-#: components/researchers/MergeResearchersModal.tsx:256
+#: components/researchers/MergeResearchersModal.tsx:257
 msgid "union"
 msgstr "union"
 
-#: components/researchers/MergeResearchersModal.tsx:257
+#: components/researchers/MergeResearchersModal.tsx:258
 #: components/structures/StructureAlignPanel.tsx:107
 msgid "conflict"
 msgstr "conflict"
 
 #. placeholder {0}: sameFields.length
-#: components/researchers/MergeResearchersModal.tsx:275
+#: components/researchers/MergeResearchersModal.tsx:276
 msgid "Fields without decision ({0}) — identical, or filled only on the kept row"
 msgstr "Fields without decision ({0}) — identical, or filled only on the kept row"
 
 #. placeholder {0}: effective.drop.rowId
 #. placeholder {1}: effective.keep.rowId
-#: components/researchers/MergeResearchersModal.tsx:293
+#: components/researchers/MergeResearchersModal.tsx:294
 msgid "Will be deleted: G-{0}. A trace is added to Data_source and Commentaires of G-{1}."
 msgstr "Will be deleted: G-{0}. A trace is added to Data_source and Commentaires of G-{1}."
 
-#: components/researchers/MergeResearchersModal.tsx:297
+#: components/researchers/MergeResearchersModal.tsx:298
 msgid "Leaves this pair as it is and opens the next one"
 msgstr "Leaves this pair as it is and opens the next one"
 
-#: components/researchers/MergeResearchersModal.tsx:298
+#: components/researchers/MergeResearchersModal.tsx:299
 msgid "Skip"
 msgstr "Skip"
 
-#: components/researchers/MergeResearchersModal.tsx:310
+#: components/researchers/MergeResearchersModal.tsx:311
 msgid "Merging…"
 msgstr "Merging…"
 
@@ -14032,81 +14071,86 @@ msgstr "{0, plural, one {# record completed} other {# records completed}}"
 msgid "{0, plural, one {# team created} other {# teams created}}"
 msgstr "{0, plural, one {# team created} other {# teams created}}"
 
+#. placeholder {0}: result.confirmed
+#: components/researchers/PeopleFileImport.tsx:209
+msgid "{0, plural, one {# membership confirmed} other {# memberships confirmed}}"
+msgstr "{0, plural, one {# membership confirmed} other {# memberships confirmed}}"
+
 #. placeholder {0}: result.stale
-#: components/researchers/PeopleFileImport.tsx:210
+#: components/researchers/PeopleFileImport.tsx:211
 msgid "{0, plural, one {# item no longer applied (the directory changed since the preview)} other {# items no longer applied (the directory changed since the preview)}}"
 msgstr "{0, plural, one {# item no longer applied (the directory changed since the preview)} other {# items no longer applied (the directory changed since the preview)}}"
 
 #. placeholder {0}: plan.rowCount
-#: components/researchers/PeopleFileImport.tsx:218
+#: components/researchers/PeopleFileImport.tsx:219
 msgid "{0, plural, one {# row read} other {# rows read}}"
 msgstr "{0, plural, one {# row read} other {# rows read}}"
 
 #. placeholder {0}: plan.creations.length
-#: components/researchers/PeopleFileImport.tsx:218
+#: components/researchers/PeopleFileImport.tsx:219
 msgid "{0, plural, one {# new person} other {# new people}}"
 msgstr "{0, plural, one {# new person} other {# new people}}"
 
 #. placeholder {0}: plan.joins.length
-#: components/researchers/PeopleFileImport.tsx:218
+#: components/researchers/PeopleFileImport.tsx:219
 msgid "{0, plural, one {# new membership} other {# new memberships}}"
 msgstr "{0, plural, one {# new membership} other {# new memberships}}"
 
 #. placeholder {0}: plan.updates.length
-#: components/researchers/PeopleFileImport.tsx:218
+#: components/researchers/PeopleFileImport.tsx:219
 msgid "{0, plural, one {# person to complete} other {# people to complete}}"
 msgstr "{0, plural, one {# person to complete} other {# people to complete}}"
 
 #. placeholder {0}: plan.unchanged
-#: components/researchers/PeopleFileImport.tsx:218
+#: components/researchers/PeopleFileImport.tsx:219
 msgid "{0, plural, one {# already up to date} other {# already up to date}}"
 msgstr "{0, plural, one {# already up to date} other {# already up to date}}"
 
-#: components/researchers/PeopleFileImport.tsx:221
+#: components/researchers/PeopleFileImport.tsx:222
 msgid "Teams to create"
 msgstr "Teams to create"
 
-#: components/researchers/PeopleFileImport.tsx:222
-#: components/researchers/PeopleFileImport.tsx:230
+#: components/researchers/PeopleFileImport.tsx:223
+#: components/researchers/PeopleFileImport.tsx:231
 msgid "All / none"
 msgstr "All / none"
 
-#: components/researchers/PeopleFileImport.tsx:229
+#: components/researchers/PeopleFileImport.tsx:230
 msgid "People to create"
 msgstr "People to create"
 
-#: components/researchers/PeopleFileImport.tsx:239
+#: components/researchers/PeopleFileImport.tsx:240
 msgid "Memberships to add to existing records"
 msgstr "Memberships to add to existing records"
 
-#: components/researchers/PeopleFileImport.tsx:248
+#: components/researchers/PeopleFileImport.tsx:249
 msgid "Values to add (Druid has none)"
 msgstr "Values to add (Druid has none)"
 
-#: components/researchers/PeopleFileImport.tsx:264
+#: components/researchers/PeopleFileImport.tsx:265
 msgid "Differences (tick when the file is right)"
 msgstr "Differences (tick when the file is right)"
 
-#: components/researchers/PeopleFileImport.tsx:280
+#: components/researchers/PeopleFileImport.tsx:281
 msgid "Ambiguous (homonyms in the lab: left out)"
 msgstr "Ambiguous (homonyms in the lab: left out)"
 
-#: components/researchers/PeopleFileImport.tsx:284
+#: components/researchers/PeopleFileImport.tsx:285
 msgid "Rows left out"
 msgstr "Rows left out"
 
 #. placeholder {0}: r.index + 2
 #. placeholder {0}: w.index + 2
-#: components/researchers/PeopleFileImport.tsx:285
-#: components/researchers/PeopleFileImport.tsx:289
+#: components/researchers/PeopleFileImport.tsx:286
+#: components/researchers/PeopleFileImport.tsx:290
 msgid "Row {0}"
 msgstr "Row {0}"
 
-#: components/researchers/PeopleFileImport.tsx:288
+#: components/researchers/PeopleFileImport.tsx:289
 msgid "Values not recognized (ignored)"
 msgstr "Values not recognized (ignored)"
 
-#: components/researchers/PeopleFileImport.tsx:289
+#: components/researchers/PeopleFileImport.tsx:290
 #: lib/chartExport.ts:60
 #: lib/chartExport.ts:116
 #: lib/chartExport.ts:153
@@ -14118,53 +14162,184 @@ msgstr "Values not recognized (ignored)"
 msgid "Value"
 msgstr "Value"
 
-#: components/researchers/PeopleFileImport.tsx:294
-msgid "Mark the created records as validated (this list is the establishment's reference)"
-msgstr "Mark the created records as validated (this list is the establishment's reference)"
+#: components/researchers/PeopleFileImport.tsx:295
+msgid "Confirm the main membership of the created records (this list is the establishment's reference)"
+msgstr "Confirm the main membership of the created records (this list is the establishment's reference)"
 
-#: components/researchers/PeopleFileImport.tsx:305
+#: components/researchers/PeopleFileImport.tsx:306
 msgid "{total, plural, one {Apply # change} other {Apply # changes}}"
 msgstr "{total, plural, one {Apply # change} other {Apply # changes}}"
 
-#: components/researchers/PresenceBadge.tsx:33
+#: components/researchers/PresenceBadge.tsx:34
 msgid "No status"
 msgstr "No status"
 
-#: components/researchers/PresenceBadge.tsx:50
+#: components/researchers/PresenceBadge.tsx:51
 msgid "closing"
 msgstr "closing"
 
-#: components/researchers/PresenceBadge.tsx:77
-msgid "Validated as “{validatedLabel}”; the sources (LDAP / dates) have since reported “{presenceLabel}”, which the record shows."
-msgstr "Validated as “{validatedLabel}”; the sources (LDAP / dates) have since reported “{presenceLabel}”, which the record shows."
+#: components/researchers/PresenceBadge.tsx:67
+msgid "Membership confirmed on {date}"
+msgstr "Membership confirmed on {date}"
 
-#: components/researchers/PresenceBadge.tsx:78
-msgid "Source: {source}"
-msgstr "Source: {source}"
+#: components/researchers/PresenceBadge.tsx:70
+msgid "⚠ Confirmation more than 18 months old — to confirm again"
+msgstr "⚠ Confirmation more than 18 months old — to confirm again"
 
-#: components/researchers/PresenceBadge.tsx:79
-msgid "Validated on {date}"
-msgstr "Validated on {date}"
+#: components/researchers/ReliableListReview.tsx:62
+msgid "Verified list"
+msgstr "Verified list"
 
-#: components/researchers/PresenceBadge.tsx:80
-msgid "Covers: {scope}"
-msgstr "Covers: {scope}"
+#: components/researchers/ReliableListReview.tsx:66
+msgid "several labs: choose the lab of the list"
+msgstr "several labs: choose the lab of the list"
 
-#: components/researchers/PresenceBadge.tsx:81
-msgid "By {by}"
-msgstr "By {by}"
+#: components/researchers/ReliableListReview.tsx:67
+msgid "no membership in this lab"
+msgstr "no membership in this lab"
 
-#: components/researchers/PresenceBadge.tsx:82
-msgid "⚠ Validation expired — to be rechecked"
-msgstr "⚠ Validation expired — to be rechecked"
+#: components/researchers/ReliableListReview.tsx:68
+msgid "membership ended: correct its end on the record"
+msgstr "membership ended: correct its end on the record"
 
-#: components/researchers/PresenceBadge.tsx:92
-msgid "Validation superseded"
-msgstr "Validation superseded"
+#: components/researchers/ReliableListReview.tsx:69
+msgid "leaving without a date: give the end of membership"
+msgstr "leaving without a date: give the end of membership"
 
-#: components/researchers/PresenceBadge.tsx:92
-msgid "Expired"
-msgstr "Expired"
+#: components/researchers/ReliableListReview.tsx:70
+msgid "the end date is not a date"
+msgstr "the end date is not a date"
+
+#: components/researchers/ReliableListReview.tsx:105
+msgid "List (paste: name, email, uid, status, end date)"
+msgstr "List (paste: name, email, uid, status, end date)"
+
+#: components/researchers/ReliableListReview.tsx:110
+msgid "name,email,uid,status,end date\n"
+"DUPONT Jean,jean.dupont@x.fr,jdupont,,\n"
+"…"
+msgstr "name,email,uid,status,end date\n"
+"DUPONT Jean,jean.dupont@x.fr,jdupont,,\n"
+"…"
+
+#: components/researchers/ReliableListReview.tsx:114
+msgid "…or load a CSV"
+msgstr "…or load a CSV"
+
+#. placeholder {0}: rows.length
+#: components/researchers/ReliableListReview.tsx:122
+msgid "{0, plural, one {# line detected} other {# lines detected}}"
+msgstr "{0, plural, one {# line detected} other {# lines detected}}"
+
+#: components/researchers/ReliableListReview.tsx:127
+msgid "Source (traceability)"
+msgstr "Source (traceability)"
+
+#: components/researchers/ReliableListReview.tsx:128
+msgid "Centrale list 2026-06"
+msgstr "Centrale list 2026-06"
+
+#: components/researchers/ReliableListReview.tsx:131
+msgid "Date of the list"
+msgstr "Date of the list"
+
+#: components/researchers/ReliableListReview.tsx:133
+msgid "Date of the confirmations, and end of membership of the people who left when their line gives none."
+msgstr "Date of the confirmations, and end of membership of the people who left when their line gives none."
+
+#: components/researchers/ReliableListReview.tsx:136
+msgid "Lab of the list"
+msgstr "Lab of the list"
+
+#: components/researchers/ReliableListReview.tsx:141
+msgid "A list confirms the membership of its lab only. Without a lab, a person with several running memberships is left aside."
+msgstr "A list confirms the membership of its lab only. Without a lab, a person with several running memberships is left aside."
+
+#: components/researchers/ReliableListReview.tsx:144
+msgid "Default presence"
+msgstr "Default presence"
+
+#: components/researchers/ReliableListReview.tsx:148
+msgid "Used when the line gives no status. Present: the membership is confirmed. Left: it ends. Leaving: it ends on the date of the line, which is required."
+msgstr "Used when the line gives no status. Present: the membership is confirmed. Left: it ends. Leaving: it ends on the date of the line, which is required."
+
+#: components/researchers/ReliableListReview.tsx:159
+msgid "Analyse matching"
+msgstr "Analyse matching"
+
+#. placeholder {0}: confirms.length
+#: components/researchers/ReliableListReview.tsx:167
+msgid "{0, plural, one {# to confirm} other {# to confirm}}"
+msgstr "{0, plural, one {# to confirm} other {# to confirm}}"
+
+#. placeholder {0}: ends.length
+#: components/researchers/ReliableListReview.tsx:168
+msgid "{0, plural, one {# membership end} other {# membership ends}}"
+msgstr "{0, plural, one {# membership end} other {# membership ends}}"
+
+#. placeholder {0}: issues.length + diff.ambiguous.length
+#: components/researchers/ReliableListReview.tsx:169
+msgid "{0, plural, one {# to look at} other {# to look at}}"
+msgstr "{0, plural, one {# to look at} other {# to look at}}"
+
+#. placeholder {0}: diff.unmatched.length
+#: components/researchers/ReliableListReview.tsx:170
+msgid "{0, plural, one {# not found} other {# not found}}"
+msgstr "{0, plural, one {# not found} other {# not found}}"
+
+#: components/researchers/ReliableListReview.tsx:175
+msgid "Memberships that will be confirmed"
+msgstr "Memberships that will be confirmed"
+
+#. placeholder {0}: formatFuzzyDate(f.endDate)
+#: components/researchers/ReliableListReview.tsx:181
+msgid "leaving on {0}"
+msgstr "leaving on {0}"
+
+#: components/researchers/ReliableListReview.tsx:183
+msgid "The list says present while the employment ended: tick to clear that end (new information). Otherwise the record stays Left."
+msgstr "The list says present while the employment ended: tick to clear that end (new information). Otherwise the record stays Left."
+
+#. placeholder {0}: formatFuzzyDate(f.employmentEndPast)
+#: components/researchers/ReliableListReview.tsx:185
+msgid "clear the employment end ({0})"
+msgstr "clear the employment end ({0})"
+
+#: components/researchers/ReliableListReview.tsx:198
+msgid "Memberships that will end"
+msgstr "Memberships that will end"
+
+#. placeholder {0}: formatFuzzyDate(f.endDate)
+#: components/researchers/ReliableListReview.tsx:204
+msgid "end on {0}"
+msgstr "end on {0}"
+
+#: components/researchers/ReliableListReview.tsx:215
+msgid "Not applied — to look at by hand"
+msgstr "Not applied — to look at by hand"
+
+#. placeholder {0}: a.candidateIds.length
+#: components/researchers/ReliableListReview.tsx:226
+msgid "{0, plural, one {homonyms: # candidate} other {homonyms: # candidates}}"
+msgstr "{0, plural, one {homonyms: # candidate} other {homonyms: # candidates}}"
+
+#. placeholder {0}: already.length
+#: components/researchers/ReliableListReview.tsx:234
+msgid "{0, plural, one {# person on the list as left has already left the lab: nothing to write.} other {# people on the list as left have already left the lab: nothing to write.}}"
+msgstr "{0, plural, one {# person on the list as left has already left the lab: nothing to write.} other {# people on the list as left have already left the lab: nothing to write.}}"
+
+#. placeholder {0}: diff.unmatched.length
+#: components/researchers/ReliableListReview.tsx:240
+msgid "Not found ({0})"
+msgstr "Not found ({0})"
+
+#: components/researchers/ReliableListReview.tsx:260
+msgid "Applying…"
+msgstr "Applying…"
+
+#: components/researchers/ReliableListReview.tsx:260
+msgid "{writes, plural, one {Write # membership} other {Write # memberships}}"
+msgstr "{writes, plural, one {Write # membership} other {Write # memberships}}"
 
 #. placeholder {0}: pair.shared
 #: components/researchers/ResearcherPairsSection.tsx:105
@@ -14347,10 +14522,10 @@ msgstr "{0, plural, one {# team created.} other {# teams created.}}"
 
 #. placeholder {0}: result.created
 #. placeholder {1}: result.updated
-#. placeholder {2}: result.validated
+#. placeholder {2}: result.confirmed
 #: components/researchers/SiteImportReview.tsx:144
-msgid "{0} created, {1} updated, {2} validated."
-msgstr "{0} created, {1} updated, {2} validated."
+msgid "{0} created, {1} updated, {2} memberships confirmed."
+msgstr "{0} created, {1} updated, {2} memberships confirmed."
 
 #. placeholder {0}: result.stale
 #: components/researchers/SiteImportReview.tsx:145
@@ -14394,8 +14569,8 @@ msgid "Same email already in {0}: probably the same person (multi-affiliation)."
 msgstr "Same email already in {0}: probably the same person (multi-affiliation)."
 
 #: components/researchers/SiteImportReview.tsx:209
-msgid "Validate the created records too (the site is a reliable list)"
-msgstr "Validate the created records too (the site is a reliable list)"
+msgid "Confirm the membership of the created records too (the site is a reliable list)"
+msgstr "Confirm the membership of the created records too (the site is a reliable list)"
 
 #. placeholder {0}: withComplements.length
 #: components/researchers/SiteImportReview.tsx:217
@@ -14412,14 +14587,14 @@ msgstr "{0, plural, one {# record differs from the site — tick where the site 
 msgid "all: {0}"
 msgstr "all: {0}"
 
-#. placeholder {0}: toValidate.length
+#. placeholder {0}: toConfirm.length
 #: components/researchers/SiteImportReview.tsx:270
-msgid "{0, plural, one {# member present on the site, not validated} other {# members present on the site, not validated}}"
-msgstr "{0, plural, one {# member present on the site, not validated} other {# members present on the site, not validated}}"
+msgid "{0, plural, one {# member present on the site, membership not confirmed} other {# members present on the site, membership not confirmed}}"
+msgstr "{0, plural, one {# member present on the site, membership not confirmed} other {# members present on the site, membership not confirmed}}"
 
 #: components/researchers/SiteImportReview.tsx:275
-msgid "validate all"
-msgstr "validate all"
+msgid "confirm all"
+msgstr "confirm all"
 
 #. placeholder {0}: plan.ambiguous.length
 #: components/researchers/SiteImportReview.tsx:292
@@ -14430,6 +14605,10 @@ msgstr "{0, plural, one {# homonym left out (to handle on the record)} other {# 
 #: components/researchers/SiteImportReview.tsx:308
 msgid "{0, plural, one {# member absent from the site (departure? other spelling?) — nothing is changed} other {# members absent from the site (departures? other spellings?) — nothing is changed}}"
 msgstr "{0, plural, one {# member absent from the site (departure? other spelling?) — nothing is changed} other {# members absent from the site (departures? other spellings?) — nothing is changed}}"
+
+#: components/researchers/SiteImportReview.tsx:314
+msgid "membership confirmed"
+msgstr "membership confirmed"
 
 #: components/researchers/SiteImportReview.tsx:329
 msgid "{total, plural, one {Apply (# record)} other {Apply (# records)}}"
@@ -15451,95 +15630,6 @@ msgstr "Open the detail"
 #: components/researchers/alignAtoms.tsx:197
 msgid "Identifier already shared by the record and the profile — near certainty"
 msgstr "Identifier already shared by the record and the profile — near certainty"
-
-#: components/researchers/ValidationImportReview.tsx:62
-msgid "Verified list"
-msgstr "Verified list"
-
-#: components/researchers/ValidationImportReview.tsx:87
-msgid "List (paste: name, email, uid, status)"
-msgstr "List (paste: name, email, uid, status)"
-
-#: components/researchers/ValidationImportReview.tsx:92
-msgid "name,email,uid\n"
-"DUPONT Jean,jean.dupont@x.fr,jdupont\n"
-"…"
-msgstr "name,email,uid\n"
-"DUPONT Jean,jean.dupont@x.fr,jdupont\n"
-"…"
-
-#: components/researchers/ValidationImportReview.tsx:96
-msgid "…or load a CSV"
-msgstr "…or load a CSV"
-
-#. placeholder {0}: rows.length
-#: components/researchers/ValidationImportReview.tsx:104
-msgid "{0, plural, one {# line detected} other {# lines detected}}"
-msgstr "{0, plural, one {# line detected} other {# lines detected}}"
-
-#: components/researchers/ValidationImportReview.tsx:109
-msgid "Source (traceability)"
-msgstr "Source (traceability)"
-
-#: components/researchers/ValidationImportReview.tsx:113
-msgid "Centrale list 2026-06"
-msgstr "Centrale list 2026-06"
-
-#: components/researchers/ValidationImportReview.tsx:118
-msgid "Validation date"
-msgstr "Validation date"
-
-#: components/researchers/ValidationImportReview.tsx:125
-msgid "Default presence"
-msgstr "Default presence"
-
-#: components/researchers/ValidationImportReview.tsx:133
-msgid "Used when the line does not specify a status (present, leaving, left; internal and external read as present)."
-msgstr "Used when the line does not specify a status (present, leaving, left; internal and external read as present)."
-
-#: components/researchers/ValidationImportReview.tsx:136
-msgid "Validation scope"
-msgstr "Validation scope"
-
-#: components/researchers/ValidationImportReview.tsx:154
-msgid "Analyse matching"
-msgstr "Analyse matching"
-
-#. placeholder {0}: diff.matched.length
-#: components/researchers/ValidationImportReview.tsx:162
-msgid "{0} to validate"
-msgstr "{0} to validate"
-
-#. placeholder {0}: diff.ambiguous.length
-#: components/researchers/ValidationImportReview.tsx:163
-msgid "{0, plural, one {# homonym} other {# homonyms}}"
-msgstr "{0, plural, one {# homonym} other {# homonyms}}"
-
-#. placeholder {0}: diff.unmatched.length
-#: components/researchers/ValidationImportReview.tsx:164
-msgid "{0, plural, one {# not found} other {# not found}}"
-msgstr "{0, plural, one {# not found} other {# not found}}"
-
-#: components/researchers/ValidationImportReview.tsx:170
-msgid "Records that will be validated"
-msgstr "Records that will be validated"
-
-#: components/researchers/ValidationImportReview.tsx:191
-msgid "Homonyms — not applied (to resolve manually)"
-msgstr "Homonyms — not applied (to resolve manually)"
-
-#. placeholder {0}: diff.unmatched.length
-#: components/researchers/ValidationImportReview.tsx:207
-msgid "Not found ({0})"
-msgstr "Not found ({0})"
-
-#: components/researchers/ValidationImportReview.tsx:227
-msgid "Applying…"
-msgstr "Applying…"
-
-#: components/researchers/ValidationImportReview.tsx:227
-msgid "{matchedCount, plural, one {Validate # record} other {Validate # records}}"
-msgstr "{matchedCount, plural, one {Validate # record} other {Validate # records}}"
 
 #: components/researchers/alignAtoms.tsx:71
 msgid "The directory record and the candidate already share the same {m} — near-certain match"
@@ -17293,7 +17383,7 @@ msgid "Institution not found"
 msgstr "Institution not found"
 
 #: lib/apiErrors.ts:174
-#: lib/gristService.ts:128
+#: lib/gristService.ts:127
 msgid "Invalid record identifier (row id missing)"
 msgstr "Invalid record identifier (row id missing)"
 
@@ -17840,10 +17930,10 @@ msgid "Indicator"
 msgstr "Indicator"
 
 #. placeholder {0}: resp.status
-#: lib/directoryApi.ts:28
-#: lib/directoryApi.ts:37
-#: lib/directoryApi.ts:52
-#: lib/directoryApi.ts:71
+#: lib/directoryApi.ts:27
+#: lib/directoryApi.ts:36
+#: lib/directoryApi.ts:51
+#: lib/directoryApi.ts:70
 msgid "Directory unavailable ({resource}, HTTP {0})."
 msgstr "Directory unavailable ({resource}, HTTP {0})."
 
@@ -17883,7 +17973,7 @@ msgstr "Merged record"
 msgid "Grist copy of {month}/{year}"
 msgstr "Grist copy of {month}/{year}"
 
-#: lib/gristService.ts:229
+#: lib/gristService.ts:219
 msgid "Invalid ID"
 msgstr "Invalid ID"
 
@@ -17927,47 +18017,39 @@ msgstr "HR"
 msgid "Links"
 msgstr "Links"
 
-#: lib/researcherLabels.ts:17
+#: lib/researcherLabels.ts:16
 msgid "Leaving"
 msgstr "Leaving"
 
-#: lib/researcherLabels.ts:18
+#: lib/researcherLabels.ts:17
 msgid "Left"
 msgstr "Left"
 
-#: lib/researcherLabels.ts:23
+#: lib/researcherLabels.ts:22
 msgid "Active account"
 msgstr "Active account"
 
-#: lib/researcherLabels.ts:24
+#: lib/researcherLabels.ts:23
 msgid "Account closing"
 msgstr "Account closing"
 
-#: lib/researcherLabels.ts:25
+#: lib/researcherLabels.ts:24
 msgid "No account"
 msgstr "No account"
 
 #: lib/researcherLabels.ts:29
-msgid "status"
-msgstr "status"
-
-#: lib/researcherLabels.ts:30
-msgid "affiliation"
-msgstr "affiliation"
-
-#: lib/researcherLabels.ts:35
 msgid "Statutory member"
 msgstr "Statutory member"
 
-#: lib/researcherLabels.ts:36
+#: lib/researcherLabels.ts:30
 msgid "Associate member"
 msgstr "Associate member"
 
-#: lib/researcherLabels.ts:37
+#: lib/researcherLabels.ts:31
 msgid "Secondary affiliation"
 msgstr "Secondary affiliation"
 
-#: lib/researcherLabels.ts:38
+#: lib/researcherLabels.ts:32
 msgid "Visiting member"
 msgstr "Visiting member"
 

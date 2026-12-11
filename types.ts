@@ -77,6 +77,17 @@ export interface MembershipConfirmation {
   by?: string;
 }
 
+/** What a reliable list writes on one membership (POST people/confirmations, lib/directory/ports.ts confirmMemberships). */
+export interface MembershipListEntry {
+  recordId: number;
+  /** Confirmation by the list; `null` removes it; absent leaves it as it is. */
+  confirmation?: MembershipConfirmation | null;
+  /** Membership end (YYYY, YYYY-MM or YYYY-MM-DD): the person leaves or left the lab. */
+  endDate?: string;
+  /** Clears the person's employment end (a past end contradicted by the list: manual correction of employment_end). */
+  clearEmploymentEnd?: boolean;
+}
+
 export type AffiliationRole = 'PRINCIPAL' | 'SECONDAIRE' | 'HISTORIQUE';
 
 /** Membership types of cdb's people.csv format (convert_spreadsheet_people.VALID_MEMBERSHIP_TYPES). */
@@ -169,13 +180,9 @@ export interface Researcher {
   phone?: string;
   
   status: ResearcherStatus;
-  /** Status derived from the sources (LDAP / dates), BEFORE the validation layer — used to flag a conflict. */
-  derivedStatus?: ResearcherStatus;
   /** Three axes replacing `status` (lib/presence.ts, docs/decisions/0008-statut-en-trois-axes.md). `status` is
    * kept, computed from them, until every screen has moved. */
   presence?: Presence;
-  /** Presence before the validation layer (conflict badge). */
-  derivedPresence?: Presence;
   ldapAccount?: LdapAccountState;
   employerKind?: EmployerKind;
   employment: Employment;

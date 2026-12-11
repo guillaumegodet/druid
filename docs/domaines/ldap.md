@@ -97,8 +97,8 @@ La fonction n'existe que sur une instance qui a la capacité `HAS_LDAP` et les v
 
 ### Effet sur le statut
 
-16. L'état du compte est l'un des trois axes du statut : un compte disparu ou en fermeture signale un départ, et
-    ce départ l'emporte sur une validation antérieure. Voir
+16. L'état du compte est l'un des trois axes du statut : un compte disparu ou en fermeture signale un départ, qu'aucun
+    statut saisi ne contredit. Voir
     [le statut en trois axes](../modele-donnees.md#le-statut-en-trois-axes).
 
 ## Tâches planifiées liées
@@ -129,4 +129,4 @@ cache LDAP (voir [Tâches et doublons](taches-doublons.md#les-règles-de-détect
 
 - Le LDAP est une source des champs fusionnés, pas une autorité : une correction manuelle l'emporte ([0010](../decisions/0010-provenance-par-champ.md)).
 - Un compte hébergé ne dit rien de l'emploi ni de la présence ([0008](../decisions/0008-statut-en-trois-axes.md)).
-- Un départ constaté par les sources l'emporte sur une validation ([0009](../decisions/0009-depart-constate-prioritaire.md)).
+- La présence se déduit des sources seules ([0017](../decisions/0017-presence-deduite-des-sources.md)).

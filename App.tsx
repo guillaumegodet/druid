@@ -22,7 +22,7 @@ const AdminPage = React.lazy(() =>
 import type { AdminTab } from './lib/auth';
 import { LockedFeature, TrialBanner } from './components/saas/PlanOffer';
 import { ImpersonationBanner } from './components/saas/ImpersonationBanner';
-import { ViewState, Researcher, Structure, ResearcherStatus, StructureLevel } from './types';
+import { ViewState, Researcher, Structure, ResearcherStatus, StructureLevel, type MembershipListEntry } from './types';
 import { GristService, NEW_STRUCTURE_ID, LdapDiff, StructuresLdapDiff, IdrefCandidate, AlignMode, AlignCandidate, DECISION_MIXED, ReviewDecision, AlignGroup, UnifiedAlignDiff, UnifiedAlignSource, UNIFIED_ALIGN_SOURCES, unifiedCandidateId } from './lib/gristService';
 import { runUnifiedAlign, stopUnifiedRun, UnifiedRunProgress } from './lib/unifiedAlignRuns';
 import { useDruidData } from './hooks/useDruidData';
@@ -47,10 +47,10 @@ import type { LdapDeparture } from './lib/ldapMoves';
 import type { LdapRunProgress } from './components/researchers/LdapVerifyPanel';
 import { LdapCandidatesDiff, LdapResolved } from './lib/gristService';
 import { StructuresLdapReview } from './components/structures/StructuresLdapReview';
-import { ValidationImportReview } from './components/researchers/ValidationImportReview';
+import { ReliableListReview } from './components/researchers/ReliableListReview';
 import { SiteImportReview } from './components/researchers/SiteImportReview';
 import { PeopleFileImport } from './components/researchers/PeopleFileImport';
-import { ValidationDiff, ValidationScope, ValidationInfo } from './lib/validation';
+import { toMembershipEntries, type ReliableListDiff } from './lib/reliableList';
 import { fetchDashboardStructures } from './lib/dashboardSource';
 
 /**
@@ -198,7 +198,7 @@ function App() {
     if (!r) { setError(t`Researcher of the task not found in the loaded scope`); return; }
     handleResearcherSelect(r);
   };
-  const [validationImportOpen, setValidationImportOpen] = useState(false);
+  const [reliableListOpen, setReliableListOpen] = useState(false);
   const [siteImportOpen, setSiteImportOpen] = useState(false);
   const [fileImportOpen, setFileImportOpen] = useState(false);
   // « Tableau de bord » section (druid-biblio): available slugs + preselected structure.
@@ -577,64 +577,27 @@ function App() {
     }
   };
 
-  // Import of a verified list: sets the validation layer (status/affiliation)
-  // on the matched records and persists the dedicated columns in Grist (grouped PATCH).
-  const handleApplyValidation = async (
-    diff: ValidationDiff,
-    opts: { source: string; date: string; scope: ValidationScope[] },
-  ) => {
+  // Import of a reliable list (decision 0017): confirmations and membership ends of the matched memberships.
+  const handleApplyReliableList = async (diff: ReliableListDiff, clearEmploymentEnd: ReadonlySet<string>) => {
     try {
       setLoading(true);
-      const byId = new Map(diff.matched.map((m) => [m.researcherId, m]));
-      const coversStatus = opts.scope.includes('statut');
-      const entries = researchers
-        .filter((r) => byId.has(r.id) && r.gristRowId)
-        .map((r) => {
-          const m = byId.get(r.id)!;
-          const validation: ValidationInfo = {
-            validated: true,
-            validatedStatus: coversStatus ? m.newStatus : r.validation?.validatedStatus,
-            validationDate: opts.date,
-            validationSource: opts.source,
-            validationScope: opts.scope,
-          };
-          return { gristRowId: r.gristRowId!, validation };
-        });
-      await GristService.applyValidation(entries);
+      const written = await GristService.confirmMemberships(toMembershipEntries(diff, { clearEmploymentEnd }));
       setError('');
-      setValidationImportOpen(false);
+      setReliableListOpen(false);
       await refreshData();
-      alert(t`Validation applied: ${entries.length} record(s) written to the directory.`);
+      alert(t`List applied: ${written} membership(s) written to the directory.`);
     } catch (err: any) {
-      setError(apiErrorText(err) || t`Error applying the validations`);
+      setError(apiErrorText(err) || t`Error applying the list`);
     } finally {
       setLoading(false);
     }
   };
 
-  /**
-   * Validation of a record from the detail view: writes only the validation
-   * columns to Grist (date + validator already set by the record) without leaving
-   * the view, and updates the local state to refresh badge/filter immediately.
-   */
-  const handleValidateResearcher = async (updated: Researcher) => {
-    if (!updated.gristRowId) {
-      setError(t`This record has no directory row: validation impossible.`);
-      return;
-    }
-    try {
-      setLoading(true);
-      await GristService.applyValidation([
-        { gristRowId: updated.gristRowId, validation: updated.validation ?? { validated: false, validationScope: [] } },
-      ]);
-      setSelectedResearcher(updated);
-      setResearchers((prev) => prev.map((r) => (r.id === updated.id ? { ...r, validation: updated.validation } : r)));
-      setError('');
-    } catch (err: any) {
-      setError(apiErrorText(err) || t`Error validating the record`);
-    } finally {
-      setLoading(false);
-    }
+  /** « Confirm the membership » / « Declare a departure » of the detail view: writes, then reloads the directory (the
+   * presence follows from the new dates). Throws to keep the panel open with the error. */
+  const handleConfirmMemberships = async (entries: MembershipListEntry[]) => {
+    await GristService.confirmMemberships(entries);
+    await refreshData();
   };
 
   const handleSaveResearcher = async (updatedResearcher: Researcher) => {
@@ -869,7 +832,7 @@ function App() {
             onOpenDuplicates={isSuperAdmin() ? () => openTodo() : undefined}
             duplicatesCount={tasksState.openCount + conflictsState.openCount + fieldConflictsState.openCount}
             onMergeResearchers={writable ? (rowIds) => setMergeRowIds(rowIds) : undefined}
-            onImportValidation={writable && hasCapability('HAS_STATUS_VALIDATION') ? () => setValidationImportOpen(true) : undefined}
+            onImportReliableList={writable && hasCapability('HAS_STATUS_VALIDATION') ? () => setReliableListOpen(true) : undefined}
             onImportSite={writable && canUseEstablishmentTools() ? () => setSiteImportOpen(true) : undefined}
             onImportFile={writable && canUseEstablishmentTools() ? () => setFileImportOpen(true) : undefined}
             onOpenStaffDashboard={dashboardSlugs.length > 0 ? openStaffDashboard : undefined}
@@ -885,7 +848,7 @@ function App() {
             onBack={() => { setViewAndUrl(detailReturnView); setDetailReturnView(ViewState.RESEARCHERS_LIST); }}
             autoLdapLookup={detailReturnView === ViewState.LDAP_ALIGN && selectedResearcher.id.startsWith('NEW-') && !!selectedResearcher.uid}
             onSave={writable ? handleSaveResearcher : undefined}
-            onValidate={writable ? handleValidateResearcher : undefined}
+            onConfirmMemberships={writable ? handleConfirmMemberships : undefined}
             onDelete={writable && canUseEstablishmentTools() && hasCapability('HAS_RECORD_DELETE') ? handleDeleteResearcher : undefined}
             isSaving={loading}
             onNavigateToStructure={(id) => {
@@ -1113,12 +1076,12 @@ function App() {
       {structDiff && (
         <StructuresLdapReview diff={structDiff} applying={loading} onApply={handleApplyStructuresLdap} onClose={() => setStructDiff(null)} />
       )}
-      {validationImportOpen && (
-        <ValidationImportReview
+      {reliableListOpen && (
+        <ReliableListReview
           researchers={researchers}
           applying={loading}
-          onApply={handleApplyValidation}
-          onClose={() => setValidationImportOpen(false)}
+          onApply={handleApplyReliableList}
+          onClose={() => setReliableListOpen(false)}
         />
       )}
       {siteImportOpen && (

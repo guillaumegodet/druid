@@ -94,7 +94,8 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
     switch (r) {
       case 'validated': return t`the manually validated row wins`;
       case 'ldap_active': return t`active LDAP account (the other one is closing)`;
-      case 'validation_date': return t`most recent validation`;
+      case 'confirmed': return t`the confirmed membership wins`;
+      case 'confirmation_date': return t`most recent confirmation`;
       case 'ldap_date': return t`most recent LDAP update`;
       case 'ldap_name': return t`civil-status spelling (LDAP row)`;
       case 'fill': return t`fills an empty field`;

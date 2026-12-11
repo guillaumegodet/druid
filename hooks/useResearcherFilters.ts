@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { affiliationHistoryKey, matchesParcoursFilter, parcoursCounts, type AhSignalsByKey } from '../lib/affiliationHistory';
 import { Researcher } from '../types';
-import { isValidationStale } from '../lib/validation';
+import { confirmationFilterValue, confirmationState } from '../lib/confirmation';
 import { POLE_LAB_MAPPING, getPoleFromLab } from '../lib/mappings';
 import { useUrlState } from './useUrlState';
 import { fuzzyDateLowerBound, fuzzyDateUpperBound } from '../lib/dates';
@@ -83,7 +83,7 @@ export function useResearcherFilters(researchers: Researcher[], parcoursSignals:
       if (newState.search !== undefined) setSearchTerm(newState.search || '');
       if (newState.presence !== undefined) setFilterPresence(splitFilter(newState.presence || ''));
       if (newState.ldap !== undefined) setFilterLdap(splitFilter(newState.ldap || ''));
-      if (newState.validation !== undefined) setFilterValidation(splitFilter(newState.validation || ''));
+      if (newState.validation !== undefined) setFilterValidation(splitFilter(newState.validation || '').map((v) => confirmationFilterValue(v) ?? v));
       if (newState.employer !== undefined) setFilterEmployers(splitFilter(newState.employer || ''));
       if (newState.lab !== undefined) setFilterLabs(splitFilter(newState.lab || ''));
       if (newState.team !== undefined) setFilterTeams(splitFilter(newState.team || ''));
@@ -144,16 +144,12 @@ export function useResearcherFilters(researchers: Researcher[], parcoursSignals:
 
   const now = useMemo(() => new Date(), []);
 
+  // Confirmation of the memberships (lib/confirmation.ts); the URL key stays `validation`, and the values of the former
+  // validation filter (validated, stale, not_validated) still work in a link or a saved report.
   const matchesValidationFilter = (r: Researcher): boolean => {
     if (filterValidation.length === 0) return true;
-    const validated = !!r.validation?.validated;
-    const stale = validated && isValidationStale(r.validation, now);
-    return filterValidation.some((f) => {
-      if (f === 'validated') return validated && !stale;
-      if (f === 'not_validated') return !validated;
-      if (f === 'stale') return stale;
-      return false;
-    });
+    const state = confirmationState(r, now);
+    return filterValidation.some((f) => confirmationFilterValue(f) === state);
   };
 
   const filteredResearchers = useMemo(() => enrichedResearchers.filter(r => {

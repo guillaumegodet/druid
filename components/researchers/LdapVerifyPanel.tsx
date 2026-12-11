@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, RefreshCw, AlertTriangle, UserMinus, Save, CheckSquare, Square, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { ArrowRight, RefreshCw, AlertTriangle, UserMinus, Save, CheckSquare, Square, ShieldAlert } from 'lucide-react';
 import type { LdapDiff } from '../../lib/gristService';
 import { numberLocale } from '../../lib/i18n';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
@@ -7,7 +7,7 @@ import { Trans, Plural, useLingui } from '@lingui/react/macro';
 /**
  * « Vérifier les existants » tab of the LDAP alignment (docs/domaines/ldap.md): « À mettre à jour » sections
  * (LDAP-authoritative fields that differ on existing
- * records, guard for validated records) and « Orphelins » (uid gone from LDAP), extracted from
+ * records, guard for a different HR staff number) and « Orphelins » (uid gone from LDAP), extracted from
  * the former « Revue de synchronisation LDAP » modal — same selection and write logic
  * (applyLdapUpdates). Rows sharing a uid_dyna are qualified from an « affiliations to qualify » task (rule appartenance_a_qualifier).
  */
@@ -118,10 +118,6 @@ export const LdapVerifyPanel: React.FC<Props> = ({ diff, progress, applying = fa
                     {r.hrIdConflict ? (
                       <span title={t`The record holds another HR staff number than LDAP. Unchecked by default: check that the uid is the right person before overwriting.`} className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[rgba(224,158,42,.25)] text-[#9a6a12] dark:bg-[rgba(224,158,42,.22)] dark:text-[#f0c266] text-[11px] font-semibold">
                         <ShieldAlert className="w-3 h-3" /> <Trans>Different staff number</Trans>
-                      </span>
-                    ) : r.validated ? (
-                      <span title={t`Manually validated record`} className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[rgba(46,160,102,.16)] text-[#1f7a4d] dark:bg-[rgba(46,160,102,.22)] dark:text-[#5fd39a] text-[11px] font-semibold">
-                        <ShieldCheck className="w-3 h-3" /> <Trans>Validated</Trans>
                       </span>
                     ) : null}
                   </div>
