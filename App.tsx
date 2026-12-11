@@ -30,7 +30,8 @@ import { isSuperAdmin, hasFullAccess, canUseEstablishmentTools, isLabViewer, has
 import { useUrlState } from './hooks/useUrlState';
 import { MainLayout } from './components/layout/MainLayout';
 import { ChatWidget } from './components/ChatWidget';
-import { TodoPage, type TodoTab } from './components/researchers/TodoPage';
+import { TODO_TABS, TodoPage, type TodoTab } from './components/researchers/TodoPage';
+import { offReferenceSummary, teamReferenceOf } from './lib/offReference';
 import { useImportConflicts } from './hooks/useImportConflicts';
 import { useFieldConflicts } from './hooks/useFieldConflicts';
 import { TaskForm } from './components/researchers/TaskForm';
@@ -180,6 +181,11 @@ function App() {
     handleResearcherSelect(r, ViewState.ADMIN);
   };
   const [todoTab, setTodoTab] = useState<TodoTab>('taches');
+  // « Off-reference values » tab of « To process » (lib/offReference.ts): computed once the list and structures load.
+  const offReference = useMemo(
+    () => (loading ? null : offReferenceSummary(researchers, teamReferenceOf(structures))),
+    [loading, researchers, structures],
+  );
   const [taskForm, setTaskForm] = useState<{ researcher: Researcher | null } | null>(null);
   const openTodo = (tab?: TodoTab) => {
     setViewAndUrl(ViewState.TASKS);
@@ -271,7 +277,7 @@ function App() {
       // Legacy « Doublons » page and tab (dropped on 2026-11-28) → « À traiter », first tab available.
       if (String(newState.page) === 'DUPLICATES') { setCurrentView(ViewState.TASKS); setTodoTab('taches'); return; }
       if (newState.page === ViewState.TASKS && newState.tab === 'doublons') setTodoTab('taches');
-      else if (newState.page === ViewState.TASKS && (newState.tab === 'taches' || newState.tab === 'conflits' || newState.tab === 'sources' || newState.tab === 'fusions')) setTodoTab(newState.tab);
+      else if (newState.page === ViewState.TASKS && (TODO_TABS as readonly string[]).includes(String(newState.tab))) setTodoTab(newState.tab as TodoTab);
       if (newState.page === ViewState.REPORTS) {
         const n = Number(newState.id);
         setReportId(Number.isInteger(n) && n > 0 ? n : null);
@@ -867,6 +873,7 @@ function App() {
             onImportSite={writable && canUseEstablishmentTools() ? () => setSiteImportOpen(true) : undefined}
             onImportFile={writable && canUseEstablishmentTools() ? () => setFileImportOpen(true) : undefined}
             onOpenStaffDashboard={dashboardSlugs.length > 0 ? openStaffDashboard : undefined}
+            structures={structures}
           />
         );
       case ViewState.RESEARCHER_DETAIL:
@@ -971,6 +978,7 @@ function App() {
             onOpenConflictRecord={openConflictRecord}
             onConflictsResolved={afterConflictResolved}
             fieldConflicts={fieldConflictsState}
+            offReference={offReference}
             merges={{ onRestored: () => { afterMergeChange(); }, refreshKey: mergesRefreshKey }}
             tasks={{
               state: tasksState,

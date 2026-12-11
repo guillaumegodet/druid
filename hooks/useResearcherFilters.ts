@@ -8,6 +8,7 @@ import { fuzzyDateLowerBound, fuzzyDateUpperBound } from '../lib/dates';
 import { matchesMembershipFilter } from '../lib/membershipFilter';
 import { matchesTeamFilter, primaryTeams } from '../lib/teamFilter';
 import { matchesResearchDutyFilter } from '../lib/researchDutyFilter';
+import { offReferenceTeamLabels, type TeamReference } from '../lib/offReference';
 import {
   INTERNAL_SHORTCUT, filtersFromLegacyStatus, matchesEmployerFilter, matchesLdapAccountFilter, matchesPresenceFilter, presenceRank,
 } from '../lib/presenceFilter';
@@ -42,8 +43,9 @@ const PAGE_SIZE = 50;
  *    the Nantes side during a later code review.
  */
 /** `parcoursSignals`: signals of the career-path job per record key (null = not available on this
- * instance, the « Career path » filter is hidden). */
-export function useResearcherFilters(researchers: Researcher[], parcoursSignals: AhSignalsByKey | null = null) {
+ * instance, the « Career path » filter is hidden). `teamReference`: teams declared by lab (lib/offReference.ts), null
+ * while the structures are not loaded (no team label is then marked off-reference). */
+export function useResearcherFilters(researchers: Researcher[], parcoursSignals: AhSignalsByKey | null = null, teamReference: TeamReference | null = null) {
   // Pole enrichment (derived from the primary lab when missing in Grist) — done here rather
   // than in the calling component so the PÔLE filter and its sort work on the same data.
   const enrichedResearchers = useMemo(() => researchers.map(r => {
@@ -113,11 +115,18 @@ export function useResearcherFilters(researchers: Researcher[], parcoursSignals:
   );
   // Teams of the primary affiliation (lib/teamFilter.ts), restricted to the selected labs when the « Lab »
   // filter is set — a team label such as « E1 » exists in several labs, so the filter follows the lab.
-  const teams = useMemo(
-    () => Array.from(new Set(enrichedResearchers
-      .filter(r => filterLabs.length === 0 || filterLabs.includes(r.affiliations.find(a => a.isPrimary)?.structureName || ''))
-      .flatMap(r => primaryTeams(r)))).sort((a, b) => a.localeCompare(b)),
+  const teamScope = useMemo(
+    () => enrichedResearchers.filter(r => filterLabs.length === 0 || filterLabs.includes(r.affiliations.find(a => a.isPrimary)?.structureName || '')),
     [enrichedResearchers, filterLabs]
+  );
+  const teams = useMemo(
+    () => Array.from(new Set(teamScope.flatMap(r => primaryTeams(r)))).sort((a, b) => a.localeCompare(b)),
+    [teamScope]
+  );
+  // Labels naming no team declared under their lab, among the records the « Team » filter offers (lot 6).
+  const offReferenceTeams = useMemo(
+    () => (teamReference && teamReference.size > 0 ? offReferenceTeamLabels(teamScope, teamReference) : new Set<string>()),
+    [teamScope, teamReference]
   );
   const grades = useMemo(
     () => Array.from(new Set(enrichedResearchers.map(r => r.employment.grade).filter(Boolean))).sort() as string[],
@@ -278,7 +287,7 @@ export function useResearcherFilters(researchers: Researcher[], parcoursSignals:
     filterDateEnd, setFilterDateEnd,
     idFilters, setIdFilters,
     clearFilters,
-    employers, labs, teams, grades, contractTypes, poles, allGroups,
+    employers, labs, teams, offReferenceTeams, grades, contractTypes, poles, allGroups,
     sortedResearchers, paginatedResearchers, totalPages,
     sortConfig, handleSort,
     currentPage, setCurrentPage,

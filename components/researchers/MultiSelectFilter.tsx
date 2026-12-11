@@ -4,7 +4,8 @@ import { useLingui } from '@lingui/react/macro';
 
 interface MultiSelectFilterProps {
   label: string;
-  options: { value: string; label: string }[];
+  /** `hint`: tooltip of the option; `offReference`: value outside the reference, shown in italics (lib/offReference.ts). */
+  options: { value: string; label: string; hint?: string; offReference?: boolean }[];
   selected: string[];
   onChange: (values: string[]) => void;
   /** Tooltip of the pill (e.g. what the filter applies to). */
@@ -63,9 +64,9 @@ export const MultiSelectFilter: React.FC<MultiSelectFilterProps> = ({ label, opt
       {open && (
         <div className="absolute top-full left-0 mt-1.5 rounded-2xl bg-cream-100 dark:bg-[#201e1a] border border-white/60 dark:border-white/10 shadow-soft-lg z-30 min-w-[220px] max-h-[300px] overflow-y-auto p-1.5">
           {options.map(opt => (
-            <label key={opt.value} className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl cursor-pointer hover:bg-accent/10 transition-colors">
+            <label key={opt.value} title={opt.hint} className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl cursor-pointer hover:bg-accent/10 transition-colors">
               <input type="checkbox" checked={selected.includes(opt.value)} onChange={() => toggle(opt.value)} className="w-4 h-4 rounded accent-ink dark:accent-accent" />
-              <span className="text-[12.5px] font-semibold text-ink dark:text-[#f5f2ea] truncate">{opt.label}</span>
+              <span className={`text-[12.5px] truncate ${opt.offReference ? 'italic font-medium text-muted dark:text-[#8f897c]' : 'font-semibold text-ink dark:text-[#f5f2ea]'}`}>{opt.label}</span>
             </label>
           ))}
           {active && (
