@@ -2,6 +2,8 @@ import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import * as XLSX from 'xlsx';
 import { Researcher } from '../types';
+import { objectRows } from './csv';
+import { saveCsv } from './download';
 
 /**
  * Reports an export made in the browser to the server audit log (POST /api/audit/export,
@@ -33,26 +35,8 @@ export const ExportService = {
   exportToCSV: (data: any[], fileName: string, separator: ',' | ';' = ',') => {
     if (data.length === 0) return;
     reportExport('csv', fileName, data.length);
-
-    const headers = Object.keys(data[0]);
-    const csvContent = [
-      headers.join(separator),
-      ...data.map(item => headers.map(header => {
-        const val = item[header];
-        return typeof val === 'string' ? `"${val.replace(/"/g, '""')}"` : val;
-      }).join(separator))
-    ].join('\n');
-
     // UTF-8 BOM: Excel (fr) then opens accented characters correctly and honors the « ; » separator.
-    const blob = new Blob([separator === ';' ? '\ufeff' + csvContent : csvContent], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    const url = URL.createObjectURL(blob);
-    link.setAttribute('href', url);
-    link.setAttribute('download', `${fileName}.csv`);
-    link.style.visibility = 'hidden';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    saveCsv(`${fileName}.csv`, objectRows(data), { separator, quoteText: true, bom: separator === ';' });
   },
 
   /**

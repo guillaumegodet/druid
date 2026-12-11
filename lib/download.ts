@@ -1,10 +1,6 @@
-// File downloads triggered from the browser: the generic blob download and the CSV exports of the dashboard tabs.
+// File downloads triggered from the browser: the generic blob download and the CSV exports (text built by lib/csv.ts).
 
-/** Quotes a CSV cell (RFC 4180) when it holds a comma, a double quote or a line break. */
-export const csvCell = (v: string | number | null | undefined): string => {
-  const s = (v ?? '').toString();
-  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-};
+import { csvText, type CsvOptions, type CsvValue } from './csv';
 
 /** Triggers the download of a blob under the given file name. */
 export function downloadBlob(blob: Blob, fileName: string): void {
@@ -19,11 +15,10 @@ export function downloadBlob(blob: Blob, fileName: string): void {
 }
 
 /**
- * Downloads a comma-separated file: a header line then data lines already joined (cells through `csvCell`), separated
- * by `\n`. `bom` prefixes a UTF-8 byte order mark, so that Excel reads the accents.
+ * Downloads a CSV file: the rows (header first) through csvText. `bom` prefixes a UTF-8 byte order mark, so that Excel
+ * reads the accents.
  */
-export function saveCsv(fileName: string, header: string, lines: string[], { bom = false } = {}): void {
-  const parts = [[header, ...lines].join('\n')];
-  if (bom) parts.unshift('\ufeff');
-  downloadBlob(new Blob(parts, { type: 'text/csv;charset=utf-8' }), fileName);
+export function saveCsv(fileName: string, rows: readonly (readonly CsvValue[])[], { bom = false, ...options }: CsvOptions & { bom?: boolean } = {}): void {
+  const text = csvText(rows, options);
+  downloadBlob(new Blob(bom ? ['\ufeff', text] : [text], { type: 'text/csv;charset=utf-8' }), fileName);
 }

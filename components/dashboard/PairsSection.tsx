@@ -18,8 +18,8 @@ import {
 } from './pairsApi';
 import { pairsKpiItems } from './pairsKpis';
 import { numberLocale } from '../../lib/i18n';
-import { toCsv } from '../../lib/chartExport';
-import { downloadBlob } from '../../lib/download';
+import { EXCEL_FR } from '../../lib/csv';
+import { saveCsv } from '../../lib/download';
 import { KpiGrid } from './KpiCards';
 import { PairMatrixChart } from './charts/PairMatrixChart';
 import { helpUrl } from '../../lib/helpLinks';
@@ -185,8 +185,7 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
 
   const downloadCsv = () => {
     const kind = (a: PairAuthor) => Object.values(a.m ?? {}).join('|');
-    const csv = toCsv({
-      name: 'binomes',
+    const table = {
       columns: [
         'researcher_1', 'labs_1', 'poles_1', 'membership_1', 'researcher_2', 'labs_2', 'poles_2', 'membership_2',
         'joint_publications', 'share_1', 'share_2', 'first_year', 'last_year', 'trend', 'distance', 'subfields',
@@ -196,10 +195,10 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
         p.b.label, p.b.labs.join('|'), p.b.poles.join('|'), kind(p.b),
         p.shared, p.share[0], p.share[1], p.first, p.last, p.trend, p.distance, p.subfields.join('|'),
       ]),
-    });
+    };
     const suffix = labPair ? `-${labPair.join('-')}` : '';
-    downloadBlob(new Blob([`\ufeff${csv}\r\n`], { type: 'text/csv;charset=utf-8' }),
-      `binomes-${slug}-${range.start}-${range.end}${suffix}.csv`);
+    saveCsv(`binomes-${slug}-${range.start}-${range.end}${suffix}.csv`,
+      [table.columns, ...table.rows], { ...EXCEL_FR, finalEol: true });
   };
 
   const cov = loaded?.coverage;

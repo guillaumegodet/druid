@@ -15,6 +15,7 @@ import {
   publicationsPerMember, staffKpis, PublicationRateResult,
 } from './staffAggregates';
 import { numberLocale } from '../../lib/i18n';
+import { saveCsv } from '../../lib/download';
 
 /** Fixed colour slot of each category, the same in every chart of the section. */
 const CATEGORY_SLOT: Record<CategoryKey, number> = { permanent: 3, non_permanent: 1, doctorant: 0, emeritus: 5, none: 7 };
@@ -265,27 +266,17 @@ export const StaffSection: React.FC<{
   const methodText = t`Rate = publications ÷ (research FTE × years of presence in the lab over the period). Age = publication year − birth year. A publication counts once in each age bracket where it has an author present that year. PhD students, emeriti and members without research FTE are out of the rate. Research FTE: value of the Annuaire, otherwise default from the grade (teacher-researcher 0.5, researcher 1; no default for support grades), flagged as estimated; 0 when « No research duty » is ticked. Brackets of fewer than 3 people are merged with a neighbour. Authors are matched to members by name: a member publishing under another spelling counts 0. The current year stops at the reference date. « All brackets » counts each publication once: it is lower than the sum of the brackets, and its rate may lie below most of them (a publication co-signed by two brackets counts in each).`;
 
   const downloadCsv = () => {
-    const esc = (v: string | number) => {
-      const s = String(v);
-      return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-    };
     const dec = (n: number | null, d: number) => (n === null ? '' : n.toFixed(d));
     const row = (label: string, b: Omit<PublicationRateResult['brackets'][number], 'key'>) =>
-      [esc(label), b.people, dec(b.fteYears, 2), dec(b.estimatedFteYears, 2), b.publications, dec(b.rate, 2)].join(',');
-    const lines = [
-      'tranche_age,personnes,etp_recherche_annees,dont_etp_estimes,publications,publications_par_etp_an',
+      [label, b.people, dec(b.fteYears, 2), dec(b.estimatedFteYears, 2), b.publications, dec(b.rate, 2)];
+    saveCsv(`taux-publication-age-etp-${dataset.slug}-${period.start}-${period.end}.csv`, [
+      'tranche_age,personnes,etp_recherche_annees,dont_etp_estimes,publications,publications_par_etp_an'.split(','),
       ...rate.brackets.map((b) => row(labels.bracket(b.key), b)),
       row(t`All brackets`, rate.overall),
-      '',
-      esc(`${t`Structure`}: ${dataset.lab} · ${t`Period`}: ${periodLabel} · ${t`Population`}: ${populationLabel}`),
-      esc(t`Method`) + ',' + esc(methodText),
-    ];
-    const blob = new Blob([`﻿${lines.join('\n')}`], { type: 'text/csv;charset=utf-8' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `taux-publication-age-etp-${dataset.slug}-${period.start}-${period.end}.csv`;
-    a.click();
-    URL.revokeObjectURL(a.href);
+      [],
+      [`${t`Structure`}: ${dataset.lab} · ${t`Period`}: ${periodLabel} · ${t`Population`}: ${populationLabel}`],
+      [t`Method`, methodText],
+    ], { bom: true });
   };
 
 

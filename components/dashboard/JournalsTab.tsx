@@ -24,7 +24,7 @@ import {
 } from './EChartCard';
 import { numberLocale } from '../../lib/i18n';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
-import { csvCell, saveCsv } from '../../lib/download';
+import { saveCsv } from '../../lib/download';
 
 const PAGE_SIZE = 25;
 
@@ -149,12 +149,12 @@ const AllJournalsTable: React.FC<{
     const header = 'revue,editeur,issn,publications,quartile,pct_acces_ouvert,citations,acces_nu,licence_nationale';
     const lines = rows.map((r) =>
       [
-        csvCell(r.journal), csvCell(r.publisher), r.issn ?? '', r.publications,
-        r.quartile ?? '', r.pctOpen, r.citations, csvCell(accessLabel(r.accessCat)),
+        r.journal, r.publisher, r.issn ?? '', r.publications,
+        r.quartile ?? '', r.pctOpen, r.citations, accessLabel(r.accessCat),
         r.licenceNationale ? 'oui' : '',
-      ].join(','),
+      ],
     );
-    saveCsv(`revues_${range.start}-${range.end}.csv`, header, lines);
+    saveCsv(`revues_${range.start}-${range.end}.csv`, [header.split(','), ...lines]);
   };
 
   return (

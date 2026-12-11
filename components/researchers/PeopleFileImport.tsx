@@ -5,6 +5,7 @@ import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { DirectoryApi } from '../../lib/directoryApi';
 import { apiErrorText } from '../../lib/apiErrors';
+import { saveCsv } from '../../lib/download';
 import {
   parseCsv, readSheet, teamKey,
   type PeopleImportField, type PeopleImportInput, type PeopleImportPlan, type PeopleImportResult, type PeopleImportUpdateField, type SheetReading,
@@ -72,10 +73,7 @@ export const PeopleFileImport: React.FC<PeopleFileImportProps> = ({ onClose, onA
 
   const downloadTemplate = async (kind: 'xlsx' | 'csv') => {
     if (kind === 'csv') {
-      const blob = new Blob(['﻿' + TEMPLATE_HEADERS.join(';') + '\r\n'], { type: 'text/csv;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = 'druid-chercheurs.csv'; a.click();
-      URL.revokeObjectURL(a.href);
+      saveCsv('druid-chercheurs.csv', [TEMPLATE_HEADERS], { separator: ';', eol: '\r\n', finalEol: true, bom: true });
       return;
     }
     const XLSX = await import('xlsx');

@@ -18,7 +18,7 @@ import {
 import { numberLocale } from '../../lib/i18n';
 import { doiUrl } from '../../lib/doi';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
-import { csvCell, saveCsv } from '../../lib/download';
+import { saveCsv } from '../../lib/download';
 
 const PAGE_SIZE = 25;
 
@@ -413,9 +413,9 @@ const OpenApcSubTab: React.FC<{ data: OpenApcData }> = ({ data }) => {
   const downloadCsv = () => {
     const header = 'year,publisher,journal,euro,type,doi';
     const lines = rows.map((r) =>
-      [r.year ?? '', csvCell(r.publisher), csvCell(r.journal), r.euro, r.hybrid ? 'hybride' : 'gold', r.doi ?? ''].join(','),
+      [r.year ?? '', r.publisher, r.journal, r.euro, r.hybrid ? 'hybride' : 'gold', r.doi ?? ''],
     );
-    saveCsv(`openapc_${data.institution}_${data.yearMin ?? ''}-${data.yearMax ?? ''}.csv`.replace(/\s+/g, '_'), header, lines);
+    saveCsv(`openapc_${data.institution}_${data.yearMin ?? ''}-${data.yearMax ?? ''}.csv`.replace(/\s+/g, '_'), [header.split(','), ...lines]);
   };
 
   return (
@@ -569,20 +569,20 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
       const dl = p.publisherDeal;
       const best = bestEurOf(p);
       return [
-        p.year, csvCell(p.title), csvCell(authorsOf(p)), csvCell(p.journal), p.issn ?? '',
+        p.year, p.title, authorsOf(p), p.journal, p.issn ?? '',
         d?.listAmount ?? '', d?.listCurrency ?? '', d?.listUsd ?? '',
         d?.paidAmount ?? '', d?.paidCurrency ?? '', d?.paidUsd ?? '',
-        csvCell(d?.correspondingAuthors?.join(' | ') ?? ''),
-        csvCell(d?.correspondingInstitutions?.join(' | ') ?? ''),
-        csvCell(d?.correspondingCountries?.join(' | ') ?? ''),
+        d?.correspondingAuthors?.join(' | ') ?? '',
+        d?.correspondingInstitutions?.join(' | ') ?? '',
+        d?.correspondingCountries?.join(' | ') ?? '',
         p.oaStatus ?? '', p.doi ?? '',
         dl?.source ?? '', dl?.agreement ?? '', dl?.model ?? '',
         dl ? (dl.confirmedPayer ? 'oui' : 'non') : '',
         dl?.listAmountEur ?? '', dl?.paidAfterDiscountEur ?? '',
         best != null ? Math.round(best) : '',
-      ].join(',');
+      ];
     });
-    saveCsv(`apc_${dataset.slug}_${range.start}-${range.end}.csv`, header, lines);
+    saveCsv(`apc_${dataset.slug}_${range.start}-${range.end}.csv`, [header.split(','), ...lines]);
   };
 
   const pctPaid = agg.pubs.length ? Math.round((agg.paidKnown / agg.pubs.length) * 100) : 0;

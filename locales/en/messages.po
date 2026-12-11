@@ -192,12 +192,12 @@ msgstr "Loading dashboard…"
 #: App.tsx:1044
 #: components/admin/EstablishmentAdmin.tsx:86
 #: components/admin/SourcePrioritiesAdmin.tsx:83
-#: components/dashboard/CallCandidates.tsx:127
-#: components/dashboard/CallCandidates.tsx:165
+#: components/dashboard/CallCandidates.tsx:123
+#: components/dashboard/CallCandidates.tsx:161
 #: components/dashboard/EmbedPage.tsx:90
 #: components/dashboard/NetworkTab.tsx:361
 #: components/dashboard/NewsletterPanel.tsx:277
-#: components/dashboard/PairsSection.tsx:340
+#: components/dashboard/PairsSection.tsx:339
 #: components/etl/EtlConsolePage.tsx:447
 #: components/reports/HistoryDialog.tsx:75
 #: components/reports/ReportEditor.tsx:275
@@ -518,8 +518,8 @@ msgid "Affiliation"
 msgstr "Affiliation"
 
 #: components/DashboardPage.tsx:455
-#: components/dashboard/StaffSection.tsx:294
-#: components/dashboard/StaffSection.tsx:309
+#: components/dashboard/StaffSection.tsx:285
+#: components/dashboard/StaffSection.tsx:300
 #: components/dashboard/StaffTab.tsx:229
 #: components/dashboard/report/composeReportPdf.ts:28
 #: components/reports/AddToReportDialog.tsx:77
@@ -539,7 +539,7 @@ msgid "Copied!"
 msgstr "Copied!"
 
 #: components/DashboardPage.tsx:484
-#: components/dashboard/EChartCard.tsx:339
+#: components/dashboard/EChartCard.tsx:340
 #: components/reports/ShareDialog.tsx:185
 msgid "Copy link"
 msgstr "Copy link"
@@ -616,7 +616,7 @@ msgstr "The group will be kept as soon as it has at least one member."
 #: components/researchers/ImportConflictsPage.tsx:149
 #: components/researchers/ImportConflictsPage.tsx:220
 #: components/researchers/MergeResearchersModal.tsx:302
-#: components/researchers/PeopleFileImport.tsx:303
+#: components/researchers/PeopleFileImport.tsx:301
 #: components/researchers/SiteImportReview.tsx:325
 #: components/researchers/SuggestionsSection.tsx:189
 #: components/researchers/TaskForm.tsx:164
@@ -879,8 +879,8 @@ msgstr "Validated presence"
 
 #: components/ResearcherDetail.tsx:550
 #: components/dashboard/MediaSourcesAdmin.tsx:217
-#: components/dashboard/PairSuggestionsSection.tsx:298
-#: components/dashboard/PairsSection.tsx:218
+#: components/dashboard/PairSuggestionsSection.tsx:297
+#: components/dashboard/PairsSection.tsx:217
 #: components/reports/ReportEditor.tsx:789
 msgid "Scope"
 msgstr "Scope"
@@ -1147,7 +1147,7 @@ msgid "Structure deletion: not available"
 msgstr "Structure deletion: not available"
 
 #: components/StructureList.tsx:424
-#: components/dashboard/StaffSection.tsx:280
+#: components/dashboard/StaffSection.tsx:277
 #: components/dashboard/report/composeReportPdf.ts:63
 #: components/reports/NewReportDialog.tsx:230
 msgid "Structure"
@@ -1759,7 +1759,7 @@ msgid "Role"
 msgstr "Role"
 
 #: components/admin/EstablishmentAdmin.tsx:174
-#: components/dashboard/CallCandidates.tsx:176
+#: components/dashboard/CallCandidates.tsx:172
 #: components/dashboard/CollaborationsTab.tsx:398
 #: components/dashboard/CollaborationsTab.tsx:411
 #: components/dashboard/report/reportTables.ts:59
@@ -2137,8 +2137,8 @@ msgstr "Add a call"
 
 #: components/admin/ManualCallsAdmin.tsx:175
 #: components/admin/ManualCallsAdmin.tsx:408
-#: components/dashboard/EChartCard.tsx:265
-#: components/dashboard/EChartCard.tsx:330
+#: components/dashboard/EChartCard.tsx:266
+#: components/dashboard/EChartCard.tsx:331
 #: components/dashboard/NetworkTab.tsx:357
 #: components/dashboard/NewsTab.tsx:806
 #: components/dashboard/NewsletterPanel.tsx:435
@@ -2155,8 +2155,8 @@ msgstr "Add a call"
 #: components/researchers/GeneralTab.tsx:89
 #: components/researchers/IdentifierSourcesPanel.tsx:29
 #: components/researchers/IdentifierSourcesPanel.tsx:29
-#: components/researchers/PeopleFileImport.tsx:164
-#: components/researchers/PeopleFileImport.tsx:303
+#: components/researchers/PeopleFileImport.tsx:162
+#: components/researchers/PeopleFileImport.tsx:301
 #: components/researchers/SiteImportReview.tsx:119
 #: components/researchers/SiteImportReview.tsx:325
 #: components/researchers/UnifiedAlignPage.tsx:748
@@ -2234,7 +2234,7 @@ msgstr "Name of the funder"
 
 #: components/admin/ManualCallsAdmin.tsx:247
 #: components/dashboard/FundersTab.tsx:345
-#: components/dashboard/StaffSection.tsx:105
+#: components/dashboard/StaffSection.tsx:106
 #: components/researchers/LdapMovesPanel.tsx:168
 #: components/researchers/LdapMovesPanel.tsx:227
 #: lib/chartExport.ts:103
@@ -2484,7 +2484,7 @@ msgid "No call added by hand yet."
 msgstr "No call added by hand yet."
 
 #: components/admin/ManualCallsAdmin.tsx:604
-#: components/dashboard/CallCandidates.tsx:138
+#: components/dashboard/CallCandidates.tsx:134
 #: components/dashboard/CallsTab.tsx:59
 msgid "Call"
 msgstr "Call"
@@ -2959,8 +2959,8 @@ msgstr "Publication types by strategic axis"
 #: components/dashboard/NewsTab.tsx:576
 #: components/dashboard/SdgTab.tsx:281
 #: components/dashboard/SdgTab.tsx:407
-#: components/dashboard/StaffSection.tsx:254
-#: components/dashboard/StaffSection.tsx:383
+#: components/dashboard/StaffSection.tsx:255
+#: components/dashboard/StaffSection.tsx:374
 #: components/dashboard/charts/WorldChoroplethChart.tsx:58
 #: components/dashboard/charts/YearlyEvolutionChart.tsx:41
 #: components/dashboard/dashboardNav.ts:65
@@ -3782,51 +3782,51 @@ msgstr "No chapter, monograph or edited book over the period."
 msgid "Book types"
 msgstr "Book types"
 
-#: components/dashboard/CallCandidates.tsx:43
+#: components/dashboard/CallCandidates.tsx:44
 msgid "PhD within the window of the call"
 msgstr "PhD within the window of the call"
 
-#: components/dashboard/CallCandidates.tsx:44
+#: components/dashboard/CallCandidates.tsx:45
 msgid "PhD date known to the year only, at a bound of the window"
 msgstr "PhD date known to the year only, at a bound of the window"
 
-#: components/dashboard/CallCandidates.tsx:45
+#: components/dashboard/CallCandidates.tsx:46
 msgid "PhD just before the window: eligible only with a documented extension (maternity, parental leave, illness, national service, clinical training)"
 msgstr "PhD just before the window: eligible only with a documented extension (maternity, parental leave, illness, national service, clinical training)"
 
-#: components/dashboard/CallCandidates.tsx:46
+#: components/dashboard/CallCandidates.tsx:47
 msgid "PhD before the window"
 msgstr "PhD before the window"
 
-#: components/dashboard/CallCandidates.tsx:47
+#: components/dashboard/CallCandidates.tsx:48
 msgid "PhD after the window"
 msgstr "PhD after the window"
 
-#: components/dashboard/CallCandidates.tsx:131
+#: components/dashboard/CallCandidates.tsx:127
 msgid "No open call states an eligibility rule by career stage yet (ERC Starting and Consolidator Grants, ANR JCJC…)."
 msgstr "No open call states an eligibility rule by career stage yet (ERC Starting and Consolidator Grants, ANR JCJC…)."
 
-#: components/dashboard/CallCandidates.tsx:141
-#: components/dashboard/CallCandidates.tsx:179
+#: components/dashboard/CallCandidates.tsx:137
+#: components/dashboard/CallCandidates.tsx:175
 msgid "Verdict"
 msgstr "Verdict"
 
-#: components/dashboard/CallCandidates.tsx:142
+#: components/dashboard/CallCandidates.tsx:138
 msgid "Eligible and to check"
 msgstr "Eligible and to check"
 
-#: components/dashboard/CallCandidates.tsx:143
-#: components/dashboard/CallCandidates.tsx:197
+#: components/dashboard/CallCandidates.tsx:139
+#: components/dashboard/CallCandidates.tsx:193
 msgid "Eligible"
 msgstr "Eligible"
 
-#: components/dashboard/CallCandidates.tsx:144
-#: components/dashboard/CallCandidates.tsx:197
+#: components/dashboard/CallCandidates.tsx:140
+#: components/dashboard/CallCandidates.tsx:193
 msgid "To check"
 msgstr "To check"
 
-#: components/dashboard/CallCandidates.tsx:147
-#: components/dashboard/CallCandidates.tsx:177
+#: components/dashboard/CallCandidates.tsx:143
+#: components/dashboard/CallCandidates.tsx:173
 #: components/researchers/FilterPanel.tsx:323
 #: components/researchers/OffReferencePage.tsx:51
 #: lib/fieldConflicts.ts:87
@@ -3834,38 +3834,38 @@ msgstr "To check"
 msgid "Grade"
 msgstr "Grade"
 
-#: components/dashboard/CallCandidates.tsx:148
+#: components/dashboard/CallCandidates.tsx:144
 msgid "All grades"
 msgstr "All grades"
 
 #. placeholder {0}: fmtDate(rule.phdFrom)
 #. placeholder {1}: fmtDate(rule.phdTo)
-#: components/dashboard/CallCandidates.tsx:158
+#: components/dashboard/CallCandidates.tsx:154
 msgid "PhD defended between {0} and {1}"
 msgstr "PhD defended between {0} and {1}"
 
 #. placeholder {0}: fmtDate(c.nextDeadline)
 #. placeholder {0}: fmtDate(call.nextDeadline)
 #. placeholder {0}: fmtDate(deadline)
-#: components/dashboard/CallCandidates.tsx:159
+#: components/dashboard/CallCandidates.tsx:155
 #: components/dashboard/CallsTab.tsx:47
 #: components/researchers/CallsSection.tsx:131
 #: components/researchers/CallsSection.tsx:171
 msgid "Deadline {0}"
 msgstr "Deadline {0}"
 
-#: components/dashboard/CallCandidates.tsx:161
+#: components/dashboard/CallCandidates.tsx:157
 msgid "From the date of the PhD on theses.fr only: the other conditions of the call (previous grants, host institution, time in Europe) are not checked."
 msgstr "From the date of the PhD on theses.fr only: the other conditions of the call (previous grants, host institution, time in Europe) are not checked."
 
-#: components/dashboard/CallCandidates.tsx:167
+#: components/dashboard/CallCandidates.tsx:163
 msgid "No candidate matches these filters."
 msgstr "No candidate matches these filters."
 
 #. placeholder {0}: a.candidateIds.length
 #. placeholder {0}: a.candidates.length
 #. placeholder {0}: cell.ambiguous.candidates.length
-#: components/dashboard/CallCandidates.tsx:170
+#: components/dashboard/CallCandidates.tsx:166
 #: components/researchers/LdapCandidatesPage.tsx:260
 #: components/researchers/UnifiedAlignPage.tsx:140
 #: components/researchers/UnifiedAlignPage.tsx:295
@@ -3873,11 +3873,11 @@ msgstr "No candidate matches these filters."
 msgid "{0, plural, one {# candidate} other {# candidates}}"
 msgstr "{0, plural, one {# candidate} other {# candidates}}"
 
-#: components/dashboard/CallCandidates.tsx:175
+#: components/dashboard/CallCandidates.tsx:171
+#: components/dashboard/PairSuggestionsSection.tsx:387
 #: components/dashboard/PairSuggestionsSection.tsx:388
-#: components/dashboard/PairSuggestionsSection.tsx:389
+#: components/dashboard/PairsSection.tsx:350
 #: components/dashboard/PairsSection.tsx:351
-#: components/dashboard/PairsSection.tsx:352
 #: components/dashboard/report/reportTables.ts:77
 #: components/dashboard/report/reportTables.ts:78
 #: components/researchers/BulkDepartureModal.tsx:124
@@ -3886,7 +3886,7 @@ msgstr "{0, plural, one {# candidate} other {# candidates}}"
 msgid "Researcher"
 msgstr "Researcher"
 
-#: components/dashboard/CallCandidates.tsx:178
+#: components/dashboard/CallCandidates.tsx:174
 msgid "PhD"
 msgstr "PhD"
 
@@ -4254,7 +4254,7 @@ msgid "Download the list (CSV)"
 msgstr "Download the list (CSV)"
 
 #: components/dashboard/CharteTab.tsx:382
-#: components/dashboard/PairSuggestionsSection.tsx:396
+#: components/dashboard/PairSuggestionsSection.tsx:395
 msgid "Score"
 msgstr "Score"
 
@@ -4558,7 +4558,7 @@ msgid "Domains of the co-publications"
 msgstr "Domains of the co-publications"
 
 #: components/dashboard/CountryCharts.tsx:173
-#: components/dashboard/PairsSection.tsx:357
+#: components/dashboard/PairsSection.tsx:356
 #: components/dashboard/embedRegistry.tsx:595
 #: components/dashboard/embedRegistry.tsx:600
 msgid "Main subfields"
@@ -4672,49 +4672,49 @@ msgstr "{0} co-publications acknowledge at least one funder ({1}): {2} a funder 
 msgid "Other countries and languages"
 msgstr "Other countries and languages"
 
-#: components/dashboard/EChartCard.tsx:259
+#: components/dashboard/EChartCard.tsx:260
 msgid "About “{title}”"
 msgstr "About “{title}”"
 
-#: components/dashboard/EChartCard.tsx:272
+#: components/dashboard/EChartCard.tsx:273
 #: components/researchers/TaskForm.tsx:148
 #: components/structures/IdentificationTab.tsx:57
 msgid "Description"
 msgstr "Description"
 
-#: components/dashboard/EChartCard.tsx:276
-#: components/dashboard/StaffSection.tsx:281
-#: components/dashboard/StaffSection.tsx:418
+#: components/dashboard/EChartCard.tsx:277
+#: components/dashboard/StaffSection.tsx:278
+#: components/dashboard/StaffSection.tsx:409
 #: components/dashboard/report/pdfDoc.ts:359
 msgid "Method"
 msgstr "Method"
 
-#: components/dashboard/EChartCard.tsx:281
+#: components/dashboard/EChartCard.tsx:282
 #: components/dashboard/report/pdfDoc.ts:360
 msgid "Limitations"
 msgstr "Limitations"
 
-#: components/dashboard/EChartCard.tsx:324
+#: components/dashboard/EChartCard.tsx:325
 msgid "Share “{title}”"
 msgstr "Share “{title}”"
 
-#: components/dashboard/EChartCard.tsx:327
+#: components/dashboard/EChartCard.tsx:328
 msgid "Public link: accessible without authentication, with the current filters (structure and year range)."
 msgstr "Public link: accessible without authentication, with the current filters (structure and year range)."
 
-#: components/dashboard/EChartCard.tsx:336
+#: components/dashboard/EChartCard.tsx:337
 msgid "Direct link"
 msgstr "Direct link"
 
-#: components/dashboard/EChartCard.tsx:342
+#: components/dashboard/EChartCard.tsx:343
 msgid "Open in a new tab"
 msgstr "Open in a new tab"
 
-#: components/dashboard/EChartCard.tsx:349
+#: components/dashboard/EChartCard.tsx:350
 msgid "Iframe embed"
 msgstr "Iframe embed"
 
-#: components/dashboard/EChartCard.tsx:360
+#: components/dashboard/EChartCard.tsx:361
 msgid "Copy the embed code"
 msgstr "Copy the embed code"
 
@@ -4991,7 +4991,7 @@ msgstr "Citations"
 #: components/researchers/AffiliationsTable.tsx:235
 #: components/researchers/AffiliationsTable.tsx:275
 #: components/researchers/FilterPanel.tsx:286
-#: components/researchers/PeopleFileImport.tsx:14
+#: components/researchers/PeopleFileImport.tsx:15
 #: components/researchers/SiteImportReview.tsx:13
 #: lib/importConflicts.ts:74
 #: lib/structureLabels.ts:17
@@ -5378,8 +5378,8 @@ msgid "Last collection: {0}."
 msgstr "Last collection: {0}."
 
 #: components/dashboard/MediaMentionsPanel.tsx:490
-#: components/dashboard/StaffSection.tsx:123
-#: components/dashboard/StaffSection.tsx:280
+#: components/dashboard/StaffSection.tsx:124
+#: components/dashboard/StaffSection.tsx:277
 #: components/dashboard/report/composeReportPdf.ts:64
 #: components/dashboard/report/pdfDoc.ts:126
 #: components/groups/GroupDashboardSection.tsx:144
@@ -5554,8 +5554,8 @@ msgid "Other labs (grouped)"
 msgstr "Other labs (grouped)"
 
 #: components/dashboard/NetworkTab.tsx:117
-#: components/dashboard/PairSuggestionsSection.tsx:320
-#: components/dashboard/PairsSection.tsx:233
+#: components/dashboard/PairSuggestionsSection.tsx:319
+#: components/dashboard/PairsSection.tsx:232
 msgid "Loading"
 msgstr "Loading"
 
@@ -5568,8 +5568,8 @@ msgid "The university network could not be loaded."
 msgstr "The university network could not be loaded."
 
 #: components/dashboard/NetworkTab.tsx:153
-#: components/dashboard/PairSuggestionsSection.tsx:341
-#: components/dashboard/PairsSection.tsx:258
+#: components/dashboard/PairSuggestionsSection.tsx:340
+#: components/dashboard/PairsSection.tsx:257
 msgid "Loading the university network…"
 msgstr "Loading the university network…"
 
@@ -5623,8 +5623,8 @@ msgid "Cross-lab links only"
 msgstr "Cross-lab links only"
 
 #: components/dashboard/NetworkTab.tsx:299
-#: components/dashboard/PairSuggestionsSection.tsx:329
-#: components/dashboard/PairsSection.tsx:246
+#: components/dashboard/PairSuggestionsSection.tsx:328
+#: components/dashboard/PairsSection.tsx:245
 msgid "Exclude large collaborations (more than {LARGE_COLLAB_MAX_AUTHORS} authors)"
 msgstr "Exclude large collaborations (more than {LARGE_COLLAB_MAX_AUTHORS} authors)"
 
@@ -5834,7 +5834,7 @@ msgstr "Citations (already received)"
 #: components/researchers/ListHeader.tsx:55
 #: components/researchers/OffReferencePage.tsx:69
 #: components/researchers/OffReferencePage.tsx:88
-#: components/researchers/PeopleFileImport.tsx:14
+#: components/researchers/PeopleFileImport.tsx:15
 #: components/researchers/TasksPage.tsx:171
 #: components/structures/StructureAlignPanel.tsx:397
 #: lib/importConflicts.ts:75
@@ -6180,172 +6180,172 @@ msgstr "Your opinion on this suggestion (one per person, the last one wins; clic
 msgid "This structure is not part of the university co-authorship network."
 msgstr "This structure is not part of the university co-authorship network."
 
-#: components/dashboard/PairSuggestionsSection.tsx:292
-#: components/dashboard/PairsSection.tsx:212
+#: components/dashboard/PairSuggestionsSection.tsx:291
+#: components/dashboard/PairsSection.tsx:211
 #: components/reports/ReportEditor.tsx:787
 msgid "Which pairs"
 msgstr "Which pairs"
 
-#: components/dashboard/PairSuggestionsSection.tsx:293
-#: components/dashboard/PairsSection.tsx:213
+#: components/dashboard/PairSuggestionsSection.tsx:292
+#: components/dashboard/PairsSection.tsx:212
 #: components/reports/ReportEditor.tsx:805
 msgid "Researchers of different labs"
 msgstr "Researchers of different labs"
 
-#: components/dashboard/PairSuggestionsSection.tsx:294
-#: components/dashboard/PairsSection.tsx:214
+#: components/dashboard/PairSuggestionsSection.tsx:293
+#: components/dashboard/PairsSection.tsx:213
 #: components/reports/ReportEditor.tsx:806
 msgid "Researchers of different poles"
 msgstr "Researchers of different poles"
 
-#: components/dashboard/PairSuggestionsSection.tsx:299
-#: components/dashboard/PairsSection.tsx:219
+#: components/dashboard/PairSuggestionsSection.tsx:298
+#: components/dashboard/PairsSection.tsx:218
 #: components/reports/ReportEditor.tsx:807
 msgid "At least one researcher of the structure"
 msgstr "At least one researcher of the structure"
 
-#: components/dashboard/PairSuggestionsSection.tsx:300
-#: components/dashboard/PairsSection.tsx:220
+#: components/dashboard/PairSuggestionsSection.tsx:299
+#: components/dashboard/PairsSection.tsx:219
 #: components/reports/ReportEditor.tsx:808
 msgid "Both researchers in the structure"
 msgstr "Both researchers in the structure"
 
-#: components/dashboard/PairSuggestionsSection.tsx:303
-#: components/dashboard/PairsSection.tsx:223
+#: components/dashboard/PairSuggestionsSection.tsx:302
+#: components/dashboard/PairsSection.tsx:222
 msgid "Lab membership of the researchers"
 msgstr "Lab membership of the researchers"
 
-#: components/dashboard/PairSuggestionsSection.tsx:304
-#: components/dashboard/PairsSection.tsx:224
+#: components/dashboard/PairSuggestionsSection.tsx:303
+#: components/dashboard/PairsSection.tsx:223
 #: components/reports/ReportEditor.tsx:809
 msgid "Every lab attribution"
 msgstr "Every lab attribution"
 
-#: components/dashboard/PairSuggestionsSection.tsx:305
-#: components/dashboard/PairsSection.tsx:225
+#: components/dashboard/PairSuggestionsSection.tsx:304
+#: components/dashboard/PairsSection.tsx:224
 #: components/reports/ReportEditor.tsx:810
 msgid "Labs of the directory (members and associates)"
 msgstr "Labs of the directory (members and associates)"
 
-#: components/dashboard/PairSuggestionsSection.tsx:306
-#: components/dashboard/PairsSection.tsx:226
+#: components/dashboard/PairSuggestionsSection.tsx:305
+#: components/dashboard/PairsSection.tsx:225
 #: components/reports/ReportEditor.tsx:811
 msgid "Labs of the directory (members only)"
 msgstr "Labs of the directory (members only)"
 
-#: components/dashboard/PairSuggestionsSection.tsx:308
+#: components/dashboard/PairSuggestionsSection.tsx:307
 msgid "Ranking"
 msgstr "Ranking"
 
-#: components/dashboard/PairSuggestionsSection.tsx:309
+#: components/dashboard/PairSuggestionsSection.tsx:308
 msgid "Common co-authors and research topics"
 msgstr "Common co-authors and research topics"
 
-#: components/dashboard/PairSuggestionsSection.tsx:309
+#: components/dashboard/PairSuggestionsSection.tsx:308
 msgid "Common co-authors and subfields"
 msgstr "Common co-authors and subfields"
 
-#: components/dashboard/PairSuggestionsSection.tsx:310
+#: components/dashboard/PairSuggestionsSection.tsx:309
 msgid "Common co-authors only"
 msgstr "Common co-authors only"
 
-#: components/dashboard/PairSuggestionsSection.tsx:311
+#: components/dashboard/PairSuggestionsSection.tsx:310
 msgid "Shared research topics only"
 msgstr "Shared research topics only"
 
-#: components/dashboard/PairSuggestionsSection.tsx:311
+#: components/dashboard/PairSuggestionsSection.tsx:310
 msgid "Shared subfields only"
 msgstr "Shared subfields only"
 
-#: components/dashboard/PairSuggestionsSection.tsx:312
+#: components/dashboard/PairSuggestionsSection.tsx:311
 msgid "Shared references only"
 msgstr "Shared references only"
 
-#: components/dashboard/PairSuggestionsSection.tsx:313
+#: components/dashboard/PairSuggestionsSection.tsx:312
 msgid "Direct citations only"
 msgstr "Direct citations only"
 
-#: components/dashboard/PairSuggestionsSection.tsx:315
+#: components/dashboard/PairSuggestionsSection.tsx:314
 msgid "Suggestions per researcher at most"
 msgstr "Suggestions per researcher at most"
 
-#: components/dashboard/PairSuggestionsSection.tsx:317
+#: components/dashboard/PairSuggestionsSection.tsx:316
 msgid "≤ {n} per researcher"
 msgstr "≤ {n} per researcher"
 
-#: components/dashboard/PairSuggestionsSection.tsx:325
+#: components/dashboard/PairSuggestionsSection.tsx:324
 msgid "Suggest PhD students"
 msgstr "Suggest PhD students"
 
-#: components/dashboard/PairSuggestionsSection.tsx:336
+#: components/dashboard/PairSuggestionsSection.tsx:335
 msgid "The suggested connections could not be loaded."
 msgstr "The suggested connections could not be loaded."
 
 #. placeholder {0}: loaded.total
-#: components/dashboard/PairSuggestionsSection.tsx:349
+#: components/dashboard/PairSuggestionsSection.tsx:348
 msgid "{0, plural, one {# suggested connection} other {# suggested connections}}"
 msgstr "{0, plural, one {# suggested connection} other {# suggested connections}}"
 
-#: components/dashboard/PairSuggestionsSection.tsx:354
+#: components/dashboard/PairSuggestionsSection.tsx:353
 msgid "{asideCount, plural, one {Show the # suggestion you set aside} other {Show the # suggestions you set aside}}"
 msgstr "{asideCount, plural, one {Show the # suggestion you set aside} other {Show the # suggestions you set aside}}"
 
-#: components/dashboard/PairSuggestionsSection.tsx:362
+#: components/dashboard/PairSuggestionsSection.tsx:361
 msgid "Every opinion (CSV)"
 msgstr "Every opinion (CSV)"
 
-#: components/dashboard/PairSuggestionsSection.tsx:371
+#: components/dashboard/PairSuggestionsSection.tsx:370
 msgid "Suggestions (CSV)"
 msgstr "Suggestions (CSV)"
 
-#: components/dashboard/PairSuggestionsSection.tsx:381
+#: components/dashboard/PairSuggestionsSection.tsx:380
 msgid "No suggested connection matches these filters over the period."
 msgstr "No suggested connection matches these filters over the period."
 
-#: components/dashboard/PairSuggestionsSection.tsx:390
+#: components/dashboard/PairSuggestionsSection.tsx:389
 msgid "Why"
 msgstr "Why"
 
-#: components/dashboard/PairSuggestionsSection.tsx:394
+#: components/dashboard/PairSuggestionsSection.tsx:393
 msgid "2 × common co-authors (Adamic-Adar) + closeness of the research topics + ½ closeness of the references + direct citations"
 msgstr "2 × common co-authors (Adamic-Adar) + closeness of the research topics + ½ closeness of the references + direct citations"
 
-#: components/dashboard/PairSuggestionsSection.tsx:394
+#: components/dashboard/PairSuggestionsSection.tsx:393
 msgid "2 × common co-authors (Adamic-Adar) + closeness of the subfields + ½ closeness of the references + direct citations"
 msgstr "2 × common co-authors (Adamic-Adar) + closeness of the subfields + ½ closeness of the references + direct citations"
 
-#: components/dashboard/PairSuggestionsSection.tsx:395
+#: components/dashboard/PairSuggestionsSection.tsx:394
 msgid "2 × common co-authors (Adamic-Adar) + closeness of the research topics"
 msgstr "2 × common co-authors (Adamic-Adar) + closeness of the research topics"
 
-#: components/dashboard/PairSuggestionsSection.tsx:395
+#: components/dashboard/PairSuggestionsSection.tsx:394
 msgid "2 × common co-authors (Adamic-Adar) + closeness of the subfields"
 msgstr "2 × common co-authors (Adamic-Adar) + closeness of the subfields"
 
-#: components/dashboard/PairSuggestionsSection.tsx:397
+#: components/dashboard/PairSuggestionsSection.tsx:396
 msgid "Your opinion"
 msgstr "Your opinion"
 
 #. placeholder {0}: fmt(rows.length - shown)
-#: components/dashboard/PairSuggestionsSection.tsx:417
-#: components/dashboard/PairsSection.tsx:390
+#: components/dashboard/PairSuggestionsSection.tsx:416
+#: components/dashboard/PairsSection.tsx:389
 msgid "Show more ({0} remaining)"
 msgstr "Show more ({0} remaining)"
 
-#: components/dashboard/PairSuggestionsSection.tsx:425
+#: components/dashboard/PairSuggestionsSection.tsx:424
 msgid "Researchers of different labs who have not co-signed any publication, ranked by their common co-authors and the closeness of their OpenAlex research topics over the period (subfields when the network has no topics). These are leads, not predictions: tested on 2020-2022, about one in seven of the 100 first suggestions led to a joint publication in 2023-2026 (one in ten between poles). A researcher who left is still suggested until the network is regenerated."
 msgstr "Researchers of different labs who have not co-signed any publication, ranked by their common co-authors and the closeness of their OpenAlex research topics over the period (subfields when the network has no topics). These are leads, not predictions: tested on 2020-2022, about one in seven of the 100 first suggestions led to a joint publication in 2023-2026 (one in ten between poles). A researcher who left is still suggested until the network is regenerated."
 
-#: components/dashboard/PairSuggestionsSection.tsx:433
+#: components/dashboard/PairSuggestionsSection.tsx:432
 msgid "The references they share (same works cited, OpenAlex) and the publications of one already cited by the other also count, with a low weight: they describe a common reading more than a future co-signature, and OpenAlex knows the references of about half of the publications (journal articles mostly)."
 msgstr "The references they share (same works cited, OpenAlex) and the publications of one already cited by the other also count, with a low weight: they describe a common reading more than a future co-signature, and OpenAlex knows the references of about half of the publications (journal articles mostly)."
 
-#: components/dashboard/PairSuggestionsSection.tsx:440
+#: components/dashboard/PairSuggestionsSection.tsx:439
 msgid "Only the suggestions involving a researcher of your lab are shown."
 msgstr "Only the suggestions involving a researcher of your lab are shown."
 
-#: components/dashboard/PairSuggestionsSection.tsx:443
-#: components/dashboard/PairsSection.tsx:411
+#: components/dashboard/PairSuggestionsSection.tsx:442
+#: components/dashboard/PairsSection.tsx:410
 #: components/researchers/ResearcherPairsSection.tsx:334
 msgid "How to read this view"
 msgstr "How to read this view"
@@ -6408,32 +6408,32 @@ msgstr "Dormant"
 msgid "No joint publication in the last three years"
 msgstr "No joint publication in the last three years"
 
-#: components/dashboard/PairsSection.tsx:228
+#: components/dashboard/PairsSection.tsx:227
 msgid "Minimum joint publications"
 msgstr "Minimum joint publications"
 
-#: components/dashboard/PairsSection.tsx:230
+#: components/dashboard/PairsSection.tsx:229
 msgid "≥ {n} joint publications"
 msgstr "≥ {n} joint publications"
 
-#: components/dashboard/PairsSection.tsx:236
+#: components/dashboard/PairsSection.tsx:235
 msgid "Distance between the OpenAlex field profiles of the two researchers, outside their joint publications"
 msgstr "Distance between the OpenAlex field profiles of the two researchers, outside their joint publications"
 
-#: components/dashboard/PairsSection.tsx:238
+#: components/dashboard/PairsSection.tsx:237
 msgid "Distant disciplinary profiles only (distance ≥ {DISTANT_PROFILES})"
 msgstr "Distant disciplinary profiles only (distance ≥ {DISTANT_PROFILES})"
 
-#: components/dashboard/PairsSection.tsx:242
+#: components/dashboard/PairsSection.tsx:241
 msgid "Include PhD students"
 msgstr "Include PhD students"
 
-#: components/dashboard/PairsSection.tsx:253
+#: components/dashboard/PairsSection.tsx:252
 msgid "The researcher pairs could not be loaded."
 msgstr "The researcher pairs could not be loaded."
 
 #. placeholder {0}: loaded.total
-#: components/dashboard/PairsSection.tsx:265
+#: components/dashboard/PairsSection.tsx:264
 msgid "{0, plural, one {# pair of researchers} other {# pairs of researchers}}"
 msgstr "{0, plural, one {# pair of researchers} other {# pairs of researchers}}"
 
@@ -6442,84 +6442,84 @@ msgstr "{0, plural, one {# pair of researchers} other {# pairs of researchers}}"
 #. placeholder {2}: fmt(loaded.counts.distant)
 #. placeholder {3}: fmt(loaded.counts.new)
 #. placeholder {4}: fmt(loaded.counts.dormant)
-#: components/dashboard/PairsSection.tsx:270
+#: components/dashboard/PairsSection.tsx:269
 msgid "involving {0} researchers — {1} between poles, {2} with distant profiles, {3} new, {4} dormant."
 msgstr "involving {0} researchers — {1} between poles, {2} with distant profiles, {3} new, {4} dormant."
 
-#: components/dashboard/PairsSection.tsx:284
+#: components/dashboard/PairsSection.tsx:283
 #: components/dashboard/report/reportCharts.tsx:34
 msgid "Pairs by couple of poles"
 msgstr "Pairs by couple of poles"
 
-#: components/dashboard/PairsSection.tsx:285
+#: components/dashboard/PairsSection.tsx:284
 #: components/dashboard/report/reportCharts.tsx:35
 msgid "Diagonal: pairs of different labs within a pole"
 msgstr "Diagonal: pairs of different labs within a pole"
 
-#: components/dashboard/PairsSection.tsx:292
+#: components/dashboard/PairsSection.tsx:291
 #: components/dashboard/report/reportCharts.tsx:45
 msgid "Pairs by couple of labs"
 msgstr "Pairs by couple of labs"
 
-#: components/dashboard/PairsSection.tsx:293
+#: components/dashboard/PairsSection.tsx:292
 msgid "Number of pairs, not of publications · click a cell to list its pairs"
 msgstr "Number of pairs, not of publications · click a cell to list its pairs"
 
-#: components/dashboard/PairsSection.tsx:307
+#: components/dashboard/PairsSection.tsx:306
 msgid "Show every pair"
 msgstr "Show every pair"
 
-#: components/dashboard/PairsSection.tsx:321
+#: components/dashboard/PairsSection.tsx:320
 msgid "Pairs (CSV)"
 msgstr "Pairs (CSV)"
 
-#: components/dashboard/PairsSection.tsx:344
+#: components/dashboard/PairsSection.tsx:343
 #: components/dashboard/charts/PairMatrixChart.tsx:106
 msgid "No pair of researchers matches these filters over the period."
 msgstr "No pair of researchers matches these filters over the period."
 
-#: components/dashboard/PairsSection.tsx:353
+#: components/dashboard/PairsSection.tsx:352
 #: components/dashboard/report/reportTables.ts:79
 msgid "Joint pubs"
 msgstr "Joint pubs"
 
-#: components/dashboard/PairsSection.tsx:354
+#: components/dashboard/PairsSection.tsx:353
 #: components/reports/ReportEditor.tsx:327
 msgid "Share"
 msgstr "Share"
 
-#: components/dashboard/PairsSection.tsx:354
+#: components/dashboard/PairsSection.tsx:353
 msgid "Part of each researcher's publications of the period"
 msgstr "Part of each researcher's publications of the period"
 
-#: components/dashboard/PairsSection.tsx:355
+#: components/dashboard/PairsSection.tsx:354
 #: components/dashboard/countryKpis.ts:45
 #: components/dashboard/partnerKpis.ts:145
 #: components/dashboard/report/reportTables.ts:81
 msgid "Trend"
 msgstr "Trend"
 
-#: components/dashboard/PairsSection.tsx:356
+#: components/dashboard/PairsSection.tsx:355
 #: components/dashboard/report/reportTables.ts:82
 msgid "Distance"
 msgstr "Distance"
 
-#: components/dashboard/PairsSection.tsx:365
+#: components/dashboard/PairsSection.tsx:364
 msgid "Show the joint publications"
 msgstr "Show the joint publications"
 
 #. placeholder {0}: loaded.source
 #. placeholder {1}: new Date(loaded.generatedAt).toLocaleDateString(i18n.locale)
 #. placeholder {2}: loaded.refYear ?? '—'
-#: components/dashboard/PairsSection.tsx:398
+#: components/dashboard/PairsSection.tsx:397
 msgid "Source: university-wide corpus ({0}) of {1}. The numbers are lower bounds: {coveragePct}% of the internal signatures are linked to a lab. They describe joint publications, not the performance of the researchers. The trend compares the last three years up to {2} with the three before."
 msgstr "Source: university-wide corpus ({0}) of {1}. The numbers are lower bounds: {coveragePct}% of the internal signatures are linked to a lab. They describe joint publications, not the performance of the researchers. The trend compares the last three years up to {2} with the three before."
 
-#: components/dashboard/PairsSection.tsx:405
+#: components/dashboard/PairsSection.tsx:404
 msgid "Disciplinary distance and directory memberships are unavailable until the network is regenerated."
 msgstr "Disciplinary distance and directory memberships are unavailable until the network is regenerated."
 
-#: components/dashboard/PairsSection.tsx:408
+#: components/dashboard/PairsSection.tsx:407
 msgid "Only the pairs involving a researcher of your lab are shown."
 msgstr "Only the pairs involving a researcher of your lab are shown."
 
@@ -6902,8 +6902,8 @@ msgid "Top 20 internal authors, grouped and coloured by {0}"
 msgstr "Top 20 internal authors, grouped and coloured by {0}"
 
 #: components/dashboard/ResearchersTab.tsx:161
-#: components/dashboard/StaffSection.tsx:38
-#: components/dashboard/StaffSection.tsx:42
+#: components/dashboard/StaffSection.tsx:39
+#: components/dashboard/StaffSection.tsx:43
 #: components/dashboard/StaffTab.tsx:124
 #: components/researchers/FteInput.tsx:29
 msgid "Not provided"
@@ -6917,7 +6917,7 @@ msgstr "None"
 #: components/dashboard/ResearchersTab.tsx:208
 #: components/researchers/AbesExportModal.tsx:233
 #: components/researchers/FilterPanel.tsx:317
-#: components/researchers/PeopleFileImport.tsx:14
+#: components/researchers/PeopleFileImport.tsx:15
 #: components/researchers/ResearcherTable.tsx:88
 #: lib/fieldConflicts.ts:90
 #: lib/importConflicts.ts:73
@@ -7209,23 +7209,23 @@ msgstr "OpenAlex diagnosis of harvester records"
 msgid "records whose main source is the harvester — “structure not credited” = affiliation corrections to request"
 msgstr "records whose main source is the harvester — “structure not credited” = affiliation corrections to request"
 
-#: components/dashboard/StaffSection.tsx:38
+#: components/dashboard/StaffSection.tsx:39
 msgid "Statutory"
 msgstr "Statutory"
 
-#: components/dashboard/StaffSection.tsx:38
+#: components/dashboard/StaffSection.tsx:39
 msgid "Associate"
 msgstr "Associate"
 
-#: components/dashboard/StaffSection.tsx:38
+#: components/dashboard/StaffSection.tsx:39
 msgid "Secondary"
 msgstr "Secondary"
 
-#: components/dashboard/StaffSection.tsx:38
+#: components/dashboard/StaffSection.tsx:39
 msgid "Visiting"
 msgstr "Visiting"
 
-#: components/dashboard/StaffSection.tsx:41
+#: components/dashboard/StaffSection.tsx:42
 #: components/dashboard/dashboardNav.ts:100
 #: components/dashboard/report/reportCatalog.ts:105
 #: components/reports/ReportEditor.tsx:793
@@ -7233,281 +7233,281 @@ msgstr "Visiting"
 msgid "PhD students"
 msgstr "PhD students"
 
-#: components/dashboard/StaffSection.tsx:41
-#: components/dashboard/StaffSection.tsx:79
+#: components/dashboard/StaffSection.tsx:42
+#: components/dashboard/StaffSection.tsx:80
 msgid "Permanent staff"
 msgstr "Permanent staff"
 
-#: components/dashboard/StaffSection.tsx:41
+#: components/dashboard/StaffSection.tsx:42
 msgid "Non-permanent staff"
 msgstr "Non-permanent staff"
 
-#: components/dashboard/StaffSection.tsx:42
+#: components/dashboard/StaffSection.tsx:43
 msgid "Emeriti"
 msgstr "Emeriti"
 
-#: components/dashboard/StaffSection.tsx:45
+#: components/dashboard/StaffSection.tsx:46
 msgid "Age unknown"
 msgstr "Age unknown"
 
 #. placeholder {0}: m[1]
-#: components/dashboard/StaffSection.tsx:47
+#: components/dashboard/StaffSection.tsx:48
 msgid "Under {0}"
 msgstr "Under {0}"
 
 #. placeholder {0}: m[1]
-#: components/dashboard/StaffSection.tsx:49
+#: components/dashboard/StaffSection.tsx:50
 msgid "{0} and over"
 msgstr "{0} and over"
 
-#: components/dashboard/StaffSection.tsx:74
+#: components/dashboard/StaffSection.tsx:75
 msgid "Everyone"
 msgstr "Everyone"
 
-#: components/dashboard/StaffSection.tsx:76
+#: components/dashboard/StaffSection.tsx:77
 msgid "Statutory members and PhD students"
 msgstr "Statutory members and PhD students"
 
-#: components/dashboard/StaffSection.tsx:85
+#: components/dashboard/StaffSection.tsx:86
 msgid "Presets"
 msgstr "Presets"
 
-#: components/dashboard/StaffSection.tsx:96
+#: components/dashboard/StaffSection.tsx:97
 #: components/researchers/FilterPanel.tsx:294
 msgid "Membership"
 msgstr "Membership"
 
-#: components/dashboard/StaffSection.tsx:96
+#: components/dashboard/StaffSection.tsx:97
 msgid "Lab membership type (Annuaire « membership_type »)"
 msgstr "Lab membership type (Annuaire « membership_type »)"
 
-#: components/dashboard/StaffSection.tsx:105
+#: components/dashboard/StaffSection.tsx:106
 msgid "From the grade, else the employment type"
 msgstr "From the grade, else the employment type"
 
-#: components/dashboard/StaffSection.tsx:114
+#: components/dashboard/StaffSection.tsx:115
 #: components/researchers/FilterPanel.tsx:309
 #: components/researchers/ResearcherTable.tsx:92
 msgid "Presence"
 msgstr "Presence"
 
-#: components/dashboard/StaffSection.tsx:116
+#: components/dashboard/StaffSection.tsx:117
 msgid "Current members"
 msgstr "Current members"
 
-#: components/dashboard/StaffSection.tsx:119
+#: components/dashboard/StaffSection.tsx:120
 msgid "Also counts the validated members who left during the period, pro rata of their presence"
 msgstr "Also counts the validated members who left during the period, pro rata of their presence"
 
-#: components/dashboard/StaffSection.tsx:120
+#: components/dashboard/StaffSection.tsx:121
 msgid "Present during the period"
 msgstr "Present during the period"
 
-#: components/dashboard/StaffSection.tsx:153
+#: components/dashboard/StaffSection.tsx:154
 msgid "all memberships"
 msgstr "all memberships"
 
-#: components/dashboard/StaffSection.tsx:154
+#: components/dashboard/StaffSection.tsx:155
 msgid "all categories"
 msgstr "all categories"
 
-#: components/dashboard/StaffSection.tsx:155
+#: components/dashboard/StaffSection.tsx:156
 msgid "members present during the period"
 msgstr "members present during the period"
 
-#: components/dashboard/StaffSection.tsx:155
+#: components/dashboard/StaffSection.tsx:156
 msgid "current members"
 msgstr "current members"
 
-#: components/dashboard/StaffSection.tsx:161
-#: components/dashboard/StaffSection.tsx:278
-#: components/dashboard/StaffSection.tsx:390
+#: components/dashboard/StaffSection.tsx:162
+#: components/dashboard/StaffSection.tsx:275
+#: components/dashboard/StaffSection.tsx:381
 msgid "All brackets"
 msgstr "All brackets"
 
-#: components/dashboard/StaffSection.tsx:162
+#: components/dashboard/StaffSection.tsx:163
 msgid "Age {label}, {periodLabel} ({populationLabel})"
 msgstr "Age {label}, {periodLabel} ({populationLabel})"
 
 #. placeholder {0}: fmt(b.estimatedFteYears, 1)
-#: components/dashboard/StaffSection.tsx:172
+#: components/dashboard/StaffSection.tsx:173
 msgid "(of which {0} estimated)"
 msgstr "(of which {0} estimated)"
 
 #. placeholder {0}: fmt(b.rate ?? 0, 2)
-#: components/dashboard/StaffSection.tsx:175
+#: components/dashboard/StaffSection.tsx:176
 msgid "{0} publications per research FTE per year"
 msgstr "{0} publications per research FTE per year"
 
 #. placeholder {0}: b.publications
 #. placeholder {0}: p.value[2]
 #. placeholder {0}: resolved.publicationCount
-#: components/dashboard/StaffSection.tsx:176
-#: components/dashboard/StaffSection.tsx:210
+#: components/dashboard/StaffSection.tsx:177
+#: components/dashboard/StaffSection.tsx:211
 #: components/reports/ReportEditor.tsx:397
 msgid "{0} publications"
 msgstr "{0} publications"
 
 #. placeholder {0}: fmt(b.fteYears, 1)
-#: components/dashboard/StaffSection.tsx:177
+#: components/dashboard/StaffSection.tsx:178
 msgid "{0} research FTE-years"
 msgstr "{0} research FTE-years"
 
 #. placeholder {0}: b.people
 #. placeholder {0}: stored.shares.length
-#: components/dashboard/StaffSection.tsx:178
+#: components/dashboard/StaffSection.tsx:179
 #: components/reports/ReportEditor.tsx:294
 msgid "{0} people"
 msgstr "{0} people"
 
-#: components/dashboard/StaffSection.tsx:185
-#: components/dashboard/StaffSection.tsx:317
+#: components/dashboard/StaffSection.tsx:186
+#: components/dashboard/StaffSection.tsx:308
 msgid "Publications / research FTE / year"
 msgstr "Publications / research FTE / year"
 
 #. placeholder {0}: fmt(rate.overall.rate, 1)
-#: components/dashboard/StaffSection.tsx:196
+#: components/dashboard/StaffSection.tsx:197
 msgid "All brackets {0}"
 msgstr "All brackets {0}"
 
-#: components/dashboard/StaffSection.tsx:265
+#: components/dashboard/StaffSection.tsx:266
 msgid "Rate = publications ÷ (research FTE × years of presence in the lab over the period). Age = publication year − birth year. A publication counts once in each age bracket where it has an author present that year. PhD students, emeriti and members without research FTE are out of the rate. Research FTE: value of the Annuaire, otherwise default from the grade (teacher-researcher 0.5, researcher 1; no default for support grades), flagged as estimated; 0 when « No research duty » is ticked. Brackets of fewer than 3 people are merged with a neighbour. Authors are matched to members by name: a member publishing under another spelling counts 0. The current year stops at the reference date. « All brackets » counts each publication once: it is lower than the sum of the brackets, and its rate may lie below most of them (a publication co-signed by two brackets counts in each)."
 msgstr "Rate = publications ÷ (research FTE × years of presence in the lab over the period). Age = publication year − birth year. A publication counts once in each age bracket where it has an author present that year. PhD students, emeriti and members without research FTE are out of the rate. Research FTE: value of the Annuaire, otherwise default from the grade (teacher-researcher 0.5, researcher 1; no default for support grades), flagged as estimated; 0 when « No research duty » is ticked. Brackets of fewer than 3 people are merged with a neighbour. Authors are matched to members by name: a member publishing under another spelling counts 0. The current year stops at the reference date. « All brackets » counts each publication once: it is lower than the sum of the brackets, and its rate may lie below most of them (a publication co-signed by two brackets counts in each)."
 
-#: components/dashboard/StaffSection.tsx:280
+#: components/dashboard/StaffSection.tsx:277
 msgid "Population"
 msgstr "Population"
 
-#: components/dashboard/StaffSection.tsx:295
-#: components/dashboard/StaffSection.tsx:311
+#: components/dashboard/StaffSection.tsx:286
+#: components/dashboard/StaffSection.tsx:302
 #: components/researchers/GeneralTab.tsx:644
 msgid "Research FTE"
 msgstr "Research FTE"
 
-#: components/dashboard/StaffSection.tsx:305
+#: components/dashboard/StaffSection.tsx:296
 msgid "The period includes {currentYear}, whose publications are not all harvested yet: the rate of that year is underestimated."
 msgstr "The period includes {currentYear}, whose publications are not all harvested yet: the rate of that year is underestimated."
 
 #. placeholder {0}: staff.filter((m) => m.former).length
-#: components/dashboard/StaffSection.tsx:310
+#: components/dashboard/StaffSection.tsx:301
 msgid "Former members: {0}"
 msgstr "Former members: {0}"
 
 #. placeholder {0}: fmt(b.estimatedFteYears, 1)
 #. placeholder {0}: fmt(kpis.estimatedResearchFte, 1)
-#: components/dashboard/StaffSection.tsx:313
-#: components/dashboard/StaffSection.tsx:392
+#: components/dashboard/StaffSection.tsx:304
+#: components/dashboard/StaffSection.tsx:383
 msgid "of which {0} estimated from the grade"
 msgstr "of which {0} estimated from the grade"
 
-#: components/dashboard/StaffSection.tsx:313
+#: components/dashboard/StaffSection.tsx:304
 msgid "PhD students and emeriti excluded"
 msgstr "PhD students and emeriti excluded"
 
 #. placeholder {0}: kpis.withoutResearchFte
-#: components/dashboard/StaffSection.tsx:315
+#: components/dashboard/StaffSection.tsx:306
 msgid "{0} research staff without a research FTE (out of the rate)"
 msgstr "{0} research staff without a research FTE (out of the rate)"
 
-#: components/dashboard/StaffSection.tsx:320
+#: components/dashboard/StaffSection.tsx:311
 msgid "Publishing members"
 msgstr "Publishing members"
 
 #. placeholder {0}: kpis.unmatched
-#: components/dashboard/StaffSection.tsx:322
+#: components/dashboard/StaffSection.tsx:313
 msgid "Without matched author (excluded): {0}"
 msgstr "Without matched author (excluded): {0}"
 
-#: components/dashboard/StaffSection.tsx:327
+#: components/dashboard/StaffSection.tsx:318
 msgid "Publication rate by age bracket"
 msgstr "Publication rate by age bracket"
 
-#: components/dashboard/StaffSection.tsx:328
+#: components/dashboard/StaffSection.tsx:319
 msgid "Publications per research FTE and per year, {periodLabel} — age at publication; PhD students and emeriti excluded"
 msgstr "Publications per research FTE and per year, {periodLabel} — age at publication; PhD students and emeriti excluded"
 
-#: components/dashboard/StaffSection.tsx:333
-#: components/dashboard/StaffSection.tsx:343
+#: components/dashboard/StaffSection.tsx:324
+#: components/dashboard/StaffSection.tsx:334
 msgid "No research FTE in this population (missing values, or only PhD students and emeriti)."
 msgstr "No research FTE in this population (missing values, or only PhD students and emeriti)."
 
-#: components/dashboard/StaffSection.tsx:337
+#: components/dashboard/StaffSection.tsx:328
 msgid "Publications by age bracket and year"
 msgstr "Publications by age bracket and year"
 
-#: components/dashboard/StaffSection.tsx:338
+#: components/dashboard/StaffSection.tsx:329
 msgid "A publication counts once in each bracket where it has an author"
 msgstr "A publication counts once in each bracket where it has an author"
 
-#: components/dashboard/StaffSection.tsx:346
+#: components/dashboard/StaffSection.tsx:337
 msgid "Age pyramid"
 msgstr "Age pyramid"
 
-#: components/dashboard/StaffSection.tsx:347
+#: components/dashboard/StaffSection.tsx:338
 msgid "Age in {currentYear}, by category"
 msgstr "Age in {currentYear}, by category"
 
-#: components/dashboard/StaffSection.tsx:353
+#: components/dashboard/StaffSection.tsx:344
 msgid "Too few people with a known birth year to show the ages."
 msgstr "Too few people with a known birth year to show the ages."
 
-#: components/dashboard/StaffSection.tsx:356
+#: components/dashboard/StaffSection.tsx:347
 msgid "Publications per member"
 msgstr "Publications per member"
 
 #. placeholder {0}: distribution.unmatched
-#: components/dashboard/StaffSection.tsx:358
+#: components/dashboard/StaffSection.tsx:349
 msgid "Members by number of publications over {periodLabel} — without matched author (left out): {0}"
 msgstr "Members by number of publications over {periodLabel} — without matched author (left out): {0}"
 
-#: components/dashboard/StaffSection.tsx:359
+#: components/dashboard/StaffSection.tsx:350
 msgid "Members by number of publications over {periodLabel}"
 msgstr "Members by number of publications over {periodLabel}"
 
-#: components/dashboard/StaffSection.tsx:370
+#: components/dashboard/StaffSection.tsx:361
 msgid "Rate by age bracket — table"
 msgstr "Rate by age bracket — table"
 
-#: components/dashboard/StaffSection.tsx:373
+#: components/dashboard/StaffSection.tsx:364
 msgid "Download CSV"
 msgstr "Download CSV"
 
-#: components/dashboard/StaffSection.tsx:380
+#: components/dashboard/StaffSection.tsx:371
 msgid "Age bracket"
 msgstr "Age bracket"
 
-#: components/dashboard/StaffSection.tsx:381
+#: components/dashboard/StaffSection.tsx:372
 msgid "Number of people"
 msgstr "Number of people"
 
-#: components/dashboard/StaffSection.tsx:382
+#: components/dashboard/StaffSection.tsx:373
 msgid "Research FTE-years"
 msgstr "Research FTE-years"
 
-#: components/dashboard/StaffSection.tsx:384
+#: components/dashboard/StaffSection.tsx:375
 msgid "Publications / FTE / year"
 msgstr "Publications / FTE / year"
 
-#: components/dashboard/StaffSection.tsx:409
+#: components/dashboard/StaffSection.tsx:400
 msgid "Population: {populationLabel}."
 msgstr "Population: {populationLabel}."
 
 #. placeholder {0}: rate.excluded.phdOrEmeritus
 #. placeholder {1}: rate.excluded.noResearchFte
-#: components/dashboard/StaffSection.tsx:411
+#: components/dashboard/StaffSection.tsx:402
 msgid "Out of the rate: PhD students or emeriti ({0}), without research FTE ({1})."
 msgstr "Out of the rate: PhD students or emeriti ({0}), without research FTE ({1})."
 
-#: components/dashboard/StaffSection.tsx:413
+#: components/dashboard/StaffSection.tsx:404
 msgid "Unknown age not shown: {masked} (fewer than 3 people)."
 msgstr "Unknown age not shown: {masked} (fewer than 3 people)."
 
 #. placeholder {0}: rate.excluded.undatedFormer
-#: components/dashboard/StaffSection.tsx:414
+#: components/dashboard/StaffSection.tsx:405
 msgid "Former members without end date (left out): {0}."
 msgstr "Former members without end date (left out): {0}."
 
-#: components/dashboard/StaffSection.tsx:415
+#: components/dashboard/StaffSection.tsx:406
 msgid "* includes research FTE estimated from the grade."
 msgstr "* includes research FTE estimated from the grade."
 
@@ -12029,7 +12029,7 @@ msgstr "Search the missing identifiers"
 #: components/researchers/FilterPanel.tsx:252
 #: components/researchers/GeneralTab.tsx:155
 #: components/researchers/ListHeader.tsx:58
-#: components/researchers/PeopleFileImport.tsx:16
+#: components/researchers/PeopleFileImport.tsx:17
 #: components/researchers/ResearcherTable.tsx:123
 #: components/researchers/SiteImportReview.tsx:14
 #: lib/fieldConflicts.ts:93
@@ -12795,13 +12795,13 @@ msgid "Support staff who take no part in research (project setup, administration
 msgstr "Support staff who take no part in research (project setup, administration…). Ticked: set apart from the research staff in the alignment pages and, on request, in the exports."
 
 #: components/researchers/GeneralTab.tsx:159
-#: components/researchers/PeopleFileImport.tsx:56
+#: components/researchers/PeopleFileImport.tsx:57
 #: components/researchers/SiteImportReview.tsx:94
 msgid "ticked"
 msgstr "ticked"
 
 #: components/researchers/GeneralTab.tsx:159
-#: components/researchers/PeopleFileImport.tsx:56
+#: components/researchers/PeopleFileImport.tsx:57
 #: components/researchers/SiteImportReview.tsx:94
 msgid "unticked"
 msgstr "unticked"
@@ -12879,12 +12879,12 @@ msgid "Title"
 msgstr "Title"
 
 #: components/researchers/GeneralTab.tsx:479
-#: components/researchers/PeopleFileImport.tsx:14
+#: components/researchers/PeopleFileImport.tsx:15
 msgid "Last name"
 msgstr "Last name"
 
 #: components/researchers/GeneralTab.tsx:483
-#: components/researchers/PeopleFileImport.tsx:14
+#: components/researchers/PeopleFileImport.tsx:15
 msgid "First name"
 msgstr "First name"
 
@@ -13210,7 +13210,7 @@ msgid "incl. {0} leaving · {1} left"
 msgstr "incl. {0} leaving · {1} left"
 
 #: components/researchers/KeyFiguresStrip.tsx:28
-#: components/researchers/PeopleFileImport.tsx:15
+#: components/researchers/PeopleFileImport.tsx:16
 #: lib/importConflicts.ts:80
 msgid "ORCID"
 msgstr "ORCID"
@@ -13639,7 +13639,7 @@ msgid "Apply ({0})"
 msgstr "Apply ({0})"
 
 #: components/researchers/ListHeader.tsx:53
-#: components/researchers/PeopleFileImport.tsx:14
+#: components/researchers/PeopleFileImport.tsx:15
 #: components/researchers/SiteImportReview.tsx:13
 #: lib/importConflicts.ts:69
 msgid "Email"
@@ -13673,7 +13673,7 @@ msgid "Import a validated list"
 msgstr "Import a validated list"
 
 #: components/researchers/ListHeader.tsx:126
-#: components/researchers/PeopleFileImport.tsx:162
+#: components/researchers/PeopleFileImport.tsx:160
 msgid "Import researchers from a file"
 msgstr "Import researchers from a file"
 
@@ -13911,202 +13911,202 @@ msgstr "Labels"
 msgid "No lab"
 msgstr "No lab"
 
-#: components/researchers/PeopleFileImport.tsx:15
+#: components/researchers/PeopleFileImport.tsx:16
 #: lib/fieldConflicts.ts:64
 #: lib/importConflicts.ts:81
 msgid "IdRef"
 msgstr "IdRef"
 
-#: components/researchers/PeopleFileImport.tsx:15
+#: components/researchers/PeopleFileImport.tsx:16
 #: lib/importConflicts.ts:82
 msgid "IdHAL"
 msgstr "IdHAL"
 
-#: components/researchers/PeopleFileImport.tsx:15
+#: components/researchers/PeopleFileImport.tsx:16
 msgid "Position"
 msgstr "Position"
 
-#: components/researchers/PeopleFileImport.tsx:15
+#: components/researchers/PeopleFileImport.tsx:16
 #: components/researchers/SiteImportReview.tsx:14
 msgid "Corps / grade"
 msgstr "Corps / grade"
 
-#: components/researchers/PeopleFileImport.tsx:15
+#: components/researchers/PeopleFileImport.tsx:16
 msgid "Local identifier"
 msgstr "Local identifier"
 
-#: components/researchers/PeopleFileImport.tsx:19
+#: components/researchers/PeopleFileImport.tsx:20
 msgid "no last name"
 msgstr "no last name"
 
-#: components/researchers/PeopleFileImport.tsx:19
+#: components/researchers/PeopleFileImport.tsx:20
 msgid "no lab"
 msgstr "no lab"
 
-#: components/researchers/PeopleFileImport.tsx:19
+#: components/researchers/PeopleFileImport.tsx:20
 msgid "lab not in the directory"
 msgstr "lab not in the directory"
 
-#: components/researchers/PeopleFileImport.tsx:19
+#: components/researchers/PeopleFileImport.tsx:20
 msgid "same person twice in this lab"
 msgstr "same person twice in this lab"
 
-#: components/researchers/PeopleFileImport.tsx:70
+#: components/researchers/PeopleFileImport.tsx:71
 msgid "File {name}"
 msgstr "File {name}"
 
-#: components/researchers/PeopleFileImport.tsx:110
+#: components/researchers/PeopleFileImport.tsx:108
 msgid "This file could not be read: save it as .xlsx or .csv."
 msgstr "This file could not be read: save it as .xlsx or .csv."
 
-#: components/researchers/PeopleFileImport.tsx:116
+#: components/researchers/PeopleFileImport.tsx:114
 msgid "The file has no rows under its headers."
 msgstr "The file has no rows under its headers."
 
-#: components/researchers/PeopleFileImport.tsx:126
+#: components/researchers/PeopleFileImport.tsx:124
 #: components/researchers/SiteImportReview.tsx:63
 msgid "The file could not be read."
 msgstr "The file could not be read."
 
-#: components/researchers/PeopleFileImport.tsx:151
+#: components/researchers/PeopleFileImport.tsx:149
 #: components/researchers/SiteImportReview.tsx:104
 msgid "The import could not be applied."
 msgstr "The import could not be applied."
 
-#: components/researchers/PeopleFileImport.tsx:172
+#: components/researchers/PeopleFileImport.tsx:170
 msgid "One row per person and lab: last name, first name, lab acronym, and if you have them the email, team, employer, position, corps-grade and identifiers. Druid recognizes the usual headers, matches the people it already has and shows what it will do: nothing is written before you apply."
 msgstr "One row per person and lab: last name, first name, lab acronym, and if you have them the email, team, employer, position, corps-grade and identifiers. Druid recognizes the usual headers, matches the people it already has and shows what it will do: nothing is written before you apply."
 
-#: components/researchers/PeopleFileImport.tsx:175
+#: components/researchers/PeopleFileImport.tsx:173
 msgid "Template (.xlsx)"
 msgstr "Template (.xlsx)"
 
-#: components/researchers/PeopleFileImport.tsx:176
+#: components/researchers/PeopleFileImport.tsx:174
 msgid "Template (.csv)"
 msgstr "Template (.csv)"
 
-#: components/researchers/PeopleFileImport.tsx:178
+#: components/researchers/PeopleFileImport.tsx:176
 msgid "Choose the file (.xlsx, .csv)"
 msgstr "Choose the file (.xlsx, .csv)"
 
-#: components/researchers/PeopleFileImport.tsx:183
+#: components/researchers/PeopleFileImport.tsx:181
 #: components/researchers/SiteImportReview.tsx:134
 msgid "Working…"
 msgstr "Working…"
 
-#: components/researchers/PeopleFileImport.tsx:189
+#: components/researchers/PeopleFileImport.tsx:187
 msgid "Columns read"
 msgstr "Columns read"
 
-#: components/researchers/PeopleFileImport.tsx:193
+#: components/researchers/PeopleFileImport.tsx:191
 msgid "Column ignored"
 msgstr "Column ignored"
 
 #. placeholder {0}: reading.missing.map((f) => t(FIELD_LABELS[f])).join(', ')
-#: components/researchers/PeopleFileImport.tsx:200
+#: components/researchers/PeopleFileImport.tsx:198
 msgid "Required column not found: {0}. Use the headers of the template."
 msgstr "Required column not found: {0}. Use the headers of the template."
 
-#: components/researchers/PeopleFileImport.tsx:208
+#: components/researchers/PeopleFileImport.tsx:206
 #: components/researchers/SiteImportReview.tsx:142
 msgid "Import applied"
 msgstr "Import applied"
 
 #. placeholder {0}: result.created
-#: components/researchers/PeopleFileImport.tsx:210
+#: components/researchers/PeopleFileImport.tsx:208
 msgid "{0, plural, one {# record created} other {# records created}}"
 msgstr "{0, plural, one {# record created} other {# records created}}"
 
 #. placeholder {0}: result.joined
-#: components/researchers/PeopleFileImport.tsx:210
+#: components/researchers/PeopleFileImport.tsx:208
 msgid "{0, plural, one {# membership added} other {# memberships added}}"
 msgstr "{0, plural, one {# membership added} other {# memberships added}}"
 
 #. placeholder {0}: result.updated
-#: components/researchers/PeopleFileImport.tsx:210
+#: components/researchers/PeopleFileImport.tsx:208
 msgid "{0, plural, one {# record completed} other {# records completed}}"
 msgstr "{0, plural, one {# record completed} other {# records completed}}"
 
 #. placeholder {0}: result.teamsCreated
-#: components/researchers/PeopleFileImport.tsx:210
+#: components/researchers/PeopleFileImport.tsx:208
 msgid "{0, plural, one {# team created} other {# teams created}}"
 msgstr "{0, plural, one {# team created} other {# teams created}}"
 
 #. placeholder {0}: result.stale
-#: components/researchers/PeopleFileImport.tsx:212
+#: components/researchers/PeopleFileImport.tsx:210
 msgid "{0, plural, one {# item no longer applied (the directory changed since the preview)} other {# items no longer applied (the directory changed since the preview)}}"
 msgstr "{0, plural, one {# item no longer applied (the directory changed since the preview)} other {# items no longer applied (the directory changed since the preview)}}"
 
 #. placeholder {0}: plan.rowCount
-#: components/researchers/PeopleFileImport.tsx:220
+#: components/researchers/PeopleFileImport.tsx:218
 msgid "{0, plural, one {# row read} other {# rows read}}"
 msgstr "{0, plural, one {# row read} other {# rows read}}"
 
 #. placeholder {0}: plan.creations.length
-#: components/researchers/PeopleFileImport.tsx:220
+#: components/researchers/PeopleFileImport.tsx:218
 msgid "{0, plural, one {# new person} other {# new people}}"
 msgstr "{0, plural, one {# new person} other {# new people}}"
 
 #. placeholder {0}: plan.joins.length
-#: components/researchers/PeopleFileImport.tsx:220
+#: components/researchers/PeopleFileImport.tsx:218
 msgid "{0, plural, one {# new membership} other {# new memberships}}"
 msgstr "{0, plural, one {# new membership} other {# new memberships}}"
 
 #. placeholder {0}: plan.updates.length
-#: components/researchers/PeopleFileImport.tsx:220
+#: components/researchers/PeopleFileImport.tsx:218
 msgid "{0, plural, one {# person to complete} other {# people to complete}}"
 msgstr "{0, plural, one {# person to complete} other {# people to complete}}"
 
 #. placeholder {0}: plan.unchanged
-#: components/researchers/PeopleFileImport.tsx:220
+#: components/researchers/PeopleFileImport.tsx:218
 msgid "{0, plural, one {# already up to date} other {# already up to date}}"
 msgstr "{0, plural, one {# already up to date} other {# already up to date}}"
 
-#: components/researchers/PeopleFileImport.tsx:223
+#: components/researchers/PeopleFileImport.tsx:221
 msgid "Teams to create"
 msgstr "Teams to create"
 
-#: components/researchers/PeopleFileImport.tsx:224
-#: components/researchers/PeopleFileImport.tsx:232
+#: components/researchers/PeopleFileImport.tsx:222
+#: components/researchers/PeopleFileImport.tsx:230
 msgid "All / none"
 msgstr "All / none"
 
-#: components/researchers/PeopleFileImport.tsx:231
+#: components/researchers/PeopleFileImport.tsx:229
 msgid "People to create"
 msgstr "People to create"
 
-#: components/researchers/PeopleFileImport.tsx:241
+#: components/researchers/PeopleFileImport.tsx:239
 msgid "Memberships to add to existing records"
 msgstr "Memberships to add to existing records"
 
-#: components/researchers/PeopleFileImport.tsx:250
+#: components/researchers/PeopleFileImport.tsx:248
 msgid "Values to add (Druid has none)"
 msgstr "Values to add (Druid has none)"
 
-#: components/researchers/PeopleFileImport.tsx:266
+#: components/researchers/PeopleFileImport.tsx:264
 msgid "Differences (tick when the file is right)"
 msgstr "Differences (tick when the file is right)"
 
-#: components/researchers/PeopleFileImport.tsx:282
+#: components/researchers/PeopleFileImport.tsx:280
 msgid "Ambiguous (homonyms in the lab: left out)"
 msgstr "Ambiguous (homonyms in the lab: left out)"
 
-#: components/researchers/PeopleFileImport.tsx:286
+#: components/researchers/PeopleFileImport.tsx:284
 msgid "Rows left out"
 msgstr "Rows left out"
 
 #. placeholder {0}: r.index + 2
 #. placeholder {0}: w.index + 2
-#: components/researchers/PeopleFileImport.tsx:287
-#: components/researchers/PeopleFileImport.tsx:291
+#: components/researchers/PeopleFileImport.tsx:285
+#: components/researchers/PeopleFileImport.tsx:289
 msgid "Row {0}"
 msgstr "Row {0}"
 
-#: components/researchers/PeopleFileImport.tsx:290
+#: components/researchers/PeopleFileImport.tsx:288
 msgid "Values not recognized (ignored)"
 msgstr "Values not recognized (ignored)"
 
-#: components/researchers/PeopleFileImport.tsx:291
+#: components/researchers/PeopleFileImport.tsx:289
 #: lib/chartExport.ts:60
 #: lib/chartExport.ts:116
 #: lib/chartExport.ts:153
@@ -14118,11 +14118,11 @@ msgstr "Values not recognized (ignored)"
 msgid "Value"
 msgstr "Value"
 
-#: components/researchers/PeopleFileImport.tsx:296
+#: components/researchers/PeopleFileImport.tsx:294
 msgid "Mark the created records as validated (this list is the establishment's reference)"
 msgstr "Mark the created records as validated (this list is the establishment's reference)"
 
-#: components/researchers/PeopleFileImport.tsx:307
+#: components/researchers/PeopleFileImport.tsx:305
 msgid "{total, plural, one {Apply # change} other {Apply # changes}}"
 msgstr "{total, plural, one {Apply # change} other {Apply # changes}}"
 
@@ -17293,7 +17293,7 @@ msgid "Institution not found"
 msgstr "Institution not found"
 
 #: lib/apiErrors.ts:174
-#: lib/gristService.ts:134
+#: lib/gristService.ts:128
 msgid "Invalid record identifier (row id missing)"
 msgstr "Invalid record identifier (row id missing)"
 
@@ -17883,7 +17883,7 @@ msgstr "Merged record"
 msgid "Grist copy of {month}/{year}"
 msgstr "Grist copy of {month}/{year}"
 
-#: lib/gristService.ts:235
+#: lib/gristService.ts:229
 msgid "Invalid ID"
 msgstr "Invalid ID"
 
