@@ -35,7 +35,8 @@ describe.skipIf(!url)('order of the sources', () => {
       const commands = createPgDirectoryCommands({ db: trx, repository: createPgDirectoryRepository({ db: trx }), today: () => '2026-11-28' });
 
       const orders = await commands.sourceOrders!(ctx);
-      expect(orders.fields.find((f) => f.field === 'corps_grade')!.sources.map((s) => s.source).slice(0, 2)).toEqual(['ldap', 'hr_file']);
+      // The rule derived from the grade first (PhD students: grade and employment type follow each other), then the sources.
+      expect(orders.fields.find((f) => f.field === 'corps_grade')!.sources.map((s) => s.source).slice(0, 3)).toEqual(['grade_rule', 'ldap', 'hr_file']);
       expect(orders.profiles.no_ldap[0]).toBe('hr_file');
 
       const order = ['hr_file', 'ldap', 'partner_directory', 'site', 'lab_file', 'legacy'];

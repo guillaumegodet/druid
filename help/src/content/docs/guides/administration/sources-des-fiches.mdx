@@ -39,9 +39,16 @@ le fichier RH : c'est le laboratoire qui sait lesquels de ses ingénieurs font d
 - **Une correction saisie dans une fiche l'emporte toujours**, quel que soit l'ordre : elle n'y figure pas.
 - Les règles de chaque champ (précision des dates, code de grade de la typologie quelle que soit la graphie de la
   source) sont les mêmes partout. La typologie des grades est la nomenclature HCÉRES, celle que lit SoVisu+,
-  complétée de quelques codes propres à Druid (doctorant, chercheur associé, chercheur invité, chercheur
-  contractuel, bénévole, CR émérite). Les codes locaux connus y sont ramenés : TCH devient TECH, un contractuel
+  complétée du code « Doctorant ». Les codes locaux connus y sont ramenés : TCH devient TECH, un contractuel
   CT.A ou CDD devient PAR_CDD, un CDI devient PAR_CDI, un stagiaire devient Stag.
+- **Associé et invité ne sont pas des grades** mais des types d'appartenance au labo, comme dans le modèle CRISalid.
+  Un fichier ou un site qui donne « Chercheur associé » ou « Chercheur invité » comme grade renseigne le type
+  d'appartenance (associé, invité) et laisse le grade au corps de la personne, s'il est connu.
+- **Doctorants** : le grade « Doctorant » et le type d'emploi « DOCTORANT » vont ensemble. L'un donne l'autre
+  (source « D'après le corps », en tête de l'ordre du grade et du type d'emploi). Quand ils se contredisent, le
+  champ dont la source est la mieux classée l'emporte, et le grade à égalité : un type d'emploi « VACATAIRE » lu
+  dans le LDAP n'est pas remplacé parce que l'ancien chargement disait « Doctorant », et inversement. Le désaccord
+  reste alors visible sur la fiche, à trancher par une correction.
 
 ## Ce qui se passe ensuite
 

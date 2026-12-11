@@ -27,7 +27,7 @@ import { prepareInstitutionWrite } from '../institutionWrite';
 import { buildDeletionLogRow, buildMergeLogRow } from '../../mergeLog';
 import { actorOf, liftRejection, readIdentifierSources, recordIdentifierValues, rejectedValues, rememberRemovedIdentifiers } from './identifierProvenance';
 import { SOURCE_PROFILES, SourceOrderError, applySourceOrder, previewSourceOrder, readSourceOrders } from './sourcePriorities';
-import { correctFieldValue, dropFieldCorrection as dropCorrection, moveFieldValues, observeFieldValue, readFieldSources, writeMergedField } from './fieldValues';
+import { correctFieldValue, dropFieldCorrection as dropCorrection, moveFieldValues, observeFieldValue, observeGradeRule, readFieldSources, writeMergedField } from './fieldValues';
 import { FieldValueError, MERGED_FIELDS } from '../fieldMerge';
 import { resolveGrade } from '../../emeritus';
 import { OPENALEX_AUTHOR_SOURCE, linkTeamLabels, loadPersonParts, readRecordFields, resolveStructures, writeHalIdNumSecondaries, writeRecordFields } from './recordFields';
@@ -193,7 +193,10 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
   const writeMembership = async (trx: Transaction<DB>, membershipId: string, a: Affiliation | undefined, role: string | null | undefined,
     personExtra: Record<string, any>) => {
     const { values, teamIds } = await membershipValues(trx, a);
+    const before = await trx.selectFrom('membership').select(['person_id', 'type', 'role']).where('id', '=', membershipId).executeTakeFirst();
     await trx.updateTable('membership').set({ ...values, ...(role !== undefined ? { role } : {}) }).where('id', '=', membershipId).execute();
+    // The membership type settles « Sans obligation de recherche » of an associate without a corps.
+    if (before && (before.type !== values.type || (role !== undefined && before.role !== role))) await observeGradeRule(trx, before.person_id);
     await trx.deleteFrom('membership_team').where('membership_id', '=', membershipId).execute();
     if (teamIds.length) await trx.insertInto('membership_team').values(teamIds.map((t) => ({ membership_id: membershipId, team_structure_id: t }))).execute();
     // Unreadable membership values the import kept for this row are replaced.
@@ -202,6 +205,7 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
   const addMembership = async (trx: Transaction<DB>, personId: string, a: Affiliation | undefined, role: string | null) => {
     const { values, teamIds } = await membershipValues(trx, a);
     const { id } = await trx.insertInto('membership').values({ person_id: personId, ...values, role }).returning('id').executeTakeFirstOrThrow();
+    if (values.type) await observeGradeRule(trx, personId);
     if (teamIds.length) await trx.insertInto('membership_team').values(teamIds.map((t) => ({ membership_id: id, team_structure_id: t }))).execute();
     return Number(id);
   };

@@ -73,6 +73,17 @@ describe('site import — teams and membership type (plan-binomes-chercheurs D11
     expect(plan.creations[0].person.membershipType).toBe('');
   });
 
+  it('reads « Chercheur associé » given as a grade as the membership type, and no grade', () => {
+    const plan = planSiteImport(doc([
+      { lastName: 'Nouveau', firstName: 'Noé', grade: 'Chercheur associé' },
+      { lastName: 'Autre', firstName: 'Eve', grade: 'CH_INVITÉ', membershipType: 'stat_mmb' },
+    ]), PEOPLE, INSTITUTIONS, STRUCTURES);
+    expect(plan.creations[0].person).toMatchObject({ grade: '', membershipType: 'assoc_mmb' });
+    expect(plan.creations[0].grade).toBe('');
+    // A type the site gives is kept.
+    expect(plan.creations[1].person).toMatchObject({ grade: '', membershipType: 'stat_mmb' });
+  });
+
   it('creates the ticked teams first, under the lab, then writes the membership type', async () => {
     const calls: { op: string; arg: any }[] = [];
     const commands = {

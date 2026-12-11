@@ -6,6 +6,7 @@ import { sql, type Transaction } from 'kysely';
 import type { DB } from '../../db/schema.gen';
 import { resolveGrade } from '../../emeritus';
 import { noResearchDutyFromGrade } from '../../researchDuty';
+import { PHD_EMPLOYMENT_TYPE, PHD_GRADE, isPhdStudent } from '../../phdStudent';
 import type { FieldProvenance, FieldSourceDetail } from '../../../types';
 import {
   MANUAL_SOURCE, MERGED_FIELDS, correct, keepCorrection, normalizeFieldValue, observe, resolveField,
@@ -72,8 +73,13 @@ const upsert = async (trx: Transaction<DB>, personId: string, field: string, row
     .execute();
 };
 
-/** Recomputes the field from its sources and writes the `person` column when it changed. */
-export const reprojectField = async (trx: Transaction<DB>, personId: string, field: string, ranks?: SourceRanks): Promise<FieldResolution> => {
+/**
+ * Recomputes the field from its sources and writes the `person` column when it changed. For the grade and the
+ * employment type, the rules derived from them follow when the sources changed (`sourcesChanged`, true by default: the
+ * callers reproject after a write) or the shown value moved; `derive: false` skips them (used by those rules).
+ */
+export const reprojectField = async (trx: Transaction<DB>, personId: string, field: string, ranks?: SourceRanks,
+  opts: { derive?: boolean; sourcesChanged?: boolean } = {}): Promise<FieldResolution> => {
   assertMerged(field);
   const fieldRanks = ranks ?? (await readSourceRanks(trx)).get(field) ?? new Map();
   const resolution = resolveField(field, await readFieldValues(trx, personId, field), fieldRanks);
@@ -82,31 +88,75 @@ export const reprojectField = async (trx: Transaction<DB>, personId: string, fie
     .where('id', '=', personId)
     .where(column, 'is distinct from', resolution.value as any)
     .execute();
-  // The grade or the employment type moved (LDAP, import, record, merge): its default for « Sans obligation de
-  // recherche » follows.
-  if (GRADE_RULE_INPUTS.has(field) && updated.some((u) => Number(u.numUpdatedRows) > 0)) await observeGradeRule(trx, personId);
+  // The grade or the employment type moved (LDAP, import, record, merge): the rules derived from them follow. A
+  // source that changed counts even when the shown value stays (a value derived by the rule may hide it).
+  const moved = updated.some((u) => Number(u.numUpdatedRows) > 0);
+  if (opts.derive !== false && GRADE_RULE_INPUTS.has(field) && (moved || opts.sourcesChanged !== false)) {
+    await observeGradeRule(trx, personId);
+  }
   return resolution;
 };
 
-/** Source of the default from the grade of no_research_duty (lib/researchDuty.ts). */
+/**
+ * Source of the values derived from the grade: the default of no_research_duty (lib/researchDuty.ts), and the grade
+ * and employment type of a PhD student, which follow each other (lib/phdStudent.ts).
+ */
 export const GRADE_RULE_SOURCE = 'grade_rule';
 const GRADE_RULE_INPUTS = new Set(['corps_grade', 'employment_type']);
 
+/** Membership type of the person's primary membership (the only one when none is marked primary), '' when none. */
+export const primaryMembershipType = async (trx: Transaction<DB>, personId: string): Promise<string> => {
+  const rows = await trx.selectFrom('membership').select(['type', 'role']).where('person_id', '=', personId).execute();
+  const primary = rows.find((r) => String(r.role ?? '').toUpperCase() === 'PRINCIPAL') ?? (rows.length === 1 ? rows[0] : null);
+  return String(primary?.type ?? '');
+};
+
+/** Rank of the source a resolution comes from: a correction typed in the record first. */
+const rankOfResolution = (r: FieldResolution, ranks: SourceRanks): number =>
+  r.source === null ? Number.MAX_SAFE_INTEGER : r.source === MANUAL_SOURCE ? -1 : ranks.get(r.source) ?? Number.MAX_SAFE_INTEGER;
+
+/** Writes a value derived from the grade; a null value clears a previous one and records nothing when there was none. */
+const observeDerived = async (trx: Transaction<DB>, personId: string, field: string, value: string | null,
+  opts: { importBatchId?: string | null; now?: string; ranks?: SourceRanks }) => {
+  const rows = await readFieldValues(trx, personId, field);
+  const current = rows.find((r) => r.source === GRADE_RULE_SOURCE) ?? null;
+  if (value === null && (!current || current.value === null)) return;
+  const now = opts.now ?? new Date().toISOString();
+  const { row, changed } = observe(current, { field, source: GRADE_RULE_SOURCE, value, now });
+  if (!changed) return;
+  await upsert(trx, personId, field, row, opts.importBatchId);
+  await reprojectField(trx, personId, field, opts.ranks, { derive: false });
+};
+
 /**
- * Observes the default from the grade of no_research_duty, from the grade and the employment type the record shows.
- * A grade that does not settle it clears a previous default (a null observation), and records nothing when there
- * was none. Returns null when nothing was observed.
+ * Observes the values derived from the grade, from what the record shows:
+ *   1. PhD student: grade `Doctorant` and employment type `DOCTORANT` follow each other, decided from the other
+ *      sources of both fields (lib/phdStudent.ts);
+ *   2. default of no_research_duty, from the grade, the employment type and the primary membership type.
+ * A rule that no longer applies clears its previous value. Returns the no_research_duty observation, null when none.
  */
 export const observeGradeRule = async (trx: Transaction<DB>, personId: string, opts: { importBatchId?: string | null; now?: string; ranks?: SourceRanks } = {}) => {
-  const p = await trx.selectFrom('person').select(['corps_grade', 'employment_type']).where('id', '=', personId).executeTakeFirst();
-  if (!p) return null;
-  const value = noResearchDutyFromGrade(p.corps_grade, p.employment_type);
-  if (value === null) {
-    const previous = await trx.selectFrom('person_field_value').select('value')
-      .where('person_id', '=', personId).where('field', '=', 'no_research_duty').where('source', '=', GRADE_RULE_SOURCE).executeTakeFirst();
-    if (!previous || previous.value === null) return null;
-  }
-  return observeFieldValue(trx, { personId, field: 'no_research_duty', source: GRADE_RULE_SOURCE, value, ...opts });
+  const exists = await trx.selectFrom('person').select('id').where('id', '=', personId).executeTakeFirst();
+  if (!exists) return null;
+  const allRanks = await readSourceRanks(trx);
+  const others = async (field: string) => {
+    const fieldRanks = allRanks.get(field) ?? new Map();
+    const resolution = resolveField(field, (await readFieldValues(trx, personId, field)).filter((r) => r.source !== GRADE_RULE_SOURCE), fieldRanks);
+    return { value: resolution.value, rank: rankOfResolution(resolution, fieldRanks) };
+  };
+  const phd = isPhdStudent(await others('corps_grade'), await others('employment_type'));
+  await observeDerived(trx, personId, 'corps_grade', phd ? PHD_GRADE : null, { ...opts, ranks: allRanks.get('corps_grade') });
+  await observeDerived(trx, personId, 'employment_type', phd ? PHD_EMPLOYMENT_TYPE : null, { ...opts, ranks: allRanks.get('employment_type') });
+
+  const p = await trx.selectFrom('person').select(['corps_grade', 'employment_type']).where('id', '=', personId).executeTakeFirstOrThrow();
+  const value = noResearchDutyFromGrade(p.corps_grade, p.employment_type, await primaryMembershipType(trx, personId));
+  const previous = await trx.selectFrom('person_field_value').select('value')
+    .where('person_id', '=', personId).where('field', '=', 'no_research_duty').where('source', '=', GRADE_RULE_SOURCE).executeTakeFirst();
+  if (value === null && (!previous || previous.value === null)) return null;
+  // Unchanged: no write (the rule runs on every write of the grade, the employment type or the membership type).
+  if (previous && previous.value === value) return null;
+  return observeFieldValue(trx, { personId, field: 'no_research_duty', source: GRADE_RULE_SOURCE, value, ...opts,
+    ranks: opts.ranks ?? allRanks.get('no_research_duty') });
 };
 
 interface ObserveArgs {
@@ -127,7 +177,7 @@ export const observeFieldValue = async (trx: Transaction<DB>, a: ObserveArgs): P
   const current = (await readFieldValues(trx, a.personId, a.field)).find((r) => r.source === a.source) ?? null;
   const { row, changed } = observe(current, { field: a.field, source: a.source, value: a.value, by: a.by, now });
   await upsert(trx, a.personId, a.field, row, changed ? a.importBatchId : undefined);
-  return { ...(await reprojectField(trx, a.personId, a.field, a.ranks)), changed };
+  return { ...(await reprojectField(trx, a.personId, a.field, a.ranks, { sourcesChanged: changed })), changed };
 };
 
 /** A user corrects the value (record form, arbitration « other value »). */

@@ -104,6 +104,9 @@ describe('fieldMerge — the scenario that motivated it', () => {
 
 describe('fieldMerge — writes', () => {
   it('normalizes values, rejects invalid ones', () => {
+    expect(normalizeFieldValue('corps_grade', 'Chercheur associé')).toBeNull();
+    expect(normalizeFieldValue('corps_grade', 'CH_INVITÉ')).toBeNull();
+    expect(normalizeFieldValue('corps_grade', 'ChC')).toBe('Ch_CDD');
     expect(normalizeFieldValue('birth_date', '12/05/1980')).toBe('1980-05-12');
     expect(normalizeFieldValue('birth_date', '')).toBeNull();
     expect(normalizeFieldValue('corps_grade', ' mcf ')).toBe('MCF');

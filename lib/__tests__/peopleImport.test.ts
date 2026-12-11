@@ -158,6 +158,19 @@ describe('plan', () => {
     expect(plan2.unchanged).toBe(1);
     expect(plan2.creations[0]).toMatchObject({ grade: 'PR' });
   });
+
+  it('reads « Chercheur associé » as the membership type of the new membership, never as a grade', () => {
+    const plan3 = planPeopleImport({ source: '', rows: [
+      row({ lastName: 'Petit', firstName: 'Olivier', lab: 'LAB-A', grade: 'Chercheur associé' }),
+      row({ lastName: 'Petit', firstName: 'Olivier', lab: 'LAB-B', grade: 'CH_ASSOCIÉ' }),
+      row({ lastName: 'Nouveau', firstName: 'Sam', lab: 'LAB-A', grade: 'Chercheur invité' }),
+    ] }, [researcher('petit-o', 'Petit', 'Olivier', 'LAB-A', { grade: 'MCF' })], INSTITUTIONS, STRUCTURES);
+    expect(plan3.updates).toEqual([]);
+    expect(plan3.joins).toEqual([expect.objectContaining({ lab: 'LAB-B', membershipType: 'assoc_mmb' })]);
+    expect(plan3.creations[0]).toMatchObject({ grade: '', labs: [{ lab: 'LAB-A', team: '', membershipType: 'visit_mmb' }] });
+    const joined = withImport(researcher('petit-o', 'Petit', 'Olivier', 'LAB-A'), plan3.joins, []);
+    expect(joined.affiliations[1]).toMatchObject({ structureName: 'LAB-B', membershipType: 'assoc_mmb' });
+  });
 });
 
 describe('application', () => {

@@ -29,12 +29,20 @@ const EMERITUS = /^(PREM|MCFEM|DREM|CREM)$/;
 // Administrative and library staff (the only grades that settle « no research duty » on their own).
 const ADMINISTRATIVE = /^(ADJAENES|SAENES|ADAENES|ADMAENES|AAE|ATRF\w*|BIB|BIBAS|ASBIB|MABIB|SEC|ASPM)$/;
 
-/** Default from the grade (and the employment type, for PhD students): 'true', 'false', or null when it does not settle it. */
-export const noResearchDutyFromGrade = (grade: unknown, employmentType?: unknown): 'true' | 'false' | null => {
+// Membership types of an associate or a visitor (cdb vocabulary): researchers of another institution.
+const ASSOCIATE_MEMBERSHIP = new Set(['assoc_mmb', 'visit_mmb']);
+
+/**
+ * Default from the grade (and the employment type, for PhD students): 'true', 'false', or null when it does not settle
+ * it. An associate or a visitor whose corps is not known (no grade, `assoc_mmb` / `visit_mmb` membership) does
+ * research.
+ */
+export const noResearchDutyFromGrade = (grade: unknown, employmentType?: unknown, membershipType?: unknown): 'true' | 'false' | null => {
   const g = code(grade);
   if (code(employmentType) === 'DOCTORANT' || PHD_STUDENT.test(g)) return 'false';
   if (TEACHER_RESEARCHER.test(g) || RESEARCHER.test(g) || EMERITUS.test(g)) return 'false';
   if (ADMINISTRATIVE.test(g)) return 'true';
+  if (!g && ASSOCIATE_MEMBERSHIP.has(String(membershipType ?? '').trim())) return 'false';
   return null;
 };
 
