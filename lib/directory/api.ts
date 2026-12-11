@@ -24,6 +24,7 @@ import { UNIFIED_ALIGN_SOURCES, UnifiedAlignSource } from './alignments';
 import { ApiError } from './errors';
 import { isRetryableTransactionError } from '../db/retryable.ts';
 import { applySiteImport, planSiteImport, SiteImportDocumentSchema, SiteImportSelectionSchema } from './siteImport';
+import { UNKNOWN_FIELDS } from '../followUpQuality';
 import { applyPeopleImport, PeopleImportInputSchema, PeopleImportSelectionSchema, planPeopleImport } from './peopleImport';
 
 interface DirectoryApiBindings {
@@ -125,6 +126,16 @@ const ConfirmationsBody = z.object({
     clearEmploymentEnd: z.boolean().optional(),
   })),
 });
+const FollowUpProposalsBody = z.object({
+  field: z.enum(['membership_type', 'arrival_date']),
+  group: z.enum(['tenured', 'phd_student', 'partner', 'employment_start']),
+  membershipIds: z.array(RecordId).min(1).max(5000),
+});
+const FollowUpUnknownBody = z.object({
+  field: z.enum(UNKNOWN_FIELDS),
+  membershipIds: z.array(RecordId).min(1).max(5000),
+  unknown: z.boolean(),
+});
 const AbesBody = z.object({
   entries: z.array(z.object({ recordId: RecordId, hash: z.string().min(1) })),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -138,6 +149,8 @@ export const REQUEST_BODIES = {
   AxisReviewBody,
   ConfirmationsBody,
   DeletionBody,
+  FollowUpProposalsBody,
+  FollowUpUnknownBody,
   GroupsBody,
   InstitutionBody,
   LdapCandidatesBody,
@@ -349,6 +362,28 @@ export const createDirectoryApi = (): Hono<Env> => {
     const body = await bodyOf(c, ConfirmationsBody);
     if (!body) return c.json({ error: 'Invalid record' }, 400, NO_STORE);
     return c.json({ updated: await c.env.commands!.confirmMemberships(body.entries, ctxOf(c)) }, 200, NO_STORE);
+  });
+  // « Mon suivi » quality indicators of labs (`?labs=A,B`) within the user's scope ({ items }): filled values per field
+  // and lab, against their threshold, with Druid's proposals by group.
+  writes.get('/follow-up/quality', async (c) => {
+    const labs = String(c.req.query('labs') || '').split(',').map((l) => l.trim()).filter(Boolean);
+    if (!c.env.commands) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
+    if (!labs.length || labs.length > 200) return c.json({ error: 'Invalid labs' }, 400, NO_STORE);
+    return c.json({ items: await c.env.commands!.followUpQuality(labs, ctxOf(c)) }, 200, NO_STORE);
+  });
+  // Confirms Druid's proposal of one group on memberships of the user's labs (membership type, arrival date)
+  // → { updated, skipped }: a membership whose proposal changed meanwhile is skipped.
+  writes.post('/follow-up/proposals', async (c) => {
+    const body = await bodyOf(c, FollowUpProposalsBody);
+    const fieldOf = { membership_type: ['tenured', 'phd_student', 'partner'], arrival_date: ['employment_start'] };
+    if (!body || !fieldOf[body.field].includes(body.group)) return c.json({ error: 'Invalid proposal' }, 400, NO_STORE);
+    return c.json(await c.env.commands!.confirmFollowUpProposals(body as any, ctxOf(c)), 200, NO_STORE);
+  });
+  // Records (`unknown: true`) or withdraws the lab's « unknown » answer on memberships of the user's labs → { updated }.
+  writes.post('/follow-up/unknown', async (c) => {
+    const body = await bodyOf(c, FollowUpUnknownBody);
+    if (!body) return c.json({ error: 'Invalid answer' }, 400, NO_STORE);
+    return c.json(await c.env.commands!.setMembershipUnknown(body, ctxOf(c)), 200, NO_STORE);
   });
   // Updates a record (the full Researcher object; fields merged by source become manual corrections).
   writes.put('/people/:recordId', async (c) => {

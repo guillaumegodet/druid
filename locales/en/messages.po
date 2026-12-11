@@ -17892,34 +17892,50 @@ msgid "Invalid structure"
 msgstr "Invalid structure"
 
 #: lib/apiErrors.ts:306
+msgid "Invalid labs"
+msgstr "Invalid labs"
+
+#: lib/apiErrors.ts:307
+msgid "Invalid proposal"
+msgstr "Invalid proposal"
+
+#: lib/apiErrors.ts:308
+msgid "Invalid answer"
+msgstr "Invalid answer"
+
+#: lib/apiErrors.ts:309
+msgid "Invalid field"
+msgstr "Invalid field"
+
+#: lib/apiErrors.ts:311
 msgid "Invalid date"
 msgstr "Invalid date"
 
-#: lib/apiErrors.ts:308
+#: lib/apiErrors.ts:313
 msgid "No network data"
 msgstr "No network data"
 
-#: lib/apiErrors.ts:309
+#: lib/apiErrors.ts:314
 msgid "Unreadable network data"
 msgstr "Unreadable network data"
 
-#: lib/apiErrors.ts:310
+#: lib/apiErrors.ts:315
 msgid "Structure not in the university network"
 msgstr "Structure not in the university network"
 
-#: lib/apiErrors.ts:311
+#: lib/apiErrors.ts:316
 msgid "Invalid node ids"
 msgstr "Invalid node ids"
 
-#: lib/apiErrors.ts:313
+#: lib/apiErrors.ts:318
 msgid "Failed to fetch"
 msgstr "Failed to fetch"
 
-#: lib/apiErrors.ts:314
+#: lib/apiErrors.ts:319
 msgid "NetworkError when attempting to fetch resource."
 msgstr "NetworkError when attempting to fetch resource."
 
-#: lib/apiErrors.ts:315
+#: lib/apiErrors.ts:320
 msgid "Load failed"
 msgstr "Load failed"
 

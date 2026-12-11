@@ -95,7 +95,7 @@ const bump = (m: Counter, key: string, n = 1) => m.set(key, (m.get(key) ?? 0) + 
 const labKey = (lab: unknown): string => normalizeAcronym(String(lab ?? '').trim());
 
 /** Is a membership of a record current in its lab (presence of the record, row not historical, end not passed)? */
-const isCurrentMembership = (r: Researcher, a: NonNullable<Researcher['affiliations']>[number], today: string): boolean =>
+export const isCurrentMembership = (r: Researcher, a: NonNullable<Researcher['affiliations']>[number], today: string): boolean =>
   r.presence !== Presence.PARTI && a.role !== 'HISTORIQUE' && labKey(a.structureName) !== PARKING_LAB
   && !(a.endDate && fuzzyDateUpperBound(a.endDate) && fuzzyDateUpperBound(a.endDate) < today);
 

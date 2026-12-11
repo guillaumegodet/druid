@@ -17892,34 +17892,50 @@ msgid "Invalid structure"
 msgstr "Structure invalide"
 
 #: lib/apiErrors.ts:306
+msgid "Invalid labs"
+msgstr "Laboratoires invalides"
+
+#: lib/apiErrors.ts:307
+msgid "Invalid proposal"
+msgstr "Proposition invalide"
+
+#: lib/apiErrors.ts:308
+msgid "Invalid answer"
+msgstr "Réponse invalide"
+
+#: lib/apiErrors.ts:309
+msgid "Invalid field"
+msgstr "Champ invalide"
+
+#: lib/apiErrors.ts:311
 msgid "Invalid date"
 msgstr "Date invalide"
 
-#: lib/apiErrors.ts:308
+#: lib/apiErrors.ts:313
 msgid "No network data"
 msgstr "Pas de données de réseau"
 
-#: lib/apiErrors.ts:309
+#: lib/apiErrors.ts:314
 msgid "Unreadable network data"
 msgstr "Données de réseau illisibles"
 
-#: lib/apiErrors.ts:310
+#: lib/apiErrors.ts:315
 msgid "Structure not in the university network"
 msgstr "Structure absente du réseau de l'université"
 
-#: lib/apiErrors.ts:311
+#: lib/apiErrors.ts:316
 msgid "Invalid node ids"
 msgstr "Identifiants de nœuds invalides"
 
-#: lib/apiErrors.ts:313
+#: lib/apiErrors.ts:318
 msgid "Failed to fetch"
 msgstr "Serveur injoignable (réseau)"
 
-#: lib/apiErrors.ts:314
+#: lib/apiErrors.ts:319
 msgid "NetworkError when attempting to fetch resource."
 msgstr "Erreur réseau lors de l'appel au serveur."
 
-#: lib/apiErrors.ts:315
+#: lib/apiErrors.ts:320
 msgid "Load failed"
 msgstr "Chargement impossible (réseau)"
 

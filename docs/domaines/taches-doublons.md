@@ -23,6 +23,7 @@ rubrique est réservée aux administrateurs.
 | `scripts/lib/tasks_schema.cjs`, `lib/tasks.ts` | types de tâche, statuts, transitions (les deux fichiers portent les mêmes identifiants) |
 | `scripts/lib/follow_up.mjs`, `lib/followUpFamilies.ts`, `lib/followUp.ts` | « Mon suivi » : famille et public de chaque type de tâche (gestion du laboratoire, identifiants, équipe centrale), familles d'alignement, cartes, textes « pourquoi » et « que faire » (seul `followUp.ts` porte des textes Lingui : le serveur lit les deux autres) |
 | `lib/followUpSummary.ts`, `server.cjs` (`/api/follow-up/summary`) | synthèse de « Mon suivi » : actions par laboratoire et par famille, confirmation des appartenances, cas réglés sur 30 jours |
+| `lib/followUpQuality.ts`, `lib/directory/pg/followUpQuality.ts` (`/api/v1/follow-up/*`) | indicateurs de qualité de « Mon suivi » : valeurs renseignées par laboratoire et seuils, propositions par groupe, confirmation en lot, réponses « inconnu » |
 | `scripts/lib/work_services.cjs` | ce que font les routes « À traiter » de `server.cjs` |
 | `lib/work/pg/workPorts.ts` | tâches, arbitrages et journaux sur PostgreSQL |
 | `lib/directory/duplicates.ts` | groupes de lignes qui partagent un uid |
@@ -35,7 +36,8 @@ rubrique est réservée aux administrateurs.
 ## Données lues et écrites
 
 `task`, `task_event` (fil de chaque tâche, en ajout seul), `merge_log`, `import_batch`, `import_row`,
-`person_field_value` et, pour les décisions, `person`, `membership`, `person_identifier`, `alignment_candidate`.
+`person_field_value`, `membership_unknown` (réponses « inconnu » de « Mon suivi ») et, pour les décisions, `person`,
+`membership`, `person_identifier`, `alignment_candidate`.
 Les règles de détection lisent aussi les caches des alignements et le cache LDAP.
 
 ## Règles
@@ -155,6 +157,29 @@ Les règles de détection lisent aussi les caches des alignements et le cache LD
     heures. Un seul calcul tourne à la fois ; si l'alignement ou le LDAP échouent, la synthèse répond sans eux
     (`alignmentAt` ou `arrivalsAt` à `null`).
 
+### Les indicateurs de qualité de « Mon suivi »
+
+24. Sur les **appartenances en cours** d'un laboratoire (fiche non partie, ligne non historique, fin non passée) :
+    type d'appartenance, date d'arrivée et équipe, comptés par appartenance ; employeur, compté par personne ; ORCID,
+    IdHAL et IdRef, comptés parmi les personnes **avec obligation de recherche**. L'équipe n'est demandée que dans un
+    laboratoire où au moins une appartenance en porte une.
+25. **Seuils** (`QUALITY_THRESHOLDS`) : 95 % pour le type, la date d'arrivée, l'équipe et l'employeur ; les
+    identifiants sont une couverture, sans seuil. La date d'arrivée doit porter au moins le mois depuis 2020 ; avant,
+    l'année suffit.
+26. **« Inconnu »** (`membership_unknown`) : le laboratoire dit qu'il ne connaît pas le type, la date d'arrivée ou
+    l'équipe d'une appartenance. La valeur reste vide, l'indicateur ne la demande plus (le seuil se calcule sur les
+    appartenances restantes) ; l'auteur et la date sont gardés, et la réponse passe au journal d'audit. Elle
+    disparaît avec l'appartenance, ou quand une proposition est confirmée.
+27. **Propositions par groupe** : le type d'appartenance d'après le type d'emploi (titulaire et CNRS-Inserm, puis
+    doctorant : statutaire ; personnel d'une structure partenaire, vacataire, enseignant hébergé : associé ; jamais
+    pour un émérite, ni pour les autres types d'emploi) ; la date d'arrivée d'après le début d'emploi, s'il est assez
+    précis, passé, et de la même année que la date déjà connue. Aucune date n'est proposée d'après le compte LDAP :
+    le cache LDAP ne garde pas sa date de création.
+28. **Confirmation en lot** : le correspondant confirme un groupe sur les appartenances qu'il a choisies. Druid
+    recalcule chaque proposition au moment d'écrire et saute celles qui ont changé (valeur écrite entre-temps, autre
+    groupe) ; l'écriture est celle de l'utilisateur, au journal d'audit. Lecture et écriture demandent le droit du
+    laboratoire (ou le droit établissement) : le portefeuille seul n'ouvre pas ces écritures.
+
 ## Tâches planifiées liées
 
 `sync_tasks.cjs --apply` chaque nuit, après les alignements dont il lit les caches. Relancé, il ne crée aucun doublon
@@ -164,7 +189,8 @@ Les règles de détection lisent aussi les caches des alignements et le cache LD
 
 `syncTasksRules.test.ts`, `tasks.test.ts`, `taskEmailTemplates.test.ts`, `mergeProposal.test.ts`,
 `pgWork.integration.test.ts` (tâches et arbitrages sur PostgreSQL), `followUp.test.ts`, `followUpSummary.test.ts`,
-`followUpSummary.integration.test.ts` (synthèse de « Mon suivi »), `pgCommands.integration.test.ts` (qualification,
+`followUpSummary.integration.test.ts` (synthèse de « Mon suivi »), `followUpQuality.test.ts`,
+`followUpQuality.integration.test.ts` (indicateurs, propositions, « inconnu »), `pgCommands.integration.test.ts` (qualification,
 fusion, restauration, suppression), `pgImportUndo.integration.test.ts`.
 
 ## Pièges connus

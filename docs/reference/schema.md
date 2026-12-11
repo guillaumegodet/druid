@@ -41,6 +41,7 @@ le sens de leur nom (`id`, `created_at`, `updated_at`…).
 | [`lab_follower`](#lab_follower) | Follow-up portfolio: labs a person follows as a correspondent, per role (management, identifiers). |
 | [`membership`](#membership) | Membership of a person in a lab (affiliation), with its dates. A person has one or more. |
 | [`membership_team`](#membership_team) | Teams (structures of level 1, children of the lab) of a membership. |
+| [`membership_unknown`](#membership_unknown) | Membership values the lab says it does not know (« Mon suivi » quality indicators): not asked again. |
 | [`merge_log`](#merge_log) | Merges of two records, and deletions of records (kept_person_id NULL): what was dropped and what the kept record looked like before, so that the operation can be undone (Restore). |
 | [`newsletter_item`](#newsletter_item) | News items of the newsletter of a structure: generated from its OpenAlex articles, then edited and validated in the Newsletter panel. |
 | [`person`](#person) | One person of the directory (researcher, doctoral student, staff). The columns of the fields merged by source (birth_date, civility, corps_grade, employment_type, employer_id, employment_start, employment_end) are a projection of person_field_value, recomputed by the application after every write. |
@@ -527,6 +528,17 @@ Teams (structures of level 1, children of the lab) of a membership.
 |---|---|---|---|---|
 | `membership_id` | `bigint` | PK → `membership.id` |  |  |
 | `team_structure_id` | `bigint` | PK → `structure.id` |  |  |
+
+## membership_unknown
+
+Membership values the lab says it does not know (« Mon suivi » quality indicators): not asked again.
+
+| Colonne | Type | Clés | Défaut | Description |
+|---|---|---|---|---|
+| `membership_id` | `bigint` | PK → `membership.id` |  |  |
+| `field` | `text` | PK |  | membership_type, arrival_date or team. |
+| `set_by` | `text` |  |  | Account that answered « unknown ». |
+| `set_at` | `timestamp with time zone` |  | `now()` |  |
 
 ## merge_log
 

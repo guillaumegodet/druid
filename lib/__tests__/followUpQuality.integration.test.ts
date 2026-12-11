@@ -1,0 +1,102 @@
+// « Mon suivi » quality commands (lib/directory/pg/followUpQuality.ts): indicators within the scope, batch confirmation of
+// the proposals, « unknown » answers. Needs DATABASE_URL (druid_owner); run by the « database » CI job and
+// `npm run test:db`. Rolled back: nothing is left in the database.
+import { afterAll, describe, expect, it, vi } from 'vitest';
+import { sql } from 'kysely';
+import { createDb } from '../db/client';
+import type { CommandContext, DirectoryScope } from '../directory/ports';
+import { createPgDirectoryCommands } from '../directory/pg/commands';
+import { createPgDirectoryRepository } from '../directory/pg/repository';
+import { transformDirectory } from '../seed/directory';
+import { loadDirectory } from '../seed/load';
+import { gristDirectoryFixture } from './fixtures/gristDirectory';
+
+const url = process.env.DATABASE_URL;
+const db = url ? createDb({ connectionString: url, max: 1 }) : null;
+afterAll(async () => { await db?.destroy(); });
+vi.setConfig({ testTimeout: 60000 });
+class Rollback extends Error {}
+
+const ALL: DirectoryScope = { all: true, labAnchors: [] };
+const ctxOf = (scope: DirectoryScope = ALL, audits: unknown[] = []): CommandContext =>
+  ({ scope, actor: 'alice', audit: (e) => audits.push(e) });
+const lab = (anchor: string) => ctxOf({ all: false, labAnchors: [anchor] });
+const attempt = (p: Promise<unknown>) => p.then((r) => r ?? 'ok', (e) => `${e.status} ${e.message}`);
+
+describe.skipIf(!url)('« Mon suivi » quality commands', () => {
+  it('proposes, confirms in one go, and records the « unknown » answers, within the lab right', async () => {
+    const directory = transformDirectory(gristDirectoryFixture());
+    const got: Record<string, unknown> = {};
+    await expect(db!.transaction().execute(async (trx) => {
+      await sql`SELECT pg_advisory_xact_lock(726104)`.execute(trx);
+      await loadDirectory(trx, directory.rows, directory.report);
+      const repo = createPgDirectoryRepository({ db: trx });
+      const commands = createPgDirectoryCommands({ db: trx, repository: repo, today: () => '2026-12-11' });
+      const create = async (uid: string, contractType: string, employmentStart: string, membershipStart: string) => (await commands.createPerson({
+        uid, lastName: uid, firstName: 'Test', affiliations: [{ structureName: 'LAB2', isPrimary: true, startDate: membershipStart }],
+        employment: { contractType, startDate: employmentStart }, identifiers: {}, socials: {}, profiles: {},
+        validation: { validated: false, validationScope: [] },
+      } as any, ctxOf())).recordId;
+      const tenured = await create('q-tenured', 'TITULAIRE', '2023-02-01', '2023');
+      const phd = await create('q-phd', 'DOCTORANT', '2025-10-01', '');
+      const mine = new Set([tenured, phd]);
+      got.ids = { tenured, phd };
+      const quality = async () => {
+        const [q] = await commands.followUpQuality(['LAB2'], ctxOf());
+        const pick = (field: 'membership_type' | 'arrival_date') => (q.indicators[field]!.proposals ?? [])
+          .map((p) => ({ group: p.group, ids: p.items.map((i) => i.membershipId).filter((id) => mine.has(id)).sort() }))
+          .filter((p) => p.ids.length);
+        return { type: pick('membership_type'), arrival: pick('arrival_date'), unknownArrival: q.indicators.arrival_date!.unknown };
+      };
+      got.before = await quality();
+
+      // Lab right: its own lab only, for reading and writing.
+      got.otherLab = [
+        await attempt(commands.followUpQuality(['LAB2'], lab('lab1'))),
+        await attempt(commands.confirmFollowUpProposals({ field: 'membership_type', group: 'tenured', membershipIds: [tenured] }, lab('lab1'))),
+        await attempt(commands.setMembershipUnknown({ field: 'team', membershipIds: [tenured], unknown: true }, lab('lab1'))),
+      ];
+
+      // The PhD student is not in the « tenured » group: skipped, not written.
+      const audits: any[] = [];
+      got.confirmType = await commands.confirmFollowUpProposals({ field: 'membership_type', group: 'tenured', membershipIds: [tenured, phd] }, ctxOf(ALL, audits));
+      got.confirmArrival = await commands.confirmFollowUpProposals({ field: 'arrival_date', group: 'employment_start', membershipIds: [tenured, phd] }, lab('lab2'));
+      got.again = await commands.confirmFollowUpProposals({ field: 'membership_type', group: 'tenured', membershipIds: [tenured] }, ctxOf());
+      got.rows = await trx.selectFrom('membership').select(['id', 'type', 'start_date']).where('id', 'in', [String(tenured), String(phd)]).orderBy('id').execute()
+        .then((rows) => rows.map((r) => `${r.type ?? ''}|${r.start_date ?? ''}`));
+      got.audit = audits.map((a) => ({ rows: a.rows, fields: a.fields }));
+
+      got.unknown = [
+        await commands.setMembershipUnknown({ field: 'team', membershipIds: [phd], unknown: true }, lab('lab2')),
+        await commands.setMembershipUnknown({ field: 'team', membershipIds: [phd], unknown: true }, lab('lab2')),
+      ];
+      got.unknownRow = await trx.selectFrom('membership_unknown').select(['field', 'set_by']).where('membership_id', '=', String(phd)).execute();
+      got.unknownAudited = Number((await trx.selectFrom('audit_log').select((eb) => eb.fn.countAll().as('n'))
+        .where('table_name', '=', 'membership_unknown').where('actor', '=', 'alice').executeTakeFirstOrThrow()).n);
+      got.withdrawn = await commands.setMembershipUnknown({ field: 'team', membershipIds: [phd], unknown: false }, ctxOf());
+      got.after = await quality();
+      throw new Rollback();
+    })).rejects.toBeInstanceOf(Rollback);
+
+    const { tenured, phd } = got.ids as { tenured: number; phd: number };
+    expect(got).toEqual({
+      ids: got.ids,
+      before: {
+        type: [{ group: 'tenured', ids: [tenured] }, { group: 'phd_student', ids: [phd] }],
+        arrival: [{ group: 'employment_start', ids: [tenured, phd].sort() }],
+        unknownArrival: 0,
+      },
+      otherLab: ['403 Forbidden', '403 Rows outside scope or unknown: Annuaire', '403 Rows outside scope or unknown: Annuaire'],
+      confirmType: { updated: 1, skipped: 1 },
+      confirmArrival: { updated: 2, skipped: 0 },
+      again: { updated: 0, skipped: 1 },
+      rows: ['stat_mmb|2023-02-01', '|2025-10-01'],
+      audit: [{ rows: [tenured], fields: ['membership_type'] }],
+      unknown: [{ updated: 1 }, { updated: 0 }],
+      unknownRow: [{ field: 'team', set_by: 'alice' }],
+      unknownAudited: 1,
+      withdrawn: { updated: 1 },
+      after: { type: [{ group: 'phd_student', ids: [phd] }], arrival: [], unknownArrival: 0 },
+    });
+  });
+});
