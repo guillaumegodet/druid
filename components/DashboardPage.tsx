@@ -52,7 +52,7 @@ import { HelpButton } from './HelpButton';
 import { visibleTabKeys } from './dashboard/tabAvailability';
 import { DASHBOARD_TAB_HELP } from '../lib/helpLinks';
 import { fmtNumber } from '../lib/format';
-
+import { subTabClass } from './dashboard/subTabClass';
 
 interface DashboardPageProps {
   /** druid-biblio slug to preselect (e.g. from a Structure record); null = default. */
@@ -382,12 +382,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         ? 'bg-ink text-white dark:bg-accent dark:text-ink shadow-nav-active'
         : 'bg-white/60 dark:bg-white/10 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15'
     }`;
-  const viewBtn = (active: boolean) =>
-    `pill px-3 py-1 text-xs transition-colors cursor-pointer ${
-      active
-        ? 'bg-accent text-ink shadow-nav-active'
-        : 'bg-white/50 dark:bg-white/5 text-muted dark:text-[#c3beb0] hover:bg-white dark:hover:bg-white/10'
-    }`;
 
   const isAdmin = getRoles().includes('admin');
   const live = LIVE_TABS.has(tab);
@@ -527,7 +521,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 type="button"
                 role="tab"
                 aria-selected={tab === x.key}
-                className={viewBtn(tab === x.key)}
+                className={subTabClass(tab === x.key)}
                 title={t(x.hint)}
                 onClick={() => goTo(x.key)}
               >

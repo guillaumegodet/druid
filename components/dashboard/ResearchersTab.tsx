@@ -19,17 +19,11 @@ import {
   useVizTheme,
 } from './EChartCard';
 import { Trans, useLingui } from '@lingui/react/macro';
+import { subTabClass } from './subTabClass';
 
 /** Coloring dimension of the ranking (like the Streamlit « Par chercheur »:
  *  bars colored and grouped by category). */
 type ColorDim = 'none' | 'type' | 'employer' | 'team';
-
-const subBtn = (active: boolean) =>
-  `pill px-3 py-1 text-xs transition-colors cursor-pointer ${
-    active
-      ? 'bg-accent text-ink shadow-nav-active'
-      : 'bg-white/50 dark:bg-white/5 text-muted dark:text-[#c3beb0] hover:bg-white dark:hover:bg-white/10'
-  }`;
 
 /** Horizontal ranking colored by category: one ECharts series per category
  *  (stacked → a single bar per researcher), interactive legend, bars grouped
@@ -269,7 +263,7 @@ export const ResearchersTab: React.FC<{
           </span>
           <div className="flex items-center gap-1.5">
             {dims.map(({ key, label }) => (
-              <button key={key} type="button" className={subBtn(effectiveDim === key)} onClick={() => setDim(key)}>
+              <button key={key} type="button" className={subTabClass(effectiveDim === key)} onClick={() => setDim(key)}>
                 {label}
               </button>
             ))}

@@ -5,6 +5,7 @@
 
 import { DashboardPublication } from './types';
 import { YearRange } from './overviewAggregates';
+import { inRangePubs } from './yearRange';
 
 const WORD_RE = /[a-zàâäçéèêëîïíôöóùûüúÿœ]{4,}/g;
 
@@ -39,9 +40,7 @@ export function keywordFrequencies(
   // them upstream (dataset.publications order, not a sample) silently under-represented
   // large dashboards (institution level, tens of thousands of publications) —
   // review lot 8.
-  const inRange = pubs.filter(
-    (p) => typeof p.year === 'number' && p.year >= range.start && p.year <= range.end,
-  );
+  const inRange = inRangePubs(pubs, range);
 
   const counts = new Map<string, number>();
   for (const p of inRange) {

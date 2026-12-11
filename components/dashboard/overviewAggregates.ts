@@ -3,6 +3,7 @@
 
 import { DashboardPublication } from './types';
 import { ratioPct } from '../../lib/format';
+import { inRangePubs } from './yearRange';
 
 export interface YearRange {
   start: number;
@@ -101,9 +102,7 @@ export function aggregateOverview(
   pubs: DashboardPublication[],
   range: YearRange,
 ): OverviewAggregates {
-  const inRange = pubs.filter(
-    (p) => typeof p.year === 'number' && p.year >= range.start && p.year <= range.end,
-  );
+  const inRange = inRangePubs(pubs, range);
 
   const total = inRange.length;
   const intl = inRange.filter((p) => p.isInternational === true).length;

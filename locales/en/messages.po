@@ -242,7 +242,7 @@ msgstr "opens in a new tab"
 
 #: components/AccountMenu.tsx:117
 #: components/AccountMenu.tsx:120
-#: components/dashboard/PublicationsListTab.tsx:292
+#: components/dashboard/PublicationsListTab.tsx:293
 msgid "Language"
 msgstr "Language"
 
@@ -455,22 +455,22 @@ msgid "members"
 msgstr "members"
 
 #. placeholder {0}: data.lab
-#: components/DashboardPage.tsx:402
+#: components/DashboardPage.tsx:396
 msgid "Dashboard — {0}"
 msgstr "Dashboard — {0}"
 
-#: components/DashboardPage.tsx:402
+#: components/DashboardPage.tsx:396
 #: components/Sidebar.tsx:161
 #: components/StructureDetail.tsx:118
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: components/DashboardPage.tsx:416
+#: components/DashboardPage.tsx:410
 #: components/reports/ReportControls.tsx:44
 msgid "Structure or group"
 msgstr "Structure or group"
 
-#: components/DashboardPage.tsx:418
+#: components/DashboardPage.tsx:412
 #: components/Sidebar.tsx:159
 #: components/reports/ReportControls.tsx:47
 #: components/researchers/UnifiedAlignPage.tsx:606
@@ -478,30 +478,30 @@ msgstr "Structure or group"
 msgid "Structures"
 msgstr "Structures"
 
-#: components/DashboardPage.tsx:426
+#: components/DashboardPage.tsx:420
 #: components/Sidebar.tsx:160
 #: components/reports/ReportControls.tsx:51
 msgid "Groups"
 msgstr "Groups"
 
-#: components/DashboardPage.tsx:437
+#: components/DashboardPage.tsx:431
 msgid "Open the ETL console on this structure"
 msgstr "Open the ETL console on this structure"
 
-#: components/DashboardPage.tsx:438
+#: components/DashboardPage.tsx:432
 msgid "Configure"
 msgstr "Configure"
 
 #. placeholder {0}: excluded.toLocaleString(numberLocale())
-#: components/DashboardPage.tsx:448
+#: components/DashboardPage.tsx:442
 msgid "Affiliation: all publications signed by the structure. Staff: only those with at least one member recognised in the staff list ({0} publications excluded for lack of a match)."
 msgstr "Affiliation: all publications signed by the structure. Staff: only those with at least one member recognised in the staff list ({0} publications excluded for lack of a match)."
 
-#: components/DashboardPage.tsx:449
+#: components/DashboardPage.tsx:443
 msgid "Affiliation: all publications signed by the structure. Staff: only those with at least one member recognised in the staff list."
 msgstr "Affiliation: all publications signed by the structure. Staff: only those with at least one member recognised in the staff list."
 
-#: components/DashboardPage.tsx:454
+#: components/DashboardPage.tsx:448
 #: components/dashboard/report/composeReportPdf.ts:28
 #: components/reports/AddToReportDialog.tsx:77
 #: components/reports/AddToReportDialog.tsx:82
@@ -509,7 +509,7 @@ msgstr "Affiliation: all publications signed by the structure. Staff: only those
 msgid "Affiliation"
 msgstr "Affiliation"
 
-#: components/DashboardPage.tsx:455
+#: components/DashboardPage.tsx:449
 #: components/dashboard/StaffSection.tsx:283
 #: components/dashboard/StaffSection.tsx:298
 #: components/dashboard/StaffTab.tsx:227
@@ -520,48 +520,48 @@ msgstr "Affiliation"
 msgid "Headcount"
 msgstr "Headcount"
 
-#: components/DashboardPage.tsx:480
+#: components/DashboardPage.tsx:474
 msgid "Copy the link to this view (structure, tab, period, scope)"
 msgstr "Copy the link to this view (structure, tab, period, scope)"
 
-#: components/DashboardPage.tsx:484
+#: components/DashboardPage.tsx:478
 #: components/dashboard/NewsTab.tsx:823
 #: components/reports/ShareDialog.tsx:185
 msgid "Copied!"
 msgstr "Copied!"
 
-#: components/DashboardPage.tsx:484
+#: components/DashboardPage.tsx:478
 #: components/dashboard/EChartCard.tsx:340
 #: components/reports/ShareDialog.tsx:185
 msgid "Copy link"
 msgstr "Copy link"
 
-#: components/DashboardPage.tsx:491
+#: components/DashboardPage.tsx:485
 msgid "Create a report from this dashboard (editable, then exported as PDF)"
 msgstr "Create a report from this dashboard (editable, then exported as PDF)"
 
-#: components/DashboardPage.tsx:495
+#: components/DashboardPage.tsx:489
 msgid "PDF report"
 msgstr "PDF report"
 
-#: components/DashboardPage.tsx:502
+#: components/DashboardPage.tsx:496
 msgid "Analyses"
 msgstr "Analyses"
 
-#: components/DashboardPage.tsx:546
+#: components/DashboardPage.tsx:540
 msgid "Loading data…"
 msgstr "Loading data…"
 
-#: components/DashboardPage.tsx:555
+#: components/DashboardPage.tsx:549
 msgid "This structure's data has not been exported yet (<0>dashboard.json</0> missing) — rerun the ETL from the administration page."
 msgstr "This structure's data has not been exported yet (<0>dashboard.json</0> missing) — rerun the ETL from the administration page."
 
-#: components/DashboardPage.tsx:559
+#: components/DashboardPage.tsx:553
 #: components/dashboard/EmbedPage.tsx:97
 msgid "Error loading data: {error}"
 msgstr "Error loading data: {error}"
 
-#: components/DashboardPage.tsx:603
+#: components/DashboardPage.tsx:597
 msgid "Loading the directory…"
 msgstr "Loading the directory…"
 
@@ -592,7 +592,7 @@ msgstr "The group will be kept as soon as it has at least one member."
 #: components/admin/InstitutionsAdmin.tsx:223
 #: components/admin/ManualCallsAdmin.tsx:328
 #: components/admin/SourcePrioritiesAdmin.tsx:136
-#: components/dashboard/AxisReviewTable.tsx:263
+#: components/dashboard/AxisReviewTable.tsx:264
 #: components/reports/AddToReportDialog.tsx:192
 #: components/reports/HistoryDialog.tsx:133
 #: components/reports/NewReportDialog.tsx:321
@@ -807,7 +807,7 @@ msgstr "Create the record"
 #: components/StructureDetail.tsx:139
 #: components/admin/EstablishmentAdmin.tsx:274
 #: components/admin/InstitutionsAdmin.tsx:219
-#: components/dashboard/AxisReviewTable.tsx:262
+#: components/dashboard/AxisReviewTable.tsx:263
 #: components/dashboard/NewsletterPanel.tsx:351
 #: components/reports/ShareDialog.tsx:194
 #: components/researchers/FieldConflictsPage.tsx:197
@@ -1112,29 +1112,29 @@ msgid "Page <0>{currentPage}</0> / <1>{totalPages}</1>"
 msgstr "Page <0>{currentPage}</0> / <1>{totalPages}</1>"
 
 #: components/StructureList.tsx:513
-#: components/dashboard/ApcTab.tsx:496
-#: components/dashboard/ApcTab.tsx:818
-#: components/dashboard/AxisReviewTable.tsx:307
-#: components/dashboard/CharteTab.tsx:432
+#: components/dashboard/ApcTab.tsx:495
+#: components/dashboard/ApcTab.tsx:808
+#: components/dashboard/AxisReviewTable.tsx:308
+#: components/dashboard/CharteTab.tsx:425
 #: components/dashboard/FundersTab.tsx:386
-#: components/dashboard/ImpactTab.tsx:238
+#: components/dashboard/ImpactTab.tsx:232
 #: components/dashboard/JournalsTab.tsx:273
 #: components/dashboard/NewsTab.tsx:768
-#: components/dashboard/PublicationsListTab.tsx:484
+#: components/dashboard/PublicationsListTab.tsx:485
 #: components/researchers/ResearcherPairsSection.tsx:422
 msgid "Previous"
 msgstr "Previous"
 
 #: components/StructureList.tsx:520
-#: components/dashboard/ApcTab.tsx:498
-#: components/dashboard/ApcTab.tsx:824
-#: components/dashboard/AxisReviewTable.tsx:309
-#: components/dashboard/CharteTab.tsx:438
+#: components/dashboard/ApcTab.tsx:497
+#: components/dashboard/ApcTab.tsx:814
+#: components/dashboard/AxisReviewTable.tsx:310
+#: components/dashboard/CharteTab.tsx:431
 #: components/dashboard/FundersTab.tsx:397
-#: components/dashboard/ImpactTab.tsx:244
+#: components/dashboard/ImpactTab.tsx:238
 #: components/dashboard/JournalsTab.tsx:279
 #: components/dashboard/NewsTab.tsx:779
-#: components/dashboard/PublicationsListTab.tsx:495
+#: components/dashboard/PublicationsListTab.tsx:496
 #: components/researchers/ResearcherPairsSection.tsx:425
 msgid "Next"
 msgstr "Next"
@@ -1697,9 +1697,9 @@ msgstr "Role"
 
 #: components/admin/EstablishmentAdmin.tsx:173
 #: components/dashboard/CallCandidates.tsx:172
-#: components/dashboard/CollaborationsTab.tsx:398
-#: components/dashboard/CollaborationsTab.tsx:411
-#: components/dashboard/report/reportTables.ts:59
+#: components/dashboard/CollaborationsTab.tsx:392
+#: components/dashboard/CollaborationsTab.tsx:405
+#: components/dashboard/report/reportTables.ts:60
 msgid "Labs"
 msgstr "Labs"
 
@@ -2339,13 +2339,13 @@ msgid "Row"
 msgstr "Row"
 
 #: components/admin/ManualCallsAdmin.tsx:444
-#: components/dashboard/AxisReviewTable.tsx:201
-#: components/dashboard/CharteTab.tsx:386
-#: components/dashboard/ImpactTab.tsx:200
+#: components/dashboard/AxisReviewTable.tsx:202
+#: components/dashboard/CharteTab.tsx:379
+#: components/dashboard/ImpactTab.tsx:194
 #: components/dashboard/MediaSourcesAdmin.tsx:384
 #: components/dashboard/NewsTab.tsx:677
-#: components/dashboard/PublicationsListTab.tsx:438
-#: components/dashboard/report/reportTables.ts:57
+#: components/dashboard/PublicationsListTab.tsx:439
+#: components/dashboard/report/reportTables.ts:58
 #: lib/fieldConflicts.ts:88
 #: lib/importConflicts.ts:62
 msgid "Title"
@@ -2517,163 +2517,163 @@ msgstr "Saved: {m} records recomputed."
 #. placeholder {0}: d.year
 #. placeholder {1}: d.total.toLocaleString(numberLocale())
 #. placeholder {2}: d.n
-#: components/dashboard/ApcTab.tsx:144
+#: components/dashboard/ApcTab.tsx:143
 msgid "{0}: ≈ €{1} — {2} publication(s)"
 msgstr "{0}: ≈ €{1} — {2} publication(s)"
 
-#: components/dashboard/ApcTab.tsx:174
+#: components/dashboard/ApcTab.tsx:173
 #: components/dashboard/embedRegistry.tsx:806
 msgid "Total APC cost per year"
 msgstr "Total APC cost per year"
 
-#: components/dashboard/ApcTab.tsx:175
+#: components/dashboard/ApcTab.tsx:174
 msgid "≈ € (paid if known, otherwise list price; USD converted) · label = number of publications"
 msgstr "≈ € (paid if known, otherwise list price; USD converted) · label = number of publications"
 
 #. placeholder {0}: d.mean.toLocaleString(numberLocale())
-#: components/dashboard/ApcTab.tsx:197
+#: components/dashboard/ApcTab.tsx:196
 msgid "Mean APC: €{0}"
 msgstr "Mean APC: €{0}"
 
 #. placeholder {0}: d.n
 #. placeholder {1}: d.total.toLocaleString(numberLocale())
-#: components/dashboard/ApcTab.tsx:197
+#: components/dashboard/ApcTab.tsx:196
 msgid "{0} publication(s) — total ≈ €{1}"
 msgstr "{0} publication(s) — total ≈ €{1}"
 
-#: components/dashboard/ApcTab.tsx:224
+#: components/dashboard/ApcTab.tsx:223
 #: components/dashboard/embedRegistry.tsx:820
 msgid "Mean APC cost per journal"
 msgstr "Mean APC cost per journal"
 
-#: components/dashboard/ApcTab.tsx:225
+#: components/dashboard/ApcTab.tsx:224
 msgid "Top 20 journals by number of invoiced publications"
 msgstr "Top 20 journals by number of invoiced publications"
 
-#: components/dashboard/ApcTab.tsx:275
-#: components/dashboard/ApcTab.tsx:284
+#: components/dashboard/ApcTab.tsx:274
+#: components/dashboard/ApcTab.tsx:283
 msgid "Unallocated"
 msgstr "Unallocated"
 
 #. placeholder {0}: d.total.toLocaleString(numberLocale())
-#: components/dashboard/ApcTab.tsx:276
+#: components/dashboard/ApcTab.tsx:275
 msgid "List value ≈ €{0}"
 msgstr "List value ≈ €{0}"
 
 #. placeholder {0}: d.n
-#: components/dashboard/ApcTab.tsx:276
+#: components/dashboard/ApcTab.tsx:275
 msgid "{0} OA article(s) under agreement"
 msgstr "{0} OA article(s) under agreement"
 
-#: components/dashboard/ApcTab.tsx:300
+#: components/dashboard/ApcTab.tsx:299
 msgid "Breakdown of the Elsevier agreement by lab"
 msgstr "Breakdown of the Elsevier agreement by lab"
 
-#: components/dashboard/ApcTab.tsx:301
+#: components/dashboard/ApcTab.tsx:300
 msgid "€ list value of OA articles under agreement · label = number of articles (a co-signed publication counts in each lab)"
 msgstr "€ list value of OA articles under agreement · label = number of articles (a co-signed publication counts in each lab)"
 
 #. placeholder {0}: d.year
 #. placeholder {1}: d.total.toLocaleString(numberLocale())
 #. placeholder {2}: d.n
-#: components/dashboard/ApcTab.tsx:322
+#: components/dashboard/ApcTab.tsx:321
 msgid "{0}: €{1} — {2} APC paid"
 msgstr "{0}: €{1} — {2} APC paid"
 
-#: components/dashboard/ApcTab.tsx:343
+#: components/dashboard/ApcTab.tsx:342
 msgid "Actual APC spending per year"
 msgstr "Actual APC spending per year"
 
-#: components/dashboard/ApcTab.tsx:344
+#: components/dashboard/ApcTab.tsx:343
 msgid "€ actually paid (SIFAC) · label = number of APCs"
 msgstr "€ actually paid (SIFAC) · label = number of APCs"
 
 #. placeholder {0}: d.n
-#: components/dashboard/ApcTab.tsx:370
+#: components/dashboard/ApcTab.tsx:369
 msgid "{0} APC paid"
 msgstr "{0} APC paid"
 
 #. placeholder {0}: data.institution
 #. placeholder {1}: data.yearMin
 #. placeholder {2}: data.yearMax
-#: components/dashboard/ApcTab.tsx:424
+#: components/dashboard/ApcTab.tsx:423
 msgid "Amounts <0>actually paid</0> by {0}, taken from the accounting system (<1>SIFAC</1>) and aggregated by the <2>Couperin</2> consortium via <3>OpenAPC</3>. This is the most reliable source for actual APC spending — mostly “gold” APCs (natively open access journals: MDPI, Frontiers, PLoS…), complementary to the Elsevier agreement (hybrid). Period {1}–{2}."
 msgstr "Amounts <0>actually paid</0> by {0}, taken from the accounting system (<1>SIFAC</1>) and aggregated by the <2>Couperin</2> consortium via <3>OpenAPC</3>. This is the most reliable source for actual APC spending — mostly “gold” APCs (natively open access journals: MDPI, Frontiers, PLoS…), complementary to the Elsevier agreement (hybrid). Period {1}–{2}."
 
-#: components/dashboard/ApcTab.tsx:430
+#: components/dashboard/ApcTab.tsx:429
 msgid "Total actually paid"
 msgstr "Total actually paid"
 
-#: components/dashboard/ApcTab.tsx:432
-#: components/dashboard/PublicationsListTab.tsx:403
+#: components/dashboard/ApcTab.tsx:431
+#: components/dashboard/PublicationsListTab.tsx:404
 #: components/dashboard/publicationFilters.ts:269
 msgid "APC paid"
 msgstr "APC paid"
 
-#: components/dashboard/ApcTab.tsx:434
+#: components/dashboard/ApcTab.tsx:433
 msgid "Mean cost / APC"
 msgstr "Mean cost / APC"
 
-#: components/dashboard/ApcTab.tsx:436
+#: components/dashboard/ApcTab.tsx:435
 msgid "Of which gold (native OA)"
 msgstr "Of which gold (native OA)"
 
 #. placeholder {0}: data.gold.n
 #. placeholder {1}: eur(data.hybrid.total)
-#: components/dashboard/ApcTab.tsx:437
+#: components/dashboard/ApcTab.tsx:436
 msgid "{0} art. · hybrid {1}"
 msgstr "{0} art. · hybrid {1}"
 
-#: components/dashboard/ApcTab.tsx:443
+#: components/dashboard/ApcTab.tsx:442
 msgid "Actual APC spending by publisher"
 msgstr "Actual APC spending by publisher"
 
-#: components/dashboard/ApcTab.tsx:444
-#: components/dashboard/ApcTab.tsx:449
+#: components/dashboard/ApcTab.tsx:443
+#: components/dashboard/ApcTab.tsx:448
 msgid "€ paid · label = number of APCs"
 msgstr "€ paid · label = number of APCs"
 
-#: components/dashboard/ApcTab.tsx:448
+#: components/dashboard/ApcTab.tsx:447
 msgid "Actual APC spending by journal (top)"
 msgstr "Actual APC spending by journal (top)"
 
-#: components/dashboard/ApcTab.tsx:456
+#: components/dashboard/ApcTab.tsx:455
 msgid "Details of APCs paid"
 msgstr "Details of APCs paid"
 
 #. placeholder {0}: rows.length
-#: components/dashboard/ApcTab.tsx:459
+#: components/dashboard/ApcTab.tsx:458
 msgid "{0, plural, one {# payment} other {# payments}}"
 msgstr "{0, plural, one {# payment} other {# payments}}"
 
-#: components/dashboard/ApcTab.tsx:459
+#: components/dashboard/ApcTab.tsx:458
 msgid "source OpenAPC / SIFAC"
 msgstr "source OpenAPC / SIFAC"
 
-#: components/dashboard/ApcTab.tsx:462
+#: components/dashboard/ApcTab.tsx:461
 msgid "Export (CSV)"
 msgstr "Export (CSV)"
 
-#: components/dashboard/ApcTab.tsx:470
-#: components/dashboard/ApcTab.tsx:723
-#: components/dashboard/AxisReviewTable.tsx:200
-#: components/dashboard/CharteTab.tsx:381
-#: components/dashboard/ImpactTab.tsx:199
-#: components/dashboard/PublicationsListTab.tsx:274
-#: components/dashboard/PublicationsListTab.tsx:437
-#: components/dashboard/report/reportTables.ts:56
+#: components/dashboard/ApcTab.tsx:469
+#: components/dashboard/ApcTab.tsx:713
+#: components/dashboard/AxisReviewTable.tsx:201
+#: components/dashboard/CharteTab.tsx:374
+#: components/dashboard/ImpactTab.tsx:193
+#: components/dashboard/PublicationsListTab.tsx:275
+#: components/dashboard/PublicationsListTab.tsx:438
+#: components/dashboard/report/reportTables.ts:57
 msgid "Year"
 msgstr "Year"
 
-#: components/dashboard/ApcTab.tsx:471
+#: components/dashboard/ApcTab.tsx:470
 msgid "Paid"
 msgstr "Paid"
 
-#: components/dashboard/ApcTab.tsx:472
+#: components/dashboard/ApcTab.tsx:471
 #: components/dashboard/MediaSourcesAdmin.tsx:216
 #: components/dashboard/NewsTab.tsx:637
-#: components/dashboard/PublicationsListTab.tsx:440
-#: components/dashboard/ResearchersTab.tsx:207
+#: components/dashboard/PublicationsListTab.tsx:441
+#: components/dashboard/ResearchersTab.tsx:201
 #: components/dashboard/TeamsTab.tsx:148
 #: components/researchers/TaskForm.tsx:96
 #: components/structures/IdentificationTab.tsx:131
@@ -2681,180 +2681,180 @@ msgstr "Paid"
 msgid "Type"
 msgstr "Type"
 
-#: components/dashboard/ApcTab.tsx:473
+#: components/dashboard/ApcTab.tsx:472
 #: components/dashboard/JournalsTab.tsx:192
 #: components/reports/NewReportDialog.tsx:252
 msgid "Publisher"
 msgstr "Publisher"
 
-#: components/dashboard/ApcTab.tsx:474
+#: components/dashboard/ApcTab.tsx:473
 msgid "Journal / DOI"
 msgstr "Journal / DOI"
 
-#: components/dashboard/ApcTab.tsx:482
+#: components/dashboard/ApcTab.tsx:481
 msgid "hybrid"
 msgstr "hybrid"
 
 #. placeholder {0}: currentPage + 1
-#: components/dashboard/ApcTab.tsx:497
-#: components/dashboard/ApcTab.tsx:821
-#: components/dashboard/AxisReviewTable.tsx:308
-#: components/dashboard/CharteTab.tsx:435
+#: components/dashboard/ApcTab.tsx:496
+#: components/dashboard/ApcTab.tsx:811
+#: components/dashboard/AxisReviewTable.tsx:309
+#: components/dashboard/CharteTab.tsx:428
 #: components/dashboard/FundersTab.tsx:389
-#: components/dashboard/ImpactTab.tsx:241
+#: components/dashboard/ImpactTab.tsx:235
 #: components/dashboard/JournalsTab.tsx:276
 #: components/dashboard/NewsTab.tsx:771
-#: components/dashboard/PublicationsListTab.tsx:487
+#: components/dashboard/PublicationsListTab.tsx:488
 msgid "Page {0} / {pageCount}"
 msgstr "Page {0} / {pageCount}"
 
-#: components/dashboard/ApcTab.tsx:546
+#: components/dashboard/ApcTab.tsx:542
 msgid "Estimate (OpenAlex)"
 msgstr "Estimate (OpenAlex)"
 
-#: components/dashboard/ApcTab.tsx:547
+#: components/dashboard/ApcTab.tsx:543
 msgid "Publisher agreements"
 msgstr "Publisher agreements"
 
-#: components/dashboard/ApcTab.tsx:548
+#: components/dashboard/ApcTab.tsx:544
 msgid "Actual spending (OpenAPC)"
 msgstr "Actual spending (OpenAPC)"
 
-#: components/dashboard/ApcTab.tsx:605
+#: components/dashboard/ApcTab.tsx:595
 msgid "No publication with an estimated APC in the selection."
 msgstr "No publication with an estimated APC in the selection."
 
-#: components/dashboard/ApcTab.tsx:610
+#: components/dashboard/ApcTab.tsx:600
 msgid "<0>Estimate modelled by OpenAlex</0> (all publishers): journal list price, or amount paid when known. OpenAlex <1>does not indicate who paid the fees</1> — an overview with no certainty about the payer or the actual spending (see the other sub-tabs for ground truth). Amounts converted to euros (foreign currencies converted from USD at ~€0.92)."
 msgstr "<0>Estimate modelled by OpenAlex</0> (all publishers): journal list price, or amount paid when known. OpenAlex <1>does not indicate who paid the fees</1> — an overview with no certainty about the payer or the actual spending (see the other sub-tabs for ground truth). Amounts converted to euros (foreign currencies converted from USD at ~€0.92)."
 
-#: components/dashboard/ApcTab.tsx:616
+#: components/dashboard/ApcTab.tsx:606
 msgid "Publications with estimated APC"
 msgstr "Publications with estimated APC"
 
-#: components/dashboard/ApcTab.tsx:622
+#: components/dashboard/ApcTab.tsx:612
 msgid "Total estimated cost"
 msgstr "Total estimated cost"
 
-#: components/dashboard/ApcTab.tsx:628
+#: components/dashboard/ApcTab.tsx:618
 msgid "Mean cost / publication"
 msgstr "Mean cost / publication"
 
-#: components/dashboard/ApcTab.tsx:634
+#: components/dashboard/ApcTab.tsx:624
 msgid "Of which known amount paid"
 msgstr "Of which known amount paid"
 
-#: components/dashboard/ApcTab.tsx:653
+#: components/dashboard/ApcTab.tsx:643
 msgid "No article under a publisher agreement in the selection. (Elsevier for now; other publishers will follow.)"
 msgstr "No article under a publisher agreement in the selection. (Elsevier for now; other publishers will follow.)"
 
-#: components/dashboard/ApcTab.tsx:658
+#: components/dashboard/ApcTab.tsx:648
 msgid "<0>Elsevier transformative agreement</0> (Couperin): ground truth from the publisher report — the Nantes U corresponding author triggered the agreement (<1>confirmed payer</1>). The APC is <2>covered by the national subscription</2>, paid as a lump sum by the universities (~€390k/year for Nantes U): it is not a per-article payment. The <3>list value</3> is the cumulative publisher list price (raw reference value, <4>not a cost avoided</4>); the <5>actual residual cost</5> is what remains invoiced after the discount (≈ 0 for most). “Non-OA” articles are those where the author declined open access (no APC), kept for monitoring. Amounts in euros."
 msgstr "<0>Elsevier transformative agreement</0> (Couperin): ground truth from the publisher report — the Nantes U corresponding author triggered the agreement (<1>confirmed payer</1>). The APC is <2>covered by the national subscription</2>, paid as a lump sum by the universities (~€390k/year for Nantes U): it is not a per-article payment. The <3>list value</3> is the cumulative publisher list price (raw reference value, <4>not a cost avoided</4>); the <5>actual residual cost</5> is what remains invoiced after the discount (≈ 0 for most). “Non-OA” articles are those where the author declined open access (no APC), kept for monitoring. Amounts in euros."
 
-#: components/dashboard/ApcTab.tsx:667
+#: components/dashboard/ApcTab.tsx:657
 msgid "Elsevier transformative agreement · Nantes U confirmed payer"
 msgstr "Elsevier transformative agreement · Nantes U confirmed payer"
 
-#: components/dashboard/ApcTab.tsx:672
+#: components/dashboard/ApcTab.tsx:662
 msgid "Confirmed OA articles"
 msgstr "Confirmed OA articles"
 
-#: components/dashboard/ApcTab.tsx:674
-#: components/dashboard/ApcTab.tsx:777
+#: components/dashboard/ApcTab.tsx:664
+#: components/dashboard/ApcTab.tsx:767
 msgid "Nantes U payer"
 msgstr "Nantes U payer"
 
-#: components/dashboard/ApcTab.tsx:679
+#: components/dashboard/ApcTab.tsx:669
 msgid "List value (agreement)"
 msgstr "List value (agreement)"
 
-#: components/dashboard/ApcTab.tsx:681
+#: components/dashboard/ApcTab.tsx:671
 msgid "publisher list price"
 msgstr "publisher list price"
 
-#: components/dashboard/ApcTab.tsx:686
+#: components/dashboard/ApcTab.tsx:676
 msgid "Actual residual cost"
 msgstr "Actual residual cost"
 
-#: components/dashboard/ApcTab.tsx:688
+#: components/dashboard/ApcTab.tsx:678
 msgid "after the agreement discount"
 msgstr "after the agreement discount"
 
-#: components/dashboard/ApcTab.tsx:693
+#: components/dashboard/ApcTab.tsx:683
 msgid "Non-OA (author's choice)"
 msgstr "Non-OA (author's choice)"
 
-#: components/dashboard/ApcTab.tsx:695
+#: components/dashboard/ApcTab.tsx:685
 msgid "no APC"
 msgstr "no APC"
 
-#: components/dashboard/ApcTab.tsx:709
+#: components/dashboard/ApcTab.tsx:699
 msgid "Details of articles under publisher agreement"
 msgstr "Details of articles under publisher agreement"
 
 #. placeholder {0}: dealRows.length
-#: components/dashboard/ApcTab.tsx:712
+#: components/dashboard/ApcTab.tsx:702
 msgid "{0, plural, one {# Elsevier article, sorted by decreasing amount} other {# Elsevier articles, sorted by decreasing amount}}"
 msgstr "{0, plural, one {# Elsevier article, sorted by decreasing amount} other {# Elsevier articles, sorted by decreasing amount}}"
 
-#: components/dashboard/ApcTab.tsx:715
+#: components/dashboard/ApcTab.tsx:705
 msgid "Export the APC list (CSV)"
 msgstr "Export the APC list (CSV)"
 
-#: components/dashboard/ApcTab.tsx:724
-#: components/dashboard/ImpactTab.tsx:202
+#: components/dashboard/ApcTab.tsx:714
+#: components/dashboard/ImpactTab.tsx:196
 #: components/dashboard/JournalsTab.tsx:191
-#: components/dashboard/PublicationsListTab.tsx:439
-#: components/dashboard/report/reportTables.ts:58
+#: components/dashboard/PublicationsListTab.tsx:440
+#: components/dashboard/report/reportTables.ts:59
 msgid "Journal"
 msgstr "Journal"
 
-#: components/dashboard/ApcTab.tsx:725
+#: components/dashboard/ApcTab.tsx:715
 msgid "APC amount"
 msgstr "APC amount"
 
-#: components/dashboard/ApcTab.tsx:726
+#: components/dashboard/ApcTab.tsx:716
 msgid "Agreement / Payer"
 msgstr "Agreement / Payer"
 
-#: components/dashboard/ApcTab.tsx:727
+#: components/dashboard/ApcTab.tsx:717
 msgid "Corresponding author"
 msgstr "Corresponding author"
 
-#: components/dashboard/ApcTab.tsx:728
+#: components/dashboard/ApcTab.tsx:718
 msgid "Corresponding author's affiliation"
 msgstr "Corresponding author's affiliation"
 
 #. placeholder {0}: dataset.lab
-#: components/dashboard/ApcTab.tsx:729
-#: components/dashboard/CharteTab.tsx:385
-#: components/dashboard/ImpactTab.tsx:201
+#: components/dashboard/ApcTab.tsx:719
+#: components/dashboard/CharteTab.tsx:378
+#: components/dashboard/ImpactTab.tsx:195
 msgid "{0} authors"
 msgstr "{0} authors"
 
-#: components/dashboard/ApcTab.tsx:730
+#: components/dashboard/ApcTab.tsx:720
 msgid "OA status"
 msgstr "OA status"
 
-#: components/dashboard/ApcTab.tsx:731
+#: components/dashboard/ApcTab.tsx:721
 msgid "Title / DOI"
 msgstr "Title / DOI"
 
-#: components/dashboard/ApcTab.tsx:744
+#: components/dashboard/ApcTab.tsx:734
 msgid "Non-OA: the author declined open access — no APC"
 msgstr "Non-OA: the author declined open access — no APC"
 
 #. placeholder {0}: eur(dl.paidAfterDiscountEur)
-#: components/dashboard/ApcTab.tsx:755
+#: components/dashboard/ApcTab.tsx:745
 msgid "residual {0}"
 msgstr "residual {0}"
 
-#: components/dashboard/ApcTab.tsx:775
+#: components/dashboard/ApcTab.tsx:765
 msgid "Nantes U corresponding author — agreement triggered (confirmed payer)"
 msgstr "Nantes U corresponding author — agreement triggered (confirmed payer)"
 
-#: components/dashboard/ApcTab.tsx:785
+#: components/dashboard/ApcTab.tsx:775
 msgid "Elsevier article under agreement, published non-OA (no APC)"
 msgstr "Elsevier article under agreement, published non-OA (no APC)"
 
@@ -2944,156 +2944,156 @@ msgstr "Curation unavailable ({0}) — the classifications shown are those of th
 msgid "Loading the curation…"
 msgstr "Loading the curation…"
 
-#: components/dashboard/AxisReviewTable.tsx:32
+#: components/dashboard/AxisReviewTable.tsx:33
 msgid "Confidence of the automatic classification"
 msgstr "Confidence of the automatic classification"
 
-#: components/dashboard/AxisReviewTable.tsx:130
+#: components/dashboard/AxisReviewTable.tsx:131
 #: lib/fieldConflicts.ts:55
 msgid "Corrected"
 msgstr "Corrected"
 
-#: components/dashboard/AxisReviewTable.tsx:130
+#: components/dashboard/AxisReviewTable.tsx:131
 #: components/researchers/FilterPanel.tsx:174
 #: components/researchers/PresenceBadge.tsx:78
 #: components/structures/StructureAlignPanel.tsx:166
 msgid "Confirmed"
 msgstr "Confirmed"
 
-#: components/dashboard/AxisReviewTable.tsx:130
-#: components/dashboard/AxisReviewTable.tsx:279
+#: components/dashboard/AxisReviewTable.tsx:131
+#: components/dashboard/AxisReviewTable.tsx:280
 msgid "Outside the axes"
 msgstr "Outside the axes"
 
-#: components/dashboard/AxisReviewTable.tsx:130
-#: components/dashboard/AxisReviewTable.tsx:284
+#: components/dashboard/AxisReviewTable.tsx:131
+#: components/dashboard/AxisReviewTable.tsx:285
 msgid "Unsure"
 msgstr "Unsure"
 
-#: components/dashboard/AxisReviewTable.tsx:138
+#: components/dashboard/AxisReviewTable.tsx:139
 msgid "Classification curation"
 msgstr "Classification curation"
 
 #. placeholder {0}: progress.reviewed.toLocaleString(numberLocale())
 #. placeholder {1}: progress.total.toLocaleString(numberLocale())
-#: components/dashboard/AxisReviewTable.tsx:141
+#: components/dashboard/AxisReviewTable.tsx:142
 msgid "{0} of {1} publications reviewed over the period"
 msgstr "{0} of {1} publications reviewed over the period"
 
 #. placeholder {0}: Math.round(progress.agreement * 100)
-#: components/dashboard/AxisReviewTable.tsx:145
+#: components/dashboard/AxisReviewTable.tsx:146
 msgid "automatic axis confirmed in {0} % of the decisions"
 msgstr "automatic axis confirmed in {0} % of the decisions"
 
-#: components/dashboard/AxisReviewTable.tsx:151
+#: components/dashboard/AxisReviewTable.tsx:152
 msgid "40 publications not reviewed yet, spread over the axes, the doubtful ones first"
 msgstr "40 publications not reviewed yet, spread over the axes, the doubtful ones first"
 
-#: components/dashboard/AxisReviewTable.tsx:152
+#: components/dashboard/AxisReviewTable.tsx:153
 msgid "Draw a sample"
 msgstr "Draw a sample"
 
-#: components/dashboard/AxisReviewTable.tsx:169
+#: components/dashboard/AxisReviewTable.tsx:170
 msgid "Review status"
 msgstr "Review status"
 
-#: components/dashboard/AxisReviewTable.tsx:170
+#: components/dashboard/AxisReviewTable.tsx:171
 #: components/dashboard/MediaMentionsPanel.tsx:359
 #: components/structures/StructureAlignPanel.tsx:189
 #: components/structures/StructureAlignPanel.tsx:371
 msgid "To review"
 msgstr "To review"
 
-#: components/dashboard/AxisReviewTable.tsx:171
+#: components/dashboard/AxisReviewTable.tsx:172
 msgid "Reviewed"
 msgstr "Reviewed"
 
-#: components/dashboard/AxisReviewTable.tsx:176
+#: components/dashboard/AxisReviewTable.tsx:177
 msgid "Current sample"
 msgstr "Current sample"
 
-#: components/dashboard/AxisReviewTable.tsx:177
+#: components/dashboard/AxisReviewTable.tsx:178
 #: components/dashboard/BenchmarkTab.tsx:1205
 #: components/dashboard/BenchmarkTab.tsx:1278
 msgid "All publications"
 msgstr "All publications"
 
-#: components/dashboard/AxisReviewTable.tsx:179
+#: components/dashboard/AxisReviewTable.tsx:180
 msgid "Filter by automatic axis"
 msgstr "Filter by automatic axis"
 
-#: components/dashboard/AxisReviewTable.tsx:180
+#: components/dashboard/AxisReviewTable.tsx:181
 msgid "All axes"
 msgstr "All axes"
 
-#: components/dashboard/AxisReviewTable.tsx:184
+#: components/dashboard/AxisReviewTable.tsx:185
 msgid "Low confidence only"
 msgstr "Low confidence only"
 
-#: components/dashboard/AxisReviewTable.tsx:188
+#: components/dashboard/AxisReviewTable.tsx:189
 msgid "Title, DOI or journal…"
 msgstr "Title, DOI or journal…"
 
 #. placeholder {0}: c.works_count
 #. placeholder {0}: rows.length
 #. placeholder {0}: state.total
-#: components/dashboard/AxisReviewTable.tsx:190
-#: components/dashboard/ImpactTab.tsx:164
+#: components/dashboard/AxisReviewTable.tsx:191
+#: components/dashboard/ImpactTab.tsx:158
 #: components/dashboard/NetworkTab.tsx:353
 #: components/groups/AuthorResolveModal.tsx:124
 msgid "{0, plural, one {# publication} other {# publications}}"
 msgstr "{0, plural, one {# publication} other {# publications}}"
 
-#: components/dashboard/AxisReviewTable.tsx:194
+#: components/dashboard/AxisReviewTable.tsx:195
 msgid "Read-only: the decisions are shown but cannot be changed here."
 msgstr "Read-only: the decisions are shown but cannot be changed here."
 
-#: components/dashboard/AxisReviewTable.tsx:202
+#: components/dashboard/AxisReviewTable.tsx:203
 msgid "Automatic axis"
 msgstr "Automatic axis"
 
-#: components/dashboard/AxisReviewTable.tsx:203
+#: components/dashboard/AxisReviewTable.tsx:204
 #: components/researchers/ImportConflictsPage.tsx:193
 msgid "Decision"
 msgstr "Decision"
 
-#: components/dashboard/AxisReviewTable.tsx:204
+#: components/dashboard/AxisReviewTable.tsx:205
 msgid "Actions"
 msgstr "Actions"
 
-#: components/dashboard/AxisReviewTable.tsx:223
+#: components/dashboard/AxisReviewTable.tsx:224
 msgid "Rationale"
 msgstr "Rationale"
 
-#: components/dashboard/AxisReviewTable.tsx:231
+#: components/dashboard/AxisReviewTable.tsx:232
 msgid "Secondary axes"
 msgstr "Secondary axes"
 
-#: components/dashboard/AxisReviewTable.tsx:233
+#: components/dashboard/AxisReviewTable.tsx:234
 msgid "keywords"
 msgstr "keywords"
 
-#: components/dashboard/AxisReviewTable.tsx:242
+#: components/dashboard/AxisReviewTable.tsx:243
 msgid "Shown as:"
 msgstr "Shown as:"
 
-#: components/dashboard/AxisReviewTable.tsx:255
+#: components/dashboard/AxisReviewTable.tsx:256
 msgid "Principal axis"
 msgstr "Principal axis"
 
-#: components/dashboard/AxisReviewTable.tsx:255
+#: components/dashboard/AxisReviewTable.tsx:256
 msgid "Click to add or remove; the first one chosen is the principal axis"
 msgstr "Click to add or remove; the first one chosen is the principal axis"
 
-#: components/dashboard/AxisReviewTable.tsx:260
+#: components/dashboard/AxisReviewTable.tsx:261
 msgid "Note (optional)"
 msgstr "Note (optional)"
 
-#: components/dashboard/AxisReviewTable.tsx:270
+#: components/dashboard/AxisReviewTable.tsx:271
 msgid "The automatic axis is right"
 msgstr "The automatic axis is right"
 
-#: components/dashboard/AxisReviewTable.tsx:271
+#: components/dashboard/AxisReviewTable.tsx:272
 #: components/dashboard/MediaSourcesAdmin.tsx:251
 #: components/researchers/FieldConflictsPage.tsx:238
 #: components/researchers/ImportConflictsPage.tsx:147
@@ -3103,27 +3103,27 @@ msgstr "The automatic axis is right"
 msgid "Confirm"
 msgstr "Confirm"
 
-#: components/dashboard/AxisReviewTable.tsx:274
+#: components/dashboard/AxisReviewTable.tsx:275
 msgid "Choose one or several axes"
 msgstr "Choose one or several axes"
 
-#: components/dashboard/AxisReviewTable.tsx:275
+#: components/dashboard/AxisReviewTable.tsx:276
 msgid "Correct"
 msgstr "Correct"
 
-#: components/dashboard/AxisReviewTable.tsx:278
+#: components/dashboard/AxisReviewTable.tsx:279
 msgid "Theoretical or methodological work: stays unclassified"
 msgstr "Theoretical or methodological work: stays unclassified"
 
-#: components/dashboard/AxisReviewTable.tsx:283
+#: components/dashboard/AxisReviewTable.tsx:284
 msgid "To be decided by someone else"
 msgstr "To be decided by someone else"
 
-#: components/dashboard/AxisReviewTable.tsx:288
+#: components/dashboard/AxisReviewTable.tsx:289
 msgid "Remove the decision"
 msgstr "Remove the decision"
 
-#: components/dashboard/AxisReviewTable.tsx:299
+#: components/dashboard/AxisReviewTable.tsx:300
 msgid "No publication matches these filters."
 msgstr "No publication matches these filters."
 
@@ -3307,7 +3307,7 @@ msgstr "Remove this university"
 #: components/dashboard/BenchmarkTab.tsx:527
 #: components/dashboard/NewsTab.tsx:665
 #: components/dashboard/PartnerInstitutionPicker.tsx:137
-#: components/dashboard/PublicationsListTab.tsx:265
+#: components/dashboard/PublicationsListTab.tsx:266
 #: components/researchers/FilterPanel.tsx:360
 msgid "Clear all"
 msgstr "Clear all"
@@ -3821,8 +3821,8 @@ msgstr "{0, plural, one {# candidate} other {# candidates}}"
 #: components/dashboard/PairSuggestionsSection.tsx:387
 #: components/dashboard/PairsSection.tsx:349
 #: components/dashboard/PairsSection.tsx:350
-#: components/dashboard/report/reportTables.ts:77
 #: components/dashboard/report/reportTables.ts:78
+#: components/dashboard/report/reportTables.ts:79
 #: components/researchers/BulkDepartureModal.tsx:129
 #: components/researchers/TaskForm.tsx:102
 #: components/researchers/TasksPage.tsx:248
@@ -4092,20 +4092,20 @@ msgstr "No researcher matches these filters."
 msgid "{0, plural, one {# call} other {# calls}}"
 msgstr "{0, plural, one {# call} other {# calls}}"
 
-#: components/dashboard/CharteTab.tsx:47
+#: components/dashboard/CharteTab.tsx:42
 msgid "Score (%)"
 msgstr "Score (%)"
 
-#: components/dashboard/CharteTab.tsx:62
+#: components/dashboard/CharteTab.tsx:57
 msgid "threshold"
 msgstr "threshold"
 
-#: components/dashboard/CharteTab.tsx:72
+#: components/dashboard/CharteTab.tsx:67
 #: components/dashboard/embedRegistry.tsx:748
 msgid "Distribution of compliance scores"
 msgstr "Distribution of compliance scores"
 
-#: components/dashboard/CharteTab.tsx:88
+#: components/dashboard/CharteTab.tsx:83
 msgid "Compliance rate"
 msgstr "Compliance rate"
 
@@ -4113,323 +4113,323 @@ msgstr "Compliance rate"
 #. placeholder {1}: d.pctConf
 #. placeholder {2}: d.pctNu
 #. placeholder {3}: d.n
-#: components/dashboard/CharteTab.tsx:96
+#: components/dashboard/CharteTab.tsx:91
 msgid "{0} — compliant: {1}% · “NU” mention: {2}% ({3} analysed)"
 msgstr "{0} — compliant: {1}% · “NU” mention: {2}% ({3} analysed)"
 
-#: components/dashboard/CharteTab.tsx:122
-#: components/dashboard/CharteTab.tsx:532
+#: components/dashboard/CharteTab.tsx:117
+#: components/dashboard/CharteTab.tsx:525
 msgid "“Nantes Université” mention"
 msgstr "“Nantes Université” mention"
 
-#: components/dashboard/CharteTab.tsx:137
+#: components/dashboard/CharteTab.tsx:132
 #: components/dashboard/embedRegistry.tsx:759
 msgid "Compliance rate per year"
 msgstr "Compliance rate per year"
 
-#: components/dashboard/CharteTab.tsx:138
+#: components/dashboard/CharteTab.tsx:133
 msgid "Full compliance vs simple “Nantes Université” mention"
 msgstr "Full compliance vs simple “Nantes Université” mention"
 
-#: components/dashboard/CharteTab.tsx:188
+#: components/dashboard/CharteTab.tsx:183
 #: components/dashboard/embedRegistry.tsx:770
 msgid "Presence rate by criterion"
 msgstr "Presence rate by criterion"
 
-#: components/dashboard/CharteTab.tsx:189
+#: components/dashboard/CharteTab.tsx:184
 msgid "Share of analysed publications satisfying each element of the signature"
 msgstr "Share of analysed publications satisfying each element of the signature"
 
 #. placeholder {0}: d.team
 #. placeholder {1}: d.pct
 #. placeholder {2}: d.n
-#: components/dashboard/CharteTab.tsx:213
+#: components/dashboard/CharteTab.tsx:208
 msgid "{0}: {1}% compliant ({2} analysable publications)"
 msgstr "{0}: {1}% compliant ({2} analysable publications)"
 
-#: components/dashboard/CharteTab.tsx:250
+#: components/dashboard/CharteTab.tsx:245
 #: components/dashboard/embedRegistry.tsx:781
 msgid "Compliance rate by team"
 msgstr "Compliance rate by team"
 
-#: components/dashboard/CharteTab.tsx:251
+#: components/dashboard/CharteTab.tsx:246
 msgid "Teams with at least 3 analysable publications"
 msgstr "Teams with at least 3 analysable publications"
 
-#: components/dashboard/CharteTab.tsx:330
+#: components/dashboard/CharteTab.tsx:323
 #: components/dashboard/NewsTab.tsx:607
-#: components/dashboard/PublicationsListTab.tsx:40
-#: components/dashboard/PublicationsListTab.tsx:303
+#: components/dashboard/PublicationsListTab.tsx:41
+#: components/dashboard/PublicationsListTab.tsx:304
 msgctxt "feminine"
 msgid "All"
 msgstr "All"
 
-#: components/dashboard/CharteTab.tsx:331
-#: components/dashboard/CharteTab.tsx:559
-#: components/dashboard/CharteTab.tsx:563
+#: components/dashboard/CharteTab.tsx:324
+#: components/dashboard/CharteTab.tsx:552
+#: components/dashboard/CharteTab.tsx:556
 #: components/dashboard/embedRegistry.tsx:156
 msgctxt "plural"
 msgid "Compliant"
 msgstr "Compliant"
 
-#: components/dashboard/CharteTab.tsx:332
-#: components/dashboard/CharteTab.tsx:560
+#: components/dashboard/CharteTab.tsx:325
+#: components/dashboard/CharteTab.tsx:553
 #: components/dashboard/embedRegistry.tsx:157
 msgctxt "plural"
 msgid "Non-compliant"
 msgstr "Non-compliant"
 
-#: components/dashboard/CharteTab.tsx:340
+#: components/dashboard/CharteTab.tsx:333
 msgid "Detected signatures"
 msgstr "Detected signatures"
 
 #. placeholder {0}: rows.length
-#: components/dashboard/CharteTab.tsx:343
+#: components/dashboard/CharteTab.tsx:336
 msgid "{0, plural, one {# signature, sorted from least to most compliant} other {# signatures, sorted from least to most compliant}}"
 msgstr "{0, plural, one {# signature, sorted from least to most compliant} other {# signatures, sorted from least to most compliant}}"
 
-#: components/dashboard/CharteTab.tsx:364
+#: components/dashboard/CharteTab.tsx:357
 msgid "Search in the signature…"
 msgstr "Search in the signature…"
 
-#: components/dashboard/CharteTab.tsx:371
+#: components/dashboard/CharteTab.tsx:364
 msgid "Download the list (CSV)"
 msgstr "Download the list (CSV)"
 
-#: components/dashboard/CharteTab.tsx:382
+#: components/dashboard/CharteTab.tsx:375
 #: components/dashboard/PairSuggestionsSection.tsx:394
 msgid "Score"
 msgstr "Score"
 
-#: components/dashboard/CharteTab.tsx:383
-#: components/dashboard/CharteTab.tsx:406
+#: components/dashboard/CharteTab.tsx:376
+#: components/dashboard/CharteTab.tsx:399
 msgid "Compliant"
 msgstr "Compliant"
 
-#: components/dashboard/CharteTab.tsx:384
+#: components/dashboard/CharteTab.tsx:377
 msgid "Signature (raw affiliation)"
 msgstr "Signature (raw affiliation)"
 
-#: components/dashboard/CharteTab.tsx:406
+#: components/dashboard/CharteTab.tsx:399
 msgid "Non-compliant"
 msgstr "Non-compliant"
 
-#: components/dashboard/CharteTab.tsx:465
+#: components/dashboard/CharteTab.tsx:458
 msgid "Compliance not computed for this structure: it requires the raw OpenAlex affiliations (column missing from old ETLs — rerun the ETL) and a signature model in the Nantes Université charter (appendix 2)."
 msgstr "Compliance not computed for this structure: it requires the raw OpenAlex affiliations (column missing from old ETLs — rerun the ETL) and a signature model in the Nantes Université charter (appendix 2)."
 
-#: components/dashboard/CharteTab.tsx:481
+#: components/dashboard/CharteTab.tsx:474
 msgid "Compares the raw OpenAlex affiliation of the structure's authors with the signature model of the common charter (June 2022). The score is the share of charter criteria satisfied."
 msgstr "Compares the raw OpenAlex affiliation of the structure's authors with the signature model of the common charter (June 2022). The score is the share of charter criteria satisfied."
 
-#: components/dashboard/CharteTab.tsx:487
+#: components/dashboard/CharteTab.tsx:480
 msgid "Reference model"
 msgstr "Reference model"
 
-#: components/dashboard/CharteTab.tsx:493
+#: components/dashboard/CharteTab.tsx:486
 msgid "Aggregated monitoring"
 msgstr "Aggregated monitoring"
 
-#: components/dashboard/CharteTab.tsx:494
+#: components/dashboard/CharteTab.tsx:487
 msgid "This structure has no official signature of its own: each publication is assessed against the charter model of <0>its lab</0>, and the indicators below are the sum of the member labs' monitoring."
 msgstr "This structure has no official signature of its own: each publication is assessed against the charter model of <0>its lab</0>, and the indicators below are the sum of the member labs' monitoring."
 
-#: components/dashboard/CharteTab.tsx:502
+#: components/dashboard/CharteTab.tsx:495
 msgid "Compliance threshold (share of criteria to satisfy):"
 msgstr "Compliance threshold (share of criteria to satisfy):"
 
-#: components/dashboard/CharteTab.tsx:518
+#: components/dashboard/CharteTab.tsx:511
 msgid "Analysable publications"
 msgstr "Analysable publications"
 
 #. placeholder {0}: nonAnalysees.toLocaleString(numberLocale())
-#: components/dashboard/CharteTab.tsx:520
+#: components/dashboard/CharteTab.tsx:513
 msgid "{0} without raw affiliation"
 msgstr "{0} without raw affiliation"
 
-#: components/dashboard/CharteTab.tsx:525
+#: components/dashboard/CharteTab.tsx:518
 msgid "Compliant signatures"
 msgstr "Compliant signatures"
 
-#: components/dashboard/CharteTab.tsx:534
+#: components/dashboard/CharteTab.tsx:527
 msgid "{pctNu}% — historical minimum criterion"
 msgstr "{pctNu}% — historical minimum criterion"
 
-#: components/dashboard/CharteTab.tsx:539
+#: components/dashboard/CharteTab.tsx:532
 msgid "Mean score"
 msgstr "Mean score"
 
 #. placeholder {0}: nonAnalysees.toLocaleString(numberLocale())
 #. placeholder {1}: agg.total.toLocaleString(numberLocale())
-#: components/dashboard/CharteTab.tsx:547
+#: components/dashboard/CharteTab.tsx:540
 msgid "⚠️ {0} publication(s) out of {1} without raw OpenAlex affiliation are not analysed (BSO-only corpus)."
 msgstr "⚠️ {0} publication(s) out of {1} without raw OpenAlex affiliation are not analysed (BSO-only corpus)."
 
-#: components/dashboard/CharteTab.tsx:556
+#: components/dashboard/CharteTab.tsx:549
 #: components/dashboard/embedRegistry.tsx:153
 msgid "Corpus compliance"
 msgstr "Corpus compliance"
 
-#: components/dashboard/CharteTab.tsx:589
+#: components/dashboard/CharteTab.tsx:582
 msgid "Compliance by team unavailable: no team with at least 3 analysable publications (staff not matched?)."
 msgstr "Compliance by team unavailable: no team with at least 3 analysable publications (staff not matched?)."
 
-#: components/dashboard/CollaborationsTab.tsx:58
-#: components/dashboard/CollaborationsTab.tsx:347
+#: components/dashboard/CollaborationsTab.tsx:59
+#: components/dashboard/CollaborationsTab.tsx:348
 #: components/dashboard/charts/IntlVsNationalChart.tsx:35
 #: components/dashboard/kpiItems.ts:40
 msgctxt "feminine plural"
 msgid "International"
 msgstr "International"
 
-#: components/dashboard/CollaborationsTab.tsx:59
+#: components/dashboard/CollaborationsTab.tsx:60
 msgid "National (outside {home})"
 msgstr "National (outside {home})"
 
-#: components/dashboard/CollaborationsTab.tsx:60
+#: components/dashboard/CollaborationsTab.tsx:61
 msgid "Other {home} lab"
 msgstr "Other {home} lab"
 
-#: components/dashboard/CollaborationsTab.tsx:61
+#: components/dashboard/CollaborationsTab.tsx:62
 msgid "Between labs of the structure"
 msgstr "Between labs of the structure"
 
-#: components/dashboard/CollaborationsTab.tsx:62
+#: components/dashboard/CollaborationsTab.tsx:63
 msgid "No collaboration"
 msgstr "No collaboration"
 
-#: components/dashboard/CollaborationsTab.tsx:106
+#: components/dashboard/CollaborationsTab.tsx:107
 #: components/dashboard/embedRegistry.tsx:897
 msgid "Evolution of collaboration types"
 msgstr "Evolution of collaboration types"
 
-#: components/dashboard/CollaborationsTab.tsx:126
+#: components/dashboard/CollaborationsTab.tsx:127
 #: components/dashboard/embedRegistry.tsx:887
 msgid "Collaboration types"
 msgstr "Collaboration types"
 
-#: components/dashboard/CollaborationsTab.tsx:147
+#: components/dashboard/CollaborationsTab.tsx:148
 #: components/dashboard/PartnerBilanSection.tsx:411
 msgid "Domains of co-publications"
 msgstr "Domains of co-publications"
 
-#: components/dashboard/CollaborationsTab.tsx:164
+#: components/dashboard/CollaborationsTab.tsx:165
 #: components/dashboard/PartnerBilanSection.tsx:431
 msgid "Subfields of co-publications"
 msgstr "Subfields of co-publications"
 
-#: components/dashboard/CollaborationsTab.tsx:184
+#: components/dashboard/CollaborationsTab.tsx:185
 msgid "Collaboration topics by lab"
 msgstr "Collaboration topics by lab"
 
-#: components/dashboard/CollaborationsTab.tsx:185
+#: components/dashboard/CollaborationsTab.tsx:186
 msgid "Width ∝ shared co-publications (top OpenAlex subfields)"
 msgstr "Width ∝ shared co-publications (top OpenAlex subfields)"
 
-#: components/dashboard/CollaborationsTab.tsx:209
+#: components/dashboard/CollaborationsTab.tsx:210
 msgid "No publication concerned over the period."
 msgstr "No publication concerned over the period."
 
-#: components/dashboard/CollaborationsTab.tsx:223
+#: components/dashboard/CollaborationsTab.tsx:224
 msgid "Most co-signing {labWord}"
 msgstr "Most co-signing {labWord}"
 
-#: components/dashboard/CollaborationsTab.tsx:232
-#: components/dashboard/CollaborationsTab.tsx:472
+#: components/dashboard/CollaborationsTab.tsx:233
+#: components/dashboard/CollaborationsTab.tsx:466
 #: components/dashboard/PartnerBilanSection.tsx:422
 msgid "Yearly evolution"
 msgstr "Yearly evolution"
 
-#: components/dashboard/CollaborationsTab.tsx:256
+#: components/dashboard/CollaborationsTab.tsx:257
 msgid "See the researcher pairs behind these collaborations →"
 msgstr "See the researcher pairs behind these collaborations →"
 
-#: components/dashboard/CollaborationsTab.tsx:342
+#: components/dashboard/CollaborationsTab.tsx:343
 msgid "Typology"
 msgstr "Typology"
 
-#: components/dashboard/CollaborationsTab.tsx:343
+#: components/dashboard/CollaborationsTab.tsx:344
 msgid "Within the structure"
 msgstr "Within the structure"
 
-#: components/dashboard/CollaborationsTab.tsx:345
-#: components/dashboard/CollaborationsTab.tsx:427
-#: components/dashboard/report/reportTables.ts:69
+#: components/dashboard/CollaborationsTab.tsx:346
+#: components/dashboard/CollaborationsTab.tsx:421
+#: components/dashboard/report/reportTables.ts:70
 msgid "Researcher pairs"
 msgstr "Researcher pairs"
 
-#: components/dashboard/CollaborationsTab.tsx:346
+#: components/dashboard/CollaborationsTab.tsx:347
 #: components/dashboard/charts/IntlVsNationalChart.tsx:28
 msgid "National"
 msgstr "National"
 
-#: components/dashboard/CollaborationsTab.tsx:348
+#: components/dashboard/CollaborationsTab.tsx:349
 msgid "By country"
 msgstr "By country"
 
-#: components/dashboard/CollaborationsTab.tsx:349
+#: components/dashboard/CollaborationsTab.tsx:350
 #: components/dashboard/PartnerInstitutionPicker.tsx:38
 #: components/dashboard/report/templates.ts:145
 #: components/dashboard/report/templates.ts:198
 msgid "Partner institutions"
 msgstr "Partner institutions"
 
-#: components/dashboard/CollaborationsTab.tsx:373
+#: components/dashboard/CollaborationsTab.tsx:367
 msgid "The collaboration typology is not filled in for this corpus (run <0>scripts/backfill_collaborations.py</0>)."
 msgstr "The collaboration typology is not filled in for this corpus (run <0>scripts/backfill_collaborations.py</0>)."
 
 #. placeholder {0}: typology.typed.toLocaleString(numberLocale())
-#: components/dashboard/CollaborationsTab.tsx:381
+#: components/dashboard/CollaborationsTab.tsx:375
 msgid "Broadest category per publication · {0} typed publications"
 msgstr "Broadest category per publication · {0} typed publications"
 
 #. placeholder {0}: dataset.lab
-#: components/dashboard/CollaborationsTab.tsx:395
+#: components/dashboard/CollaborationsTab.tsx:389
 msgid "Co-publications between {0} labs (≥ 2 internal sub-structures signing)"
 msgstr "Co-publications between {0} labs (≥ 2 internal sub-structures signing)"
 
-#: components/dashboard/CollaborationsTab.tsx:396
+#: components/dashboard/CollaborationsTab.tsx:390
 msgid "internal co-publications"
 msgstr "internal co-publications"
 
-#: components/dashboard/CollaborationsTab.tsx:408
+#: components/dashboard/CollaborationsTab.tsx:402
 msgid "Co-publications with other {home} labs (outside the current structure)"
 msgstr "Co-publications with other {home} labs (outside the current structure)"
 
-#: components/dashboard/CollaborationsTab.tsx:409
+#: components/dashboard/CollaborationsTab.tsx:403
 msgid "publications with ≥ 1 other {home} lab"
 msgstr "publications with ≥ 1 other {home} lab"
 
 #. placeholder {0}: nantesProvenance.graphOnly.toLocaleString(numberLocale())
-#: components/dashboard/CollaborationsTab.tsx:419
+#: components/dashboard/CollaborationsTab.tsx:413
 msgid "Including {0} publications found only through the co-authors' lab memberships in the CRISalid graph (for instance clinicians who sign « CHU Nantes » without their lab)."
 msgstr "Including {0} publications found only through the co-authors' lab memberships in the CRISalid graph (for instance clinicians who sign « CHU Nantes » without their lab)."
 
-#: components/dashboard/CollaborationsTab.tsx:428
+#: components/dashboard/CollaborationsTab.tsx:422
 msgid "Observed pairs"
 msgstr "Observed pairs"
 
-#: components/dashboard/CollaborationsTab.tsx:428
+#: components/dashboard/CollaborationsTab.tsx:422
 msgid "Suggested connections"
 msgstr "Suggested connections"
 
-#: components/dashboard/CollaborationsTab.tsx:451
+#: components/dashboard/CollaborationsTab.tsx:445
 msgid "No national partners identified (run <0>scripts/backfill_collaborations.py</0>)."
 msgstr "No national partners identified (run <0>scripts/backfill_collaborations.py</0>)."
 
 #. placeholder {0}: national.total.toLocaleString(numberLocale())
-#: components/dashboard/CollaborationsTab.tsx:456
+#: components/dashboard/CollaborationsTab.tsx:450
 msgid "Co-signing French institutions (outside {home}) — <0>{0}</0> publications with ≥ 1 national partner."
 msgstr "Co-signing French institutions (outside {home}) — <0>{0}</0> publications with ≥ 1 national partner."
 
-#: components/dashboard/CollaborationsTab.tsx:463
+#: components/dashboard/CollaborationsTab.tsx:457
 #: components/dashboard/embedRegistry.tsx:1006
 msgid "Most co-signing institutions"
 msgstr "Most co-signing institutions"
 
 #: components/dashboard/CountryCharts.tsx:41
 #: components/dashboard/countryKpis.ts:61
-#: components/dashboard/partnerKpis.ts:173
+#: components/dashboard/partnerKpis.ts:172
 msgid "Teams involved"
 msgstr "Teams involved"
 
@@ -4437,7 +4437,7 @@ msgstr "Teams involved"
 #: components/dashboard/countryKpis.ts:61
 #: components/dashboard/embedRegistry.tsx:1043
 #: components/dashboard/embedRegistry.tsx:1048
-#: components/dashboard/partnerKpis.ts:173
+#: components/dashboard/partnerKpis.ts:172
 msgid "Labs involved"
 msgstr "Labs involved"
 
@@ -4478,7 +4478,7 @@ msgstr "A co-publication counts for each lab of its authors"
 
 #: components/dashboard/CountryCharts.tsx:128
 #: components/dashboard/countryKpis.ts:57
-#: components/dashboard/partnerKpis.ts:165
+#: components/dashboard/partnerKpis.ts:164
 msgid "Researchers involved"
 msgstr "Researchers involved"
 
@@ -4545,7 +4545,7 @@ msgid "No international co-publication over the period."
 msgstr "No international co-publication over the period."
 
 #: components/dashboard/CountrySection.tsx:118
-#: components/dashboard/PublicationsListTab.tsx:351
+#: components/dashboard/PublicationsListTab.tsx:352
 msgid "Partner country"
 msgstr "Partner country"
 
@@ -4749,7 +4749,7 @@ msgstr "Explore the analyses"
 #. placeholder {0}: row.item.count
 #: components/dashboard/FundersTab.tsx:47
 #: components/dashboard/FundersTab.tsx:91
-#: components/dashboard/ResearchersTab.tsx:72
+#: components/dashboard/ResearchersTab.tsx:66
 msgid "{0} publication(s)"
 msgstr "{0} publication(s)"
 
@@ -4822,7 +4822,7 @@ msgid "{0} / {1} publications"
 msgstr "{0} / {1} publications"
 
 #: components/dashboard/FundersTab.tsx:291
-#: components/dashboard/themeKpis.ts:54
+#: components/dashboard/themeKpis.ts:53
 msgid "Distinct funders"
 msgstr "Distinct funders"
 
@@ -4869,68 +4869,68 @@ msgstr "Project title"
 msgid "Pubs"
 msgstr "Pubs"
 
-#: components/dashboard/ImpactTab.tsx:50
+#: components/dashboard/ImpactTab.tsx:44
 msgid "By sub-structure"
 msgstr "By sub-structure"
 
-#: components/dashboard/ImpactTab.tsx:53
+#: components/dashboard/ImpactTab.tsx:47
 msgid "By {teamLabel}"
 msgstr "By {teamLabel}"
 
-#: components/dashboard/ImpactTab.tsx:55
+#: components/dashboard/ImpactTab.tsx:49
 msgid "By researcher"
 msgstr "By researcher"
 
-#: components/dashboard/ImpactTab.tsx:84
+#: components/dashboard/ImpactTab.tsx:78
 msgid "Impact by team or researcher"
 msgstr "Impact by team or researcher"
 
-#: components/dashboard/ImpactTab.tsx:94
+#: components/dashboard/ImpactTab.tsx:88
 msgid "Top {RESEARCHER_TOP} by mean FWCI"
 msgstr "Top {RESEARCHER_TOP} by mean FWCI"
 
-#: components/dashboard/ImpactTab.tsx:100
+#: components/dashboard/ImpactTab.tsx:94
 msgid "No FWCI data for this grouping over the period."
 msgstr "No FWCI data for this grouping over the period."
 
-#: components/dashboard/ImpactTab.tsx:143
+#: components/dashboard/ImpactTab.tsx:137
 #: components/dashboard/charts/ImpactGroupCharts.tsx:84
 #: components/dashboard/charts/TopByYearChart.tsx:20
 msgid "Top 1%"
 msgstr "Top 1%"
 
-#: components/dashboard/ImpactTab.tsx:144
+#: components/dashboard/ImpactTab.tsx:138
 msgid "Top 10%"
 msgstr "Top 10%"
 
-#: components/dashboard/ImpactTab.tsx:145
+#: components/dashboard/ImpactTab.tsx:139
 msgid "FWCI ranking"
 msgstr "FWCI ranking"
 
-#: components/dashboard/ImpactTab.tsx:161
+#: components/dashboard/ImpactTab.tsx:155
 msgid "Most cited publications"
 msgstr "Most cited publications"
 
-#: components/dashboard/ImpactTab.tsx:164
+#: components/dashboard/ImpactTab.tsx:158
 msgid "citations normalised by discipline (FWCI)"
 msgstr "citations normalised by discipline (FWCI)"
 
-#: components/dashboard/ImpactTab.tsx:183
+#: components/dashboard/ImpactTab.tsx:177
 msgid "Export as CSV"
 msgstr "Export as CSV"
 
-#: components/dashboard/ImpactTab.tsx:191
+#: components/dashboard/ImpactTab.tsx:185
 msgid "No publication in this category for the current selection."
 msgstr "No publication in this category for the current selection."
 
-#: components/dashboard/ImpactTab.tsx:204
+#: components/dashboard/ImpactTab.tsx:198
 #: components/dashboard/JournalsTab.tsx:197
 msgid "Citations"
 msgstr "Citations"
 
-#: components/dashboard/ImpactTab.tsx:205
+#: components/dashboard/ImpactTab.tsx:199
 #: components/dashboard/MarketShareSection.tsx:24
-#: components/dashboard/PublicationsListTab.tsx:327
+#: components/dashboard/PublicationsListTab.tsx:328
 #: components/researchers/AffiliationsTable.tsx:251
 #: components/researchers/AffiliationsTable.tsx:291
 #: components/researchers/FilterPanel.tsx:287
@@ -4941,19 +4941,19 @@ msgstr "Citations"
 msgid "Team"
 msgstr "Team"
 
-#: components/dashboard/ImpactTab.tsx:276
+#: components/dashboard/ImpactTab.tsx:270
 msgid "No Scimago-ranked journal over the period."
 msgstr "No Scimago-ranked journal over the period."
 
-#: components/dashboard/InternationalTab.tsx:50
+#: components/dashboard/InternationalTab.tsx:51
 msgid "No foreign partner organisation identified over the period."
 msgstr "No foreign partner organisation identified over the period."
 
-#: components/dashboard/InternationalTab.tsx:87
+#: components/dashboard/InternationalTab.tsx:88
 msgid "No geolocated foreign partner organisation over the period."
 msgstr "No geolocated foreign partner organisation over the period."
 
-#: components/dashboard/InternationalTab.tsx:128
+#: components/dashboard/InternationalTab.tsx:129
 #: components/dashboard/dashboardNav.ts:57
 #: components/dashboard/dashboardNav.ts:60
 #: components/dashboard/report/reportCatalog.ts:25
@@ -4962,7 +4962,7 @@ msgstr "No geolocated foreign partner organisation over the period."
 msgid "Overview"
 msgstr "Overview"
 
-#: components/dashboard/InternationalTab.tsx:129
+#: components/dashboard/InternationalTab.tsx:130
 msgid "Explore further"
 msgstr "Explore further"
 
@@ -5033,7 +5033,7 @@ msgid "Journal publications"
 msgstr "Journal publications"
 
 #: components/dashboard/JournalsTab.tsx:326
-#: components/dashboard/themeKpis.ts:84
+#: components/dashboard/themeKpis.ts:83
 msgid "Distinct journals"
 msgstr "Distinct journals"
 
@@ -5215,7 +5215,7 @@ msgstr "Hearing"
 #: components/dashboard/NewsTab.tsx:118
 #: components/dashboard/NewsTab.tsx:128
 #: components/dashboard/StaffTab.tsx:150
-#: components/dashboard/fundersAggregates.ts:42
+#: components/dashboard/fundersAggregates.ts:43
 #: lib/tasks.ts:77
 msgid "Other"
 msgstr "Other"
@@ -5733,7 +5733,7 @@ msgid "Most cited"
 msgstr "Most cited"
 
 #: components/dashboard/NewsTab.tsx:551
-#: components/dashboard/PublicationsListTab.tsx:237
+#: components/dashboard/PublicationsListTab.tsx:238
 msgid "Export as CSV (filtered results)"
 msgstr "Export as CSV (filtered results)"
 
@@ -5754,14 +5754,14 @@ msgid "1 active filter"
 msgstr "1 active filter"
 
 #: components/dashboard/NewsTab.tsx:579
-#: components/dashboard/PublicationsListTab.tsx:286
+#: components/dashboard/PublicationsListTab.tsx:287
 #: components/dashboard/SdgTab.tsx:278
-#: components/dashboard/benchmarkAggregates.ts:280
+#: components/dashboard/benchmarkAggregates.ts:276
 #: components/dashboard/charts/OpenAccessDonutChart.tsx:55
 #: components/dashboard/countryKpis.ts:67
 #: components/dashboard/embedRegistry.tsx:318
-#: components/dashboard/partnerKpis.ts:181
-#: components/dashboard/themeKpis.ts:95
+#: components/dashboard/partnerKpis.ts:180
+#: components/dashboard/themeKpis.ts:94
 msgid "Open access"
 msgstr "Open access"
 
@@ -6430,7 +6430,7 @@ msgid "No pair of researchers matches these filters over the period."
 msgstr "No pair of researchers matches these filters over the period."
 
 #: components/dashboard/PairsSection.tsx:351
-#: components/dashboard/report/reportTables.ts:79
+#: components/dashboard/report/reportTables.ts:80
 msgid "Joint pubs"
 msgstr "Joint pubs"
 
@@ -6445,13 +6445,13 @@ msgstr "Part of each researcher's publications of the period"
 
 #: components/dashboard/PairsSection.tsx:353
 #: components/dashboard/countryKpis.ts:44
-#: components/dashboard/partnerKpis.ts:143
-#: components/dashboard/report/reportTables.ts:81
+#: components/dashboard/partnerKpis.ts:142
+#: components/dashboard/report/reportTables.ts:82
 msgid "Trend"
 msgstr "Trend"
 
 #: components/dashboard/PairsSection.tsx:354
-#: components/dashboard/report/reportTables.ts:82
+#: components/dashboard/report/reportTables.ts:83
 msgid "Distance"
 msgstr "Distance"
 
@@ -6698,7 +6698,7 @@ msgid "Publications per PhD student"
 msgstr "Publications per PhD student"
 
 #: components/dashboard/PublicationsListModal.tsx:46
-#: components/dashboard/PublicationsListTab.tsx:204
+#: components/dashboard/PublicationsListTab.tsx:205
 #: components/dashboard/dashboardNav.ts:70
 #: components/reports/ReportEditor.tsx:446
 msgid "Publication list"
@@ -6713,56 +6713,56 @@ msgid "Open in the tab"
 msgstr "Open in the tab"
 
 #. placeholder {0}: rows.length
-#: components/dashboard/PublicationsListTab.tsx:207
+#: components/dashboard/PublicationsListTab.tsx:208
 msgid "{0, plural, one {# publication over the period} other {# publications over the period}}"
 msgstr "{0, plural, one {# publication over the period} other {# publications over the period}}"
 
-#: components/dashboard/PublicationsListTab.tsx:208
+#: components/dashboard/PublicationsListTab.tsx:209
 msgid "{activeCount, plural, one {# filter} other {# filters}}"
 msgstr "{activeCount, plural, one {# filter} other {# filters}}"
 
-#: components/dashboard/PublicationsListTab.tsx:216
+#: components/dashboard/PublicationsListTab.tsx:217
 msgid "Title, journal or DOI…"
 msgstr "Title, journal or DOI…"
 
-#: components/dashboard/PublicationsListTab.tsx:224
+#: components/dashboard/PublicationsListTab.tsx:225
 msgid "Show filters"
 msgstr "Show filters"
 
-#: components/dashboard/PublicationsListTab.tsx:227
+#: components/dashboard/PublicationsListTab.tsx:228
 #: components/dashboard/report/composeReportPdf.ts:68
 msgid "Filters"
 msgstr "Filters"
 
-#: components/dashboard/PublicationsListTab.tsx:253
+#: components/dashboard/PublicationsListTab.tsx:254
 #: components/reports/ReportEditor.tsx:389
 #: components/researchers/UnifiedAlignPage.tsx:695
 #: components/structures/StructureAlignPanel.tsx:374
 msgid "Remove this filter"
 msgstr "Remove this filter"
 
-#: components/dashboard/PublicationsListTab.tsx:280
+#: components/dashboard/PublicationsListTab.tsx:281
 msgid "Document type"
 msgstr "Document type"
 
-#: components/dashboard/PublicationsListTab.tsx:299
+#: components/dashboard/PublicationsListTab.tsx:300
 msgid "Journal (exact name)"
 msgstr "Journal (exact name)"
 
-#: components/dashboard/PublicationsListTab.tsx:315
+#: components/dashboard/PublicationsListTab.tsx:316
 msgid "SJR quartile"
 msgstr "SJR quartile"
 
-#: components/dashboard/PublicationsListTab.tsx:321
+#: components/dashboard/PublicationsListTab.tsx:322
 msgid "NU access (journal)"
 msgstr "NU access (journal)"
 
-#: components/dashboard/PublicationsListTab.tsx:333
+#: components/dashboard/PublicationsListTab.tsx:334
 msgctxt "long form"
 msgid "Lab"
 msgstr "Lab"
 
-#: components/dashboard/PublicationsListTab.tsx:339
+#: components/dashboard/PublicationsListTab.tsx:340
 #: components/researchers/FilterPanel.tsx:212
 #: components/researchers/FilterPanel.tsx:388
 #: components/researchers/GeneralTab.tsx:573
@@ -6771,88 +6771,88 @@ msgstr "Lab"
 msgid "Employment type"
 msgstr "Employment type"
 
-#: components/dashboard/PublicationsListTab.tsx:345
+#: components/dashboard/PublicationsListTab.tsx:346
 msgid "Collaboration"
 msgstr "Collaboration"
 
-#: components/dashboard/PublicationsListTab.tsx:357
+#: components/dashboard/PublicationsListTab.tsx:358
 msgid "Domain"
 msgstr "Domain"
 
-#: components/dashboard/PublicationsListTab.tsx:363
+#: components/dashboard/PublicationsListTab.tsx:364
 #: components/dashboard/TeamsTab.tsx:331
 msgid "Subfield"
 msgstr "Subfield"
 
-#: components/dashboard/PublicationsListTab.tsx:369
+#: components/dashboard/PublicationsListTab.tsx:370
 msgid "Strategic axis"
 msgstr "Strategic axis"
 
-#: components/dashboard/PublicationsListTab.tsx:375
+#: components/dashboard/PublicationsListTab.tsx:376
 msgid "Sustainable Development Goal"
 msgstr "Sustainable Development Goal"
 
-#: components/dashboard/PublicationsListTab.tsx:378
+#: components/dashboard/PublicationsListTab.tsx:379
 msgid "With a goal"
 msgstr "With a goal"
 
-#: components/dashboard/PublicationsListTab.tsx:379
+#: components/dashboard/PublicationsListTab.tsx:380
 msgid "Without goal"
 msgstr "Without goal"
 
-#: components/dashboard/PublicationsListTab.tsx:385
+#: components/dashboard/PublicationsListTab.tsx:386
 msgid "Sources (provenance)"
 msgstr "Sources (provenance)"
 
-#: components/dashboard/PublicationsListTab.tsx:393
+#: components/dashboard/PublicationsListTab.tsx:394
 #: components/dashboard/publicationFilters.ts:267
 msgid "PhD student involved"
 msgstr "PhD student involved"
 
-#: components/dashboard/PublicationsListTab.tsx:398
+#: components/dashboard/PublicationsListTab.tsx:399
 #: components/dashboard/publicationFilters.ts:268
 msgid "International collaboration"
 msgstr "International collaboration"
 
-#: components/dashboard/PublicationsListTab.tsx:408
+#: components/dashboard/PublicationsListTab.tsx:409
 #: components/dashboard/publicationFilters.ts:270
 msgid "Top 10% citations"
 msgstr "Top 10% citations"
 
-#: components/dashboard/PublicationsListTab.tsx:413
+#: components/dashboard/PublicationsListTab.tsx:414
 #: components/dashboard/publicationFilters.ts:271
 msgid "Top 1% citations"
 msgstr "Top 1% citations"
 
-#: components/dashboard/PublicationsListTab.tsx:418
+#: components/dashboard/PublicationsListTab.tsx:419
 msgid "National licence"
 msgstr "National licence"
 
-#: components/dashboard/PublicationsListTab.tsx:424
+#: components/dashboard/PublicationsListTab.tsx:425
 msgid "Compliant with the charter"
 msgstr "Compliant with the charter"
 
-#: components/dashboard/PublicationsListTab.tsx:441
+#: components/dashboard/PublicationsListTab.tsx:442
 msgid "Access"
 msgstr "Access"
 
-#: components/dashboard/ResearchersTab.tsx:71
+#: components/dashboard/ResearchersTab.tsx:65
 msgid "Team(s): {teams}"
 msgstr "Team(s): {teams}"
 
-#: components/dashboard/ResearchersTab.tsx:98
-#: components/dashboard/ResearchersTab.tsx:286
+#: components/dashboard/ResearchersTab.tsx:92
+#: components/dashboard/ResearchersTab.tsx:280
 #: components/dashboard/embedRegistry.tsx:524
 #: components/dashboard/embedRegistry.tsx:532
 msgid "Most prolific researchers"
 msgstr "Most prolific researchers"
 
 #. placeholder {0}: dimLabel.toLowerCase()
-#: components/dashboard/ResearchersTab.tsx:99
+#: components/dashboard/ResearchersTab.tsx:93
 msgid "Top 20 internal authors, grouped and coloured by {0}"
 msgstr "Top 20 internal authors, grouped and coloured by {0}"
 
-#: components/dashboard/ResearchersTab.tsx:161
+#: components/dashboard/ResearchersTab.tsx:155
 #: components/dashboard/StaffSection.tsx:37
 #: components/dashboard/StaffSection.tsx:41
 #: components/dashboard/StaffTab.tsx:122
@@ -6860,12 +6860,12 @@ msgstr "Top 20 internal authors, grouped and coloured by {0}"
 msgid "Not provided"
 msgstr "Not provided"
 
-#: components/dashboard/ResearchersTab.tsx:205
-#: components/dashboard/ResearchersTab.tsx:229
+#: components/dashboard/ResearchersTab.tsx:199
+#: components/dashboard/ResearchersTab.tsx:223
 msgid "None"
 msgstr "None"
 
-#: components/dashboard/ResearchersTab.tsx:208
+#: components/dashboard/ResearchersTab.tsx:202
 #: components/researchers/AbesExportModal.tsx:233
 #: components/researchers/FilterPanel.tsx:318
 #: components/researchers/PeopleFileImport.tsx:15
@@ -6875,26 +6875,26 @@ msgstr "None"
 msgid "Employer"
 msgstr "Employer"
 
-#: components/dashboard/ResearchersTab.tsx:250
+#: components/dashboard/ResearchersTab.tsx:244
 msgid "No internal author identified over the period."
 msgstr "No internal author identified over the period."
 
 #. placeholder {0}: range.start
 #. placeholder {1}: range.end
-#: components/dashboard/ResearchersTab.tsx:261
+#: components/dashboard/ResearchersTab.tsx:255
 msgid "Ranking below: restricted to the filtered population, over the dashboard period ({0}–{1})."
 msgstr "Ranking below: restricted to the filtered population, over the dashboard period ({0}–{1})."
 
-#: components/dashboard/ResearchersTab.tsx:268
+#: components/dashboard/ResearchersTab.tsx:262
 msgid "Colour and grouping"
 msgstr "Colour and grouping"
 
 #. placeholder {0}: dimLabel.toLowerCase()
-#: components/dashboard/ResearchersTab.tsx:279
+#: components/dashboard/ResearchersTab.tsx:273
 msgid "grouped by {0} — sharing unavailable for this view"
 msgstr "grouped by {0} — sharing unavailable for this view"
 
-#: components/dashboard/ResearchersTab.tsx:287
+#: components/dashboard/ResearchersTab.tsx:281
 msgid "Top 20 internal authors (number of publications over the period)"
 msgstr "Top 20 internal authors (number of publications over the period)"
 
@@ -7002,7 +7002,7 @@ msgid "Top 10 %"
 msgstr "Top 10 %"
 
 #: components/dashboard/SdgTab.tsx:281
-#: components/dashboard/fundersAggregates.ts:40
+#: components/dashboard/fundersAggregates.ts:41
 msgid "International"
 msgstr "International"
 
@@ -7772,64 +7772,64 @@ msgstr "From"
 msgid "to"
 msgstr "to"
 
-#: components/dashboard/benchmarkAggregates.ts:146
+#: components/dashboard/benchmarkAggregates.ts:142
 msgid "generalist"
 msgstr "generalist"
 
-#: components/dashboard/benchmarkAggregates.ts:146
+#: components/dashboard/benchmarkAggregates.ts:142
 msgid "moderately concentrated"
 msgstr "moderately concentrated"
 
-#: components/dashboard/benchmarkAggregates.ts:146
+#: components/dashboard/benchmarkAggregates.ts:142
 msgid "highly specialised"
 msgstr "highly specialised"
 
-#: components/dashboard/benchmarkAggregates.ts:265
+#: components/dashboard/benchmarkAggregates.ts:261
 msgid "Balanced"
 msgstr "Balanced"
 
-#: components/dashboard/benchmarkAggregates.ts:266
+#: components/dashboard/benchmarkAggregates.ts:262
 msgid "The 7 indicators weigh equally."
 msgstr "The 7 indicators weigh equally."
 
-#: components/dashboard/benchmarkAggregates.ts:270
+#: components/dashboard/benchmarkAggregates.ts:266
 msgid "Citation excellence"
 msgstr "Citation excellence"
 
-#: components/dashboard/benchmarkAggregates.ts:271
+#: components/dashboard/benchmarkAggregates.ts:267
 msgid "Favours MNCS and the top 1%/10% shares; ignores volume, collaboration and open access."
 msgstr "Favours MNCS and the top 1%/10% shares; ignores volume, collaboration and open access."
 
-#: components/dashboard/benchmarkAggregates.ts:275
+#: components/dashboard/benchmarkAggregates.ts:271
 msgid "International reach"
 msgstr "International reach"
 
-#: components/dashboard/benchmarkAggregates.ts:276
+#: components/dashboard/benchmarkAggregates.ts:272
 msgid "Favours international collaboration; ignores volume and citations."
 msgstr "Favours international collaboration; ignores volume and citations."
 
-#: components/dashboard/benchmarkAggregates.ts:281
+#: components/dashboard/benchmarkAggregates.ts:277
 msgid "Only keeps the share of open access publications."
 msgstr "Only keeps the share of open access publications."
 
-#: components/dashboard/benchmarkAggregates.ts:285
+#: components/dashboard/benchmarkAggregates.ts:281
 msgid "Output volume"
 msgstr "Output volume"
 
-#: components/dashboard/benchmarkAggregates.ts:286
+#: components/dashboard/benchmarkAggregates.ts:282
 msgid "Only keeps the number of publications."
 msgstr "Only keeps the number of publications."
 
-#: components/dashboard/benchmarkAggregates.ts:321
+#: components/dashboard/benchmarkAggregates.ts:317
 msgid "Same country ({ownCountry})"
 msgstr "Same country ({ownCountry})"
 
 #. placeholder {0}: ownDecile + 1
-#: components/dashboard/benchmarkAggregates.ts:344
+#: components/dashboard/benchmarkAggregates.ts:340
 msgid "Same size bracket (decile {0}/{nDeciles})"
 msgstr "Same size bracket (decile {0}/{nDeciles})"
 
-#: components/dashboard/benchmarkAggregates.ts:385
+#: components/dashboard/benchmarkAggregates.ts:381
 msgid "Multidisciplinary universities with health"
 msgstr "Multidisciplinary universities with health"
 
@@ -7852,7 +7852,7 @@ msgid "Shared publications per year, for the main countries (excluding France)"
 msgstr "Shared publications per year, for the main countries (excluding France)"
 
 #: components/dashboard/charts/CountryFundersChart.tsx:32
-#: components/dashboard/fundersAggregates.ts:37
+#: components/dashboard/fundersAggregates.ts:38
 msgid "Europe"
 msgstr "Europe"
 
@@ -7900,7 +7900,7 @@ msgstr "Dot size ∝ number of co-publications · drag and zoom to explore"
 
 #: components/dashboard/charts/CountryTrendChart.tsx:49
 #: components/dashboard/countryKpis.ts:21
-#: components/dashboard/partnerKpis.ts:135
+#: components/dashboard/partnerKpis.ts:134
 msgid "Co-publications"
 msgstr "Co-publications"
 
@@ -8244,12 +8244,12 @@ msgstr "{0} without another foreign country"
 #. placeholder {0}: fmtNumber(f.units.without)
 #. placeholder {0}: fmtNumber(withoutLab)
 #: components/dashboard/countryKpis.ts:63
-#: components/dashboard/partnerKpis.ts:175
+#: components/dashboard/partnerKpis.ts:174
 msgid "{0} publications without identified lab"
 msgstr "{0} publications without identified lab"
 
 #: components/dashboard/countryKpis.ts:70
-#: components/dashboard/partnerKpis.ts:188
+#: components/dashboard/partnerKpis.ts:187
 #: components/reports/ReportEditor.tsx:794
 msgid "Large collaborations"
 msgstr "Large collaborations"
@@ -8257,7 +8257,7 @@ msgstr "Large collaborations"
 #. placeholder {0}: fmtNumber(f.large)
 #. placeholder {0}: fmtNumber(large)
 #: components/dashboard/countryKpis.ts:72
-#: components/dashboard/partnerKpis.ts:190
+#: components/dashboard/partnerKpis.ts:189
 msgid "{0} publications with more than {LARGE_COLLAB_AUTHORS} authors"
 msgstr "{0} publications with more than {LARGE_COLLAB_AUTHORS} authors"
 
@@ -8373,7 +8373,7 @@ msgstr "Publication rate per research FTE, age pyramid and most prolific authors
 
 #: components/dashboard/dashboardNav.ts:99
 #: components/dashboard/report/reportCatalog.ts:97
-#: components/dashboard/report/reportTables.ts:59
+#: components/dashboard/report/reportTables.ts:60
 msgid "Teams"
 msgstr "Teams"
 
@@ -8657,19 +8657,19 @@ msgstr "Publications per member lab (a co-signed publication counts for each lab
 msgid "Source coverage by year"
 msgstr "Source coverage by year"
 
-#: components/dashboard/fundersAggregates.ts:36
+#: components/dashboard/fundersAggregates.ts:37
 msgid "ANR"
 msgstr "ANR"
 
-#: components/dashboard/fundersAggregates.ts:38
+#: components/dashboard/fundersAggregates.ts:39
 msgid "National research"
 msgstr "National research"
 
-#: components/dashboard/fundersAggregates.ts:39
+#: components/dashboard/fundersAggregates.ts:40
 msgid "Regional"
 msgstr "Regional"
 
-#: components/dashboard/fundersAggregates.ts:41
+#: components/dashboard/fundersAggregates.ts:42
 msgid "Private / foundations"
 msgstr "Private / foundations"
 
@@ -8683,7 +8683,7 @@ msgid "In a foreign language"
 msgstr "In a foreign language"
 
 #: components/dashboard/kpiItems.ts:53
-#: components/dashboard/themeKpis.ts:104
+#: components/dashboard/themeKpis.ts:103
 msgid "Publications with APC"
 msgstr "Publications with APC"
 
@@ -8713,7 +8713,7 @@ msgid "staff not matched"
 msgstr "staff not matched"
 
 #: components/dashboard/kpiItems.ts:94
-#: components/dashboard/partnerKpis.ts:221
+#: components/dashboard/partnerKpis.ts:220
 msgid "Known FWCI"
 msgstr "Known FWCI"
 
@@ -8919,77 +8919,77 @@ msgid "Researchers in a cross-pole pair"
 msgstr "Researchers in a cross-pole pair"
 
 #. placeholder {0}: fmtNumber(rank.of)
-#: components/dashboard/partnerKpis.ts:154
+#: components/dashboard/partnerKpis.ts:153
 msgid "of {0} foreign partners"
 msgstr "of {0} foreign partners"
 
 #. placeholder {0}: fmtNumber(rank.of)
-#: components/dashboard/partnerKpis.ts:155
+#: components/dashboard/partnerKpis.ts:154
 msgid "of {0} French partners"
 msgstr "of {0} French partners"
 
 #. placeholder {0}: rank.name
-#: components/dashboard/partnerKpis.ts:158
+#: components/dashboard/partnerKpis.ts:157
 msgid "Rank of {0}"
 msgstr "Rank of {0}"
 
-#: components/dashboard/partnerKpis.ts:158
+#: components/dashboard/partnerKpis.ts:157
 msgid "Partner rank"
 msgstr "Partner rank"
 
 #. placeholder {0}: rank.countryRank
-#: components/dashboard/partnerKpis.ts:160
+#: components/dashboard/partnerKpis.ts:159
 msgid "{0} in {country}"
 msgstr "{0} in {country}"
 
-#: components/dashboard/partnerKpis.ts:205
+#: components/dashboard/partnerKpis.ts:204
 msgid "reference: {text}"
 msgstr "reference: {text}"
 
-#: components/dashboard/partnerKpis.ts:209
+#: components/dashboard/partnerKpis.ts:208
 msgid "Median FWCI"
 msgstr "Median FWCI"
 
-#: components/dashboard/partnerKpis.ts:215
+#: components/dashboard/partnerKpis.ts:214
 msgid "Top 10% share"
 msgstr "Top 10% share"
 
 #. placeholder {0}: Math.round(c.coverage * 100)
-#: components/dashboard/partnerKpis.ts:224
+#: components/dashboard/partnerKpis.ts:223
 msgid "{0}% compared with the reference"
 msgstr "{0}% compared with the reference"
 
-#: components/dashboard/partnerKpis.ts:225
+#: components/dashboard/partnerKpis.ts:224
 msgid "reference too thin"
 msgstr "reference too thin"
 
-#: components/dashboard/phase4Aggregates.ts:25
+#: components/dashboard/phase4Aggregates.ts:21
 msgid "Current subscription (NU)"
 msgstr "Current subscription (NU)"
 
-#: components/dashboard/phase4Aggregates.ts:26
+#: components/dashboard/phase4Aggregates.ts:22
 msgid "Archives (former subscription)"
 msgstr "Archives (former subscription)"
 
-#: components/dashboard/phase4Aggregates.ts:27
+#: components/dashboard/phase4Aggregates.ts:23
 #: components/dashboard/publicationFilters.ts:266
-#: components/dashboard/themeKpis.ts:100
+#: components/dashboard/themeKpis.ts:99
 msgid "National licence (ISTEX)"
 msgstr "National licence (ISTEX)"
 
-#: components/dashboard/phase4Aggregates.ts:28
+#: components/dashboard/phase4Aggregates.ts:24
 msgid "Open access listed in Nantilus"
 msgstr "Open access listed in Nantilus"
 
-#: components/dashboard/phase4Aggregates.ts:29
+#: components/dashboard/phase4Aggregates.ts:25
 msgid "Open access not listed"
 msgstr "Open access not listed"
 
-#: components/dashboard/phase4Aggregates.ts:30
+#: components/dashboard/phase4Aggregates.ts:26
 msgid "Closed access, unavailable at NU"
 msgstr "Closed access, unavailable at NU"
 
-#: components/dashboard/phase4Aggregates.ts:31
+#: components/dashboard/phase4Aggregates.ts:27
 msgid "Access not determined"
 msgstr "Access not determined"
 
@@ -10048,76 +10048,76 @@ msgstr "Page {0} / {1}"
 
 #. placeholder {0}: fmtNumber(members.length)
 #. placeholder {1}: Math.round((members.length / Math.max(1, total)) * 100)
-#: components/dashboard/report/reportAi.ts:81
+#: components/dashboard/report/reportAi.ts:80
 msgid "{0} publications ({1}% of the corpus)"
 msgstr "{0} publications ({1}% of the corpus)"
 
 #. placeholder {0}: trend.change > 0 ? '+' : ''
 #. placeholder {1}: trend.change
-#: components/dashboard/report/reportAi.ts:85
+#: components/dashboard/report/reportAi.ts:84
 msgid "trend {0}{1}%"
 msgstr "trend {0}{1}%"
 
 #. placeholder {0}: top.join(', ')
-#: components/dashboard/report/reportAi.ts:91
+#: components/dashboard/report/reportAi.ts:90
 msgid "labs: {0}"
 msgstr "labs: {0}"
 
 #. placeholder {0}: top.join(', ')
-#: components/dashboard/report/reportAi.ts:91
+#: components/dashboard/report/reportAi.ts:90
 msgid "teams: {0}"
 msgstr "teams: {0}"
 
 #. placeholder {0}: fmtNumber(researchers)
-#: components/dashboard/report/reportAi.ts:94
+#: components/dashboard/report/reportAi.ts:93
 msgid "{0} researchers involved"
 msgstr "{0} researchers involved"
 
 #. placeholder {0}: fwci.toLocaleString(numberLocale(), { maximumFractionDigits: 2 })
-#: components/dashboard/report/reportAi.ts:97
+#: components/dashboard/report/reportAi.ts:96
 msgid "median FWCI {0}"
 msgstr "median FWCI {0}"
 
 #. placeholder {0}: fmtNumber(unthemed)
-#: components/dashboard/report/reportAi.ts:163
+#: components/dashboard/report/reportAi.ts:162
 msgid "*{0} publications do not fall into any of these themes.*"
 msgstr "*{0} publications do not fall into any of these themes.*"
 
-#: components/dashboard/report/reportAi.ts:199
+#: components/dashboard/report/reportAi.ts:198
 msgid "Impact indicators"
 msgstr "Impact indicators"
 
-#: components/dashboard/report/reportAi.ts:200
+#: components/dashboard/report/reportAi.ts:199
 msgid "without the publications of more than {maxAuthors} authors"
 msgstr "without the publications of more than {maxAuthors} authors"
 
-#: components/dashboard/report/reportAi.ts:228
+#: components/dashboard/report/reportAi.ts:227
 msgid "Cooperation leads"
 msgstr "Cooperation leads"
 
-#: components/dashboard/report/reportAi.ts:228
+#: components/dashboard/report/reportAi.ts:227
 msgid "Leads for action"
 msgstr "Leads for action"
 
-#: components/dashboard/report/reportAi.ts:231
+#: components/dashboard/report/reportAi.ts:230
 msgid "Key points"
 msgstr "Key points"
 
 #. placeholder {0}: b.reviewedBy
 #. placeholder {1}: b.reviewedAt ?? ''
-#: components/dashboard/report/reportAi.ts:252
+#: components/dashboard/report/reportAi.ts:251
 msgid "Text generated by AI ({who}) — reviewed by {0} on {1}"
 msgstr "Text generated by AI ({who}) — reviewed by {0} on {1}"
 
-#: components/dashboard/report/reportAi.ts:253
+#: components/dashboard/report/reportAi.ts:252
 msgid "Text generated by AI ({who}) — not reviewed yet"
 msgstr "Text generated by AI ({who}) — not reviewed yet"
 
-#: components/dashboard/report/reportAi.ts:257
+#: components/dashboard/report/reportAi.ts:256
 msgid "AI summary"
 msgstr "AI summary"
 
-#: components/dashboard/report/reportAi.ts:258
+#: components/dashboard/report/reportAi.ts:257
 msgid "AI analysis by major theme"
 msgstr "AI analysis by major theme"
 
@@ -10133,11 +10133,11 @@ msgstr "Researcher pairs by couple of labs"
 msgid "Number of pairs, not of publications"
 msgstr "Number of pairs, not of publications"
 
-#: components/dashboard/report/reportTables.ts:45
+#: components/dashboard/report/reportTables.ts:46
 msgid "List of publications"
 msgstr "List of publications"
 
-#: components/dashboard/report/reportTables.ts:80
+#: components/dashboard/report/reportTables.ts:81
 msgid "Years"
 msgstr "Years"
 
@@ -10401,62 +10401,62 @@ msgstr "Partnerships for the goals"
 msgid "SDG {id}"
 msgstr "SDG {id}"
 
-#: components/dashboard/sdgAggregates.ts:68
+#: components/dashboard/sdgAggregates.ts:69
 msgid "Other SDGs"
 msgstr "Other SDGs"
 
-#: components/dashboard/themeKpis.ts:45
+#: components/dashboard/themeKpis.ts:44
 msgid "articles without funder: {text}"
 msgstr "articles without funder: {text}"
 
-#: components/dashboard/themeKpis.ts:49
+#: components/dashboard/themeKpis.ts:48
 msgid "Funded publications"
 msgstr "Funded publications"
 
-#: components/dashboard/themeKpis.ts:51
+#: components/dashboard/themeKpis.ts:50
 msgid "{coverage}% of the corpus acknowledges a funder"
 msgstr "{coverage}% of the corpus acknowledges a funder"
 
-#: components/dashboard/themeKpis.ts:55
+#: components/dashboard/themeKpis.ts:54
 msgid "ANR-funded"
 msgstr "ANR-funded"
 
-#: components/dashboard/themeKpis.ts:56
+#: components/dashboard/themeKpis.ts:55
 msgid "European funding"
 msgstr "European funding"
 
-#: components/dashboard/themeKpis.ts:59
+#: components/dashboard/themeKpis.ts:58
 msgid "Median FWCI of funded articles"
 msgstr "Median FWCI of funded articles"
 
-#: components/dashboard/themeKpis.ts:65
+#: components/dashboard/themeKpis.ts:64
 msgid "Top 10% share of funded articles"
 msgstr "Top 10% share of funded articles"
 
 #. placeholder {0}: j.topJournal.name
-#: components/dashboard/themeKpis.ts:86
+#: components/dashboard/themeKpis.ts:85
 msgid "most frequent: {0}"
 msgstr "most frequent: {0}"
 
-#: components/dashboard/themeKpis.ts:90
+#: components/dashboard/themeKpis.ts:89
 msgid "Q1 journals"
 msgstr "Q1 journals"
 
 #. placeholder {0}: fmtNumber(withQuartile.length)
-#: components/dashboard/themeKpis.ts:92
+#: components/dashboard/themeKpis.ts:91
 msgid "of the {0} publications with a quartile"
 msgstr "of the {0} publications with a quartile"
 
-#: components/dashboard/themeKpis.ts:99
+#: components/dashboard/themeKpis.ts:98
 msgid "Accessible at NU"
 msgstr "Accessible at NU"
 
-#: components/dashboard/themeKpis.ts:112
+#: components/dashboard/themeKpis.ts:111
 msgid "Signature charter compliance"
 msgstr "Signature charter compliance"
 
 #. placeholder {0}: fmtNumber(charte.analysable)
-#: components/dashboard/themeKpis.ts:114
+#: components/dashboard/themeKpis.ts:113
 msgid "of the {0} analysable publications"
 msgstr "of the {0} analysable publications"
 

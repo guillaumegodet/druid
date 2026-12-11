@@ -26,6 +26,7 @@ import { SunburstChart } from './charts/SunburstChart';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
+import { subTabClass } from './subTabClass';
 
 const Empty: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">{children}</div>
@@ -157,18 +158,11 @@ export const InternationalTab: React.FC<{ dataset: DashboardDataset; range: Year
     [publications, range, countryNames, i18n.locale],
   );
 
-  const viewBtn = (active: boolean) =>
-    `pill px-3 py-1 text-xs transition-colors cursor-pointer ${
-      active
-        ? 'bg-accent text-ink shadow-nav-active'
-        : 'bg-white/50 dark:bg-white/5 text-muted dark:text-[#c3beb0] hover:bg-white dark:hover:bg-white/10'
-    }`;
-
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-1.5">
         {VIEWS.map(({ key, label }) => (
-          <button key={key} type="button" className={viewBtn(view === key)} onClick={() => setView(key)}>
+          <button key={key} type="button" className={subTabClass(view === key)} onClick={() => setView(key)}>
             {t(label)}
           </button>
         ))}

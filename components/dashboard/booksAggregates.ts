@@ -4,6 +4,7 @@
 
 import { DashboardPublication } from './types';
 import { CountItem, YearRange } from './overviewAggregates';
+import { inYear } from './yearRange';
 
 /** Publication types considered as « ouvrages » (books), fixed order (= color slot). */
 const BOOK_TYPES = [
@@ -27,9 +28,7 @@ export function aggregateBooks(
   const bookKeys = new Set(BOOK_TYPES);
   const inRange = pubs.filter(
     (p) =>
-      typeof p.year === 'number' &&
-      p.year >= range.start &&
-      p.year <= range.end &&
+      inYear(p, range) &&
       p.pubType != null &&
       bookKeys.has(p.pubType),
   );

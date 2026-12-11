@@ -7,6 +7,7 @@
 import { AuthorMeta, DashboardPublication } from './types';
 import { CountItem, YearRange } from './overviewAggregates';
 import { countsForResearchers } from './editorialEntries';
+import { inRangePubs } from './yearRange';
 
 export const TEAM_UNKNOWN = 'Non identifié';
 export const TEAM_OTHER = 'Autres';
@@ -23,11 +24,6 @@ export interface StackedByCategory {
   series: { name: string; data: number[] }[]; // e.g. types
 }
 
-function inRangePubs(pubs: DashboardPublication[], range: YearRange): DashboardPublication[] {
-  return pubs.filter(
-    (p) => typeof p.year === 'number' && p.year >= range.start && p.year <= range.end,
-  );
-}
 
 function teamYears(pubs: DashboardPublication[]): number[] {
   return Array.from(

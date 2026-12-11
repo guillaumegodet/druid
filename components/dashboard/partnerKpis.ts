@@ -17,6 +17,7 @@ import type { YearRange } from './overviewAggregates';
 import type { PubFilters } from './publicationFilters';
 import type { DashboardDataset, DashboardPublication } from './types';
 import { fmtNumber, ratioPct } from '../../lib/format';
+import { inRangePubs } from './yearRange';
 
 /** Threshold of « large collaborations » (decision D2, same as PartnerBreakdownSection). */
 export const LARGE_COLLAB_AUTHORS = 50;
@@ -25,8 +26,6 @@ const MIN_REFERENCE = 5;
 /** Open access statuses (OpenAlex oa_status), shared with the country focus. */
 export const OPEN_STATUSES = new Set(['diamond', 'gold', 'green', 'hybrid', 'bronze']);
 
-const inRange = (pubs: DashboardPublication[], r: YearRange) =>
-  pubs.filter((p) => typeof p.year === 'number' && p.year >= r.start && p.year <= r.end);
 
 export function median(values: number[]): number | null {
   if (!values.length) return null;
@@ -42,8 +41,8 @@ export function halfTrend(pubs: DashboardPublication[], r: YearRange) {
   if (half < 1) return null;
   const first = { start: r.start, end: r.start + half - 1 };
   const second = { start: r.end - half + 1, end: r.end };
-  const a = inRange(pubs, first).length;
-  const b = inRange(pubs, second).length;
+  const a = inRangePubs(pubs, first).length;
+  const b = inRangePubs(pubs, second).length;
   return { first, second, a, b, change: a > 0 ? Math.round(((b - a) / a) * 100) : null };
 }
 
@@ -92,8 +91,8 @@ export function compareImpact(
 ): ImpactComparison {
   const keep = (p: DashboardPublication) =>
     typeof p.fwci === 'number' && (maxAuthors == null || typeof p.authorCount !== 'number' || p.authorCount <= maxAuthors);
-  const co = inRange(copubs, r).filter(keep);
-  const ref = inRange(source, r).filter((p) => p.isInternational === true && keep(p));
+  const co = inRangePubs(copubs, r).filter(keep);
+  const ref = inRangePubs(source, r).filter((p) => p.isInternational === true && keep(p));
   const primary = (p: DashboardPublication) => p.subfields[0] ?? '';
   const top10 = (ps: DashboardPublication[]) => (ps.length ? ps.filter((p) => p.isTop10Percent === true).length / ps.length : null);
 
@@ -130,7 +129,7 @@ export interface PartnerKpiContext {
 
 /** Volume, trend, rank, people and labs of the collaboration. */
 export function partnerKpiItems(dataset: DashboardDataset, range: YearRange, ctx: PartnerKpiContext): KpiItem[] {
-  const pubs = inRange(dataset.publications, range);
+  const pubs = inRangePubs(dataset.publications, range);
   const n = pubs.length;
   const items: KpiItem[] = [{ key: 'copubs', label: i18n._(msg`Co-publications`), value: fmtNumber(n) }];
 
@@ -147,7 +146,7 @@ export function partnerKpiItems(dataset: DashboardDataset, range: YearRange, ctx
   }
 
   const key = ctx.filters.partnerKeys?.[0];
-  const rank = key && ctx.source ? partnerRank(inRange(ctx.source.publications, range), key) : null;
+  const rank = key && ctx.source ? partnerRank(inRangePubs(ctx.source.publications, range), key) : null;
   if (rank) {
     const country = rank.countryCode ? countryLabel(rank.countryCode, ctx.source!.countryNames) : null;
     const rankHint = rank.scope === 'international'

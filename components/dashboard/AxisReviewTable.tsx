@@ -13,6 +13,7 @@ import type { AxisReview, AxisReviewDecision } from '../../lib/publications/axis
 import { autoAxisOf, reviewProgress, reviewSample } from '../../lib/publications/axisReviewStats';
 import { numberLocale } from '../../lib/i18n';
 import { doiUrl } from '../../lib/doi';
+import { inRangePubs } from './yearRange';
 
 const PAGE_SIZE = 25;
 type StatusFilter = 'all' | 'todo' | 'reviewed' | 'sample' | AxisReviewDecision;
@@ -65,7 +66,7 @@ export const AxisReviewTable: React.FC<{
   const [draftNote, setDraftNote] = useState('');
 
   const inRange = useMemo(
-    () => publications.filter((p) => typeof p.year === 'number' && p.year >= range.start && p.year <= range.end),
+    () => inRangePubs(publications, range),
     [publications, range],
   );
   const progress = useMemo(() => reviewProgress(inRange, reviews.index, axes, AXE_OTHER), [inRange, reviews.index, axes]);

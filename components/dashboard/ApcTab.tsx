@@ -19,6 +19,8 @@ import { numberLocale } from '../../lib/i18n';
 import { doiUrl } from '../../lib/doi';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { saveCsv } from '../../lib/download';
+import { inYear } from './yearRange';
+import { subTabClass } from './subTabClass';
 
 const PAGE_SIZE = 25;
 
@@ -53,10 +55,7 @@ interface DealAggregates {
 function aggregateDeal(pubs: DashboardPublication[], range: YearRange): DealAggregates {
   const inRange = pubs.filter(
     (p) =>
-      p.publisherDeal &&
-      typeof p.year === 'number' &&
-      p.year >= range.start &&
-      p.year <= range.end,
+      p.publisherDeal && inYear(p, range),
   );
   const oa = inRange.filter((p) => isDealOa(p.publisherDeal));
   const optOut = inRange.filter((p) => p.publisherDeal!.model === 'subscription');
@@ -82,7 +81,7 @@ interface ApcAggregates {
 export function aggregateApc(pubs: DashboardPublication[], range: YearRange): ApcAggregates {
   const inRange = pubs.filter(
     (p) =>
-      typeof p.year === 'number' && p.year >= range.start && p.year <= range.end && p.hasApc,
+      inYear(p, range) && p.hasApc,
   );
   const eurs = inRange.map(oaEurOf).filter((v): v is number => v != null);
   const totalEur = eurs.reduce((s, v) => s + v, 0);
@@ -530,10 +529,7 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
       dataset.publications
         .filter(
           (p) =>
-            p.publisherDeal &&
-            typeof p.year === 'number' &&
-            p.year >= range.start &&
-            p.year <= range.end,
+            p.publisherDeal && inYear(p, range),
         )
         .sort((a, b) => sortAmount(b) - sortAmount(a)),
     [dataset.publications, range],
@@ -547,12 +543,6 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
     { key: 'deal', label: tr`Publisher agreements` },
     ...(openapc ? [{ key: 'openapc' as ApcSubTab, label: tr`Actual spending (OpenAPC)` }] : []),
   ];
-  const subBtn = (active: boolean) =>
-    `pill px-3 py-1 text-xs transition-colors cursor-pointer ${
-      active
-        ? 'bg-accent text-ink shadow-nav-active'
-        : 'bg-white/50 dark:bg-white/5 text-muted dark:text-[#c3beb0] hover:bg-white dark:hover:bg-white/10'
-    }`;
 
   const pageCount = Math.max(1, Math.ceil(dealRows.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount - 1);
@@ -592,7 +582,7 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
       {/* Sub-tab bar: 3 approaches (estimate / publisher agreement / actual spending) */}
       <div className="flex flex-wrap items-center gap-1.5">
         {subTabs.map(({ key, label }) => (
-          <button key={key} type="button" className={subBtn(sub === key)} onClick={() => setSub(key)}>
+          <button key={key} type="button" className={subTabClass(sub === key)} onClick={() => setSub(key)}>
             {label}
           </button>
         ))}
