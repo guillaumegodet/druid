@@ -5,11 +5,10 @@
 //
 // Pure: the records come from the repository, the « unknown » answers from the `membership_unknown` table. No Lingui
 // macro (bundled in server-api.cjs).
-import type { MembershipType, Researcher } from '../types';
+import { Presence, type MembershipType, type Researcher } from '../types';
 import { normalizeAcronym } from './normalize';
-import { fuzzyDateLowerBound, fuzzyDatePrecision, fuzzyDateYear, todayIso } from './dates';
+import { fuzzyDateLowerBound, fuzzyDatePrecision, fuzzyDateUpperBound, fuzzyDateYear, todayIso } from './dates';
 import { hasEmeritusTrace } from './emeritus';
-import { isCurrentMembership } from './followUpSummary';
 
 type Membership = NonNullable<Researcher['affiliations']>[number];
 
@@ -104,6 +103,13 @@ export interface LabQuality {
 }
 
 const labKey = (lab: unknown): string => normalizeAcronym(String(lab ?? '').trim());
+const PARKING_LAB = 'zzz';
+
+/** Is a membership of a record current in its lab (presence of the record, row not historical, end not passed)? Also
+ * the memberships counted by the summary (lib/followUpSummary.ts). */
+export const isCurrentMembership = (r: Researcher, a: Membership, today: string): boolean =>
+  r.presence !== Presence.PARTI && a.role !== 'HISTORIQUE' && labKey(a.structureName) !== PARKING_LAB
+  && !(a.endDate && fuzzyDateUpperBound(a.endDate) && fuzzyDateUpperBound(a.endDate) < today);
 
 /** Id of a membership (its directory row): carried by the membership when the person has several, by the record when
  * it has one (lib/directory/people.ts groups the rows of a person). */

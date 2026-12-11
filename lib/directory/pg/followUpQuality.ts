@@ -8,8 +8,7 @@ import type { DB } from '../../db/schema.gen';
 import type { Db } from '../../db/client';
 import { ApiError } from '../errors';
 import { normalizeAcronym } from '../../normalize';
-import { isCurrentMembership } from '../../followUpSummary';
-import { computeQuality, membershipIdOf, proposalFor, UNKNOWN_FIELDS, type UnknownAnswers, type UnknownField } from '../../followUpQuality';
+import { computeQuality, isCurrentMembership, membershipIdOf, proposalFor, UNKNOWN_FIELDS, type UnknownAnswers, type UnknownField } from '../../followUpQuality';
 import type { CommandContext, DirectoryCommands, DirectoryRepository, DirectoryScope } from '../ports';
 
 interface FollowUpQualityDeps {

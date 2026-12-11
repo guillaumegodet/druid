@@ -10,9 +10,10 @@ import { sql, type Kysely } from 'kysely';
 import type { DB } from './db/schema.gen';
 import { Presence, StructureLevel, type Researcher } from '../types';
 import { normalizeAcronym } from './normalize';
-import { fuzzyDateLowerBound, fuzzyDateUpperBound, todayIso } from './dates';
+import { fuzzyDateLowerBound, todayIso } from './dates';
 import { isConfirmationStale } from './confirmation';
 import { DEFAULT_HIDDEN_CATEGORIES } from './ldapCategories';
+import { isCurrentMembership } from './followUpQuality';
 import { UNIFIED_ALIGN_SOURCES, type AlignMode, type PersonAlignRow } from './directory/alignments';
 import type { AlignCommands, DirectoryRepository } from './directory/ports';
 import {
@@ -93,11 +94,6 @@ const monthsAgo = (now: Date, months: number): string => {
 type Counter = Map<string, number>;
 const bump = (m: Counter, key: string, n = 1) => m.set(key, (m.get(key) ?? 0) + n);
 const labKey = (lab: unknown): string => normalizeAcronym(String(lab ?? '').trim());
-
-/** Is a membership of a record current in its lab (presence of the record, row not historical, end not passed)? */
-export const isCurrentMembership = (r: Researcher, a: NonNullable<Researcher['affiliations']>[number], today: string): boolean =>
-  r.presence !== Presence.PARTI && a.role !== 'HISTORIQUE' && labKey(a.structureName) !== PARKING_LAB
-  && !(a.endDate && fuzzyDateUpperBound(a.endDate) && fuzzyDateUpperBound(a.endDate) < today);
 
 /** Alignment cases per lab and family, counted in people (pure: the rows of both modes and the records). */
 export const countAlignment = (diffs: PersonAlignRow[][], people: Researcher[], today: string): Map<string, Record<AlignFamily, number>> => {
