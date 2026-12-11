@@ -3,8 +3,7 @@
 // PostgreSQL (lib/directory/pg/*); the Grist one, kept since the migration
 // (docs/decisions/0001-postgresql-seul-stockage.md), was
 // removed with the Grist storage. Types only: no module imports an implementation through this file.
-import type { FieldProvenance, FieldSourceDetail, IdentifierSourceDetail, MembershipConfirmation, MembershipListEntry, Researcher, Structure } from '../../types';
-import type { ValidationInfo } from '../validation';
+import type { FieldProvenance, FieldSourceDetail, IdentifierSourceDetail, MembershipConfirmation, MembershipListEntry, Researcher, Structure, ValidationInfo } from '../../types';
 import type { DuplicatesDiff } from './duplicates';
 import type { AbesExportMark, GristRecord, Institution, MergeLogEntry } from './gristMapping';
 import type { AnnuaireColumnMeta } from './annuaireWrite';

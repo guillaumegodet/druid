@@ -1,7 +1,8 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import type { DashboardFamily, DashboardFamilyDef, DashboardTab } from './dashboardNav';
+import type { DashboardFamily, DashboardFamilyDef } from './dashboardNav';
+import type { DashboardTab } from '../../lib/navTabs';
 import { FAMILY_ICONS } from './familyIcons';
 
 /**

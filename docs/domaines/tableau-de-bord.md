@@ -19,7 +19,8 @@ Trois usages en dérivent :
 | Fichier | Rôle |
 |---|---|
 | `components/DashboardPage.tsx` | la page : choix de la structure, période, périmètre, familles, onglets |
-| `components/dashboard/dashboardNav.ts` | les sept familles et leurs vues (clés d'URL) |
+| `components/dashboard/dashboardNav.ts` | les sept familles et leurs vues |
+| `lib/navTabs.ts` | les clés des vues (URL `?tab=`, liens d'aide, catalogue des rapports) |
 | `components/dashboard/tabAvailability.ts` | règle unique de visibilité d'un onglet (page et catalogue des rapports) |
 | `components/dashboard/*Tab.tsx`, `*Aggregates.ts` | un onglet et ses agrégations |
 | `components/dashboard/types.ts` | forme de l'export (`DashboardDataset`, `DashboardPublication`) |

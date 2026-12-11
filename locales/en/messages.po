@@ -13,35 +13,35 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: App.tsx:157
+#: App.tsx:158
 msgid "Error computing the LDAP diff"
 msgstr "Error computing the LDAP diff"
 
-#: App.tsx:174
-#: App.tsx:180
+#: App.tsx:175
+#: App.tsx:181
 msgid "Researcher not found in the loaded scope"
 msgstr "Researcher not found in the loaded scope"
 
-#: App.tsx:198
+#: App.tsx:199
 msgid "Researcher of the task not found in the loaded scope"
 msgstr "Researcher of the task not found in the loaded scope"
 
-#: App.tsx:360
+#: App.tsx:361
 msgid "Error reading LDAP candidates"
 msgstr "Error reading LDAP candidates"
 
 #. placeholder {0}: trig.status
-#: App.tsx:392
+#: App.tsx:393
 msgid "LDAP search trigger failed: {0}"
 msgstr "LDAP search trigger failed: {0}"
 
-#: App.tsx:406
+#: App.tsx:407
 msgid "Error during the LDAP search"
 msgstr "Error during the LDAP search"
 
 #. placeholder {0}: skippedDuplicates.length
 #. placeholder {1}: skippedDuplicates.map((s) => `${s.uid} → G-${s.existingRowId}`).join(', ')
-#: App.tsx:420
+#: App.tsx:421
 msgid ""
 "\n"
 "{0} skipped: uid already carried by another row of the same lab ({1}) — use “Merge”."
@@ -50,138 +50,138 @@ msgstr ""
 "{0} skipped: uid already carried by another row of the same lab ({1}) — use “Merge”.\n"
 "{0} skipped: uid already carried by another row of the same lab ({1}) — use “Merge”."
 
-#: App.tsx:422
+#: App.tsx:423
 msgid "LDAP attachment: {updated} record(s) attached (uid_dyna written to the directory).{skippedMsg}"
 msgstr "LDAP attachment: {updated} record(s) attached (uid_dyna written to the directory).{skippedMsg}"
 
-#: App.tsx:424
+#: App.tsx:425
 msgid "Error attaching LDAP records"
 msgstr "Error attaching LDAP records"
 
 #. placeholder {0}: err.updated
 #. placeholder {1}: apiErrorText(err)
-#: App.tsx:431
+#: App.tsx:432
 msgid "LDAP attachment interrupted after {0} record(s) written — {1}"
 msgstr "LDAP attachment interrupted after {0} record(s) written — {1}"
 
-#: App.tsx:508
-#: App.tsx:515
+#: App.tsx:509
+#: App.tsx:516
 msgid "Server error"
 msgstr "Server error"
 
 #. placeholder {0}: sData.count
 #. placeholder {1}: pData.count
 #. placeholder {2}: pData.skipped ? t`, ${pData.skipped} skipped (no uid)` : ''
-#: App.tsx:516
+#: App.tsx:517
 msgid "SoVisu+ files updated: {0} structures (structures.csv), {1} people (people.csv){2}."
 msgstr "SoVisu+ files updated: {0} structures (structures.csv), {1} people (people.csv){2}."
 
 #. placeholder {0}: pData.skipped
-#: App.tsx:516
+#: App.tsx:517
 msgid ", {0} skipped (no uid)"
 msgstr ", {0} skipped (no uid)"
 
-#: App.tsx:518
+#: App.tsx:519
 msgid "Error synchronizing with SoVisu+"
 msgstr "Error synchronizing with SoVisu+"
 
-#: App.tsx:528
+#: App.tsx:529
 msgid "LDAP synchronization: unavailable on this instance (no server job) — the comparison on the existing cache can still be viewed."
 msgstr "LDAP synchronization: unavailable on this instance (no server job) — the comparison on the existing cache can still be viewed."
 
 #. placeholder {0}: trig.status
-#: App.tsx:538
+#: App.tsx:539
 msgid "LDAP synchronization trigger failed: {0}"
 msgstr "LDAP synchronization trigger failed: {0}"
 
-#: App.tsx:552
+#: App.tsx:553
 msgid "Error during the LDAP synchronization"
 msgstr "Error during the LDAP synchronization"
 
-#: App.tsx:564
+#: App.tsx:565
 msgid "LDAP update applied: {updated} record(s) written to the directory."
 msgstr "LDAP update applied: {updated} record(s) written to the directory."
 
-#: App.tsx:566
+#: App.tsx:567
 msgid "Error writing the LDAP updates"
 msgstr "Error writing the LDAP updates"
 
 #. placeholder {0}: err.updated
 #. placeholder {1}: apiErrorText(err)
-#: App.tsx:573
+#: App.tsx:574
 msgid "LDAP write interrupted after {0} record(s) written — {1}"
 msgstr "LDAP write interrupted after {0} record(s) written — {1}"
 
-#: App.tsx:588
+#: App.tsx:589
 msgid "List applied: {written} membership(s) written to the directory."
 msgstr "List applied: {written} membership(s) written to the directory."
 
-#: App.tsx:590
+#: App.tsx:591
 msgid "Error applying the list"
 msgstr "Error applying the list"
 
-#: App.tsx:616
+#: App.tsx:617
 #: components/researchers/BulkDepartureModal.tsx:99
 msgid "Error while saving"
 msgstr "Error while saving"
 
-#: App.tsx:625
+#: App.tsx:626
 msgid "This record has no directory row."
 msgstr "This record has no directory row."
 
-#: App.tsx:630
+#: App.tsx:631
 msgid "Error deleting the record"
 msgstr "Error deleting the record"
 
-#: App.tsx:663
+#: App.tsx:664
 msgid "Error computing the LDAP structures diff"
 msgstr "Error computing the LDAP structures diff"
 
-#: App.tsx:677
+#: App.tsx:678
 msgid "LDAP structures: {updated} updated, {created} created in the directory."
 msgstr "LDAP structures: {updated} updated, {created} created in the directory."
 
-#: App.tsx:679
+#: App.tsx:680
 msgid "Error writing the LDAP structures"
 msgstr "Error writing the LDAP structures"
 
-#: App.tsx:701
+#: App.tsx:702
 msgid "Error saving the structure"
 msgstr "Error saving the structure"
 
-#: App.tsx:710
+#: App.tsx:711
 msgid "Profile {candidateId} flagged “Mixed identity” for {displayName}.\n"
 "Note (optional): who owns what, what should be split…"
 msgstr "Profile {candidateId} flagged “Mixed identity” for {displayName}.\n"
 "Note (optional): who owns what, what should be split…"
 
-#: App.tsx:719
+#: App.tsx:720
 msgid "Error loading the unified view"
 msgstr "Error loading the unified view"
 
-#: App.tsx:727
+#: App.tsx:728
 msgid "Unified alignment: unavailable on this instance (no server job to launch a run) — the review of already computed candidates can still be viewed."
 msgstr "Unified alignment: unavailable on this instance (no server job to launch a run) — the review of already computed candidates can still be viewed."
 
-#: App.tsx:741
+#: App.tsx:742
 msgid "Error during the unified alignment"
 msgstr "Error during the unified alignment"
 
-#: App.tsx:758
-#: App.tsx:774
+#: App.tsx:759
+#: App.tsx:775
 msgid "Error writing (unified view)"
 msgstr "Error writing (unified view)"
 
-#: App.tsx:807
+#: App.tsx:808
 msgid "Error rejecting the candidate"
 msgstr "Error rejecting the candidate"
 
-#: App.tsx:973
+#: App.tsx:974
 msgid "Loading dashboard…"
 msgstr "Loading dashboard…"
 
-#: App.tsx:994
-#: App.tsx:1007
+#: App.tsx:995
+#: App.tsx:1008
 #: components/admin/EstablishmentAdmin.tsx:85
 #: components/admin/SourcePrioritiesAdmin.tsx:83
 #: components/dashboard/CallCandidates.tsx:123
@@ -204,20 +204,20 @@ msgstr "Loading dashboard…"
 msgid "Loading…"
 msgstr "Loading…"
 
-#: App.tsx:1017
+#: App.tsx:1018
 msgid "View not found"
 msgstr "View not found"
 
-#: App.tsx:1041
+#: App.tsx:1042
 msgid "Your account has a “lab” right, but no directory record carries your identifier with a current laboratory — contact an administrator to have your record updated."
 msgstr "Your account has a “lab” right, but no directory record carries your identifier with a current laboratory — contact an administrator to have your record updated."
 
-#: App.tsx:1045
+#: App.tsx:1046
 msgid "No scope has been assigned to you in Druid yet — contact an administrator to attach you to a structure (Keycloak group <0>labo_viewer</0>, or <1>dashboard_viewer</1> under your lab)."
 msgstr "No scope has been assigned to you in Druid yet — contact an administrator to attach you to a structure (Keycloak group <0>labo_viewer</0>, or <1>dashboard_viewer</1> under your lab)."
 
 #. placeholder {0}: UNIFIED_ALIGN_SOURCES.filter((s) => unifiedProgress?.[s]?.running).length
-#: App.tsx:1096
+#: App.tsx:1097
 msgid "Unified alignment: {0} source(s) running"
 msgstr "Unified alignment: {0} source(s) running"
 
@@ -436,42 +436,42 @@ msgstr "Stop the answer"
 msgid "Send"
 msgstr "Send"
 
-#: components/DashboardPage.tsx:354
+#: components/DashboardPage.tsx:355
 #: components/dashboard/FundersTab.tsx:53
 #: components/dashboard/FundersTab.tsx:202
 #: components/researchers/AffiliationHistorySection.tsx:43
 msgid "publications"
 msgstr "publications"
 
-#: components/DashboardPage.tsx:355
+#: components/DashboardPage.tsx:356
 msgid "citations"
 msgstr "citations"
 
-#: components/DashboardPage.tsx:357
+#: components/DashboardPage.tsx:358
 msgid "international"
 msgstr "international"
 
-#: components/DashboardPage.tsx:359
+#: components/DashboardPage.tsx:360
 msgid "members"
 msgstr "members"
 
 #. placeholder {0}: data.lab
-#: components/DashboardPage.tsx:396
+#: components/DashboardPage.tsx:397
 msgid "Dashboard — {0}"
 msgstr "Dashboard — {0}"
 
-#: components/DashboardPage.tsx:396
+#: components/DashboardPage.tsx:397
 #: components/Sidebar.tsx:161
 #: components/StructureDetail.tsx:118
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: components/DashboardPage.tsx:410
+#: components/DashboardPage.tsx:411
 #: components/reports/ReportControls.tsx:44
 msgid "Structure or group"
 msgstr "Structure or group"
 
-#: components/DashboardPage.tsx:412
+#: components/DashboardPage.tsx:413
 #: components/Sidebar.tsx:159
 #: components/reports/ReportControls.tsx:47
 #: components/researchers/UnifiedAlignPage.tsx:606
@@ -479,30 +479,30 @@ msgstr "Structure or group"
 msgid "Structures"
 msgstr "Structures"
 
-#: components/DashboardPage.tsx:420
+#: components/DashboardPage.tsx:421
 #: components/Sidebar.tsx:160
 #: components/reports/ReportControls.tsx:51
 msgid "Groups"
 msgstr "Groups"
 
-#: components/DashboardPage.tsx:431
+#: components/DashboardPage.tsx:432
 msgid "Open the ETL console on this structure"
 msgstr "Open the ETL console on this structure"
 
-#: components/DashboardPage.tsx:432
+#: components/DashboardPage.tsx:433
 msgid "Configure"
 msgstr "Configure"
 
 #. placeholder {0}: excluded.toLocaleString(numberLocale())
-#: components/DashboardPage.tsx:442
+#: components/DashboardPage.tsx:443
 msgid "Affiliation: all publications signed by the structure. Staff: only those with at least one member recognised in the staff list ({0} publications excluded for lack of a match)."
 msgstr "Affiliation: all publications signed by the structure. Staff: only those with at least one member recognised in the staff list ({0} publications excluded for lack of a match)."
 
-#: components/DashboardPage.tsx:443
+#: components/DashboardPage.tsx:444
 msgid "Affiliation: all publications signed by the structure. Staff: only those with at least one member recognised in the staff list."
 msgstr "Affiliation: all publications signed by the structure. Staff: only those with at least one member recognised in the staff list."
 
-#: components/DashboardPage.tsx:448
+#: components/DashboardPage.tsx:449
 #: components/dashboard/report/composeReportPdf.ts:28
 #: components/reports/AddToReportDialog.tsx:77
 #: components/reports/AddToReportDialog.tsx:82
@@ -510,7 +510,7 @@ msgstr "Affiliation: all publications signed by the structure. Staff: only those
 msgid "Affiliation"
 msgstr "Affiliation"
 
-#: components/DashboardPage.tsx:449
+#: components/DashboardPage.tsx:450
 #: components/dashboard/StaffSection.tsx:283
 #: components/dashboard/StaffSection.tsx:298
 #: components/dashboard/StaffTab.tsx:227
@@ -521,48 +521,48 @@ msgstr "Affiliation"
 msgid "Headcount"
 msgstr "Headcount"
 
-#: components/DashboardPage.tsx:474
+#: components/DashboardPage.tsx:475
 msgid "Copy the link to this view (structure, tab, period, scope)"
 msgstr "Copy the link to this view (structure, tab, period, scope)"
 
-#: components/DashboardPage.tsx:478
+#: components/DashboardPage.tsx:479
 #: components/dashboard/NewsTab.tsx:800
 #: components/reports/ShareDialog.tsx:185
 msgid "Copied!"
 msgstr "Copied!"
 
-#: components/DashboardPage.tsx:478
+#: components/DashboardPage.tsx:479
 #: components/dashboard/EChartCard.tsx:340
 #: components/reports/ShareDialog.tsx:185
 msgid "Copy link"
 msgstr "Copy link"
 
-#: components/DashboardPage.tsx:485
+#: components/DashboardPage.tsx:486
 msgid "Create a report from this dashboard (editable, then exported as PDF)"
 msgstr "Create a report from this dashboard (editable, then exported as PDF)"
 
-#: components/DashboardPage.tsx:489
+#: components/DashboardPage.tsx:490
 msgid "PDF report"
 msgstr "PDF report"
 
-#: components/DashboardPage.tsx:496
+#: components/DashboardPage.tsx:497
 msgid "Analyses"
 msgstr "Analyses"
 
-#: components/DashboardPage.tsx:540
+#: components/DashboardPage.tsx:541
 msgid "Loading data…"
 msgstr "Loading data…"
 
-#: components/DashboardPage.tsx:549
+#: components/DashboardPage.tsx:550
 msgid "This structure's data has not been exported yet (<0>dashboard.json</0> missing) — rerun the ETL from the administration page."
 msgstr "This structure's data has not been exported yet (<0>dashboard.json</0> missing) — rerun the ETL from the administration page."
 
-#: components/DashboardPage.tsx:553
+#: components/DashboardPage.tsx:554
 #: components/dashboard/EmbedPage.tsx:97
 msgid "Error loading data: {error}"
 msgstr "Error loading data: {error}"
 
-#: components/DashboardPage.tsx:597
+#: components/DashboardPage.tsx:598
 msgid "Loading the directory…"
 msgstr "Loading the directory…"
 
@@ -754,7 +754,7 @@ msgid "People"
 msgstr "People"
 
 #: components/ResearcherDetail.tsx:253
-#: components/dashboard/dashboardNav.ts:97
+#: components/dashboard/dashboardNav.ts:76
 msgid "Directory"
 msgstr "Directory"
 
@@ -1145,7 +1145,7 @@ msgid "Institutions"
 msgstr "Institutions"
 
 #: components/admin/AdminPage.tsx:90
-#: components/dashboard/dashboardNav.ts:111
+#: components/dashboard/dashboardNav.ts:90
 #: components/researchers/CallsSection.tsx:100
 #: components/saas/PlanOffer.tsx:37
 msgid "Calls for proposals"
@@ -2877,8 +2877,8 @@ msgstr "Publication types by strategic axis"
 #: components/dashboard/StaffSection.tsx:372
 #: components/dashboard/charts/WorldChoroplethChart.tsx:58
 #: components/dashboard/charts/YearlyEvolutionChart.tsx:41
-#: components/dashboard/dashboardNav.ts:65
-#: components/dashboard/kpiItems.ts:37
+#: components/dashboard/dashboardNav.ts:44
+#: components/dashboard/kpiItems.ts:25
 #: components/dashboard/report/composeReportPdf.ts:70
 #: components/dashboard/report/pdfDoc.ts:128
 #: components/reports/HistoryDialog.tsx:103
@@ -3905,7 +3905,7 @@ msgid "No researcher of this structure was retained for this call."
 msgstr "No researcher of this structure was retained for this call."
 
 #: components/dashboard/CallsTab.tsx:86
-#: components/dashboard/dashboardNav.ts:98
+#: components/dashboard/dashboardNav.ts:77
 #: components/dashboard/report/reportCatalog.ts:110
 msgid "Researchers"
 msgstr "Researchers"
@@ -4251,7 +4251,7 @@ msgstr "Compliance by team unavailable: no team with at least 3 analysable publi
 #: components/dashboard/CollaborationsTab.tsx:59
 #: components/dashboard/CollaborationsTab.tsx:348
 #: components/dashboard/charts/IntlVsNationalChart.tsx:35
-#: components/dashboard/kpiItems.ts:40
+#: components/dashboard/kpiItems.ts:28
 msgctxt "feminine plural"
 msgid "International"
 msgstr "International"
@@ -4559,7 +4559,7 @@ msgid "Themes"
 msgstr "Themes"
 
 #: components/dashboard/CountrySection.tsx:202
-#: components/dashboard/dashboardNav.ts:76
+#: components/dashboard/dashboardNav.ts:55
 #: components/dashboard/report/templates.ts:206
 msgid "Impact"
 msgstr "Impact"
@@ -4569,7 +4569,7 @@ msgid "Publications with more than {LARGE_COLLAB_AUTHORS} authors are left out. 
 msgstr "Publications with more than {LARGE_COLLAB_AUTHORS} authors are left out. The reference is the other international co-publications of the structure in the same subfields, weighted like the co-publications with {country}."
 
 #: components/dashboard/CountrySection.tsx:216
-#: components/dashboard/dashboardNav.ts:110
+#: components/dashboard/dashboardNav.ts:89
 #: components/dashboard/report/reportCatalog.ts:77
 #: components/dashboard/report/templates.ts:208
 msgid "Funding"
@@ -4714,7 +4714,7 @@ msgstr "filters:"
 msgid "Source: Druid / druid-biblio (CRISalid, OpenAlex, HAL, BSO)"
 msgstr "Source: Druid / druid-biblio (CRISalid, OpenAlex, HAL, BSO)"
 
-#: components/dashboard/ExploreGrid.tsx:23
+#: components/dashboard/ExploreGrid.tsx:24
 msgid "Explore the analyses"
 msgstr "Explore the analyses"
 
@@ -4928,8 +4928,8 @@ msgid "No geolocated foreign partner organisation over the period."
 msgstr "No geolocated foreign partner organisation over the period."
 
 #: components/dashboard/InternationalTab.tsx:129
-#: components/dashboard/dashboardNav.ts:57
-#: components/dashboard/dashboardNav.ts:60
+#: components/dashboard/dashboardNav.ts:36
+#: components/dashboard/dashboardNav.ts:39
 #: components/dashboard/report/reportCatalog.ts:25
 #: components/dashboard/report/templates.ts:141
 #: components/dashboard/report/templates.ts:272
@@ -6668,7 +6668,7 @@ msgstr "Publications per PhD student"
 
 #: components/dashboard/PublicationsListModal.tsx:38
 #: components/dashboard/PublicationsListTab.tsx:204
-#: components/dashboard/dashboardNav.ts:70
+#: components/dashboard/dashboardNav.ts:49
 #: components/reports/ReportEditor.tsx:446
 msgid "Publication list"
 msgstr "Publication list"
@@ -6962,7 +6962,7 @@ msgstr "Goal"
 #: components/dashboard/SdgTab.tsx:279
 #: components/dashboard/charts/ImpactGroupCharts.tsx:37
 #: components/dashboard/charts/ImpactGroupCharts.tsx:62
-#: components/dashboard/kpiItems.ts:112
+#: components/dashboard/kpiItems.ts:100
 msgid "Mean FWCI"
 msgstr "Mean FWCI"
 
@@ -7060,7 +7060,7 @@ msgstr "Seen by the CRISalid harvester"
 #. placeholder {0}: agg.inCrisalidPct
 #. placeholder {0}: kpis.pctFwci
 #: components/dashboard/SourcesTab.tsx:49
-#: components/dashboard/kpiItems.ts:96
+#: components/dashboard/kpiItems.ts:84
 msgid "{0}% of the corpus"
 msgstr "{0}% of the corpus"
 
@@ -7146,7 +7146,7 @@ msgid "Visiting"
 msgstr "Visiting"
 
 #: components/dashboard/StaffSection.tsx:40
-#: components/dashboard/dashboardNav.ts:100
+#: components/dashboard/dashboardNav.ts:79
 #: components/dashboard/report/reportCatalog.ts:105
 #: components/reports/ReportEditor.tsx:793
 #: components/researchers/AlignLaunchModal.tsx:100
@@ -8230,193 +8230,193 @@ msgstr "Large collaborations"
 msgid "{0} publications with more than {LARGE_COLLAB_AUTHORS} authors"
 msgstr "{0} publications with more than {LARGE_COLLAB_AUTHORS} authors"
 
-#: components/dashboard/dashboardNav.ts:58
+#: components/dashboard/dashboardNav.ts:37
 msgid "Key figures, yearly evolution, publication types, open access and keywords."
 msgstr "Key figures, yearly evolution, publication types, open access and keywords."
 
-#: components/dashboard/dashboardNav.ts:60
+#: components/dashboard/dashboardNav.ts:39
 msgid "Key figures and the main breakdowns of the corpus."
 msgstr "Key figures and the main breakdowns of the corpus."
 
-#: components/dashboard/dashboardNav.ts:66
+#: components/dashboard/dashboardNav.ts:45
 msgid "What is published and where: books, journals, the full list and where the records come from."
 msgstr "What is published and where: books, journals, the full list and where the records come from."
 
-#: components/dashboard/dashboardNav.ts:68
+#: components/dashboard/dashboardNav.ts:47
 #: components/dashboard/report/reportCatalog.ts:60
 msgid "Books"
 msgstr "Books"
 
-#: components/dashboard/dashboardNav.ts:68
+#: components/dashboard/dashboardNav.ts:47
 msgid "Monographs, chapters and edited books by year and type."
 msgstr "Monographs, chapters and edited books by year and type."
 
-#: components/dashboard/dashboardNav.ts:69
+#: components/dashboard/dashboardNav.ts:48
 #: components/dashboard/report/reportCatalog.ts:65
 #: components/dashboard/report/templates.ts:361
 msgid "Journals"
 msgstr "Journals"
 
-#: components/dashboard/dashboardNav.ts:69
+#: components/dashboard/dashboardNav.ts:48
 msgid "Publication journals, Scimago quartiles and access at the institution."
 msgstr "Publication journals, Scimago quartiles and access at the institution."
 
-#: components/dashboard/dashboardNav.ts:70
+#: components/dashboard/dashboardNav.ts:49
 msgid "Every publication, filterable and exportable as CSV."
 msgstr "Every publication, filterable and exportable as CSV."
 
-#: components/dashboard/dashboardNav.ts:71
+#: components/dashboard/dashboardNav.ts:50
 #: components/dashboard/report/reportCatalog.ts:121
 #: components/researchers/IdentifierSourcesPanel.tsx:63
 msgid "Sources"
 msgstr "Sources"
 
-#: components/dashboard/dashboardNav.ts:71
+#: components/dashboard/dashboardNav.ts:50
 msgid "Where the publications come from (CRISalid, BSO, OpenAlex, HAL)."
 msgstr "Where the publications come from (CRISalid, BSO, OpenAlex, HAL)."
 
-#: components/dashboard/dashboardNav.ts:77
+#: components/dashboard/dashboardNav.ts:56
 msgid "Citations, field-normalised impact (FWCI) and comparison with other universities."
 msgstr "Citations, field-normalised impact (FWCI) and comparison with other universities."
 
-#: components/dashboard/dashboardNav.ts:79
+#: components/dashboard/dashboardNav.ts:58
 #: components/dashboard/report/reportCatalog.ts:50
 msgid "Impact and citations"
 msgstr "Impact and citations"
 
-#: components/dashboard/dashboardNav.ts:79
+#: components/dashboard/dashboardNav.ts:58
 msgid "FWCI, top 1 % / 10 %, most cited publications, by team and researcher."
 msgstr "FWCI, top 1 % / 10 %, most cited publications, by team and researcher."
 
-#: components/dashboard/dashboardNav.ts:80
+#: components/dashboard/dashboardNav.ts:59
 #: components/saas/PlanOffer.tsx:29
 msgid "Benchmark"
 msgstr "Benchmark"
 
-#: components/dashboard/dashboardNav.ts:80
+#: components/dashboard/dashboardNav.ts:59
 msgid "Position among comparable universities (Leiden ranking, OpenAlex)."
 msgstr "Position among comparable universities (Leiden ranking, OpenAlex)."
 
-#: components/dashboard/dashboardNav.ts:85
+#: components/dashboard/dashboardNav.ts:64
 #: components/dashboard/report/reportCatalog.ts:33
 msgid "Collaborations"
 msgstr "Collaborations"
 
-#: components/dashboard/dashboardNav.ts:86
+#: components/dashboard/dashboardNav.ts:65
 msgid "Who the structure publishes with: countries, partner institutions, other labs."
 msgstr "Who the structure publishes with: countries, partner institutions, other labs."
 
-#: components/dashboard/dashboardNav.ts:88
+#: components/dashboard/dashboardNav.ts:67
 msgid "Partnerships"
 msgstr "Partnerships"
 
-#: components/dashboard/dashboardNav.ts:88
+#: components/dashboard/dashboardNav.ts:67
 msgid "National and international co-publications, partner countries and institutions."
 msgstr "National and international co-publications, partner countries and institutions."
 
-#: components/dashboard/dashboardNav.ts:89
+#: components/dashboard/dashboardNav.ts:68
 #: components/dashboard/report/reportCatalog.ts:115
 msgid "Network"
 msgstr "Network"
 
-#: components/dashboard/dashboardNav.ts:89
+#: components/dashboard/dashboardNav.ts:68
 msgid "Co-signature network between researchers and labs."
 msgstr "Co-signature network between researchers and labs."
 
-#: components/dashboard/dashboardNav.ts:94
+#: components/dashboard/dashboardNav.ts:73
 msgctxt "dashboard family"
 msgid "People"
 msgstr "People"
 
-#: components/dashboard/dashboardNav.ts:95
+#: components/dashboard/dashboardNav.ts:74
 msgid "Who makes up the structure and who publishes: headcount, researchers, teams, PhD students."
 msgstr "Who makes up the structure and who publishes: headcount, researchers, teams, PhD students."
 
-#: components/dashboard/dashboardNav.ts:97
+#: components/dashboard/dashboardNav.ts:76
 msgid "Today's directory: presence, employers, grades, gender balance, identifier coverage."
 msgstr "Today's directory: presence, employers, grades, gender balance, identifier coverage."
 
-#: components/dashboard/dashboardNav.ts:98
+#: components/dashboard/dashboardNav.ts:77
 msgid "Publication rate per research FTE, age pyramid and most prolific authors."
 msgstr "Publication rate per research FTE, age pyramid and most prolific authors."
 
-#: components/dashboard/dashboardNav.ts:99
+#: components/dashboard/dashboardNav.ts:78
 #: components/dashboard/report/reportCatalog.ts:97
 #: components/dashboard/report/reportTables.ts:60
 msgid "Teams"
 msgstr "Teams"
 
-#: components/dashboard/dashboardNav.ts:99
+#: components/dashboard/dashboardNav.ts:78
 msgid "Production by team, members, disciplinary profile."
 msgstr "Production by team, members, disciplinary profile."
 
-#: components/dashboard/dashboardNav.ts:100
+#: components/dashboard/dashboardNav.ts:79
 msgid "Publications involving PhD students, by team and by year."
 msgstr "Publications involving PhD students, by team and by year."
 
-#: components/dashboard/dashboardNav.ts:105
+#: components/dashboard/dashboardNav.ts:84
 msgid "Steering"
 msgstr "Steering"
 
-#: components/dashboard/dashboardNav.ts:106
+#: components/dashboard/dashboardNav.ts:85
 msgid "Strategy and compliance: strategic axes, funding, publication charges, signature charter."
 msgstr "Strategy and compliance: strategic axes, funding, publication charges, signature charter."
 
-#: components/dashboard/dashboardNav.ts:108
+#: components/dashboard/dashboardNav.ts:87
 #: components/dashboard/report/reportCatalog.ts:82
 msgid "Strategic axes"
 msgstr "Strategic axes"
 
-#: components/dashboard/dashboardNav.ts:108
+#: components/dashboard/dashboardNav.ts:87
 msgid "Publications matched to the strategic axes of the structure."
 msgstr "Publications matched to the strategic axes of the structure."
 
-#: components/dashboard/dashboardNav.ts:109
+#: components/dashboard/dashboardNav.ts:88
 #: components/dashboard/report/reportCatalog.ts:87
 msgid "Sustainable Development Goals"
 msgstr "Sustainable Development Goals"
 
-#: components/dashboard/dashboardNav.ts:109
+#: components/dashboard/dashboardNav.ts:88
 msgid "Publications linked to the 17 UN goals, as tagged by OpenAlex."
 msgstr "Publications linked to the 17 UN goals, as tagged by OpenAlex."
 
-#: components/dashboard/dashboardNav.ts:110
+#: components/dashboard/dashboardNav.ts:89
 msgid "Funders and projects cited in the publications."
 msgstr "Funders and projects cited in the publications."
 
-#: components/dashboard/dashboardNav.ts:111
+#: components/dashboard/dashboardNav.ts:90
 msgid "Calls of the funding programmes (Horizon Europe, ANR…) and the researchers whose publications relate to them."
 msgstr "Calls of the funding programmes (Horizon Europe, ANR…) and the researchers whose publications relate to them."
 
-#: components/dashboard/dashboardNav.ts:112
+#: components/dashboard/dashboardNav.ts:91
 #: components/dashboard/report/reportCatalog.ts:70
 msgid "APC monitoring"
 msgstr "APC monitoring"
 
-#: components/dashboard/dashboardNav.ts:112
+#: components/dashboard/dashboardNav.ts:91
 msgid "Article processing charges paid and publisher agreements."
 msgstr "Article processing charges paid and publisher agreements."
 
-#: components/dashboard/dashboardNav.ts:113
+#: components/dashboard/dashboardNav.ts:92
 #: components/dashboard/report/reportCatalog.ts:92
 #: components/dashboard/report/templates.ts:367
 msgid "Signature charter"
 msgstr "Signature charter"
 
-#: components/dashboard/dashboardNav.ts:113
+#: components/dashboard/dashboardNav.ts:92
 msgid "Compliance of the affiliations with the signature charter."
 msgstr "Compliance of the affiliations with the signature charter."
 
-#: components/dashboard/dashboardNav.ts:118
-#: components/dashboard/dashboardNav.ts:121
+#: components/dashboard/dashboardNav.ts:97
+#: components/dashboard/dashboardNav.ts:100
 msgid "Watch"
 msgstr "Watch"
 
-#: components/dashboard/dashboardNav.ts:119
+#: components/dashboard/dashboardNav.ts:98
 msgid "Live monitoring: new publications, media mentions, newsletter."
 msgstr "Live monitoring: new publications, media mentions, newsletter."
 
-#: components/dashboard/dashboardNav.ts:121
+#: components/dashboard/dashboardNav.ts:100
 msgid "New publications of the last weeks, media mentions and newsletter."
 msgstr "New publications of the last weeks, media mentions and newsletter."
 
@@ -8643,94 +8643,94 @@ msgid "Private / foundations"
 msgstr "Private / foundations"
 
 #. placeholder {0}: kpis.intlPct
-#: components/dashboard/kpiItems.ts:34
+#: components/dashboard/kpiItems.ts:22
 msgid "{0}% (excluding undetermined)"
 msgstr "{0}% (excluding undetermined)"
 
-#: components/dashboard/kpiItems.ts:47
+#: components/dashboard/kpiItems.ts:35
 msgid "In a foreign language"
 msgstr "In a foreign language"
 
-#: components/dashboard/kpiItems.ts:53
+#: components/dashboard/kpiItems.ts:41
 #: components/dashboard/themeKpis.ts:103
 msgid "Publications with APC"
 msgstr "Publications with APC"
 
-#: components/dashboard/kpiItems.ts:60
+#: components/dashboard/kpiItems.ts:48
 msgid "In French"
 msgstr "In French"
 
-#: components/dashboard/kpiItems.ts:67
+#: components/dashboard/kpiItems.ts:55
 msgid "Total citations"
 msgstr "Total citations"
 
 #. placeholder {0}: kpis.citationsPerPub.toLocaleString(numberLocale())
-#: components/dashboard/kpiItems.ts:70
+#: components/dashboard/kpiItems.ts:58
 msgid "{0} / publication"
 msgstr "{0} / publication"
 
-#: components/dashboard/kpiItems.ts:75
+#: components/dashboard/kpiItems.ts:63
 msgid "Conference papers"
 msgstr "Conference papers"
 
-#: components/dashboard/kpiItems.ts:82
+#: components/dashboard/kpiItems.ts:70
 msgid "Involving PhD students"
 msgstr "Involving PhD students"
 
-#: components/dashboard/kpiItems.ts:84
+#: components/dashboard/kpiItems.ts:72
 msgid "staff not matched"
 msgstr "staff not matched"
 
-#: components/dashboard/kpiItems.ts:94
+#: components/dashboard/kpiItems.ts:82
 #: components/dashboard/partnerKpis.ts:220
 msgid "Known FWCI"
 msgstr "Known FWCI"
 
-#: components/dashboard/kpiItems.ts:100
+#: components/dashboard/kpiItems.ts:88
 msgid "Top 10% most cited"
 msgstr "Top 10% most cited"
 
-#: components/dashboard/kpiItems.ts:106
+#: components/dashboard/kpiItems.ts:94
 msgid "Top 1% most cited"
 msgstr "Top 1% most cited"
 
-#: components/dashboard/kpiItems.ts:114
+#: components/dashboard/kpiItems.ts:102
 msgid "World reference = 1.00"
 msgstr "World reference = 1.00"
 
-#: components/dashboard/kpiItems.ts:139
+#: components/dashboard/kpiItems.ts:127
 msgid "Key figures — overview"
 msgstr "Key figures — overview"
 
-#: components/dashboard/kpiItems.ts:143
+#: components/dashboard/kpiItems.ts:131
 msgid "Key figures — impact"
 msgstr "Key figures — impact"
 
-#: components/dashboard/kpiItems.ts:147
+#: components/dashboard/kpiItems.ts:135
 msgid "Key figures — collaboration"
 msgstr "Key figures — collaboration"
 
-#: components/dashboard/kpiItems.ts:151
+#: components/dashboard/kpiItems.ts:139
 msgid "Key figures — impact of the collaboration"
 msgstr "Key figures — impact of the collaboration"
 
-#: components/dashboard/kpiItems.ts:155
+#: components/dashboard/kpiItems.ts:143
 msgid "Key figures — funding"
 msgstr "Key figures — funding"
 
-#: components/dashboard/kpiItems.ts:159
+#: components/dashboard/kpiItems.ts:147
 msgid "Key figures — journals"
 msgstr "Key figures — journals"
 
-#: components/dashboard/kpiItems.ts:164
+#: components/dashboard/kpiItems.ts:152
 msgid "Key figures — collaboration with a country"
 msgstr "Key figures — collaboration with a country"
 
-#: components/dashboard/kpiItems.ts:168
+#: components/dashboard/kpiItems.ts:156
 msgid "Key figures — impact of the collaboration with a country"
 msgstr "Key figures — impact of the collaboration with a country"
 
-#: components/dashboard/kpiItems.ts:173
+#: components/dashboard/kpiItems.ts:161
 msgid "Key figures — researcher pairs"
 msgstr "Key figures — researcher pairs"
 
@@ -10017,76 +10017,76 @@ msgstr "Page {0} / {1}"
 
 #. placeholder {0}: fmtNumber(members.length)
 #. placeholder {1}: Math.round((members.length / Math.max(1, total)) * 100)
-#: components/dashboard/report/reportAi.ts:80
+#: components/dashboard/report/reportAi.ts:81
 msgid "{0} publications ({1}% of the corpus)"
 msgstr "{0} publications ({1}% of the corpus)"
 
 #. placeholder {0}: trend.change > 0 ? '+' : ''
 #. placeholder {1}: trend.change
-#: components/dashboard/report/reportAi.ts:84
+#: components/dashboard/report/reportAi.ts:85
 msgid "trend {0}{1}%"
 msgstr "trend {0}{1}%"
 
 #. placeholder {0}: top.join(', ')
-#: components/dashboard/report/reportAi.ts:90
+#: components/dashboard/report/reportAi.ts:91
 msgid "labs: {0}"
 msgstr "labs: {0}"
 
 #. placeholder {0}: top.join(', ')
-#: components/dashboard/report/reportAi.ts:90
+#: components/dashboard/report/reportAi.ts:91
 msgid "teams: {0}"
 msgstr "teams: {0}"
 
 #. placeholder {0}: fmtNumber(researchers)
-#: components/dashboard/report/reportAi.ts:93
+#: components/dashboard/report/reportAi.ts:94
 msgid "{0} researchers involved"
 msgstr "{0} researchers involved"
 
 #. placeholder {0}: fwci.toLocaleString(numberLocale(), { maximumFractionDigits: 2 })
-#: components/dashboard/report/reportAi.ts:96
+#: components/dashboard/report/reportAi.ts:97
 msgid "median FWCI {0}"
 msgstr "median FWCI {0}"
 
 #. placeholder {0}: fmtNumber(unthemed)
-#: components/dashboard/report/reportAi.ts:162
+#: components/dashboard/report/reportAi.ts:163
 msgid "*{0} publications do not fall into any of these themes.*"
 msgstr "*{0} publications do not fall into any of these themes.*"
 
-#: components/dashboard/report/reportAi.ts:198
+#: components/dashboard/report/reportAi.ts:199
 msgid "Impact indicators"
 msgstr "Impact indicators"
 
-#: components/dashboard/report/reportAi.ts:199
+#: components/dashboard/report/reportAi.ts:200
 msgid "without the publications of more than {maxAuthors} authors"
 msgstr "without the publications of more than {maxAuthors} authors"
 
-#: components/dashboard/report/reportAi.ts:227
+#: components/dashboard/report/reportAi.ts:228
 msgid "Cooperation leads"
 msgstr "Cooperation leads"
 
-#: components/dashboard/report/reportAi.ts:227
+#: components/dashboard/report/reportAi.ts:228
 msgid "Leads for action"
 msgstr "Leads for action"
 
-#: components/dashboard/report/reportAi.ts:230
+#: components/dashboard/report/reportAi.ts:231
 msgid "Key points"
 msgstr "Key points"
 
 #. placeholder {0}: b.reviewedBy
 #. placeholder {1}: b.reviewedAt ?? ''
-#: components/dashboard/report/reportAi.ts:251
+#: components/dashboard/report/reportAi.ts:252
 msgid "Text generated by AI ({who}) — reviewed by {0} on {1}"
 msgstr "Text generated by AI ({who}) — reviewed by {0} on {1}"
 
-#: components/dashboard/report/reportAi.ts:252
+#: components/dashboard/report/reportAi.ts:253
 msgid "Text generated by AI ({who}) — not reviewed yet"
 msgstr "Text generated by AI ({who}) — not reviewed yet"
 
-#: components/dashboard/report/reportAi.ts:256
+#: components/dashboard/report/reportAi.ts:257
 msgid "AI summary"
 msgstr "AI summary"
 
-#: components/dashboard/report/reportAi.ts:257
+#: components/dashboard/report/reportAi.ts:258
 msgid "AI analysis by major theme"
 msgstr "AI analysis by major theme"
 
@@ -11999,7 +11999,7 @@ msgstr "All records of the scope (full rerun)"
 
 #: components/researchers/AlignLaunchModal.tsx:128
 #: components/researchers/ListHeader.tsx:143
-#: components/researchers/TodoPage.tsx:71
+#: components/researchers/TodoPage.tsx:69
 msgid "To process"
 msgstr "To process"
 
@@ -15176,67 +15176,67 @@ msgstr "theses.fr could not be read at the last check."
 msgid "No thesis found on theses.fr for the IdRef of the record."
 msgstr "No thesis found on theses.fr for the IdRef of the record."
 
-#: components/researchers/TodoPage.tsx:74
+#: components/researchers/TodoPage.tsx:72
 msgid "Merges and deletions of records carried out in Druid — each one can be restored"
 msgstr "Merges and deletions of records carried out in Druid — each one can be restored"
 
-#: components/researchers/TodoPage.tsx:76
+#: components/researchers/TodoPage.tsx:74
 msgid "Corrections to carry out outside Druid (IdRef, ORCID, HAL, OpenAlex, Scopus, HR) — who does what, and where it stands"
 msgstr "Corrections to carry out outside Druid (IdRef, ORCID, HAL, OpenAlex, Scopus, HR) — who does what, and where it stands"
 
-#: components/researchers/TodoPage.tsx:78
+#: components/researchers/TodoPage.tsx:76
 msgid "Manual corrections that a source contradicts since they were made — keep them or go back to the sources"
 msgstr "Manual corrections that a source contradicts since they were made — keep them or go back to the sources"
 
-#: components/researchers/TodoPage.tsx:80
+#: components/researchers/TodoPage.tsx:78
 msgid "Grades outside the typology and team labels naming no declared team — they are shown in italics in the filters"
 msgstr "Grades outside the typology and team labels naming no declared team — they are shown in italics in the filters"
 
-#: components/researchers/TodoPage.tsx:81
+#: components/researchers/TodoPage.tsx:79
 msgid "Values of an imported directory that differ from Druid — choose which one to keep"
 msgstr "Values of an imported directory that differ from Druid — choose which one to keep"
 
-#: components/researchers/TodoPage.tsx:90
+#: components/researchers/TodoPage.tsx:88
 msgid "Tasks to carry out outside Druid"
 msgstr "Tasks to carry out outside Druid"
 
-#: components/researchers/TodoPage.tsx:91
+#: components/researchers/TodoPage.tsx:89
 msgid "Tasks"
 msgstr "Tasks"
 
-#: components/researchers/TodoPage.tsx:94
+#: components/researchers/TodoPage.tsx:92
 msgid "Conflicts left by a directory import"
 msgstr "Conflicts left by a directory import"
 
-#: components/researchers/TodoPage.tsx:95
+#: components/researchers/TodoPage.tsx:93
 msgid "Directory conflicts {conflictSource}"
 msgstr "Directory conflicts {conflictSource}"
 
-#: components/researchers/TodoPage.tsx:95
+#: components/researchers/TodoPage.tsx:93
 msgid "Directory conflicts"
 msgstr "Directory conflicts"
 
-#: components/researchers/TodoPage.tsx:99
+#: components/researchers/TodoPage.tsx:97
 msgid "Manual corrections contradicted by a source since"
 msgstr "Manual corrections contradicted by a source since"
 
-#: components/researchers/TodoPage.tsx:100
+#: components/researchers/TodoPage.tsx:98
 msgid "Source conflicts"
 msgstr "Source conflicts"
 
-#: components/researchers/TodoPage.tsx:106
+#: components/researchers/TodoPage.tsx:104
 msgid "Records whose grade or team is outside the reference"
 msgstr "Records whose grade or team is outside the reference"
 
-#: components/researchers/TodoPage.tsx:107
+#: components/researchers/TodoPage.tsx:105
 msgid "Off-reference values"
 msgstr "Off-reference values"
 
-#: components/researchers/TodoPage.tsx:110
+#: components/researchers/TodoPage.tsx:108
 msgid "Merge log: merges carried out, to restore if needed"
 msgstr "Merge log: merges carried out, to restore if needed"
 
-#: components/researchers/TodoPage.tsx:111
+#: components/researchers/TodoPage.tsx:109
 msgid "Merges"
 msgstr "Merges"
 

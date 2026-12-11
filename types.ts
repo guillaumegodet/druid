@@ -23,10 +23,6 @@ export enum ViewState {
   ADMIN = 'ADMIN',
 }
 
-// Reliability layer (manually validated status/affiliation).
-// Type-only import → erased at compile time, no runtime cycle.
-import type { ValidationInfo } from './lib/validation';
-
 /** Administrative statuses of a research staff member */
 export enum ResearcherStatus {
   INTERNE = 'INTERNE',   // Verified and active identity
@@ -41,6 +37,28 @@ export enum Presence {
   PRESENT = 'PRESENT',
   DEPART = 'DEPART',   // end announced: LDAP account closing, or employment end within DEPARTURE_NOTICE_MONTHS
   PARTI = 'PARTI',
+}
+
+// Reliability layer (manually validated status/affiliation), read and written by lib/validation.ts.
+
+/** What a reliable list can validate. */
+export type ValidationScope = 'statut' | 'rattachement';
+
+/** Manual validation layer applied to a researcher record. */
+export interface ValidationInfo {
+  /** Has the row been manually validated? */
+  validated: boolean;
+  /** Authoritative presence when `scope` includes 'statut' (takes precedence over LDAP/dates).
+   * Grist `validated_status`: PRESENT / DEPART / PARTI; INTERNE and EXTERNE (before 2026-10-07) read as PRESENT. */
+  validatedStatus?: Presence;
+  /** Validation date (YYYY-MM-DD) — drives staleness. */
+  validationDate?: string;
+  /** Source: « Liste Centrale 2026-06 », « Enquête LPPL »… (traceability). */
+  validationSource?: string;
+  /** What the validation covers. Historical default: status + affiliation. */
+  validationScope: ValidationScope[];
+  /** Author of the validation (application account), optional. */
+  validatedBy?: string;
 }
 
 /** Institution LDAP account of a record: active, closing (dynaEtat D) or none. */

@@ -7,11 +7,10 @@ import {
   isAffiliationValidated,
   normStatus,
   parseValidationScope,
-  ValidationInfo,
   HOME_EMPLOYER,
   isExternalEmployer,
 } from '../validation';
-import { Presence } from '../../types';
+import { Presence, type ValidationInfo } from '../../types';
 
 const validated = (over: Partial<ValidationInfo> = {}): ValidationInfo => ({
   validated: true,

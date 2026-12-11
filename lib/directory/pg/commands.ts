@@ -9,13 +9,13 @@
 // written. Duplicates and merges (lot 6 c) work on the record fields of the API (lib/directory/pg/recordFields.ts): the
 // merge assistant reads and patches them, the merge log keeps them as snapshots.
 import { sql, Transaction } from 'kysely';
-import type { Affiliation, MembershipConfirmation, Researcher } from '../../../types';
+import type { Affiliation, MembershipConfirmation, Researcher, ValidationInfo } from '../../../types';
 import type { DB } from '../../db/schema.gen';
 import type { Db } from '../../db/client';
 import { ApiError } from '../errors';
 import { normalizeAcronym } from '../../normalize';
 import { normalizeFuzzyDate } from '../../dates';
-import { normStatus, type ValidationInfo } from '../../validation';
+import { normStatus } from '../../validation';
 import { normalizeHrId } from '../../hrId';
 import { parseFteCell, FTE_COLUMNS } from '../../fte';
 import { HR_ID_COLUMN } from '../../hrId';

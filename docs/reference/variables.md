@@ -135,4 +135,4 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 | `SHOW_STATUS_VALIDATION` | Functions |  |  | `functions/_lib/instance.js:52` |
 | `SOVISUPLUS_DATABASE_URL` | scripts | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/graph_reconcile_sovisuplus.ts:35` |
 | `TRUST_PROXY` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:51` |
-| `VITE_HELP_URL` | bibliothèque |  |  | `lib/helpLinks.ts:21` |
+| `VITE_HELP_URL` | bibliothèque |  |  | `lib/helpLinks.ts:20` |

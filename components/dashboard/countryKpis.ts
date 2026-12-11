@@ -6,7 +6,7 @@ import { i18n } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { numberLocale } from '../../lib/i18n';
 import { aggregateCountryFocus, type CountryFocus } from './countryAggregates';
-import type { KpiItem } from './kpiItems';
+import type { KpiItem } from './kpiItem';
 import type { YearRange } from './overviewAggregates';
 import { impactComparisonItems, LARGE_COLLAB_AUTHORS, type PartnerKpiContext } from './partnerKpis';
 import type { PubFilters } from './publicationFilters';
