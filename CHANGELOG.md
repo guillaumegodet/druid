@@ -12,6 +12,12 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Ajouté
+- **Reprise des équipes par table du labo** : `scripts/consolidate_values.ts --team-aliases=<fichier.json>` réécrit les
+  libellés d'équipe qu'une table du labo nomme (`{ "<labo>": { "<libellé>": "<libellé à écrire>" } }` : « E1 - F Altare »
+  → ALTARE, « 1 » → TH1, une seule graphie pour une équipe non déclarée) avant la résolution vers les équipes du labo,
+  avec le lien `membership_team`. La table appartient à l'instance, pas au dépôt. Simulation par défaut.
+
 ## [3.4.0] — 2026-12-11
 
 ### Modifié
