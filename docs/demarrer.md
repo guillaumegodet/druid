@@ -123,6 +123,7 @@ désigne la ligne d'appartenance (`membership`) de la fiche (voir [Annuaire](dom
 ```sh
 npm test                 # tests unitaires (Vitest), sans base
 npm run lint:comments    # langue des commentaires (anglais)
+npm run lint:health      # code mort, règles d'import, duplication (voir CONTRIBUTING.md)
 npx tsc --noEmit         # types
 
 # tests d'intégration, sur la base locale (ils écrivent dedans : relancer seed:demo ensuite)

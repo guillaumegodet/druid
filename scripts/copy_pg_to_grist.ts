@@ -10,8 +10,8 @@
  *
  * The only part of Druid that still needs Grist (docs/decisions/0001-postgresql-seul-stockage.md): its own variables,
  * GRIST_COPY_DOC_ID and GRIST_COPY_API_KEY (D3), its own code in lib/gristCopy/ (plan + client), which nothing else
- * imports (lib/__tests__/gristCopyIsolation.test.ts). Ending the copy = this script, that folder and the ofelia job
- * druid-pg-to-grist.
+ * imports (rule grist-copy-isolated of .dependency-cruiser.cjs). Ending the copy = this script, that folder and the
+ * ofelia job druid-pg-to-grist.
  *
  * Usage (env DRUID_DATABASE_URL, GRIST_COPY_DOC_ID, GRIST_COPY_API_KEY[, GRIST_API_BASE]):
  *   node scripts/.build/copy_pg_to_grist.cjs [--apply] [--force] [--out=<directory>] [--tables=Annuaire,Structures]

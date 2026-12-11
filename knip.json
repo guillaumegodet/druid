@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "index.tsx",
+    "server.cjs",
+    "server/**/*.{ts,cjs}",
+    "functions/**/*.{js,ts}",
+    "scripts/**/*.{cjs,mjs,js,ts}"
+  ],
+  "project": ["**/*.{ts,tsx,js,cjs,mjs,css}"],
+  "ignore": ["help/**", "docs-site/**", "instances/**"],
+  "ignoreExportsUsedInFile": { "interface": true, "type": true },
+  "rules": { "enumMembers": "off" }
+}
