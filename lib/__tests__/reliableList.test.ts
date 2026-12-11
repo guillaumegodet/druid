@@ -1,10 +1,21 @@
 import { describe, it, expect } from 'vitest';
 import { Presence } from '../../types';
-import { computeReliableListDiff, nameKey, parseReliableList, toMembershipEntries, type ListPerson } from '../reliableList';
+import { computeReliableListDiff, nameKey, normStatus, parseReliableList, toMembershipEntries, type ListPerson } from '../reliableList';
 
 const TODAY = '2026-12-11';
 const person = (over: Partial<ListPerson> & { id: string }): ListPerson => ({
   displayName: over.id, affiliations: [{ gristRowId: 1, structureName: 'LAB-A' }], ...over,
+});
+
+describe('normStatus', () => {
+  it('reads the presence values and the legacy statuses (INTERNE / EXTERNE = present)', () => {
+    expect(normStatus('PRESENT')).toBe(Presence.PRESENT);
+    expect(normStatus('interne')).toBe(Presence.PRESENT);
+    expect(normStatus('EXTERNE')).toBe(Presence.PRESENT);
+    expect(normStatus('Départ')).toBe(Presence.DEPART);
+    expect(normStatus('PARTI')).toBe(Presence.PARTI);
+    expect(normStatus('?')).toBeUndefined();
+  });
 });
 
 describe('parseReliableList', () => {

@@ -4,12 +4,10 @@
 // same researchers on both stores. Values the import could not normalize are read back from `extra`, where it kept
 // them under their Grist column id (lib/seed/directory.ts). Pure.
 import { MEMBERSHIP_TYPES, MembershipType } from '../../../types';
-import { fromGristDate, fromGristFuzzyDate } from '../gristMapping';
+import { fromGristFuzzyDate } from '../gristMapping';
 import { normalizeHrId } from '../../hrId';
 import { joinHalIdNums, sortHalIdNums } from '../../halIds';
 import { parseFteCell } from '../../fte';
-import { validationInfo } from '../../validation';
-import { isFuzzyDatePast } from '../../dates';
 import type { DirectoryRow, EmployerIndex, RattachementRole } from '../people';
 import type { FieldProvenance } from '../../../types';
 
@@ -21,9 +19,7 @@ export interface PgPerson {
   hdr: string | null; hdr_year: number | null;
   employer_id: string | number | null; employment_start: string | null; employment_end: string | null;
   hr_id: string | null; fte_ratio: string | number | null; fte_research: string | number | null;
-  photo_url: string | null; directory_url: string | null; presence_validated: boolean; presence_status: string | null;
-  presence_validated_on: string | null; presence_validation_source: string | null; presence_validation_scope: string[];
-  presence_validated_by: string | null; extra: Record<string, any>; legacy_grist_id: number | null;
+  photo_url: string | null; directory_url: string | null; extra: Record<string, any>; legacy_grist_id: number | null;
 }
 export interface PgMembership {
   id: string | number; person_id: string; lab_label: string | null; type: string | null; role: string | null;
@@ -42,14 +38,7 @@ interface PersonExtras {
   links: PgLink[];
   /** Provenance of the fields merged by source (lib/directory/pg/fieldValues.ts readFieldProvenance), {} when none. */
   provenance?: Record<string, FieldProvenance>;
-  /** The person has a confirmed membership that has not ended (pgConfirmedPeople). Absent: the stored validation. */
-  confirmed?: boolean;
 }
-
-/** Persons with a confirmed membership not ended on `today` (end empty or not past): `validation.validated` of the API,
- *  which druid-biblio reads to bound the staff (the former validation, now computed from the confirmations). */
-export const pgConfirmedPeople = (memberships: PgMembership[], today: string): Set<string> =>
-  new Set(memberships.filter((m) => m.confirmed_on && !isFuzzyDatePast(m.end_date ?? '', today)).map((m) => m.person_id));
 
 const LINK_FIELDS = {
   socials: { youtube: ['youtube', 'YouTube'], podcast: ['podcast_flux', 'Podcast_flux'], blog: ['blog', 'Blog'], linkedin: ['linkedin', 'LinkedIn'] },
@@ -96,12 +85,6 @@ export const pgDirectoryRow = (p: PgPerson, m: PgMembership, x: PersonExtras): D
     hrId: normalizeHrId(p.hr_id),
     fte: parseFteCell(p.fte_ratio),
     researchFte: parseFteCell(p.fte_research),
-    validation: validationInfo({
-      validated: x.confirmed ?? p.presence_validated, status: p.presence_status ?? e.validated_status,
-      date: p.presence_validated_on ?? fromGristDate(e.validation_date), source: p.presence_validation_source,
-      scope: (p.presence_validation_scope || []) as any, by: p.presence_validated_by,
-    }),
-    validatedStatus: p.presence_status ?? e.validated_status,
     lab: m.lab_label ?? '',
     team: (m.team_labels || []).join('|'),
     membershipStart: m.start_date ?? fromGristFuzzyDate(raw('affiliation_start_date')),

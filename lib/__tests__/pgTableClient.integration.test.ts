@@ -28,8 +28,7 @@ const normalized = (v: unknown): unknown => {
   if (v && typeof v === 'object') {
     return Object.fromEntries(Object.entries(v)
       .filter(([k]) => !['institution_identifier', 'Alignement_annuaire', 'manualSort'].includes(k))
-      .map(([k, x]) => [k, k === 'Civilite' ? ({ MME: 'F', 'M.': 'M' } as Record<string, string>)[String(x).toUpperCase()] ?? x
-        : k === 'validated_status' && ['INTERNE', 'EXTERNE'].includes(String(x)) ? 'PRESENT' : x])
+      .map(([k, x]) => [k, k === 'Civilite' ? ({ MME: 'F', 'M.': 'M' } as Record<string, string>)[String(x).toUpperCase()] ?? x : x])
       .filter(([, x]) => x !== '' && x !== null && x !== undefined && x !== 0 && x !== false)
       .sort(([a], [b]) => a.localeCompare(b)).map(([k, x]) => [k, normalized(x)]));
   }

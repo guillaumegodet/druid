@@ -15,7 +15,6 @@ import type { Db } from '../../db/client';
 import { ApiError } from '../errors';
 import { normalizeAcronym } from '../../normalize';
 import { normalizeFuzzyDate } from '../../dates';
-import { normStatus, type ValidationInfo } from '../../validation';
 import { normalizeHrId } from '../../hrId';
 import { parseFteCell, FTE_COLUMNS } from '../../fte';
 import { HR_ID_COLUMN } from '../../hrId';
@@ -57,14 +56,11 @@ export const RECORD_FIELDS: AnnuaireColumnMeta[] = [
     'ED_de_rattachement', 'statut_dyna', 'photo_url', 'annuaire_url', 'LABO', 'team', 'rattachement', 'membership_type', 'groupes',
     'ORCID', 'IdRef', 'IdRef_nom_valide', 'IdHAL', 'IdHAL_i', 'IdHAL_i_secondaires', 'OpenAlex_ids', 'openalex_author_id', 'Bluesky', 'Mastodon', 'YouTube',
     'Podcast_flux', 'Blog', 'LinkedIn', 'CV_institutionnel', 'CV_site_labo', 'CV_pdf_docx_', 'CV_HAL', 'Academia', 'Researchgate',
-    'Profil_GS', 'Site_web', 'Commentaires', 'Data_source', 'validated_status', 'validation_source', 'validation_scope', 'validated_by',
-    'doublon_decision', 'ABES_export_hash', 'ABES_export_date']
+    'Profil_GS', 'Site_web', 'Commentaires', 'Data_source', 'doublon_decision', 'ABES_export_hash', 'ABES_export_date']
     .map((id) => ({ id, label: id, type: 'Text', isFormula: false })),
   // Reduced-precision dates (lib/dates.ts): Text, so that fuzzyDateEncoderFor writes them as typed.
   ...['employment_start_date', 'employment_end_date', 'affiliation_start_date', 'affiliation_end_date', 'DATE_DE_NAISSANCE_JJ_MM_AAAA']
     .map((id) => ({ id, label: id, type: 'Text', isFormula: false })),
-  { id: 'validation_date', label: 'validation_date', type: 'Date', isFormula: false },
-  { id: 'validated', label: 'validated', type: 'Bool', isFormula: false },
   { id: 'Employeur', label: 'Employeur', type: 'Ref:Etablissements', isFormula: false },
   { id: 'ID_SCOPUS', label: 'ID_SCOPUS', type: 'Numeric', isFormula: false },
   { id: HR_ID_COLUMN, label: HR_ID_COLUMN, type: 'Numeric', isFormula: false },
@@ -109,7 +105,6 @@ const BASE_MERGED_SCHEMES = new Set(['orcid', 'idref', 'idhal', 'idhal_i', 'scop
 /** extra keys (Grist column ids) that a written field replaces. */
 const EXTRA_OF_SCHEME: Record<string, string[]> = { scopus: ['ID_SCOPUS'] };
 
-/** Validation columns of a person (same rules as validationToGristFields: not validated → everything cleared). */
 /** Membership columns of a confirmation (null = not confirmed); its author defaults to the writing account. */
 const confirmationColumns = (c: MembershipConfirmation | null | undefined, actor?: string) => {
   if (!c) return { confirmed_on: null, confirmed_source: null, confirmed_by: null };
@@ -117,12 +112,6 @@ const confirmationColumns = (c: MembershipConfirmation | null | undefined, actor
   if (!date) throw new ApiError(400, 'Invalid date');
   return { confirmed_on: date, confirmed_source: orNull(c.source), confirmed_by: orNull(c.by) ?? orNull(actor) };
 };
-
-const validationColumns = (v: ValidationInfo | undefined) => (!v || !v.validated
-  ? { presence_validated: false, presence_status: null, presence_validated_on: null, presence_validation_source: null,
-    presence_validation_scope: [] as string[], presence_validated_by: null }
-  : { presence_validated: true, presence_status: normStatus(v.validatedStatus) ?? null, presence_validated_on: v.validationDate ? isoDate(v.validationDate) : null,
-    presence_validation_source: orNull(v.validationSource), presence_validation_scope: [...(v.validationScope || [])], presence_validated_by: orNull(v.validatedBy) });
 
 export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectoryCommandsOptions): DirectoryCommands => {
   const todayIso = today ?? (() => new Date().toISOString().slice(0, 10));
@@ -239,10 +228,9 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
       photo_url: orNull(String(r.photoUrl ?? '').trim()),
       // Lab website directory page: written by the site imports only (the record form does not edit it).
       ...(String(r.annuaireUrl ?? '').trim() ? { directory_url: String(r.annuaireUrl).trim() } : {}),
-      ...validationColumns(r.validation),
     };
-    const replaced = ['Civilite', 'DATE_DE_NAISSANCE_JJ_MM_AAAA', 'employment_start_date', 'employment_end_date', 'validated_status',
-      'validation_date', ...(employer ? ['Employeur'] : []), ...LINKS.map((l) => l.column)];
+    const replaced = ['Civilite', 'DATE_DE_NAISSANCE_JJ_MM_AAAA', 'employment_start_date', 'employment_end_date',
+      ...(employer ? ['Employeur'] : []), ...LINKS.map((l) => l.column)];
     // A civility outside F / M is kept as typed (the record shows it normalized, like a Grist cell).
     const extra: Record<string, any> = civility && !['F', 'M'].includes(civility.toUpperCase()) ? { Civilite: civility } : {};
     return { values, replaced, extra, employer };
@@ -630,25 +618,6 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
           .onConflict((oc) => oc.columns(['person_id', 'scheme', 'value']).doUpdateSet({ source: OPENALEX_AUTHOR_SOURCE })).execute();
       }
       ctx.audit({ table: 'Annuaire', kind: 'update', rows: [recordId], fields: ['openalex_author_id'], count: 1 });
-    }),
-
-    applyValidations: (entries, ctx) => writing(ctx, async (trx) => {
-      const valid = entries.filter((e) => isRowId(e.recordId));
-      if (valid.length === 0) return 0;
-      const rows = await membershipsInScope(trx, ctx.scope, valid.map((e) => e.recordId));
-      const personOf = new Map(rows.map((m) => [Number(m.id), m.person_id]));
-      for (const e of valid) {
-        await trx.updateTable('person').set({ ...validationColumns(e.validation), extra: sql`extra - 'validated_status' - 'validation_date'` as any } as any)
-          .where('id', '=', personOf.get(e.recordId)!).execute();
-        // While the presence validation remains, a validation also confirms the membership of the list's row, so that
-        // the confirmations (membership.confirmed_on) stay as complete as the validations they replace.
-        const v = e.validation;
-        await trx.updateTable('membership').set(confirmationColumns(v?.validated
-          ? { date: v.validationDate || todayIso(), source: v.validationSource, by: v.validatedBy } : null, ctx.actor))
-          .where('id', '=', String(e.recordId)).execute();
-      }
-      ctx.audit({ table: 'Annuaire', kind: 'update', rows: valid.map((e) => e.recordId), count: valid.length });
-      return valid.length;
     }),
 
     confirmMemberships: (entries, ctx) => writing(ctx, async (trx) => {

@@ -67,6 +67,9 @@ exports[`DirectoryRepository reads > people, structures, institutions, merges, A
     {
       "affiliations": [
         {
+          "confirmation": {
+            "date": "2026-09-01",
+          },
           "endDate": "",
           "gristRowId": 101,
           "isPrimary": true,
@@ -76,6 +79,9 @@ exports[`DirectoryRepository reads > people, structures, institutions, merges, A
           "team": "TEAMA|Free team",
         },
         {
+          "confirmation": {
+            "date": "2026-09-01",
+          },
           "endDate": "2024-13",
           "gristRowId": 102,
           "isPrimary": false,
@@ -150,15 +156,6 @@ exports[`DirectoryRepository reads > people, structures, institutions, merges, A
       },
       "status": "INTERNE",
       "uid": "dupont-a",
-      "validation": {
-        "validated": false,
-        "validatedStatus": "PRESENT",
-        "validationDate": "2026-09-01",
-        "validationScope": [
-          "statut",
-          "rattachement",
-        ],
-      },
     },
     {
       "affiliations": [
@@ -235,11 +232,6 @@ exports[`DirectoryRepository reads > people, structures, institutions, merges, A
       },
       "status": "EXTERNE",
       "uid": "",
-      "validation": {
-        "validated": false,
-        "validatedStatus": "PARTI",
-        "validationScope": [],
-      },
     },
     {
       "affiliations": [
@@ -316,10 +308,6 @@ exports[`DirectoryRepository reads > people, structures, institutions, merges, A
       },
       "status": "EXTERNE",
       "uid": "ext_durand-c",
-      "validation": {
-        "validated": false,
-        "validationScope": [],
-      },
     },
     {
       "affiliations": [
@@ -396,16 +384,15 @@ exports[`DirectoryRepository reads > people, structures, institutions, merges, A
       },
       "status": "DEPART",
       "uid": "Petit-D",
-      "validation": {
-        "validated": false,
-        "validationScope": [],
-      },
     },
   ],
   "people LAB1": [
     {
       "affiliations": [
         {
+          "confirmation": {
+            "date": "2026-09-01",
+          },
           "endDate": "",
           "isPrimary": true,
           "startDate": "2015-09",
@@ -478,15 +465,6 @@ exports[`DirectoryRepository reads > people, structures, institutions, merges, A
       },
       "status": "INTERNE",
       "uid": "dupont-a",
-      "validation": {
-        "validated": false,
-        "validatedStatus": "PRESENT",
-        "validationDate": "2026-09-01",
-        "validationScope": [
-          "statut",
-          "rattachement",
-        ],
-      },
     },
   ],
   "people LAB2": [
@@ -565,10 +543,6 @@ exports[`DirectoryRepository reads > people, structures, institutions, merges, A
       },
       "status": "DEPART",
       "uid": "Petit-D",
-      "validation": {
-        "validated": false,
-        "validationScope": [],
-      },
     },
   ],
   "people without LDAP": 4,

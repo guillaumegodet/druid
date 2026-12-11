@@ -15,7 +15,7 @@
  */
 import { ResearcherStatus, Presence, type LdapAccountState, type EmployerKind } from '../types';
 import { fuzzyDateUpperBound, todayIso } from './dates';
-import { isExternalEmployer } from './validation';
+import { isExternalEmployer } from './homeEmployer';
 import { DEPARTURE_NOTICE_MONTHS, presenceFromFacts } from '../scripts/lib/presence.mjs';
 
 // Defined in types.ts (validation.ts needs them without importing this module), re-exported here.

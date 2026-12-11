@@ -25,7 +25,6 @@ export enum ViewState {
 
 // Reliability layer (manually validated status/affiliation).
 // Type-only import → erased at compile time, no runtime cycle.
-import type { ValidationInfo } from './lib/validation';
 
 /** Administrative statuses of a research staff member */
 export enum ResearcherStatus {
@@ -240,7 +239,6 @@ export interface Researcher {
     noResearchDuty?: FieldProvenance;
   };
   lastSync?: string;       // Date of the last update from an external source
-  validation?: ValidationInfo; // Manual reliability layer (takes precedence over the derived status)
   /** Set by « Fill from LDAP » on a record being created (lib/ldapPerson.ts): createResearcher then
    *  writes the LDAP traceability (statut_dyna, Data_source, LDAP_derniere_maj). Never read from Grist. */
   ldapPrefill?: { etat: string; date: string };

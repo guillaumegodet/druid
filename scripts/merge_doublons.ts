@@ -39,7 +39,7 @@ interface PlanItem {
   patch: Record<string, any>;
 }
 
-const label = (r: MergeRow) => `${r.fields['Prenom'] || ''} ${r.fields['Nom'] || ''} (${r.fields['LABO'] || '∅'}${r.fields['validated'] ? ', validée' : ''}) G-${r.rowId}`;
+const label = (r: MergeRow) => `${r.fields['Prenom'] || ''} ${r.fields['Nom'] || ''} (${r.fields['LABO'] || '∅'}) G-${r.rowId}`;
 
 async function main() {
   const { grist, commands } = jobStorageFromEnv(process.env, 'Druid-CRISalid-merge_doublons/1.0');

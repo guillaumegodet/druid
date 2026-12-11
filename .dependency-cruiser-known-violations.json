@@ -1075,36 +1075,5 @@
         ]
       }
     ]
-  },
-  {
-    "type": "cycle",
-    "from": "lib/validation.ts",
-    "to": "types.ts",
-    "unresolvedTo": "../types",
-    "dependencyTypes": [
-      "local",
-      "import"
-    ],
-    "rule": {
-      "severity": "error",
-      "name": "no-circular"
-    },
-    "cycle": [
-      {
-        "name": "types.ts",
-        "dependencyTypes": [
-          "local",
-          "import"
-        ]
-      },
-      {
-        "name": "lib/validation.ts",
-        "dependencyTypes": [
-          "local",
-          "type-only",
-          "import"
-        ]
-      }
-    ]
   }
 ]

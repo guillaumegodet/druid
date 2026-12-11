@@ -99,9 +99,7 @@ Les règles de détection lisent aussi les caches des alignements et le cache LD
     1. une valeur remplie l'emporte sur une valeur vide ;
     2. les champs de trace (sources, commentaires, groupes) sont réunis ;
     3. le nom et le prénom sont ceux de la ligne LDAP (état civil), l'autre graphie va dans la note ;
-    4. le bloc de l'ancienne validation (colonnes `presence_*`, jusqu'à leur retrait) se garde entier : la ligne
-       validée, sinon la règle suivante ;
-    5. pour un autre conflit : la ligne dont l'appartenance est confirmée, puis celle dont le compte LDAP est actif quand
+    4. pour un autre conflit : la ligne dont l'appartenance est confirmée, puis celle dont le compte LDAP est actif quand
        l'autre ferme, puis la confirmation la plus récente, puis la mise à jour LDAP la plus récente, puis la ligne
        gardée. La ligne gardée par défaut est celle de la confirmation la plus récente, comme la ligne principale
        proposée à la qualification d'un doublon.
@@ -149,8 +147,8 @@ fusion, restauration, suppression), `pgImportUndo.integration.test.ts`.
 
 - Les tâches et les arbitrages sont présentés aux modules partagés sous la forme des anciennes tables Grist
   (`Taches`, `Arbitrage_*`, colonnes françaises) : `workPorts.ts` fait la traduction.
-- `sync_tasks.cjs` copie l'établissement « maison » de `lib/validation.ts` (il ne peut pas importer de TypeScript) :
-  les deux doivent rester identiques.
+- `sync_tasks.cjs` lit l'établissement « maison » dans `scripts/lib/home_employer.mjs`, comme `lib/homeEmployer.ts` :
+  une seule définition pour les deux.
 - Une ligne de groupe hors du périmètre de l'auteur est ignorée sans erreur : un droit labo peut qualifier un groupe
   sans voir toutes ses lignes.
 

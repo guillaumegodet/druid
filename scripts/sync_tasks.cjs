@@ -81,7 +81,7 @@ try { require('dotenv').config(); } catch { /* dotenv optional */ }
 const fs = require('fs');
 const common = require('./lib/align_common.cjs');
 const schema = require('./lib/tasks_schema.cjs');
-// Home institution, shared with lib/validation.ts (ES module loaded by require(), Node 24).
+// Home institution, shared with lib/homeEmployer.ts (ES module loaded by require(), Node 24).
 const { normEmployer, isExternalEmployer } = require('./lib/home_employer.mjs');
 const { presenceFromFacts, isRetireeWithoutEmeritus } = require('./lib/presence.mjs');
 

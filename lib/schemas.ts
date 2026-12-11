@@ -72,15 +72,6 @@ const ResearcherIdentifiersSchema = z.object({
   openalexIds: z.string().optional().nullable(),
 });
 
-const ValidationInfoSchema = z.object({
-  validated: z.boolean().default(false),
-  validatedStatus: z.nativeEnum(Presence).optional(),
-  validationDate: z.string().optional(),
-  validationSource: z.string().optional(),
-  validationScope: z.array(z.enum(['statut', 'rattachement'])).default([]),
-  validatedBy: z.string().optional(),
-});
-
 /** Provenance of a field merged by source (lib/directory/pg/fieldValues.ts readFieldProvenance). */
 const FieldProvenanceSchema = z.object({
   source: z.string().nullable(),
@@ -148,7 +139,6 @@ export const ResearcherSchema = z.object({
     employmentEnd: FieldProvenanceSchema.optional(), noResearchDuty: FieldProvenanceSchema.optional(),
   }).optional(),
   lastSync: z.string().optional().nullable(),
-  validation: ValidationInfoSchema.optional(),
 });
 
 // --- Structure Schemas ---

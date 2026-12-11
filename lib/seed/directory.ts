@@ -8,9 +8,8 @@
 import { createHash } from 'node:crypto';
 import type { GristRecord } from '../directory/gristMapping';
 import { fromGristDate, mapStructureRecords } from '../directory/gristMapping';
-import { normalizeFuzzyDate } from '../dates';
+import { isFuzzyDatePast, normalizeFuzzyDate } from '../dates';
 import { normalizeCivility } from '../civility';
-import { normStatus, parseValidationScope } from '../validation';
 import { normalizeAcronym } from '../normalize';
 
 // ── Rows produced (column names of the schema; `$…` keys = references resolved by the loader) ────────────────────
@@ -31,14 +30,13 @@ export interface PersonRow {
   corps_grade: string | null; employment_type: string | null; hdr: string | null;
   hdr_year: number | null; doctoral_school: string | null; employment_start: string | null; employment_end: string | null;
   ldap_state: string | null; hr_id: string | null; fte_ratio: number | null; fte_research: number | null;
-  photo_url: string | null; directory_url: string | null; presence_validated: boolean; presence_status: string | null;
-  presence_validated_on: string | null; presence_validation_source: string | null; presence_validation_scope: string[];
-  presence_validated_by: string | null; note: string | null; sources: string[]; extra: Record<string, unknown>;
+  photo_url: string | null; directory_url: string | null; note: string | null; sources: string[]; extra: Record<string, unknown>;
   $employer: number | null; // legacy id of the establishment
 }
 export interface MembershipRow {
   legacy_grist_id: number; person_id: string; lab_label: string | null; type: string | null; role: string | null;
   start_date: string | null; end_date: string | null; team_labels: string[]; duplicate_decision: string | null;
+  confirmed_on: string | null; confirmed_source: string | null; confirmed_by: string | null;
   $structure: number | null; $teams: number[]; // legacy ids of structures
 }
 export interface IdentifierRow { person_id: string; scheme: string; value: string; is_primary: boolean; source: string }
@@ -75,7 +73,6 @@ export const ISSUE_EXPLANATIONS = {
   fuzzy_date_invalid: 'Date imprécise illisible : gardée dans extra, la colonne normalisée reste vide.',
   date_invalid: 'Date (naissance, validation, synchronisation) illisible : gardée dans extra, la colonne normalisée reste vide.',
   civility_normalized: 'Civilité « M. » / « Mme » / « Madame »… ramenée à M / F.',
-  presence_status_legacy: 'Statut validé INTERNE / EXTERNE (avant 2026-10-07) ramené à PRESENT, comme lib/validation.ts.',
   employer_resolved_by_label: 'Employeur saisi en texte au lieu d’une référence : rapproché par libellé d’Etablissements (libellé saisi gardé dans extra).',
   employer_unresolved: 'Employeur inconnu (référence ou libellé sans établissement) : employeur vide, valeur gardée dans extra.',
   employer_duplicate_row: 'Référence vers une ligne Etablissements en double : rattachée à la première ligne du même nom.',
@@ -182,6 +179,12 @@ const toIsoDate = (v: unknown): string | null => {
   return /^\d{4}-\d{2}-\d{2}$/.test(iso) && normalizeFuzzyDate(iso) === iso ? iso : null;
 };
 
+/** Confirmation columns of a membership: set when the record was validated and the membership has not ended. */
+const confirmedColumns = (confirmation: { on: string; source: string | null; by: string | null } | null, end: string | null, today: string) =>
+  confirmation && (!end || !isFuzzyDatePast(end, today))
+    ? { confirmed_on: confirmation.on, confirmed_source: confirmation.source, confirmed_by: confirmation.by }
+    : { confirmed_on: null, confirmed_source: null, confirmed_by: null };
+
 const sortKey = (r: GristRecord) => {
   const f = r.fields || {};
   const validatedOn = f.validated === true && typeof f.validation_date === 'number' ? f.validation_date : -1;
@@ -207,6 +210,7 @@ export interface GristDirectoryInput {
 
 export const transformDirectory = (input: GristDirectoryInput, now = () => new Date().toISOString()): { rows: DirectoryRows; report: MigrationReport } => {
   const issues: Issue[] = [];
+  const today = now().slice(0, 10);
   const issue = (code: IssueCode, table: string, rows: number[], columns?: string[], detail?: string) => {
     issues.push({ code, table, rows, ...(columns ? { columns } : {}), ...(detail ? { detail } : {}) });
   };
@@ -299,7 +303,7 @@ export const transformDirectory = (input: GristDirectoryInput, now = () => new D
     groups.get(k)!.push(r);
   }
   const unmapped = new Map<string, number[]>();
-  const counters = { civility: [] as number[], legacyStatus: [] as number[], scopusZero: [] as number[], hrZero: [] as number[], employerZero: [] as number[], birthZero: [] as number[] };
+  const counters = { civility: [] as number[], scopusZero: [] as number[], hrZero: [] as number[], employerZero: [] as number[], birthZero: [] as number[] };
 
   for (const [key, rows] of groups) {
     const kept = keptRow(rows);
@@ -351,6 +355,12 @@ export const transformDirectory = (input: GristDirectoryInput, now = () => new D
     };
     const validatedOn = toIsoDate(f.validation_date);
     if (!validatedOn && !isEmpty(f.validation_date)) keepRaw('validation_date', f.validation_date, 'date_invalid');
+    // The former presence validation of the record confirms its memberships that have not ended, as the takeover of
+    // db/migrations/20261212090000_membership_confirmation.sql did (decision 0017): no date = the day the validation
+    // layer was created.
+    const confirmation = f.validated === true
+      ? { on: validatedOn ?? '2026-06-18', source: text(f.validation_source), by: text(f.validated_by) }
+      : null;
     // HDR year: a year, otherwise the text stays in extra (« N/A », « oui »…).
     let hdrYear: number | null = null;
     if (!isEmpty(f.ANNEE_HDR)) {
@@ -377,13 +387,6 @@ export const transformDirectory = (input: GristDirectoryInput, now = () => new D
       if (target !== undefined) { employer = target; extra.Employeur = emp; issue('employer_resolved_by_label', 'Annuaire', [kept.id]); }
       else keepRaw('Employeur', emp, 'employer_unresolved');
     }
-    // Validated presence.
-    let presence: string | null = null;
-    if (!isEmpty(f.validated_status)) {
-      presence = normStatus(f.validated_status) ?? null;
-      if (!presence) keepRaw('validated_status', f.validated_status);
-      else if (presence !== String(f.validated_status).trim().toUpperCase()) counters.legacyStatus.push(kept.id);
-    }
     const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
     for (const col of ['etp_quotite', 'etp_recherche']) if (!isEmpty(f[col]) && num(f[col]) === null) keepRaw(col, f[col]);
 
@@ -406,10 +409,7 @@ export const transformDirectory = (input: GristDirectoryInput, now = () => new D
       employment_start: fuzzy('employment_start_date'), employment_end: fuzzy('employment_end_date'),
       ldap_state: text(f.statut_dyna), hr_id: hrId, fte_ratio: num(f.etp_quotite), fte_research: num(f.etp_recherche),
       photo_url: text(f.photo_url), directory_url: text(f.annuaire_url),
-      presence_validated: f.validated === true, presence_status: presence, presence_validated_on: validatedOn,
-      presence_validation_source: text(f.validation_source),
-      presence_validation_scope: isEmpty(f.validation_scope) ? [] : parseValidationScope(f.validation_scope),
-      presence_validated_by: text(f.validated_by), note, sources, extra, $employer: employer,
+      note, sources, extra, $employer: employer,
     });
 
     // Identifiers: union over the rows; the kept row's values are primary (OpenAlex: its first id only).
@@ -506,17 +506,18 @@ export const transformDirectory = (input: GristDirectoryInput, now = () => new D
       };
       const role = text(m.rattachement)?.toUpperCase() ?? null;
       if (role && !ROLES.includes(role)) { extra[`rattachement@G-${r.id}`] = m.rattachement; issue('value_kept_in_extra', 'Annuaire', [r.id], ['rattachement']); }
+      const end = fuzzyOf('affiliation_end_date');
       membership.push({
         legacy_grist_id: r.id, person_id: id, lab_label: lab, type: text(m.membership_type),
         role: role && ROLES.includes(role) ? role : null,
-        start_date: fuzzyOf('affiliation_start_date'), end_date: fuzzyOf('affiliation_end_date'),
-        team_labels: teamLabels, duplicate_decision: text(m.doublon_decision), $structure: structureId, $teams: unique(teams),
+        start_date: fuzzyOf('affiliation_start_date'), end_date: end,
+        team_labels: teamLabels, duplicate_decision: text(m.doublon_decision),
+        ...confirmedColumns(confirmation, end, today), $structure: structureId, $teams: unique(teams),
       });
     }
   }
   for (const [col, rows] of unmapped) issue('column_unmapped', 'Annuaire', rows, [col]);
   if (counters.civility.length) issue('civility_normalized', 'Annuaire', counters.civility, ['Civilite']);
-  if (counters.legacyStatus.length) issue('presence_status_legacy', 'Annuaire', counters.legacyStatus, ['validated_status']);
   if (counters.scopusZero.length) issue('sentinel_zero', 'Annuaire', counters.scopusZero, ['ID_SCOPUS']);
   if (counters.hrZero.length) issue('sentinel_zero', 'Annuaire', counters.hrZero, ['N_ID_UNIV_NANTES_revu_SI_RH_MANGUE_']);
   if (counters.employerZero.length) issue('sentinel_zero', 'Annuaire', counters.employerZero, ['Employeur']);
