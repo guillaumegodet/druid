@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { DashboardDataset } from './types';
 import { YearRange } from './overviewAggregates';
 import { PubFilters } from './publicationFilters';
 import { PublicationsListTab } from './PublicationsListTab';
+import { useEscapeKey } from '../../hooks/useEscapeKey';
 
 /**
  * Drill-down from a chart (onOpenList): the pre-filtered publication list opens over the
@@ -21,17 +22,8 @@ export const PublicationsListModal: React.FC<{
   const { t } = useLingui();
   const [filters, setFilters] = useState<PubFilters>(initialFilters);
 
-  // Capture phase + stopImmediatePropagation: Escape closes the modal only, not the
-  // full-screen chart underneath (EChartCard listens to Escape on window too).
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      e.stopImmediatePropagation();
-      onClose();
-    };
-    window.addEventListener('keydown', onKey, true);
-    return () => window.removeEventListener('keydown', onKey, true);
-  }, [onClose]);
+  // Escape closes the modal only, not the full-screen chart underneath (EChartCard listens to Escape too).
+  useEscapeKey(onClose, true, { exclusive: true });
 
   return (
     <div
