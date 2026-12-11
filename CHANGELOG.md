@@ -20,6 +20,12 @@ données à exécuter au déploiement).
 - Type de tâche **« Annuaire — deux laboratoires pour une personne »** (`annuaire_double_rattachement`) : appartenance
   principale à choisir quand une liste fiable place une personne dans deux laboratoires.
 
+### Modifié
+- **Aide** : pages « Statuts des personnes », « Confirmer une appartenance ou déclarer un départ » (ex-« Corriger le
+  statut ou le rattachement »), tutoriel « Fiabiliser l'annuaire d'un laboratoire » et une trentaine de mentions
+  (fr et en) passées de la validation à la confirmation des appartenances ; nouveautés de décembre. La console ETL
+  dit « confirmées retenues / non confirmées ignorées ».
+
 ## [3.6.0] — 2026-12-11
 
 ### Modifié

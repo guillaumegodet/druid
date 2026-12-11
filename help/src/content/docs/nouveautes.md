@@ -13,6 +13,14 @@ n'existent que sur les instances qui en disposent (voir
 
 ### Personnes
 
+- **Présence déduite des dates et de l'annuaire, appartenances confirmées** : la validation de fiche
+  disparaît. La présence (Présent, Départ, Parti) se calcule à partir des fins d'appartenance et d'emploi et du
+  compte LDAP, sans statut saisi qui l'emporte. Sur la fiche, **Confirmer l'appartenance** dit qu'une source sûre
+  a vu la personne dans le labo (pastilles **Confirmée** et **À reconfirmer**) ; **Déclarer un départ** écrit la
+  fin d'appartenance. **Importer une liste fiable** confirme en une fois les appartenances d'un labo et écrit les
+  départs qu'elle annonce. Le filtre **Validation** devient **Confirmation**. Les départs validés sans aucune date
+  ont donné une tâche **Départ annoncé sans date**. Voir [Statuts des personnes](/donnees/statuts-des-personnes/)
+  et [Confirmer une appartenance ou déclarer un départ](/guides/personnes/fiabiliser-statut-rattachement/).
 - **Case « Sans obligation de recherche »** dans la carte Emploi & contrat de la fiche : elle distingue le
   personnel d'appui du personnel de recherche et remplace l'ancien libellé RH. Une case que personne n'a vérifiée
   porte la mention **À vérifier**, avec un bouton **Confirmer**. Dans la liste : filtre **Obligation de

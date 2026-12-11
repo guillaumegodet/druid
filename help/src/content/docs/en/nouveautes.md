@@ -12,6 +12,14 @@ instances that have them (see [Instances and features](/en/donnees/instances-fon
 
 ### People
 
+- **Presence deduced from the dates and the directory, confirmed memberships**: record validation is gone.
+  Presence (Present, Leaving, Left) is calculated from the ends of membership and employment and the LDAP
+  account, with no entered status prevailing. On the record, **Confirm the membership** says that a reliable
+  source saw the person in the lab (**Confirmed** and **To confirm again** badges); **Declare a departure** writes
+  the end of membership. **Import a reliable list** confirms a lab's memberships at once and writes the departures
+  it announces. The **Validation** filter becomes **Confirmation**. Departures validated without any date gave a
+  **Departure announced without a date** task. See [Statuses of people](/en/donnees/statuts-des-personnes/) and
+  [Confirm a membership or declare a departure](/en/guides/personnes/fiabiliser-statut-rattachement/).
 - **« No research duty » box** in the Employment & contract card of the record: it tells the support staff from
   the research staff and replaces the former HR label. A box nobody has checked shows **To verify**, with a
   **Confirm** button. In the list: **Research duty** filter (More filters) and a bulk action to tick or untick

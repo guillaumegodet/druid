@@ -20,7 +20,7 @@ sidebar:
 
 Les chiffres ne valent que ce que valent l'annuaire et les affiliations :
 
-1. **Annuaire** : les membres de l'unité sont-ils à jour et validés ? Sinon, voir
+1. **Annuaire** : les membres de l'unité sont-ils à jour et confirmés ? Sinon, voir
    [Fiabiliser l'annuaire d'un laboratoire](/tutoriels/fiabiliser-annuaire-labo/).
 2. **HAL** : les publications de la période sont-elles déposées dans la collection de
    l'unité, avec la bonne affiliation ? C'est souvent la seule source des ouvrages et des

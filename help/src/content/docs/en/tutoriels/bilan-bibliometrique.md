@@ -19,7 +19,7 @@ sidebar:
 
 The figures are only as good as the directory and the affiliations:
 
-1. **Directory**: are the unit's members up to date and validated? If not, see
+1. **Directory**: are the unit's members up to date and confirmed? If not, see
    [Make a laboratory's directory reliable](/en/tutoriels/fiabiliser-annuaire-labo/).
 2. **HAL**: are the publications of the period deposited in the unit's collection, with the
    right affiliation? It is often the only source for books and chapters.

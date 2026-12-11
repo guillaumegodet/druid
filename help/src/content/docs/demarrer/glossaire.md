@@ -17,15 +17,16 @@ détail.
 - **uid** : l'identifiant de la personne dans l'annuaire LDAP de l'établissement. Les personnes
   extérieures (sans compte) reçoivent un uid fictif commençant par `ext_`.
 - **Présence** : *Présent*, *Départ* (fin annoncée) ou *Parti* (n'est plus là). Calculée
-  automatiquement, sauf validation manuelle. Elle a remplacé en octobre 2026 le statut
+  automatiquement à partir des dates et de l'annuaire LDAP. Elle a remplacé en octobre 2026 le statut
   *Interne / Externe*, qui mélangeait présence et employeur. → [Statuts des personnes](/donnees/statuts-des-personnes/)
 - **Personnels internes** : raccourci de la liste, personnes encore dans l'unité (présentes
   ou sur le départ) et employées par l'établissement. → [Statuts des personnes](/donnees/statuts-des-personnes/)
 - **Compte LDAP** : compte de la personne dans l'annuaire de l'établissement (actif, en
   fermeture, aucun) ; il ne décide de la présence que pour le personnel de l'établissement.
-- **Validation, fiabilisation** : confirmation à la main de la présence et/ou du rattachement d'une fiche, avec une source et
-  une date. Elle l'emporte sur le calcul automatique pendant 18 mois, puis la fiche est
-  signalée *périmée*. → [Statuts des personnes](/donnees/statuts-des-personnes/#validation-manuelle)
+- **Confirmation d'appartenance** : une source sûre (liste du laboratoire, vérification) a vu la personne dans le
+  laboratoire, à une date. Elle délimite les membres d'un laboratoire, sans changer la présence ; au-delà de
+  18 mois, l'appartenance est *à reconfirmer*. Elle a remplacé en décembre 2026 la *validation*, qui imposait un
+  statut. → [Statuts des personnes](/donnees/statuts-des-personnes/#confirmation-des-appartenances)
 - **Émérite** : enseignant-chercheur ou chercheur retraité qui conserve une activité de recherche. Druid
   lui donne un grade propre (MCFEM, DREM, PREM). → [Statuts des personnes](/donnees/statuts-des-personnes/#émérites-et-retraités)
 - **Emploi** : le contrat de travail : employeur, grade, dates de début et de fin. À ne pas confondre
@@ -79,7 +80,7 @@ détail.
 ## Publications et tableau de bord
 
 - **Périmètre** : pour le tableau de bord, *Affiliation* (toutes les publications signées par la structure)
-  ou *Effectifs* (celles qui ont au moins un auteur reconnu parmi les membres fiabilisés).
+  ou *Effectifs* (celles qui ont au moins un auteur reconnu parmi les membres confirmés).
   → [Publications et attribution](/donnees/publications-attribution/#les-deux-périmètres-du-tableau-de-bord)
 - **Charte de signature** : la forme d'affiliation recommandée par l'établissement ; le tableau de bord mesure la
   conformité des publications. → [Publications et attribution](/donnees/publications-attribution/)

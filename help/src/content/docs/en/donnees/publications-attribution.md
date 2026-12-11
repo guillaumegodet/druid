@@ -33,8 +33,8 @@ structure's affiliation**, or because it was harvested for one of its members.
 
 ## How authors are recognised
 
-The list of a structure's **members** comes from the directory: they are the structure's
-**validated** records, excluding people who are leaving.
+The list of a structure's **members** comes from the directory: they are the people whose
+membership of the structure is **confirmed**, excluding people who are leaving.
 
 For each author of a publication, Druid compares their name with the members' names:
 **surname** and **first initial**, taking into account particles (*de*, *Le*, *El*…),
@@ -56,7 +56,7 @@ At the top of the dashboard, the scope selector offers two views:
 
 *Affiliation* answers the question “what has the structure published?”, *Headcount* answers
 “what have its current members published under this affiliation?”. A large gap between the
-two often points to records that are not validated, members missing from the directory, or
+two often points to memberships that are not confirmed, members missing from the directory, or
 wrong affiliations in the databases.
 
 ## Federations and institutions
@@ -112,8 +112,8 @@ threshold.
 
 - **Namesakes**: recognition by name and initial can confuse two people with the same
   surname and the same initial in the same structure.
-- **Members not validated**: a record that is not validated is not a member; its
-  publications fall outside the *Headcount* scope.
+- **Memberships not confirmed**: a person whose membership is not confirmed is not a member;
+  their publications fall outside the *Headcount* scope.
 - **Former members**: the *Headcount* scope relies on the **current** list of members. The
   publications of a person who has left no longer appear there, even if they date from their
   time in the structure. For a multi-year report, prefer the *Affiliation* scope.

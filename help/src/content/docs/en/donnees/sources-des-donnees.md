@@ -31,10 +31,10 @@ it**.
 |---|---|---|
 | **Directory** (Druid's database) | The records of people and structures. It is the **source of truth**: everything you change in Druid is written there immediately. | Continuous |
 | The institution's **LDAP directory** (if your instance is connected to it) | Account state, grade, employer, employment dates, the institution's structures. | At each synchronisation started from Druid, after reviewing the differences |
-| **Validated lists** | Lists sent by laboratories, imported to validate records in bulk. | On demand |
+| **Reliable lists** | Lists sent by laboratories, imported to confirm memberships and write departures in bulk. | On demand |
 
 Druid does not blindly copy the LDAP directory: a synchronisation first shows the
-differences, and records validated by hand are protected (see
+differences, and membership confirmations are never touched (see
 [Statuses of people](/en/donnees/statuts-des-personnes/)).
 
 On some instances, the directory is also copied every night to a read-only Grist document, for

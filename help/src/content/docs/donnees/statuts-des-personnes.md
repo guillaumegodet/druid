@@ -1,6 +1,6 @@
 ---
 title: "Statuts des personnes"
-description: "Les trois informations qui remplacent Interne / Externe : présence dans l'unité, employeur et compte LDAP — comment Druid les calcule et comment la validation manuelle s'y superpose."
+description: "Les trois informations qui remplacent Interne / Externe : présence dans l'unité, employeur et compte LDAP — comment Druid les calcule, et ce que dit la confirmation d'une appartenance."
 sidebar:
   order: 2
 ---
@@ -13,7 +13,7 @@ indépendantes** :
 
 | Information | Valeurs | Ce qui fait foi |
 |---|---|---|
-| **Présence** dans l'unité | **Présent**, **Départ** (fin annoncée), **Parti** | Les dates de fin, les listes validées et, pour le personnel de l'établissement, l'annuaire LDAP |
+| **Présence** dans l'unité | **Présent**, **Départ** (fin annoncée), **Parti** | Les dates de fin et, pour le personnel de l'établissement, l'annuaire LDAP |
 | **Employeur** | L'établissement, un autre organisme (CNRS, Inserm, CHU, autre école…) ou non renseigné | Le champ **Employeur** de la fiche |
 | **Compte LDAP** de l'établissement | Actif, en fermeture, aucun | L'annuaire LDAP, tel quel |
 
@@ -27,7 +27,7 @@ sur le départ est encore là : elle compte parmi les personnels internes jusqu'
 soit Partie.
 
 :::note[Selon votre instance]
-La présence et la validation dépendent de la fonction « Statuts et validation manuelle ».
+La présence et la confirmation des appartenances dépendent de la fonction « Présence ».
 Sur une instance où elle est désactivée, elles n'apparaissent pas. Le compte LDAP n'apparaît
 que sur une instance reliée à un annuaire LDAP. Voir
 [Instances et fonctionnalités](/donnees/instances-fonctionnalites/).
@@ -74,42 +74,28 @@ fermeture du compte étudiant. Voir
 
 ## Comment la présence est calculée
 
-Druid applique les règles suivantes, dans cet ordre.
+Depuis décembre 2026, la présence se **déduit des sources seules** : aucun statut saisi à la
+main ne l'emporte. Druid applique les règles suivantes, dans cet ordre.
 
-### 1. Le départ certain
+### 1. La fin d'appartenance passée
 
-Si la **fin d'emploi** et la **fin d'appartenance** au laboratoire sont toutes les deux
-renseignées **et passées**, la personne est **Partie**, quoi que disent l'annuaire LDAP et même
-la validation. Une date saisie à l'année seule (`2026`) n'est « passée » qu'une fois l'année
-entière écoulée, soit à partir du 1er janvier 2027.
+Si la **fin d'appartenance** au laboratoire est **passée**, la personne est **Partie** de ce
+laboratoire, même si son emploi continue (changement d'unité, par exemple). Une date saisie à
+l'année seule (`2026`) n'est « passée » qu'une fois l'année entière écoulée, soit à partir du
+1er janvier 2027.
 
-### 2. La validation manuelle
-
-Si la fiche a été **validée** pour le statut, la présence validée l'emporte sur les règles
-suivantes, **sauf si un départ a été constaté depuis** :
-
-- une personne validée **Présente** passe en **Départ** ou en **Partie** dès que l'annuaire LDAP
-  ou sa fin d'emploi l'indiquent (règles 4 et 5) ;
-- une personne validée **sur le départ** passe en **Partie** de la même façon ;
-- une fin d'emploi **antérieure à la date de la validation** ne compte pas : la personne a été
-  vue présente après, son contrat a sans doute été prolongé.
-
-Une validation est une photographie à une date : elle ne retient pas une personne partie
-depuis. Il n'y a rien à arbitrer, la fiche suit d'elle-même. Voir
-[Validation manuelle](#validation-manuelle).
-
-### 3. La retraite
+### 2. La retraite
 
 Une personne classée **retraitée** par les ressources humaines, **sans trace d'éméritat**, est
 **Partie**. Voir [Émérites et retraités](#émérites-et-retraités).
 
-### 4. L'annuaire LDAP, pour le personnel de l'établissement
+### 3. L'annuaire LDAP, pour le personnel de l'établissement
 
 Quand l'employeur est l'établissement ou n'est pas renseigné, et que la fiche a un vrai uid :
 
 | Ce que dit l'annuaire LDAP | Présence |
 |---|---|
-| Compte actif | **Présent** (sauf règle 5) |
+| Compte actif | **Présent** (sauf règles 4 et 5) |
 | Départ programmé (compte en fermeture) | **Départ** |
 | Le compte n'existe plus | **Parti** |
 
@@ -118,21 +104,31 @@ signale souvent la fin d'une convention d'hébergement, pas un départ du labora
 crée alors une tâche **Compte LDAP hébergé en fermeture : départ probable ?** pour qu'une
 personne vérifie.
 
-### 5. Les dates de fin d'emploi
+### 4. La fin d'emploi
 
 - Fin d'emploi **passée** : **Parti**.
 - Fin d'emploi dans les **3 prochains mois** : **Départ** (fin annoncée). Pour une date
   imprécise, c'est la fin de la période qui compte : `2027` n'est une fin annoncée qu'à partir
   d'octobre 2027.
 
+### 5. La fin d'appartenance prochaine
+
+Une fin d'appartenance dans les **3 prochains mois** donne **Départ**.
+
 ### 6. Sinon
 
 La personne est **Présente**.
 
+Pour annoncer un départ, on saisit donc une **date** : la fin d'appartenance pour un départ du
+laboratoire, la fin d'emploi pour un départ de l'établissement (fin de contrat, retraite). Une
+fin de contrat périmée fait passer la personne en **Partie** : si elle est toujours là, on
+saisit sa nouvelle fin d'emploi (ou on l'efface).
+
 :::note[Pour aller plus loin]
-Règles implémentées dans `lib/presence.ts` (présence, compte LDAP, employeur),
-`lib/validation.ts` (validation), `lib/emeritus.ts` (éméritat), `lib/dates.ts` (dates) et
-`lib/ldapEmployer.ts` (employeur déduit du LDAP) du dépôt Druid.
+Règles implémentées dans `scripts/lib/presence.mjs` (présence, partagée avec les tâches),
+`lib/presence.ts` (compte LDAP, employeur), `lib/emeritus.ts` (éméritat), `lib/dates.ts`
+(dates) et `lib/ldapEmployer.ts` (employeur déduit du LDAP) du dépôt Druid. Décision 0017 de
+la documentation technique.
 :::
 
 ## Émérites et retraités
@@ -150,41 +146,50 @@ d'émérite** d'après le corps d'origine :
 Un émérite garde la présence que lui donne l'annuaire LDAP (le plus souvent **Présent**). À
 l'inverse, un **retraité sans éméritat** passe en **Parti**.
 
-## Validation manuelle
+## Confirmation des appartenances
 
-Les sources automatiques sont imparfaites : l'annuaire LDAP est mis à jour avec retard, les
-dates d'emploi des personnes extérieures sont incomplètes. Quand on dispose d'une information
-sûre (une liste envoyée par un laboratoire, une vérification directe), on **valide la fiche**.
+Les sources automatiques sont imparfaites : l'annuaire LDAP compte des comptes hébergés, des
+personnes d'appui, des comptes restés ouverts. Quand une source sûre (une liste envoyée par un
+laboratoire, une vérification directe) cite une personne, on **confirme son appartenance** au
+laboratoire.
 
-Une validation enregistre :
+Une confirmation porte sur **une appartenance** (une personne dans un laboratoire), pas sur la
+fiche entière. Elle enregistre :
 
-- ce qu'elle couvre : le **statut** (la présence), le **rattachement**, ou les deux ;
-- la **présence validée** : Présent, Départ ou Parti ;
-- la **source** (par exemple « Liste du labo, juin 2026 ») et la **date** ;
-- l'auteur de la validation.
+- la **date** de la confirmation ;
+- la **source** (par exemple « Liste du labo, juin 2026 ») ;
+- son auteur.
 
-La validation ne porte **pas** sur l'employeur : pour dire qu'une personne relève du CNRS, on
-renseigne son employeur. Les validations « Interne » et « Externe » enregistrées avant octobre
-2026 valent toutes deux **Présent**.
+La confirmation **ne change jamais la présence** : elle dit seulement qu'une source fiable a
+vu la personne dans le laboratoire, ce jour-là. La liste d'un laboratoire ne confirme pas
+l'appartenance à un autre.
 
-Elle se fait fiche par fiche (**Valider la fiche** sur la fiche chercheur) ou en masse
-(**Importer une liste fiabilisée**, menu **Synchroniser** de Personnel). Voir
-[Corriger le statut ou le rattachement](/guides/personnes/fiabiliser-statut-rattachement/).
+Elle se fait sur la fiche (**Confirmer l'appartenance**) ou en masse (**Importer une liste
+fiable**, menu **Synchroniser** de Personnel). Une liste fiable écrit aussi les départs qu'elle
+annonce, sous forme de fins d'appartenance. Voir
+[Confirmer une appartenance ou déclarer un départ](/guides/personnes/fiabiliser-statut-rattachement/).
 
-### Les pastilles de validation
+### Les pastilles de confirmation
 
 | Pastille | Signification |
 |---|---|
-| **Validé** | La fiche est validée ; la source et la date s'affichent au survol. |
-| **Périmé** | La validation a plus de **18 mois** : elle s'applique toujours, mais il faut la revoir. |
-| **Validation dépassée** | Un départ a été constaté après la validation (annuaire LDAP, fin d'emploi) : la fiche affiche ce départ, sans action de votre part. Le survol rappelle la présence validée et sa source. |
+| **Confirmée** | L'appartenance est confirmée ; la source et la date s'affichent au survol. |
+| **À reconfirmer** | La confirmation a plus de **18 mois** : elle compte toujours, mais il faut la revoir. |
 
 ### Pourquoi c'est important
 
-Les fiches validées sont celles qui comptent comme **membres** d'un laboratoire dans le tableau
-de bord (périmètre *Effectifs*, voir
-[Publications et attribution](/donnees/publications-attribution/#les-deux-périmètres-du-tableau-de-bord)).
-Une fiche non validée n'est pas prise en compte dans ce périmètre.
+Les appartenances confirmées délimitent les **membres** d'un laboratoire dans le tableau de bord
+(périmètre *Effectifs*, voir
+[Publications et attribution](/donnees/publications-attribution/#les-deux-périmètres-du-tableau-de-bord))
+et l'export ABES. Une personne présente dont l'appartenance n'est pas confirmée n'est pas prise
+en compte dans ce périmètre.
+
+:::note[Avant décembre 2026]
+Une **validation** de la fiche imposait un statut (Présent, Départ, Parti) qui l'emportait sur
+les sources. Elle a été retirée : à la bascule, chaque validation a été recopiée en confirmation
+sur les appartenances en cours de la personne, et les départs validés sans aucune date ont donné
+une tâche **Annuaire — départ annoncé sans date**.
+:::
 
 ## Exemple
 
@@ -192,23 +197,21 @@ Une chercheuse CNRS travaille dans un laboratoire de l'université et y a un com
 fiche indique l'employeur « CNRS » : elle est **Présente**, employeur **CNRS**, compte LDAP
 **actif**. Son compte hébergé passe ensuite en fermeture : sa présence ne change pas, mais une
 tâche demande de vérifier auprès du laboratoire. Le laboratoire confirme son départ : on
-renseigne sa fin d'emploi et sa fin d'appartenance, et elle passe en **Partie** (règle 1).
+renseigne sa fin d'appartenance, et elle passe en **Partie** (règle 1).
 
 ## Limites connues
 
 - **L'employeur doit être renseigné** : une fiche sans employeur suit l'annuaire LDAP comme le
   personnel de l'établissement, et n'entre pas dans le raccourci **Personnels internes**.
 - **Le retard de l'annuaire LDAP** : un départ n'y apparaît parfois qu'après plusieurs mois.
-  Pendant ce temps, la personne reste Présente, sauf validation ou dates de fin renseignées.
+  Pendant ce temps, la personne reste Présente, sauf dates de fin renseignées.
 - **Les personnes extérieures sans date de fin** restent Présentes indéfiniment : seule une
-  date de fin d'emploi (ou une validation) les fait passer en Parti.
-- **Une validation « Présent » cède devant un départ constaté**, même si l'annuaire LDAP se
-  trompe (uid erroné, compte fermé par erreur) : corrigez l'uid ou signalez l'erreur aux
-  ressources humaines, une nouvelle validation n'y change rien.
-- **Une validation de départ ne cède pas** : une personne validée Partie le reste même si son
-  compte LDAP est encore actif. Pour un retour, validez-la à nouveau Présente.
-- **Les dates de fin passées l'emportent sur tout** : une fin d'emploi et une fin
-  d'appartenance saisies par erreur dans le passé font passer la fiche en Parti, même validée.
+  date de fin (d'emploi ou d'appartenance) les fait passer en Parti.
+- **Un compte LDAP fermé par erreur fait partir la personne** (uid erroné, compte fermé trop
+  tôt) : corrigez l'uid ou signalez l'erreur aux ressources humaines ; une confirmation n'y
+  change rien.
+- **Les dates de fin passées l'emportent sur tout** : une fin d'appartenance saisie par erreur
+  dans le passé fait passer la fiche en Parti de ce laboratoire. Corrigez la date.
 
 ## Comment signaler une erreur
 

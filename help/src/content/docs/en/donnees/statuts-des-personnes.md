@@ -1,6 +1,6 @@
 ---
 title: "Statuses of people"
-description: "The three pieces of information that replace Internal / External: presence in the unit, employer and LDAP account — how Druid calculates them and how manual validation overrides them."
+description: "The three pieces of information that replace Internal / External: presence in the unit, employer and LDAP account — how Druid calculates them, and what the confirmation of a membership says."
 sidebar:
   order: 2
 ---
@@ -13,7 +13,7 @@ information**:
 
 | Information | Values | What is authoritative |
 |---|---|---|
-| **Presence** in the unit | **Present**, **Leaving** (end announced), **Left** | The end dates, validated lists and, for the institution's staff, the LDAP directory |
+| **Presence** in the unit | **Present**, **Leaving** (end announced), **Left** | The end dates and, for the institution's staff, the LDAP directory |
 | **Employer** | The institution, another organisation (CNRS, Inserm, university hospital, another school…) or not specified | The record's **Employer** field |
 | The institution's **LDAP account** | Active, closing, none | The LDAP directory, as is |
 
@@ -26,8 +26,8 @@ The **Internal staff** shortcut of the list combines two of them: people **still
 there: they count among the internal staff until they have Left.
 
 :::note[Depending on your instance]
-Presence and validation depend on the “Statuses and manual validation” feature. On an
-instance where it is disabled, they do not appear. The LDAP account only appears on an
+Presence and membership confirmation depend on the “Presence” feature. On an instance where
+it is disabled, they do not appear. The LDAP account only appears on an
 instance connected to an LDAP directory. See
 [Instances and features](/en/donnees/instances-fonctionnalites/).
 :::
@@ -72,42 +72,28 @@ An `ext_…` record whose person actually has an account (found by their staff n
 
 ## How presence is calculated
 
-Druid applies the following rules, in this order.
+Since December 2026, presence is **deduced from the sources alone**: no status entered by hand
+prevails. Druid applies the following rules, in this order.
 
-### 1. Certain departure
+### 1. Past end of membership
 
-If the **employment end** and the **end of membership** of the laboratory are both filled in
-**and in the past**, the person is **Left**, whatever the LDAP directory says and even over a
-validation. A date entered as a year only (`2026`) is only “past” once the whole year is
-over, i.e. from 1 January 2027.
+If the **end of membership** of the laboratory is **in the past**, the person has **Left**
+that laboratory, even if their employment continues (a move to another unit, for example). A
+date entered as a year only (`2026`) is only “past” once the whole year is over, i.e. from
+1 January 2027.
 
-### 2. Manual validation
-
-If the record has been **validated** for its status, the validated presence prevails over the
-following rules, **unless a departure has been observed since**:
-
-- a person validated as **Present** becomes **Leaving** or **Left** as soon as the LDAP
-  directory or their employment end says so (rules 4 and 5);
-- a person validated as **Leaving** becomes **Left** in the same way;
-- an employment end **earlier than the validation date** does not count: the person was seen
-  present afterwards, their contract was probably extended.
-
-A validation is a snapshot at a given date: it does not hold back a person who has left since.
-There is nothing to decide, the record follows on its own. See
-[Manual validation](#manual-validation).
-
-### 3. Retirement
+### 2. Retirement
 
 A person classified as **retired** by human resources, **with no trace of emeritus status**,
 is **Left**. See [Emeritus and retired staff](#emeritus-and-retired-staff).
 
-### 4. The LDAP directory, for the institution's staff
+### 3. The LDAP directory, for the institution's staff
 
 When the employer is the institution or is not specified, and the record has a real uid:
 
 | What the LDAP directory says | Presence |
 |---|---|
-| Active account | **Present** (unless rule 5 applies) |
+| Active account | **Present** (unless rules 4 and 5 apply) |
 | Scheduled departure (account closing) | **Leaving** |
 | The account no longer exists | **Left** |
 
@@ -115,21 +101,31 @@ For **another employer**, the LDAP directory does not count: a hosted account th
 often signals the end of a hosting agreement, not a departure from the laboratory. Druid then
 creates a **Hosted LDAP account closing: probable departure?** task so that someone checks.
 
-### 5. Employment end dates
+### 4. Employment end
 
 - Employment end **in the past**: **Left**.
 - Employment end within the **next 3 months**: **Leaving** (end announced). For an imprecise
   date, the end of the period is what counts: `2027` is only an announced end from
   October 2027.
 
+### 5. Upcoming end of membership
+
+An end of membership within the **next 3 months** gives **Leaving**.
+
 ### 6. Otherwise
 
 The person is **Present**.
 
+To announce a departure, you therefore enter a **date**: the end of membership for a departure
+from the laboratory, the employment end for a departure from the institution (end of contract,
+retirement). An outdated contract end makes the person **Left**: if they are still there,
+enter their new employment end (or clear it).
+
 :::note[Going further]
-Rules implemented in `lib/presence.ts` (presence, LDAP account, employer),
-`lib/validation.ts` (validation), `lib/emeritus.ts` (emeritus status), `lib/dates.ts` (dates)
-and `lib/ldapEmployer.ts` (employer deduced from LDAP) of the Druid repository.
+Rules implemented in `scripts/lib/presence.mjs` (presence, shared with the tasks),
+`lib/presence.ts` (LDAP account, employer), `lib/emeritus.ts` (emeritus status),
+`lib/dates.ts` (dates) and `lib/ldapEmployer.ts` (employer deduced from LDAP) of the Druid
+repository. Decision 0017 of the technical documentation.
 :::
 
 ## Emeritus and retired staff
@@ -147,41 +143,49 @@ Druid assigns an **emeritus grade** based on the original corps:
 An emeritus keeps the presence given by the LDAP directory (most often **Present**).
 Conversely, a **retired person without emeritus status** becomes **Left**.
 
-## Manual validation
+## Membership confirmation
 
-Automatic sources are imperfect: the LDAP directory is updated late, and the employment
-dates of external people are incomplete. When you have reliable information (a list sent by
-a laboratory, a direct check), you **validate the record**.
+Automatic sources are imperfect: the LDAP directory includes hosted accounts, support staff,
+accounts left open. When a reliable source (a list sent by a laboratory, a direct check) names
+a person, you **confirm their membership** of the laboratory.
 
-A validation records:
+A confirmation applies to **one membership** (a person in a laboratory), not to the whole
+record. It records:
 
-- what it covers: the **status** (the presence), the **affiliation**, or both;
-- the **validated presence**: Present, Leaving or Left;
-- the **source** (for example “Lab list, June 2026”) and the **date**;
-- the author of the validation.
+- the **date** of the confirmation;
+- the **source** (for example “Lab list, June 2026”);
+- its author.
 
-Validation does **not** cover the employer: to say that a person belongs to the CNRS, fill in
-their employer. “Internal” and “External” validations recorded before October 2026 both count
-as **Present**.
+A confirmation **never changes the presence**: it only says that a reliable source saw the
+person in the laboratory on that day. A laboratory's list does not confirm the membership of
+another one.
 
-It is done record by record (**Validate the record** on the researcher record) or in bulk
-(**Import a validated list**, **Synchronise** menu of People). See
-[Correct a person's status or affiliation](/en/guides/personnes/fiabiliser-statut-rattachement/).
+It is done on the record (**Confirm the membership**) or in bulk (**Import a reliable list**,
+**Synchronise** menu of People). A reliable list also writes the departures it announces, as
+ends of membership. See
+[Confirm a membership or declare a departure](/en/guides/personnes/fiabiliser-statut-rattachement/).
 
-### Validation badges
+### Confirmation badges
 
 | Badge | Meaning |
 |---|---|
-| **Validated** | The record is validated; the source and date appear on hover. |
-| **Expired** | The validation is more than **18 months** old: it still applies, but it needs reviewing. |
-| **Validation superseded** | A departure was observed after the validation (LDAP directory, employment end): the record shows this departure, with no action on your part. Hovering recalls the validated presence and its source. |
+| **Confirmed** | The membership is confirmed; the source and date appear on hover. |
+| **To confirm again** | The confirmation is more than **18 months** old: it still counts, but it needs reviewing. |
 
 ### Why it matters
 
-Validated records are the ones counted as **members** of a laboratory in the dashboard
-(*Headcount* scope, see
-[Publications and attribution](/en/donnees/publications-attribution/#the-two-scopes-of-the-dashboard)).
-A record that is not validated is not taken into account in this scope.
+Confirmed memberships define the **members** of a laboratory in the dashboard (*Headcount*
+scope, see
+[Publications and attribution](/en/donnees/publications-attribution/#the-two-scopes-of-the-dashboard))
+and the ABES export. A present person whose membership is not confirmed is not taken into
+account in this scope.
+
+:::note[Before December 2026]
+A **validation** of the record imposed a status (Present, Leaving, Left) that prevailed over
+the sources. It was withdrawn: at the switch, each validation was copied as a confirmation onto
+the person's running memberships, and the departures validated without any date gave a
+**Directory — departure announced without a date** task.
+:::
 
 ## Example
 
@@ -189,24 +193,21 @@ A CNRS researcher works in one of the university's laboratories and has an activ
 there. Her record gives “CNRS” as employer: she is **Present**, employer **CNRS**, LDAP
 account **active**. Her hosted account then starts closing: her presence does not change, but
 a task asks someone to check with the laboratory. The laboratory confirms her departure: her
-employment end and end of membership are filled in, and she becomes **Left** (rule 1).
+end of membership is filled in, and she becomes **Left** (rule 1).
 
 ## Known limitations
 
 - **The employer must be filled in**: a record without an employer follows the LDAP directory
   like the institution's staff, and is not included in the **Internal staff** shortcut.
 - **The LDAP directory lags behind**: a departure sometimes only shows up there after several
-  months. In the meantime, the person stays Present, unless validated or unless end dates are
-  filled in.
-- **External people without an end date** stay Present indefinitely: only an employment end
-  date (or a validation) makes them Left.
-- **A “Present” validation yields to an observed departure**, even when the LDAP directory is
-  wrong (wrong uid, account closed by mistake): correct the uid or report the error to human
-  resources, a new validation changes nothing.
-- **A departure validation does not yield**: a person validated as Left stays Left even if
-  their LDAP account is still active. For a return, validate them as Present again.
-- **Past end dates override everything**: an employment end and an end of membership entered
-  in the past by mistake make the record Left, even when validated.
+  months. In the meantime, the person stays Present, unless end dates are filled in.
+- **External people without an end date** stay Present indefinitely: only an end date
+  (employment or membership) makes them Left.
+- **An LDAP account closed by mistake makes the person leave** (wrong uid, account closed too
+  early): correct the uid or report the error to human resources; a confirmation changes
+  nothing.
+- **Past end dates override everything**: an end of membership entered in the past by mistake
+  makes the record Left from that laboratory. Correct the date.
 
 ## How to report an error
 

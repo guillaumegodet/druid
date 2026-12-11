@@ -84,8 +84,8 @@ See [Handle a duplicate](/en/guides/personnes/traiter-un-doublon/) and
 
 Profile reserved for the team that runs Druid: **ETL console** (regenerating the
 dashboards), hidden views of the dashboard. Combined with a right on the whole institution, it
-also gives the **Synchronise** menu of People (including **Import a validated list**, to
-validate a lab's records at once from a trusted list) and the **New** button (create a
+also gives the **Synchronise** menu of People (including **Import a reliable list**, to
+confirm a lab's memberships at once from a trusted list) and the **New** button (create a
 record). See [Run the ETL console](/en/guides/administration/console-etl/).
 
 ## Communication officers

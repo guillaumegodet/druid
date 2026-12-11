@@ -78,10 +78,9 @@ See [Enter imprecise employment dates](/en/guides/personnes/dates-imprecises/).
 
 ## What the dates change
 
-- **The status**: a past employment end **and** a past membership end make the person
-  **Left**, even if their record is validated (see
-  [Statuses of people](/en/donnees/statuts-des-personnes/#1-certain-departure)). For a person
-  without an account at the institution, the employment end alone is enough.
+- **The status**: a past end of membership makes the person **Left** from that laboratory,
+  even if their employment continues; a past employment end makes them leave the institution
+  (see [Statuses of people](/en/donnees/statuts-des-personnes/#how-presence-is-calculated)).
 - **The export to CRISalid**: the dates of the primary membership are passed on, which makes
   it possible to date the harvested publications.
 - A period is only “past” once it is **entirely** over: an end of `2026` counts from

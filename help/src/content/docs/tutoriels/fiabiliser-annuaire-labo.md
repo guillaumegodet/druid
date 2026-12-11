@@ -1,6 +1,6 @@
 ---
 title: "Fiabiliser l'annuaire d'un laboratoire avant l'envoi à CRISalid"
-description: "Parcours complet : statuts, rattachements, doublons, identifiants, puis export vers SoVisu+."
+description: "Parcours complet : appartenances confirmées, départs, doublons, identifiants, puis export vers SoVisu+."
 sidebar:
   order: 1
 ---
@@ -26,7 +26,7 @@ enchaîne les guides dans le bon ordre.
 1. Dans **Personnel**, filtrez sur le laboratoire (**Labo (affil. principale)**).
 2. Notez le nombre de fiches, puis ouvrez **Toutes les analyses d'effectifs** (tableau de bord) : répartition par présence et employeur,
    couverture des identifiants. Gardez ces chiffres : ils serviront à mesurer le progrès.
-3. Filtrez **Validation › Non validé** : ce sont les fiches à traiter en priorité.
+3. Filtrez **Confirmation › Non confirmée** (et **À reconfirmer**) : ce sont les fiches à traiter en priorité.
 
 Voir [Rechercher et filtrer les personnels](/guides/personnes/rechercher-filtrer/).
 
@@ -60,8 +60,8 @@ Comparez la liste du laboratoire à celle de Druid, personne par personne :
 
 | Situation | Que faire |
 |---|---|
-| Présente dans les deux, fiche correcte | Rien : elle sera validée à l'étape 5. |
-| Présente dans Druid, **partie** d'après le labo | Renseignez **fin d'appartenance** et **fin d'emploi** (bouton **→ fin d'emploi**). |
+| Présente dans les deux, fiche correcte | Rien : son appartenance sera confirmée à l'étape 5. |
+| Présente dans Druid, **partie** d'après le labo | Gardez-la dans la liste avec le statut « parti » et sa date : l'import de l'étape 5 écrira sa fin d'appartenance. Pour un départ de l'établissement, renseignez aussi la **fin d'emploi**. |
 | Présente dans Druid, **employée par un organisme** (CNRS, Inserm…) | Renseignez l'**Établissement employeur** : elle quitte les **Personnels internes** et son compte LDAP hébergé ne décide plus de sa présence. |
 | Mauvaise **équipe** ou mauvais **rattachement principal** | Corrigez la carte **Appartenances & historique**. |
 | Absente de Druid | Demandez la création de sa fiche (bouton **Nouveau**, administrateurs techniques). |
@@ -69,20 +69,23 @@ Comparez la liste du laboratoire à celle de Druid, personne par personne :
 Une date approximative suffit : `2025` ou `2025-09` (voir
 [Saisir des dates imprécises](/guides/personnes/dates-imprecises/)).
 
-## Étape 5 — Valider les fiches
+## Étape 5 — Importer la liste du laboratoire
 
-Une fois les fiches corrigées, validez-les **avec la liste du laboratoire comme source** :
+Une fois les fiches corrigées, importez la liste **avec le laboratoire comme source** :
+**Personnel › Synchroniser › Importer une liste fiable** (labo de la liste, source « Liste du
+labo, septembre 2026 », date de la liste). L'import :
 
-- en masse avec **Personnel › Synchroniser › Importer une liste fiabilisée** (source :
-  « Liste du labo, septembre 2026 », portée : statut et rattachement) ;
-- ou fiche par fiche avec **Valider la fiche**.
+- **confirme** l'appartenance au laboratoire des personnes présentes ;
+- **termine** l'appartenance des personnes que la liste dit parties (à leur date, sinon à la
+  date de la liste) ;
+- écarte, pour examen à la main, les départs sans date, les homonymes et les non-trouvés.
 
-Traitez à la main les **homonymes** et les **non trouvés** signalés par l'import. Voir
-[Corriger le statut ou le rattachement](/guides/personnes/fiabiliser-statut-rattachement/).
+Sans droit d'import, confirmez fiche par fiche avec **Confirmer l'appartenance**. Voir
+[Confirmer une appartenance ou déclarer un départ](/guides/personnes/fiabiliser-statut-rattachement/).
 
 :::tip[Point de contrôle]
-Filtrez de nouveau le laboratoire avec **Validation › Non validé** : il ne doit rester que
-des fiches volontairement écartées (anciens membres, par exemple).
+Filtrez de nouveau le laboratoire avec **Confirmation › Non confirmée** : il ne doit rester que
+des fiches volontairement écartées (personnes d'appui, par exemple).
 :::
 
 ## Étape 6 — Compléter les identifiants
@@ -110,7 +113,7 @@ Quelques jours plus tard :
 - dans SoVisu+, les membres du laboratoire apparaissent avec leurs publications ;
 - dans le tableau de bord du laboratoire, la vue **Publications › Sources** montre la part des
   publications trouvées par CRISalid ;
-- le périmètre **Effectifs** reconnaît désormais les membres validés (après régénération du
+- le périmètre **Effectifs** reconnaît désormais les membres confirmés (après régénération du
   tableau de bord).
 
 ## Récapitulatif
@@ -118,16 +121,15 @@ Quelques jours plus tard :
 - [ ] Doublons du laboratoire traités
 - [ ] Fiches reliées à l'annuaire LDAP (si disponible)
 - [ ] Départs, employeurs, équipes et rattachements corrigés
-- [ ] Fiches validées avec la liste du laboratoire comme source
+- [ ] Liste du laboratoire importée : appartenances confirmées, départs écrits
 - [ ] Identifiants complétés
 - [ ] Liste envoyée à CRISalid
 - [ ] Résultat vérifié dans SoVisu+ et dans la vue Sources
 
 ## Et ensuite
 
-La validation vaut **18 mois** : planifiez la même revue chaque année, par exemple à la
-rentrée. Les fiches dont la validation est **Périmée** ressortent avec le filtre
-**Validation**.
+Une confirmation vaut **18 mois** : planifiez la même revue chaque année, par exemple à la
+rentrée. Les appartenances **À reconfirmer** ressortent avec le filtre **Confirmation**.
 
 ## Voir aussi
 

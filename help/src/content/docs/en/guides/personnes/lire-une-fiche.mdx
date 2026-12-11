@@ -1,6 +1,6 @@
 ---
 title: "Read a researcher record"
-description: "What a record contains: identifiers, employment, memberships, validation, media presence."
+description: "What a record contains: identifiers, employment, memberships, confirmation, media presence."
 sidebar:
   order: 2
 ---
@@ -13,7 +13,7 @@ import QuiOu from '../../../../../components/QuiOu.astro';
 />
 
 The record brings together everything Druid knows about a person in a structure. It is where
-you check a piece of information, correct it and validate the record.
+you check a piece of information, correct it and confirm a membership.
 
 ## Open a record
 
@@ -26,11 +26,12 @@ you check a piece of information, correct it and validate the record.
 
 - **Name, photo and presence** (Present, Leaving, Left), the **LDAP** tag if the person has an
   account in the institution's directory (“closing” if it is about to close), and the
-  validation badge if the record has been validated: **Validated**, **Expired** or **Validation superseded** (departure observed since the validation).
-  Hovering over the badge shows the source and date of the validation.
+  confirmation badge if the membership has been confirmed: **Confirmed** or **To confirm again** (more than 18 months).
+  Hovering over the badge shows the source and date of the confirmation.
 - **UID**: the person's identifier in the institution's directory (or `ext_…` for an
   external person), and the date of the last synchronisation.
-- The action buttons: **Validate the record** (or **Validated record**), **Report a
+- The action buttons: **Confirm the membership** (or **Membership confirmed**), which also
+  lets you **declare a departure**, **Report a
   correction** (administrators), **Export PDF** and **Save**.
 
 Depending on the record and your instance, the header also offers **Directory** (the
@@ -92,10 +93,11 @@ regeneration.
 ## Known limitations
 
 - **A person can have several records** (one per laboratory). The record shows all their
-  memberships, but validation and saving apply to the record that is open.
-- **The presence cannot be edited directly**: it is calculated. To correct it, validate the
-  record or fill in the end dates (see
-  [Correct a person's status or affiliation](/en/guides/personnes/fiabiliser-statut-rattachement/)).
+  memberships, but saving applies to the record that is open; a confirmation applies to one
+  membership.
+- **The presence cannot be edited directly**: it is calculated from the dates and the LDAP
+  directory. To correct it, fill in the end dates or declare a departure (see
+  [Confirm a membership or declare a departure](/en/guides/personnes/fiabiliser-statut-rattachement/)).
 
 ## See also
 

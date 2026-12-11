@@ -12,7 +12,7 @@ import QuiOu from '../../../../components/QuiOu.astro';
 	menu="Tableau de bord › Effectifs › Chercheurs et Annuaire"
 />
 
-La vue **Chercheurs** (famille **Effectifs**) croise la liste des membres validés du labo avec ses publications :
+La vue **Chercheurs** (famille **Effectifs**) croise la liste des membres confirmés du labo avec ses publications :
 effectif, ETP recherche, taux de publication par ETP et par tranche d'âge, pyramide des âges.
 Il répond à des questions de dossier comme « combien de publications par ETP recherche
 permanent et par an, selon l'âge, sur 2022-2025 ? ».
@@ -34,7 +34,7 @@ la vue, y compris le classement des chercheurs les plus prolifiques.
   associés), doctorants, émérites. Elle se déduit du grade de la fiche, sinon du type
   d'emploi.
 - **Présence** : **Membres actuels**, ou **Présents sur la période**, qui ajoute les membres
-  validés partis pendant la période, comptés au prorata de leur présence.
+  confirmés partis pendant la période, comptés au prorata de leur présence.
 - **Période** : propre à ces indicateurs, par défaut les quatre dernières années complètes.
   L'année en cours n'est pas encore entièrement moissonnée : si vous l'incluez, un
   avertissement rappelle que son taux est sous-estimé.
@@ -90,7 +90,7 @@ s'exporte aussi en image (voir [Exporter des données et des rapports](/guides/t
 
 - **Les auteurs sont reconnus par leur nom** : un membre qui publie sous une autre graphie
   compte zéro publication. Le nombre de membres sans auteur rapproché est indiqué.
-- **Seuls les membres validés comptent**, et les départs anciens qui ne sont plus dans
+- **Seuls les membres confirmés comptent**, et les départs anciens qui ne sont plus dans
   l'annuaire du labo ne sont pas pris en compte.
 - **Âge et ETP dépendent de la fiche** : date de naissance, grade et ETP recherche
   manquants ou faux faussent le taux. Complétez les fiches avant un dossier (voir
