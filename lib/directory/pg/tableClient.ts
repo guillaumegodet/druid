@@ -80,7 +80,7 @@ export const createPgTableClient = ({ db, actor = '' }: PgTableClientOptions): T
     return filtered(await readRecords(db, await q.execute()), filter);
   };
   const tableIds = async () => [
-    'Annuaire', 'Etablissements', 'Structures', 'Theses', ...Object.keys(REVIEW_TABLES), ...WORK_TABLES, ...await work.conflicts.tables(),
+    'Annuaire', 'Etablissements', 'Structures', 'Theses', 'Appartenances_suivi', ...Object.keys(REVIEW_TABLES), ...WORK_TABLES, ...await work.conflicts.tables(),
   ];
   /** PhD (first defended thesis) of every person that has one, with the directory rows of the person. */
   const theses = async (): Promise<GristRecord[]> => {
@@ -102,6 +102,20 @@ export const createPgTableClient = ({ db, actor = '' }: PgTableClientOptions): T
       },
     }));
   };
+  /** Follow-up of each membership (read only, `sync_tasks.cjs`): the day its row was created, and the fields the lab
+   * answered « unknown » (`membership_unknown`, pipe-separated). Id = the directory row. */
+  const membershipFollowUp = async (): Promise<GristRecord[]> => {
+    const [rows, unknown] = await Promise.all([
+      db.selectFrom('membership').select(['id', 'created_at']).orderBy('id').execute(),
+      db.selectFrom('membership_unknown').select(['membership_id', 'field']).orderBy('field').execute(),
+    ]);
+    const fields = new Map<string, string[]>();
+    for (const u of unknown) fields.set(u.membership_id, [...(fields.get(u.membership_id) ?? []), u.field]);
+    return rows.map((r) => ({
+      id: Number(r.id),
+      fields: { created_on: new Date(r.created_at as any).toISOString().slice(0, 10), unknown: (fields.get(r.id) ?? []).join('|') },
+    }));
+  };
   const notFound = (table: string) => new ApiError(404, `Table not found on PostgreSQL: ${table}`);
   const refused = (table: string, what: string) => new ApiError(501, `${what} not supported on PostgreSQL for ${table}`);
 
@@ -110,6 +124,7 @@ export const createPgTableClient = ({ db, actor = '' }: PgTableClientOptions): T
     if (table === 'Etablissements') return filtered(await establishmentRecords(db), filter);
     if (table === 'Structures') return filtered(await readStructureRecords(db), filter);
     if (table === 'Theses') return filtered(await theses(), filter);
+    if (table === 'Appartenances_suivi') return filtered(await membershipFollowUp(), filter);
     if (REVIEW_TABLES[table]) return filtered(await readReviewRecords(db, REVIEW_TABLES[table]), filter);
     if (table === 'Taches') return filtered(await work.tasks.tasks(), filter);
     if (table === 'Taches_evenements') {

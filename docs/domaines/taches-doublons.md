@@ -38,7 +38,9 @@ rubrique est réservée aux administrateurs.
 `task`, `task_event` (fil de chaque tâche, en ajout seul), `merge_log`, `import_batch`, `import_row`,
 `person_field_value`, `membership_unknown` (réponses « inconnu » de « Mon suivi ») et, pour les décisions, `person`,
 `membership`, `person_identifier`, `alignment_candidate`.
-Les règles de détection lisent aussi les caches des alignements et le cache LDAP.
+Les règles de détection lisent aussi les caches des alignements, le cache LDAP et, pour « Mon suivi », la date de
+création et les réponses « inconnu » de chaque appartenance (table `Appartenances_suivi` de la vue des jobs, en lecture
+seule).
 
 ## Règles
 
@@ -74,6 +76,12 @@ Les règles de détection lisent aussi les caches des alignements et le cache LD
      dont les publications ne citent jamais l'établissement (`parcours_*`, d'après le job du parcours des chercheurs) ;
    - **thèse** : doctorant dont la thèse est soutenue (`doctorant_these`) ;
    - **qualification** : personne à plusieurs lignes non qualifiées (`appartenance_a_qualifier`) ;
+   - **« Mon suivi »** : nouvel arrivant dont l'appartenance est incomplète (`arrivee_a_completer`, une tâche par appartenance commencée
+     depuis moins d'un an, ou créée depuis moins d'un an hors chargement initial de l'annuaire, à laquelle il manque
+     le type, la date d'arrivée au mois près ou l'équipe, hors réponses « inconnu ») ; départ sans date
+     (`depart_a_dater`, personne comptée partie ou sur le départ par le compte LDAP ou la retraite, sans aucune date
+     de fin d'emploi ni d'appartenance). La première se ferme une fois l'appartenance complétée ou un an après
+     l'arrivée (les indicateurs de qualité prennent le relais), la seconde une fois une date saisie ;
    - **ABES** : ORCID ou IdHAL de la fiche absent de la notice IdRef (`abes_orcid`, `abes_idhal`), hors du passage
      par défaut, l'export ABES les traitant par lot.
 

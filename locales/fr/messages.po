@@ -18732,3 +18732,35 @@ msgstr "Erreur lors de l'alignement {lbl}"
 #: lib/unifiedAlignRuns.ts:153
 msgid "Estimate failed: {0}"
 msgstr "Échec de l’estimation : {0}"
+
+#: lib/followUp.ts:31
+msgid "{n, plural, one {new arrival to complete} other {new arrivals to complete}}"
+msgstr "{n, plural, one {nouvel arrivant à compléter} other {nouveaux arrivants à compléter}}"
+
+#: lib/followUp.ts:32
+msgid "Joined less than a year ago: membership type, arrival date or team missing"
+msgstr "Arrivées depuis moins d’un an : type d’appartenance, date d’arrivée ou équipe manquant"
+
+#: lib/followUp.ts:120
+msgid "Druid counts this person as gone or leaving (university account closed or closing, retirement), but the record has no end date."
+msgstr "Druid compte cette personne partie ou sur le départ (compte universitaire fermé ou en fermeture, retraite), mais la fiche n’a aucune date de fin."
+
+#: lib/followUp.ts:121
+msgid "Enter the end of the membership."
+msgstr "Saisir la fin d’appartenance."
+
+#: lib/followUp.ts:124
+msgid "This person joined the lab less than a year ago and the membership misses its type, arrival date or team."
+msgstr "Cette personne est arrivée au laboratoire il y a moins d’un an et son appartenance n’a pas de type, de date d’arrivée ou d’équipe."
+
+#: lib/followUp.ts:125
+msgid "Complete the membership on the record (the task lists what is missing)."
+msgstr "Compléter l’appartenance sur la fiche (la tâche indique ce qui manque)."
+
+#: lib/tasks.ts:78
+msgid "Directory — new arrival to complete: membership type, arrival date or team"
+msgstr "Annuaire — nouvel arrivant à compléter : type d’appartenance, date d’arrivée ou équipe"
+
+#: lib/tasks.ts:79
+msgid "Directory — departure without a date: enter the end of the membership"
+msgstr "Annuaire — départ sans date : saisir la fin d’appartenance"

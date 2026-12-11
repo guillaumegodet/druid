@@ -3,16 +3,16 @@ import { createRequire } from 'node:module';
 
 // The rules live in the CommonJS script (run by the server and by ofelia); requiring it only
 // defines them (main() runs under require.main === module).
-const { RULES, DEFAULT_RULES, presenceOf, thesesByRow, openNantesAffiliations, nameMatch, sharedIdentifierGroups, endsByKey } = createRequire(import.meta.url)('../../scripts/sync_tasks.cjs');
+const { RULES, DEFAULT_RULES, followUpContext, presenceOf, thesesByRow, openNantesAffiliations, nameMatch, sharedIdentifierGroups, endsByKey } = createRequire(import.meta.url)('../../scripts/sync_tasks.cjs');
 
 const rec = (id: number, fields: Record<string, unknown>) => ({ id, key: (fields.uid_dyna as string) || `g${id}`, fields });
 const cand = (extra: Record<string, unknown>) => ({ nameMatch: 'exact', score: 'moyen', evidence: ['site (Nantes Université)'], ...extra });
-const ctx = (over: Partial<Record<'annuaire' | 'orcid' | 'hal' | 'scopus' | 'idref' | 'ldap' | 'parcours' | 'etablissements' | 'theses' | 'tasks', unknown>>) =>
-  ({ annuaire: [], orcid: {}, hal: {}, scopus: {}, idref: {}, ldap: {}, parcours: {}, etablissements: {}, theses: {}, ...over });
+const ctx = (over: Partial<Record<'annuaire' | 'orcid' | 'hal' | 'scopus' | 'idref' | 'ldap' | 'parcours' | 'etablissements' | 'theses' | 'tasks' | 'appartenances', unknown>>) =>
+  ({ annuaire: [], orcid: {}, hal: {}, scopus: {}, idref: {}, ldap: {}, parcours: {}, etablissements: {}, theses: {}, appartenances: {}, ...over });
 
 describe('scripts/sync_tasks.cjs rules', () => {
   it('default rules exclude the ABES ones (handled by the batch export)', () => {
-    expect(DEFAULT_RULES).toEqual(['orcid_deux_ids', 'hal_deux_idhal', 'scopus_deux_ids', 'rh_depart', 'annuaire_ids_partages', 'uid_ldap_disponible', 'hebergement_fin', 'parcours_depart', 'parcours_statut_incoherent', 'parcours_identifiant_suspect', 'doctorant_these', 'employeur_a_renseigner', 'appartenance_a_qualifier']);
+    expect(DEFAULT_RULES).toEqual(['orcid_deux_ids', 'hal_deux_idhal', 'scopus_deux_ids', 'rh_depart', 'annuaire_ids_partages', 'uid_ldap_disponible', 'hebergement_fin', 'parcours_depart', 'parcours_statut_incoherent', 'parcours_identifiant_suspect', 'doctorant_these', 'employeur_a_renseigner', 'appartenance_a_qualifier', 'arrivee_a_completer', 'depart_a_dater']);
     expect(Object.keys(RULES)).toContain('abes_orcid');
   });
 
@@ -117,7 +117,7 @@ describe('rule sources', () => {
   it('every rule declares the caches it reads (empty cache ⇒ rule skipped, no false auto-resolution)', () => {
     for (const [name, rule] of Object.entries(RULES) as [string, { sources: string[] }][]) {
       expect(rule.sources.length, name).toBeGreaterThan(0);
-      for (const s of rule.sources) expect(['orcid', 'hal', 'scopus', 'idref', 'ldap', 'annuaire', 'parcours', 'etablissements', 'theses']).toContain(s);
+      for (const s of rule.sources) expect(['orcid', 'hal', 'scopus', 'idref', 'ldap', 'annuaire', 'parcours', 'etablissements', 'theses', 'appartenances']).toContain(s);
     }
   });
 });
@@ -458,5 +458,60 @@ describe('annuaire_ids_partages — records with different uid sharing an export
       expect(sus.map((x: { key: string }) => x.key)).toEqual(['c-c']);
       expect(sus[0].description).toContain('les publications et le profil Scopus');
     });
+  });
+});
+
+describe('« Mon suivi » rules', () => {
+  const day = (monthsAgo: number) => { const d = new Date(); d.setUTCMonth(d.getUTCMonth() - monthsAgo); return d.toISOString().slice(0, 10); };
+  const withFollowUp = (c: ReturnType<typeof ctx>) => ({ ...c, ...followUpContext(c) });
+
+  it('arrivee_a_completer: recent membership missing its type, arrival month or team, unless answered « unknown »', () => {
+    const recent = day(3);
+    const load = day(11);   // first load of the directory: dates no arrival
+    const c = withFollowUp(ctx({
+      ldap: { 'a-a': { etat: 'N' }, 'b-b': { etat: 'N' }, 'c-c': { etat: 'N' }, 'd-d': { etat: 'N' }, 'e-e': { etat: 'N' }, 'f-f': { etat: 'N' } },
+      annuaire: [
+        rec(1, { uid_dyna: 'a-a', LABO: 'LS2N', team: '', affiliation_start_date: recent.slice(0, 4) }),   // year only, no type, no team
+        rec(2, { uid_dyna: 'b-b', LABO: 'LS2N', team: 'T1', membership_type: 'stat_mmb', affiliation_start_date: recent }),   // complete
+        rec(3, { uid_dyna: 'c-c', LABO: 'LS2N', team: '', affiliation_start_date: '' }),   // row created recently, no start
+        rec(4, { uid_dyna: 'd-d', LABO: 'LS2N', team: '', affiliation_start_date: '2015' }),   // old arrival
+        rec(5, { uid_dyna: 'e-e', LABO: 'IETR', team: '', affiliation_start_date: recent }),   // no team needed in IETR
+        rec(6, { uid_dyna: 'f-f', LABO: 'LS2N', team: '', affiliation_start_date: '' }),   // row of the first load
+      ],
+      appartenances: {
+        1: { created_on: load, unknown: '' }, 2: { created_on: recent, unknown: '' }, 3: { created_on: recent, unknown: 'membership_type|team' },
+        4: { created_on: load, unknown: '' }, 5: { created_on: recent, unknown: '' }, 6: { created_on: load, unknown: '' },
+      },
+    }));
+    const out = RULES.arrivee_a_completer.detect(c);
+    expect(out.map((x: { key: string }) => x.key)).toEqual(['m1', 'm3', 'm5']);
+    expect(out[0].description).toContain('à compléter : type d’appartenance, date d’arrivée (au mois près), équipe.');
+    expect(out[1].description).toContain('à compléter : date d’arrivée (au mois près).');
+    expect(out[1].description).toContain('fiche créée le');
+    expect(out[2].description).toContain('à compléter : type d’appartenance.');
+    expect(RULES.arrivee_a_completer.settled(c.annuaire[1], c)).toContain('complétée');
+    expect(RULES.arrivee_a_completer.settled(c.annuaire[3], c)).toContain('plus d’un an');
+  });
+
+  it('depart_a_dater: counted gone or leaving from a source without a date, and no end at all', () => {
+    const present = rec(3, { uid_dyna: 'c-c', LABO: 'LS2N' });
+    const c = ctx({
+      ldap: { 'b-b': { etat: 'D', dateFin: '2027-01-31' }, 'c-c': { etat: 'N' }, 'e-e': { etat: 'N' } },
+      annuaire: [
+        rec(1, { uid_dyna: 'a-a', LABO: 'LS2N' }),   // account gone
+        rec(2, { uid_dyna: 'b-b', LABO: 'LS2N' }),   // closing
+        present,
+        rec(4, { uid_dyna: 'd-d', LABO: 'LS2N', affiliation_end_date: '2024-06' }),   // gone with a date
+        rec(5, { uid_dyna: 'e-e', LABO: 'LS2N', TYPE_EMPLOI: 'RETRAITE' }),   // retired
+        rec(6, { uid_dyna: 'f-f', LABO: 'zzz' }),   // parked
+      ],
+    });
+    const out = RULES.depart_a_dater.detect(c);
+    expect(out.map((x: { key: string }) => x.key)).toEqual(['a-a', 'b-b', 'e-e']);
+    expect(out[0].description).toContain('partie (compte LDAP a-a disparu)');
+    expect(out[1].description).toContain('sur le départ (compte LDAP b-b en fermeture (fin annoncée par le LDAP : 2027-01-31))');
+    expect(out[2].description).toContain('retraité sans éméritat');
+    expect(RULES.depart_a_dater.settled(rec(1, { uid_dyna: 'a-a', LABO: 'LS2N', affiliation_end_date: '2025' }), c)).toBe('Date de fin saisie.');
+    expect(RULES.depart_a_dater.settled(present, c)).toContain('présente');
   });
 });

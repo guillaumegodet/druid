@@ -7,6 +7,7 @@ import { createDb } from '../db/client';
 import type { CommandContext, DirectoryScope } from '../directory/ports';
 import { createPgDirectoryCommands } from '../directory/pg/commands';
 import { createPgDirectoryRepository } from '../directory/pg/repository';
+import { createPgTableClient } from '../directory/pg/tableClient';
 import { transformDirectory } from '../seed/directory';
 import { loadDirectory } from '../seed/load';
 import { gristDirectoryFixture } from './fixtures/gristDirectory';
@@ -73,6 +74,9 @@ describe.skipIf(!url)('« Mon suivi » quality commands', () => {
       got.unknownRow = await trx.selectFrom('membership_unknown').select(['field', 'set_by']).where('membership_id', '=', String(phd)).execute();
       got.unknownAudited = Number((await trx.selectFrom('audit_log').select((eb) => eb.fn.countAll().as('n'))
         .where('table_name', '=', 'membership_unknown').where('actor', '=', 'alice').executeTakeFirstOrThrow()).n);
+      // The jobs' view (scripts/sync_tasks.cjs): creation day and « unknown » answers of each membership.
+      const follow = await createPgTableClient({ db: trx }).records('Appartenances_suivi', { id: [phd] });
+      got.followUp = follow.map((r) => ({ id: r.id, unknown: r.fields.unknown, created: /^\d{4}-\d{2}-\d{2}$/.test(r.fields.created_on) }));
       got.withdrawn = await commands.setMembershipUnknown({ field: 'team', membershipIds: [phd], unknown: false }, ctxOf());
       got.after = await quality();
       throw new Rollback();
@@ -95,6 +99,7 @@ describe.skipIf(!url)('« Mon suivi » quality commands', () => {
       unknown: [{ updated: 1 }, { updated: 0 }],
       unknownRow: [{ field: 'team', set_by: 'alice' }],
       unknownAudited: 1,
+      followUp: [{ id: phd, unknown: 'team', created: true }],
       withdrawn: { updated: 1 },
       after: { type: [{ group: 'phd_student', ids: [phd] }], arrival: [], unknownArrival: 0 },
     });

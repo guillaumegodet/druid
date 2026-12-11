@@ -99,6 +99,10 @@ const TASK_TYPES = {
   annuaire_depart_sans_date: { base: 'Annuaire', canal: 'interne', email: false },
   // Person put in two labs by a reliable list (DRPI): which membership is the main one, is the other still current.
   annuaire_double_rattachement: { base: 'Annuaire', canal: 'interne', email: false },
+  // « Mon suivi » (rules arrivee_a_completer, depart_a_dater of scripts/sync_tasks.cjs): a membership started less than a
+  // year ago that misses its type, arrival date or team; a person counted gone or leaving with no end date at all.
+  annuaire_arrivee_a_completer: { base: 'Annuaire', canal: 'interne', email: false },
+  annuaire_depart_a_dater: { base: 'Annuaire', canal: 'interne', email: false },
   autre: { base: 'Autre', canal: 'interne', email: false },
 };
 
@@ -156,6 +160,8 @@ const TITLES_FR = {
   annuaire_appartenance_a_qualifier: 'Plusieurs appartenances à qualifier (ligne principale, simultanées ou successives)',
   annuaire_depart_sans_date: 'Départ annoncé sans date : saisir la fin d’appartenance ou confirmer',
   annuaire_double_rattachement: 'Double rattachement à vérifier : appartenance principale, l’autre est-elle en cours ?',
+  annuaire_arrivee_a_completer: 'Nouvel arrivant à compléter : type d’appartenance, date d’arrivée ou équipe',
+  annuaire_depart_a_dater: 'Départ sans date : saisir la fin d’appartenance',
   autre: 'Autre',
 };
 

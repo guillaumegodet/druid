@@ -19,8 +19,9 @@ export const FOLLOW_UP_AUDIENCES = Object.freeze(['management', 'identifiers', '
 
 /** Families counted from the open tasks: id → audience and task types. */
 export const TASK_FAMILIES = Object.freeze({
+  new_arrivals: { audience: 'management', types: ['annuaire_arrivee_a_completer'] },
   departures: { audience: 'management', types: ['parcours_depart_confirme', 'parcours_depart_declare', 'parcours_depart_observe', 'rh_depart', 'rh_retraite', 'rh_mutation', 'rh_deces', 'annuaire_hebergement_fin'] },
-  undated_departures: { audience: 'management', types: ['annuaire_depart_sans_date'] },
+  undated_departures: { audience: 'management', types: ['annuaire_depart_sans_date', 'annuaire_depart_a_dater'] },
   still_here: { audience: 'management', types: ['parcours_statut_incoherent'] },
   new_doctors: { audience: 'management', types: ['annuaire_doctorant_docteur'] },
   records: { audience: 'management', types: ['annuaire_employeur_a_renseigner', 'annuaire_appartenance_a_qualifier', 'annuaire_fin_emploi', 'annuaire_double_rattachement'] },
@@ -46,3 +47,18 @@ export const familyOfTaskType = (type) => FAMILY_OF_TYPE.get(type) ?? 'central';
  * @returns {FollowUpAudience}
  */
 export const audienceOfTaskType = (type) => /** @type {FollowUpAudience} */ (TASK_FAMILIES[familyOfTaskType(type)].audience);
+
+/** From this year on, an arrival date needs the month at least; before, the year is enough (quality indicators). */
+const ARRIVAL_DATE_FULL_FROM = 2020;
+
+/**
+ * Is the arrival date of a membership precise enough? A fuzzy date (YYYY, YYYY-MM, YYYY-MM-DD): the month at least
+ * since ARRIVAL_DATE_FULL_FROM, the year before. Anything else is not a date.
+ * @param {unknown} value
+ * @returns {boolean}
+ */
+export const isArrivalDateSufficient = (value) => {
+  const m = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(typeof value === 'string' ? value.trim() : '');
+  if (!m || (m[2] && (Number(m[2]) < 1 || Number(m[2]) > 12))) return false;
+  return !!m[2] || Number(m[1]) < ARRIVAL_DATE_FULL_FROM;
+};
