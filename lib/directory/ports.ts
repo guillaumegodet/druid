@@ -12,6 +12,7 @@ import type { LdapCandidatesDiff, LdapDiff, StructuresLdapDiff } from './ldap';
 import type {
   AlignCandidate, AlignMode, IdrefCandidate, ReviewDecision, UnifiedAlignDiff, UnifiedAlignSource, UnifiedArbitrateDecision,
 } from './alignments';
+import type { LabQuality, ProposalField, ProposalGroup, UnknownField } from '../followUpQuality';
 
 // ── Reading ──
 
@@ -154,6 +155,14 @@ export interface DirectoryCommands {
    *  absent leaves it), and/or a membership end (fuzzy date: a departure from the lab). Returns the memberships written. */
   confirmMemberships(entries: MembershipListEntry[], ctx: CommandContext): Promise<number>;
   markAbesSent(entries: { recordId: number; hash: string }[], date: string, ctx: CommandContext): Promise<number>;
+  // ── « Mon suivi » quality (docs/domaines/taches-doublons.md) ──
+  /** Quality indicators of labs within the scope (403 outside), with Druid's proposals by group. */
+  followUpQuality(labs: string[], ctx: CommandContext): Promise<LabQuality[]>;
+  /** Writes the value Druid proposes on memberships of one group (membership type, arrival date). A membership whose
+   * proposal changed, or that left the group, is skipped. */
+  confirmFollowUpProposals(input: { field: ProposalField; group: ProposalGroup; membershipIds: number[] }, ctx: CommandContext): Promise<{ updated: number; skipped: number }>;
+  /** Records (or withdraws) the lab's « unknown » answer on memberships: the indicator stops asking for the value. */
+  setMembershipUnknown(input: { field: UnknownField; membershipIds: number[]; unknown: boolean }, ctx: CommandContext): Promise<{ updated: number }>;
   /** New structure (lot 2 b); returns its Druid id `S-<rowId>`. */
   createStructure(structure: Structure, ctx: CommandContext): Promise<{ id: string }>;
   updateStructure(recordId: number, structure: Structure, ctx: CommandContext): Promise<void>;

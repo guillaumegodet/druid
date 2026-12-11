@@ -12,6 +12,26 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Ajouté
+- **Indicateurs de qualité de « Mon suivi »** (API `/api/v1/follow-up/quality`, `/proposals`, `/unknown`, pas encore
+  d'écran) : par laboratoire, part des appartenances en cours dont le type, la date d'arrivée et l'équipe sont
+  renseignés, part des personnes avec un employeur, couverture ORCID, IdHAL et IdRef des personnes avec obligation de
+  recherche ; seuil de 95 % (date d'arrivée au mois depuis 2020). Druid propose le type d'appartenance d'après le type
+  d'emploi et la date d'arrivée d'après le début d'emploi ; le correspondant confirme un groupe en une fois, ou répond
+  « inconnu » pour que la valeur ne soit plus demandée.
+
+### Migration
+- Table `membership_unknown` (`20261212120000_membership_unknown.sql`, réponses « inconnu » des indicateurs de
+  « Mon suivi »), auditée.
+
+## [3.8.0] — 2026-12-11
+
+### Ajouté
+- **Synthèse de « Mon suivi »** (`GET /api/follow-up/summary`) : pour chaque laboratoire suivi, le nombre d'actions
+  par famille (tâches, identifiants proposés et cas à examiner de l'alignement, arrivées LDAP sans fiche), la
+  confirmation des appartenances et les cas réglés sur 30 jours, selon les rôles tenus. Le décompte d'alignement et
+  les arrivées LDAP sont mis en cache. Rien ne change encore à l'écran.
+
 ### Retiré
 - **Ancienne validation de présence** (décision 0017) : route `POST /api/v1/people/validations`, champ `validation`
   des fiches de l'API (dont `validation.validated`, remplacé depuis 3.6.0 par `affiliations[].confirmation`), bloc
@@ -39,10 +59,6 @@ données à exécuter au déploiement).
   (identifiants des chercheurs, alignement), par laboratoire et par personne, avec les laboratoires sans
   correspondant. À la connexion suivante, les laboratoires du portefeuille rejoignent le périmètre de la personne.
   Capacité `HAS_FOLLOW_UP` (fausse sur Cloudflare).
-- **Synthèse de « Mon suivi »** (`GET /api/follow-up/summary`) : pour chaque laboratoire suivi, le nombre d'actions
-  par famille (tâches, identifiants proposés et cas à examiner de l'alignement, arrivées LDAP sans fiche), la
-  confirmation des appartenances et les cas réglés sur 30 jours, selon les rôles tenus. Le décompte d'alignement et
-  les arrivées LDAP sont mis en cache. Rien ne change encore à l'écran.
 
 ### Migration
 - Nouvelle table `lab_follower` (`20261212100000_lab_follower.sql`), vide au départ : aucune reprise de données.

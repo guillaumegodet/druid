@@ -33,6 +33,7 @@ import { OPENALEX_AUTHOR_SOURCE, linkTeamLabels, loadPersonParts, readRecordFiel
 import { HAL_ID_NUM_SECONDARY_COLUMN, secondaryHalIdNums } from '../../halIds';
 import { insertStructure, writeStructure } from './structures';
 import { commandTransaction } from './transaction';
+import { followUpQualityCommands } from './followUpQuality';
 import type { CommandContext, DirectoryCommands } from '../ports';
 import type { DirectoryRepository, DirectoryScope } from '../ports';
 
@@ -437,6 +438,8 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
 
   return {
     annuaireColumns: async () => RECORD_FIELDS,
+
+    ...followUpQualityCommands({ db, repository, today: todayIso, writing, membershipsInScope }),
 
     // Order of the sources of the fields merged by source (docs/decisions/0010-provenance-par-champ.md).
     sourceOrders: async (ctx) => {

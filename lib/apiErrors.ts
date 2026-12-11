@@ -302,6 +302,11 @@ export const API_ERRORS = [
   msg`Invalid username`,
   msg`Invalid role`,
   msg`Invalid structure`,
+  // quality indicators of the « Mon suivi » page (/api/v1/follow-up/*)
+  msg`Invalid labs`,
+  msg`Invalid proposal`,
+  msg`Invalid answer`,
+  msg`Invalid field`,
   // LDAP arrivals and departures since a date
   msg`Invalid date`,
   // inter-lab « Réseau » (docs/domaines/binomes-reseau.md)
