@@ -7,6 +7,7 @@ import { AlertCircle, Download } from 'lucide-react';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import type { Researcher } from '../../types';
 import { apiErrorText } from '../../lib/apiErrors';
+import { saveCsv } from '../../lib/download';
 import type { EligibilityReason, EligibilityVerdict } from '../../lib/calls/eligibility';
 
 interface RuleView {
@@ -110,15 +111,10 @@ export const CallCandidates: React.FC<{
   const rule = rules?.find((r) => r.callId === callId) ?? null;
 
   const downloadCsv = () => {
-    const cell = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const head = ['call_id', 'uid', 'name', 'units', 'grade', 'phd', 'verdict', 'reasons'];
-    const lines = [head.join(';'), ...rows.map((c) => [callId, c.uid, c.personName, c.units.join(' | '), c.grade, c.phdOn, c.verdict, c.reasons.map(reasonLabel).join(' ; ')].map(cell).join(';'))];
-    const url = URL.createObjectURL(new Blob([`﻿${lines.join('\r\n')}\r\n`], { type: 'text/csv;charset=utf-8' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `candidates-${callId.toLowerCase()}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+    const lines = rows.map((c) => [callId, c.uid, c.personName, c.units.join(' | '), c.grade, c.phdOn, c.verdict, c.reasons.map(reasonLabel).join(' ; ')]);
+    saveCsv(`candidates-${callId.toLowerCase()}.csv`, [head, ...lines],
+      { separator: ';', eol: '\r\n', finalEol: true, quoteText: true, bom: true });
   };
 
   if (error) {

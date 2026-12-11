@@ -19,7 +19,7 @@ import { FwciMeanByGroupChart, TopByGroupChart } from './charts/ImpactGroupChart
 import { numberLocale } from '../../lib/i18n';
 import { doiUrl } from '../../lib/doi';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
-import { csvCell, saveCsv } from '../../lib/download';
+import { saveCsv } from '../../lib/download';
 
 const TEAM_UNKNOWN = 'Non identifié';
 // Local name kept: it is the placeholder of a translated message.
@@ -148,9 +148,9 @@ const TopPublicationsTable: React.FC<{ dataset: DashboardDataset; range: YearRan
   const downloadCsv = () => {
     const header = 'year,title,authors,journal,fwci,citations,teams,doi';
     const lines = rows.map((r) =>
-      [r.year, csvCell(r.title), csvCell(r.authors), csvCell(r.journal), r.fwci ?? '', r.citedByCount, csvCell(r.teams), r.doi ?? ''].join(','),
+      [r.year, r.title, r.authors, r.journal, r.fwci ?? '', r.citedByCount, r.teams, r.doi ?? ''],
     );
-    saveCsv(`impact_${kind}_${range.start}-${range.end}.csv`, header, lines);
+    saveCsv(`impact_${kind}_${range.start}-${range.end}.csv`, [header.split(','), ...lines]);
   };
 
   return (

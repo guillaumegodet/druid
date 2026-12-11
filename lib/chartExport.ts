@@ -298,17 +298,3 @@ export function chartTables(option: unknown): DataTable[] {
     return n > 1 ? { ...tb, name: `${tb.name}-${n}` } : tb;
   });
 }
-
-/**
- * CSV for a French spreadsheet: `;` separator and decimal comma (Excel fr reads 12.5 as a date
- * otherwise). Text is always quoted; a leading = + @ is neutralised (formula injection).
- */
-export function toCsv(table: DataTable): string {
-  const fmt = (v: Cell): string => {
-    if (v == null) return '';
-    if (typeof v === 'number') return String(v).replace('.', ',');
-    const safe = /^[=+@\t\r]/.test(v) ? `'${v}` : v;
-    return `"${safe.replace(/"/g, '""')}"`;
-  };
-  return [table.columns.map(fmt), ...table.rows.map((r) => r.map(fmt))].map((r) => r.join(';')).join('\r\n');
-}

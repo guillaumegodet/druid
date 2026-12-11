@@ -18,8 +18,8 @@ import {
 import { getUserInfo } from '../../lib/auth';
 import { apiErrorText } from '../../lib/apiErrors';
 import { numberLocale } from '../../lib/i18n';
-import { toCsv } from '../../lib/chartExport';
-import { downloadBlob } from '../../lib/download';
+import { EXCEL_FR } from '../../lib/csv';
+import { saveCsv } from '../../lib/download';
 import { helpUrl } from '../../lib/helpLinks';
 import { WorkTitle, fetchWorkTitle, openAlexWorkUrl } from '../../lib/pairs/openalexTitles';
 
@@ -268,8 +268,7 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
   const level: ThemeLevel = loaded?.level ?? 'subfield';
 
   const downloadCsv = () => {
-    const csv = toCsv({
-      name: 'rapprochements',
+    const table = {
       columns: [
         'researcher_1', 'labs_1', 'poles_1', 'researcher_2', 'labs_2', 'poles_2',
         'score', 'common_coauthors', 'named_coauthors', 'closeness', level === 'topic' ? 'shared_topics' : 'shared_subfields',
@@ -280,9 +279,9 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
         s.score, s.common, s.via.map((v) => v.label).join('|'), s.similarity, s.themes.join('|'),
         s.references ?? 0, s.coupling ?? 0, (s.sharedRefs ?? []).join('|'), s.cites?.ab ?? 0, s.cites?.ba ?? 0, s.feedback?.mine ?? '',
       ]),
-    });
-    downloadBlob(new Blob([`﻿${csv}\r\n`], { type: 'text/csv;charset=utf-8' }),
-      `rapprochements-${slug}-${range.start}-${range.end}.csv`);
+    };
+    saveCsv(`rapprochements-${slug}-${range.start}-${range.end}.csv`,
+      [table.columns, ...table.rows], { ...EXCEL_FR, finalEol: true });
   };
 
   return (

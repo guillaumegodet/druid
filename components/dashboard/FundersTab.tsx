@@ -25,7 +25,7 @@ import {
 import { numberLocale } from '../../lib/i18n';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import type { MessageDescriptor } from '@lingui/core';
-import { csvCell, saveCsv } from '../../lib/download';
+import { saveCsv } from '../../lib/download';
 
 const PAGE_SIZE = 25;
 const nf = (v: number) => v.toLocaleString(numberLocale());
@@ -249,15 +249,15 @@ export const FundersTab: React.FC<{ dataset: DashboardDataset; range: YearRange 
     const header = 'project_id,project_name,funder,category,source,n_publications';
     const lines = projects.map((p) =>
       [
-        csvCell(p.projectId),
-        csvCell(p.projectName),
-        csvCell(p.funderName),
-        csvCell(p.category),
-        csvCell(p.source),
+        p.projectId,
+        p.projectName,
+        p.funderName,
+        p.category,
+        p.source,
         p.count,
-      ].join(','),
+      ],
     );
-    saveCsv(`financements_${dataset.slug}_${range.start}-${range.end}.csv`, header, lines);
+    saveCsv(`financements_${dataset.slug}_${range.start}-${range.end}.csv`, [header.split(','), ...lines]);
   };
 
   if (agg.fundedPubs === 0) {

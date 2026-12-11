@@ -15,7 +15,7 @@ import {
 import { doiUrl } from '../../lib/doi';
 import { sdgLabel } from './sdg';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
-import { csvCell, saveCsv } from '../../lib/download';
+import { saveCsv } from '../../lib/download';
 
 const PAGE_SIZE = 50;
 const JOURNAL_DATALIST_MAX = 400;
@@ -190,10 +190,10 @@ export const PublicationsListTab: React.FC<{
       ['crisalid_harvesters', (p) => list(p.crisalidHarvesters)],
       ['openalex_lookup', (p) => p.openalexLookup],
     ];
-    const header = cols.map(([name]) => name).join(',');
-    const lines = rows.map((p) => cols.map(([, get]) => csvCell(get(p))).join(','));
+    const header = cols.map(([name]) => name);
+    const lines = rows.map((p) => cols.map(([, get]) => get(p)));
     // UTF-8 BOM: Excel (fr) does not interpret accents without it.
-    saveCsv(`publications_${range.start}-${range.end}.csv`, header, lines, { bom: true });
+    saveCsv(`publications_${range.start}-${range.end}.csv`, [header, ...lines], { bom: true });
   };
 
   return (

@@ -18,7 +18,7 @@ import {
 import { numberLocale } from '../../lib/i18n';
 import { doiUrl } from '../../lib/doi';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
-import { csvCell, saveCsv } from '../../lib/download';
+import { saveCsv } from '../../lib/download';
 
 const PAGE_SIZE = 25;
 
@@ -316,14 +316,14 @@ const SignaturesTable: React.FC<{
         Math.round((p.charte!.score as number) * 100),
         charterCompliant(p, seuil) ? 'oui' : '',
         p.charte!.nuSeul ? 'oui' : '',
-        csvCell(p.charte!.modele),
-        csvCell(p.charte!.signature),
-        csvCell(authorsOf(p)),
-        csvCell(p.title),
+        p.charte!.modele,
+        p.charte!.signature,
+        authorsOf(p),
+        p.title,
         p.doi ?? '',
-      ].join(','),
+      ],
     );
-    saveCsv(`conformite_charte_${dataset.slug}_${range.start}-${range.end}.csv`, header, lines);
+    saveCsv(`conformite_charte_${dataset.slug}_${range.start}-${range.end}.csv`, [header.split(','), ...lines]);
   };
 
   const filters: { key: StatusFilter; label: string }[] = [

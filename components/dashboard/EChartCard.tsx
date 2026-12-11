@@ -35,8 +35,9 @@ import { chartDoc } from './report/chartDocs';
 import { VIZ_DARK, VIZ_LIGHT, VizTheme } from './palette';
 import { EMBEDDABLE_IDS, REPORT_ONLY_IDS } from './embedIds';
 import { renderChartSvg, svgToPdf, toStaticOption } from './chartFileExport';
-import { downloadBlob } from '../../lib/download';
-import { chartTables, toCsv, type DataTable } from '../../lib/chartExport';
+import { downloadBlob, saveCsv } from '../../lib/download';
+import { EXCEL_FR } from '../../lib/csv';
+import { chartTables, type DataTable } from '../../lib/chartExport';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
 
@@ -489,10 +490,9 @@ export const EChartCard: React.FC<EChartCardProps> = ({
         a.download = `${exportName}.png`;
         a.click();
       } else if (format === 'csv') {
-        // UTF-8 BOM: Excel (fr) then opens accented characters correctly and honors the « ; » separator.
         for (const table of tables) {
           const name = tables.length > 1 ? `${exportName}-${table.name}` : exportName;
-          downloadBlob(new Blob(['\ufeff' + toCsv(table)], { type: 'text/csv;charset=utf-8' }), `${name}.csv`);
+          saveCsv(`${name}.csv`, [table.columns, ...table.rows], EXCEL_FR);
         }
         const rows = tables.reduce((n, tb) => n + tb.rows.length, 0);
         void import('../../lib/exportService').then((m) => m.reportExport('csv', exportName, rows));

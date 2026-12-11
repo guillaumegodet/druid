@@ -27,7 +27,7 @@ import { i18n, type MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { fetchStaticNews } from '../../lib/dashboardSource';
-import { csvCell, saveCsv } from '../../lib/download';
+import { saveCsv } from '../../lib/download';
 
 // « Publications » / « Médias » toggle of the « Veille » tab (live OpenAlex monitoring
 // on one side, media_watch media mentions on the other).
@@ -389,20 +389,20 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
     const header = 'titre,auteurs,labos,journal_ou_conference,type,quartile,thematique,date,citations,open_access,lien';
     const lines = rows.map((it) =>
       [
-        csvCell(it.title),
-        csvCell(authorsLabel(it)),
-        csvCell(it.labs.join(' | ')),
-        csvCell(it.sourceName),
-        csvCell(docTypeLabel(it)),
+        it.title,
+        authorsLabel(it),
+        it.labs.join(' | '),
+        it.sourceName,
+        docTypeLabel(it),
         quartileLookup(it) ?? '',
-        csvCell(it.topics.slice(0, 3).join(' | ')),
+        it.topics.slice(0, 3).join(' | '),
         it.date ?? '',
         it.citedByCount,
         it.isOa ? 'oui' : 'non',
-        csvCell(it.link),
-      ].join(','),
+        it.link,
+      ],
     );
-    saveCsv(`veille_${slug}_${days}j.csv`, header, lines);
+    saveCsv(`veille_${slug}_${days}j.csv`, [header.split(','), ...lines]);
   };
 
   const openPost = (item: NewsItem) => {

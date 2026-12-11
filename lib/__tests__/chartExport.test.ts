@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { chartTables, toCsv } from '../chartExport';
+import { chartTables } from '../chartExport';
 
 describe('chartTables', () => {
   it('reads bars and lines as category × series', () => {
@@ -124,12 +124,5 @@ describe('chartTables', () => {
     expect(chartTables(null)).toEqual([]);
     expect(chartTables({ series: [] })).toEqual([]);
     expect(chartTables({ xAxis: { type: 'category', data: [] }, series: [{ type: 'bar', data: [] }] })).toEqual([]);
-  });
-});
-
-describe('toCsv', () => {
-  it('writes a French spreadsheet CSV', () => {
-    const csv = toCsv({ name: 'data', columns: ['Name', 'Value'], rows: [['Ré "x"', 12.5], ['=HYPERLINK()', null]] });
-    expect(csv).toBe('"Name";"Value"\r\n"Ré ""x""";12,5\r\n"\'=HYPERLINK()";');
   });
 });
