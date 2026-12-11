@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.7.0] — 2026-12-11
+
 ### Ajouté
 - **Catalogue « Mon suivi »** (préparation de la rubrique des correspondants de laboratoire) : chaque type de tâche
   appartient à une famille et à un public (gestion du laboratoire, identifiants, équipe centrale), défini une fois dans
