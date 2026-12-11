@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.8.0] — 2026-12-11
+
 ### Retiré
 - **Ancienne validation de présence** (décision 0017) : route `POST /api/v1/people/validations`, champ `validation`
   des fiches de l'API (dont `validation.validated`, remplacé depuis 3.6.0 par `affiliations[].confirmation`), bloc
