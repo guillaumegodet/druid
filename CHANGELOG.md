@@ -12,6 +12,14 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Ajouté
+- **Catalogue « Mon suivi »** (préparation de la rubrique des correspondants de laboratoire) : chaque type de tâche
+  appartient à une famille et à un public (gestion du laboratoire, identifiants, équipe centrale), défini une fois dans
+  `scripts/lib/follow_up.mjs` ; textes « pourquoi » et « que faire » pour les types confiés aux correspondants. Rien ne
+  change encore à l'écran.
+- Type de tâche **« Annuaire — deux laboratoires pour une personne »** (`annuaire_double_rattachement`) : appartenance
+  principale à choisir quand une liste fiable place une personne dans deux laboratoires.
+
 ## [3.6.0] — 2026-12-11
 
 ### Modifié
