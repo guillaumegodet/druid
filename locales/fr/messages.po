@@ -13,176 +13,175 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: App.tsx:158
+#: App.tsx:157
 msgid "Error computing the LDAP diff"
 msgstr "Erreur lors du calcul du diff LDAP"
 
-#: App.tsx:175
-#: App.tsx:181
+#: App.tsx:174
+#: App.tsx:180
 msgid "Researcher not found in the loaded scope"
 msgstr "Chercheur introuvable dans le périmètre chargé"
 
-#: App.tsx:199
+#: App.tsx:198
 msgid "Researcher of the task not found in the loaded scope"
 msgstr "Chercheur de la tâche introuvable dans le périmètre chargé"
 
-#: App.tsx:361
+#: App.tsx:360
 msgid "Error reading LDAP candidates"
 msgstr "Erreur lecture candidats LDAP"
 
 #. placeholder {0}: trig.status
-#: App.tsx:393
+#: App.tsx:392
 msgid "LDAP search trigger failed: {0}"
 msgstr "Déclenchement recherche LDAP : {0}"
 
-#: App.tsx:407
+#: App.tsx:406
 msgid "Error during the LDAP search"
 msgstr "Erreur lors de la recherche LDAP"
 
 #. placeholder {0}: skippedDuplicates.length
 #. placeholder {1}: skippedDuplicates.map((s) => `${s.uid} → G-${s.existingRowId}`).join(', ')
-#: App.tsx:421
+#: App.tsx:420
 msgid ""
 "\n"
 "{0} skipped: uid already carried by another row of the same lab ({1}) — use “Merge”."
 msgstr ""
 "\n"
-"{0} ignorée(s) : uid déjà porté par une autre ligne du même labo ({1}) — utiliser « Fusionner »."
-"\n"
+"{0} ignorée(s) : uid déjà porté par une autre ligne du même labo ({1}) — utiliser « Fusionner ».\n"
 "{0} ignorée(s) : uid déjà porté par une autre ligne du même labo ({1}) — utiliser « Fusionner »."
 
-#: App.tsx:423
+#: App.tsx:422
 msgid "LDAP attachment: {updated} record(s) attached (uid_dyna written to the directory).{skippedMsg}"
 msgstr "Rattachement LDAP : {updated} fiche(s) rattachée(s) (uid_dyna écrit dans l'Annuaire).{skippedMsg}"
 
-#: App.tsx:425
+#: App.tsx:424
 msgid "Error attaching LDAP records"
 msgstr "Erreur lors du rattachement LDAP"
 
 #. placeholder {0}: err.updated
 #. placeholder {1}: apiErrorText(err)
-#: App.tsx:432
+#: App.tsx:431
 msgid "LDAP attachment interrupted after {0} record(s) written — {1}"
 msgstr "Rattachement LDAP interrompu après {0} fiche(s) écrite(s) — {1}"
 
-#: App.tsx:509
-#: App.tsx:516
+#: App.tsx:508
+#: App.tsx:515
 msgid "Server error"
 msgstr "Erreur serveur"
 
 #. placeholder {0}: sData.count
 #. placeholder {1}: pData.count
 #. placeholder {2}: pData.skipped ? t`, ${pData.skipped} skipped (no uid)` : ''
-#: App.tsx:517
+#: App.tsx:516
 msgid "SoVisu+ files updated: {0} structures (structures.csv), {1} people (people.csv){2}."
 msgstr "Fichiers SoVisu+ mis à jour : {0} structures (structures.csv), {1} personnes (people.csv){2}."
 
 #. placeholder {0}: pData.skipped
-#: App.tsx:517
+#: App.tsx:516
 msgid ", {0} skipped (no uid)"
 msgstr ", {0} ignorée(s) (sans uid)"
 
-#: App.tsx:519
+#: App.tsx:518
 msgid "Error synchronizing with SoVisu+"
 msgstr "Erreur lors de la synchronisation SoVisu+"
 
-#: App.tsx:529
+#: App.tsx:528
 msgid "LDAP synchronization: unavailable on this instance (no server job) — the comparison on the existing cache can still be viewed."
 msgstr "Synchronisation LDAP : indisponible sur cette instance (pas de job serveur) — la comparaison sur le cache existant reste consultable."
 
 #. placeholder {0}: trig.status
-#: App.tsx:539
+#: App.tsx:538
 msgid "LDAP synchronization trigger failed: {0}"
 msgstr "Déclenchement synchronisation LDAP : {0}"
 
-#: App.tsx:553
+#: App.tsx:552
 msgid "Error during the LDAP synchronization"
 msgstr "Erreur lors de la synchronisation LDAP"
 
-#: App.tsx:565
+#: App.tsx:564
 msgid "LDAP update applied: {updated} record(s) written to the directory."
 msgstr "Mise à jour LDAP appliquée : {updated} fiche(s) écrite(s) dans l'Annuaire."
 
-#: App.tsx:567
+#: App.tsx:566
 msgid "Error writing the LDAP updates"
 msgstr "Erreur lors de l'écriture des mises à jour LDAP"
 
 #. placeholder {0}: err.updated
 #. placeholder {1}: apiErrorText(err)
-#: App.tsx:574
+#: App.tsx:573
 msgid "LDAP write interrupted after {0} record(s) written — {1}"
 msgstr "Écriture LDAP interrompue après {0} fiche(s) écrite(s) — {1}"
 
-#: App.tsx:589
+#: App.tsx:588
 msgid "List applied: {written} membership(s) written to the directory."
 msgstr "Liste appliquée : {written} appartenance(s) écrite(s) dans l’annuaire."
 
-#: App.tsx:591
+#: App.tsx:590
 msgid "Error applying the list"
 msgstr "Erreur lors de l’application de la liste"
 
-#: App.tsx:617
+#: App.tsx:616
 #: components/researchers/BulkDepartureModal.tsx:99
 msgid "Error while saving"
 msgstr "Erreur lors de l'enregistrement"
 
-#: App.tsx:626
+#: App.tsx:625
 msgid "This record has no directory row."
 msgstr "Cette fiche n'a pas de ligne dans l’annuaire."
 
-#: App.tsx:631
+#: App.tsx:630
 msgid "Error deleting the record"
 msgstr "Erreur lors de la suppression de la fiche"
 
-#: App.tsx:664
+#: App.tsx:663
 msgid "Error computing the LDAP structures diff"
 msgstr "Erreur lors du calcul du diff structures LDAP"
 
-#: App.tsx:678
+#: App.tsx:677
 msgid "LDAP structures: {updated} updated, {created} created in the directory."
 msgstr "Structures LDAP : {updated} mise(s) à jour, {created} création(s) dans l'Annuaire."
 
-#: App.tsx:680
+#: App.tsx:679
 msgid "Error writing the LDAP structures"
 msgstr "Erreur lors de l'écriture des structures LDAP"
 
-#: App.tsx:702
+#: App.tsx:701
 msgid "Error saving the structure"
 msgstr "Erreur lors de l'enregistrement de la structure"
 
-#: App.tsx:711
+#: App.tsx:710
 msgid "Profile {candidateId} flagged “Mixed identity” for {displayName}.\n"
 "Note (optional): who owns what, what should be split…"
 msgstr "Profil {candidateId} marqué « Identité mêlée » pour {displayName}.\n"
 "Note (facultative) : qui possède quoi, ce qu'il faudrait scinder…"
 
-#: App.tsx:720
+#: App.tsx:719
 msgid "Error loading the unified view"
 msgstr "Erreur lors du chargement de la vue unifiée"
 
-#: App.tsx:728
+#: App.tsx:727
 msgid "Unified alignment: unavailable on this instance (no server job to launch a run) — the review of already computed candidates can still be viewed."
 msgstr "Alignement unifié : indisponible sur cette instance (pas de job serveur pour lancer un run) — la revue des candidats déjà calculés reste consultable."
 
-#: App.tsx:742
+#: App.tsx:741
 msgid "Error during the unified alignment"
 msgstr "Erreur lors de l'alignement unifié"
 
-#: App.tsx:759
-#: App.tsx:775
+#: App.tsx:758
+#: App.tsx:774
 msgid "Error writing (unified view)"
 msgstr "Erreur lors de l'écriture (vue unifiée)"
 
-#: App.tsx:808
+#: App.tsx:807
 msgid "Error rejecting the candidate"
 msgstr "Erreur lors du rejet du candidat"
 
-#: App.tsx:974
+#: App.tsx:973
 msgid "Loading dashboard…"
 msgstr "Chargement du tableau de bord…"
 
-#: App.tsx:995
-#: App.tsx:1008
+#: App.tsx:994
+#: App.tsx:1007
 #: components/admin/EstablishmentAdmin.tsx:86
 #: components/admin/SourcePrioritiesAdmin.tsx:83
 #: components/dashboard/CallCandidates.tsx:127
@@ -204,20 +203,20 @@ msgstr "Chargement du tableau de bord…"
 msgid "Loading…"
 msgstr "Chargement…"
 
-#: App.tsx:1018
+#: App.tsx:1017
 msgid "View not found"
 msgstr "Vue introuvable"
 
-#: App.tsx:1042
+#: App.tsx:1041
 msgid "Your account has a “lab” right, but no directory record carries your identifier with a current laboratory — contact an administrator to have your record updated."
 msgstr "Votre compte a un droit « labo », mais aucune fiche de l'Annuaire ne porte votre identifiant avec un laboratoire en cours — contactez un administrateur pour faire mettre à jour votre fiche."
 
-#: App.tsx:1046
+#: App.tsx:1045
 msgid "No scope has been assigned to you in Druid yet — contact an administrator to attach you to a structure (Keycloak group <0>labo_viewer</0>, or <1>dashboard_viewer</1> under your lab)."
 msgstr "Aucun périmètre ne vous a été attribué dans Druid pour l'instant — contactez un administrateur pour qu'il vous rattache à une structure (groupe Keycloak <0>labo_viewer</0> ou <1>dashboard_viewer</1> sous votre labo)."
 
 #. placeholder {0}: UNIFIED_ALIGN_SOURCES.filter((s) => unifiedProgress?.[s]?.running).length
-#: App.tsx:1097
+#: App.tsx:1096
 msgid "Unified alignment: {0} source(s) running"
 msgstr "Alignement unifié : {0} référentiel(s) en cours"
 
@@ -588,8 +587,8 @@ msgid "The group will be kept as soon as it has at least one member."
 msgstr "Le groupe sera conservé dès qu'il comptera au moins un membre."
 
 #: components/GroupList.tsx:167
-#: components/ResearcherDetail.tsx:293
-#: components/ResearcherDetail.tsx:473
+#: components/ResearcherDetail.tsx:292
+#: components/ResearcherDetail.tsx:472
 #: components/admin/InstitutionsAdmin.tsx:223
 #: components/admin/ManualCallsAdmin.tsx:328
 #: components/admin/SourcePrioritiesAdmin.tsx:136
@@ -607,7 +606,7 @@ msgstr "Le groupe sera conservé dès qu'il comptera au moins un membre."
 #: components/researchers/GroupModal.tsx:64
 #: components/researchers/ImportConflictsPage.tsx:149
 #: components/researchers/ImportConflictsPage.tsx:220
-#: components/researchers/MembershipConfirmPanel.tsx:147
+#: components/researchers/MembershipConfirmPanel.tsx:146
 #: components/researchers/MergeResearchersModal.tsx:303
 #: components/researchers/PeopleFileImport.tsx:304
 #: components/researchers/SiteImportReview.tsx:325
@@ -712,86 +711,86 @@ msgid "Help for this page (opens the help centre in a new tab)"
 msgstr "Aide sur cette page (ouvre le centre d'aide dans un nouvel onglet)"
 
 #. placeholder {0}: next.displayName
-#: components/ResearcherDetail.tsx:187
+#: components/ResearcherDetail.tsx:186
 msgid "Filled from LDAP: {0}."
 msgstr "Rempli depuis le LDAP : {0}."
 
-#: components/ResearcherDetail.tsx:190
+#: components/ResearcherDetail.tsx:189
 msgid "Employer not deducible from LDAP (hosted account, ambiguous corps): choose it under Employment & contract."
 msgstr "Employeur non déductible du LDAP (compte hébergé, corps ambigu) : choisissez-le dans « Emploi & contrat »."
 
-#: components/ResearcherDetail.tsx:199
+#: components/ResearcherDetail.tsx:198
 msgid "Lab: {lab}."
 msgstr "Labo : {lab}."
 
 #. placeholder {0}: otherLabs.join(', ')
-#: components/ResearcherDetail.tsx:201
+#: components/ResearcherDetail.tsx:200
 msgid "Other labs in LDAP: {0} — add them as memberships if relevant."
 msgstr "Autres labos dans le LDAP : {0} — à ajouter en appartenances si pertinent."
 
-#: components/ResearcherDetail.tsx:203
+#: components/ResearcherDetail.tsx:202
 #: components/researchers/AlignLaunchModal.tsx:153
 msgid "none"
 msgstr "aucune"
 
-#: components/ResearcherDetail.tsx:204
+#: components/ResearcherDetail.tsx:203
 msgid "No known lab among the LDAP affectations (principal: {affectation}): choose it in Memberships."
 msgstr "Aucun labo connu parmi les affectations LDAP (principale : {affectation}) : choisissez-le dans Appartenances."
 
-#: components/ResearcherDetail.tsx:210
+#: components/ResearcherDetail.tsx:209
 msgid "This uid already has a directory record ({labs}): check it before creating a duplicate."
 msgstr "Cet uid a déjà une fiche dans l'annuaire ({labs}) : vérifiez-la avant de créer un doublon."
 
-#: components/ResearcherDetail.tsx:236
+#: components/ResearcherDetail.tsx:235
 msgid "Back to the list"
 msgstr "Retour à la liste"
 
-#: components/ResearcherDetail.tsx:242
+#: components/ResearcherDetail.tsx:241
 #: components/Sidebar.tsx:158
 #: components/reports/ShareDialog.tsx:106
 #: components/researchers/UnifiedAlignPage.tsx:605
 msgid "People"
 msgstr "Personnel"
 
-#: components/ResearcherDetail.tsx:254
+#: components/ResearcherDetail.tsx:253
 #: components/dashboard/dashboardNav.ts:97
 msgid "Directory"
 msgstr "Annuaire"
 
 #. placeholder {0}: confirmation.date
-#: components/ResearcherDetail.tsx:260
+#: components/ResearcherDetail.tsx:259
 msgid "Membership confirmed on {0} — click to confirm again or declare a departure"
 msgstr "Appartenance confirmée le {0} — cliquer pour la reconfirmer ou déclarer un départ"
 
-#: components/ResearcherDetail.tsx:260
+#: components/ResearcherDetail.tsx:259
 msgid "Confirm the membership or declare a departure"
 msgstr "Confirmer l’appartenance ou déclarer un départ"
 
-#: components/ResearcherDetail.tsx:263
+#: components/ResearcherDetail.tsx:262
 msgid "Membership confirmed"
 msgstr "Appartenance confirmée"
 
-#: components/ResearcherDetail.tsx:263
+#: components/ResearcherDetail.tsx:262
 msgid "Confirm the membership"
 msgstr "Confirmer l’appartenance"
 
-#: components/ResearcherDetail.tsx:269
+#: components/ResearcherDetail.tsx:268
 msgid "Create a task to carry out outside Druid for this researcher (IdRef, ORCID, HAL…)"
 msgstr "Créer une tâche à réaliser hors Druid pour ce chercheur (IdRef, ORCID, HAL…)"
 
-#: components/ResearcherDetail.tsx:272
+#: components/ResearcherDetail.tsx:271
 msgid "Report a correction"
 msgstr "Signaler une correction"
 
-#: components/ResearcherDetail.tsx:280
+#: components/ResearcherDetail.tsx:279
 msgid "Export PDF"
 msgstr "Export PDF"
 
-#: components/ResearcherDetail.tsx:286
+#: components/ResearcherDetail.tsx:285
 msgid "Delete this record and all its memberships (restorable from the merge log)"
 msgstr "Supprimer cette fiche et toutes ses appartenances (restaurable depuis le journal des fusions)"
 
-#: components/ResearcherDetail.tsx:289
+#: components/ResearcherDetail.tsx:288
 #: components/admin/ManualCallsAdmin.tsx:646
 #: components/reports/ReportEditor.tsx:473
 #: components/reports/ReportsPage.tsx:195
@@ -800,11 +799,11 @@ msgstr "Supprimer cette fiche et toutes ses appartenances (restaurable depuis le
 msgid "Delete"
 msgstr "Supprimer"
 
-#: components/ResearcherDetail.tsx:298
+#: components/ResearcherDetail.tsx:297
 msgid "Create the record"
 msgstr "Créer la fiche"
 
-#: components/ResearcherDetail.tsx:298
+#: components/ResearcherDetail.tsx:297
 #: components/StructureDetail.tsx:139
 #: components/admin/EstablishmentAdmin.tsx:275
 #: components/admin/InstitutionsAdmin.tsx:219
@@ -815,50 +814,50 @@ msgstr "Créer la fiche"
 msgid "Save"
 msgstr "Enregistrer"
 
+#: components/ResearcherDetail.tsx:329
 #: components/ResearcherDetail.tsx:330
-#: components/ResearcherDetail.tsx:331
 msgid "Edit photo (URL)"
 msgstr "Modifier la photo (URL)"
 
-#: components/ResearcherDetail.tsx:338
+#: components/ResearcherDetail.tsx:337
 msgid "Photo unavailable"
 msgstr "Photo inaccessible"
 
 #. placeholder {0}: researcher.uid || t`not provided`
 #. placeholder {1}: researcher.lastSync
-#: components/ResearcherDetail.tsx:356
+#: components/ResearcherDetail.tsx:355
 msgid "UID: {0} · Last sync: {1}"
 msgstr "UID : {0} · Dernière synchro : {1}"
 
-#: components/ResearcherDetail.tsx:356
+#: components/ResearcherDetail.tsx:355
 msgid "not provided"
 msgstr "non renseigné"
 
-#: components/ResearcherDetail.tsx:424
+#: components/ResearcherDetail.tsx:423
 msgid "Profile photo"
 msgstr "Photo de profil"
 
-#: components/ResearcherDetail.tsx:439
+#: components/ResearcherDetail.tsx:438
 msgid "Enter the address (http/https) of a public image: lab page, directory, HAL… Leave empty to fall back to the initials."
 msgstr "Indiquez l'adresse (http/https) d'une image publique : page du labo, annuaire, HAL… Laissez vide pour revenir aux initiales."
 
-#: components/ResearcherDetail.tsx:444
+#: components/ResearcherDetail.tsx:443
 msgid "Photo URL"
 msgstr "URL de la photo"
 
-#: components/ResearcherDetail.tsx:455
+#: components/ResearcherDetail.tsx:454
 msgid "The URL must start with http:// or https://."
 msgstr "L'URL doit commencer par http:// ou https://."
 
-#: components/ResearcherDetail.tsx:459
+#: components/ResearcherDetail.tsx:458
 msgid "The change will be saved (photo_url field) when you click “Save”."
 msgstr "La modification sera enregistrée (champ photo_url) au clic sur « Enregistrer »."
 
-#: components/ResearcherDetail.tsx:469
+#: components/ResearcherDetail.tsx:468
 msgid "Remove photo"
 msgstr "Retirer la photo"
 
-#: components/ResearcherDetail.tsx:475
+#: components/ResearcherDetail.tsx:474
 msgid "Apply"
 msgstr "Appliquer"
 
@@ -1273,7 +1272,7 @@ msgstr "Appariement"
 #: components/admin/CallsProgrammesAdmin.tsx:107
 #: components/admin/CallsProgrammesAdmin.tsx:155
 #: components/researchers/AlignLaunchModal.tsx:128
-#: components/researchers/MembershipConfirmPanel.tsx:98
+#: components/researchers/MembershipConfirmPanel.tsx:97
 #: lib/chartExport.ts:214
 msgid "Source"
 msgstr "Source"
@@ -3098,8 +3097,8 @@ msgstr "L'axe automatique est juste"
 #: components/dashboard/MediaSourcesAdmin.tsx:251
 #: components/researchers/FieldConflictsPage.tsx:238
 #: components/researchers/ImportConflictsPage.tsx:147
-#: components/researchers/MembershipConfirmPanel.tsx:88
-#: components/researchers/MembershipConfirmPanel.tsx:155
+#: components/researchers/MembershipConfirmPanel.tsx:87
+#: components/researchers/MembershipConfirmPanel.tsx:154
 #: components/researchers/alignAtoms.tsx:178
 msgid "Confirm"
 msgstr "Confirmer"
@@ -5217,7 +5216,7 @@ msgstr "Audition"
 #: components/dashboard/NewsTab.tsx:127
 #: components/dashboard/StaffTab.tsx:152
 #: components/dashboard/fundersAggregates.ts:42
-#: lib/tasks.ts:76
+#: lib/tasks.ts:77
 msgid "Other"
 msgstr "Autre"
 
@@ -5783,7 +5782,7 @@ msgstr "Citations (déjà reçues)"
 #: components/researchers/LdapMovesPanel.tsx:170
 #: components/researchers/LdapMovesPanel.tsx:223
 #: components/researchers/ListHeader.tsx:55
-#: components/researchers/MembershipConfirmPanel.tsx:76
+#: components/researchers/MembershipConfirmPanel.tsx:75
 #: components/researchers/OffReferencePage.tsx:69
 #: components/researchers/OffReferencePage.tsx:88
 #: components/researchers/PeopleFileImport.tsx:14
@@ -7226,7 +7225,7 @@ msgstr "Raccourcis"
 
 #: components/dashboard/StaffSection.tsx:96
 #: components/researchers/FilterPanel.tsx:295
-#: components/researchers/MembershipConfirmPanel.tsx:66
+#: components/researchers/MembershipConfirmPanel.tsx:65
 msgid "Membership"
 msgstr "Appartenance"
 
@@ -7520,7 +7519,7 @@ msgstr "Ouvrir la liste dans Personnel"
 
 #: components/dashboard/StaffTab.tsx:230
 #: components/researchers/KeyFiguresStrip.tsx:25
-#: lib/researcherLabels.ts:16
+#: lib/researcherLabels.ts:15
 msgid "Present"
 msgstr "Présent"
 
@@ -11604,7 +11603,7 @@ msgid "Person"
 msgstr "Personne"
 
 #: components/researchers/AbesExportModal.tsx:236
-#: lib/tasks.ts:118
+#: lib/tasks.ts:119
 msgid "Comment"
 msgstr "Commentaire"
 
@@ -13649,76 +13648,76 @@ msgstr "Importer un annuaire de site"
 msgid "Duplicates to merge or qualify, and tasks to carry out outside Druid (IdRef, ORCID, HAL…)"
 msgstr "Doublons à fusionner ou qualifier, et tâches à réaliser hors Druid (IdRef, ORCID, HAL…)"
 
-#: components/researchers/MembershipConfirmPanel.tsx:39
+#: components/researchers/MembershipConfirmPanel.tsx:38
 msgid "Manual confirmation (Druid)"
 msgstr "Confirmation manuelle (Druid)"
 
-#: components/researchers/MembershipConfirmPanel.tsx:55
+#: components/researchers/MembershipConfirmPanel.tsx:54
 msgid "Error writing the membership"
 msgstr "Erreur lors de l’écriture de l’appartenance"
 
 #. placeholder {0}: formatFuzzyDate(x.a.endDate)
-#: components/researchers/MembershipConfirmPanel.tsx:80
+#: components/researchers/MembershipConfirmPanel.tsx:79
 msgid "until {0}"
 msgstr "jusqu’au {0}"
 
-#: components/researchers/MembershipConfirmPanel.tsx:89
+#: components/researchers/MembershipConfirmPanel.tsx:88
 msgid "Declare a departure"
 msgstr "Déclarer un départ"
 
-#: components/researchers/MembershipConfirmPanel.tsx:95
+#: components/researchers/MembershipConfirmPanel.tsx:94
 msgid "Confirms that the person belongs to this lab today (a list, a check with the lab). The presence does not change: it follows from the dates."
 msgstr "Confirme que la personne appartient aujourd’hui à ce labo (une liste, une vérification auprès du labo). La présence ne change pas : elle découle des dates."
 
-#: components/researchers/MembershipConfirmPanel.tsx:99
+#: components/researchers/MembershipConfirmPanel.tsx:98
 msgid "E.g. 2026 lab survey, HR list…"
 msgstr "Ex. Enquête labo 2026, liste RH…"
 
-#: components/researchers/MembershipConfirmPanel.tsx:103
+#: components/researchers/MembershipConfirmPanel.tsx:102
 msgid "Date (auto)"
 msgstr "Date (auto)"
 
-#: components/researchers/MembershipConfirmPanel.tsx:107
+#: components/researchers/MembershipConfirmPanel.tsx:106
 msgid "Confirmed by (auto)"
 msgstr "Confirmée par (auto)"
 
 #. placeholder {0}: current.confirmation.date
 #. placeholder {1}: current.confirmation.by
-#: components/researchers/MembershipConfirmPanel.tsx:114
+#: components/researchers/MembershipConfirmPanel.tsx:113
 msgid "Already confirmed on {0} by {1}."
 msgstr "Déjà confirmée le {0} par {1}."
 
 #. placeholder {0}: current.confirmation.date
-#: components/researchers/MembershipConfirmPanel.tsx:115
+#: components/researchers/MembershipConfirmPanel.tsx:114
 msgid "Already confirmed on {0}."
 msgstr "Déjà confirmée le {0}."
 
-#: components/researchers/MembershipConfirmPanel.tsx:122
+#: components/researchers/MembershipConfirmPanel.tsx:121
 msgid "Writes the end of the membership: a past date makes the person Left from this lab, a date within 3 months makes them Leaving. A departure from the institution (end of contract, retirement) is the employment end, on the General tab."
 msgstr "Écrit la fin d’appartenance : une date passée rend la personne Partie de ce labo, une date dans les 3 mois la met en Départ. Un départ de l’établissement (fin de contrat, retraite) est la fin d’emploi, dans l’onglet Général."
 
-#: components/researchers/MembershipConfirmPanel.tsx:125
+#: components/researchers/MembershipConfirmPanel.tsx:124
 msgid "End of membership (YYYY, YYYY-MM or YYYY-MM-DD)"
 msgstr "Fin d’appartenance (AAAA, AAAA-MM ou AAAA-MM-JJ)"
 
-#: components/researchers/MembershipConfirmPanel.tsx:128
+#: components/researchers/MembershipConfirmPanel.tsx:127
 msgid "This is not a date."
 msgstr "Ce n’est pas une date."
 
 #. placeholder {0}: formatFuzzyDate(current.endDate)
-#: components/researchers/MembershipConfirmPanel.tsx:129
+#: components/researchers/MembershipConfirmPanel.tsx:128
 msgid "Current end: {0}."
 msgstr "Fin actuelle : {0}."
 
-#: components/researchers/MembershipConfirmPanel.tsx:143
+#: components/researchers/MembershipConfirmPanel.tsx:142
 msgid "Remove the confirmation"
 msgstr "Retirer la confirmation"
 
-#: components/researchers/MembershipConfirmPanel.tsx:155
+#: components/researchers/MembershipConfirmPanel.tsx:154
 msgid "Confirm again"
 msgstr "Reconfirmer"
 
-#: components/researchers/MembershipConfirmPanel.tsx:160
+#: components/researchers/MembershipConfirmPanel.tsx:159
 msgid "Declare the departure"
 msgstr "Déclarer le départ"
 
@@ -15022,7 +15021,7 @@ msgid "Assigned"
 msgstr "Assigné"
 
 #: components/researchers/TasksPage.tsx:254
-#: lib/tasks.ts:109
+#: lib/tasks.ts:110
 msgid "Created"
 msgstr "Créée"
 
@@ -15055,7 +15054,7 @@ msgid "Resume"
 msgstr "Reprendre"
 
 #: components/researchers/TasksPage.tsx:355
-#: lib/tasks.ts:112
+#: lib/tasks.ts:113
 msgid "Put on hold"
 msgstr "Mettre en attente"
 
@@ -15173,7 +15172,7 @@ msgid "Add a comment…"
 msgstr "Ajouter un commentaire…"
 
 #: components/researchers/TasksPage.tsx:542
-#: lib/tasks.ts:88
+#: lib/tasks.ts:89
 msgid "Email to the researcher"
 msgstr "Email au chercheur"
 
@@ -15191,7 +15190,7 @@ msgid "Defended {0}"
 msgstr "Soutenue {0}"
 
 #: components/researchers/ThesisInfo.tsx:57
-#: lib/tasks.ts:95
+#: lib/tasks.ts:96
 msgid "In progress"
 msgstr "En cours"
 
@@ -17384,7 +17383,7 @@ msgid "Institution not found"
 msgstr "Établissement introuvable"
 
 #: lib/apiErrors.ts:174
-#: lib/gristService.ts:128
+#: lib/gristService.ts:127
 msgid "Invalid record identifier (row id missing)"
 msgstr "Identifiant de fiche invalide (numéro de ligne manquant)"
 
@@ -17974,7 +17973,7 @@ msgstr "Fiche fusionnée"
 msgid "Grist copy of {month}/{year}"
 msgstr "Copie Grist de {month}/{year}"
 
-#: lib/gristService.ts:220
+#: lib/gristService.ts:219
 msgid "Invalid ID"
 msgstr "ID invalide"
 
@@ -18018,47 +18017,39 @@ msgstr "RH"
 msgid "Links"
 msgstr "Liens"
 
-#: lib/researcherLabels.ts:17
+#: lib/researcherLabels.ts:16
 msgid "Leaving"
 msgstr "Départ"
 
-#: lib/researcherLabels.ts:18
+#: lib/researcherLabels.ts:17
 msgid "Left"
 msgstr "Parti"
 
-#: lib/researcherLabels.ts:23
+#: lib/researcherLabels.ts:22
 msgid "Active account"
 msgstr "Compte actif"
 
-#: lib/researcherLabels.ts:24
+#: lib/researcherLabels.ts:23
 msgid "Account closing"
 msgstr "Compte en fermeture"
 
-#: lib/researcherLabels.ts:25
+#: lib/researcherLabels.ts:24
 msgid "No account"
 msgstr "Pas de compte"
 
 #: lib/researcherLabels.ts:29
-msgid "status"
-msgstr "statut"
-
-#: lib/researcherLabels.ts:30
-msgid "affiliation"
-msgstr "rattachement"
-
-#: lib/researcherLabels.ts:35
 msgid "Statutory member"
 msgstr "Membre statutaire"
 
-#: lib/researcherLabels.ts:36
+#: lib/researcherLabels.ts:30
 msgid "Associate member"
 msgstr "Membre associé"
 
-#: lib/researcherLabels.ts:37
+#: lib/researcherLabels.ts:31
 msgid "Secondary affiliation"
 msgstr "Rattachement secondaire"
 
-#: lib/researcherLabels.ts:38
+#: lib/researcherLabels.ts:32
 msgid "Visiting member"
 msgstr "Visiteur / invité"
 
@@ -18282,77 +18273,81 @@ msgstr "Annuaire — doctorant avec une thèse ancienne sur son IdRef : homonyme
 msgid "Directory — affiliations to qualify (main row, concurrent or successive)"
 msgstr "Annuaire — appartenances à qualifier (ligne principale, simultanées ou successives)"
 
-#: lib/tasks.ts:86
+#: lib/tasks.ts:76
+msgid "Directory — departure announced without a date: enter the membership end or confirm"
+msgstr "Annuaire — départ annoncé sans date : saisir la fin d’appartenance ou confirmer"
+
+#: lib/tasks.ts:87
 msgid "Authorities correspondent (IdRef)"
 msgstr "Correspondante autorités (IdRef)"
 
-#: lib/tasks.ts:87
+#: lib/tasks.ts:88
 msgid "ABES batch (export)"
 msgstr "Lot ABES (export)"
 
-#: lib/tasks.ts:89
+#: lib/tasks.ts:90
 msgid "External support (provider)"
 msgstr "Support externe (fournisseur)"
 
-#: lib/tasks.ts:90
+#: lib/tasks.ts:91
 msgid "Internal (Druid)"
 msgstr "Interne (Druid)"
 
-#: lib/tasks.ts:94
+#: lib/tasks.ts:95
 msgid "To do"
 msgstr "À faire"
 
-#: lib/tasks.ts:96
+#: lib/tasks.ts:97
 msgid "Waiting"
 msgstr "En attente"
 
-#: lib/tasks.ts:97
-#: lib/tasks.ts:113
+#: lib/tasks.ts:98
+#: lib/tasks.ts:114
 msgid "Done"
 msgstr "Fait"
 
-#: lib/tasks.ts:98
-#: lib/tasks.ts:114
+#: lib/tasks.ts:99
+#: lib/tasks.ts:115
 msgid "Dropped"
 msgstr "Abandonnée"
 
-#: lib/tasks.ts:99
+#: lib/tasks.ts:100
 msgid "Resolved (verified)"
 msgstr "Résolue (vérifiée)"
 
-#: lib/tasks.ts:103
+#: lib/tasks.ts:104
 msgid "Low"
 msgstr "Basse"
 
-#: lib/tasks.ts:104
+#: lib/tasks.ts:105
 msgid "Normal"
 msgstr "Normale"
 
-#: lib/tasks.ts:105
+#: lib/tasks.ts:106
 msgid "High"
 msgstr "Haute"
 
-#: lib/tasks.ts:110
+#: lib/tasks.ts:111
 msgid "Taken over"
 msgstr "Prise en charge"
 
-#: lib/tasks.ts:111
+#: lib/tasks.ts:112
 msgid "Email prepared"
 msgstr "Email préparé"
 
-#: lib/tasks.ts:115
+#: lib/tasks.ts:116
 msgid "Reopened"
 msgstr "Réouverte"
 
-#: lib/tasks.ts:116
+#: lib/tasks.ts:117
 msgid "Reassigned"
 msgstr "Réassignée"
 
-#: lib/tasks.ts:117
+#: lib/tasks.ts:118
 msgid "Edited"
 msgstr "Modifiée"
 
-#: lib/tasks.ts:119
+#: lib/tasks.ts:120
 msgid "Resolved automatically"
 msgstr "Résolue automatiquement"
 
