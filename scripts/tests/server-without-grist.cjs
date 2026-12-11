@@ -13,7 +13,7 @@ for (const name of Object.keys(process.env)) {
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'druid-no-grist-'));
 process.env.CDB_STRUCT_PATH = path.join(tmp, 'structures.csv');
 
-const { app, CAPABILITIES, resolveAnnuaireLabs, resolveAuthorMentions, useServerStorage } =
+const { app, CAPABILITIES, resolveAnnuaireLabs, resolveAuthorMentions, useServerStorage, addFollowedLabs } =
   require(path.join(__dirname, '../../server.cjs'));
 
 let ko = 0;
@@ -34,11 +34,25 @@ const TABLES = {
 // Work ports whose every method answers an empty list, and remembers it was called.
 const calls = [];
 const port = (name) => new Proxy({}, { get: (_, m) => async () => { calls.push(`${name}.${String(m)}`); return []; } });
+// Follow-up portfolio (lib/labFollowers.ts): one login follows two labs; the store refuses an unknown role as the real
+// one does (LabFollowerError, carried across the bundle by its name).
+const followerError = (message, status) => Object.assign(new Error(message), { name: 'LabFollowerError', status });
+const labFollowers = {
+  ofUser: async (u) => (u === 'lab-user' ? [
+    { structureId: 1, lab: 'LS2N', name: 'Lab', roles: ['identifiers'] },
+    { structureId: 2, lab: 'GeM', name: null, roles: ['management', 'identifiers'] },
+  ] : u === 'broken' ? Promise.reject(new Error('down')) : []),
+  list: async () => [{ username: 'lab-user', structureId: 2, lab: 'GeM', role: 'management' }],
+  labs: async () => [{ structureId: 2, lab: 'GeM', members: 3, followers: { management: ['lab-user'], identifiers: [] } }],
+  add: async ({ role, addedBy }) => { if (role !== 'management') throw followerError('Invalid role', 400); calls.push(`labFollowers.add:${addedBy}`); return true; },
+  remove: async () => false,
+};
 useServerStorage({
   kind: 'postgres',
   grist: null,
   tables: { records: async (table, filter) => (TABLES[table] || []).filter((r) => !filter || Object.entries(filter).every(([k, v]) => v.includes(r.fields[k]))) },
   workPorts: () => ({ tasks: port('tasks'), conflicts: port('conflicts'), peerGroups: port('peerGroups'), reports: port('reports') }),
+  labFollowers,
 });
 
 /** Last handler of a route (after its guards: requireSuperAdmin, requireEstablishmentScope…), called directly. */
@@ -88,6 +102,21 @@ const call = (method, routePath, { params = {}, body } = {}) => new Promise((res
   check('peer lists: read from the work ports', answers.peerGroups.body, { groups: [] });
   check('structures.csv: written from the directory tables', [answers.structuresCsv.body, fs.existsSync(process.env.CDB_STRUCT_PATH)], [{ success: true, count: 1 }, true]);
   check('work ports reached', ['tasks.ensure', 'tasks.tasks', 'conflicts.tables', 'peerGroups.list'].every((c) => calls.includes(c)), true);
+
+  // Follow-up portfolio: its labs join a lab scope (no duplicate), never widen an institution scope, and a storage
+  // failure leaves the login with an empty portfolio.
+  const lab = await addFollowedLabs({ allSlugs: false, labAnchors: ['ls2n'] }, 'lab-user');
+  check('portfolio: labs added to the scope', lab.labAnchors, ['ls2n', 'gem']);
+  check('portfolio: roles kept in access.follows', lab.follows.map((f) => `${f.lab}:${f.roles.join('+')}`), ['LS2N:identifiers', 'GeM:management+identifiers']);
+  check('portfolio: institution scope unchanged', (await addFollowedLabs({ allSlugs: true, labAnchors: [] }, 'lab-user')).labAnchors, []);
+  check('portfolio: storage failure ⇒ empty', await addFollowedLabs({ allSlugs: false, labAnchors: [] }, 'broken'), { allSlugs: false, labAnchors: [], follows: [] });
+  const portfolio = await call('get', '/api/admin/follow-up');
+  check('portfolio: list and labs', [portfolio.status, portfolio.body.followers.length, portfolio.body.labs[0].lab], [200, 1, 'GeM']);
+  const named = await call('post', '/api/admin/follow-up', { body: { username: 'lab-user', structureId: 2, role: 'management' } });
+  check('portfolio: naming by the session user', [named.status, named.body, calls.includes('labFollowers.add:admin-user')], [200, { added: true }, true]);
+  check('portfolio: store error ⇒ its status', await call('post', '/api/admin/follow-up', { body: { username: 'x', structureId: 2, role: 'central' } }),
+    { status: 400, body: { error: 'Invalid role' } });
+  check('portfolio: withdrawal', (await call('post', '/api/admin/follow-up/remove', { body: { username: 'x', structureId: 2, role: 'management' } })).body, { removed: false });
 
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(ko ? `\n${ko} failure(s)` : '\nAll checks passed');

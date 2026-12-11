@@ -38,6 +38,7 @@ le sens de leur nom (`id`, `created_at`, `updated_at`…).
 | [`import_batch`](#import_batch) | One import of people: an arbitration table (values of a file that differ from the directory, decided row by row) or a file / site import whose values can be cancelled together. |
 | [`import_row`](#import_row) | One difference between an import and the directory, to be decided by a manager. |
 | [`inbound_graph_action`](#inbound_graph_action) | Identifier actions received from SoVisu+ through the CRISalid bus (or replayed by the nightly reconciliation), and what Druid did with each: the key of idempotence and the journal. |
+| [`lab_follower`](#lab_follower) | Follow-up portfolio: labs a person follows as a correspondent, per role (management, identifiers). |
 | [`membership`](#membership) | Membership of a person in a lab (affiliation), with its dates. A person has one or more. |
 | [`membership_team`](#membership_team) | Teams (structures of level 1, children of the lab) of a membership. |
 | [`merge_log`](#merge_log) | Merges of two records, and deletions of records (kept_person_id NULL): what was dropped and what the kept record looked like before, so that the operation can be undone (Restore). |
@@ -478,6 +479,19 @@ Identifier actions received from SoVisu+ through the CRISalid bus (or replayed b
 | `processed_at` | `timestamp with time zone` | ∅ |  |  |
 | `updated_at` | `timestamp with time zone` |  | `now()` |  |
 | `channel` | `text` |  | `'bus'::text` | bus, or reconcile when the nightly reconciliation replayed a message the bus did not deliver. |
+
+## lab_follower
+
+Follow-up portfolio: labs a person follows as a correspondent, per role (management, identifiers).
+
+| Colonne | Type | Clés | Défaut | Description |
+|---|---|---|---|---|
+| `id` | `bigint` | PK | identité |  |
+| `username` | `text` |  |  | Login of the person (Keycloak preferred_username), lower case. |
+| `structure_id` | `bigint` | → `structure.id` |  |  |
+| `role` | `text` |  |  | management (arrivals, departures, records) or identifiers (researcher identifiers, alignment). |
+| `added_by` | `text` |  |  | Super admin who named the person. |
+| `added_at` | `timestamp with time zone` |  | `now()` |  |
 
 ## membership
 

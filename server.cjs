@@ -127,6 +127,9 @@ const CAPABILITIES = {
   HAS_FIELD_SOURCES: true,
   // Deletion of a record, restorable from the merge log (POST /api/v1/people/<id>/deletion): PostgreSQL storage.
   HAS_RECORD_DELETE: true,
+  // Follow-up portfolio of the « Mon suivi » page (lab_follower, Administration › Access rights): PostgreSQL storage
+  // of this server — false on Cloudflare Functions (functions/api/me.js).
+  HAS_FOLLOW_UP: true,
   // Public read-only instance: Cloudflare only (functions/api/me.js, READ_ONLY=true) — the write
   // routes of this server are not guarded by it.
   READ_ONLY: false,
@@ -238,6 +241,28 @@ const resolveAnnuaireLabs = async (username) => {
     labs.add(labo);
   }
   return [...labs];
+};
+
+// Follow-up portfolio (« Mon suivi », lib/labFollowers.ts): a super admin names the person on labs, which join the
+// scope like a lab right, and `access.follows` keeps the roles. Read at login only: a change applies at the next
+// login. A storage failure does not block the login (empty portfolio).
+const addFollowedLabs = async (access, username) => {
+  access.follows = [];
+  if (!username || !CAPABILITIES.HAS_FOLLOW_UP) return access;
+  try {
+    access.follows = (await storage().labFollowers.ofUser(username))
+      .map(({ structureId, lab, roles }) => ({ structureId, lab, roles }));
+  } catch (err) {
+    console.error(`[Auth] follow-up portfolio unavailable for ${username}:`, err.message);
+    return access;
+  }
+  if (!access.allSlugs) {
+    for (const f of access.follows) {
+      const a = normalizeAcronym(f.lab);
+      if (a && !access.labAnchors.includes(a)) access.labAnchors.push(a);
+    }
+  }
+  return access;
 };
 
 const canAccessSlug = (access, slug) =>
@@ -392,6 +417,7 @@ app.get('/auth/callback', async (req, res) => {
         console.error(`[Auth] Annuaire lookup failed for ${payload.preferred_username}:`, err.message);
       }
     }
+    await addFollowedLabs(access, payload.preferred_username);
     // New session at login (anti-fixation: the pre-login identifier, possibly
     // imposed by a third party, is never promoted).
     await new Promise((resolve, reject) => req.session.regenerate((e) => (e ? reject(e) : resolve())));
@@ -407,6 +433,7 @@ app.get('/auth/callback', async (req, res) => {
     activity.audit('auth.login', {
       user: req.session.user.preferred_username, ip: req.ip, superAdmin: access.isSuperAdmin,
       scope: access.allSlugs ? 'all' : access.labAnchors, labViewer: access.isLabViewer,
+      follows: access.follows.map((f) => `${f.lab}:${f.roles.join('+')}`),
     });
     console.log(`[Auth] Logged in: ${req.session.user.preferred_username}` +
       (access.isLabViewer ? ` (labo_viewer → ${access.annuaireLabs.join(', ') || 'aucun labo'})` : ''));
@@ -460,6 +487,7 @@ app.get('/api/me', (req, res) => {
       isLabViewer: access?.isLabViewer ?? false,
       annuaireLabs: access?.annuaireLabs ?? [],
       allowedSlugs: access?.allSlugs ? 'all' : (access?.labAnchors ?? []),
+      follows: access?.follows ?? [],
     },
     capabilities: CAPABILITIES,
     instance: INSTANCE_INFO,
@@ -910,6 +938,42 @@ app.get('/api/admin/rights/users', requireSuperAdmin, async (req, res) => {
     res.status(502).json({ error: 'Keycloak admin API unreachable' });
   }
 });
+
+// ── Follow-up portfolio (« Mon suivi », lib/labFollowers.ts) ─────────────────
+// The super admins name the correspondents of each lab, per role (Administration › Access rights › Lab follow-up).
+// The person gets the labs at their next login (server.cjs /auth/callback).
+const followUpRoute = (handler) => async (req, res) => {
+  let store;
+  try { store = storage().labFollowers; } catch { store = null; }
+  if (!store) return res.status(503).json({ error: 'Follow-up portfolio unavailable' });
+  res.set('Cache-Control', 'no-store');
+  try {
+    await handler(req, res, store);
+  } catch (err) {
+    if (err?.name === 'LabFollowerError') return res.status(err.status).json({ error: err.message });
+    console.error('[follow-up] portfolio error:', err);
+    res.status(500).json({ error: 'Follow-up portfolio unavailable' });
+  }
+};
+
+app.get('/api/admin/follow-up', requireSuperAdmin, followUpRoute(async (req, res, store) => {
+  const [followers, labs] = await Promise.all([store.list(), store.labs()]);
+  res.json({ followers, labs });
+}));
+
+app.post('/api/admin/follow-up', requireSuperAdmin, followUpRoute(async (req, res, store) => {
+  const { username, structureId, role } = req.body || {};
+  const added = await store.add({ username, structureId, role, addedBy: req.session.user.preferred_username });
+  activity.audit('follow_up.add', { user: req.session.user.preferred_username, follower: String(username), structureId, role, added });
+  res.json({ added });
+}));
+
+app.post('/api/admin/follow-up/remove', requireSuperAdmin, followUpRoute(async (req, res, store) => {
+  const { username, structureId, role } = req.body || {};
+  const removed = await store.remove({ username, structureId, role });
+  activity.audit('follow_up.remove', { user: req.session.user.preferred_username, follower: String(username), structureId, role, removed });
+  res.json({ removed });
+}));
 
 // ── « Tableau de bord » section: publications of a structure (JSON) ────────
 // Serves data/<slug>/dashboard.json, produced by the druid-biblio ETL
@@ -3984,5 +4048,5 @@ if (require.main === module) {
 module.exports = {
   app, activity, restrictToAdmins, pickKeys, rejectCrossSite, canAccessSlug, safeReturnTo, csvEscape, runningProgress, settleProgress, startBackgroundRun,
   buildPeopleCsv, buildStructuresCsv, gristCell, countCsvRecords, normalizeFuzzyDate, fuzzyDateBound, isFuzzyDatePast,
-  CAPABILITIES, resolveAnnuaireLabs, resolveAuthorMentions, useServerStorage,
+  CAPABILITIES, resolveAnnuaireLabs, resolveAuthorMentions, useServerStorage, addFollowedLabs,
 };
