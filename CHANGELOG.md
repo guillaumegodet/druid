@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.3.0] — 2026-12-10
+
 ### Ajouté
 - **Aide : page « Obligation de recherche »** (Comprendre les données, FR et EN) : sens de la case, ordre des
   sources, valeur d'après le corps, « À vérifier », saisie en masse (action groupée, fichier de personnes, site),
