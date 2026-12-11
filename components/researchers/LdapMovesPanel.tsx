@@ -6,8 +6,8 @@ import type { MessageDescriptor } from '@lingui/core';
 import type { Researcher, Structure } from '../../types';
 import {
   LdapMoves, LdapAccountState, LdapDeparture, buildArrivals, buildDepartures, defaultSince, fetchLdapMoves,
-  DEFAULT_HIDDEN_CATEGORIES,
 } from '../../lib/ldapMoves';
+import { DEFAULT_HIDDEN_CATEGORIES } from '../../lib/ldapCategories';
 import { formatFuzzyDate } from '../../lib/dates';
 import { usePersistedState } from '../../lib/usePersistedState';
 import { PresenceBadge } from './PresenceBadge';

@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { AUDIT_HEADER, createDirectoryApi } from '../lib/directory/api';
 import { tokenAlignTexts } from '../lib/directory/alignTexts';
+import { UNIFIED_ALIGN_SOURCES } from '../lib/directory/alignments';
 import type { DirectoryScope } from '../lib/directory/ports';
 import { createDb } from '../lib/db/client';
 import { createPgLdapCommands } from '../lib/directory/pg/ldapCommands';
@@ -21,6 +22,7 @@ import { connectGraphBus } from '../lib/graph/bus';
 import { createCallsStore } from '../lib/calls/pg';
 import { createPairFeedbackStore } from '../lib/pairs/feedback';
 import { createLabFollowerStore } from '../lib/labFollowers';
+import { createFollowUpSummary } from '../lib/followUpSummary';
 import { createThesisStore } from '../lib/thesisStore';
 import { createEligibilityStore } from '../lib/calls/eligibilityStore';
 import { createManualCallsStore } from '../lib/calls/manualStore';
@@ -70,6 +72,9 @@ export interface ApiV1Options {
   /** CRISalid bus (DRUID_AMQP_URL, DRUID_GRAPH_EXCHANGE). */
   amqpUrl?: string;
   graphExchange?: string;
+  /** Staff accounts created since a day (scripts/lib/ldap_moves.cjs findLdapMoves, LDAP instances): the arrivals of
+   * the « Mon suivi » summary. */
+  ldapArrivals?: ((since: string) => Promise<{ uid: string; categorie: string; affectationCodes: string[]; affectationPrincipale: string }[]>) | null;
 }
 
 // Storage of the Node jobs (lot 3): taken from this bundle by scripts/lib/storage.cjs.
@@ -112,6 +117,17 @@ const jsonFileLoader = <T>(appRoot: string, name: string, empty: T): (() => Prom
     }
     return { data: empty, version: '' };
   };
+};
+
+/** Date and size of a cache file at the app root (dist/ as fallback, as jsonFileLoader reads it); '' when absent. */
+const fileStamp = (appRoot: string, name: string): string => {
+  for (const file of [path.join(appRoot, name), path.join(appRoot, 'dist', name)]) {
+    try {
+      const stat = fs.statSync(file);
+      return `${stat.mtimeMs}:${stat.size}`;
+    } catch { /* next location */ }
+  }
+  return '';
 };
 
 /** Express request → Web Request (the JSON body already parsed by express.json is serialized again). */
@@ -222,6 +238,14 @@ export const createServerStorage = (options: ApiV1Options) => {
     /** Follow-up portfolio of the « Mon suivi » page: who follows which lab, and for what (Administration › Access
      * rights, login). PostgreSQL only. */
     labFollowers: createLabFollowerStore(db),
+    /** Summary of the « Mon suivi » page: actions per lab and family (lib/followUpSummary.ts). The alignment count is
+     * kept until an alignment cache file changes (or the directory, a few minutes later). */
+    followUpSummary: createFollowUpSummary({
+      db, repository, align,
+      alignStamp: () => [...UNIFIED_ALIGN_SOURCES.map((src) => `${src}_align_cache`), 'idref_align_qualinka_cache']
+        .map((name) => fileStamp(options.appRoot, `${name}.json`)).join(';'),
+      ldapArrivals: options.ldapArrivals ?? null,
+    }),
     /** Doctoral theses of the researchers, read from theses.fr (scripts/sync_theses.ts, plan-funding-calls lot 5). */
     theses: createThesisStore(db),
     /** Candidates of the calls reserved by career stage (lib/calls/eligibility.ts), institution right only. */

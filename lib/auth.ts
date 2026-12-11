@@ -20,7 +20,7 @@ interface DruidAccess {
   allowedSlugs: 'all' | string[];
   /** Follow-up portfolio (« Mon suivi »): labs a super admin named the person on, with their roles there. Their labs
    * are in allowedSlugs. Absent where the instance has no portfolio (HAS_FOLLOW_UP). */
-  follows?: { structureId: number; lab: string; roles: ('management' | 'identifiers')[] }[];
+  follows?: { structureId: number; lab: string; name: string | null; roles: ('management' | 'identifiers')[] }[];
 }
 
 /** Capabilities derived from the config present on the instance (see

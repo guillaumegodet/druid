@@ -251,7 +251,7 @@ const addFollowedLabs = async (access, username) => {
   if (!username || !CAPABILITIES.HAS_FOLLOW_UP) return access;
   try {
     access.follows = (await storage().labFollowers.ofUser(username))
-      .map(({ structureId, lab, roles }) => ({ structureId, lab, roles }));
+      .map(({ structureId, lab, name, roles }) => ({ structureId, lab, name, roles }));
   } catch (err) {
     console.error(`[Auth] follow-up portfolio unavailable for ${username}:`, err.message);
     return access;
@@ -974,6 +974,26 @@ app.post('/api/admin/follow-up/remove', requireSuperAdmin, followUpRoute(async (
   activity.audit('follow_up.remove', { user: req.session.user.preferred_username, follower: String(username), structureId, role, removed });
   res.json({ removed });
 }));
+
+// Summary of the « Mon suivi » page (lib/followUpSummary.ts): the labs of the session's portfolio with its roles there,
+// or, for an institution right, every lab with staff and both roles. A session without a portfolio gets no lab.
+app.get('/api/follow-up/summary', async (req, res) => {
+  const access = req.session.user?.access;
+  let store;
+  try { store = storage().followUpSummary; } catch { store = null; }
+  if (!store || !CAPABILITIES.HAS_FOLLOW_UP) return res.status(503).json({ error: 'Follow-up portfolio unavailable' });
+  res.set('Cache-Control', 'private, no-store');
+  try {
+    const labs = access?.allSlugs
+      ? (await storage().labFollowers.labs()).filter((l) => l.members > 0)
+        .map(({ structureId, lab, name }) => ({ structureId, lab, name, roles: ['management', 'identifiers'] }))
+      : (access?.follows ?? []).map(({ structureId, lab, name, roles }) => ({ structureId, lab, name: name ?? null, roles }));
+    res.json(await store.summary(labs));
+  } catch (err) {
+    console.error('[follow-up] summary error:', err);
+    res.status(500).json({ error: 'Follow-up portfolio unavailable' });
+  }
+});
 
 // ── « Tableau de bord » section: publications of a structure (JSON) ────────
 // Serves data/<slug>/dashboard.json, produced by the druid-biblio ETL
@@ -3274,6 +3294,10 @@ try {
     appRoot: __dirname,
     hasLdap: CAPABILITIES.HAS_LDAP,
     hasQualinka: CAPABILITIES.HAS_QUALINKA,
+    // Arrivals of the « Mon suivi » summary: live LDAP searches (same configuration as /api/ldap/moves).
+    ldapArrivals: process.env.LDAP_URL && process.env.LDAP_BIND_DN && process.env.LDAP_BIND_PASSWORD
+      ? async (since) => (await require('./scripts/lib/ldap_moves.cjs').findLdapMoves(since)).arrivals
+      : null,
   });
   apiV1Handler = apiV1.createApiV1Handler(serverStorage);
 } catch (err) {
