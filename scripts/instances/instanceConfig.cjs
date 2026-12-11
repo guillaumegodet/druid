@@ -10,12 +10,15 @@ const { z } = require('zod');
 
 // Capabilities an instance may set itself. The others are structural: fixed to false on
 // Cloudflare (functions/api/me.js::CAPABILITIES), derived from the config present in server.cjs.
-const TUNABLE_CAPABILITIES = ['HAS_STATUS_VALIDATION'];
+const TUNABLE_CAPABILITIES = ['HAS_PRESENCE'];
+// Former names still read for one version (docs/decisions/0017-presence-deduite-des-sources.md): renamed by
+// parseInstanceConfig, never present in a parsed config.
+const RENAMED_CAPABILITIES = { HAS_STATUS_VALIDATION: 'HAS_PRESENCE' };
 // Every capability exposed by /api/me: a `docker` instance lists the ones it EXPECTS, compared to
 // /api/me by the drift check (lot 5 e).
 const ALL_CAPABILITIES = [
   'HAS_LDAP', 'HAS_KEYCLOAK_ADMIN', 'HAS_ETL_API', 'HAS_PIPELINES_CHAT', 'HAS_HELP_CHAT',
-  'HAS_SOVISU_EXPORT', 'HAS_SERVER_JOBS', 'HAS_BENCHMARK', 'HAS_QUALINKA', 'HAS_STATUS_VALIDATION',
+  'HAS_SOVISU_EXPORT', 'HAS_SERVER_JOBS', 'HAS_BENCHMARK', 'HAS_QUALINKA', 'HAS_PRESENCE',
   'HAS_TASKS', 'HAS_NETWORK_API',
 ];
 
@@ -27,7 +30,23 @@ const SECRET_NAME_RE = /^[A-Z][A-Z0-9_]*$/;
 const DEPLOYMENT_RE = /^[a-z0-9](?:[a-z0-9-]{0,56}[a-z0-9])?$/;
 const DEFAULT_GRIST_API_BASE = 'https://grist.numerique.gouv.fr/api';
 
-const capabilitiesSchema = z.strictObject(Object.fromEntries(ALL_CAPABILITIES.map((k) => [k, z.boolean().optional()])));
+const capabilitiesSchema = z.strictObject(Object.fromEntries([...ALL_CAPABILITIES, ...Object.keys(RENAMED_CAPABILITIES)]
+  .map((k) => [k, z.boolean().optional()])))
+  .superRefine((caps, ctx) => {
+    for (const [from, to] of Object.entries(RENAMED_CAPABILITIES)) {
+      if (caps[from] !== undefined && caps[to] !== undefined && caps[from] !== caps[to]) {
+        ctx.addIssue({ code: 'custom', path: [from], message: `former name of ${to}, which says otherwise: keep ${to} only` });
+      }
+    }
+  })
+  .transform((caps) => {
+    const out = { ...caps };
+    for (const [from, to] of Object.entries(RENAMED_CAPABILITIES)) {
+      if (out[from] !== undefined && out[to] === undefined) out[to] = out[from];
+      delete out[from];
+    }
+    return out;
+  });
 
 // Career path (docs/domaines/binomes-reseau.md): which organizations count as the
 // instance itself. Identifiers by type (openalex I…, ror, hal docid, scopus afid, ringgold, rnsr, grid)
@@ -155,7 +174,9 @@ const emailSet = (list) => [...new Set(list.map((e) => e.trim().toLowerCase()).f
 const ENV_OVERRIDES = [
   { name: 'INSTANCE_LABEL', expected: (c) => c.label },
   { name: 'READ_ONLY', expected: (c) => c.readOnly, normalize: isTrue },
-  { name: 'SHOW_STATUS_VALIDATION', expected: (c) => !!c.capabilities.HAS_STATUS_VALIDATION, normalize: isTrue },
+  { name: 'SHOW_PRESENCE', expected: (c) => !!c.capabilities.HAS_PRESENCE, normalize: isTrue },
+  // Former name of SHOW_PRESENCE, still read for one version (functions/_lib/instance.js).
+  { name: 'SHOW_STATUS_VALIDATION', expected: (c) => !!c.capabilities.HAS_PRESENCE, normalize: isTrue },
   { name: 'ADMIN_EMAILS', expected: (c) => emailSet(c.admins), normalize: (v) => emailSet(String(v).split(',')), personal: true },
   { name: 'OPENALEX_MAILTO', expected: (c) => c.openalexMailto || '', personal: true },
 ];
@@ -239,6 +260,7 @@ module.exports = {
   affiliationHistorySchema,
   ALL_CAPABILITIES,
   DEFAULT_GRIST_API_BASE,
+  RENAMED_CAPABILITIES,
   TUNABLE_CAPABILITIES,
   buildRegistry,
   compareEnvWithConfig,

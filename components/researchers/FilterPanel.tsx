@@ -148,7 +148,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
   const [moreOpen, setMoreOpen] = useState(false);
   const [dutyMenuOpen, setDutyMenuOpen] = useState(false);
   const { depart: nDepart = 0, depart_confirme: nConfirmed = 0, statut_incoherent: nIncoherent = 0, identifiant_suspect: nSuspect = 0 } = parcoursCount || {};
-  const hasStatusValidation = hasCapability('HAS_STATUS_VALIDATION');
+  const hasPresence = hasCapability('HAS_PRESENCE');
   const showParcours = !!parcoursCount && !!onParcoursChange;
 
   const toOptions = (values: string[]): Option[] => values.map((v) => ({ value: v, label: v }));
@@ -207,7 +207,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
     selected.map((v) => options.find((o) => o.value === v)?.label ?? v).join(', ');
   const hiddenActive: { key: string; label: string; value: string; clear: () => void }[] = [
     ...(showLdap && filterLdap.length ? [{ key: 'ldap', label: t`LDAP account`, value: labelsOf(ldapOptions, filterLdap), clear: () => onLdapChange([]) }] : []),
-    ...(hasStatusValidation && filterValidation.length ? [{ key: 'validation', label: t`Confirmation`, value: labelsOf(validationOptions, filterValidation), clear: () => onValidationChange([]) }] : []),
+    ...(hasPresence && filterValidation.length ? [{ key: 'validation', label: t`Confirmation`, value: labelsOf(validationOptions, filterValidation), clear: () => onValidationChange([]) }] : []),
     ...(showParcours && filterParcours.length ? [{ key: 'parcours', label: t`Career path`, value: labelsOf(parcoursOptions, filterParcours), clear: () => onParcoursChange!([]) }] : []),
     ...(filterContractTypes.length ? [{ key: 'contract', label: t`Employment type`, value: filterContractTypes.join(', '), clear: () => onContractTypeChange([]) }] : []),
     ...(filterResearchDuty.length ? [{ key: 'duty', label: t`Research duty`, value: labelsOf(researchDutyOptions, filterResearchDuty), clear: () => onResearchDutyChange([]) }] : []),
@@ -216,7 +216,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
     ...(filterDateStart || filterDateEnd ? [{ key: 'period', label: t`Period`, value: `${filterDateStart || '…'} → ${filterDateEnd || '…'}`, clear: () => { onDateStartChange(''); onDateEndChange(''); } }] : []),
   ];
   const anyActive = hiddenActive.length > 0 || filterLabs.length > 0 || filterTeams.length > 0 || filterMemberships.length > 0 ||
-    filterEmployers.length > 0 || filterGrades.length > 0 || (hasStatusValidation && filterPresence.length > 0);
+    filterEmployers.length > 0 || filterGrades.length > 0 || (hasPresence && filterPresence.length > 0);
 
   return (
   <div className="space-y-2.5 mb-4">
@@ -298,14 +298,14 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
         selected={filterMemberships}
         onChange={onMembershipChange}
       />
-      {/* Presence (configurable per instance, HAS_STATUS_VALIDATION) and employer: two separate axes;
+      {/* Presence (configurable per instance, HAS_PRESENCE) and employer: two separate axes;
           the « Internal staff » shortcut combines them (present + home employer). */}
-      {hasStatusValidation && (
+      {hasPresence && (
         <ToggleChip active={internalOn} onClick={() => onInternalShortcut(!internalOn)}>
           <span title={t`Present and employed by the institution`}><Trans>Internal staff</Trans></span>
         </ToggleChip>
       )}
-      {hasStatusValidation && (
+      {hasPresence && (
         <MultiSelectFilter
           label={t`Presence`}
           title={t`Presence in the unit: present, leaving (end announced), left`}
@@ -368,7 +368,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
         {showLdap && (
           <ChipGroup label={t`LDAP account`} options={ldapOptions} selected={filterLdap} onChange={onLdapChange} />
         )}
-        {hasStatusValidation && (
+        {hasPresence && (
           <ChipGroup label={t`Confirmation`} options={validationOptions} selected={filterValidation} onChange={onValidationChange} />
         )}
         {showParcours && (

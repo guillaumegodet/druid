@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ExternalLink, Search, Sparkles, X } from 'lucide-react';
+import { ExternalLink, Sparkles, X } from 'lucide-react';
 import { DashboardDataset, MemberMeta } from './types';
 import { Researcher } from '../../types';
 import { YearRange } from './overviewAggregates';
@@ -23,6 +23,7 @@ import {
 import { numberLocale } from '../../lib/i18n';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
+import { ThemeKeyAdder } from './ThemeKeyAdder';
 
 /** Technical value of the « non assigné » filter (the displayed label is translated). */
 const TEAM_UNASSIGNED = '__unassigned__';
@@ -210,7 +211,6 @@ const TeamRadarSection: React.FC<{ dataset: DashboardDataset; range: YearRange }
   const [error, setError] = useState<string | null>(null);
   const [analyzedFor, setAnalyzedFor] = useState<string | null>(null);
   const [themeKeys, setThemeKeys] = useState<string[] | null>(null);
-  const [addQuery, setAddQuery] = useState('');
 
   const candidates = useMemo(
     () => buildThemeCandidates(publications, range, () => true, 60),
@@ -225,7 +225,6 @@ const TeamRadarSection: React.FC<{ dataset: DashboardDataset; range: YearRange }
     setAnalyzedFor(null);
     setStatus('idle');
     setError(null);
-    setAddQuery('');
   }, [candidates, level]);
 
   const selectedKeys = mode === 'ai' ? themeKeys : null;
@@ -268,14 +267,6 @@ const TeamRadarSection: React.FC<{ dataset: DashboardDataset; range: YearRange }
     }
   };
 
-  const addable = useMemo(() => {
-    const q = addQuery.trim().toLowerCase();
-    if (q.length < 2 || themeKeys == null) return [];
-    const selected = new Set(themeKeys);
-    return levelCandidates
-      .filter((k) => !selected.has(k) && k.toLowerCase().includes(q))
-      .slice(0, 8);
-  }, [addQuery, levelCandidates, themeKeys]);
 
   const levelName = level === 'subfield' ? t`subfield` : t`topic`;
   const axisCount = radar.indicators.length;
@@ -376,32 +367,12 @@ const TeamRadarSection: React.FC<{ dataset: DashboardDataset; range: YearRange }
           </div>
         )}
         {themeKeys && (
-          <div className="relative w-full max-w-sm">
-            <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-lighter" />
-            <input
-              className="input-soft !w-full !pl-7 py-1 text-xs"
-              placeholder={t`+ add an axis (${levelName})…`}
-              value={addQuery}
-              onChange={(e) => setAddQuery(e.target.value)}
-            />
-            {addable.length > 0 && (
-              <div className="absolute z-10 mt-1 w-full glass-card-strong p-1 flex flex-col gap-0.5 max-h-48 overflow-y-auto">
-                {addable.map((k) => (
-                  <button
-                    key={k}
-                    type="button"
-                    onClick={() => {
-                      setThemeKeys([...themeKeys, k]);
-                      setAddQuery('');
-                    }}
-                    className="text-left px-2.5 py-1 rounded-md text-xs text-ink dark:text-[#f5f2ea] hover:bg-accent/20 dark:hover:bg-accent/15 cursor-pointer"
-                  >
-                    {k}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+          <ThemeKeyAdder
+            candidates={levelCandidates}
+            selected={themeKeys}
+            placeholder={t`+ add an axis (${levelName})…`}
+            onAdd={(k) => setThemeKeys([...themeKeys, k])}
+          />
         )}
       </div>
     ) : undefined;

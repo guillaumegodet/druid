@@ -26,6 +26,7 @@ import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { saveCsv } from '../../lib/download';
 import { fmtNumber } from '../../lib/format';
+import { Pager, paginate } from './Pager';
 
 const PAGE_SIZE = 25;
 
@@ -240,9 +241,7 @@ export const FundersTab: React.FC<{ dataset: DashboardDataset; range: YearRange 
   );
 
   const projects = agg.topProjects;
-  const pageCount = Math.max(1, Math.ceil(projects.length / PAGE_SIZE));
-  const currentPage = Math.min(page, pageCount - 1);
-  const pageRows = projects.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
+  const { pageCount, currentPage, pageRows } = paginate(projects, page, PAGE_SIZE);
 
   const downloadProjectsCsv = () => {
     const header = 'project_id,project_name,funder,category,source,n_publications';
@@ -375,29 +374,7 @@ export const FundersTab: React.FC<{ dataset: DashboardDataset; range: YearRange 
             </tbody>
           </table>
         </div>
-        {pageCount > 1 && (
-          <div className="flex items-center justify-between px-5 py-3 border-t border-ink/5 dark:border-white/5 text-sm text-muted dark:text-[#c3beb0]">
-            <button
-              type="button"
-              className="btn-pill px-3 py-1 text-[13px] disabled:opacity-40"
-              disabled={currentPage === 0}
-              onClick={() => setPage(currentPage - 1)}
-            >
-              ← <Trans>Previous</Trans>
-            </button>
-            <span>
-              <Trans>Page {currentPage + 1} / {pageCount}</Trans>
-            </span>
-            <button
-              type="button"
-              className="btn-pill px-3 py-1 text-[13px] disabled:opacity-40"
-              disabled={currentPage >= pageCount - 1}
-              onClick={() => setPage(currentPage + 1)}
-            >
-              <Trans>Next</Trans> →
-            </button>
-          </div>
-        )}
+        <Pager page={currentPage} pageCount={pageCount} onPage={setPage} />
       </div>
     </div>
   );

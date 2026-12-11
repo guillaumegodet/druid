@@ -21,6 +21,10 @@ données à exécuter au déploiement).
   principale à choisir quand une liste fiable place une personne dans deux laboratoires.
 
 ### Modifié
+- **Capacité `HAS_PRESENCE`** (ex-`HAS_STATUS_VALIDATION`) : elle affiche la colonne Présence, ses filtres et la
+  confirmation des appartenances, plus aucune validation. Variables renommées `HIDE_PRESENCE` (serveur) et
+  `SHOW_PRESENCE` (Pages). Les anciens noms (clé de `instance.json`, variables, réglages d'un tenant) restent lus
+  pendant une version ; un `instance.json` qui donne les deux noms avec des valeurs différentes est refusé.
 - **Aide** : pages « Statuts des personnes », « Confirmer une appartenance ou déclarer un départ » (ex-« Corriger le
   statut ou le rattachement »), tutoriel « Fiabiliser l'annuaire d'un laboratoire » et une trentaine de mentions
   (fr et en) passées de la validation à la confirmation des appartenances ; nouveautés de décembre. La console ETL
