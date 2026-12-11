@@ -12,6 +12,25 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Modifié
+- **Associé et invité deviennent des types d'appartenance**, comme dans le modèle CRISalid (`assoc_mmb`,
+  `visit_mmb`) : les grades Chercheur_Asso et Chercheur_inv sortent de la typologie (avec Benevole et CREM, inutilisés ;
+  ChC est lu Ch_CDD). Un grade « Chercheur associé » / « Chercheur invité » lu dans un fichier ou un site renseigne le
+  type d'appartenance et aucun grade ; aucune source ne peut plus l'écrire comme grade.
+- **Doctorants** : le grade `Doctorant` et le type d'emploi `DOCTORANT` se suivent (source `grade_rule`, en tête de
+  l'ordre des deux champs). En cas de désaccord, le champ dont la source est la mieux classée l'emporte, le grade à
+  égalité : un type d'emploi lu dans le LDAP n'est jamais remplacé à cause d'un grade de l'ancien chargement, ni
+  l'inverse.
+- **« Sans obligation de recherche »** : un associé ou un invité sans corps est décoché d'office ; la valeur suit
+  aussi un changement du type d'appartenance.
+
+### Migration
+- `20261211100000_associates_membership_type` retire les 5 grades de `ref_corps_grade` et place la source
+  `grade_rule` en tête du grade et du type d'emploi. Puis lancer `scripts/consolidate_associates.ts` (simulation, puis
+  `--apply`) : grade associé/invité → type d'appartenance principale, grade = corps connu sinon vide ; règle des
+  doctorants et valeur « Sans obligation de recherche » recalculées. **Après** le déploiement de druid-biblio qui lit
+  les associés dans le type d'appartenance.
+
 ## [3.3.0] — 2026-12-10
 
 ### Ajouté

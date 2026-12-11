@@ -15,9 +15,9 @@
 //   - rows without last name or lab, or of a lab the directory does not have, are listed and left out.
 // Pure: the API (lib/directory/api.ts) gives the directory and the commands.
 import { z } from 'zod';
-import { StructureLevel, type Researcher, type Structure } from '../../types';
+import { StructureLevel, type MembershipType, type Researcher, type Structure } from '../../types';
 import type { Institution } from './gristMapping';
-import { canonicalGrade } from '../gradeAliases';
+import { canonicalGrade, membershipTypeOfGrade } from '../gradeAliases';
 import { noResearchDutyFromCell } from '../researchDuty';
 import { isResearchDutyUnverified } from '../researchDutyFilter';
 import { sameTeamLabels } from './teamLabels';
@@ -156,6 +156,12 @@ const cleanRow = (row: PeopleImportRow): { row: PeopleImportRow; warnings: strin
   return { row: out, warnings };
 };
 
+/** Membership type a row's grade stands for (« Chercheur associé » → assoc_mmb), as a spreadable object. */
+const membershipTypeOf = (row: PeopleImportRow): { membershipType?: MembershipType } => {
+  const type = membershipTypeOfGrade(row.grade);
+  return type ? { membershipType: type } : {};
+};
+
 // ── Plan ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 export type PeopleImportUpdateField = 'email' | 'grade' | 'employer' | 'team' | 'orcid' | 'idref' | 'halId' | 'noResearchDuty';
 const PEOPLE_IMPORT_UPDATE_FIELDS: PeopleImportUpdateField[] = ['email', 'grade', 'employer', 'team', 'orcid', 'idref', 'halId', 'noResearchDuty'];
@@ -173,8 +179,9 @@ export interface PeopleImportCreation {
   lastName: string;
   firstName: string;
   email: string;
-  /** Labs of the person (structure acronyms as the directory writes them), the main one first, with the team. */
-  labs: { lab: string; team: string }[];
+  /** Labs of the person (structure acronyms as the directory writes them), the main one first, with the team, and the
+   * membership type when the file's grade says « associé » / « invité » (lib/gradeAliases.ts). */
+  labs: { lab: string; team: string; membershipType?: MembershipType }[];
   grade: string;
   employmentType: string;
   /** Institution the employer label resolves to ('' when none). */
@@ -192,6 +199,8 @@ export interface PeopleImportJoin {
   matchedBy: PeopleMatchedBy;
   lab: string;
   team: string;
+  /** Membership type when the file's grade says « associé » / « invité ». */
+  membershipType?: MembershipType;
 }
 export interface PeopleImportUpdate {
   index: number;
@@ -377,14 +386,16 @@ export function planPeopleImport(input: { source: string; rows: PeopleImportRow[
         noteTeams(row.lab, row.team);
         const member = r.affiliations.some((a) => normLab(a.structureName) === normLab(row.lab));
         if (!member) {
-          plan.joins.push({ index: i, researcherId: r.id, name: r.displayName, matchedBy: by, lab: row.lab, team: teamsOfCell(row.team).join(' | ') });
+          plan.joins.push({ index: i, researcherId: r.id, name: r.displayName, matchedBy: by, lab: row.lab, team: teamsOfCell(row.team).join(' | '),
+            ...membershipTypeOf(row) });
           continue;
         }
         const complements: PeopleImportUpdate['complements'] = [];
         const differences: PeopleImportUpdate['differences'] = [];
         for (const field of PEOPLE_IMPORT_UPDATE_FIELDS) {
           const file = field === 'employer' ? resolveEmployer(row.employer) : field === 'team' ? teamsOfCell(row.team).join(' | ') : row[field];
-          if (!file) continue;
+          // « Chercheur associé » is no grade: nothing to propose (the membership type is set on a new membership).
+          if (!file || (field === 'grade' && membershipTypeOfGrade(file))) continue;
           const current = currentOf(r, row.lab, field).trim();
           if (!current) complements.push({ field, value: file });
           else if (!sameFileValue(field, current, file) && !COMPLEMENT_ONLY.includes(field)) differences.push({ field, current, file });
@@ -400,7 +411,7 @@ export function planPeopleImport(input: { source: string; rows: PeopleImportRow[
     for (const i of firstOfLab) noteTeams(rows[i].lab, rows[i].team);
     plan.creations.push({
       index: g[0], rows: g, lastName: person.lastName, firstName: person.firstName, email: pick('email'),
-      labs: firstOfLab.map((i) => ({ lab: rows[i].lab, team: teamsOfCell(rows[i].team).join(' | ') })),
+      labs: firstOfLab.map((i) => ({ lab: rows[i].lab, team: teamsOfCell(rows[i].team).join(' | '), ...membershipTypeOf(rows[i]) })),
       ...typingOf({ ...person, role: '' } as SitePerson), employer: resolveEmployer(pick('employer')),
       identifiers: { orcid: pick('orcid'), idref: pick('idref'), halId: pick('halId') }, uid: pick('uid'),
       noResearchDuty: pick('noResearchDuty'),
@@ -445,7 +456,8 @@ const newPersonOf = (c: PeopleImportCreation, source: string, validation: Return
   id: '', uid: c.uid, lastName: c.lastName, firstName: c.firstName, displayName: `${c.lastName.toUpperCase()} ${c.firstName}`.trim(),
   civility: '', email: c.email, status: '' as any,
   employment: { employer: c.employer, grade: c.grade, contractType: c.employmentType },
-  affiliations: c.labs.map((l, i) => ({ structureName: l.lab, team: l.team, startDate: '', isPrimary: i === 0 })),
+  affiliations: c.labs.map((l, i) => ({ structureName: l.lab, team: l.team, startDate: '', isPrimary: i === 0,
+    ...(l.membershipType ? { membershipType: l.membershipType } : {}) })),
   groups: [], identifiers: Object.fromEntries(Object.entries(c.identifiers).filter(([, v]) => v)), photoUrl: '', annuaireUrl: '', profiles: {},
   ...(validation ? { validation: validation as any } : {}),
   importSource: source,
@@ -469,7 +481,9 @@ export const withImport = (r: Researcher, joins: PeopleImportJoin[], fields: { l
   const out: Researcher = structuredClone(r);
   if (joins.length) {
     if (!out.affiliations.some((a) => a.isPrimary) && out.affiliations[0]) out.affiliations[0].isPrimary = true;
-    for (const j of joins) out.affiliations.push({ structureName: j.lab, team: j.team, startDate: '', isPrimary: false } as any);
+    for (const j of joins) {
+      out.affiliations.push({ structureName: j.lab, team: j.team, startDate: '', isPrimary: false, ...(j.membershipType ? { membershipType: j.membershipType } : {}) } as any);
+    }
   }
   for (const { lab, field, value } of fields) {
     if (field === 'email') out.email = value;

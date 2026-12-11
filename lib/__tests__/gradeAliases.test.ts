@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { GRADE_ALIASES, TYPOLOGY_CODES, canonicalGrade, isTypologyCode } from '../gradeAliases';
+import { GRADE_ALIASES, MEMBERSHIP_TYPE_GRADES, TYPOLOGY_CODES, canonicalGrade, isTypologyCode, membershipTypeOfGrade } from '../gradeAliases';
 import { normalizeAcronym } from '../normalize';
 import { noResearchDutyFromGrade } from '../researchDuty';
 
@@ -9,13 +9,12 @@ describe('canonicalGrade', () => {
     expect(canonicalGrade('POST-DOC')).toBe('Post-doc');
     expect(canonicalGrade('MC_autMin')).toBe('MC_AutMin');
     expect(canonicalGrade('CHPJ')).toBe('ChPJ');
-    expect(canonicalGrade('BÉNÉVOLE')).toBe('Benevole');
+    expect(canonicalGrade('ch_cdd')).toBe('Ch_CDD');
     expect(canonicalGrade(' mcf ')).toBe('MCF');
   });
 
   it('maps the known aliases, spaces and case ignored', () => {
-    expect(canonicalGrade('CH_ASSOCIÉ')).toBe('Chercheur_Asso');
-    expect(canonicalGrade('CH_INVITÉ')).toBe('Chercheur_inv');
+    expect(canonicalGrade('ChC')).toBe('Ch_CDD');
     expect(canonicalGrade('Chercheur post-doctorant')).toBe('Post-doc');
     expect(canonicalGrade('Cadre de santé infirmier')).toBe('CS');
   });
@@ -89,5 +88,21 @@ describe('canonicalGrade', () => {
 
   it('only aliases to codes of the typology', () => {
     for (const code of Object.values(GRADE_ALIASES)) expect(isTypologyCode(code)).toBe(true);
+  });
+});
+
+describe('membershipTypeOfGrade', () => {
+  it('reads an associate or a visitor written as a grade as a membership type, spelling ignored', () => {
+    for (const v of ['Chercheur_Asso', 'CH_ASSOCIÉ', 'ch_associe', 'Chercheur associé']) expect(membershipTypeOfGrade(v)).toBe('assoc_mmb');
+    for (const v of ['Chercheur_inv', 'CH_INVITÉ', 'Chercheur invité']) expect(membershipTypeOfGrade(v)).toBe('visit_mmb');
+  });
+
+  it('is null for a corps, a mixed value or nothing', () => {
+    for (const v of ['MCF', 'PAST', 'PAST/CH_ASSOCIE', 'Invité', '', null, undefined]) expect(membershipTypeOfGrade(v)).toBeNull();
+  });
+
+  it('shares no key with a code of the typology or an alias', () => {
+    const keys = [...TYPOLOGY_CODES, ...Object.keys(GRADE_ALIASES)].map(normalizeAcronym);
+    for (const g of Object.keys(MEMBERSHIP_TYPE_GRADES)) expect(keys).not.toContain(normalizeAcronym(g));
   });
 });

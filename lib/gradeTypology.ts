@@ -1,8 +1,9 @@
 /**
  * Typology of the grades (corps_grade): the HCÉRES nomenclature that the CRISalid directory (cdb,
  * `conf/employee_types.yml`) uses to read the `position` column of people.csv, in its order and with its codes, plus
- * the codes Druid needs and the nomenclature lacks (`hceres: false`). A grade out of the nomenclature reaches SoVisu+
- * without a position until cdb gains it.
+ * `Doctorant` (`hceres: false`), which Druid needs and the nomenclature lacks: it does not reach SoVisu+ as a
+ * position. An associate or a visitor is not a grade but a membership type (`assoc_mmb`, `visit_mmb`), as in the
+ * CRISalid model: the grade stays the person's corps.
  */
 type GradeItem = { code: string; libelle: string; hceres?: false };
 
@@ -74,7 +75,6 @@ export const GRADE_TYPOLOGY: ReadonlyArray<{
         nom: "Chercheurs non titulaires, émérites et autres",
         items: [
           { code: "DREM", libelle: "Directeur de recherche émérite" },
-          { code: "CREM", libelle: "Chargé de recherche émérite", hceres: false },
           { code: "CS-CEA-NP", libelle: "Cadre scientifique CEA - non permanent" },
           { code: "CJC", libelle: "Contrat jeune chercheur (CDD 3 / 5 ans, ATIP-Avenir)" },
           { code: "ATER", libelle: "Attaché temporaire d'enseignement et de recherche" },
@@ -82,13 +82,9 @@ export const GRADE_TYPOLOGY: ReadonlyArray<{
           { code: "Doctorant", libelle: "Doctorant avec mission de recherche", hceres: false },
           { code: "Docteur", libelle: "Docteur en médecine, pharmacie, etc." },
           { code: "Invité", libelle: "Visiteur : professeur ou chercheur invité (au moins 3 mois dans l'unité)" },
-          { code: "Chercheur_inv", libelle: "Chercheur invité", hceres: false },
           { code: "PATP", libelle: "Personnel associé à temps partiel (convention d'accueil)" },
           { code: "Ch_CDD", libelle: "Chercheur en CDD, catégorie non précisée" },
           { code: "Ch_CDI", libelle: "Chercheur en CDI, catégorie non précisée" },
-          { code: "ChC", libelle: "Chercheur contractuel", hceres: false },
-          { code: "Chercheur_Asso", libelle: "Chercheur associé", hceres: false },
-          { code: "Benevole", libelle: "Chercheur bénévole", hceres: false },
           { code: "Autre_Ch", libelle: "Autre statut" },
         ],
       },

@@ -12,6 +12,15 @@ describe('« Sans obligation de recherche » — default from the grade', () => 
     expect(noResearchDutyFromGrade('', 'DOCTORANT')).toBe('false');
   });
 
+  it('an associate or a visitor without a corps does research; with a corps, the corps says it', () => {
+    expect(noResearchDutyFromGrade('', '', 'assoc_mmb')).toBe('false');
+    expect(noResearchDutyFromGrade(null, 'VACATAIRE', 'visit_mmb')).toBe('false');
+    expect(noResearchDutyFromGrade('', '', 'stat_mmb')).toBeNull();
+    expect(noResearchDutyFromGrade('', '', '')).toBeNull();
+    expect(noResearchDutyFromGrade('IR', '', 'assoc_mmb')).toBeNull();
+    expect(noResearchDutyFromGrade('SAENES', '', 'assoc_mmb')).toBe('true');
+  });
+
   it('administrative and library staff have no research duty', () => {
     for (const g of ['ADJAENES', 'SAENES', 'AAE', 'ATRF', 'BIBAS', 'SEC']) expect(noResearchDutyFromGrade(g), g).toBe('true');
   });

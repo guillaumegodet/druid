@@ -23,8 +23,6 @@ import { normalizeAcronym } from './normalize';
  */
 export const GRADE_ALIASES: Readonly<Record<string, string>> = {
   // Spellings and labels of a typology code
-  'CH_ASSOCIÉ': 'Chercheur_Asso',
-  'CH_INVITÉ': 'Chercheur_inv',
   'Chercheur post-doctorant': 'Post-doc',
   'CPJ': 'ChPJ',
   'Cadre de santé infirmier': 'CS',
@@ -46,10 +44,19 @@ export const GRADE_ALIASES: Readonly<Record<string, string>> = {
   'CT.A': 'PAR_CDD', 'CT.B': 'PAR_CDD', 'CT.C': 'PAR_CDD', 'CDD': 'PAR_CDD', 'Autre_AP': 'PAR_CDD',
   'CDI.A': 'PAR_CDI', 'CDI.B': 'PAR_CDI', 'CDI.C': 'PAR_CDI', 'CDI': 'PAR_CDI',
   'Cadre_confirmé': 'PAR_CDI', 'Cadre_EPIC': 'PAR_CDI', 'Cadre_supérieur': 'PAR_CDI',
-  'Ch_contractuel': 'Ch_CDD',
+  'Ch_contractuel': 'Ch_CDD', 'ChC': 'Ch_CDD',
   // Interns and apprentices
   'STAGIAIRE': 'Stag', 'ETUDIANT STAGIAIRE': 'Stag',
   'Apprenti': 'Autre_PAR',
+};
+
+/**
+ * Grades that say how the person belongs to the lab, not their corps: an associate or a visitor (CRISalid membership
+ * types, `assoc_mmb` / `visit_mmb`). Compared on their normalized key, like the aliases.
+ */
+export const MEMBERSHIP_TYPE_GRADES: Readonly<Record<string, 'assoc_mmb' | 'visit_mmb'>> = {
+  'Chercheur_Asso': 'assoc_mmb', 'CH_ASSOCIÉ': 'assoc_mmb', 'Chercheur associé': 'assoc_mmb',
+  'Chercheur_inv': 'visit_mmb', 'CH_INVITÉ': 'visit_mmb', 'Chercheur invité': 'visit_mmb',
 };
 
 /** Codes of the typology, in its order. */
@@ -67,6 +74,12 @@ const byKey = (entries: Array<[string, string]>): Map<string, string> => {
 
 const ALIAS_BY_KEY = byKey(Object.entries(GRADE_ALIASES));
 const CODE_BY_KEY = byKey(TYPOLOGY_CODES.map((code) => [code, code]));
+
+const MEMBERSHIP_TYPE_BY_KEY = byKey(Object.entries(MEMBERSHIP_TYPE_GRADES));
+
+/** Membership type a raw grade stands for (an associate, a visitor), null for a corps or an unknown value. */
+export const membershipTypeOfGrade = (raw: string | null | undefined): 'assoc_mmb' | 'visit_mmb' | null =>
+  (MEMBERSHIP_TYPE_BY_KEY.get(normalizeAcronym(String(raw ?? ''))) as 'assoc_mmb' | 'visit_mmb' | undefined) ?? null;
 
 /** Canonical code of a raw grade; null/empty stays as is, an unknown value is returned trimmed. */
 export const canonicalGrade = <T extends string | null | undefined>(raw: T): T | string => {

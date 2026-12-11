@@ -21,7 +21,7 @@
 import { z } from 'zod';
 import { MEMBERSHIP_TYPES, StructureLevel, type MembershipType, type Researcher, type Structure } from '../../types';
 import type { Institution } from './gristMapping';
-import { canonicalGrade } from '../gradeAliases';
+import { canonicalGrade, membershipTypeOfGrade } from '../gradeAliases';
 import { noResearchDutyFromCell } from '../researchDuty';
 import { isResearchDutyUnverified } from '../researchDutyFilter';
 import { sameTeamLabels } from './teamLabels';
@@ -54,6 +54,11 @@ export const SitePersonSchema = z.object({
   /** « Sans obligation de recherche » when the site says it (a « support staff » page, not a guess from the grade or
    * the parser's `role`): oui / non, true / false…; anything else = ''. */
   noResearchDuty: Text.transform((v) => noResearchDutyFromCell(v) ?? ''),
+}).transform((p) => {
+  // « Chercheur associé », « Chercheur invité » read as a grade say how the person belongs to the lab, not their corps:
+  // the membership type (when the site gave none), and no grade.
+  const type = membershipTypeOfGrade(p.grade);
+  return type ? { ...p, grade: '', membershipType: p.membershipType || type } : p;
 });
 export type SitePerson = z.infer<typeof SitePersonSchema>;
 
@@ -163,7 +168,7 @@ export const typingOf = (p: SitePerson): { grade: string; employmentType: string
   } else if (['doctora', 'phd', 'these', 'thèse'].some((t) => position.includes(t)) || p.role === 'Doctorant/Post-doc') {
     employmentType = 'DOCTORANT';
   }
-  if (p.grade) grade = String(canonicalGrade(p.grade));
+  if (p.grade && !membershipTypeOfGrade(p.grade)) grade = String(canonicalGrade(p.grade));
   return { grade, employmentType };
 };
 
