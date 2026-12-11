@@ -91,9 +91,8 @@ Aucun statut saisi ne l'emporte. Une liste fiable **confirme les appartenances**
 (`membership.confirmed_on`, `confirmed_source`, `confirmed_by`) : la confirmation délimite les effectifs des bilans
 bibliométriques et de l'export ABES, jamais la présence. Elle s'écrit par `POST people/confirmations`
 (`confirmMemberships`), qui porte aussi une fin d'appartenance et, sur demande, l'effacement d'une fin d'emploi
-(correction manuelle). L'ancienne validation de présence (colonnes `person.presence_*`) n'est plus ni lue ni écrite :
-elle est archivée dans `person_presence_validation_2026` (qui a validé quoi, quand, d'après quelle liste) ; les
-colonnes seront supprimées une version plus tard. Le chargeur des jeux de données (`lib/seed/directory.ts`) traduit
+(correction manuelle). L'ancienne validation de présence (colonnes `person.presence_*`, supprimées en décembre 2026)
+est archivée dans `person_presence_validation_2026` (qui a validé quoi, quand, d'après quelle liste). Le chargeur des jeux de données (`lib/seed/directory.ts`) traduit
 une fiche validée en appartenances confirmées, comme la reprise de décembre 2026.
 
 Un compte LDAP chez un autre employeur est un compte d'hébergement : il ne dit rien de la présence.
