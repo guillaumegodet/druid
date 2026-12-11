@@ -13,8 +13,7 @@
  */
 import { ViewState } from '../types';
 import type { AdminTab } from './auth';
-import type { DashboardTab } from '../components/dashboard/dashboardNav';
-import type { TodoTab } from '../components/researchers/TodoPage';
+import type { DashboardTab, TodoTab } from './navTabs';
 
 /** Public URL of the help centre, overridable per instance (e.g. a custom domain). */
 export const HELP_BASE_URL: string =

@@ -23,9 +23,6 @@ export enum ViewState {
   ADMIN = 'ADMIN',
 }
 
-// Reliability layer (manually validated status/affiliation).
-// Type-only import → erased at compile time, no runtime cycle.
-
 /** Administrative statuses of a research staff member */
 export enum ResearcherStatus {
   INTERNE = 'INTERNE',   // Verified and active identity

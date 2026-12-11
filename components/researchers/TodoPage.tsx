@@ -12,9 +12,7 @@ import type { FieldConflict, IdentifierConflict } from '../../lib/fieldConflicts
 import type { ConflictTable } from '../../lib/importConflicts';
 import { HelpButton } from '../HelpButton';
 import { TODO_TAB_HELP } from '../../lib/helpLinks';
-
-export type TodoTab = 'taches' | 'conflits' | 'sources' | 'valeurs' | 'fusions';
-export const TODO_TABS: readonly TodoTab[] = ['taches', 'conflits', 'sources', 'valeurs', 'fusions'];
+import { TODO_TABS, type TodoTab } from '../../lib/navTabs';
 
 type TasksProps = React.ComponentProps<typeof TasksPage>;
 

@@ -21,7 +21,8 @@ rubrique est réservée aux administrateurs.
 |---|---|
 | `scripts/sync_tasks.cjs` | règles de détection : crée, vérifie, ferme les tâches |
 | `scripts/lib/tasks_schema.cjs`, `lib/tasks.ts` | types de tâche, statuts, transitions (les deux fichiers portent les mêmes identifiants) |
-| `scripts/lib/follow_up.mjs`, `lib/followUp.ts` | « Mon suivi » : famille et public de chaque type de tâche (gestion du laboratoire, identifiants, équipe centrale), cartes, textes « pourquoi » et « que faire », familles d'alignement |
+| `scripts/lib/follow_up.mjs`, `lib/followUpFamilies.ts`, `lib/followUp.ts` | « Mon suivi » : famille et public de chaque type de tâche (gestion du laboratoire, identifiants, équipe centrale), familles d'alignement, cartes, textes « pourquoi » et « que faire » (seul `followUp.ts` porte des textes Lingui : le serveur lit les deux autres) |
+| `lib/followUpSummary.ts`, `server.cjs` (`/api/follow-up/summary`) | synthèse de « Mon suivi » : actions par laboratoire et par famille, confirmation des appartenances, cas réglés sur 30 jours |
 | `scripts/lib/work_services.cjs` | ce que font les routes « À traiter » de `server.cjs` |
 | `lib/work/pg/workPorts.ts` | tâches, arbitrages et journaux sur PostgreSQL |
 | `lib/directory/duplicates.ts` | groupes de lignes qui partagent un uid |
@@ -132,6 +133,26 @@ Les règles de détection lisent aussi les caches des alignements et le cache LD
 18. **Annuler un import** retire les valeurs qu'il apporte encore aux champs fusionnés et recalcule les fiches ; un
     import ne s'annule qu'une fois.
 
+### La synthèse de « Mon suivi »
+
+19. La synthèse porte sur les laboratoires du **portefeuille** de la session, avec ses rôles
+    (voir [Authentification et droits](auth-droits.md#portefeuille-de-suivi)) ; un droit établissement reçoit tous
+    les laboratoires qui ont des effectifs, avec les deux rôles ; une session sans portefeuille, aucun. Seules les
+    familles des rôles tenus sont comptées.
+20. **Tâches** : ouvertes, par famille, selon le laboratoire de la tâche ; les familles de l'équipe centrale n'y
+    figurent jamais. **Cas d'alignement** (`proposed`, `review`) : comptés en personnes, les deux modes réunis, sur
+    les appartenances en cours ; les homonymes sans indice et les personnes sans obligation de recherche n'y entrent
+    pas. **Arrivées** : comptes LDAP créés depuis douze mois, sans fiche, hors catégories non scientifiques
+    (vacataires, stagiaires, prestataires, apprentis), dans chacun des laboratoires de leurs affectations.
+21. **Appartenances** (rôle `management`) : en cours, non confirmées, à reconfirmer (plus de 18 mois) et, parmi les
+    non confirmées, celles qui ont commencé depuis moins d'un an. C'est une jauge, pas une liste de tâches.
+22. **Réglés sur 30 jours** : tâches faites à la main, tâches fermées par les règles, candidats d'alignement tranchés,
+    appartenances confirmées.
+23. Le décompte d'alignement (1,5 à 4 s) est gardé tant qu'aucun cache d'alignement ne change ; une écriture dans
+    l'annuaire le fait recalculer, au plus une fois toutes les cinq minutes. Les arrivées LDAP sont gardées six
+    heures. Un seul calcul tourne à la fois ; si l'alignement ou le LDAP échouent, la synthèse répond sans eux
+    (`alignmentAt` ou `arrivalsAt` à `null`).
+
 ## Tâches planifiées liées
 
 `sync_tasks.cjs --apply` chaque nuit, après les alignements dont il lit les caches. Relancé, il ne crée aucun doublon
@@ -140,7 +161,8 @@ Les règles de détection lisent aussi les caches des alignements et le cache LD
 ## Tests
 
 `syncTasksRules.test.ts`, `tasks.test.ts`, `taskEmailTemplates.test.ts`, `mergeProposal.test.ts`,
-`pgWork.integration.test.ts` (tâches et arbitrages sur PostgreSQL), `pgCommands.integration.test.ts` (qualification,
+`pgWork.integration.test.ts` (tâches et arbitrages sur PostgreSQL), `followUp.test.ts`, `followUpSummary.test.ts`,
+`followUpSummary.integration.test.ts` (synthèse de « Mon suivi »), `pgCommands.integration.test.ts` (qualification,
 fusion, restauration, suppression), `pgImportUndo.integration.test.ts`.
 
 ## Pièges connus

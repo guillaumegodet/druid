@@ -11,7 +11,7 @@
 import { i18n } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { buildPartnerCatalog, unitsOfDataset } from './collabAggregates';
-import type { KpiItem } from './kpiItems';
+import type { KpiItem } from './kpiItem';
 import { countryLabel } from './labels';
 import type { YearRange } from './overviewAggregates';
 import type { PubFilters } from './publicationFilters';

@@ -13,35 +13,35 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: App.tsx:157
+#: App.tsx:158
 msgid "Error computing the LDAP diff"
 msgstr "Erreur lors du calcul du diff LDAP"
 
-#: App.tsx:174
-#: App.tsx:180
+#: App.tsx:175
+#: App.tsx:181
 msgid "Researcher not found in the loaded scope"
 msgstr "Chercheur introuvable dans le périmètre chargé"
 
-#: App.tsx:198
+#: App.tsx:199
 msgid "Researcher of the task not found in the loaded scope"
 msgstr "Chercheur de la tâche introuvable dans le périmètre chargé"
 
-#: App.tsx:360
+#: App.tsx:361
 msgid "Error reading LDAP candidates"
 msgstr "Erreur lecture candidats LDAP"
 
 #. placeholder {0}: trig.status
-#: App.tsx:392
+#: App.tsx:393
 msgid "LDAP search trigger failed: {0}"
 msgstr "Déclenchement recherche LDAP : {0}"
 
-#: App.tsx:406
+#: App.tsx:407
 msgid "Error during the LDAP search"
 msgstr "Erreur lors de la recherche LDAP"
 
 #. placeholder {0}: skippedDuplicates.length
 #. placeholder {1}: skippedDuplicates.map((s) => `${s.uid} → G-${s.existingRowId}`).join(', ')
-#: App.tsx:420
+#: App.tsx:421
 msgid ""
 "\n"
 "{0} skipped: uid already carried by another row of the same lab ({1}) — use “Merge”."
@@ -50,138 +50,138 @@ msgstr ""
 "{0} ignorée(s) : uid déjà porté par une autre ligne du même labo ({1}) — utiliser « Fusionner ».\n"
 "{0} ignorée(s) : uid déjà porté par une autre ligne du même labo ({1}) — utiliser « Fusionner »."
 
-#: App.tsx:422
+#: App.tsx:423
 msgid "LDAP attachment: {updated} record(s) attached (uid_dyna written to the directory).{skippedMsg}"
 msgstr "Rattachement LDAP : {updated} fiche(s) rattachée(s) (uid_dyna écrit dans l'Annuaire).{skippedMsg}"
 
-#: App.tsx:424
+#: App.tsx:425
 msgid "Error attaching LDAP records"
 msgstr "Erreur lors du rattachement LDAP"
 
 #. placeholder {0}: err.updated
 #. placeholder {1}: apiErrorText(err)
-#: App.tsx:431
+#: App.tsx:432
 msgid "LDAP attachment interrupted after {0} record(s) written — {1}"
 msgstr "Rattachement LDAP interrompu après {0} fiche(s) écrite(s) — {1}"
 
-#: App.tsx:508
-#: App.tsx:515
+#: App.tsx:509
+#: App.tsx:516
 msgid "Server error"
 msgstr "Erreur serveur"
 
 #. placeholder {0}: sData.count
 #. placeholder {1}: pData.count
 #. placeholder {2}: pData.skipped ? t`, ${pData.skipped} skipped (no uid)` : ''
-#: App.tsx:516
+#: App.tsx:517
 msgid "SoVisu+ files updated: {0} structures (structures.csv), {1} people (people.csv){2}."
 msgstr "Fichiers SoVisu+ mis à jour : {0} structures (structures.csv), {1} personnes (people.csv){2}."
 
 #. placeholder {0}: pData.skipped
-#: App.tsx:516
+#: App.tsx:517
 msgid ", {0} skipped (no uid)"
 msgstr ", {0} ignorée(s) (sans uid)"
 
-#: App.tsx:518
+#: App.tsx:519
 msgid "Error synchronizing with SoVisu+"
 msgstr "Erreur lors de la synchronisation SoVisu+"
 
-#: App.tsx:528
+#: App.tsx:529
 msgid "LDAP synchronization: unavailable on this instance (no server job) — the comparison on the existing cache can still be viewed."
 msgstr "Synchronisation LDAP : indisponible sur cette instance (pas de job serveur) — la comparaison sur le cache existant reste consultable."
 
 #. placeholder {0}: trig.status
-#: App.tsx:538
+#: App.tsx:539
 msgid "LDAP synchronization trigger failed: {0}"
 msgstr "Déclenchement synchronisation LDAP : {0}"
 
-#: App.tsx:552
+#: App.tsx:553
 msgid "Error during the LDAP synchronization"
 msgstr "Erreur lors de la synchronisation LDAP"
 
-#: App.tsx:564
+#: App.tsx:565
 msgid "LDAP update applied: {updated} record(s) written to the directory."
 msgstr "Mise à jour LDAP appliquée : {updated} fiche(s) écrite(s) dans l'Annuaire."
 
-#: App.tsx:566
+#: App.tsx:567
 msgid "Error writing the LDAP updates"
 msgstr "Erreur lors de l'écriture des mises à jour LDAP"
 
 #. placeholder {0}: err.updated
 #. placeholder {1}: apiErrorText(err)
-#: App.tsx:573
+#: App.tsx:574
 msgid "LDAP write interrupted after {0} record(s) written — {1}"
 msgstr "Écriture LDAP interrompue après {0} fiche(s) écrite(s) — {1}"
 
-#: App.tsx:588
+#: App.tsx:589
 msgid "List applied: {written} membership(s) written to the directory."
 msgstr "Liste appliquée : {written} appartenance(s) écrite(s) dans l’annuaire."
 
-#: App.tsx:590
+#: App.tsx:591
 msgid "Error applying the list"
 msgstr "Erreur lors de l’application de la liste"
 
-#: App.tsx:616
+#: App.tsx:617
 #: components/researchers/BulkDepartureModal.tsx:99
 msgid "Error while saving"
 msgstr "Erreur lors de l'enregistrement"
 
-#: App.tsx:625
+#: App.tsx:626
 msgid "This record has no directory row."
 msgstr "Cette fiche n'a pas de ligne dans l’annuaire."
 
-#: App.tsx:630
+#: App.tsx:631
 msgid "Error deleting the record"
 msgstr "Erreur lors de la suppression de la fiche"
 
-#: App.tsx:663
+#: App.tsx:664
 msgid "Error computing the LDAP structures diff"
 msgstr "Erreur lors du calcul du diff structures LDAP"
 
-#: App.tsx:677
+#: App.tsx:678
 msgid "LDAP structures: {updated} updated, {created} created in the directory."
 msgstr "Structures LDAP : {updated} mise(s) à jour, {created} création(s) dans l'Annuaire."
 
-#: App.tsx:679
+#: App.tsx:680
 msgid "Error writing the LDAP structures"
 msgstr "Erreur lors de l'écriture des structures LDAP"
 
-#: App.tsx:701
+#: App.tsx:702
 msgid "Error saving the structure"
 msgstr "Erreur lors de l'enregistrement de la structure"
 
-#: App.tsx:710
+#: App.tsx:711
 msgid "Profile {candidateId} flagged “Mixed identity” for {displayName}.\n"
 "Note (optional): who owns what, what should be split…"
 msgstr "Profil {candidateId} marqué « Identité mêlée » pour {displayName}.\n"
 "Note (facultative) : qui possède quoi, ce qu'il faudrait scinder…"
 
-#: App.tsx:719
+#: App.tsx:720
 msgid "Error loading the unified view"
 msgstr "Erreur lors du chargement de la vue unifiée"
 
-#: App.tsx:727
+#: App.tsx:728
 msgid "Unified alignment: unavailable on this instance (no server job to launch a run) — the review of already computed candidates can still be viewed."
 msgstr "Alignement unifié : indisponible sur cette instance (pas de job serveur pour lancer un run) — la revue des candidats déjà calculés reste consultable."
 
-#: App.tsx:741
+#: App.tsx:742
 msgid "Error during the unified alignment"
 msgstr "Erreur lors de l'alignement unifié"
 
-#: App.tsx:758
-#: App.tsx:774
+#: App.tsx:759
+#: App.tsx:775
 msgid "Error writing (unified view)"
 msgstr "Erreur lors de l'écriture (vue unifiée)"
 
-#: App.tsx:807
+#: App.tsx:808
 msgid "Error rejecting the candidate"
 msgstr "Erreur lors du rejet du candidat"
 
-#: App.tsx:973
+#: App.tsx:974
 msgid "Loading dashboard…"
 msgstr "Chargement du tableau de bord…"
 
-#: App.tsx:994
-#: App.tsx:1007
+#: App.tsx:995
+#: App.tsx:1008
 #: components/admin/EstablishmentAdmin.tsx:85
 #: components/admin/SourcePrioritiesAdmin.tsx:83
 #: components/dashboard/CallCandidates.tsx:123
@@ -204,20 +204,20 @@ msgstr "Chargement du tableau de bord…"
 msgid "Loading…"
 msgstr "Chargement…"
 
-#: App.tsx:1017
+#: App.tsx:1018
 msgid "View not found"
 msgstr "Vue introuvable"
 
-#: App.tsx:1041
+#: App.tsx:1042
 msgid "Your account has a “lab” right, but no directory record carries your identifier with a current laboratory — contact an administrator to have your record updated."
 msgstr "Votre compte a un droit « labo », mais aucune fiche de l'Annuaire ne porte votre identifiant avec un laboratoire en cours — contactez un administrateur pour faire mettre à jour votre fiche."
 
-#: App.tsx:1045
+#: App.tsx:1046
 msgid "No scope has been assigned to you in Druid yet — contact an administrator to attach you to a structure (Keycloak group <0>labo_viewer</0>, or <1>dashboard_viewer</1> under your lab)."
 msgstr "Aucun périmètre ne vous a été attribué dans Druid pour l'instant — contactez un administrateur pour qu'il vous rattache à une structure (groupe Keycloak <0>labo_viewer</0> ou <1>dashboard_viewer</1> sous votre labo)."
 
 #. placeholder {0}: UNIFIED_ALIGN_SOURCES.filter((s) => unifiedProgress?.[s]?.running).length
-#: App.tsx:1096
+#: App.tsx:1097
 msgid "Unified alignment: {0} source(s) running"
 msgstr "Alignement unifié : {0} référentiel(s) en cours"
 
@@ -436,42 +436,42 @@ msgstr "Interrompre la réponse"
 msgid "Send"
 msgstr "Envoyer"
 
-#: components/DashboardPage.tsx:354
+#: components/DashboardPage.tsx:355
 #: components/dashboard/FundersTab.tsx:53
 #: components/dashboard/FundersTab.tsx:202
 #: components/researchers/AffiliationHistorySection.tsx:43
 msgid "publications"
 msgstr "publications"
 
-#: components/DashboardPage.tsx:355
+#: components/DashboardPage.tsx:356
 msgid "citations"
 msgstr "citations"
 
-#: components/DashboardPage.tsx:357
+#: components/DashboardPage.tsx:358
 msgid "international"
 msgstr "à l'international"
 
-#: components/DashboardPage.tsx:359
+#: components/DashboardPage.tsx:360
 msgid "members"
 msgstr "membres"
 
 #. placeholder {0}: data.lab
-#: components/DashboardPage.tsx:396
+#: components/DashboardPage.tsx:397
 msgid "Dashboard — {0}"
 msgstr "Tableau de bord — {0}"
 
-#: components/DashboardPage.tsx:396
+#: components/DashboardPage.tsx:397
 #: components/Sidebar.tsx:161
 #: components/StructureDetail.tsx:118
 msgid "Dashboard"
 msgstr "Tableau de bord"
 
-#: components/DashboardPage.tsx:410
+#: components/DashboardPage.tsx:411
 #: components/reports/ReportControls.tsx:44
 msgid "Structure or group"
 msgstr "Structure ou groupe"
 
-#: components/DashboardPage.tsx:412
+#: components/DashboardPage.tsx:413
 #: components/Sidebar.tsx:159
 #: components/reports/ReportControls.tsx:47
 #: components/researchers/UnifiedAlignPage.tsx:606
@@ -479,30 +479,30 @@ msgstr "Structure ou groupe"
 msgid "Structures"
 msgstr "Structures"
 
-#: components/DashboardPage.tsx:420
+#: components/DashboardPage.tsx:421
 #: components/Sidebar.tsx:160
 #: components/reports/ReportControls.tsx:51
 msgid "Groups"
 msgstr "Groupes"
 
-#: components/DashboardPage.tsx:431
+#: components/DashboardPage.tsx:432
 msgid "Open the ETL console on this structure"
 msgstr "Ouvrir la console ETL sur cette structure"
 
-#: components/DashboardPage.tsx:432
+#: components/DashboardPage.tsx:433
 msgid "Configure"
 msgstr "Configurer"
 
 #. placeholder {0}: excluded.toLocaleString(numberLocale())
-#: components/DashboardPage.tsx:442
+#: components/DashboardPage.tsx:443
 msgid "Affiliation: all publications signed by the structure. Staff: only those with at least one member recognised in the staff list ({0} publications excluded for lack of a match)."
 msgstr "Affiliation : toutes les publications signées de la structure. Effectifs : uniquement celles d'au moins un membre reconnu dans les effectifs ({0} publications exclues faute de correspondance)."
 
-#: components/DashboardPage.tsx:443
+#: components/DashboardPage.tsx:444
 msgid "Affiliation: all publications signed by the structure. Staff: only those with at least one member recognised in the staff list."
 msgstr "Affiliation : toutes les publications signées de la structure. Effectifs : uniquement celles d'au moins un membre reconnu dans les effectifs."
 
-#: components/DashboardPage.tsx:448
+#: components/DashboardPage.tsx:449
 #: components/dashboard/report/composeReportPdf.ts:28
 #: components/reports/AddToReportDialog.tsx:77
 #: components/reports/AddToReportDialog.tsx:82
@@ -510,7 +510,7 @@ msgstr "Affiliation : toutes les publications signées de la structure. Effectif
 msgid "Affiliation"
 msgstr "Affiliation"
 
-#: components/DashboardPage.tsx:449
+#: components/DashboardPage.tsx:450
 #: components/dashboard/StaffSection.tsx:283
 #: components/dashboard/StaffSection.tsx:298
 #: components/dashboard/StaffTab.tsx:227
@@ -521,48 +521,48 @@ msgstr "Affiliation"
 msgid "Headcount"
 msgstr "Effectifs"
 
-#: components/DashboardPage.tsx:474
+#: components/DashboardPage.tsx:475
 msgid "Copy the link to this view (structure, tab, period, scope)"
 msgstr "Copier le lien de cette vue (structure, onglet, période, périmètre)"
 
-#: components/DashboardPage.tsx:478
+#: components/DashboardPage.tsx:479
 #: components/dashboard/NewsTab.tsx:800
 #: components/reports/ShareDialog.tsx:185
 msgid "Copied!"
 msgstr "Copié !"
 
-#: components/DashboardPage.tsx:478
+#: components/DashboardPage.tsx:479
 #: components/dashboard/EChartCard.tsx:340
 #: components/reports/ShareDialog.tsx:185
 msgid "Copy link"
 msgstr "Copier le lien"
 
-#: components/DashboardPage.tsx:485
+#: components/DashboardPage.tsx:486
 msgid "Create a report from this dashboard (editable, then exported as PDF)"
 msgstr "Créer un rapport à partir de ce tableau de bord (modifiable, puis exporté en PDF)"
 
-#: components/DashboardPage.tsx:489
+#: components/DashboardPage.tsx:490
 msgid "PDF report"
 msgstr "Rapport PDF"
 
-#: components/DashboardPage.tsx:496
+#: components/DashboardPage.tsx:497
 msgid "Analyses"
 msgstr "Analyses"
 
-#: components/DashboardPage.tsx:540
+#: components/DashboardPage.tsx:541
 msgid "Loading data…"
 msgstr "Chargement des données…"
 
-#: components/DashboardPage.tsx:549
+#: components/DashboardPage.tsx:550
 msgid "This structure's data has not been exported yet (<0>dashboard.json</0> missing) — rerun the ETL from the administration page."
 msgstr "Les données de cette structure n'ont pas encore été exportées (<0>dashboard.json</0> absent) — relancez l'ETL depuis l'administration."
 
-#: components/DashboardPage.tsx:553
+#: components/DashboardPage.tsx:554
 #: components/dashboard/EmbedPage.tsx:97
 msgid "Error loading data: {error}"
 msgstr "Erreur au chargement des données : {error}"
 
-#: components/DashboardPage.tsx:597
+#: components/DashboardPage.tsx:598
 msgid "Loading the directory…"
 msgstr "Chargement de l'annuaire…"
 
@@ -608,7 +608,7 @@ msgstr "Le groupe sera conservé dès qu'il comptera au moins un membre."
 #: components/researchers/ImportConflictsPage.tsx:149
 #: components/researchers/ImportConflictsPage.tsx:220
 #: components/researchers/MembershipConfirmPanel.tsx:146
-#: components/researchers/MergeResearchersModal.tsx:303
+#: components/researchers/MergeResearchersModal.tsx:297
 #: components/researchers/PeopleFileImport.tsx:302
 #: components/researchers/SiteImportReview.tsx:325
 #: components/researchers/SuggestionsSection.tsx:189
@@ -754,7 +754,7 @@ msgid "People"
 msgstr "Personnel"
 
 #: components/ResearcherDetail.tsx:253
-#: components/dashboard/dashboardNav.ts:97
+#: components/dashboard/dashboardNav.ts:76
 msgid "Directory"
 msgstr "Annuaire"
 
@@ -1145,7 +1145,7 @@ msgid "Institutions"
 msgstr "Établissements"
 
 #: components/admin/AdminPage.tsx:90
-#: components/dashboard/dashboardNav.ts:111
+#: components/dashboard/dashboardNav.ts:90
 #: components/researchers/CallsSection.tsx:100
 #: components/saas/PlanOffer.tsx:37
 msgid "Calls for proposals"
@@ -2349,7 +2349,6 @@ msgstr "{valid, plural, one {Importer # appel} other {Importer # appels}}"
 
 #: components/admin/ManualCallsAdmin.tsx:548
 #: components/dashboard/MediaMentionsPanel.tsx:555
-#: components/researchers/MergeResearchersModal.tsx:193
 msgid "validated"
 msgstr "validée"
 
@@ -2877,8 +2876,8 @@ msgstr "Types de publication par axe stratégique"
 #: components/dashboard/StaffSection.tsx:372
 #: components/dashboard/charts/WorldChoroplethChart.tsx:58
 #: components/dashboard/charts/YearlyEvolutionChart.tsx:41
-#: components/dashboard/dashboardNav.ts:65
-#: components/dashboard/kpiItems.ts:37
+#: components/dashboard/dashboardNav.ts:44
+#: components/dashboard/kpiItems.ts:25
 #: components/dashboard/report/composeReportPdf.ts:70
 #: components/dashboard/report/pdfDoc.ts:128
 #: components/reports/HistoryDialog.tsx:103
@@ -3905,7 +3904,7 @@ msgid "No researcher of this structure was retained for this call."
 msgstr "Aucun chercheur de cette structure n'a été retenu pour cet appel."
 
 #: components/dashboard/CallsTab.tsx:86
-#: components/dashboard/dashboardNav.ts:98
+#: components/dashboard/dashboardNav.ts:77
 #: components/dashboard/report/reportCatalog.ts:110
 msgid "Researchers"
 msgstr "Chercheurs"
@@ -4251,7 +4250,7 @@ msgstr "Conformité par équipe indisponible : aucune équipe avec au moins 3 pu
 #: components/dashboard/CollaborationsTab.tsx:59
 #: components/dashboard/CollaborationsTab.tsx:348
 #: components/dashboard/charts/IntlVsNationalChart.tsx:35
-#: components/dashboard/kpiItems.ts:40
+#: components/dashboard/kpiItems.ts:28
 msgctxt "feminine plural"
 msgid "International"
 msgstr "Internationales"
@@ -4559,7 +4558,7 @@ msgid "Themes"
 msgstr "Thématiques"
 
 #: components/dashboard/CountrySection.tsx:202
-#: components/dashboard/dashboardNav.ts:76
+#: components/dashboard/dashboardNav.ts:55
 #: components/dashboard/report/templates.ts:206
 msgid "Impact"
 msgstr "Impact"
@@ -4569,7 +4568,7 @@ msgid "Publications with more than {LARGE_COLLAB_AUTHORS} authors are left out. 
 msgstr "Les publications de plus de {LARGE_COLLAB_AUTHORS} auteurs sont écartées. La référence est l'ensemble des autres co-publications internationales de la structure dans les mêmes sous-disciplines, pondérées comme les co-publications avec {country}."
 
 #: components/dashboard/CountrySection.tsx:216
-#: components/dashboard/dashboardNav.ts:110
+#: components/dashboard/dashboardNav.ts:89
 #: components/dashboard/report/reportCatalog.ts:77
 #: components/dashboard/report/templates.ts:208
 msgid "Funding"
@@ -4714,7 +4713,7 @@ msgstr "filtres :"
 msgid "Source: Druid / druid-biblio (CRISalid, OpenAlex, HAL, BSO)"
 msgstr "Source : Druid (CRISalid, OpenAlex, HAL, BSO)"
 
-#: components/dashboard/ExploreGrid.tsx:23
+#: components/dashboard/ExploreGrid.tsx:24
 msgid "Explore the analyses"
 msgstr "Explorer les analyses"
 
@@ -4928,8 +4927,8 @@ msgid "No geolocated foreign partner organisation over the period."
 msgstr "Aucun organisme partenaire étranger géolocalisé sur la période."
 
 #: components/dashboard/InternationalTab.tsx:129
-#: components/dashboard/dashboardNav.ts:57
-#: components/dashboard/dashboardNav.ts:60
+#: components/dashboard/dashboardNav.ts:36
+#: components/dashboard/dashboardNav.ts:39
 #: components/dashboard/report/reportCatalog.ts:25
 #: components/dashboard/report/templates.ts:141
 #: components/dashboard/report/templates.ts:272
@@ -6668,7 +6667,7 @@ msgstr "Publications par doctorant"
 
 #: components/dashboard/PublicationsListModal.tsx:38
 #: components/dashboard/PublicationsListTab.tsx:204
-#: components/dashboard/dashboardNav.ts:70
+#: components/dashboard/dashboardNav.ts:49
 #: components/reports/ReportEditor.tsx:446
 msgid "Publication list"
 msgstr "Liste des publications"
@@ -6962,7 +6961,7 @@ msgstr "Objectif"
 #: components/dashboard/SdgTab.tsx:279
 #: components/dashboard/charts/ImpactGroupCharts.tsx:37
 #: components/dashboard/charts/ImpactGroupCharts.tsx:62
-#: components/dashboard/kpiItems.ts:112
+#: components/dashboard/kpiItems.ts:100
 msgid "Mean FWCI"
 msgstr "FWCI moyen"
 
@@ -7060,7 +7059,7 @@ msgstr "Vues par le harvester CRISalid"
 #. placeholder {0}: agg.inCrisalidPct
 #. placeholder {0}: kpis.pctFwci
 #: components/dashboard/SourcesTab.tsx:49
-#: components/dashboard/kpiItems.ts:96
+#: components/dashboard/kpiItems.ts:84
 msgid "{0}% of the corpus"
 msgstr "{0} % du corpus"
 
@@ -7146,7 +7145,7 @@ msgid "Visiting"
 msgstr "Invité"
 
 #: components/dashboard/StaffSection.tsx:40
-#: components/dashboard/dashboardNav.ts:100
+#: components/dashboard/dashboardNav.ts:79
 #: components/dashboard/report/reportCatalog.ts:105
 #: components/reports/ReportEditor.tsx:793
 #: components/researchers/AlignLaunchModal.tsx:100
@@ -8230,193 +8229,193 @@ msgstr "Grandes collaborations"
 msgid "{0} publications with more than {LARGE_COLLAB_AUTHORS} authors"
 msgstr "{0} publications de plus de {LARGE_COLLAB_AUTHORS} auteurs"
 
-#: components/dashboard/dashboardNav.ts:58
+#: components/dashboard/dashboardNav.ts:37
 msgid "Key figures, yearly evolution, publication types, open access and keywords."
 msgstr "Chiffres clés, évolution annuelle, types de publication, accès ouvert et mots-clés."
 
-#: components/dashboard/dashboardNav.ts:60
+#: components/dashboard/dashboardNav.ts:39
 msgid "Key figures and the main breakdowns of the corpus."
 msgstr "Chiffres clés et principales répartitions du corpus."
 
-#: components/dashboard/dashboardNav.ts:66
+#: components/dashboard/dashboardNav.ts:45
 msgid "What is published and where: books, journals, the full list and where the records come from."
 msgstr "Ce qui est publié et où : ouvrages, revues, liste complète et provenance des notices."
 
-#: components/dashboard/dashboardNav.ts:68
+#: components/dashboard/dashboardNav.ts:47
 #: components/dashboard/report/reportCatalog.ts:60
 msgid "Books"
 msgstr "Ouvrages"
 
-#: components/dashboard/dashboardNav.ts:68
+#: components/dashboard/dashboardNav.ts:47
 msgid "Monographs, chapters and edited books by year and type."
 msgstr "Monographies, chapitres et directions d'ouvrage par année et par type."
 
-#: components/dashboard/dashboardNav.ts:69
+#: components/dashboard/dashboardNav.ts:48
 #: components/dashboard/report/reportCatalog.ts:65
 #: components/dashboard/report/templates.ts:361
 msgid "Journals"
 msgstr "Revues"
 
-#: components/dashboard/dashboardNav.ts:69
+#: components/dashboard/dashboardNav.ts:48
 msgid "Publication journals, Scimago quartiles and access at the institution."
 msgstr "Revues de publication, quartiles Scimago et accès dans l'établissement."
 
-#: components/dashboard/dashboardNav.ts:70
+#: components/dashboard/dashboardNav.ts:49
 msgid "Every publication, filterable and exportable as CSV."
 msgstr "Toutes les publications, filtrables et exportables en CSV."
 
-#: components/dashboard/dashboardNav.ts:71
+#: components/dashboard/dashboardNav.ts:50
 #: components/dashboard/report/reportCatalog.ts:121
 #: components/researchers/IdentifierSourcesPanel.tsx:63
 msgid "Sources"
 msgstr "Sources"
 
-#: components/dashboard/dashboardNav.ts:71
+#: components/dashboard/dashboardNav.ts:50
 msgid "Where the publications come from (CRISalid, BSO, OpenAlex, HAL)."
 msgstr "Provenance des publications (CRISalid, BSO, OpenAlex, HAL)."
 
-#: components/dashboard/dashboardNav.ts:77
+#: components/dashboard/dashboardNav.ts:56
 msgid "Citations, field-normalised impact (FWCI) and comparison with other universities."
 msgstr "Citations, impact normalisé par discipline (FWCI) et comparaison avec d'autres universités."
 
-#: components/dashboard/dashboardNav.ts:79
+#: components/dashboard/dashboardNav.ts:58
 #: components/dashboard/report/reportCatalog.ts:50
 msgid "Impact and citations"
 msgstr "Impact et citations"
 
-#: components/dashboard/dashboardNav.ts:79
+#: components/dashboard/dashboardNav.ts:58
 msgid "FWCI, top 1 % / 10 %, most cited publications, by team and researcher."
 msgstr "FWCI, top 1 % / 10 %, publications les plus citées, par équipe et par chercheur."
 
-#: components/dashboard/dashboardNav.ts:80
+#: components/dashboard/dashboardNav.ts:59
 #: components/saas/PlanOffer.tsx:29
 msgid "Benchmark"
 msgstr "Benchmark"
 
-#: components/dashboard/dashboardNav.ts:80
+#: components/dashboard/dashboardNav.ts:59
 msgid "Position among comparable universities (Leiden ranking, OpenAlex)."
 msgstr "Position parmi les universités comparables (classement de Leiden, OpenAlex)."
 
-#: components/dashboard/dashboardNav.ts:85
+#: components/dashboard/dashboardNav.ts:64
 #: components/dashboard/report/reportCatalog.ts:33
 msgid "Collaborations"
 msgstr "Collaborations"
 
-#: components/dashboard/dashboardNav.ts:86
+#: components/dashboard/dashboardNav.ts:65
 msgid "Who the structure publishes with: countries, partner institutions, other labs."
 msgstr "Avec qui la structure publie : pays, établissements partenaires, autres labos."
 
-#: components/dashboard/dashboardNav.ts:88
+#: components/dashboard/dashboardNav.ts:67
 msgid "Partnerships"
 msgstr "Partenariats"
 
-#: components/dashboard/dashboardNav.ts:88
+#: components/dashboard/dashboardNav.ts:67
 msgid "National and international co-publications, partner countries and institutions."
 msgstr "Copublications nationales et internationales, pays et établissements partenaires."
 
-#: components/dashboard/dashboardNav.ts:89
+#: components/dashboard/dashboardNav.ts:68
 #: components/dashboard/report/reportCatalog.ts:115
 msgid "Network"
 msgstr "Réseau"
 
-#: components/dashboard/dashboardNav.ts:89
+#: components/dashboard/dashboardNav.ts:68
 msgid "Co-signature network between researchers and labs."
 msgstr "Réseau de cosignatures entre chercheurs et labos."
 
-#: components/dashboard/dashboardNav.ts:94
+#: components/dashboard/dashboardNav.ts:73
 msgctxt "dashboard family"
 msgid "People"
 msgstr "Effectifs"
 
-#: components/dashboard/dashboardNav.ts:95
+#: components/dashboard/dashboardNav.ts:74
 msgid "Who makes up the structure and who publishes: headcount, researchers, teams, PhD students."
 msgstr "Qui compose la structure et qui publie : effectifs, chercheurs, équipes, doctorant·es."
 
-#: components/dashboard/dashboardNav.ts:97
+#: components/dashboard/dashboardNav.ts:76
 msgid "Today's directory: presence, employers, grades, gender balance, identifier coverage."
 msgstr "L'annuaire du jour : présence, employeurs, grades, parité, couverture des identifiants."
 
-#: components/dashboard/dashboardNav.ts:98
+#: components/dashboard/dashboardNav.ts:77
 msgid "Publication rate per research FTE, age pyramid and most prolific authors."
 msgstr "Taux de publication par ETP recherche, pyramide des âges et auteurs les plus prolifiques."
 
-#: components/dashboard/dashboardNav.ts:99
+#: components/dashboard/dashboardNav.ts:78
 #: components/dashboard/report/reportCatalog.ts:97
 #: components/dashboard/report/reportTables.ts:60
 msgid "Teams"
 msgstr "Équipes"
 
-#: components/dashboard/dashboardNav.ts:99
+#: components/dashboard/dashboardNav.ts:78
 msgid "Production by team, members, disciplinary profile."
 msgstr "Production par équipe, membres, profil disciplinaire."
 
-#: components/dashboard/dashboardNav.ts:100
+#: components/dashboard/dashboardNav.ts:79
 msgid "Publications involving PhD students, by team and by year."
 msgstr "Publications impliquant des doctorant·es, par équipe et par année."
 
-#: components/dashboard/dashboardNav.ts:105
+#: components/dashboard/dashboardNav.ts:84
 msgid "Steering"
 msgstr "Pilotage"
 
-#: components/dashboard/dashboardNav.ts:106
+#: components/dashboard/dashboardNav.ts:85
 msgid "Strategy and compliance: strategic axes, funding, publication charges, signature charter."
 msgstr "Stratégie et conformité : axes stratégiques, financements, frais de publication, charte de signature."
 
-#: components/dashboard/dashboardNav.ts:108
+#: components/dashboard/dashboardNav.ts:87
 #: components/dashboard/report/reportCatalog.ts:82
 msgid "Strategic axes"
 msgstr "Axes stratégiques"
 
-#: components/dashboard/dashboardNav.ts:108
+#: components/dashboard/dashboardNav.ts:87
 msgid "Publications matched to the strategic axes of the structure."
 msgstr "Publications rapprochées des axes stratégiques de la structure."
 
-#: components/dashboard/dashboardNav.ts:109
+#: components/dashboard/dashboardNav.ts:88
 #: components/dashboard/report/reportCatalog.ts:87
 msgid "Sustainable Development Goals"
 msgstr "Objectifs de développement durable"
 
-#: components/dashboard/dashboardNav.ts:109
+#: components/dashboard/dashboardNav.ts:88
 msgid "Publications linked to the 17 UN goals, as tagged by OpenAlex."
 msgstr "Publications reliées aux 17 ODD de l'ONU, d'après l'étiquetage OpenAlex."
 
-#: components/dashboard/dashboardNav.ts:110
+#: components/dashboard/dashboardNav.ts:89
 msgid "Funders and projects cited in the publications."
 msgstr "Financeurs et projets cités dans les publications."
 
-#: components/dashboard/dashboardNav.ts:111
+#: components/dashboard/dashboardNav.ts:90
 msgid "Calls of the funding programmes (Horizon Europe, ANR…) and the researchers whose publications relate to them."
 msgstr "Appels des programmes de financement (Horizon Europe, ANR…) et chercheurs dont les publications s'y rapportent."
 
-#: components/dashboard/dashboardNav.ts:112
+#: components/dashboard/dashboardNav.ts:91
 #: components/dashboard/report/reportCatalog.ts:70
 msgid "APC monitoring"
 msgstr "Suivi des APC"
 
-#: components/dashboard/dashboardNav.ts:112
+#: components/dashboard/dashboardNav.ts:91
 msgid "Article processing charges paid and publisher agreements."
 msgstr "Frais de publication payés et accords avec les éditeurs."
 
-#: components/dashboard/dashboardNav.ts:113
+#: components/dashboard/dashboardNav.ts:92
 #: components/dashboard/report/reportCatalog.ts:92
 #: components/dashboard/report/templates.ts:367
 msgid "Signature charter"
 msgstr "Charte de signature"
 
-#: components/dashboard/dashboardNav.ts:113
+#: components/dashboard/dashboardNav.ts:92
 msgid "Compliance of the affiliations with the signature charter."
 msgstr "Conformité des affiliations à la charte de signature."
 
-#: components/dashboard/dashboardNav.ts:118
-#: components/dashboard/dashboardNav.ts:121
+#: components/dashboard/dashboardNav.ts:97
+#: components/dashboard/dashboardNav.ts:100
 msgid "Watch"
 msgstr "Veille"
 
-#: components/dashboard/dashboardNav.ts:119
+#: components/dashboard/dashboardNav.ts:98
 msgid "Live monitoring: new publications, media mentions, newsletter."
 msgstr "Veille en direct : nouvelles publications, mentions dans les médias, newsletter."
 
-#: components/dashboard/dashboardNav.ts:121
+#: components/dashboard/dashboardNav.ts:100
 msgid "New publications of the last weeks, media mentions and newsletter."
 msgstr "Nouvelles publications des dernières semaines, mentions dans les médias et newsletter."
 
@@ -8643,94 +8642,94 @@ msgid "Private / foundations"
 msgstr "Privé / fondations"
 
 #. placeholder {0}: kpis.intlPct
-#: components/dashboard/kpiItems.ts:34
+#: components/dashboard/kpiItems.ts:22
 msgid "{0}% (excluding undetermined)"
 msgstr "{0} % (hors indéterminées)"
 
-#: components/dashboard/kpiItems.ts:47
+#: components/dashboard/kpiItems.ts:35
 msgid "In a foreign language"
 msgstr "En langue étrangère"
 
-#: components/dashboard/kpiItems.ts:53
+#: components/dashboard/kpiItems.ts:41
 #: components/dashboard/themeKpis.ts:103
 msgid "Publications with APC"
 msgstr "Publications avec APC"
 
-#: components/dashboard/kpiItems.ts:60
+#: components/dashboard/kpiItems.ts:48
 msgid "In French"
 msgstr "En français"
 
-#: components/dashboard/kpiItems.ts:67
+#: components/dashboard/kpiItems.ts:55
 msgid "Total citations"
 msgstr "Citations totales"
 
 #. placeholder {0}: kpis.citationsPerPub.toLocaleString(numberLocale())
-#: components/dashboard/kpiItems.ts:70
+#: components/dashboard/kpiItems.ts:58
 msgid "{0} / publication"
 msgstr "{0} / publication"
 
-#: components/dashboard/kpiItems.ts:75
+#: components/dashboard/kpiItems.ts:63
 msgid "Conference papers"
 msgstr "Communications de conférence"
 
-#: components/dashboard/kpiItems.ts:82
+#: components/dashboard/kpiItems.ts:70
 msgid "Involving PhD students"
 msgstr "Impliquant des doctorants"
 
-#: components/dashboard/kpiItems.ts:84
+#: components/dashboard/kpiItems.ts:72
 msgid "staff not matched"
 msgstr "effectifs non appariés"
 
-#: components/dashboard/kpiItems.ts:94
+#: components/dashboard/kpiItems.ts:82
 #: components/dashboard/partnerKpis.ts:220
 msgid "Known FWCI"
 msgstr "FWCI connu"
 
-#: components/dashboard/kpiItems.ts:100
+#: components/dashboard/kpiItems.ts:88
 msgid "Top 10% most cited"
 msgstr "Top 10 % les plus citées"
 
-#: components/dashboard/kpiItems.ts:106
+#: components/dashboard/kpiItems.ts:94
 msgid "Top 1% most cited"
 msgstr "Top 1 % les plus citées"
 
-#: components/dashboard/kpiItems.ts:114
+#: components/dashboard/kpiItems.ts:102
 msgid "World reference = 1.00"
 msgstr "Référence mondiale = 1,00"
 
-#: components/dashboard/kpiItems.ts:139
+#: components/dashboard/kpiItems.ts:127
 msgid "Key figures — overview"
 msgstr "Chiffres clés — vue d’ensemble"
 
-#: components/dashboard/kpiItems.ts:143
+#: components/dashboard/kpiItems.ts:131
 msgid "Key figures — impact"
 msgstr "Chiffres clés — impact"
 
-#: components/dashboard/kpiItems.ts:147
+#: components/dashboard/kpiItems.ts:135
 msgid "Key figures — collaboration"
 msgstr "Chiffres clés — collaboration"
 
-#: components/dashboard/kpiItems.ts:151
+#: components/dashboard/kpiItems.ts:139
 msgid "Key figures — impact of the collaboration"
 msgstr "Chiffres clés — impact de la collaboration"
 
-#: components/dashboard/kpiItems.ts:155
+#: components/dashboard/kpiItems.ts:143
 msgid "Key figures — funding"
 msgstr "Chiffres clés — financements"
 
-#: components/dashboard/kpiItems.ts:159
+#: components/dashboard/kpiItems.ts:147
 msgid "Key figures — journals"
 msgstr "Chiffres clés — revues"
 
-#: components/dashboard/kpiItems.ts:164
+#: components/dashboard/kpiItems.ts:152
 msgid "Key figures — collaboration with a country"
 msgstr "Chiffres clés — collaboration avec un pays"
 
-#: components/dashboard/kpiItems.ts:168
+#: components/dashboard/kpiItems.ts:156
 msgid "Key figures — impact of the collaboration with a country"
 msgstr "Chiffres clés — impact de la collaboration avec un pays"
 
-#: components/dashboard/kpiItems.ts:173
+#: components/dashboard/kpiItems.ts:161
 msgid "Key figures — researcher pairs"
 msgstr "Chiffres clés — binômes de chercheurs"
 
@@ -10017,76 +10016,76 @@ msgstr "Page {0} / {1}"
 
 #. placeholder {0}: fmtNumber(members.length)
 #. placeholder {1}: Math.round((members.length / Math.max(1, total)) * 100)
-#: components/dashboard/report/reportAi.ts:80
+#: components/dashboard/report/reportAi.ts:81
 msgid "{0} publications ({1}% of the corpus)"
 msgstr "{0} publications ({1} % du corpus)"
 
 #. placeholder {0}: trend.change > 0 ? '+' : ''
 #. placeholder {1}: trend.change
-#: components/dashboard/report/reportAi.ts:84
+#: components/dashboard/report/reportAi.ts:85
 msgid "trend {0}{1}%"
 msgstr "évolution {0}{1} %"
 
 #. placeholder {0}: top.join(', ')
-#: components/dashboard/report/reportAi.ts:90
+#: components/dashboard/report/reportAi.ts:91
 msgid "labs: {0}"
 msgstr "labos : {0}"
 
 #. placeholder {0}: top.join(', ')
-#: components/dashboard/report/reportAi.ts:90
+#: components/dashboard/report/reportAi.ts:91
 msgid "teams: {0}"
 msgstr "équipes : {0}"
 
 #. placeholder {0}: fmtNumber(researchers)
-#: components/dashboard/report/reportAi.ts:93
+#: components/dashboard/report/reportAi.ts:94
 msgid "{0} researchers involved"
 msgstr "{0} chercheurs impliqués"
 
 #. placeholder {0}: fwci.toLocaleString(numberLocale(), { maximumFractionDigits: 2 })
-#: components/dashboard/report/reportAi.ts:96
+#: components/dashboard/report/reportAi.ts:97
 msgid "median FWCI {0}"
 msgstr "FWCI médian {0}"
 
 #. placeholder {0}: fmtNumber(unthemed)
-#: components/dashboard/report/reportAi.ts:162
+#: components/dashboard/report/reportAi.ts:163
 msgid "*{0} publications do not fall into any of these themes.*"
 msgstr "*{0} publications ne relèvent d'aucun de ces thèmes.*"
 
-#: components/dashboard/report/reportAi.ts:198
+#: components/dashboard/report/reportAi.ts:199
 msgid "Impact indicators"
 msgstr "Indicateurs d'impact"
 
-#: components/dashboard/report/reportAi.ts:199
+#: components/dashboard/report/reportAi.ts:200
 msgid "without the publications of more than {maxAuthors} authors"
 msgstr "hors publications de plus de {maxAuthors} auteurs"
 
-#: components/dashboard/report/reportAi.ts:227
+#: components/dashboard/report/reportAi.ts:228
 msgid "Cooperation leads"
 msgstr "Pistes de coopération"
 
-#: components/dashboard/report/reportAi.ts:227
+#: components/dashboard/report/reportAi.ts:228
 msgid "Leads for action"
 msgstr "Pistes d'action"
 
-#: components/dashboard/report/reportAi.ts:230
+#: components/dashboard/report/reportAi.ts:231
 msgid "Key points"
 msgstr "Points clés"
 
 #. placeholder {0}: b.reviewedBy
 #. placeholder {1}: b.reviewedAt ?? ''
-#: components/dashboard/report/reportAi.ts:251
+#: components/dashboard/report/reportAi.ts:252
 msgid "Text generated by AI ({who}) — reviewed by {0} on {1}"
 msgstr "Texte généré par IA ({who}) — relu par {0} le {1}"
 
-#: components/dashboard/report/reportAi.ts:252
+#: components/dashboard/report/reportAi.ts:253
 msgid "Text generated by AI ({who}) — not reviewed yet"
 msgstr "Texte généré par IA ({who}) — pas encore relu"
 
-#: components/dashboard/report/reportAi.ts:256
+#: components/dashboard/report/reportAi.ts:257
 msgid "AI summary"
 msgstr "Synthèse (IA)"
 
-#: components/dashboard/report/reportAi.ts:257
+#: components/dashboard/report/reportAi.ts:258
 msgid "AI analysis by major theme"
 msgstr "Analyse par grand thème (IA)"
 
@@ -11999,7 +11998,7 @@ msgstr "Toutes les fiches du périmètre (relance complète)"
 
 #: components/researchers/AlignLaunchModal.tsx:128
 #: components/researchers/ListHeader.tsx:143
-#: components/researchers/TodoPage.tsx:71
+#: components/researchers/TodoPage.tsx:69
 msgid "To process"
 msgstr "À traiter"
 
@@ -13096,7 +13095,7 @@ msgid "Take {source} for this record"
 msgstr "Tout prendre de {source} pour cette fiche"
 
 #: components/researchers/ImportConflictsPage.tsx:190
-#: components/researchers/MergeResearchersModal.tsx:225
+#: components/researchers/MergeResearchersModal.tsx:223
 msgid "Field"
 msgstr "Champ"
 
@@ -13339,7 +13338,7 @@ msgid "duplicate of {0}"
 msgstr "doublon de {0}"
 
 #: components/researchers/LdapCandidatesPage.tsx:228
-#: components/researchers/MergeResearchersModal.tsx:311
+#: components/researchers/MergeResearchersModal.tsx:305
 msgid "Merge"
 msgstr "Fusionner"
 
@@ -13732,141 +13731,127 @@ msgid "One of the two records cannot be found in the directory (already merged o
 msgstr "Une des deux fiches est introuvable dans l'Annuaire (déjà fusionnée ou supprimée ?)"
 
 #: components/researchers/MergeResearchersModal.tsx:95
-msgid "the manually validated row wins"
-msgstr "la ligne validée manuellement gagne"
-
-#: components/researchers/MergeResearchersModal.tsx:96
 msgid "active LDAP account (the other one is closing)"
 msgstr "compte LDAP actif (l’autre est en cours de fermeture)"
 
-#: components/researchers/MergeResearchersModal.tsx:97
+#: components/researchers/MergeResearchersModal.tsx:96
 msgid "the confirmed membership wins"
 msgstr "l’appartenance confirmée l’emporte"
 
-#: components/researchers/MergeResearchersModal.tsx:98
+#: components/researchers/MergeResearchersModal.tsx:97
 msgid "most recent confirmation"
 msgstr "confirmation la plus récente"
 
-#: components/researchers/MergeResearchersModal.tsx:99
+#: components/researchers/MergeResearchersModal.tsx:98
 msgid "most recent LDAP update"
 msgstr "mise à jour LDAP la plus récente"
 
-#: components/researchers/MergeResearchersModal.tsx:100
+#: components/researchers/MergeResearchersModal.tsx:99
 msgid "civil-status spelling (LDAP row)"
 msgstr "graphie de l'état civil (ligne LDAP)"
 
-#: components/researchers/MergeResearchersModal.tsx:101
+#: components/researchers/MergeResearchersModal.tsx:100
 msgid "fills an empty field"
 msgstr "complète un champ vide"
 
-#: components/researchers/MergeResearchersModal.tsx:102
+#: components/researchers/MergeResearchersModal.tsx:101
 msgid "most recent date"
 msgstr "date la plus récente"
 
-#: components/researchers/MergeResearchersModal.tsx:103
+#: components/researchers/MergeResearchersModal.tsx:102
 msgid "union of both values"
 msgstr "union des deux valeurs"
 
-#: components/researchers/MergeResearchersModal.tsx:104
+#: components/researchers/MergeResearchersModal.tsx:103
 msgid "default: kept row"
 msgstr "par défaut : ligne conservée"
 
-#: components/researchers/MergeResearchersModal.tsx:150
+#: components/researchers/MergeResearchersModal.tsx:149
 msgid "Merge two records"
 msgstr "Fusionner deux fiches"
 
 #. placeholder {0}: series.position
 #. placeholder {1}: series.total
-#: components/researchers/MergeResearchersModal.tsx:151
+#: components/researchers/MergeResearchersModal.tsx:150
 msgid "pair {0} of {1}"
 msgstr "paire {0} sur {1}"
 
-#: components/researchers/MergeResearchersModal.tsx:153
+#: components/researchers/MergeResearchersModal.tsx:152
 msgid "The kept row is completed, then the other one is deleted. The operation is logged in the merge log and can be restored."
 msgstr "La ligne conservée est complétée puis l'autre est supprimée. L'opération est consignée dans le journal des fusions et restaurable."
 
-#: components/researchers/MergeResearchersModal.tsx:165
+#: components/researchers/MergeResearchersModal.tsx:164
 msgid "Loading both rows…"
 msgstr "Chargement des deux lignes…"
 
-#: components/researchers/MergeResearchersModal.tsx:186
-#: components/researchers/MergeResearchersModal.tsx:226
+#: components/researchers/MergeResearchersModal.tsx:185
+#: components/researchers/MergeResearchersModal.tsx:224
 msgid "Kept"
 msgstr "Conservée"
 
-#: components/researchers/MergeResearchersModal.tsx:186
-#: components/researchers/MergeResearchersModal.tsx:227
+#: components/researchers/MergeResearchersModal.tsx:185
+#: components/researchers/MergeResearchersModal.tsx:225
 msgid "Absorbed"
 msgstr "Absorbée"
 
-#: components/researchers/MergeResearchersModal.tsx:202
+#: components/researchers/MergeResearchersModal.tsx:200
 msgid "Click a record to make it the kept row (suggested: outside the holding area, then validated, then the most complete)."
 msgstr "Cliquez sur une fiche pour en faire la ligne conservée (proposée : hors parking, puis validée, puis la plus renseignée)."
 
-#: components/researchers/MergeResearchersModal.tsx:208
+#: components/researchers/MergeResearchersModal.tsx:206
 msgid "The two rows do not share the same uid_dyna. I confirm they are the same person."
 msgstr "Les deux lignes n'ont pas le même uid_dyna. Je confirme qu'il s'agit bien de la même personne."
 
 #. placeholder {0}: decisions.length
-#: components/researchers/MergeResearchersModal.tsx:215
+#: components/researchers/MergeResearchersModal.tsx:213
 msgid "Fields to decide ({0})"
 msgstr "Champs à arbitrer ({0})"
 
-#: components/researchers/MergeResearchersModal.tsx:216
+#: components/researchers/MergeResearchersModal.tsx:214
 msgid "Suggested value pre-selected — change it if needed."
 msgstr "Valeur proposée pré-cochée — modifiez au besoin."
 
-#: components/researchers/MergeResearchersModal.tsx:219
+#: components/researchers/MergeResearchersModal.tsx:217
 msgid "No difference: the absorbed row adds nothing and will simply be deleted."
 msgstr "Aucune divergence : la ligne absorbée n'apporte rien, elle sera simplement supprimée."
 
-#. placeholder {0}: fmt('validation_source', (side === 'keep' ? effective.keep : effective.drop).fields['validation_source']) || '—'
-#. placeholder {1}: fmt('validation_date', (side === 'keep' ? effective.keep : effective.drop).fields['validation_date']) || '—'
-#: components/researchers/MergeResearchersModal.tsx:237
-msgid "validated ({0}, {1})"
-msgstr "validée ({0}, {1})"
-
-#: components/researchers/MergeResearchersModal.tsx:238
-msgid "not validated"
-msgstr "non validée"
-
-#: components/researchers/MergeResearchersModal.tsx:246
+#: components/researchers/MergeResearchersModal.tsx:240
 msgid "empty"
 msgstr "vide"
 
-#: components/researchers/MergeResearchersModal.tsx:256
+#: components/researchers/MergeResearchersModal.tsx:250
 msgid "fill-in"
 msgstr "complément"
 
-#: components/researchers/MergeResearchersModal.tsx:257
+#: components/researchers/MergeResearchersModal.tsx:251
 msgid "union"
 msgstr "union"
 
-#: components/researchers/MergeResearchersModal.tsx:258
+#: components/researchers/MergeResearchersModal.tsx:252
 #: components/structures/StructureAlignPanel.tsx:108
 msgid "conflict"
 msgstr "conflit"
 
 #. placeholder {0}: sameFields.length
-#: components/researchers/MergeResearchersModal.tsx:276
+#: components/researchers/MergeResearchersModal.tsx:270
 msgid "Fields without decision ({0}) — identical, or filled only on the kept row"
 msgstr "Champs sans décision ({0}) — identiques, ou renseignés seulement sur la ligne conservée"
 
 #. placeholder {0}: effective.drop.rowId
 #. placeholder {1}: effective.keep.rowId
-#: components/researchers/MergeResearchersModal.tsx:294
+#: components/researchers/MergeResearchersModal.tsx:288
 msgid "Will be deleted: G-{0}. A trace is added to Data_source and Commentaires of G-{1}."
 msgstr "Sera supprimée : G-{0}. Trace ajoutée dans Data_source et Commentaires de G-{1}."
 
-#: components/researchers/MergeResearchersModal.tsx:298
+#: components/researchers/MergeResearchersModal.tsx:292
 msgid "Leaves this pair as it is and opens the next one"
 msgstr "Laisse cette paire en l’état et ouvre la suivante"
 
-#: components/researchers/MergeResearchersModal.tsx:299
+#: components/researchers/MergeResearchersModal.tsx:293
 msgid "Skip"
 msgstr "Passer"
 
-#: components/researchers/MergeResearchersModal.tsx:311
+#: components/researchers/MergeResearchersModal.tsx:305
 msgid "Merging…"
 msgstr "Fusion…"
 
@@ -15176,67 +15161,67 @@ msgstr "theses.fr n’a pas pu être lu lors de la dernière vérification."
 msgid "No thesis found on theses.fr for the IdRef of the record."
 msgstr "Aucune thèse trouvée sur theses.fr pour l’IdRef de la fiche."
 
-#: components/researchers/TodoPage.tsx:74
+#: components/researchers/TodoPage.tsx:72
 msgid "Merges and deletions of records carried out in Druid — each one can be restored"
 msgstr "Fusions et suppressions de fiches faites dans Druid — chacune peut être restaurée"
 
-#: components/researchers/TodoPage.tsx:76
+#: components/researchers/TodoPage.tsx:74
 msgid "Corrections to carry out outside Druid (IdRef, ORCID, HAL, OpenAlex, Scopus, HR) — who does what, and where it stands"
 msgstr "Corrections à réaliser hors Druid (IdRef, ORCID, HAL, OpenAlex, Scopus, RH) — qui fait quoi, et où ça en est"
 
-#: components/researchers/TodoPage.tsx:78
+#: components/researchers/TodoPage.tsx:76
 msgid "Manual corrections that a source contradicts since they were made — keep them or go back to the sources"
 msgstr "Corrections manuelles qu’une source contredit depuis leur saisie — les garder ou revenir aux sources"
 
-#: components/researchers/TodoPage.tsx:80
+#: components/researchers/TodoPage.tsx:78
 msgid "Grades outside the typology and team labels naming no declared team — they are shown in italics in the filters"
 msgstr "Grades hors typologie et libellés d'équipe qui ne nomment aucune équipe déclarée — en italique dans les filtres"
 
-#: components/researchers/TodoPage.tsx:81
+#: components/researchers/TodoPage.tsx:79
 msgid "Values of an imported directory that differ from Druid — choose which one to keep"
 msgstr "Valeurs d'un annuaire importé qui diffèrent de Druid — choisissez celle à garder"
 
-#: components/researchers/TodoPage.tsx:90
+#: components/researchers/TodoPage.tsx:88
 msgid "Tasks to carry out outside Druid"
 msgstr "Tâches à réaliser hors Druid"
 
-#: components/researchers/TodoPage.tsx:91
+#: components/researchers/TodoPage.tsx:89
 msgid "Tasks"
 msgstr "Tâches"
 
-#: components/researchers/TodoPage.tsx:94
+#: components/researchers/TodoPage.tsx:92
 msgid "Conflicts left by a directory import"
 msgstr "Conflits laissés par l'import d'un annuaire"
 
-#: components/researchers/TodoPage.tsx:95
+#: components/researchers/TodoPage.tsx:93
 msgid "Directory conflicts {conflictSource}"
 msgstr "Conflits annuaire {conflictSource}"
 
-#: components/researchers/TodoPage.tsx:95
+#: components/researchers/TodoPage.tsx:93
 msgid "Directory conflicts"
 msgstr "Conflits annuaire"
 
-#: components/researchers/TodoPage.tsx:99
+#: components/researchers/TodoPage.tsx:97
 msgid "Manual corrections contradicted by a source since"
 msgstr "Corrections manuelles contredites depuis par une source"
 
-#: components/researchers/TodoPage.tsx:100
+#: components/researchers/TodoPage.tsx:98
 msgid "Source conflicts"
 msgstr "Conflits de sources"
 
-#: components/researchers/TodoPage.tsx:106
+#: components/researchers/TodoPage.tsx:104
 msgid "Records whose grade or team is outside the reference"
 msgstr "Fiches dont le grade ou l'équipe est hors référentiel"
 
-#: components/researchers/TodoPage.tsx:107
+#: components/researchers/TodoPage.tsx:105
 msgid "Off-reference values"
 msgstr "Valeurs hors référentiel"
 
-#: components/researchers/TodoPage.tsx:110
+#: components/researchers/TodoPage.tsx:108
 msgid "Merge log: merges carried out, to restore if needed"
 msgstr "Journal des fusions : fusions faites, à restaurer au besoin"
 
-#: components/researchers/TodoPage.tsx:111
+#: components/researchers/TodoPage.tsx:109
 msgid "Merges"
 msgstr "Fusions"
 
@@ -18025,303 +18010,303 @@ msgstr "Fiche fusionnée"
 msgid "Grist copy of {month}/{year}"
 msgstr "Copie Grist de {month}/{year}"
 
-#: lib/followUp.ts:41
+#: lib/followUp.ts:26
 msgid "{n, plural, one {arrival to add} other {arrivals to add}}"
 msgstr "{n, plural, one {arrivée à rattacher} other {arrivées à rattacher}}"
 
-#: lib/followUp.ts:42
+#: lib/followUp.ts:27
 msgid "University accounts created in your lab with no Druid record yet"
 msgstr "Comptes de l’université créés dans votre laboratoire, sans fiche Druid"
 
-#: lib/followUp.ts:46
+#: lib/followUp.ts:31
 msgid "{n, plural, one {departure to confirm} other {departures to confirm}}"
 msgstr "{n, plural, one {départ à confirmer} other {départs à confirmer}}"
 
-#: lib/followUp.ts:47
+#: lib/followUp.ts:32
 msgid "A source says the person left or is leaving: enter the date"
 msgstr "Une source indique un départ : saisir la date"
 
-#: lib/followUp.ts:51
+#: lib/followUp.ts:36
 msgid "{n, plural, one {departure without a date} other {departures without a date}}"
 msgstr "{n, plural, one {départ sans date} other {départs sans date}}"
 
-#: lib/followUp.ts:52
+#: lib/followUp.ts:37
 msgid "The person left, but the end of the membership is missing"
 msgstr "La personne est partie, mais la fin d’appartenance manque"
 
-#: lib/followUp.ts:56
+#: lib/followUp.ts:41
 msgid "{n, plural, one {person still in the lab?} other {people still in the lab?}}"
 msgstr "{n, plural, one {personne toujours dans le laboratoire ?} other {personnes toujours dans le laboratoire ?}}"
 
-#: lib/followUp.ts:57
+#: lib/followUp.ts:42
 msgid "Shown as gone, but recently publishing with the lab"
 msgstr "Indiquée partie, mais publie encore avec le laboratoire"
 
-#: lib/followUp.ts:61
+#: lib/followUp.ts:46
 msgid "{n, plural, one {PhD student now a doctor} other {PhD students now doctors}}"
 msgstr "{n, plural, one {doctorant devenu docteur} other {doctorants devenus docteurs}}"
 
-#: lib/followUp.ts:62
+#: lib/followUp.ts:47
 msgid "Thesis defended: did they leave or stay with a new status?"
 msgstr "Thèse soutenue : départ, ou nouveau statut ?"
 
-#: lib/followUp.ts:66
+#: lib/followUp.ts:51
 msgid "{n, plural, one {record to complete} other {records to complete}}"
 msgstr "{n, plural, one {fiche à compléter} other {fiches à compléter}}"
 
-#: lib/followUp.ts:67
+#: lib/followUp.ts:52
 msgid "Employer, main lab or end of employment to enter"
 msgstr "Employeur, laboratoire principal ou fin d’emploi à saisir"
 
-#: lib/followUp.ts:71
+#: lib/followUp.ts:56
 msgid "{n, plural, one {identifier proposed} other {identifiers proposed}}"
 msgstr "{n, plural, one {identifiant proposé} other {identifiants proposés}}"
 
-#: lib/followUp.ts:72
+#: lib/followUp.ts:57
 msgid "Reliable matches: one click each"
 msgstr "Propositions sûres : un clic chacune"
 
-#: lib/followUp.ts:76
+#: lib/followUp.ts:61
 msgid "{n, plural, one {case to review} other {cases to review}}"
 msgstr "{n, plural, one {cas à examiner} other {cas à examiner}}"
 
-#: lib/followUp.ts:77
+#: lib/followUp.ts:62
 msgid "Several candidates with a clue, diverging names or identifiers"
 msgstr "Plusieurs candidats avec un indice, noms ou identifiants divergents"
 
-#: lib/followUp.ts:81
+#: lib/followUp.ts:66
 msgid "{n, plural, one {researcher to contact} other {researchers to contact}}"
 msgstr "{n, plural, one {chercheur à contacter} other {chercheurs à contacter}}"
 
-#: lib/followUp.ts:82
+#: lib/followUp.ts:67
 msgid "Two ORCID, two IdHAL, a profile to fix: a ready-to-copy email"
 msgstr "Deux ORCID, deux IdHAL, un profil à corriger : un courriel prêt à copier"
 
-#: lib/followUp.ts:86
+#: lib/followUp.ts:71
 msgid "{n, plural, one {doubtful identifier} other {doubtful identifiers}}"
 msgstr "{n, plural, one {identifiant douteux} other {identifiants douteux}}"
 
-#: lib/followUp.ts:87
+#: lib/followUp.ts:72
 msgid "An identifier that may belong to a namesake"
 msgstr "Un identifiant qui appartient peut-être à un homonyme"
 
-#: lib/followUp.ts:94
+#: lib/followUp.ts:79
 msgid "Several sources (ORCID, publications, university account) show that this person left the lab."
 msgstr "Plusieurs sources (ORCID, publications, compte de l’université) montrent que cette personne a quitté le laboratoire."
 
-#: lib/followUp.ts:95
+#: lib/followUp.ts:80
 msgid "Confirm the departure with its date. The year or the month is enough."
 msgstr "Confirmer le départ avec sa date. L’année ou le mois suffisent."
 
-#: lib/followUp.ts:98
+#: lib/followUp.ts:83
 msgid "The person's ORCID profile shows a position elsewhere, or the end of the position here."
 msgstr "Le profil ORCID de la personne indique un poste ailleurs, ou la fin du poste ici."
 
-#: lib/followUp.ts:99
-#: lib/followUp.ts:103
-#: lib/followUp.ts:123
+#: lib/followUp.ts:84
+#: lib/followUp.ts:88
+#: lib/followUp.ts:108
 msgid "Confirm the departure with its date, or say the person is still in the lab."
 msgstr "Confirmer le départ avec sa date, ou indiquer que la personne est toujours dans le laboratoire."
 
-#: lib/followUp.ts:102
+#: lib/followUp.ts:87
 msgid "The recent publications of this person are signed with another institution."
 msgstr "Les publications récentes de cette personne sont signées avec un autre établissement."
 
-#: lib/followUp.ts:106
+#: lib/followUp.ts:91
 msgid "Human resources reported the departure of this person."
 msgstr "Les ressources humaines ont signalé le départ de cette personne."
 
-#: lib/followUp.ts:107
-#: lib/followUp.ts:115
+#: lib/followUp.ts:92
+#: lib/followUp.ts:100
 msgid "Confirm the departure with its date."
 msgstr "Confirmer le départ avec sa date."
 
-#: lib/followUp.ts:110
+#: lib/followUp.ts:95
 msgid "Human resources reported the retirement of this person."
 msgstr "Les ressources humaines ont signalé le départ à la retraite de cette personne."
 
-#: lib/followUp.ts:111
+#: lib/followUp.ts:96
 msgid "Confirm the departure with its date, unless the person stays as emeritus."
 msgstr "Confirmer le départ avec sa date, sauf si la personne reste comme émérite."
 
-#: lib/followUp.ts:114
+#: lib/followUp.ts:99
 msgid "Human resources reported the transfer of this person."
 msgstr "Les ressources humaines ont signalé la mutation de cette personne."
 
-#: lib/followUp.ts:118
+#: lib/followUp.ts:103
 msgid "Human resources reported the death of this person."
 msgstr "Les ressources humaines ont signalé le décès de cette personne."
 
-#: lib/followUp.ts:119
+#: lib/followUp.ts:104
 msgid "Enter the date; the record is then shown as gone."
 msgstr "Saisir la date ; la fiche apparaît ensuite comme partie."
 
-#: lib/followUp.ts:122
+#: lib/followUp.ts:107
 msgid "The university account of this person, employed elsewhere and hosted here, is closing."
 msgstr "Le compte de l’université de cette personne, employée ailleurs et hébergée ici, est en fermeture."
 
-#: lib/followUp.ts:126
+#: lib/followUp.ts:111
 msgid "A list said this person was leaving, but gave no date."
 msgstr "Une liste annonçait le départ de cette personne, sans date."
 
-#: lib/followUp.ts:127
+#: lib/followUp.ts:112
 msgid "Enter the end of the membership, or confirm the membership if the person stays."
 msgstr "Saisir la fin d’appartenance, ou confirmer l’appartenance si la personne reste."
 
-#: lib/followUp.ts:130
+#: lib/followUp.ts:115
 msgid "The record is closed, yet this person recently published with the lab."
 msgstr "La fiche est close, mais cette personne a publié récemment avec le laboratoire."
 
-#: lib/followUp.ts:131
+#: lib/followUp.ts:116
 msgid "If the person came back, enter the date of return; otherwise close this task."
 msgstr "Si la personne est revenue, saisir la date de retour ; sinon, fermer cette tâche."
 
-#: lib/followUp.ts:134
+#: lib/followUp.ts:119
 msgid "This PhD student defended the thesis (theses.fr)."
 msgstr "Ce doctorant a soutenu sa thèse (theses.fr)."
 
-#: lib/followUp.ts:135
+#: lib/followUp.ts:120
 msgid "Say whether the person left the lab (date proposed: the defence) or stays with a new status."
 msgstr "Indiquer si la personne a quitté le laboratoire (date proposée : la soutenance) ou si elle reste avec un nouveau statut."
 
-#: lib/followUp.ts:138
+#: lib/followUp.ts:123
 msgid "The record has no employer, so Druid cannot tell whether the person is staff of the university."
 msgstr "La fiche n’a pas d’employeur : Druid ne peut pas savoir si la personne est un personnel de l’université."
 
-#: lib/followUp.ts:139
+#: lib/followUp.ts:124
 msgid "Enter the employer."
 msgstr "Saisir l’employeur."
 
-#: lib/followUp.ts:142
+#: lib/followUp.ts:127
 msgid "This person appears in several labs and Druid does not know which membership is the main one."
 msgstr "Cette personne figure dans plusieurs laboratoires et Druid ne sait pas quelle appartenance est la principale."
 
-#: lib/followUp.ts:143
+#: lib/followUp.ts:128
 msgid "Choose the main membership; say whether the others are current or ended."
 msgstr "Choisir l’appartenance principale ; indiquer si les autres sont en cours ou terminées."
 
-#: lib/followUp.ts:146
+#: lib/followUp.ts:131
 msgid "A source gives an end of employment that the record does not have."
 msgstr "Une source donne une fin d’emploi absente de la fiche."
 
-#: lib/followUp.ts:147
+#: lib/followUp.ts:132
 msgid "Enter the end of employment."
 msgstr "Saisir la fin d’emploi."
 
-#: lib/followUp.ts:150
+#: lib/followUp.ts:135
 msgid "A reliable list places this person in two labs."
 msgstr "Une liste fiable place cette personne dans deux laboratoires."
 
-#: lib/followUp.ts:151
+#: lib/followUp.ts:136
 msgid "Choose the main membership; enter the end of the other one if it is over."
 msgstr "Choisir l’appartenance principale ; saisir la fin de l’autre si elle est terminée."
 
-#: lib/followUp.ts:154
+#: lib/followUp.ts:139
 msgid "This researcher has two ORCID profiles."
 msgstr "Ce chercheur a deux profils ORCID."
 
-#: lib/followUp.ts:155
+#: lib/followUp.ts:140
 msgid "Send the ready-to-copy email asking the researcher to merge them."
 msgstr "Envoyer le courriel prêt à copier qui lui demande de les fusionner."
 
-#: lib/followUp.ts:158
+#: lib/followUp.ts:143
 msgid "This researcher has no ORCID."
 msgstr "Ce chercheur n’a pas d’ORCID."
 
-#: lib/followUp.ts:159
-#: lib/followUp.ts:179
+#: lib/followUp.ts:144
+#: lib/followUp.ts:164
 msgid "Send the ready-to-copy email inviting the researcher to create one."
 msgstr "Envoyer le courriel prêt à copier qui l’invite à en créer un."
 
-#: lib/followUp.ts:162
+#: lib/followUp.ts:147
 msgid "The ORCID profile of this researcher shows only a name."
 msgstr "Le profil ORCID de ce chercheur ne contient que son nom."
 
-#: lib/followUp.ts:163
+#: lib/followUp.ts:148
 msgid "Send the ready-to-copy email inviting the researcher to complete it."
 msgstr "Envoyer le courriel prêt à copier qui l’invite à le compléter."
 
-#: lib/followUp.ts:166
+#: lib/followUp.ts:151
 msgid "The ORCID profile of this researcher does not mention the position here."
 msgstr "Le profil ORCID de ce chercheur ne mentionne pas son poste ici."
 
-#: lib/followUp.ts:167
+#: lib/followUp.ts:152
 msgid "Send the ready-to-copy email asking the researcher to add it."
 msgstr "Envoyer le courriel prêt à copier qui lui demande de l’ajouter."
 
-#: lib/followUp.ts:170
+#: lib/followUp.ts:155
 msgid "The Scopus profile of this researcher is not linked to the ORCID profile."
 msgstr "Le profil Scopus de ce chercheur n’est pas relié à son profil ORCID."
 
-#: lib/followUp.ts:171
+#: lib/followUp.ts:156
 msgid "Send the ready-to-copy email asking the researcher to link them."
 msgstr "Envoyer le courriel prêt à copier qui lui demande de les relier."
 
-#: lib/followUp.ts:174
+#: lib/followUp.ts:159
 msgid "This researcher has two IdHAL."
 msgstr "Ce chercheur a deux IdHAL."
 
-#: lib/followUp.ts:175
+#: lib/followUp.ts:160
 msgid "Send the ready-to-copy email; the merge is made by the HAL support."
 msgstr "Envoyer le courriel prêt à copier ; la fusion est faite par le support HAL."
 
-#: lib/followUp.ts:178
+#: lib/followUp.ts:163
 msgid "This researcher has no IdHAL."
 msgstr "Ce chercheur n’a pas d’IdHAL."
 
-#: lib/followUp.ts:182
+#: lib/followUp.ts:167
 msgid "The HAL profile of this researcher shows an old affiliation."
 msgstr "Le profil HAL de ce chercheur indique une affiliation ancienne."
 
-#: lib/followUp.ts:183
+#: lib/followUp.ts:168
 msgid "Send the ready-to-copy email asking the researcher to update it."
 msgstr "Envoyer le courriel prêt à copier qui lui demande de la mettre à jour."
 
-#: lib/followUp.ts:186
+#: lib/followUp.ts:171
 msgid "The publications of this researcher are split between several OpenAlex profiles."
 msgstr "Les publications de ce chercheur sont réparties entre plusieurs profils OpenAlex."
 
-#: lib/followUp.ts:187
+#: lib/followUp.ts:172
 msgid "Send the ready-to-copy email explaining how to claim and merge them."
 msgstr "Envoyer le courriel prêt à copier qui explique comment les revendiquer et les fusionner."
 
-#: lib/followUp.ts:190
+#: lib/followUp.ts:175
 msgid "This researcher has two Scopus author profiles."
 msgstr "Ce chercheur a deux profils d’auteur Scopus."
 
-#: lib/followUp.ts:191
+#: lib/followUp.ts:176
 msgid "Send the ready-to-copy email; the merge is requested from Scopus."
 msgstr "Envoyer le courriel prêt à copier ; la fusion est demandée à Scopus."
 
-#: lib/followUp.ts:194
+#: lib/followUp.ts:179
 msgid "The Scopus profile of this researcher mixes in someone else's publications."
 msgstr "Le profil Scopus de ce chercheur mélange les publications d’une autre personne."
 
-#: lib/followUp.ts:195
+#: lib/followUp.ts:180
 msgid "Send the ready-to-copy email asking the researcher to request the fix."
 msgstr "Envoyer le courriel prêt à copier qui lui demande de faire corriger le profil."
 
-#: lib/followUp.ts:198
+#: lib/followUp.ts:183
 msgid "The publications behind these identifiers never mention the university: they may belong to a namesake."
 msgstr "Les publications de ces identifiants ne mentionnent jamais l’université : ils appartiennent peut-être à un homonyme."
 
-#: lib/followUp.ts:199
+#: lib/followUp.ts:184
 msgid "Check the identifier; remove it from the record if it is not this person's."
 msgstr "Vérifier l’identifiant ; le retirer de la fiche s’il n’est pas celui de cette personne."
 
-#: lib/followUp.ts:202
+#: lib/followUp.ts:187
 msgid "The IdRef of this PhD student holds a thesis defended long ago: it may be a namesake."
 msgstr "L’IdRef de ce doctorant porte une thèse soutenue il y a longtemps : c’est peut-être un homonyme."
 
-#: lib/followUp.ts:203
+#: lib/followUp.ts:188
 msgid "Check the IdRef; remove it from the record if it is not this person's."
 msgstr "Vérifier l’IdRef ; le retirer de la fiche s’il n’est pas celui de cette personne."
 
-#: lib/followUp.ts:206
+#: lib/followUp.ts:191
 msgid "The same identifier is on two records of different people."
 msgstr "Le même identifiant figure sur les fiches de deux personnes différentes."
 
-#: lib/followUp.ts:207
+#: lib/followUp.ts:192
 msgid "Remove it from the record of the person it does not belong to."
 msgstr "Le retirer de la fiche de la personne à qui il n’appartient pas."
 

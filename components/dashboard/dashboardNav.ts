@@ -4,28 +4,7 @@
 // catalog (report/reportCatalog.ts) and in the `druid_tabs_hidden` setting of the config.yaml.
 import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
-
-export type DashboardTab =
-  | 'overview'
-  | 'collaborations'
-  | 'impact'
-  | 'books'
-  | 'teams'
-  | 'phd'
-  | 'staff'
-  | 'researchers'
-  | 'network'
-  | 'journals'
-  | 'apc'
-  | 'funders'
-  | 'themes'
-  | 'sdg'
-  | 'benchmark'
-  | 'charte'
-  | 'list'
-  | 'news'
-  | 'sources'
-  | 'calls';
+import type { DashboardTab } from '../../lib/navTabs';
 
 export type DashboardFamily =
   | 'overview'

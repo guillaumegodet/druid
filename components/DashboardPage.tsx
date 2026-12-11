@@ -30,8 +30,9 @@ import { SourcesTab } from './dashboard/SourcesTab';
 import { ExploreGrid } from './dashboard/ExploreGrid';
 import { FAMILY_ICONS } from './dashboard/familyIcons';
 import {
-  DASHBOARD_TABS, DashboardFamily, DashboardTab, familyOf, isDashboardTab, visibleFamilies,
+  DASHBOARD_TABS, DashboardFamily, familyOf, isDashboardTab, visibleFamilies,
 } from './dashboard/dashboardNav';
+import type { DashboardTab } from '../lib/navTabs';
 import { PubFilters } from './dashboard/publicationFilters';
 import { AddToReportContext, ShareScopeContext, type AddToReport, type ChartState } from './dashboard/EChartCard';
 import { AddToReportDialog } from './reports/AddToReportDialog';

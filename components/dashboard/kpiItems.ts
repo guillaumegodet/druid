@@ -13,21 +13,9 @@ import { fundingKpiItems, journalsKpiItems } from './themeKpis';
 import { countryImpactSetItems, countryKpiSetItems } from './countryKpis';
 import type { PairsResponse } from './pairsApi';
 import { pairsKpiItems } from './pairsKpis';
-import type { PubFilters } from './publicationFilters';
 import type { DashboardDataset } from './types';
 import { fmtNumber } from '../../lib/format';
-
-export interface KpiItem {
-  /** Stable key (icon and color of the card). */
-  key: string;
-  label: string;
-  value: string;
-  hint?: string;
-  /** Filter of the publication list opened by a click on the card. */
-  filter?: PubFilters;
-}
-
-
+import type { KpiItem } from './kpiItem';
 export function overviewKpiItems(kpis: OverviewKpis): KpiItem[] {
   const intlHint =
     kpis.intlPct != null

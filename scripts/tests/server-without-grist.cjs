@@ -43,7 +43,10 @@ const labFollowers = {
     { structureId: 2, lab: 'GeM', name: null, roles: ['management', 'identifiers'] },
   ] : u === 'broken' ? Promise.reject(new Error('down')) : []),
   list: async () => [{ username: 'lab-user', structureId: 2, lab: 'GeM', role: 'management' }],
-  labs: async () => [{ structureId: 2, lab: 'GeM', members: 3, followers: { management: ['lab-user'], identifiers: [] } }],
+  labs: async () => [
+    { structureId: 2, lab: 'GeM', name: 'Lab GeM', members: 3, followers: { management: ['lab-user'], identifiers: [] } },
+    { structureId: 3, lab: 'OLD', name: null, members: 0, followers: { management: [], identifiers: [] } },
+  ],
   add: async ({ role, addedBy }) => { if (role !== 'management') throw followerError('Invalid role', 400); calls.push(`labFollowers.add:${addedBy}`); return true; },
   remove: async () => false,
 };
@@ -53,6 +56,8 @@ useServerStorage({
   tables: { records: async (table, filter) => (TABLES[table] || []).filter((r) => !filter || Object.entries(filter).every(([k, v]) => v.includes(r.fields[k]))) },
   workPorts: () => ({ tasks: port('tasks'), conflicts: port('conflicts'), peerGroups: port('peerGroups'), reports: port('reports') }),
   labFollowers,
+  // Summary of « Mon suivi »: echoes the labs and roles it is asked for.
+  followUpSummary: { summary: async (labs) => ({ labs }) },
 });
 
 /** Last handler of a route (after its guards: requireSuperAdmin, requireEstablishmentScope…), called directly. */
@@ -117,6 +122,18 @@ const call = (method, routePath, { params = {}, body } = {}) => new Promise((res
   check('portfolio: store error ⇒ its status', await call('post', '/api/admin/follow-up', { body: { username: 'x', structureId: 2, role: 'central' } }),
     { status: 400, body: { error: 'Invalid role' } });
   check('portfolio: withdrawal', (await call('post', '/api/admin/follow-up/remove', { body: { username: 'x', structureId: 2, role: 'management' } })).body, { removed: false });
+
+  // Summary of « Mon suivi »: every lab with staff for an institution right, the session's portfolio otherwise.
+  const summaryAs = (access) => new Promise((resolve, reject) => {
+    const req = { method: 'GET', params: {}, query: {}, path: '/api/follow-up/summary', session: { user: { preferred_username: 'u', access } }, get: () => undefined };
+    const res = { statusCode: 200, status(c) { this.statusCode = c; return this; }, json(b) { resolve({ status: this.statusCode, body: b }); return this; }, set() { return this; } };
+    Promise.resolve(handlerOf('get', '/api/follow-up/summary')(req, res, reject)).catch(reject);
+  });
+  check('summary: institution right ⇒ every lab with staff, both roles', (await summaryAs({ allSlugs: true, labAnchors: [] })).body.labs,
+    [{ structureId: 2, lab: 'GeM', name: 'Lab GeM', roles: ['management', 'identifiers'] }]);
+  check('summary: portfolio of the session', (await summaryAs({ allSlugs: false, labAnchors: ['ls2n'], follows: [{ structureId: 1, lab: 'LS2N', name: 'Lab', roles: ['identifiers'] }] })).body.labs,
+    [{ structureId: 1, lab: 'LS2N', name: 'Lab', roles: ['identifiers'] }]);
+  check('summary: no portfolio ⇒ no lab', (await summaryAs({ allSlugs: false, labAnchors: ['ls2n'] })).body.labs, []);
 
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(ko ? `\n${ko} failure(s)` : '\nAll checks passed');
