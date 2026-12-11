@@ -49,9 +49,9 @@ export const CAPABILITIES = {
   // network.json shipped with the dashboards of the instance): `features.network` of instance.json (set below).
   HAS_NETWORK_API: false,
   HAS_QUALINKA: false,
-  // Internal/external status + manual validation: irrelevant for an instance that only records
-  // its own internal researchers (Centrale). Tunable per instance (capabilities of instance.json).
-  HAS_STATUS_VALIDATION: false,
+  // Presence column, filters and membership confirmation: irrelevant for an instance that only records its own
+  // internal researchers (Centrale). Tunable per instance (capabilities of instance.json).
+  HAS_PRESENCE: false,
   // « À traiter › Tâches »: needs the /api/tasks routes of server.cjs (no Functions port).
   HAS_TASKS: false,
   // Identifiers of the structures and their alignment: PostgreSQL storage (set per instance below).
@@ -75,7 +75,7 @@ export const CAPABILITIES = {
  * come from its settings (functions/_lib/instance.js). */
 export const capabilitiesFor = (instance) => ({
   ...CAPABILITIES,
-  HAS_STATUS_VALIDATION: instance.statusValidation,
+  HAS_PRESENCE: instance.presence,
   HAS_STRUCTURE_IDS: instance.storage === 'postgres',
   HAS_FIELD_SOURCES: instance.storage === 'postgres',
   HAS_RECORD_DELETE: instance.storage === 'postgres',
@@ -114,7 +114,7 @@ const tenantUser = async (context, instance) => {
   if (!member) return json(403, { error: 'This account is not a member of this Druid' });
   const { roles, access } = accessForMember(member, instance.readOnly);
   // Runs are jobs of the runner (lot 3 a): the alignment pages and the dashboards of druid-biblio work on a tenant.
-  const capabilities = capabilitiesForTenant({ ...CAPABILITIES, HAS_STATUS_VALIDATION: instance.statusValidation, HAS_STRUCTURE_IDS: true, HAS_SERVER_JOBS: true, HAS_QUALINKA: true }, instance.tenant.plan, { settings: instance.tenant.settings, status: instance.tenant.status });
+  const capabilities = capabilitiesForTenant({ ...CAPABILITIES, HAS_PRESENCE: instance.presence, HAS_STRUCTURE_IDS: true, HAS_SERVER_JOBS: true, HAS_QUALINKA: true }, instance.tenant.plan, { settings: instance.tenant.settings, status: instance.tenant.status });
   capabilities.READ_ONLY = instance.readOnly;
   const members = await withSaasDb(context.env, (db) => countMembers(db, instance.tenant.id)).catch(() => 0);
   const tenantRow = { slug: instance.tenant.slug, status: instance.tenant.status, mail_domains: instance.tenant.mailDomains, delete_after: instance.tenant.deleteAfter };

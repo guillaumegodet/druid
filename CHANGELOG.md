@@ -28,6 +28,12 @@ données à exécuter au déploiement).
 ### Migration
 - Nouvelle table `lab_follower` (`20261212100000_lab_follower.sql`), vide au départ : aucune reprise de données.
 
+### Modifié
+- **Capacité `HAS_PRESENCE`** (ex-`HAS_STATUS_VALIDATION`) : elle affiche la colonne Présence, ses filtres et la
+  confirmation des appartenances, plus aucune validation. Variables renommées `HIDE_PRESENCE` (serveur) et
+  `SHOW_PRESENCE` (Pages). Les anciens noms (clé de `instance.json`, variables, réglages d'un tenant) restent lus
+  pendant une version ; un `instance.json` qui donne les deux noms avec des valeurs différentes est refusé.
+
 ## [3.6.0] — 2026-12-11
 
 ### Modifié

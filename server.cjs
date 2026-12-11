@@ -108,9 +108,10 @@ const CAPABILITIES = {
   // network.json files of druid-biblio — absent on Cloudflare Functions.
   HAS_NETWORK_API: true,
   HAS_QUALINKA: !!process.env.NEO4J_HTTP_URL,
-  // Internal/external status + manual validation: enabled by default here (Nantes); an instance
-  // that only manages its internal staff disables it with HIDE_STATUS_VALIDATION=true (see lib/auth.ts).
-  HAS_STATUS_VALIDATION: process.env.HIDE_STATUS_VALIDATION !== 'true',
+  // Presence column, filters and membership confirmation: enabled by default here (Nantes); an instance that only
+  // manages its internal staff disables it with HIDE_PRESENCE=true (see lib/auth.ts). HIDE_STATUS_VALIDATION: former
+  // name, still read for one version.
+  HAS_PRESENCE: (process.env.HIDE_PRESENCE ?? process.env.HIDE_STATUS_VALIDATION) !== 'true',
   // « À traiter › Tâches » (docs/domaines/taches-doublons.md): /api/tasks routes of this server — absent on
   // Cloudflare Functions (functions/api/me.js).
   HAS_TASKS: true,

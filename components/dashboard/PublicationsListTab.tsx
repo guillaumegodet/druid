@@ -12,11 +12,12 @@ import {
   describeFilters,
   matchesFilters,
 } from './publicationFilters';
-import { doiUrl } from '../../lib/doi';
 import { sdgLabel } from './sdg';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { saveCsv } from '../../lib/download';
 import { inYear } from './yearRange';
+import { Pager, paginate } from './Pager';
+import { DoiTitle } from './DoiTitle';
 
 const PAGE_SIZE = 50;
 const JOURNAL_DATALIST_MAX = 400;
@@ -117,9 +118,7 @@ export const PublicationsListTab: React.FC<{
     [dataset.publications, range, filters, ctx],
   );
 
-  const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
-  const currentPage = Math.min(page, pageCount - 1);
-  const pageRows = rows.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
+  const { pageCount, currentPage, pageRows } = paginate(rows, page, PAGE_SIZE);
 
   // Exhaustive CSV export: every dimension of the DashboardPublication contract,
   // multi-values joined by « | » (allows finding in a spreadsheet what the tab's
@@ -450,18 +449,7 @@ export const PublicationsListTab: React.FC<{
               >
                 <td className="px-3 py-2 font-semibold text-ink dark:text-[#f5f2ea]">{p.year}</td>
                 <td className="px-3 py-2 text-ink dark:text-[#f5f2ea]">
-                  {p.doi ? (
-                    <a
-                      href={doiUrl(p.doi) ?? undefined}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="hover:underline"
-                    >
-                      {p.title ?? p.doi}
-                    </a>
-                  ) : (
-                    p.title ?? '—'
-                  )}
+                  <DoiTitle title={p.title} doi={p.doi} />
                 </td>
                 <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{p.journal ?? '—'}</td>
                 <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{p.pubType ?? '—'}</td>
@@ -474,29 +462,7 @@ export const PublicationsListTab: React.FC<{
         </table>
       </div>
 
-      {pageCount > 1 && (
-        <div className="flex items-center justify-between px-5 py-3 border-t border-ink/5 dark:border-white/5 text-sm text-muted dark:text-[#c3beb0]">
-          <button
-            type="button"
-            className="btn-pill px-3 py-1 text-[13px] disabled:opacity-40"
-            disabled={currentPage === 0}
-            onClick={() => setPage(currentPage - 1)}
-          >
-            ← <Trans>Previous</Trans>
-          </button>
-          <span>
-            <Trans>Page {currentPage + 1} / {pageCount}</Trans>
-          </span>
-          <button
-            type="button"
-            className="btn-pill px-3 py-1 text-[13px] disabled:opacity-40"
-            disabled={currentPage >= pageCount - 1}
-            onClick={() => setPage(currentPage + 1)}
-          >
-            <Trans>Next</Trans> →
-          </button>
-        </div>
-      )}
+      <Pager page={currentPage} pageCount={pageCount} onPage={setPage} />
     </div>
   );
 };

@@ -12,7 +12,7 @@
     "schema": "i_demo_2"
   },
   "capabilities": {
-    "HAS_STATUS_VALIDATION": false
+    "HAS_PRESENCE": false
   },
   "features": {
     "news": false,

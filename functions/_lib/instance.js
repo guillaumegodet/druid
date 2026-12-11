@@ -7,7 +7,7 @@
 //  - mode "single" (one Pages project = one instance, DRUID_INSTANCE): every host serves that
 //    instance (pages.dev, branch previews, custom domain); Pages variables still override the
 //    registry field by field when present and non-empty (transition of lot 5):
-//      DRUID_INSTANCE, INSTANCE_LABEL, READ_ONLY, SHOW_STATUS_VALIDATION, ADMIN_EMAILS,
+//      DRUID_INSTANCE, INSTANCE_LABEL, READ_ONLY, SHOW_PRESENCE (or its former name SHOW_STATUS_VALIDATION), ADMIN_EMAILS,
 //      OPENALEX_MAILTO;
 //  - mode "multi" (one deployment for several instances, DRUID_DEPLOYMENT or DRUID_INSTANCES): the instance is the one
 //    declaring the request host in its `domains`; an unknown host gets no instance (404). No
@@ -48,7 +48,8 @@ export const resolveInstance = (env = {}, reg = null, { shared = false } = {}) =
     slug,
     label: String([e.INSTANCE_LABEL, reg?.label].find(isSet) || 'Centrale Nantes'),
     readOnly: envBool('READ_ONLY', !!reg?.readOnly),
-    statusValidation: envBool('SHOW_STATUS_VALIDATION', !!reg?.capabilities?.HAS_STATUS_VALIDATION),
+    // SHOW_STATUS_VALIDATION / HAS_STATUS_VALIDATION: former names, still read for one version.
+    presence: envBool('SHOW_PRESENCE', envBool('SHOW_STATUS_VALIDATION', !!(reg?.capabilities?.HAS_PRESENCE ?? reg?.capabilities?.HAS_STATUS_VALIDATION))),
     storage: 'postgres',
     // Schema of the shared database of a multi-tenant deployment (instance.json `postgres.schema`), null otherwise.
     postgres: { schema: reg?.postgres?.schema ? String(reg.postgres.schema) : null },

@@ -3,7 +3,7 @@ import { Check, Download, ExternalLink, Handshake, Loader2, Quote, ThumbsDown, T
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { YearRange } from './overviewAggregates';
 import { LARGE_COLLAB_MAX_AUTHORS } from './interLabNetwork';
-import { AuthorCell } from './PairsSection';
+import { AuthorCell, NotInNetwork, PAIR_CHECK, PAIR_SELECT, PairBaseFilters, ShowMore } from './PairsSection';
 import {
   PairRelation,
   PairSuggestion,
@@ -21,7 +21,6 @@ import { EXCEL_FR } from '../../lib/csv';
 import { saveCsv } from '../../lib/download';
 import { helpUrl } from '../../lib/helpLinks';
 import { WorkTitle, fetchWorkTitle, openAlexWorkUrl } from '../../lib/pairs/openalexTitles';
-import { fmtNumber } from '../../lib/format';
 
 const PAGE = 50;
 
@@ -240,25 +239,8 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
     }
   };
 
-  const poleCouples = useMemo(() => {
-    const poles = loaded?.poles ?? [];
-    const out: { value: PairRelation; label: string }[] = [];
-    poles.forEach((p, i) => poles.slice(i).forEach((q) => {
-      out.push({ value: `${p.acronym}|${q.acronym}`, label: `${p.acronym} × ${q.acronym}` });
-    }));
-    return out;
-  }, [loaded?.poles]);
+  if (data === 'none') return <NotInNetwork />;
 
-  if (data === 'none') {
-    return (
-      <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
-        <Trans>This structure is not part of the university co-authorship network.</Trans>
-      </div>
-    );
-  }
-
-  const select = 'input-soft !w-auto py-1 pr-7 text-xs cursor-pointer';
-  const check = 'inline-flex items-center gap-1.5 cursor-pointer';
   const all = loaded?.suggestions ?? [];
   const isAside = (x: PairSuggestion) => !!x.feedback?.mine && ASIDE.has(x.feedback.mine);
   const asideCount = all.filter(isAside).length;
@@ -287,30 +269,24 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
     <div className="flex flex-col gap-4">
       <div className="glass-card p-4 flex flex-col gap-2.5 text-xs">
         <div className="flex flex-wrap items-center gap-2">
-          <select className={select} value={relation} onChange={(e) => setRelation(e.target.value as PairRelation)} title={t`Which pairs`}>
-            <option value="lab">{t`Researchers of different labs`}</option>
-            {poleCouples.length > 0 && <option value="pole">{t`Researchers of different poles`}</option>}
-            {poleCouples.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
-          </select>
-          {loaded?.structureLabs && (
-            <select className={select} value={scope} onChange={(e) => setScope(e.target.value as SuggestionsParams['scope'])} title={t`Scope`}>
-              <option value="all">{t`At least one researcher of the structure`}</option>
-              <option value="structure">{t`Both researchers in the structure`}</option>
-            </select>
-          )}
-          <select className={select} value={membership} onChange={(e) => setMembership(e.target.value as SuggestionsParams['membership'])} title={t`Lab membership of the researchers`}>
-            <option value="all">{t`Every lab attribution`}</option>
-            <option value="associates">{t`Labs of the directory (members and associates)`}</option>
-            <option value="members">{t`Labs of the directory (members only)`}</option>
-          </select>
-          <select className={select} value={signal} onChange={(e) => setSignal(e.target.value as SuggestionSignal)} title={t`Ranking`}>
+          <PairBaseFilters
+            poles={loaded?.poles}
+            relation={relation}
+            onRelation={setRelation}
+            showScope={!!loaded?.structureLabs}
+            scope={scope}
+            onScope={setScope}
+            membership={membership}
+            onMembership={setMembership}
+          />
+          <select className={PAIR_SELECT} value={signal} onChange={(e) => setSignal(e.target.value as SuggestionSignal)} title={t`Ranking`}>
             <option value="combined">{level === 'topic' ? t`Common co-authors and research topics` : t`Common co-authors and subfields`}</option>
             <option value="triadic">{t`Common co-authors only`}</option>
             <option value="topics">{level === 'topic' ? t`Shared research topics only` : t`Shared subfields only`}</option>
             {loaded?.references && <option value="coupling">{t`Shared references only`}</option>}
             {loaded?.references && <option value="cites">{t`Direct citations only`}</option>}
           </select>
-          <select className={select} value={quota} onChange={(e) => setQuota(Number(e.target.value))} title={t`Suggestions per researcher at most`}>
+          <select className={PAIR_SELECT} value={quota} onChange={(e) => setQuota(Number(e.target.value))} title={t`Suggestions per researcher at most`}>
             {[1, 3, 5, 10].map((n) => (
               <option key={n} value={n}>{t`≤ ${n} per researcher`}</option>
             ))}
@@ -318,11 +294,11 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
           {loading && <Loader2 className="w-4 h-4 animate-spin text-muted-light" aria-label={t`Loading`} />}
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-muted dark:text-[#c3beb0]">
-          <label className={check}>
+          <label className={PAIR_CHECK}>
             <input type="checkbox" checked={includePhd} onChange={(e) => setIncludePhd(e.target.checked)} className="accent-[#7048e8]" />
             <Trans>Suggest PhD students</Trans>
           </label>
-          <label className={check}>
+          <label className={PAIR_CHECK}>
             <input type="checkbox" checked={excludeLarge} onChange={(e) => setExcludeLarge(e.target.checked)} className="accent-[#7048e8]" />
             <Trans>Exclude large collaborations (more than {LARGE_COLLAB_MAX_AUTHORS} authors)</Trans>
           </label>
@@ -347,7 +323,7 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
               <Plural value={loaded.total} one="# suggested connection" other="# suggested connections" />
             </p>
             {asideCount > 0 && (
-              <label className={`${check} text-xs text-muted dark:text-[#c3beb0]`}>
+              <label className={`${PAIR_CHECK} text-xs text-muted dark:text-[#c3beb0]`}>
                 <input type="checkbox" checked={showAside} onChange={(e) => setShowAside(e.target.checked)} className="accent-[#7048e8]" />
                 <Plural value={asideCount} one="Show the # suggestion you set aside" other="Show the # suggestions you set aside" />
               </label>
@@ -409,13 +385,7 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
                   ))}
                 </tbody>
               </table>
-              {rows.length > shown && (
-                <div className="flex justify-center py-2">
-                  <button type="button" onClick={() => setShown(shown + PAGE)} className="text-xs text-muted dark:text-[#c3beb0] hover:underline cursor-pointer">
-                    <Trans>Show more ({fmtNumber(rows.length - shown)} remaining)</Trans>
-                  </button>
-                </div>
-              )}
+              <ShowMore remaining={rows.length - shown} onMore={() => setShown(shown + PAGE)} />
             </div>
           )}
 

@@ -12,8 +12,9 @@ import type { AxisReviews } from './axisReviewsHook';
 import type { AxisReview, AxisReviewDecision } from '../../lib/publications/axisReviews';
 import { autoAxisOf, reviewProgress, reviewSample } from '../../lib/publications/axisReviewStats';
 import { numberLocale } from '../../lib/i18n';
-import { doiUrl } from '../../lib/doi';
 import { inRangePubs } from './yearRange';
+import { Pager, paginate } from './Pager';
+import { DoiTitle } from './DoiTitle';
 
 const PAGE_SIZE = 25;
 type StatusFilter = 'all' | 'todo' | 'reviewed' | 'sample' | AxisReviewDecision;
@@ -88,9 +89,7 @@ export const AxisReviewTable: React.FC<{
       .sort((a, b) => (a.axeConfidence ?? 1) - (b.axeConfidence ?? 1) || (b.year ?? 0) - (a.year ?? 0));
   }, [inRange, reviews, status, sample, axisFilter, lowConfidence, query]);
 
-  const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
-  const currentPage = Math.min(page, pageCount - 1);
-  const pageRows = rows.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
+  const { pageCount, currentPage, pageRows } = paginate(rows, page, PAGE_SIZE);
 
   const act = async (p: DashboardPublication, fn: () => Promise<string | null>) => {
     const key = `${p.doi ?? ''}|${p.title ?? ''}`;
@@ -216,9 +215,7 @@ export const AxisReviewTable: React.FC<{
                 <tr key={`${key}-${i}`} className="border-t border-ink/5 dark:border-white/5 align-top">
                   <td className="px-3 py-2 font-semibold text-ink dark:text-[#f5f2ea]">{p.year}</td>
                   <td className="px-3 py-2 text-ink dark:text-[#f5f2ea]">
-                    {p.doi ? (
-                      <a href={doiUrl(p.doi) ?? undefined} target="_blank" rel="noreferrer" className="hover:underline">{p.title ?? p.doi}</a>
-                    ) : (p.title ?? '—')}
+                    <DoiTitle title={p.title} doi={p.doi} />
                     {p.axeMotivation && (
                       <details className="mt-1 text-xs text-muted-light dark:text-[#8f897c]">
                         <summary className="cursor-pointer"><Trans>Rationale</Trans></summary>
@@ -303,13 +300,7 @@ export const AxisReviewTable: React.FC<{
         </table>
       </div>
 
-      {pageCount > 1 && (
-        <div className="flex items-center justify-between px-5 py-3 border-t border-ink/5 dark:border-white/5 text-sm text-muted dark:text-[#c3beb0]">
-          <button type="button" className="btn-pill px-3 py-1 text-[13px] disabled:opacity-40" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>← <Trans>Previous</Trans></button>
-          <span><Trans>Page {currentPage + 1} / {pageCount}</Trans></span>
-          <button type="button" className="btn-pill px-3 py-1 text-[13px] disabled:opacity-40" disabled={currentPage >= pageCount - 1} onClick={() => setPage(currentPage + 1)}><Trans>Next</Trans> →</button>
-        </div>
-      )}
+      <Pager page={currentPage} pageCount={pageCount} onPage={setPage} />
     </div>
   );
 };
