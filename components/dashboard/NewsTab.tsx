@@ -29,6 +29,7 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { fetchStaticNews } from '../../lib/dashboardSource';
 import { saveCsv } from '../../lib/download';
 import { fmtDate } from '../../lib/format';
+import { Pager, paginate } from './Pager';
 
 // « Publications » / « Médias » toggle of the « Veille » tab (live OpenAlex monitoring
 // on one side, media_watch media mentions on the other).
@@ -375,9 +376,7 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
   const citations = rows.reduce((s, r) => s + r.citedByCount, 0);
   const activeCount = Object.values(filters).filter((v) => v != null && v !== '' && v !== false).length;
 
-  const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
-  const currentPage = Math.min(page, pageCount - 1);
-  const pageRows = rows.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
+  const { pageCount, currentPage, pageRows } = paginate(rows, page, PAGE_SIZE);
 
   const patch = (p: Partial<NewsFilters>) => setFilters((f) => ({ ...f, ...p }));
 
@@ -757,29 +756,7 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
           </table>
         </div>
 
-        {pageCount > 1 && (
-          <div className="flex items-center justify-between px-5 py-3 border-t border-ink/5 dark:border-white/5 text-sm text-muted dark:text-[#c3beb0]">
-            <button
-              type="button"
-              className="btn-pill px-3 py-1 text-[13px] disabled:opacity-40"
-              disabled={currentPage === 0}
-              onClick={() => setPage(currentPage - 1)}
-            >
-              ← <Trans>Previous</Trans>
-            </button>
-            <span>
-              <Trans>Page {currentPage + 1} / {pageCount}</Trans>
-            </span>
-            <button
-              type="button"
-              className="btn-pill px-3 py-1 text-[13px] disabled:opacity-40"
-              disabled={currentPage >= pageCount - 1}
-              onClick={() => setPage(currentPage + 1)}
-            >
-              <Trans>Next</Trans> →
-            </button>
-          </div>
-        )}
+        <Pager page={currentPage} pageCount={pageCount} onPage={setPage} />
       </div>
 
       {/* Social media assistant */}

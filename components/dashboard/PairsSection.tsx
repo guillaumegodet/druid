@@ -29,6 +29,70 @@ const PAGE = 100;
 
 const pct = (v: number | null) => pctLabel(v == null ? null : Math.round(v * 100));
 
+/** Classes of the filter menus and check boxes of the two pair views (pairs, suggestions). */
+export const PAIR_SELECT = 'input-soft !w-auto py-1 pr-7 text-xs cursor-pointer';
+export const PAIR_CHECK = 'inline-flex items-center gap-1.5 cursor-pointer';
+
+/** « Which pairs », « Scope » (when the structure has labs) and « Lab membership » menus of the two pair views. */
+export const PairBaseFilters: React.FC<{
+  poles: { acronym: string }[] | undefined;
+  relation: PairRelation;
+  onRelation: (relation: PairRelation) => void;
+  showScope: boolean;
+  scope: PairsParams['scope'];
+  onScope: (scope: PairsParams['scope']) => void;
+  membership: PairsParams['membership'];
+  onMembership: (membership: PairsParams['membership']) => void;
+}> = ({ poles, relation, onRelation, showScope, scope, onScope, membership, onMembership }) => {
+  const { t } = useLingui();
+  // Each pole with itself and with every later one: « A × A » (within A), « A × B »…
+  const poleCouples = useMemo(() => {
+    const list = poles ?? [];
+    const out: { value: PairRelation; label: string }[] = [];
+    list.forEach((p, i) => list.slice(i).forEach((q) => {
+      out.push({ value: `${p.acronym}|${q.acronym}`, label: `${p.acronym} × ${q.acronym}` });
+    }));
+    return out;
+  }, [poles]);
+  return (
+    <>
+      <select className={PAIR_SELECT} value={relation} onChange={(e) => onRelation(e.target.value as PairRelation)} title={t`Which pairs`}>
+        <option value="lab">{t`Researchers of different labs`}</option>
+        {poleCouples.length > 0 && <option value="pole">{t`Researchers of different poles`}</option>}
+        {poleCouples.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
+      </select>
+      {showScope && (
+        <select className={PAIR_SELECT} value={scope} onChange={(e) => onScope(e.target.value as PairsParams['scope'])} title={t`Scope`}>
+          <option value="all">{t`At least one researcher of the structure`}</option>
+          <option value="structure">{t`Both researchers in the structure`}</option>
+        </select>
+      )}
+      <select className={PAIR_SELECT} value={membership} onChange={(e) => onMembership(e.target.value as PairsParams['membership'])} title={t`Lab membership of the researchers`}>
+        <option value="all">{t`Every lab attribution`}</option>
+        <option value="associates">{t`Labs of the directory (members and associates)`}</option>
+        <option value="members">{t`Labs of the directory (members only)`}</option>
+      </select>
+    </>
+  );
+};
+
+/** What the two pair views show for a structure outside the university co-authorship network. */
+export const NotInNetwork: React.FC = () => (
+  <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+    <Trans>This structure is not part of the university co-authorship network.</Trans>
+  </div>
+);
+
+/** « Show more » under a pair table cut after its first rows; nothing when every row is shown. */
+export const ShowMore: React.FC<{ remaining: number; onMore: () => void }> = ({ remaining, onMore }) =>
+  remaining > 0 ? (
+    <div className="flex justify-center py-2">
+      <button type="button" onClick={onMore} className="text-xs text-muted dark:text-[#c3beb0] hover:underline cursor-pointer">
+        <Trans>Show more ({fmtNumber(remaining)} remaining)</Trans>
+      </button>
+    </div>
+  ) : null;
+
 /** Lab chips and reliability badges of one researcher of a pair. */
 export const AuthorCell: React.FC<{ author: PairAuthor }> = ({ author }) => {
   const { t } = useLingui();
@@ -152,25 +216,8 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
     return list;
   }, [tableData, sort]);
 
-  const poleCouples = useMemo(() => {
-    const poles = loaded?.poles ?? [];
-    const out: { value: PairRelation; label: string }[] = [];
-    poles.forEach((p, i) => poles.slice(i).forEach((q) => {
-      out.push({ value: `${p.acronym}|${q.acronym}`, label: `${p.acronym} × ${q.acronym}` });
-    }));
-    return out;
-  }, [loaded?.poles]);
+  if (data === 'none') return <NotInNetwork />;
 
-  if (data === 'none') {
-    return (
-      <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
-        <Trans>This structure is not part of the university co-authorship network.</Trans>
-      </div>
-    );
-  }
-
-  const select = 'input-soft !w-auto py-1 pr-7 text-xs cursor-pointer';
-  const check = 'inline-flex items-center gap-1.5 cursor-pointer';
   const sortBtn = (key: SortKey, label: string) => (
     <button
       type="button"
@@ -207,23 +254,17 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
     <div className="flex flex-col gap-4">
       <div className="glass-card p-4 flex flex-col gap-2.5 text-xs">
         <div className="flex flex-wrap items-center gap-2">
-          <select className={select} value={relation} onChange={(e) => setRelation(e.target.value as PairRelation)} title={t`Which pairs`}>
-            <option value="lab">{t`Researchers of different labs`}</option>
-            {poleCouples.length > 0 && <option value="pole">{t`Researchers of different poles`}</option>}
-            {poleCouples.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
-          </select>
-          {loaded?.structureLabs && (
-            <select className={select} value={scope} onChange={(e) => setScope(e.target.value as PairsParams['scope'])} title={t`Scope`}>
-              <option value="all">{t`At least one researcher of the structure`}</option>
-              <option value="structure">{t`Both researchers in the structure`}</option>
-            </select>
-          )}
-          <select className={select} value={membership} onChange={(e) => setMembership(e.target.value as PairsParams['membership'])} title={t`Lab membership of the researchers`}>
-            <option value="all">{t`Every lab attribution`}</option>
-            <option value="associates">{t`Labs of the directory (members and associates)`}</option>
-            <option value="members">{t`Labs of the directory (members only)`}</option>
-          </select>
-          <select className={select} value={minShared} onChange={(e) => setMinShared(Number(e.target.value))} title={t`Minimum joint publications`}>
+          <PairBaseFilters
+            poles={loaded?.poles}
+            relation={relation}
+            onRelation={setRelation}
+            showScope={!!loaded?.structureLabs}
+            scope={scope}
+            onScope={setScope}
+            membership={membership}
+            onMembership={setMembership}
+          />
+          <select className={PAIR_SELECT} value={minShared} onChange={(e) => setMinShared(Number(e.target.value))} title={t`Minimum joint publications`}>
             {[1, 2, 3, 5, 10].map((n) => (
               <option key={n} value={n}>{t`≥ ${n} joint publications`}</option>
             ))}
@@ -231,15 +272,15 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
           {loading && <Loader2 className="w-4 h-4 animate-spin text-muted-light" aria-label={t`Loading`} />}
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-muted dark:text-[#c3beb0]">
-          <label className={check} title={t`Distance between the OpenAlex field profiles of the two researchers, outside their joint publications`}>
+          <label className={PAIR_CHECK} title={t`Distance between the OpenAlex field profiles of the two researchers, outside their joint publications`}>
             <input type="checkbox" checked={distantOnly} onChange={(e) => setDistantOnly(e.target.checked)} className="accent-[#7048e8]" />
             <Trans>Distant disciplinary profiles only (distance ≥ {DISTANT_PROFILES})</Trans>
           </label>
-          <label className={check}>
+          <label className={PAIR_CHECK}>
             <input type="checkbox" checked={includePhd} onChange={(e) => setIncludePhd(e.target.checked)} className="accent-[#7048e8]" />
             <Trans>Include PhD students</Trans>
           </label>
-          <label className={check}>
+          <label className={PAIR_CHECK}>
             <input type="checkbox" checked={excludeLarge} onChange={(e) => setExcludeLarge(e.target.checked)} className="accent-[#7048e8]" />
             <Trans>Exclude large collaborations (more than {LARGE_COLLAB_MAX_AUTHORS} authors)</Trans>
           </label>
@@ -382,13 +423,7 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
                   ))}
                 </tbody>
               </table>
-              {rows.length > shown && (
-                <div className="flex justify-center py-2">
-                  <button type="button" onClick={() => setShown(shown + PAGE)} className="text-xs text-muted dark:text-[#c3beb0] hover:underline cursor-pointer">
-                    <Trans>Show more ({fmtNumber(rows.length - shown)} remaining)</Trans>
-                  </button>
-                </div>
-              )}
+              <ShowMore remaining={rows.length - shown} onMore={() => setShown(shown + PAGE)} />
             </div>
           )}
 

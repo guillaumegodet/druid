@@ -16,11 +16,12 @@ import {
   ChartStateContext,
 } from './EChartCard';
 import { numberLocale } from '../../lib/i18n';
-import { doiUrl } from '../../lib/doi';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { saveCsv } from '../../lib/download';
 import { inYear } from './yearRange';
 import { subTabClass } from './subTabClass';
+import { Pager, paginate } from './Pager';
+import { DoiTitle } from './DoiTitle';
 
 const PAGE_SIZE = 25;
 
@@ -294,9 +295,7 @@ const SignaturesTable: React.FC<{
       );
   }, [dataset.publications, range, status, query, seuil]);
 
-  const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
-  const currentPage = Math.min(page, pageCount - 1);
-  const pageRows = rows.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
+  const { pageCount, currentPage, pageRows } = paginate(rows, page, PAGE_SIZE);
 
   const authorsOf = (p: DashboardPublication) =>
     p.authorIds.map((id) => byId.get(id)).filter(Boolean).join(', ');
@@ -404,13 +403,7 @@ const SignaturesTable: React.FC<{
                   </td>
                   <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{authorsOf(p) || '—'}</td>
                   <td className="px-3 py-2 text-ink dark:text-[#f5f2ea]">
-                    {p.doi ? (
-                      <a href={doiUrl(p.doi) ?? undefined} target="_blank" rel="noreferrer" className="hover:underline">
-                        {p.title ?? p.doi}
-                      </a>
-                    ) : (
-                      p.title ?? '—'
-                    )}
+                    <DoiTitle title={p.title} doi={p.doi} />
                   </td>
                 </tr>
               );
@@ -419,19 +412,7 @@ const SignaturesTable: React.FC<{
         </table>
       </div>
 
-      {pageCount > 1 && (
-        <div className="flex items-center justify-between px-5 py-3 border-t border-ink/5 dark:border-white/5 text-sm text-muted dark:text-[#c3beb0]">
-          <button type="button" className="btn-pill px-3 py-1 text-[13px] disabled:opacity-40" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>
-            ← <Trans>Previous</Trans>
-          </button>
-          <span>
-            <Trans>Page {currentPage + 1} / {pageCount}</Trans>
-          </span>
-          <button type="button" className="btn-pill px-3 py-1 text-[13px] disabled:opacity-40" disabled={currentPage >= pageCount - 1} onClick={() => setPage(currentPage + 1)}>
-            <Trans>Next</Trans> →
-          </button>
-        </div>
-      )}
+      <Pager page={currentPage} pageCount={pageCount} onPage={setPage} />
     </div>
   );
 };
