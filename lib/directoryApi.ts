@@ -2,8 +2,8 @@
 // reads the storage (Grist today, PostgreSQL later for the directory), maps it to the
 // Druid model and keeps only what the user's rights allow: the browser no longer reads the raw rows.
 import { t } from '@lingui/core/macro';
-import type { FieldProvenance, FieldSourceDetail, IdentifierSourceDetail, Researcher, Structure } from '../types';
-import type { MembershipListEntry, SourceOrderEffectView, SourceOrders } from './directory/ports';
+import type { FieldProvenance, FieldSourceDetail, IdentifierSourceDetail, MembershipListEntry, Researcher, Structure } from '../types';
+import type { SourceOrderEffectView, SourceOrders } from './directory/ports';
 import type { AnnuaireColumnMeta } from './directory/annuaireWrite';
 import type { InstitutionInput } from './directory/institutionWrite';
 import type { DuplicatesDiff } from './directory/duplicates';

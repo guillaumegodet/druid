@@ -105,7 +105,7 @@ export const GRADE_RULE_SOURCE = 'grade_rule';
 const GRADE_RULE_INPUTS = new Set(['corps_grade', 'employment_type']);
 
 /** Membership type of the person's primary membership (the only one when none is marked primary), '' when none. */
-export const primaryMembershipType = async (trx: Transaction<DB>, personId: string): Promise<string> => {
+const primaryMembershipType = async (trx: Transaction<DB>, personId: string): Promise<string> => {
   const rows = await trx.selectFrom('membership').select(['type', 'role']).where('person_id', '=', personId).execute();
   const primary = rows.find((r) => String(r.role ?? '').toUpperCase() === 'PRINCIPAL') ?? (rows.length === 1 ? rows[0] : null);
   return String(primary?.type ?? '');

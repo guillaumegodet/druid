@@ -20,9 +20,8 @@
 //     records are written, so that the team labels of the members link to them
 //     (docs/domaines/binomes-reseau.md: the themes of a lab site).
 import { z } from 'zod';
-import { MEMBERSHIP_TYPES, StructureLevel, type MembershipConfirmation, type MembershipType, type Researcher, type Structure } from '../../types';
+import { MEMBERSHIP_TYPES, StructureLevel, type MembershipConfirmation, type MembershipListEntry, type MembershipType, type Researcher, type Structure } from '../../types';
 import { isConfirmationStale } from '../confirmation';
-import type { MembershipListEntry } from './ports';
 import type { Institution } from './gristMapping';
 import { canonicalGrade, membershipTypeOfGrade } from '../gradeAliases';
 import { noResearchDutyFromCell } from '../researchDuty';

@@ -1,5 +1,4 @@
-import { Presence } from '../types';
-import type { MembershipListEntry } from './directory/ports';
+import { Presence, type MembershipListEntry } from '../types';
 import { isFuzzyDatePast, normalizeFuzzyDate, todayIso } from './dates';
 import { normStatus } from './validation';
 import { normalizeAcronym } from './normalize';

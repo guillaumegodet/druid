@@ -4,7 +4,7 @@
 // identifier, so that a manager knows the value was chosen in SoVisu+ before changing it.
 import type { IdentifierSourceDetail } from '../types';
 
-export const SOVISUPLUS_SOURCES = new Set(['sovisuplus', 'sovisuplus:auth']);
+const SOVISUPLUS_SOURCES = new Set(['sovisuplus', 'sovisuplus:auth']);
 
 export interface SovisuplusMark {
   /** authenticated: proved by the researcher (ORCID, HAL); added: typed by library staff; removed: removed in SoVisu+. */

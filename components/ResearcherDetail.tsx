@@ -1,11 +1,10 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { ArrowLeft, Save, RefreshCw, FileDown, ExternalLink, ShieldCheck, X, Pencil, ImageOff, ClipboardList, Trash2 } from 'lucide-react';
-import { Researcher, Affiliation, Structure, StructureLevel, ViewState } from '../types';
+import { Researcher, Affiliation, Structure, StructureLevel, ViewState, type MembershipListEntry } from '../types';
 import { GristService } from '../lib/gristService';
 import { DirectoryApi } from '../lib/directoryApi';
 import { ExportService } from '../lib/exportService';
 import { canUseEstablishmentTools, getUserInfo, hasCapability } from '../lib/auth';
-import type { MembershipListEntry } from '../lib/directory/ports';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { PRESENCE_LABELS } from '../lib/researcherLabels';
 

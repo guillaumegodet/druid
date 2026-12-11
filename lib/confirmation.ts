@@ -10,11 +10,11 @@
 import type { Affiliation, MembershipConfirmation, Researcher } from '../types';
 
 /** Age after which a confirmation comes up « to confirm again » (it keeps counting for the staff). */
-export const CONFIRMATION_STALE_MONTHS = 18;
+const CONFIRMATION_STALE_MONTHS = 18;
 
 /** Filter values of the confirmation, and the legacy values of the former validation filter they replace. */
 export type ConfirmationState = 'confirmed' | 'to_reconfirm' | 'not_confirmed';
-export const CONFIRMATION_STATES: ConfirmationState[] = ['confirmed', 'to_reconfirm', 'not_confirmed'];
+const CONFIRMATION_STATES: ConfirmationState[] = ['confirmed', 'to_reconfirm', 'not_confirmed'];
 const LEGACY_FILTER_VALUES: Record<string, ConfirmationState> = { validated: 'confirmed', stale: 'to_reconfirm', not_validated: 'not_confirmed' };
 
 /** A filter value read from an URL or a saved report: the former validation values map to the new ones. */

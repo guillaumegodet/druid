@@ -3,7 +3,7 @@
 // PostgreSQL (lib/directory/pg/*); the Grist one, kept since the migration
 // (docs/decisions/0001-postgresql-seul-stockage.md), was
 // removed with the Grist storage. Types only: no module imports an implementation through this file.
-import type { FieldProvenance, FieldSourceDetail, IdentifierSourceDetail, MembershipConfirmation, Researcher, Structure } from '../../types';
+import type { FieldProvenance, FieldSourceDetail, IdentifierSourceDetail, MembershipConfirmation, MembershipListEntry, Researcher, Structure } from '../../types';
 import type { ValidationInfo } from '../validation';
 import type { DuplicatesDiff } from './duplicates';
 import type { AbesExportMark, GristRecord, Institution, MergeLogEntry } from './gristMapping';
@@ -95,16 +95,6 @@ export interface WriteAudit {
   count: number;
 }
 
-/** What a reliable list writes on one membership (confirmMemberships). */
-export interface MembershipListEntry {
-  recordId: number;
-  /** Confirmation by the list; `null` removes it; absent leaves it as it is. */
-  confirmation?: MembershipConfirmation | null;
-  /** Membership end (YYYY, YYYY-MM or YYYY-MM-DD): the person leaves or left the lab. */
-  endDate?: string;
-  /** Clears the person's employment end (a past end contradicted by the list: manual correction of employment_end). */
-  clearEmploymentEnd?: boolean;
-}
 
 export interface CommandContext {
   scope: DirectoryScope;

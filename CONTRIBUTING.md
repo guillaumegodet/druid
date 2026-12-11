@@ -120,6 +120,21 @@ Un commentaire qui renvoie à un document cite une décision ou une fiche du dé
 nom. Le build du site (job `docs-site`) vérifie les liens entre pages et leurs ancres. Langue des commentaires et
 glossaire : [conventions de code](docs/contribuer/conventions.md).
 
+## Santé du code
+
+`npm run lint:health`, lancé par la CI, enchaîne trois contrôles :
+
+| Contrôle | Outil | Échoue sur |
+|---|---|---|
+| `lint:dead` | knip (`knip.json`) | un fichier que rien n'importe, un export ou un type exporté que personne n'utilise, une dépendance inutile ou absente de `package.json` |
+| `lint:deps` | dependency-cruiser (`.dependency-cruiser.cjs`) | un nouveau cycle d'imports (y compris `import type`), un composant qui importe le serveur, `lib/` ou le serveur qui importe un composant, un import de `lib/gristCopy/` hors de son script |
+| `lint:dup` | jscpd (`.jscpd.json`) | une duplication (8 lignes et 70 jetons au moins, tests exclus) qui dépasse le seuil du fichier |
+
+Un export qui ne sert qu'à son propre fichier perd son `export`. Les cycles déjà présents sont listés dans
+`.dependency-cruiser-known-violations.json` : on ne régénère ce fichier (`npm run lint:deps:baseline`) que pour le
+raccourcir, après avoir cassé un cycle. Le seuil de duplication ne fait que baisser : une PR qui factorise des clones
+l'abaisse à la nouvelle mesure.
+
 ## Dépendances
 
 Dependabot ouvre une PR à chaque alerte de sécurité, et des PR mensuelles groupées pour les mises à jour

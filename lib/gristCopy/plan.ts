@@ -3,7 +3,7 @@
 // The former Grist document of an instance is a read-only copy, refreshed every night: the managers keep their work
 // tables and their `Ref` columns to the Annuaire (D4). It is the last use of Grist, kept until October 2027 at least
 // (docs/decisions/0001-postgresql-seul-stockage.md); nothing but scripts/copy_pg_to_grist.ts imports lib/gristCopy/
-// (gristCopyIsolation.test.ts), so that removing it is one folder, one script and one ofelia job.
+// (rule grist-copy-isolated, .dependency-cruiser.cjs): removing it is one folder, one script and one ofelia job.
 // The source is the PostgreSQL « tables » view (lib/directory/pg/tableClient.ts), which shows the migrated tables as
 // the document they came from, with the same row ids: a row is added, updated or removed by its id, so the references
 // stay right.

@@ -9,7 +9,7 @@ import QuiOu from '../../../../../components/QuiOu.astro';
 
 <QuiOu
 	profils="Druid administrators"
-	menu="People › To process › Tasks; People › To process › Source conflicts; record › Report a correction"
+	menu="People › To process › Tasks; People › To process › Source conflicts; People › To process › Off-reference values; record › Report a correction"
 	disponibilite="instances where task tracking is enabled"
 />
 
@@ -142,6 +142,20 @@ Below the list, **Recent imports** shows the latest file and site imports, with 
 birth, grade) they still bring. **Cancel this import's values** removes them: the records take the value of the other
 sources (or of the manual correction) again. The records, memberships and identifiers the import created stay: correct
 them by hand if the import was wrong.
+
+## Off-reference values
+
+The **Off-reference values** tab lists what clutters the filter menus of the list, with the number of records
+concerned. Each value opens the filtered list in a new tab.
+
+| Section | What it lists | What to do |
+|---|---|---|
+| **Grades outside the typology** | Grades that are not a code of the typology (former labels, values typed by hand). | Correct the records, or ask for the code to be added to the typology. |
+| **Unknown team labels** | Labels naming no team declared under the lab of the primary affiliation (list numbers E1, former teams, services). | Declare the team in Structures, or correct the records. |
+| **Labs without declared teams** | Labs whose records carry team labels while no team is declared. | Declare the lab's teams first: the records whose label is the acronym of a new team are linked to it when it is created. |
+
+In the **Grade** and **Team** filters of the list, these values are in italics, followed by « (off-reference) », after
+the others. Hovering a grade code shows its label.
 
 ## What happens next
 

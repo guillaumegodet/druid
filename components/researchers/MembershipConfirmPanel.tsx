@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ShieldCheck, X, LogOut, RefreshCw } from 'lucide-react';
-import type { Researcher } from '../../types';
-import type { MembershipListEntry } from '../../lib/directory/ports';
+import type { MembershipListEntry, Researcher } from '../../types';
 import { formatFuzzyDate, isFuzzyDatePast, normalizeFuzzyDate, todayIso } from '../../lib/dates';
 import { apiErrorText } from '../../lib/apiErrors';
 import { Trans, useLingui } from '@lingui/react/macro';

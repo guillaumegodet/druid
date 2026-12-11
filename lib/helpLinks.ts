@@ -65,6 +65,7 @@ export const TODO_TAB_HELP: Record<TodoTab, string> = {
   taches: '/guides/personnes/taches-a-traiter/',
   conflits: '/guides/personnes/taches-a-traiter/',
   sources: '/guides/personnes/taches-a-traiter/',
+  valeurs: '/guides/personnes/taches-a-traiter/#les-valeurs-hors-référentiel',
   fusions: '/guides/personnes/traiter-un-doublon/',
 };
 
@@ -90,6 +91,7 @@ export const EN_ANCHORS: Record<string, string> = {
   'comment-les-auteurs-sont-reconnus': 'how-authors-are-recognised',
   'la-vue-sources-du-tableau-de-bord': 'the-sources-view-of-the-dashboard',
   'effectifs-de-lannuaire': 'directory-headcount',
+  'les-valeurs-hors-référentiel': 'off-reference-values',
 };
 
 /**

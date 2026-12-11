@@ -9,7 +9,7 @@ import QuiOu from '../../../../components/QuiOu.astro';
 
 <QuiOu
 	profils="Administrateurs Druid"
-	menu="Personnel › À traiter › Tâches ; Personnel › À traiter › Conflits de sources ; fiche › Signaler une correction"
+	menu="Personnel › À traiter › Tâches ; Personnel › À traiter › Conflits de sources ; Personnel › À traiter › Valeurs hors référentiel ; fiche › Signaler une correction"
 	disponibilite="instances où le suivi des tâches est activé"
 />
 
@@ -145,6 +145,20 @@ Sous la liste, **Imports récents** montre les derniers imports de fichier et de
 (date de naissance, grade) qu'ils apportent encore. **Annuler les valeurs de cet import** les retire : les fiches
 reprennent la valeur des autres sources (ou de la correction manuelle). Les fiches, appartenances et identifiants créés
 par l'import restent : à corriger à la main si l'import était erroné.
+
+## Les valeurs hors référentiel
+
+L'onglet **Valeurs hors référentiel** recense ce qui encombre les menus des filtres de la liste, avec le nombre de
+fiches concernées. Chaque valeur ouvre la liste filtrée dans un nouvel onglet.
+
+| Rubrique | Ce qu'elle liste | Que faire |
+|---|---|---|
+| **Grades hors typologie** | Grades qui ne sont pas un code de la typologie (anciens libellés, valeurs saisies à la main). | Corriger les fiches, ou demander l'ajout du code à la typologie. |
+| **Libellés d'équipe inconnus** | Libellés qui ne nomment aucune équipe déclarée sous le labo du rattachement principal (numéros de liste E1, anciennes équipes, services). | Déclarer l'équipe dans Structures, ou corriger les fiches. |
+| **Labos sans équipe déclarée** | Labos dont les fiches portent des libellés d'équipe alors qu'aucune équipe n'est déclarée. | Déclarer d'abord les équipes du labo : les fiches dont le libellé est l'acronyme d'une nouvelle équipe y sont rattachées à sa création. |
+
+Dans les filtres **Grade** et **Équipe** de la liste, ces valeurs sont en italique, suivies de « (hors référentiel) »,
+après les autres. Le libellé d'un code de grade s'affiche au survol.
 
 ## Ce qui se passe ensuite
 

@@ -1,15 +1,11 @@
 import { t } from '@lingui/core/macro';
-import { Researcher, Structure, StructureLevel } from '../types';
+import { MembershipListEntry, Researcher, Structure, StructureLevel } from '../types';
 import { purgeStoredDirectory } from './directoryStorage';
 
 
 // --- LDAP sync: diff structures (Phase 1, read only) ---
 
-import { LdapDuplicateKind } from './mergeProposal';
-
 import { DirectoryApi } from './directoryApi';
-import { DuplicatesDiff } from './directory/duplicates';
-import type { MembershipListEntry } from './directory/ports';
 import type { LdapDiff, LdapCandidatesDiff, LdapResolved, StructuresLdapDiff } from './directory/ldap';
 // Alignments (types, pure computations, unified view) moved to lib/directory/alignments.ts (migration plan, lot 2 e),
 // re-exported for the existing importers.
@@ -22,8 +18,6 @@ import { i18nAlignTexts } from './alignTextsI18n';
 export type {
   LdapDiff, StructuresLdapDiff, LdapResolved, LdapCandidatesDiff,
 } from './directory/ldap';
-// Moved to lib/directory/duplicates.ts (migration plan, lot 2 c), re-exported for the existing importers.
-export type { DuplicatesDiff };
 import { Institution, MergeLogEntry, fromGristDate } from './directory/gristMapping';
 // Moved to lib/directory/gristMapping.ts (migration plan, lot 1), re-exported for the existing importers.
 export { groupQualifiedRows } from './directory/gristMapping';
@@ -35,7 +29,6 @@ import { makeLocalId } from './directory/structureWrite';
 export { resolveNewStructureLocalId } from './directory/structureWrite';
 export { planAffiliationRows };
 export type { AnnuaireColumnMeta } from './directory/annuaireWrite';
-export type { LdapDuplicateKind };
 
 // Every read and write of the directory goes through the domain API (lib/directoryApi.ts → /api/v1,
 // docs/decisions/0001-postgresql-seul-stockage.md): this module no longer talks to Grist.

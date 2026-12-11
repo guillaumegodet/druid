@@ -11,7 +11,6 @@ import type { FieldProvenance, Researcher } from '../types';
 export const RESEARCH_DUTY_CHECKED = 'checked';
 export const RESEARCH_DUTY_UNCHECKED = 'unchecked';
 export const RESEARCH_DUTY_UNVERIFIED = 'unverified';
-export const RESEARCH_DUTY_VALUES = [RESEARCH_DUTY_CHECKED, RESEARCH_DUTY_UNCHECKED, RESEARCH_DUTY_UNVERIFIED] as const;
 
 /** Sources whose value nobody checked: the former HR label of Grist. */
 const UNCHECKED_SOURCES = new Set(['legacy']);

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Search, Filter, Users, Merge, SlidersHorizontal, X, FlaskConicalOff } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { MEMBERSHIP_TYPES } from '../../types';
+import { gradeReferenceLabel } from '../../lib/offReference';
 import { MultiSelectFilter } from './MultiSelectFilter';
 import { LDAP_ACCOUNT_LABELS, MEMBERSHIP_LABELS, PRESENCE_LABELS } from '../../lib/researcherLabels';
 import { EMPLOYER_EXTERNAL, EMPLOYER_HOME, EMPLOYER_NONE, LDAP_ACCOUNT_VALUES, PRESENCE_VALUES, isInternalShortcut } from '../../lib/presenceFilter';
@@ -58,6 +59,8 @@ interface FilterPanelProps {
   employers: string[];
   labs: string[];
   teams: string[];
+  /** Team labels naming no team declared under their lab (lib/offReference.ts): in italics, after the others. */
+  offReferenceTeams?: ReadonlySet<string>;
   grades: string[];
   contractTypes: string[];
   poles: string[];
@@ -71,7 +74,7 @@ interface FilterPanelProps {
   onSetNoResearchDuty?: (value: boolean) => void;
 }
 
-type Option = { value: string; label: string };
+type Option = { value: string; label: string; hint?: string; offReference?: boolean };
 
 /** Toggle chip of the « More filters » panel (one per option, no nested dropdown). */
 const ToggleChip: React.FC<{ active: boolean; onClick: () => void; children: React.ReactNode }> = ({ active, onClick, children }) => (
@@ -137,7 +140,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
   filterDateStart, filterDateEnd, onDateStartChange, onDateEndChange,
   idFilters, onIdFiltersChange,
   onClearFilters,
-  employers, labs, teams, grades, contractTypes, poles,
+  employers, labs, teams, offReferenceTeams, grades, contractTypes, poles,
   selectedCount, onOpenGroupModal,
   mergeRowIds, onMergeResearchers, onSetNoResearchDuty,
 }) => {
@@ -149,7 +152,19 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
   const showParcours = !!parcoursCount && !!onParcoursChange;
 
   const toOptions = (values: string[]): Option[] => values.map((v) => ({ value: v, label: v }));
-  const teamOptions: Option[] = [...toOptions(teams), { value: TEAM_NONE, label: t`Not specified` }];
+  // Values outside the reference (lot 6 of the value consolidation): in italics, « (off-reference) », after the others.
+  const offLabel = (v: string) => t`${v} (off-reference)`;
+  const inReferenceFirst = (a: Option, b: Option) => Number(!!a.offReference) - Number(!!b.offReference);
+  const teamOptions: Option[] = [
+    ...teams.map((v): Option => (offReferenceTeams?.has(v)
+      ? { value: v, label: offLabel(v), offReference: true, hint: t`No team of this name is declared under the lab` }
+      : { value: v, label: v })).sort(inReferenceFirst),
+    { value: TEAM_NONE, label: t`Not specified` },
+  ];
+  const gradeOptions: Option[] = grades.map((v): Option => {
+    const label = gradeReferenceLabel(v);
+    return label ? { value: v, label: v, hint: label } : { value: v, label: offLabel(v), offReference: true, hint: t`Not a code of the grade typology` };
+  }).sort(inReferenceFirst);
   const membershipOptions: Option[] = [
     ...MEMBERSHIP_TYPES.map((m) => ({ value: m, label: t(MEMBERSHIP_LABELS[m]) })),
     { value: MEMBERSHIP_NONE, label: t`Not specified` },
@@ -307,7 +322,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
       />
       <MultiSelectFilter
         label={t`Grade`}
-        options={toOptions(grades)}
+        options={gradeOptions}
         selected={filterGrades}
         onChange={onGradeChange}
       />
