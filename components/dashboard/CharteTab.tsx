@@ -19,15 +19,10 @@ import { numberLocale } from '../../lib/i18n';
 import { doiUrl } from '../../lib/doi';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { saveCsv } from '../../lib/download';
+import { inYear } from './yearRange';
+import { subTabClass } from './subTabClass';
 
 const PAGE_SIZE = 25;
-
-const subBtn = (active: boolean) =>
-  `pill px-3 py-1 text-xs transition-colors cursor-pointer ${
-    active
-      ? 'bg-accent text-ink shadow-nav-active'
-      : 'bg-white/50 dark:bg-white/5 text-muted dark:text-[#c3beb0] hover:bg-white dark:hover:bg-white/10'
-  }`;
 
 /** Distribution of compliance scores (%) with a marker at the current threshold. */
 export const CharteScoresChart: React.FC<{
@@ -282,9 +277,7 @@ const SignaturesTable: React.FC<{
     return dataset.publications
       .filter(
         (p): p is DashboardPublication =>
-          typeof p.year === 'number' &&
-          p.year >= range.start &&
-          p.year <= range.end &&
+          inYear(p, range) &&
           p.charte != null &&
           p.charte.score != null,
       )
@@ -349,7 +342,7 @@ const SignaturesTable: React.FC<{
               <button
                 key={key}
                 type="button"
-                className={subBtn(status === key)}
+                className={subTabClass(status === key)}
                 onClick={() => {
                   setStatus(key);
                   setPage(0);

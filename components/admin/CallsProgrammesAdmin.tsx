@@ -6,10 +6,10 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { numberLocale } from '../../lib/i18n';
 import type { ProgrammeAdminView, CollectionView } from '../../lib/calls/pg';
 import { FUNDER_CATEGORY_LABELS } from '../dashboard/fundersAggregates';
+import { fmtNumber } from '../../lib/format';
 
 const fmtDateTime = (iso: string) =>
   new Date(iso).toLocaleString(numberLocale(), { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-const nf = (v: number) => v.toLocaleString(numberLocale());
 
 /**
  * @component CallsProgrammesAdmin
@@ -124,9 +124,9 @@ export const CallsProgrammesAdmin: React.FC = () => {
                     <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{kindLabel[p.kind]}</td>
                     <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{sourceLabel(p.source)}</td>
                     <td className="px-3 py-2 text-right tabular-nums text-ink dark:text-[#f5f2ea]" title={t`Open or forthcoming / total`}>
-                      {nf(p.openCalls)} <span className="text-muted dark:text-[#c3beb0]">/ {nf(p.calls)}</span>
+                      {fmtNumber(p.openCalls)} <span className="text-muted dark:text-[#c3beb0]">/ {fmtNumber(p.calls)}</span>
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-ink dark:text-[#f5f2ea]">{nf(p.matches)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-ink dark:text-[#f5f2ea]">{fmtNumber(p.matches)}</td>
                     <td className="px-3 py-2 text-muted dark:text-[#c3beb0] whitespace-nowrap">{p.lastCollectedAt ? fmtDateTime(p.lastCollectedAt) : <Trans>never</Trans>}</td>
                     <td className="px-3 py-2">
                       <label className="inline-flex items-center gap-2 cursor-pointer">
@@ -167,10 +167,10 @@ export const CallsProgrammesAdmin: React.FC = () => {
                     <td className="px-4 py-2 whitespace-nowrap text-ink dark:text-[#f5f2ea]">{fmtDateTime(c.startedAt)}</td>
                     <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{sourceLabel(c.source)}</td>
                     <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{c.programmeIds.join(', ')}</td>
-                    <td className="px-3 py-2 text-right tabular-nums">{nf(c.callsSeen)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums">{nf(c.callsNew)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums">{nf(c.callsUpdated)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums">{nf(c.detailsFetched)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums">{fmtNumber(c.callsSeen)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums">{fmtNumber(c.callsNew)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums">{fmtNumber(c.callsUpdated)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums">{fmtNumber(c.detailsFetched)}</td>
                     <td className="px-3 py-2">
                       {c.status === 'running' ? <span className="text-muted dark:text-[#c3beb0]"><Trans>running</Trans></span>
                         : c.status === 'failed' ? <span className="text-red-700 dark:text-red-300" title={c.error}><Trans>failed</Trans></span>

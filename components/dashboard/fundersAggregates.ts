@@ -10,6 +10,7 @@ import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { DashboardPublication } from './types';
 import { YearRange } from './overviewAggregates';
+import { inYear } from './yearRange';
 
 export type FunderCategory =
   | 'ANR'
@@ -100,8 +101,6 @@ export function canonFunderName(name: string): string {
   return (name || '').trim();
 }
 
-const inRange = (p: DashboardPublication, range: YearRange) =>
-  typeof p.year === 'number' && p.year >= range.start && p.year <= range.end;
 
 /** Distinct canonical funders of a publication (funders + funderName of the awards). */
 export function fundersOf(p: DashboardPublication): string[] {
@@ -147,7 +146,7 @@ export function aggregateFunders(
   pubs: DashboardPublication[],
   range: YearRange,
 ): FundersAggregates {
-  const scoped = pubs.filter((p) => inRange(p, range));
+  const scoped = pubs.filter((p) => inYear(p, range));
   const funded = scoped.filter(hasFunding);
 
   const funderCounts = new Map<string, number>();
@@ -255,7 +254,7 @@ export function aggregateCategoryByLabo(
 ): LaboCategoryRow[] {
   const m = new Map<string, LaboCategoryRow>();
   for (const p of pubs) {
-    if (!inRange(p, range) || !hasFunding(p)) continue;
+    if (!inYear(p, range) || !hasFunding(p)) continue;
     const cats = new Set(fundersOf(p).map(funderCategory));
     const labos = Array.from(new Set(p.sousStructures.filter(Boolean)));
     for (const labo of labos.length ? labos : ['Non réparti']) {

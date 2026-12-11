@@ -51,7 +51,8 @@ import { researchersOfSlug } from '../lib/staffDirectoryAggregates';
 import { HelpButton } from './HelpButton';
 import { visibleTabKeys } from './dashboard/tabAvailability';
 import { DASHBOARD_TAB_HELP } from '../lib/helpLinks';
-
+import { fmtNumber } from '../lib/format';
+import { subTabClass } from './dashboard/subTabClass';
 
 interface DashboardPageProps {
   /** druid-biblio slug to preselect (e.g. from a Structure record); null = default. */
@@ -349,14 +350,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       citations += p.citedByCount ?? 0;
       if (p.isInternational != null) { intlKnown++; if (p.isInternational) intl++; }
     }
-    const n = (v: number) => v.toLocaleString(numberLocale());
     const out: Partial<Record<DashboardFamily, { value: string; label: string }>> = {
-      publications: { value: n(pubs), label: t`publications` },
-      impact: { value: n(citations), label: t`citations` },
+      publications: { value: fmtNumber(pubs), label: t`publications` },
+      impact: { value: fmtNumber(citations), label: t`citations` },
     };
     if (intlKnown > 0) out.collaborations = { value: `${Math.round((intl / intlKnown) * 100)} %`, label: t`international` };
     const people = staffResearchers?.length ?? scopedData.members?.length ?? 0;
-    if (people > 0) out.people = { value: n(people), label: t`members` };
+    if (people > 0) out.people = { value: fmtNumber(people), label: t`members` };
     return out;
   }, [scopedData, range, staffResearchers, t]);
 
@@ -381,12 +381,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       active
         ? 'bg-ink text-white dark:bg-accent dark:text-ink shadow-nav-active'
         : 'bg-white/60 dark:bg-white/10 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15'
-    }`;
-  const viewBtn = (active: boolean) =>
-    `pill px-3 py-1 text-xs transition-colors cursor-pointer ${
-      active
-        ? 'bg-accent text-ink shadow-nav-active'
-        : 'bg-white/50 dark:bg-white/5 text-muted dark:text-[#c3beb0] hover:bg-white dark:hover:bg-white/10'
     }`;
 
   const isAdmin = getRoles().includes('admin');
@@ -527,7 +521,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 type="button"
                 role="tab"
                 aria-selected={tab === x.key}
-                className={viewBtn(tab === x.key)}
+                className={subTabClass(tab === x.key)}
                 title={t(x.hint)}
                 onClick={() => goTo(x.key)}
               >

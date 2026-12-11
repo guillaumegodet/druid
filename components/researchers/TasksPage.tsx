@@ -9,7 +9,6 @@ import {
 } from '../../lib/tasks';
 import type { TasksState } from '../../hooks/useTasks';
 import { apiErrorText } from '../../lib/apiErrors';
-import { numberLocale } from '../../lib/i18n';
 import { translateApiError } from '../../lib/apiErrors';
 import { buildTaskEmail, hasTaskEmail, mailtoUrl } from '../../lib/taskEmailTemplates';
 import { copyToClipboard } from '../../lib/clipboard';
@@ -19,6 +18,7 @@ import { GristService } from '../../lib/gristService';
 import { BulkDepartureModal } from './BulkDepartureModal';
 import { DuplicateQualifyPanel, type QualifyMode } from './DuplicateQualifyPanel';
 import { AssigneeSelect } from './AssigneeSelect';
+import { SHORT_DATE_TIME, fmtDateTime } from '../../lib/format';
 
 interface Props {
   state: TasksState;
@@ -56,7 +56,6 @@ const STATUS_TONE: Record<TaskStatus, string> = {
   resolue_auto: 'bg-[rgba(31,122,77,.15)] text-[#1f7a4d] dark:text-[#5fd39a]',
 };
 
-const fmtDate = (iso: string): string => (iso ? new Date(iso).toLocaleString(numberLocale(), { dateStyle: 'short', timeStyle: 'short' }) : '');
 
 /** « À traiter › Tâches » tab (docs/domaines/taches-doublons.md): filters, table, inline detail
  * with the event log and the workflow actions. Statuses come from lib/tasks (same table as the
@@ -283,7 +282,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
                           <td className="px-3 py-2 text-muted dark:text-[#8f897c]">{x.canal in CANAL_LABELS ? i18n._(CANAL_LABELS[x.canal as TaskCanal]) : x.canal}</td>
                           <td className="px-3 py-2"><span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${STATUS_TONE[x.statut]}`}>{i18n._(STATUS_LABELS[x.statut])}</span></td>
                           <td className="px-3 py-2 text-muted dark:text-[#8f897c]">{x.assignee || x.pris_par || '—'}</td>
-                          <td className="px-3 py-2 text-muted dark:text-[#8f897c] whitespace-nowrap">{fmtDate(x.cree_le)}</td>
+                          <td className="px-3 py-2 text-muted dark:text-[#8f897c] whitespace-nowrap">{fmtDateTime(x.cree_le, SHORT_DATE_TIME)}</td>
                         </tr>
                         {openId === x.id && (
                           <tr className="border-t border-ink/5 dark:border-white/5 bg-white/50 dark:bg-white/[.03]">
@@ -399,11 +398,11 @@ const TaskDetail: React.FC<{
     <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-5 text-[13px]">
       <div className="space-y-3">
         <div className="flex flex-wrap gap-x-5 gap-y-1 text-[12px] text-muted dark:text-[#8f897c]">
-          <span><Trans>Created by</Trans> <b className="text-ink dark:text-[#f5f2ea]">{task.cree_par}</b> · {fmtDate(task.cree_le)}</span>
-          {task.pris_par && <span><Trans>Taken over by</Trans> <b className="text-ink dark:text-[#f5f2ea]">{task.pris_par}</b> · {fmtDate(task.pris_le)}</span>}
-          {task.fait_par && <span><Trans>Closed by</Trans> <b className="text-ink dark:text-[#f5f2ea]">{task.fait_par}</b> · {fmtDate(task.fait_le)}</span>}
+          <span><Trans>Created by</Trans> <b className="text-ink dark:text-[#f5f2ea]">{task.cree_par}</b> · {fmtDateTime(task.cree_le, SHORT_DATE_TIME)}</span>
+          {task.pris_par && <span><Trans>Taken over by</Trans> <b className="text-ink dark:text-[#f5f2ea]">{task.pris_par}</b> · {fmtDateTime(task.pris_le, SHORT_DATE_TIME)}</span>}
+          {task.fait_par && <span><Trans>Closed by</Trans> <b className="text-ink dark:text-[#f5f2ea]">{task.fait_par}</b> · {fmtDateTime(task.fait_le, SHORT_DATE_TIME)}</span>}
           {task.origine && task.origine !== 'manuel' && <span className="italic">{task.origine}</span>}
-          {task.verifie_le && <span><Trans>Verified</Trans> {fmtDate(task.verifie_le)}</span>}
+          {task.verifie_le && <span><Trans>Verified</Trans> {fmtDateTime(task.verifie_le, SHORT_DATE_TIME)}</span>}
         </div>
         {task.description && <p className="whitespace-pre-wrap text-ink dark:text-[#f5f2ea]">{task.description}</p>}
         {task.statut === 'en_attente' && task.attente_motif && <p><Trans>Waiting for:</Trans> <i>{task.attente_motif}</i></p>}
@@ -491,7 +490,7 @@ const TaskDetail: React.FC<{
           <ul className="space-y-1.5 max-h-64 overflow-auto pr-1">
             {events.map((ev) => (
               <li key={ev.id} className="text-[12px]">
-                <span className="text-muted-light dark:text-[#8f897c]">{fmtDate(ev.date)}</span> · <b className="text-ink dark:text-[#f5f2ea]">{ev.auteur}</b> · {ev.action in EVENT_ACTION_LABELS ? i18n._(EVENT_ACTION_LABELS[ev.action as TaskEventAction]) : ev.action}
+                <span className="text-muted-light dark:text-[#8f897c]">{fmtDateTime(ev.date, SHORT_DATE_TIME)}</span> · <b className="text-ink dark:text-[#f5f2ea]">{ev.auteur}</b> · {ev.action in EVENT_ACTION_LABELS ? i18n._(EVENT_ACTION_LABELS[ev.action as TaskEventAction]) : ev.action}
                 {ev.detail && <div className="text-muted dark:text-[#8f897c] whitespace-pre-wrap pl-2 border-l border-ink/10 dark:border-white/10 ml-1">{ev.detail}</div>}
               </li>
             ))}

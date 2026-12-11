@@ -25,6 +25,7 @@ import { Building2 } from 'lucide-react';
 import { VIEW_HELP } from '../../lib/helpLinks';
 import { ViewState } from '../../types';
 import { hasCapability } from '../../lib/auth';
+import { fmtDateTime } from '../../lib/format';
 import {
   StatCard, ProposalRow, PixelBtn, MatchedBadge, MixedBtn, RejectBtn, MixedSection, ArbitrageCard,
   IdrefCandidateLine, AlignCandidateLine, ExistingPill,
@@ -577,7 +578,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
   // page only reviews the already computed candidates — a click would reach the SPA fallback.
   const canRun = hasCapability('HAS_SERVER_JOBS');
   const anyRunning = sources.some((s) => !!progress?.[s]?.running);
-  const generatedAt = diff ? new Date(diff.generatedAt).toLocaleString(numberLocale()) : '';
+  const generatedAt = fmtDateTime(diff?.generatedAt);
   const melees = useMemo<ReviewMixedItem[]>(() => sources.flatMap((s) => diff?.melees?.[s] || []), [diff, sources]);
   const groupBtn = (g: AlignGroup, icon: React.ReactNode, label: React.ReactNode, title?: string) => (
     <button onClick={() => setGroup(g)} title={title} className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-disp text-[13px] font-semibold transition-colors ${group === g ? 'bg-ink text-white dark:bg-accent dark:text-ink shadow-nav-active' : 'text-muted dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea]'}`}>

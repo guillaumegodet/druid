@@ -25,6 +25,7 @@ import { numberLocale } from '../../lib/i18n';
 import { hasCapability } from '../../lib/auth';
 import { apiErrorText } from '../../lib/apiErrors';
 import { usePersistedState } from '../../lib/usePersistedState';
+import { fmtNumber, pctLabel } from '../../lib/format';
 import {
   MIN_SIGNATURE_COUNT,
   computePeerRelativeSdgSignature,
@@ -44,7 +45,6 @@ export const SdgBarChart: React.FC<{
 }> = ({ agg, exportName = 'sdg-repartition', onSelect }) => {
   const t = useVizTheme();
   const { t: tr } = useLingui();
-  const nf = (n: number) => n.toLocaleString(numberLocale());
   // Reversed: ECharts draws the first category at the bottom.
   const rows = useMemo(() => [...agg.byGoal].reverse(), [agg.byGoal]);
   const option = useMemo(
@@ -55,7 +55,7 @@ export const SdgBarChart: React.FC<{
         axisPointer: { type: 'shadow' },
         formatter: (p: { dataIndex: number }[]) => {
           const r = rows[p[0].dataIndex];
-          return `${sdgLabel(r.id)}<br/>${tr`${nf(r.count)} publication(s) — ${r.pctTagged} % of the tagged publications, ${r.pctTotal} % of the corpus`}`;
+          return `${sdgLabel(r.id)}<br/>${tr`${fmtNumber(r.count)} publication(s) — ${r.pctTagged} % of the tagged publications, ${r.pctTotal} % of the corpus`}`;
         },
         ...baseTooltip(t),
       },
@@ -79,7 +79,7 @@ export const SdgBarChart: React.FC<{
   return (
     <EChartCard
       title={tr`Publications by Sustainable Development Goal`}
-      subtitle={tr`${nf(agg.tagged)} tagged publication(s) · a publication counts in each of its goals`}
+      subtitle={tr`${fmtNumber(agg.tagged)} tagged publication(s) · a publication counts in each of its goals`}
       option={option}
       exportName={exportName}
       height={Math.max(260, rows.length * 32 + 80)}
@@ -138,7 +138,6 @@ const MAX_PEER_RORS = 15;
 const SdgPeerSignatureChart: React.FC<{ data: SdgPeerSignature[]; peerCount: number }> = ({ data, peerCount }) => {
   const t = useVizTheme();
   const { t: tr } = useLingui();
-  const nf = (n: number) => n.toLocaleString(numberLocale());
   const rows = useMemo(() => [...data].reverse(), [data]);
   const option = useMemo(
     () => ({
@@ -148,7 +147,7 @@ const SdgPeerSignatureChart: React.FC<{ data: SdgPeerSignature[]; peerCount: num
         axisPointer: { type: 'shadow' },
         formatter: (p: { dataIndex: number }[]) => {
           const d = rows[p[0].dataIndex];
-          return `${sdgLabel(d.id)}<br/>${tr`${nf(d.count)} publication(s) — ${(d.share * 100).toFixed(1)} % of the local goals vs ${(d.peerShare * 100).toFixed(1)} % in the peer group (× ${d.ratio.toFixed(2)})`}`;
+          return `${sdgLabel(d.id)}<br/>${tr`${fmtNumber(d.count)} publication(s) — ${(d.share * 100).toFixed(1)} % of the local goals vs ${(d.peerShare * 100).toFixed(1)} % in the peer group (× ${d.ratio.toFixed(2)})`}`;
         },
         ...baseTooltip(t),
       },
@@ -173,7 +172,7 @@ const SdgPeerSignatureChart: React.FC<{ data: SdgPeerSignature[]; peerCount: num
   return (
     <EChartCard
       title={tr`Goals vs the peer group`}
-      subtitle={tr`Local share of each goal / share in the group of ${nf(peerCount)} selected peers (OpenAlex, all years) · goals with ≥ ${MIN_SIGNATURE_COUNT} local publications`}
+      subtitle={tr`Local share of each goal / share in the group of ${fmtNumber(peerCount)} selected peers (OpenAlex, all years) · goals with ≥ ${MIN_SIGNATURE_COUNT} local publications`}
       option={option}
       exportName="sdg-pairs"
       height={Math.max(260, rows.length * 30 + 90)}
@@ -189,7 +188,6 @@ const SdgPeerSignatureChart: React.FC<{ data: SdgPeerSignature[]; peerCount: num
  */
 const SdgPeerSection: React.FC<{ dataset: DashboardDataset; range: YearRange }> = ({ dataset, range }) => {
   const { t: tr } = useLingui();
-  const nf = (n: number) => n.toLocaleString(numberLocale());
   const ownRor = dataset.benchmark?.openalex.ror ?? null;
   const [selectedPeerRors] = usePersistedState<string[]>(`druid-benchmark-peers:${dataset.slug}`, []);
   const [peerData, setPeerData] = useState<PeerSdgDistributionResponse | null>(null);
@@ -236,7 +234,7 @@ const SdgPeerSection: React.FC<{ dataset: DashboardDataset; range: YearRange }> 
         </div>
       ) : selectedPeerRors.length > MAX_PEER_RORS ? (
         <div className="glass-card p-4 text-sm text-muted-light dark:text-[#8f897c]">
-          <Trans>Group of {nf(selectedPeerRors.length)} institutions too large for this on-demand computation (max {MAX_PEER_RORS}) — reduce the selection in the Benchmark view.</Trans>
+          <Trans>Group of {fmtNumber(selectedPeerRors.length)} institutions too large for this on-demand computation (max {MAX_PEER_RORS}) — reduce the selection in the Benchmark view.</Trans>
         </div>
       ) : (
         <>
@@ -246,7 +244,7 @@ const SdgPeerSection: React.FC<{ dataset: DashboardDataset; range: YearRange }> 
             disabled={loading}
             className="pill w-fit px-4 py-1.5 text-sm bg-accent/25 dark:bg-accent/15 text-ink dark:text-[#f5f2ea] hover:bg-accent/40 dark:hover:bg-accent/25 disabled:opacity-50 disabled:cursor-wait cursor-pointer"
           >
-            {loading ? tr`Computing…` : peerData ? tr`Recompute for the current selection` : tr`Compare with these ${nf(selectedPeerRors.length)} peers`}
+            {loading ? tr`Computing…` : peerData ? tr`Recompute for the current selection` : tr`Compare with these ${fmtNumber(selectedPeerRors.length)} peers`}
           </button>
           {error && <div className="text-sm text-red-600 dark:text-red-400">{error}</div>}
           {signature.length > 0 && <SdgPeerSignatureChart data={signature} peerCount={selectedPeerRors.length} />}
@@ -263,8 +261,6 @@ const SdgPeerSection: React.FC<{ dataset: DashboardDataset; range: YearRange }> 
 
 const ImpactTable: React.FC<{ agg: SdgAggregates; onOpenList?: (filters: PubFilters) => void }> = ({ agg, onOpenList }) => {
   const { t: tr } = useLingui();
-  const nf = (n: number) => n.toLocaleString(numberLocale());
-  const pct = (v: number | null) => (v == null ? '—' : `${v} %`);
   return (
     <div className="glass-card flex flex-col">
       <div className="px-5 pt-4 pb-3">
@@ -296,13 +292,13 @@ const ImpactTable: React.FC<{ agg: SdgAggregates; onOpenList?: (filters: PubFilt
                 </td>
                 <td className="px-3 py-2 text-right font-semibold text-ink dark:text-[#f5f2ea]">
                   {onOpenList ? (
-                    <button type="button" className="hover:underline" onClick={() => onOpenList({ sdg: r.id })}>{nf(r.count)}</button>
-                  ) : nf(r.count)}
+                    <button type="button" className="hover:underline" onClick={() => onOpenList({ sdg: r.id })}>{fmtNumber(r.count)}</button>
+                  ) : fmtNumber(r.count)}
                 </td>
-                <td className="px-3 py-2 text-right">{pct(r.pctOpen)}</td>
-                <td className="px-3 py-2 text-right">{r.fwciMean == null ? '—' : r.fwciMean.toLocaleString(numberLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-                <td className="px-3 py-2 text-right">{pct(r.pctTop10)}</td>
-                <td className="px-3 py-2 text-right">{pct(r.pctInternational)}</td>
+                <td className="px-3 py-2 text-right">{pctLabel(r.pctOpen)}</td>
+                <td className="px-3 py-2 text-right">{r.fwciMean == null ? '—' : fmtNumber(r.fwciMean, 2)}</td>
+                <td className="px-3 py-2 text-right">{pctLabel(r.pctTop10)}</td>
+                <td className="px-3 py-2 text-right">{pctLabel(r.pctInternational)}</td>
               </tr>
             ))}
           </tbody>
@@ -319,7 +315,6 @@ export const SdgTab: React.FC<{
 }> = ({ dataset, range, onOpenList }) => {
   const t = useVizTheme();
   const { t: tr } = useLingui();
-  const nf = (n: number) => n.toLocaleString(numberLocale());
   const [excludeHealth, setExcludeHealth] = useState(false);
   const [groupMode, setGroupMode] = useState<'count' | 'share'>('share');
   const agg = useMemo(
@@ -356,8 +351,8 @@ export const SdgTab: React.FC<{
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <KpiCard
           label={tr`Publications with a goal`}
-          value={nf(agg.tagged)}
-          hint={agg.pctTagged == null ? undefined : tr`${agg.pctTagged} % of ${nf(agg.total)} publications`}
+          value={fmtNumber(agg.tagged)}
+          hint={agg.pctTagged == null ? undefined : tr`${agg.pctTagged} % of ${fmtNumber(agg.total)} publications`}
           icon={<Leaf className="w-5 h-5" />}
           color={t.series[0]}
           onClick={onOpenList ? () => onOpenList({ sdg: 'any' }) : undefined}
@@ -370,7 +365,7 @@ export const SdgTab: React.FC<{
         />
         <KpiCard
           label={tr`Main goal`}
-          value={agg.top ? nf(agg.top.count) : '—'}
+          value={agg.top ? fmtNumber(agg.top.count) : '—'}
           hint={agg.top ? sdgLabel(agg.top.id) : undefined}
           icon={<Globe className="w-5 h-5" />}
           color={agg.top ? sdgColor(agg.top.id) : t.series[3]}

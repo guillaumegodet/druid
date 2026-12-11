@@ -9,6 +9,8 @@ import { YearRange } from './overviewAggregates';
 import { SDGS, sdgShortLabel, sdgsOf } from './sdg';
 import { StackedByCategory, StackedByYear, TEAM_UNKNOWN } from './structureAggregates';
 import { DashboardPublication } from './types';
+import { ratioPct } from '../../lib/format';
+import { inRangePubs } from './yearRange';
 
 /** Goals kept as their own series in the yearly evolution; the rest is folded into « Other SDGs ». */
 export const SDG_TOP_SERIES = 6;
@@ -63,7 +65,6 @@ export interface SdgAggregates {
 
 const OA_OPEN = new Set(['gold', 'diamond', 'hybrid', 'green', 'bronze']);
 const pct1 = (n: number, d: number): number => (d ? Math.round((1000 * n) / d) / 10 : 0);
-const pct0 = (n: number, d: number): number | null => (d ? Math.round((100 * n) / d) : null);
 
 const otherSdgsLabel = (): string => i18n._(msg`Other SDGs`);
 
@@ -73,7 +74,7 @@ export function aggregateSdgs(
   options: SdgOptions = {},
 ): SdgAggregates {
   const excluded = new Set(options.exclude ?? []);
-  const inRange = pubs.filter((p) => typeof p.year === 'number' && p.year >= range.start && p.year <= range.end);
+  const inRange = inRangePubs(pubs, range);
   const goalsOf = (p: DashboardPublication) => sdgsOf(p).filter((g) => !excluded.has(g));
   const total = inRange.length;
 
@@ -158,10 +159,10 @@ export function aggregateSdgs(
     return {
       id: g,
       count: of.length,
-      pctOpen: pct0(of.filter((p) => OA_OPEN.has(p.oaStatus ?? '')).length, of.length),
+      pctOpen: ratioPct(of.filter((p) => OA_OPEN.has(p.oaStatus ?? '')).length, of.length),
       fwciMean: fwci.length ? Math.round((100 * fwci.reduce((s, v) => s + v, 0)) / fwci.length) / 100 : null,
-      pctTop10: pct0(of.filter((p) => p.isTop10Percent === true).length, fwci.length),
-      pctInternational: pct0(intlKnown.filter((p) => p.isInternational === true).length, intlKnown.length),
+      pctTop10: ratioPct(of.filter((p) => p.isTop10Percent === true).length, fwci.length),
+      pctInternational: ratioPct(intlKnown.filter((p) => p.isInternational === true).length, intlKnown.length),
     };
   });
 

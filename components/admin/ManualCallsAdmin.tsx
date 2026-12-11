@@ -10,12 +10,12 @@ import type { CatalogueReport } from '../../lib/calls/manualStore';
 import { isResearchConnectText, parseResearchConnect, researchConnectRow, RESEARCHCONNECT_HEADERS } from '../../lib/calls/researchConnect';
 import { rtfToText } from '../../lib/calls/rtfText';
 import { FUNDER_CATEGORY_LABELS } from '../dashboard/fundersAggregates';
+import { fmtDate } from '../../lib/format';
 
 const inputCls = 'input-soft py-1.5 text-sm font-normal w-full';
 const labelCls = 'flex flex-col gap-1 text-xs font-semibold text-muted dark:text-[#c3beb0]';
 const primaryBtn = 'inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-semibold bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14] disabled:opacity-50';
 const secondaryBtn = 'pill px-3 py-1.5 text-[12px] inline-flex items-center gap-1.5 bg-white/60 dark:bg-white/10 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15 disabled:opacity-50';
-const fmtDate = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? new Date(`${d}T00:00:00`).toLocaleDateString(numberLocale()) : d);
 const sameName = (a: string, b: string) => slugOf(a, 200) === slugOf(b, 200);
 const categoryLabel = (c: string) => (FUNDER_CATEGORY_LABELS[c] ? i18n._(FUNDER_CATEGORY_LABELS[c]) : c);
 
@@ -622,7 +622,7 @@ export const ManualCallsAdmin: React.FC = () => {
                       </div>
                     </td>
                     <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{c.funderName} › {c.programmeName}</td>
-                    <td className="px-3 py-2 whitespace-nowrap tabular-nums text-ink dark:text-[#f5f2ea]">{c.deadlines.length ? c.deadlines.map(fmtDate).join(', ') : '—'}</td>
+                    <td className="px-3 py-2 whitespace-nowrap tabular-nums text-ink dark:text-[#f5f2ea]">{c.deadlines.length ? c.deadlines.map((d) => fmtDate(d)).join(', ') : '—'}</td>
                     <td className="px-3 py-2">
                       <span className={`pill px-2 py-0.5 text-[11px] font-semibold ${statusStyle[c.reviewStatus]}`} title={c.reviewedBy ? t`by ${c.reviewedBy}` : undefined}>{statusLabel[c.reviewStatus]}</span>
                     </td>

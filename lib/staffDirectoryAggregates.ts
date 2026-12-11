@@ -7,6 +7,7 @@
 import { Affiliation, Presence, Researcher, Structure } from '../types';
 import { normalizeAcronym } from './normalize';
 import { isFuzzyDatePast, todayIso } from './dates';
+import { ratioPct } from './format';
 
 export type PresenceSlice = 'home' | 'external' | 'unknown' | 'depart' | 'parti';
 export const PRESENCE_SLICES: PresenceSlice[] = ['home', 'external', 'unknown', 'depart', 'parti'];
@@ -132,7 +133,6 @@ interface DirectoryKpis {
   orcidRate: number | null;
 }
 
-const pct = (n: number, d: number): number | null => (d > 0 ? Math.round((n / d) * 100) : null);
 
 export function directoryKpis(researchers: Researcher[]): DirectoryKpis {
   const presence = presenceBreakdown(researchers);
@@ -147,12 +147,12 @@ export function directoryKpis(researchers: Researcher[]): DirectoryKpis {
     leaving: presence.depart,
     left: presence.parti,
     hdr,
-    hdrRate: pct(hdr, total),
+    hdrRate: ratioPct(hdr, total),
     women: gender.women,
     men: gender.men,
-    womenShare: pct(gender.women, genderKnown),
+    womenShare: ratioPct(gender.women, genderKnown),
     orcid: ids.orcid,
-    orcidRate: pct(ids.orcid, total),
+    orcidRate: ratioPct(ids.orcid, total),
   };
 }
 

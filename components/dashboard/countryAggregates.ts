@@ -14,6 +14,7 @@ import { countryLabel } from './labels';
 import type { CountItem, YearRange } from './overviewAggregates';
 import { compareImpact, halfTrend, LARGE_COLLAB_AUTHORS, OPEN_STATUSES, type ImpactComparison } from './partnerKpis';
 import type { CountryName, DashboardDataset, DashboardPublication } from './types';
+import { inYear } from './yearRange';
 
 type Institution = DashboardPublication['partnerInstitutions'][number];
 
@@ -35,8 +36,6 @@ export const hasCountry = (p: DashboardPublication, cc: string): boolean =>
 /** International publication: flagged so, or with a foreign country (safety net, see above). */
 const isInternational = (p: DashboardPublication) => p.isInternational === true || foreignCountriesOf(p).length > 0;
 
-const inRange = (p: DashboardPublication, r: YearRange) =>
-  typeof p.year === 'number' && p.year >= r.start && p.year <= r.end;
 
 const isLarge = (p: DashboardPublication, maxAuthors: number) =>
   typeof p.authorCount === 'number' && p.authorCount > maxAuthors;
@@ -55,7 +54,7 @@ export function countryOptions(
 ): CountryOption[] {
   const count = new Map<string, number>();
   for (const p of pubs) {
-    if (!inRange(p, range)) continue;
+    if (!inYear(p, range)) continue;
     for (const cc of foreignCountriesOf(p)) count.set(cc, (count.get(cc) ?? 0) + 1);
   }
   return [...count]
@@ -278,7 +277,7 @@ export function aggregateCountryFocus(
     matrixSize = 12,
   } = opts;
   const scope = dataset.publications.filter(
-    (p) => inRange(p, range) && (maxAuthors == null || !isLarge(p, maxAuthors)),
+    (p) => inYear(p, range) && (maxAuthors == null || !isLarge(p, maxAuthors)),
   );
   const pubs = scope.filter((p) => hasCountry(p, cc));
   const intl = scope.filter(isInternational);

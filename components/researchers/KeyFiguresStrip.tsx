@@ -3,10 +3,8 @@ import { BarChart3, Users, UserCheck, GraduationCap, PersonStanding, IdCard } fr
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { Researcher } from '../../types';
 import { directoryKpis } from '../../lib/staffDirectoryAggregates';
-import { numberLocale } from '../../lib/i18n';
+import { fmtNumber, pctLabel } from '../../lib/format';
 
-const fmt = (n: number) => n.toLocaleString(numberLocale());
-const pctText = (n: number | null) => (n == null ? '—' : `${n} %`);
 
 /**
  * « Key figures » of the People page: five tiles following the filters of the list (the
@@ -21,11 +19,11 @@ export const KeyFiguresStrip: React.FC<{
   const { t } = useLingui();
   const k = useMemo(() => directoryKpis(researchers), [researchers]);
   const tiles: { label: string; value: string; hint: string; Icon: React.FC<{ className?: string }> }[] = [
-    { label: t`Records`, value: fmt(k.total), hint: t`in the current selection`, Icon: Users },
-    { label: t`Present`, value: fmt(k.present), hint: t`incl. ${fmt(k.leaving)} leaving · ${fmt(k.left)} left`, Icon: UserCheck },
-    { label: t`HDR holders`, value: fmt(k.hdr), hint: pctText(k.hdrRate), Icon: GraduationCap },
-    { label: t`Women`, value: pctText(k.womenShare), hint: t`${fmt(k.women)} women · ${fmt(k.men)} men`, Icon: PersonStanding },
-    { label: t`ORCID`, value: pctText(k.orcidRate), hint: t`${fmt(k.orcid)} records`, Icon: IdCard },
+    { label: t`Records`, value: fmtNumber(k.total), hint: t`in the current selection`, Icon: Users },
+    { label: t`Present`, value: fmtNumber(k.present), hint: t`incl. ${fmtNumber(k.leaving)} leaving · ${fmtNumber(k.left)} left`, Icon: UserCheck },
+    { label: t`HDR holders`, value: fmtNumber(k.hdr), hint: pctLabel(k.hdrRate), Icon: GraduationCap },
+    { label: t`Women`, value: pctLabel(k.womenShare), hint: t`${fmtNumber(k.women)} women · ${fmtNumber(k.men)} men`, Icon: PersonStanding },
+    { label: t`ORCID`, value: pctLabel(k.orcidRate), hint: t`${fmtNumber(k.orcid)} records`, Icon: IdCard },
   ];
   return (
     <div className="glass-card px-4 py-3 mb-4 flex flex-wrap items-center gap-x-6 gap-y-3">

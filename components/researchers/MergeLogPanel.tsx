@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { History, Undo2, RefreshCw, ChevronDown, ChevronRight } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { GristService, MergeLogEntry } from '../../lib/gristService';
-import { numberLocale } from '../../lib/i18n';
 import { apiErrorText } from '../../lib/apiErrors';
+import { fmtDateTime } from '../../lib/format';
 
 interface MergeLogPanelProps {
   /** After a successful restore (refresh the data / the review). */
@@ -53,7 +53,6 @@ export const MergeLogPanel: React.FC<MergeLogPanelProps> = ({ onRestored, refres
     }
   };
 
-  const fmtDate = (iso: string) => (iso ? new Date(iso).toLocaleString(numberLocale()) : '—');
 
   return (
     <section>
@@ -75,7 +74,7 @@ export const MergeLogPanel: React.FC<MergeLogPanelProps> = ({ onRestored, refres
               {e.deleted
                 ? <span className="text-[11px] font-semibold uppercase tracking-[.04em] text-[#b23b3b] dark:text-[#f08c8c]"><Trans>Deleted record (G-{e.dropped_rowid})</Trans></span>
                 : <span className="text-muted-faint"><Trans>G-{e.dropped_rowid} → G-{e.kept_rowid}</Trans></span>}
-              <span className="text-muted-faint">{fmtDate(e.date)} · {e.auteur}</span>
+              <span className="text-muted-faint">{fmtDateTime(e.date, undefined, '—')} · {e.auteur}</span>
               {e.note && <span className="text-muted-faint italic" title={e.note}>{e.note.slice(0, 60)}</span>}
               <span className="ml-auto">
                 {e.restaure ? (

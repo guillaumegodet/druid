@@ -21,6 +21,8 @@ import type { DashboardDataset, DashboardPublication } from '../types';
 import type { ReportDefinition } from './definition';
 import type { ResolvedBlock } from './resolveReport';
 import { restrictDataset } from './restrictDataset';
+import { fmtNumber } from '../../../lib/format';
+import { inRangePubs } from '../yearRange';
 
 type AiTask = 'executive' | 'domains';
 
@@ -55,9 +57,6 @@ async function callAi<T>(body: object): Promise<T & { model: string }> {
   return data as T & { model: string };
 }
 
-const fmt = (n: number) => n.toLocaleString(numberLocale());
-const inRange = (d: DashboardDataset, r: { start: number; end: number }) =>
-  d.publications.filter((p) => typeof p.year === 'number' && p.year >= r.start && p.year <= r.end);
 
 /** Labels the prompts need: the structure, and the partners named by the block filters. */
 function labels(rb: ResolvedBlock) {
@@ -78,7 +77,7 @@ function labels(rb: ResolvedBlock) {
 
 /** Code-computed figures of a theme (the only figures of the text). */
 function themeFigures(members: DashboardPublication[], total: number, ds: DashboardDataset, range: { start: number; end: number }) {
-  const parts = [i18n._(msg`${fmt(members.length)} publications (${Math.round((members.length / Math.max(1, total)) * 100)}% of the corpus)`)];
+  const parts = [i18n._(msg`${fmtNumber(members.length)} publications (${Math.round((members.length / Math.max(1, total)) * 100)}% of the corpus)`)];
   // Small themes: a trend or a median would be noise (« −100 % » on 3 publications), and the model
   // comments on whatever figure it is given.
   const trend = members.length >= MIN_TREND_PUBLICATIONS ? halfTrend(members, range) : null;
@@ -91,7 +90,7 @@ function themeFigures(members: DashboardPublication[], total: number, ds: Dashbo
     if (top.length) parts.push(units.kind === 'labs' ? i18n._(msg`labs: ${top.join(', ')}`) : i18n._(msg`teams: ${top.join(', ')}`));
   }
   const researchers = new Set(members.flatMap((p) => p.authorIds)).size;
-  parts.push(i18n._(msg`${fmt(researchers)} researchers involved`));
+  parts.push(i18n._(msg`${fmtNumber(researchers)} researchers involved`));
   const fwcis = members.flatMap((p) => (typeof p.fwci === 'number' ? [p.fwci] : []));
   const fwci = fwcis.length >= MIN_MEDIAN_VALUES ? median(fwcis) : null;
   if (fwci != null) parts.push(i18n._(msg`median FWCI ${fwci.toLocaleString(numberLocale(), { maximumFractionDigits: 2 })}`));
@@ -106,7 +105,7 @@ export async function generateDomainsText(
 ): Promise<AiResult> {
   const ds = rb.dataset!;
   const range = rb.scope!.range;
-  const pubs = inRange(ds, range);
+  const pubs = inRangePubs(ds.publications, range);
   const { structureLabel, partnerLabel } = labels(rb);
   const topicCounts = new Map<string, number>();
   for (const p of pubs) for (const t of new Set(p.topics)) topicCounts.set(t, (topicCounts.get(t) ?? 0) + 1);
@@ -160,7 +159,7 @@ export async function generateDomainsText(
     sections.push([`## ${th.label}`, `*${figures}*`, synthesis].filter(Boolean).join('\n\n'));
   }
   const unthemed = pubs.filter((p) => !themes.some((th) => th.of(p))).length;
-  if (unthemed) sections.push(i18n._(msg`*${fmt(unthemed)} publications do not fall into any of these themes.*`));
+  if (unthemed) sections.push(i18n._(msg`*${fmtNumber(unthemed)} publications do not fall into any of these themes.*`));
   return { text: sections.join('\n\n'), model };
 }
 

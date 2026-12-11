@@ -27,6 +27,7 @@ import type { DashboardDataset } from '../types';
 import type { ReportBlock, ReportContext, ReportDefinition, ReportPeriod } from './definition';
 import { remoteRequest, type RemoteDataByKey, type RemoteRequest } from './remoteSources';
 import { resolvePeriod, restrictDataset } from './restrictDataset';
+import { inRangePubs } from '../yearRange';
 
 /** Effective scope of a block: global context overridden by the block, filters merged. */
 export interface BlockScope {
@@ -116,7 +117,7 @@ export function reportSlugs(def: ReportDefinition): string[] {
 }
 
 const inRangeCount = (d: DashboardDataset, r: YearRange) =>
-  d.publications.filter((p) => typeof p.year === 'number' && p.year >= r.start && p.year <= r.end).length;
+  inRangePubs(d.publications, r).length;
 
 /** Remote source of a block and the parameters it is fetched with (null = computed from the dataset). */
 function remoteOf(block: ReportBlock): { source: RemoteSource; params: ChartParams } | null {

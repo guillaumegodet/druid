@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AlertCircle, CheckCircle2, KeyRound, Loader2, RefreshCw, Trash2 } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
-import { numberLocale } from '../../lib/i18n';
+import { SHORT_DATE_TIME, fmtDateTime } from '../../lib/format';
 
 /**
  * « API keys » card of « My institution » on a tenant (docs/domaines/saas.md):
@@ -58,7 +58,6 @@ export const ClientKeys: React.FC<{ owner: boolean }> = ({ owner }) => {
     unreachable: t`Service unreachable at this address`,
     http_error: t`Unexpected answer from the service`,
   };
-  const date = (iso?: string) => (iso ? new Date(iso).toLocaleString(numberLocale(), { dateStyle: 'short', timeStyle: 'short' }) : '');
 
   const run = async (group: Group, fn: () => Promise<any>) => {
     setBusy(group); setError(null);
@@ -96,7 +95,7 @@ export const ClientKeys: React.FC<{ owner: boolean }> = ({ owner }) => {
         <span>
           {codeText[g.check.code] ?? g.check.code}
           {g.check.detail && !g.check.ok && <span className="text-muted dark:text-[#8f897c]"> — {g.check.detail}</span>}
-          <span className="text-muted dark:text-[#8f897c]"> · <Trans>tested on {date(g.check.checkedAt)}</Trans></span>
+          <span className="text-muted dark:text-[#8f897c]"> · <Trans>tested on {fmtDateTime(g.check.checkedAt, SHORT_DATE_TIME)}</Trans></span>
         </span>
       </span>
     );

@@ -6,6 +6,7 @@
 import { CountryName, DashboardPublication } from './types';
 import { YearRange } from './overviewAggregates';
 import { countryLabel } from './labels';
+import { inYear } from './yearRange';
 
 export interface IntlYearItem {
   year: number;
@@ -87,9 +88,6 @@ export interface FlowMapAggregates {
   maxValue: number;
 }
 
-function inYear(p: DashboardPublication, r: YearRange): boolean {
-  return typeof p.year === 'number' && p.year >= r.start && p.year <= r.end;
-}
 
 /** Distinct non-FR countries of a publication. */
 function foreignCountries(p: DashboardPublication): string[] {

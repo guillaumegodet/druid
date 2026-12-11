@@ -32,7 +32,6 @@ const linkOf = (links: PublicationLinks, title: string): string =>
 export const today = () => new Date().toISOString().slice(0, 10);
 /** The French rendering when the interface is French and the text was translated, else the English original. */
 export const localized = (en: string, fr?: string): string => (i18n.locale === 'fr' && fr ? fr : en);
-export const fmtDate = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? new Date(`${d}T00:00:00`).toLocaleDateString(i18n.locale) : d);
 
 const OVERALL_STYLE: Record<MatchOverall, string> = {
   strong: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200',

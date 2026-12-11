@@ -20,6 +20,7 @@ import { numberLocale } from '../../lib/i18n';
 import { doiUrl } from '../../lib/doi';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { saveCsv } from '../../lib/download';
+import { subTabClass } from './subTabClass';
 
 const TEAM_UNKNOWN = 'Non identifié';
 // Local name kept: it is the placeholder of a translated message.
@@ -27,13 +28,6 @@ const RESEARCHER_TOP = IMPACT_RESEARCHER_TOP;
 const PAGE_SIZE = 25;
 
 type Grouping = ImpactGrouping;
-
-const subBtn = (active: boolean) =>
-  `pill px-3 py-1 text-xs transition-colors cursor-pointer ${
-    active
-      ? 'bg-accent text-ink shadow-nav-active'
-      : 'bg-white/50 dark:bg-white/5 text-muted dark:text-[#c3beb0] hover:bg-white dark:hover:bg-white/10'
-  }`;
 
 /** « Impact par équipe ou chercheur » (formerly « Impact par regroupement » in the Streamlit). */
 const ImpactGroupingSection: React.FC<{
@@ -84,7 +78,7 @@ const ImpactGroupingSection: React.FC<{
         <h3 className="section-label"><Trans>Impact by team or researcher</Trans></h3>
         <div className="flex items-center gap-1.5">
           {groupings.map(({ key, label }) => (
-            <button key={key} type="button" className={subBtn(grouping === key)} onClick={() => setGrouping(key)}>
+            <button key={key} type="button" className={subTabClass(grouping === key)} onClick={() => setGrouping(key)}>
               {label}
             </button>
           ))}
@@ -170,7 +164,7 @@ const TopPublicationsTable: React.FC<{ dataset: DashboardDataset; range: YearRan
               <button
                 key={key}
                 type="button"
-                className={subBtn(kind === key)}
+                className={subTabClass(kind === key)}
                 onClick={() => {
                   setKind(key);
                   setPage(0);

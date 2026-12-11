@@ -17,11 +17,11 @@ import {
 } from './pairsApi';
 import { getUserInfo } from '../../lib/auth';
 import { apiErrorText } from '../../lib/apiErrors';
-import { numberLocale } from '../../lib/i18n';
 import { EXCEL_FR } from '../../lib/csv';
 import { saveCsv } from '../../lib/download';
 import { helpUrl } from '../../lib/helpLinks';
 import { WorkTitle, fetchWorkTitle, openAlexWorkUrl } from '../../lib/pairs/openalexTitles';
+import { fmtNumber } from '../../lib/format';
 
 const PAGE = 50;
 
@@ -257,7 +257,6 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
     );
   }
 
-  const fmt = (n: number) => n.toLocaleString(numberLocale());
   const select = 'input-soft !w-auto py-1 pr-7 text-xs cursor-pointer';
   const check = 'inline-flex items-center gap-1.5 cursor-pointer';
   const all = loaded?.suggestions ?? [];
@@ -413,7 +412,7 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
               {rows.length > shown && (
                 <div className="flex justify-center py-2">
                   <button type="button" onClick={() => setShown(shown + PAGE)} className="text-xs text-muted dark:text-[#c3beb0] hover:underline cursor-pointer">
-                    <Trans>Show more ({fmt(rows.length - shown)} remaining)</Trans>
+                    <Trans>Show more ({fmtNumber(rows.length - shown)} remaining)</Trans>
                   </button>
                 </div>
               )}

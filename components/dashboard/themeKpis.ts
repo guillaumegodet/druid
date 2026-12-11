@@ -4,23 +4,19 @@
 
 import { i18n } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
-import { numberLocale } from '../../lib/i18n';
 import { funderCategory, fundersOf, hasFunding } from './fundersAggregates';
 import type { KpiItem } from './kpiItems';
 import { aggregateOverview, type YearRange } from './overviewAggregates';
 import { median, type PartnerKpiContext } from './partnerKpis';
 import { aggregateCharte, aggregateJournals } from './phase4Aggregates';
 import type { DashboardDataset, DashboardPublication } from './types';
+import { fmtNumber, ratioPct } from '../../lib/format';
+import { inRangePubs } from './yearRange';
 
 const OPEN = new Set(['diamond', 'gold', 'green', 'hybrid', 'bronze']);
 /** Exported document type of journal articles (data value). */
 const ARTICLE_TYPE = 'Article de revue';
-const fmt = (n: number) => n.toLocaleString(numberLocale());
-const pct = (n: number, d: number) => (d > 0 ? Math.round((n / d) * 100) : null);
-const two = (x: number | null) =>
-  x == null ? '—' : x.toLocaleString(numberLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const inRange = (pubs: DashboardPublication[], r: YearRange) =>
-  pubs.filter((p) => typeof p.year === 'number' && p.year >= r.start && p.year <= r.end);
+const two = (x: number | null) => (x == null ? '—' : fmtNumber(x, 2));
 const fwcis = (pubs: DashboardPublication[]) => pubs.flatMap((p) => (typeof p.fwci === 'number' ? [p.fwci] : []));
 const top10Share = (pubs: DashboardPublication[]) => {
   const known = pubs.filter((p) => typeof p.fwci === 'number');
@@ -33,15 +29,15 @@ const top10Share = (pubs: DashboardPublication[]) => {
  * structure's publications that acknowledge no funder.
  */
 export function fundingKpiItems(dataset: DashboardDataset, range: YearRange, ctx: PartnerKpiContext): KpiItem[] {
-  const pubs = inRange(dataset.publications, range);
+  const pubs = inRangePubs(dataset.publications, range);
   const funded = pubs.filter(hasFunding);
-  const whole = inRange(ctx.source?.publications ?? dataset.publications, range);
+  const whole = inRangePubs(ctx.source?.publications ?? dataset.publications, range);
   // Impact compared on journal articles only: half of the unfunded publications of univ-nantes have a
   // FWCI of 0 (chapters, conference papers, « Autre »), which made the comparison meaningless
   // (median 1.29 vs 0.00; articles: 1.56 vs 0.62 — checked on the real corpus, 2026-09-28).
   const fundedArticles = funded.filter((p) => p.pubType === ARTICLE_TYPE);
   const unfunded = whole.filter((p) => !hasFunding(p) && p.pubType === ARTICLE_TYPE);
-  const coverage = pct(whole.filter(hasFunding).length, whole.length);
+  const coverage = ratioPct(whole.filter(hasFunding).length, whole.length);
   const funders = new Set(funded.flatMap(fundersOf));
   const inCategory = (cat: string) => funded.filter((p) => fundersOf(p).some((n) => funderCategory(n) === cat)).length;
   const share = (x: number | null) => (x == null ? '—' : `${Math.round(x * 100)} %`);
@@ -50,13 +46,13 @@ export function fundingKpiItems(dataset: DashboardDataset, range: YearRange, ctx
     {
       key: 'funded',
       label: i18n._(msg`Funded publications`),
-      value: fmt(funded.length),
+      value: fmtNumber(funded.length),
       hint: coverage != null ? i18n._(msg`${coverage}% of the corpus acknowledges a funder`) : undefined,
       filter: { funded: true },
     },
-    { key: 'funders', label: i18n._(msg`Distinct funders`), value: fmt(funders.size) },
-    { key: 'anr', label: i18n._(msg`ANR-funded`), value: fmt(inCategory('ANR')), filter: { funderCategory: 'ANR' } },
-    { key: 'europe', label: i18n._(msg`European funding`), value: fmt(inCategory('Europe')), filter: { funderCategory: 'Europe' } },
+    { key: 'funders', label: i18n._(msg`Distinct funders`), value: fmtNumber(funders.size) },
+    { key: 'anr', label: i18n._(msg`ANR-funded`), value: fmtNumber(inCategory('ANR')), filter: { funderCategory: 'ANR' } },
+    { key: 'europe', label: i18n._(msg`European funding`), value: fmtNumber(inCategory('Europe')), filter: { funderCategory: 'Europe' } },
     {
       key: 'fwci-funded',
       label: i18n._(msg`Median FWCI of funded articles`),
@@ -74,39 +70,39 @@ export function fundingKpiItems(dataset: DashboardDataset, range: YearRange, ctx
 
 /** Journals: where the structure publishes, quartiles, open access, NU access, APC, charter. */
 export function journalsKpiItems(dataset: DashboardDataset, range: YearRange): KpiItem[] {
-  const pubs = inRange(dataset.publications, range);
+  const pubs = inRangePubs(dataset.publications, range);
   const j = aggregateJournals(dataset.publications, range);
   const withQuartile = pubs.filter((p) => p.sjrQuartile);
-  const q1 = pct(withQuartile.filter((p) => p.sjrQuartile === 'Q1').length, withQuartile.length);
-  const open = pct(pubs.filter((p) => OPEN.has(p.oaStatus ?? '')).length, pubs.length);
+  const q1 = ratioPct(withQuartile.filter((p) => p.sjrQuartile === 'Q1').length, withQuartile.length);
+  const open = ratioPct(pubs.filter((p) => OPEN.has(p.oaStatus ?? '')).length, pubs.length);
   const overview = aggregateOverview(dataset.publications, range).kpis;
   const charte = aggregateCharte(dataset.publications, range);
   const items: KpiItem[] = [
     {
       key: 'journals',
       label: i18n._(msg`Distinct journals`),
-      value: fmt(j.nbJournals),
+      value: fmtNumber(j.nbJournals),
       hint: j.topJournal ? i18n._(msg`most frequent: ${j.topJournal.name}`) : undefined,
     },
     {
       key: 'q1',
       label: i18n._(msg`Q1 journals`),
       value: q1 != null ? `${q1} %` : '—',
-      hint: i18n._(msg`of the ${fmt(withQuartile.length)} publications with a quartile`),
+      hint: i18n._(msg`of the ${fmtNumber(withQuartile.length)} publications with a quartile`),
       filter: { quartile: 'Q1' },
     },
     { key: 'open', label: i18n._(msg`Open access`), value: open != null ? `${open} %` : '—' },
   ];
   if (j.hasAccessData) {
-    const accessible = pct(j.nbAccessible, j.nbPubs);
+    const accessible = ratioPct(j.nbAccessible, j.nbPubs);
     items.push({ key: 'accessible', label: i18n._(msg`Accessible at NU`), value: accessible != null ? `${accessible} %` : '—' });
-    items.push({ key: 'national-licence', label: i18n._(msg`National licence (ISTEX)`), value: fmt(j.lnPubs), filter: { licenceNationale: true } });
+    items.push({ key: 'national-licence', label: i18n._(msg`National licence (ISTEX)`), value: fmtNumber(j.lnPubs), filter: { licenceNationale: true } });
   }
   items.push({
     key: 'apc',
     label: i18n._(msg`Publications with APC`),
-    value: fmt(overview.apcCount),
-    hint: overview.apcTotalEur > 0 ? `${fmt(Math.round(overview.apcTotalEur))} EUR` : undefined,
+    value: fmtNumber(overview.apcCount),
+    hint: overview.apcTotalEur > 0 ? `${fmtNumber(Math.round(overview.apcTotalEur))} EUR` : undefined,
     filter: { hasApc: true },
   });
   if (charte.analysable > 0) {
@@ -114,7 +110,7 @@ export function journalsKpiItems(dataset: DashboardDataset, range: YearRange): K
       key: 'charter',
       label: i18n._(msg`Signature charter compliance`),
       value: `${Math.round((charte.conformes / charte.analysable) * 100)} %`,
-      hint: i18n._(msg`of the ${fmt(charte.analysable)} analysable publications`),
+      hint: i18n._(msg`of the ${fmtNumber(charte.analysable)} analysable publications`),
     });
   }
   return items;

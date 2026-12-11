@@ -21,7 +21,8 @@ import { FUNDER_CATEGORY_LABELS } from './fundersAggregates';
 import { CallCandidates } from './CallCandidates';
 import { canUseEstablishmentTools, hasCapability } from '../../lib/auth';
 import { openChat } from '../ChatWidget';
-import { CallMeta, MatchCard, fmtDate, localized, publicationLinksOf, today, type PublicationLinks } from './CallMatchCard';
+import { CallMeta, MatchCard, localized, publicationLinksOf, today, type PublicationLinks } from './CallMatchCard';
+import { fmtDate } from '../../lib/format';
 
 type View = 'calls' | 'researchers' | 'candidates' | 'project';
 
@@ -58,7 +59,7 @@ const CallRow: React.FC<{
           <div className="flex flex-wrap gap-3 text-[12px] text-muted dark:text-[#c3beb0]">
             {call.taxonomy.call && <span><Trans>Call</Trans> {call.taxonomy.call}</span>}
             {call.openingDate && <span><Trans>Opening</Trans> {fmtDate(call.openingDate)}</span>}
-            {call.deadlines.length > 0 && <span><Trans>Deadlines</Trans> {call.deadlines.map(fmtDate).join(', ')}</span>}
+            {call.deadlines.length > 0 && <span><Trans>Deadlines</Trans> {call.deadlines.map((d) => fmtDate(d)).join(', ')}</span>}
             {call.url && (
               <a href={call.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-ink dark:text-[#f5f2ea] hover:underline">
                 <ExternalLink className="w-3.5 h-3.5" /> {programme?.funderId === 'eu' ? <Trans>Funding & Tenders portal</Trans> : <Trans>Page of the call</Trans>}
@@ -390,7 +391,7 @@ export const CallsTab: React.FC<{
                         <span className="font-semibold text-ink dark:text-[#f5f2ea]">{localized(m.call.title, m.call.titleFr)}</span>
                         <span className="text-muted dark:text-[#c3beb0]">{m.call.callId}</span>
                         {showProgramme && programmeOf.get(m.call.programmeId) && <span className="text-muted dark:text-[#c3beb0]">{programmeOf.get(m.call.programmeId)!.name}</span>}
-                        {m.call.deadlines.length > 0 && <span className="text-muted dark:text-[#c3beb0] tabular-nums">{m.call.deadlines.map(fmtDate).join(', ')}</span>}
+                        {m.call.deadlines.length > 0 && <span className="text-muted dark:text-[#c3beb0] tabular-nums">{m.call.deadlines.map((d) => fmtDate(d)).join(', ')}</span>}
                       </div>
                       <MatchCard match={m} researcher={record} onFeedback={onFeedback} busy={busy} showName={false} links={links} />
                     </div>
