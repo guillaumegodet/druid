@@ -7,8 +7,8 @@ import {
   type AlignEstimate,
 } from '../../lib/unifiedAlignRuns';
 import { apiErrorText } from '../../lib/apiErrors';
-import { numberLocale } from '../../lib/i18n';
 import { PixelBtn } from './alignAtoms';
+import { fmtNumber } from '../../lib/format';
 
 /** What the window launches: runUnifiedAlign options. */
 export interface AlignLaunchChoice {
@@ -45,7 +45,6 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
   const [scope, setScope] = useState<Scope>('never');
   const [checked, setChecked] = useState<Set<UnifiedAlignSource>>(new Set());
   const [limits, setLimits] = useState<Partial<Record<UnifiedAlignSource, string>>>({ scopus: String(SCOPUS_DEFAULT_LIMIT) });
-  const fmt = (n: number) => n.toLocaleString(numberLocale());
 
   useEffect(() => {
     let alive = true;
@@ -74,10 +73,10 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
   const toggle = (s: UnifiedAlignSource) => setChecked((prev) => { const n = new Set(prev); if (n.has(s)) n.delete(s); else n.add(s); return n; });
   const costText = (s: UnifiedAlignSource): string => {
     const cost = estimateCost(estimate?.sources[s]?.unit || {}, runSize(s));
-    if ('requests' in cost) return t`≈ ${fmt(cost.requests)} requests`;
+    if ('requests' in cost) return t`≈ ${fmtNumber(cost.requests)} requests`;
     const parts: string[] = [];
-    if (cost.search) parts.push(t`${fmt(cost.search)} Author Search`);
-    if (cost.author) parts.push(t`${fmt(cost.author)} Author Retrieval`);
+    if (cost.search) parts.push(t`${fmtNumber(cost.search)} Author Search`);
+    if (cost.author) parts.push(t`${fmtNumber(cost.author)} Author Retrieval`);
     return parts.length ? `≈ ${parts.join(' + ')}` : '—';
   };
   const launch = () => {
@@ -144,9 +143,9 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
                           </label>
                         </td>
                         <td className="py-2 text-right tabular-nums">
-                          {fmt(n)}
+                          {fmtNumber(n)}
                           {scope === 'never' && e.eligible > e.pending && (
-                            <div className="text-[11px] text-muted-light dark:text-[#8f897c]">{t`${fmt(e.eligible - e.pending)} already searched`}</div>
+                            <div className="text-[11px] text-muted-light dark:text-[#8f897c]">{t`${fmtNumber(e.eligible - e.pending)} already searched`}</div>
                           )}
                         </td>
                         <td className="py-2 text-right">
@@ -171,7 +170,7 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
               {pools && shown.includes('scopus') && (
                 <div className="rounded-2xl bg-white/60 dark:bg-white/5 border border-ink/5 dark:border-white/10 px-4 py-3 text-[12.5px] text-muted dark:text-[#b8b1a3] space-y-1">
                   <p className="font-semibold text-ink dark:text-[#f5f2ea]"><Trans>Scopus — weekly Elsevier quota</Trans></p>
-                  <p>{t`Available for the alignment: ${fmt(pools.search?.available ?? 0)} Author Search, ${fmt(pools.author?.available ?? 0)} Author Retrieval — about ${fmt(estimate.scopus.affordable ?? 0)} records.`}</p>
+                  <p>{t`Available for the alignment: ${fmtNumber(pools.search?.available ?? 0)} Author Search, ${fmtNumber(pools.author?.available ?? 0)} Author Retrieval — about ${fmtNumber(estimate.scopus.affordable ?? 0)} records.`}</p>
                   <p>
                     {estimate.scopus.keys > 1
                       ? t`Key 1 keeps ${Math.round(estimate.scopus.reserve1 * 100)} % of its quota for the SoVisu+ harvester; the backup key is then used in full.`

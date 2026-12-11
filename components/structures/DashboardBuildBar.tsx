@@ -2,9 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BarChart3, CircleStop, RefreshCw } from 'lucide-react';
 import { useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
-import { numberLocale } from '../../lib/i18n';
 import type { StructureAlignOverview, StructureAlignRow } from '../../lib/structures/alignView';
 import { PixelBtn } from '../researchers/alignAtoms';
+import { fmtDateTime } from '../../lib/format';
 
 /**
  * First build of the dashboards of a tenant (docs/domaines/saas.md): the provisioning no
@@ -75,16 +75,15 @@ export const DashboardBuildBar: React.FC<{ overview: StructureAlignOverview; onT
   };
 
   const p = job?.progress || {};
-  const when = (iso?: string | null) => (iso ? new Date(iso).toLocaleString(numberLocale()) : '');
   const running = live(job);
   // Elapsed time of a live build, refreshed with the polling (every 4 s).
   const minutes = job?.startedAt ? Math.max(0, Math.floor((Date.now() - new Date(job.startedAt).getTime()) / 60_000)) : 0;
   let state: string;
   if (!loaded || running) state = '';
   else if (!job) state = t`Not built yet.`;
-  else if (job.status === 'done') state = t`Built on ${when(job.finishedAt)}: ${p.built ?? 0} dashboard(s), ${p.failed ?? 0} lab(s) failed.`;
-  else if (job.status === 'cancelled') state = t`Last build stopped on ${when(job.finishedAt)}.`;
-  else state = t`Last build failed on ${when(job.finishedAt)}: ${job.error || ''}`;
+  else if (job.status === 'done') state = t`Built on ${fmtDateTime(job.finishedAt)}: ${p.built ?? 0} dashboard(s), ${p.failed ?? 0} lab(s) failed.`;
+  else if (job.status === 'cancelled') state = t`Last build stopped on ${fmtDateTime(job.finishedAt)}.`;
+  else state = t`Last build failed on ${fmtDateTime(job.finishedAt)}: ${job.error || ''}`;
   const pct = Math.max(job?.status === 'running' ? 3 : 0, Math.min(100, Number(p.pct ?? 0)));
 
   return (

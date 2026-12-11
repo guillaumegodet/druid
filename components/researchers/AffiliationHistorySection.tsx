@@ -9,6 +9,7 @@ import {
   suggestedStartDate, publicationsOf, type AhEntry, type AhRun, type AhSignal, type TimelineRow, type OrgClass,
 } from '../../lib/affiliationHistory';
 import { AffiliationTimelineChart } from './AffiliationTimelineChart';
+import { fmtDate } from '../../lib/format';
 
 // « Parcours » block of the researcher record (docs/domaines/binomes-reseau.md): affiliations
 // observed in the publications (CRISalid graph, OpenAlex, Scopus), positions declared in ORCID and the
@@ -122,7 +123,7 @@ const PublicationsModal: React.FC<{ entry: AhEntry; row: TimelineRow; onClose: (
 };
 
 export const AffiliationHistorySection: React.FC<Props> = ({ researcher, onUpdateField }) => {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const key = affiliationHistoryKey(researcher);
   const [entry, setEntry] = useState<AhEntry | null>(null);
   const [run, setRun] = useState<AhRun | null>(null);
@@ -163,7 +164,7 @@ export const AffiliationHistorySection: React.FC<Props> = ({ researcher, onUpdat
   const startSuggestion = entry ? suggestedStartDate(entry.signals, employment.start) : null;
   const alert = signals.some((s) => ['depart_confirme', 'depart_declare', 'nouveau_poste_declare', 'depart_observe'].includes(s.type));
 
-  const computedAt = entry ? new Date(entry.computedAt).toLocaleDateString(i18n.locale) : '';
+  const computedAt = fmtDate(entry?.computedAt);
   const { graph: nGraph, openalex: nOpenalex, scopus: nScopus, orcid: nOrcid } = entry?.sources || { graph: null, openalex: null, scopus: null, orcid: null };
   const sourcesText = [
     nGraph !== null ? t`CRISalid graph (${nGraph})` : null,

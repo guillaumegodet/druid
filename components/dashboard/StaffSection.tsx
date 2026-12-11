@@ -14,8 +14,8 @@ import {
   agePyramid, categoryKeyOf, membershipKeyOf, publicationRateByAge, publicationsDistribution,
   publicationsPerMember, staffKpis, PublicationRateResult,
 } from './staffAggregates';
-import { numberLocale } from '../../lib/i18n';
 import { saveCsv } from '../../lib/download';
+import { fmtNumber } from '../../lib/format';
 
 /** Fixed colour slot of each category, the same in every chart of the section. */
 const CATEGORY_SLOT: Record<CategoryKey, number> = { permanent: 3, non_permanent: 1, doctorant: 0, emeritus: 5, none: 7 };
@@ -28,8 +28,6 @@ const chip = (active: boolean) =>
   }`;
 const groupLabel = 'text-[11px] font-semibold uppercase tracking-[.08em] text-muted-lighter dark:text-[#8f897c] w-28 shrink-0';
 
-const fmt = (n: number, digits = 0) =>
-  n.toLocaleString(numberLocale(), { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
 /** Translated labels of the filter values, age brackets and categories. */
 function useStaffLabels() {
@@ -170,12 +168,12 @@ export const StaffSection: React.FC<{
       axisPointer: { type: 'shadow' as const },
       formatter: (ps: { dataIndex: number }[]) => {
         const b = rate.brackets[ps[0].dataIndex];
-        const est = b.estimatedFteYears > 0 ? ` ${t`(of which ${fmt(b.estimatedFteYears, 1)} estimated)`}` : '';
+        const est = b.estimatedFteYears > 0 ? ` ${t`(of which ${fmtNumber(b.estimatedFteYears, 1)} estimated)`}` : '';
         return [
           `<b>${labels.bracket(b.key)}</b>`,
-          t`${fmt(b.rate ?? 0, 2)} publications per research FTE per year`,
+          t`${fmtNumber(b.rate ?? 0, 2)} publications per research FTE per year`,
           t`${b.publications} publications`,
-          `${t`${fmt(b.fteYears, 1)} research FTE-years`}${est}`,
+          `${t`${fmtNumber(b.fteYears, 1)} research FTE-years`}${est}`,
           t`${b.people} people`,
         ].join('<br/>');
       },
@@ -189,12 +187,12 @@ export const StaffSection: React.FC<{
       data: rate.brackets.map((b) => (b.rate === null ? null : Number(b.rate.toFixed(2)))),
       itemStyle: { color: theme.series[CATEGORY_SLOT.permanent], borderRadius: [4, 4, 0, 0] },
       barMaxWidth: 64,
-      label: { show: true, position: 'top' as const, color: theme.inkSecondary, fontSize: 11, formatter: (p: { value: number }) => fmt(p.value, 1) },
+      label: { show: true, position: 'top' as const, color: theme.inkSecondary, fontSize: 11, formatter: (p: { value: number }) => fmtNumber(p.value, 1) },
       markLine: rate.overall.rate === null ? undefined : {
         silent: true,
         symbol: 'none',
         lineStyle: { color: theme.inkMuted, type: 'dashed' as const },
-        label: { color: theme.inkSecondary, fontSize: 11, formatter: t`All brackets ${fmt(rate.overall.rate, 1)}` },
+        label: { color: theme.inkSecondary, fontSize: 11, formatter: t`All brackets ${fmtNumber(rate.overall.rate, 1)}` },
         data: [{ yAxis: Number(rate.overall.rate.toFixed(2)) }],
       },
     }],
@@ -297,18 +295,18 @@ export const StaffSection: React.FC<{
         </div>
       )}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <KpiCard label={t`Headcount`} value={fmt(kpis.headcount)} icon={<Users className="w-5 h-5" />} color={theme.series[3]}
+        <KpiCard label={t`Headcount`} value={fmtNumber(kpis.headcount)} icon={<Users className="w-5 h-5" />} color={theme.series[3]}
           hint={filter.presence === 'period' ? t`Former members: ${staff.filter((m) => m.former).length}` : undefined} />
-        <KpiCard label={t`Research FTE`} value={fmt(kpis.researchFte, 1)} icon={<Gauge className="w-5 h-5" />} color={theme.series[5]}
+        <KpiCard label={t`Research FTE`} value={fmtNumber(kpis.researchFte, 1)} icon={<Gauge className="w-5 h-5" />} color={theme.series[5]}
           hint={[
-            kpis.estimatedResearchFte > 0 ? t`of which ${fmt(kpis.estimatedResearchFte, 1)} estimated from the grade` : t`PhD students and emeriti excluded`,
+            kpis.estimatedResearchFte > 0 ? t`of which ${fmtNumber(kpis.estimatedResearchFte, 1)} estimated from the grade` : t`PhD students and emeriti excluded`,
             // D10 of the no-research-duty plan: research staff whose FTE nobody entered are out of the rate, said here.
             kpis.withoutResearchFte > 0 ? t`${kpis.withoutResearchFte} research staff without a research FTE (out of the rate)` : '',
           ].filter(Boolean).join(' · ')} />
-        <KpiCard label={t`Publications / research FTE / year`} value={kpis.publicationsPerFteYear === null ? '—' : fmt(kpis.publicationsPerFteYear, 2)}
+        <KpiCard label={t`Publications / research FTE / year`} value={kpis.publicationsPerFteYear === null ? '—' : fmtNumber(kpis.publicationsPerFteYear, 2)}
           icon={<TrendingUp className="w-5 h-5" />} color={theme.series[2]} hint={periodLabel}
           onClick={onOpenList && rate.overall.authorYears.length ? () => openBracket('overall', rate.overall.authorYears) : undefined} />
-        <KpiCard label={t`Publishing members`} value={kpis.publishingShare === null ? '—' : `${fmt(kpis.publishingShare * 100)} %`}
+        <KpiCard label={t`Publishing members`} value={kpis.publishingShare === null ? '—' : `${fmtNumber(kpis.publishingShare * 100)} %`}
           icon={<Activity className="w-5 h-5" />} color={theme.series[0]}
           hint={kpis.unmatched > 0 ? t`Without matched author (excluded): ${kpis.unmatched}` : periodLabel} />
       </div>
@@ -380,17 +378,17 @@ export const StaffSection: React.FC<{
                 <tr key={b.key} className={`border-t border-ink/5 dark:border-white/10 ${b.key === 'overall' ? 'font-semibold' : ''}`}>
                   <td className="px-3 py-2">{b.key === 'overall' ? t`All brackets` : labels.bracket(b.key)}</td>
                   <td className="px-3 py-2 text-right">{b.people}</td>
-                  <td className="px-3 py-2 text-right" title={b.estimatedFteYears > 0 ? t`of which ${fmt(b.estimatedFteYears, 1)} estimated from the grade` : undefined}>
-                    {fmt(b.fteYears, 1)}{b.estimatedFteYears > 0 ? ' *' : ''}
+                  <td className="px-3 py-2 text-right" title={b.estimatedFteYears > 0 ? t`of which ${fmtNumber(b.estimatedFteYears, 1)} estimated from the grade` : undefined}>
+                    {fmtNumber(b.fteYears, 1)}{b.estimatedFteYears > 0 ? ' *' : ''}
                   </td>
                   <td className="px-3 py-2 text-right">
                     {onOpenList && b.authorYears.length ? (
                       <button type="button" className="underline decoration-dotted hover:text-accent-strong" onClick={() => openBracket(b.key, b.authorYears)}>
-                        {fmt(b.publications)}
+                        {fmtNumber(b.publications)}
                       </button>
-                    ) : fmt(b.publications)}
+                    ) : fmtNumber(b.publications)}
                   </td>
-                  <td className="px-3 py-2 text-right">{b.rate === null ? '—' : fmt(b.rate, 2)}</td>
+                  <td className="px-3 py-2 text-right">{b.rate === null ? '—' : fmtNumber(b.rate, 2)}</td>
                 </tr>
               ))}
             </tbody>

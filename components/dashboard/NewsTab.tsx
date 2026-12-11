@@ -28,6 +28,7 @@ import { msg } from '@lingui/core/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { fetchStaticNews } from '../../lib/dashboardSource';
 import { saveCsv } from '../../lib/download';
+import { fmtDate } from '../../lib/format';
 
 // « Publications » / « Médias » toggle of the « Veille » tab (live OpenAlex monitoring
 // on one side, media_watch media mentions on the other).
@@ -127,11 +128,6 @@ function docTypeLabel(item: NewsItem): string {
   return m ? i18n._(m) : item.workType ?? i18n._(msg`Other`);
 }
 
-function formatDate(iso: string | null): string {
-  if (!iso) return '—';
-  const d = new Date(`${iso}T00:00:00`);
-  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString(numberLocale());
-}
 
 /** Displayed authors: those of the structure, otherwise the first signatories. */
 function authorsLabel(item: NewsItem): string {
@@ -708,7 +704,7 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
                     <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{it.sourceName ?? '—'}</td>
                     <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{it.topics[0] ?? '—'}</td>
                     <td className="px-3 py-2 font-semibold text-ink dark:text-[#f5f2ea] whitespace-nowrap">
-                      {formatDate(it.date)}
+                      {fmtDate(it.date, undefined, '—')}
                     </td>
                     <td className="px-3 py-2 text-right text-muted dark:text-[#c3beb0]">
                       {it.citedByCount.toLocaleString(numberLocale())}

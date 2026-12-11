@@ -17,17 +17,17 @@ import {
   pairsChartParams,
 } from './pairsApi';
 import { pairsKpiItems } from './pairsKpis';
-import { numberLocale } from '../../lib/i18n';
 import { EXCEL_FR } from '../../lib/csv';
 import { saveCsv } from '../../lib/download';
 import { KpiGrid } from './KpiCards';
 import { PairMatrixChart } from './charts/PairMatrixChart';
 import { helpUrl } from '../../lib/helpLinks';
+import { fmtNumber, pctLabel } from '../../lib/format';
 
 type SortKey = 'shared' | 'distance' | 'last';
 const PAGE = 100;
 
-const pct = (v: number | null) => (v == null ? '—' : `${Math.round(v * 100)} %`);
+const pct = (v: number | null) => pctLabel(v == null ? null : Math.round(v * 100));
 
 /** Lab chips and reliability badges of one researcher of a pair. */
 export const AuthorCell: React.FC<{ author: PairAuthor }> = ({ author }) => {
@@ -169,7 +169,6 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
     );
   }
 
-  const fmt = (n: number) => n.toLocaleString(numberLocale());
   const select = 'input-soft !w-auto py-1 pr-7 text-xs cursor-pointer';
   const check = 'inline-flex items-center gap-1.5 cursor-pointer';
   const sortBtn = (key: SortKey, label: string) => (
@@ -267,9 +266,9 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
               other="# pairs of researchers"
             />{' '}
             <Trans>
-              involving {fmt(loaded.counts.authors)} researchers — {fmt(loaded.counts.crossPole)} between poles,{' '}
-              {fmt(loaded.counts.distant)} with distant profiles, {fmt(loaded.counts.new)} new,{' '}
-              {fmt(loaded.counts.dormant)} dormant.
+              involving {fmtNumber(loaded.counts.authors)} researchers — {fmtNumber(loaded.counts.crossPole)} between poles,{' '}
+              {fmtNumber(loaded.counts.distant)} with distant profiles, {fmtNumber(loaded.counts.new)} new,{' '}
+              {fmtNumber(loaded.counts.dormant)} dormant.
             </Trans>
           </p>
 
@@ -307,7 +306,7 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
                 className="pill inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-accent/25 dark:bg-accent/20 text-ink dark:text-[#f5f2ea] hover:bg-accent/40 cursor-pointer"
               >
                 {labPair[0]} × {labPair[1]}
-                {cellData && <span className="text-muted-light dark:text-[#8f897c]">· {fmt(cellData.total)}</span>}
+                {cellData && <span className="text-muted-light dark:text-[#8f897c]">· {fmtNumber(cellData.total)}</span>}
                 <X className="w-3 h-3 opacity-60" />
               </button>
             )}
@@ -386,7 +385,7 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
               {rows.length > shown && (
                 <div className="flex justify-center py-2">
                   <button type="button" onClick={() => setShown(shown + PAGE)} className="text-xs text-muted dark:text-[#c3beb0] hover:underline cursor-pointer">
-                    <Trans>Show more ({fmt(rows.length - shown)} remaining)</Trans>
+                    <Trans>Show more ({fmtNumber(rows.length - shown)} remaining)</Trans>
                   </button>
                 </div>
               )}

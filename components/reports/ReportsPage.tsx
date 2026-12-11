@@ -6,7 +6,6 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Copy, FilePlus2, FileText, RefreshCw, Trash2, Users, Globe2 } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
-import { numberLocale } from '../../lib/i18n';
 import { useCompactHeader } from '../../hooks/useCompactHeader';
 import {
   reportsBackend,
@@ -16,11 +15,11 @@ import {
 import { ReportEditor } from './ReportEditor';
 import { NewReportDialog } from './NewReportDialog';
 import type { ShareCandidate } from './ShareDialog';
+import { fmtDate } from '../../lib/format';
 
 type ListTab = 'mine' | 'shared' | 'instance';
 
-const formatDate = (iso: string | null | undefined) =>
-  iso ? new Date(iso).toLocaleDateString(numberLocale(), { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+const formatDate = (iso: string | null | undefined) => fmtDate(iso, { day: 'numeric', month: 'short', year: 'numeric' }, '—');
 
 export const ReportsPage: React.FC<{
   reportId: number | null;

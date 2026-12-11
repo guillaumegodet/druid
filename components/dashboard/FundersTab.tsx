@@ -22,13 +22,12 @@ import {
   baseCategoryAxis,
   useVizTheme,
 } from './EChartCard';
-import { numberLocale } from '../../lib/i18n';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { saveCsv } from '../../lib/download';
+import { fmtNumber } from '../../lib/format';
 
 const PAGE_SIZE = 25;
-const nf = (v: number) => v.toLocaleString(numberLocale());
 
 const CATEGORY_LABELS: Record<string, MessageDescriptor> = FUNDER_CATEGORY_LABELS;
 
@@ -45,7 +44,7 @@ export const FundersTopChart: React.FC<{ data: FunderCount[] }> = ({ data }) => 
         axisPointer: { type: 'shadow' },
         formatter: (p: { dataIndex: number }[]) => {
           const d = sorted[p[0].dataIndex];
-          return `${d.name}<br/>${tr`${nf(d.count)} publication(s)`}<br/><span style="opacity:.7">${tr(CATEGORY_LABELS[d.category])}</span>`;
+          return `${d.name}<br/>${tr`${fmtNumber(d.count)} publication(s)`}<br/><span style="opacity:.7">${tr(CATEGORY_LABELS[d.category])}</span>`;
         },
         ...baseTooltip(t),
       },
@@ -89,7 +88,7 @@ export const FundersCategoryChart: React.FC<{ data: { category: string; count: n
       tooltip: {
         trigger: 'item',
         formatter: (p: { name: string; value: number; percent: number }) =>
-          `${p.name}<br/>${tr`${nf(p.value)} publication(s)`} — ${p.percent}%`,
+          `${p.name}<br/>${tr`${fmtNumber(p.value)} publication(s)`} — ${p.percent}%`,
         ...baseTooltip(t),
       },
       legend: {
@@ -142,7 +141,7 @@ export const FundersYearChart: React.FC<{ data: FundersAggregates['byYear'] }> =
         formatter: (p: { dataIndex: number }[]) => {
           const d = data[p[0].dataIndex];
           const pct = d.total ? Math.round((d.funded / d.total) * 100) : 0;
-          return tr`${d.year}: ${nf(d.funded)} funded publication(s) out of ${nf(d.total)} — ${pct}%`;
+          return tr`${d.year}: ${fmtNumber(d.funded)} funded publication(s) out of ${fmtNumber(d.total)} — ${pct}%`;
         },
         ...baseTooltip(t),
       },
@@ -284,26 +283,26 @@ export const FundersTab: React.FC<{ dataset: DashboardDataset; range: YearRange 
         <KpiCard
           label={tr`Funder coverage`}
           value={`${agg.coveragePct} %`}
-          hint={tr`${nf(agg.fundedPubs)} / ${nf(agg.totalPubs)} publications`}
+          hint={tr`${fmtNumber(agg.fundedPubs)} / ${fmtNumber(agg.totalPubs)} publications`}
           icon={<Banknote className="w-5 h-5" />}
           color={t.series[0]}
         />
         <KpiCard
           label={tr`Distinct funders`}
-          value={nf(agg.distinctFunders)}
+          value={fmtNumber(agg.distinctFunders)}
           icon={<Landmark className="w-5 h-5" />}
           color={t.series[2]}
         />
         <KpiCard
           label={tr`Identified projects`}
-          value={nf(agg.distinctProjects)}
+          value={fmtNumber(agg.distinctProjects)}
           hint={tr`ANR / H2020 codes / grants`}
           icon={<FolderKanban className="w-5 h-5" />}
           color={t.series[3]}
         />
         <KpiCard
           label={tr`Main funder`}
-          value={topFunder ? nf(topFunder.count) : '—'}
+          value={topFunder ? fmtNumber(topFunder.count) : '—'}
           hint={topFunder ? topFunder.name : undefined}
           icon={<Award className="w-5 h-5" />}
           color={t.series[CATEGORY_COLOR_SLOT[topFunder?.category ?? 'Autre']]}
@@ -369,7 +368,7 @@ export const FundersTab: React.FC<{ dataset: DashboardDataset; range: YearRange 
                     </span>
                   </td>
                   <td className="px-3 py-2 text-right font-semibold text-ink dark:text-[#f5f2ea]">
-                    {nf(p.count)}
+                    {fmtNumber(p.count)}
                   </td>
                 </tr>
               ))}

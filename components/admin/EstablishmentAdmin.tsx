@@ -5,7 +5,7 @@ import { ClientKeys } from './ClientKeys';
 import { DataLifecycle, type DeletionView } from './DataLifecycle';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
-import { numberLocale } from '../../lib/i18n';
+import { fmtDate } from '../../lib/format';
 
 /**
  * « My institution » tab of the Administration page on a tenant (docs/domaines/saas.md):
@@ -61,7 +61,6 @@ export const EstablishmentAdmin: React.FC = () => {
     viewer: t`Reads everything, writes nothing`,
     lab: t`Reads and writes its labs only`,
   };
-  const date = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(numberLocale()) : '');
 
   const load = async () => {
     try {
@@ -120,7 +119,7 @@ export const EstablishmentAdmin: React.FC = () => {
           </p>
         )}
         {data.deletion ? (
-          <p className="basis-full text-[12px] font-semibold text-[#b3441f] dark:text-[#e08a6a]"><Trans>This Druid will be deleted on {date(data.deletion.deleteAfter)}: until then it can be read, nothing can be changed.</Trans></p>
+          <p className="basis-full text-[12px] font-semibold text-[#b3441f] dark:text-[#e08a6a]"><Trans>This Druid will be deleted on {fmtDate(data.deletion.deleteAfter)}: until then it can be read, nothing can be changed.</Trans></p>
         ) : data.status !== 'active' && (
           <p className="basis-full text-[12px] font-semibold text-[#8a6113] dark:text-[#f0c266]"><Trans>This Druid is suspended: it can be read, nothing can be changed.</Trans></p>
         )}
@@ -142,7 +141,7 @@ export const EstablishmentAdmin: React.FC = () => {
           {data.accessRequests.map((r) => (
             <div key={r.id} className="flex flex-wrap items-center gap-2 text-[13px]">
               <span className="font-semibold text-ink dark:text-[#f5f2ea]">{r.email}</span>
-              <span className="text-[11.5px] text-muted dark:text-[#8f897c]">{date(r.createdAt)}</span>
+              <span className="text-[11.5px] text-muted dark:text-[#8f897c]">{fmtDate(r.createdAt)}</span>
               <div className="flex-1" />
               {owner && (
                 <>
@@ -196,7 +195,7 @@ export const EstablishmentAdmin: React.FC = () => {
                       ) : roleLabel[m.role]}
                     </td>
                     <td className="py-1.5 pr-3 text-muted dark:text-[#c3beb0]">{m.role === 'lab' ? m.labScope.join(', ') : '—'}</td>
-                    <td className="py-1.5 pr-3 text-muted dark:text-[#c3beb0]">{m.pending ? <span className="font-semibold text-[#8a6113] dark:text-[#f0c266]"><Trans>Invited, never signed in</Trans></span> : date(m.lastLoginAt)}</td>
+                    <td className="py-1.5 pr-3 text-muted dark:text-[#c3beb0]">{m.pending ? <span className="font-semibold text-[#8a6113] dark:text-[#f0c266]"><Trans>Invited, never signed in</Trans></span> : fmtDate(m.lastLoginAt)}</td>
                     <td className="py-1.5 text-right whitespace-nowrap">
                       {owner && m.pending && (
                         <button type="button" className={btnLight} disabled={busy} onClick={() => act(() => send('POST', `/members/${m.id}/resend`), invited(m.email))}>

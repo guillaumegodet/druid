@@ -10,13 +10,13 @@
 
 import { i18n } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
-import { numberLocale } from '../../lib/i18n';
 import { buildPartnerCatalog, unitsOfDataset } from './collabAggregates';
 import type { KpiItem } from './kpiItems';
 import { countryLabel } from './labels';
 import type { YearRange } from './overviewAggregates';
 import type { PubFilters } from './publicationFilters';
 import type { DashboardDataset, DashboardPublication } from './types';
+import { fmtNumber, ratioPct } from '../../lib/format';
 
 /** Threshold of « large collaborations » (decision D2, same as PartnerBreakdownSection). */
 export const LARGE_COLLAB_AUTHORS = 50;
@@ -25,8 +25,6 @@ const MIN_REFERENCE = 5;
 /** Open access statuses (OpenAlex oa_status), shared with the country focus. */
 export const OPEN_STATUSES = new Set(['diamond', 'gold', 'green', 'hybrid', 'bronze']);
 
-const fmt = (n: number) => n.toLocaleString(numberLocale());
-const pct = (n: number, d: number) => (d > 0 ? Math.round((n / d) * 100) : null);
 const inRange = (pubs: DashboardPublication[], r: YearRange) =>
   pubs.filter((p) => typeof p.year === 'number' && p.year >= r.start && p.year <= r.end);
 
@@ -134,7 +132,7 @@ export interface PartnerKpiContext {
 export function partnerKpiItems(dataset: DashboardDataset, range: YearRange, ctx: PartnerKpiContext): KpiItem[] {
   const pubs = inRange(dataset.publications, range);
   const n = pubs.length;
-  const items: KpiItem[] = [{ key: 'copubs', label: i18n._(msg`Co-publications`), value: fmt(n) }];
+  const items: KpiItem[] = [{ key: 'copubs', label: i18n._(msg`Co-publications`), value: fmtNumber(n) }];
 
   const trend = halfTrend(dataset.publications, range);
   if (trend && trend.change != null) {
@@ -144,7 +142,7 @@ export function partnerKpiItems(dataset: DashboardDataset, range: YearRange, ctx
       key: 'trend',
       label: i18n._(msg`Trend`),
       value: `${trend.change > 0 ? '+' : ''}${trend.change} %`,
-      hint: `${span(first)} : ${fmt(trend.a)} → ${span(second)} : ${fmt(trend.b)}`,
+      hint: `${span(first)} : ${fmtNumber(trend.a)} → ${span(second)} : ${fmtNumber(trend.b)}`,
     });
   }
 
@@ -153,8 +151,8 @@ export function partnerKpiItems(dataset: DashboardDataset, range: YearRange, ctx
   if (rank) {
     const country = rank.countryCode ? countryLabel(rank.countryCode, ctx.source!.countryNames) : null;
     const rankHint = rank.scope === 'international'
-      ? i18n._(msg`of ${fmt(rank.of)} foreign partners`)
-      : i18n._(msg`of ${fmt(rank.of)} French partners`);
+      ? i18n._(msg`of ${fmtNumber(rank.of)} foreign partners`)
+      : i18n._(msg`of ${fmtNumber(rank.of)} French partners`);
     items.push({
       key: 'rank',
       label: (ctx.filters.partnerKeys?.length ?? 0) > 1 ? i18n._(msg`Rank of ${rank.name}`) : i18n._(msg`Partner rank`),
@@ -164,7 +162,7 @@ export function partnerKpiItems(dataset: DashboardDataset, range: YearRange, ctx
   }
 
   const researchers = new Set(pubs.flatMap((p) => p.authorIds));
-  items.push({ key: 'researchers', label: i18n._(msg`Researchers involved`), value: fmt(researchers.size) });
+  items.push({ key: 'researchers', label: i18n._(msg`Researchers involved`), value: fmtNumber(researchers.size) });
 
   const units = unitsOfDataset(dataset);
   if (units.kind) {
@@ -173,23 +171,23 @@ export function partnerKpiItems(dataset: DashboardDataset, range: YearRange, ctx
     items.push({
       key: 'labs',
       label: units.kind === 'labs' ? i18n._(msg`Labs involved`) : i18n._(msg`Teams involved`),
-      value: fmt(labs.size),
-      hint: withoutLab ? i18n._(msg`${fmt(withoutLab)} publications without identified lab`) : undefined,
+      value: fmtNumber(labs.size),
+      hint: withoutLab ? i18n._(msg`${fmtNumber(withoutLab)} publications without identified lab`) : undefined,
     });
   }
 
   const open = pubs.filter((p) => OPEN_STATUSES.has(p.oaStatus ?? '')).length;
-  const openPct = pct(open, n);
-  if (openPct != null) items.push({ key: 'open', label: i18n._(msg`Open access`), value: `${openPct} %`, hint: `${fmt(open)} / ${fmt(n)}` });
+  const openPct = ratioPct(open, n);
+  if (openPct != null) items.push({ key: 'open', label: i18n._(msg`Open access`), value: `${openPct} %`, hint: `${fmtNumber(open)} / ${fmtNumber(n)}` });
 
   const large = pubs.filter((p) => typeof p.authorCount === 'number' && p.authorCount > LARGE_COLLAB_AUTHORS).length;
-  const largePct = pct(large, n);
+  const largePct = ratioPct(large, n);
   if (largePct != null) {
     items.push({
       key: 'large',
       label: i18n._(msg`Large collaborations`),
       value: `${largePct} %`,
-      hint: i18n._(msg`${fmt(large)} publications with more than ${LARGE_COLLAB_AUTHORS} authors`),
+      hint: i18n._(msg`${fmtNumber(large)} publications with more than ${LARGE_COLLAB_AUTHORS} authors`),
     });
   }
   return items;
@@ -202,7 +200,7 @@ export function partnerImpactItems(dataset: DashboardDataset, range: YearRange, 
 
 /** Key figures of an impact comparison (partner and country collaborations). */
 export function impactComparisonItems(c: ImpactComparison): KpiItem[] {
-  const two = (x: number | null) => (x == null ? '—' : x.toLocaleString(numberLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  const two = (x: number | null) => (x == null ? '—' : fmtNumber(x, 2));
   const share = (x: number | null) => (x == null ? '—' : `${Math.round(x * 100)} %`);
   const ref = (text: string) => i18n._(msg`reference: ${text}`);
   return [
@@ -221,7 +219,7 @@ export function impactComparisonItems(c: ImpactComparison): KpiItem[] {
     {
       key: 'fwci-known',
       label: i18n._(msg`Known FWCI`),
-      value: fmt(c.withFwci),
+      value: fmtNumber(c.withFwci),
       hint: c.refFwciMedian != null
         ? i18n._(msg`${Math.round(c.coverage * 100)}% compared with the reference`)
         : i18n._(msg`reference too thin`),

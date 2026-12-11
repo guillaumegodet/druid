@@ -9,6 +9,7 @@ import {
 } from './etlConsoleApi';
 import { EffectifsPanel } from './EtlMaintenancePanels';
 import { apiErrorText, translateApiError } from '../../lib/apiErrors';
+import { fmtDateTime } from '../../lib/format';
 
 const POLL_MS = 3000;
 const LOG_LINES = 25;
@@ -115,7 +116,7 @@ export const EtlConsolePage: React.FC<{
   /** Opens the structure's dashboard (« Vue d'ensemble » tab). */
   onOpenDashboard?: (slug: string) => void;
 }> = ({ struct, onStructureSaved, onOpenDashboard }) => {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const [structures, setStructures] = useState<StructureSummary[]>([]);
   const [runningJob, setRunningJob] = useState<string | null>(null);
   const [meta, setMeta] = useState<ConsoleMeta | null>(null);
@@ -137,7 +138,6 @@ export const EtlConsolePage: React.FC<{
 
   const isNew = selected === null;
   const running = status?.state === 'running' || status?.running === true;
-  const fmtDate = (d: string | null | undefined) => (d ? new Date(d).toLocaleString(i18n.locale) : '—');
 
   const refreshList = useCallback(async () => {
     const r = await EtlConsoleApi.list();
@@ -323,7 +323,7 @@ export const EtlConsolePage: React.FC<{
           {!isNew && detail && (
             <span className="text-[12.5px] text-muted-light dark:text-[#8f897c]">
               {files?.dashboard.exists
-                ? t`Dashboard as of ${fmtDate(files.dashboard.updatedAt)}`
+                ? t`Dashboard as of ${fmtDateTime(files.dashboard.updatedAt, undefined, '—')}`
                 : t`No dashboard generated yet`}
             </span>
           )}
@@ -548,9 +548,9 @@ export const EtlConsolePage: React.FC<{
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h4 className="section-label"><Trans>Log of the last generation</Trans></h4>
               <span className="text-[12px] text-muted-light dark:text-[#8f897c]">
-                {running && <span className="inline-flex items-center gap-1.5"><Loader2 className="w-3.5 h-3.5 animate-spin" /> <Trans>Running since {fmtDate(status?.startedAt)}</Trans></span>}
-                {!running && status?.state === 'done' && <span className="inline-flex items-center gap-1.5 text-[#1f7a4d] dark:text-[#5fd39a]"><CheckCircle className="w-3.5 h-3.5" /> <Trans>Finished on {fmtDate(status?.endedAt)}</Trans></span>}
-                {!running && status?.state === 'error' && <span className="inline-flex items-center gap-1.5 text-[#d64545]"><AlertCircle className="w-3.5 h-3.5" /> <Trans>Failed on {fmtDate(status?.endedAt)}</Trans></span>}
+                {running && <span className="inline-flex items-center gap-1.5"><Loader2 className="w-3.5 h-3.5 animate-spin" /> <Trans>Running since {fmtDateTime(status?.startedAt, undefined, '—')}</Trans></span>}
+                {!running && status?.state === 'done' && <span className="inline-flex items-center gap-1.5 text-[#1f7a4d] dark:text-[#5fd39a]"><CheckCircle className="w-3.5 h-3.5" /> <Trans>Finished on {fmtDateTime(status?.endedAt, undefined, '—')}</Trans></span>}
+                {!running && status?.state === 'error' && <span className="inline-flex items-center gap-1.5 text-[#d64545]"><AlertCircle className="w-3.5 h-3.5" /> <Trans>Failed on {fmtDateTime(status?.endedAt, undefined, '—')}</Trans></span>}
                 {!running && (!status || status.state === 'never-run') && <Trans>Never run from this console</Trans>}
               </span>
             </div>
@@ -568,17 +568,17 @@ export const EtlConsolePage: React.FC<{
             <h4 className="section-label"><Trans>Structure files</Trans></h4>
             <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[12.5px]">
               <dt className="font-semibold text-muted dark:text-[#c3beb0]">dashboard.json</dt>
-              <dd className="text-ink dark:text-[#f5f2ea]">{files?.dashboard.exists ? fmtDate(files.dashboard.updatedAt) : t`missing`}</dd>
+              <dd className="text-ink dark:text-[#f5f2ea]">{files?.dashboard.exists ? fmtDateTime(files.dashboard.updatedAt, undefined, '—') : t`missing`}</dd>
               <dt className="font-semibold text-muted dark:text-[#c3beb0]">data.parquet</dt>
-              <dd className="text-ink dark:text-[#f5f2ea]">{files?.parquet.exists ? fmtDate(files.parquet.updatedAt) : t`missing`}</dd>
+              <dd className="text-ink dark:text-[#f5f2ea]">{files?.parquet.exists ? fmtDateTime(files.parquet.updatedAt, undefined, '—') : t`missing`}</dd>
               <dt className="font-semibold text-muted dark:text-[#c3beb0]">effectifs.csv</dt>
               <dd className="text-ink dark:text-[#f5f2ea]">
-                {files?.effectifs.exists ? t`${files.effectifs.rows ?? 0} members — ${fmtDate(files.effectifs.updatedAt)}` : t`missing`}
+                {files?.effectifs.exists ? t`${files.effectifs.rows ?? 0} members — ${fmtDateTime(files.effectifs.updatedAt, undefined, '—')}` : t`missing`}
               </dd>
               <dt className="font-semibold text-muted dark:text-[#c3beb0]"><Trans>BSO dump</Trans></dt>
-              <dd className="text-ink dark:text-[#f5f2ea]">{files?.bso.exists ? fmtDate(files.bso.updatedAt) : t`missing`}</dd>
+              <dd className="text-ink dark:text-[#f5f2ea]">{files?.bso.exists ? fmtDateTime(files.bso.updatedAt, undefined, '—') : t`missing`}</dd>
               <dt className="font-semibold text-muted dark:text-[#c3beb0]">journals_access.csv</dt>
-              <dd className="text-ink dark:text-[#f5f2ea]">{files?.journalsAccess.exists ? fmtDate(files.journalsAccess.updatedAt) : t`missing`}</dd>
+              <dd className="text-ink dark:text-[#f5f2ea]">{files?.journalsAccess.exists ? fmtDateTime(files.journalsAccess.updatedAt, undefined, '—') : t`missing`}</dd>
             </dl>
           </section>
         </div>

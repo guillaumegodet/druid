@@ -12,21 +12,20 @@ import { impactComparisonItems, LARGE_COLLAB_AUTHORS, type PartnerKpiContext } f
 import type { PubFilters } from './publicationFilters';
 import { restrictDataset } from './report/restrictDataset';
 import type { DashboardDataset } from './types';
+import { fmtNumber, pctLabel, ratioPct } from '../../lib/format';
 
-const fmt = (n: number) => n.toLocaleString(numberLocale());
-const pct = (n: number, d: number) => (d > 0 ? `${Math.round((n / d) * 100)} %` : '—');
 
 /** Volume, weight, rank, trend, bilateral share, people and labs of the collaboration with a country. */
 export function countryKpiItems(f: CountryFocus, listFilters: PubFilters = { country: f.cc }): KpiItem[] {
   const items: KpiItem[] = [
-    { key: 'copubs', label: i18n._(msg`Co-publications`), value: fmt(f.total), filter: listFilters },
+    { key: 'copubs', label: i18n._(msg`Co-publications`), value: fmtNumber(f.total), filter: listFilters },
   ];
   if (f.shareOfInternational != null) {
     items.push({
       key: 'intl-share',
       label: i18n._(msg`Share of the international co-publications`),
       value: `${f.shareOfInternational.toLocaleString(numberLocale())} %`,
-      hint: `${fmt(f.total)} / ${fmt(f.international)}`,
+      hint: `${fmtNumber(f.total)} / ${fmtNumber(f.international)}`,
     });
   }
   if (f.rank) {
@@ -34,7 +33,7 @@ export function countryKpiItems(f: CountryFocus, listFilters: PubFilters = { cou
       key: 'rank',
       label: i18n._(msg`Rank among the partner countries`),
       value: `${f.rank.rank}`,
-      hint: i18n._(msg`of ${fmt(f.rank.of)} countries`),
+      hint: i18n._(msg`of ${fmtNumber(f.rank.of)} countries`),
     });
   }
   const trend = f.trend;
@@ -44,33 +43,33 @@ export function countryKpiItems(f: CountryFocus, listFilters: PubFilters = { cou
       key: 'trend',
       label: i18n._(msg`Trend`),
       value: `${trend.change > 0 ? '+' : ''}${trend.change} %`,
-      hint: `${span(trend.first)} : ${fmt(trend.a)} → ${span(trend.second)} : ${fmt(trend.b)}`,
+      hint: `${span(trend.first)} : ${fmtNumber(trend.a)} → ${span(trend.second)} : ${fmtNumber(trend.b)}`,
     });
   }
   if (f.total > 0) {
     items.push({
       key: 'bilateral',
       label: i18n._(msg`Bilateral co-publications`),
-      value: pct(f.bilateral, f.total),
-      hint: i18n._(msg`${fmt(f.bilateral)} without another foreign country`),
+      value: pctLabel(ratioPct(f.bilateral, f.total)),
+      hint: i18n._(msg`${fmtNumber(f.bilateral)} without another foreign country`),
     });
   }
-  items.push({ key: 'researchers', label: i18n._(msg`Researchers involved`), value: fmt(f.researchers.count) });
+  items.push({ key: 'researchers', label: i18n._(msg`Researchers involved`), value: fmtNumber(f.researchers.count) });
   if (f.units.kind) {
     items.push({
       key: 'labs',
       label: f.units.kind === 'labs' ? i18n._(msg`Labs involved`) : i18n._(msg`Teams involved`),
-      value: fmt(f.units.count),
-      hint: f.units.without ? i18n._(msg`${fmt(f.units.without)} publications without identified lab`) : undefined,
+      value: fmtNumber(f.units.count),
+      hint: f.units.without ? i18n._(msg`${fmtNumber(f.units.without)} publications without identified lab`) : undefined,
     });
   }
   if (f.total > 0) {
-    items.push({ key: 'open', label: i18n._(msg`Open access`), value: pct(f.openAccess, f.total), hint: `${fmt(f.openAccess)} / ${fmt(f.total)}` });
+    items.push({ key: 'open', label: i18n._(msg`Open access`), value: pctLabel(ratioPct(f.openAccess, f.total)), hint: `${fmtNumber(f.openAccess)} / ${fmtNumber(f.total)}` });
     items.push({
       key: 'large',
       label: i18n._(msg`Large collaborations`),
-      value: pct(f.large, f.total),
-      hint: i18n._(msg`${fmt(f.large)} publications with more than ${LARGE_COLLAB_AUTHORS} authors`),
+      value: pctLabel(ratioPct(f.large, f.total)),
+      hint: i18n._(msg`${fmtNumber(f.large)} publications with more than ${LARGE_COLLAB_AUTHORS} authors`),
     });
   }
   return items;

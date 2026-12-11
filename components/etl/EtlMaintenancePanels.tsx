@@ -3,6 +3,7 @@ import { AlertCircle, CheckCircle, Loader2, RefreshCw, Users } from 'lucide-reac
 import { Trans, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { EffectifRow, EffectifsResponse, EffectifsSyncStats, EtlConsoleApi } from './etlConsoleApi';
+import { fmtDateTime } from '../../lib/format';
 
 const cardCls = 'rounded-panel bg-white/70 dark:bg-white/[.06] border border-white/80 dark:border-white/10 shadow-soft p-4 flex flex-col gap-3';
 const PREVIEW_ROWS = 40;
@@ -16,14 +17,13 @@ const PREVIEW_ROWS = 40;
 export const EffectifsPanel: React.FC<{ slug: string; laboAcronym: string; disabled?: boolean; onSynced?: () => void }> = ({
   slug, laboAcronym, disabled, onSynced,
 }) => {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const [data, setData] = useState<EffectifsResponse | null>(null);
   const [stats, setStats] = useState<EffectifsSyncStats | null>(null);
   const [syncing, setSyncing] = useState(false);
   const [showRows, setShowRows] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const fmtDate = (d: string | null | undefined) => (d ? new Date(d).toLocaleString(i18n.locale) : '—');
 
   const load = useCallback(async () => {
     try {
@@ -78,7 +78,7 @@ export const EffectifsPanel: React.FC<{ slug: string; laboAcronym: string; disab
       </div>
       <p className="text-[12.5px] text-muted-light dark:text-[#8f897c]">
         {data?.count
-          ? t`${data.count} members in effectifs.csv — updated on ${fmtDate(data.updatedAt)}. The file is also resynchronised at each regeneration.`
+          ? t`${data.count} members in effectifs.csv — updated on ${fmtDateTime(data.updatedAt, undefined, '—')}. The file is also resynchronised at each regeneration.`
           : t`No cached staff list for this structure.`}
       </p>
       {stats && (

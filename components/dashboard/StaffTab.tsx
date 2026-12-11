@@ -4,19 +4,17 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import type { Researcher } from '../../types';
 import { PRESENCE_LABELS } from '../../lib/researcherLabels';
 import { Presence } from '../../types';
-import { numberLocale } from '../../lib/i18n';
 import { KpiCard } from './KpiCards';
 import {
   EChartCard, baseTextStyle, baseTooltip, baseValueAxis, baseCategoryAxis, useVizTheme,
 } from './EChartCard';
 import type { VizTheme } from './palette';
+import { fmtNumber, pctLabel } from '../../lib/format';
 import {
   AGE_GROUPS, AgeGroup, CountRow, IDENTIFIER_KEYS, IdentifierKey, PRESENCE_SLICES, PresenceSlice,
   ageGroups, directoryKpis, genderBreakdown, identifierCoverage, presenceBreakdown, primaryLabOf, stillPresentByEmployer, topCounts,
 } from '../../lib/staffDirectoryAggregates';
 
-const fmt = (n: number) => n.toLocaleString(numberLocale());
-const pctText = (n: number | null) => (n == null ? '—' : `${n} %`);
 
 /** Donut of named slices (presence, gender). */
 const Donut: React.FC<{
@@ -68,7 +66,7 @@ const Bars: React.FC<{
         formatter: (p: { dataIndex: number; value: number }[]) => {
           const row = sorted[p[0].dataIndex];
           const share = total > 0 ? Math.round((row.count / total) * 100) : 0;
-          return `${row.name || emptyLabel} : ${fmt(row.count)} (${share} %)`;
+          return `${row.name || emptyLabel} : ${fmtNumber(row.count)} (${share} %)`;
         },
         ...baseTooltip(t),
       },
@@ -164,7 +162,7 @@ export const StaffTab: React.FC<{
         formatter: (p: { dataIndex: number; value: number }[]) => {
           const key = IDENTIFIER_KEYS[p[0].dataIndex];
           const share = total > 0 ? Math.round((ids[key] / total) * 100) : 0;
-          return `${names[key]} : ${fmt(ids[key])} / ${fmt(total)} (${share} %)`;
+          return `${names[key]} : ${fmtNumber(ids[key])} / ${fmtNumber(total)} (${share} %)`;
         },
         ...baseTooltip(t),
       },
@@ -208,14 +206,14 @@ export const StaffTab: React.FC<{
   }, [ages, t, tr]);
 
   const kpiColor = (slot: number) => t.series[slot];
-  const presentHint = tr`${fmt(kpis.leaving)} leaving · ${fmt(kpis.left)} left`;
+  const presentHint = tr`${fmtNumber(kpis.leaving)} leaving · ${fmtNumber(kpis.left)} left`;
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
         <p className="text-[12px] text-muted-light dark:text-[#8f897c]">
           <Trans>
-            Druid directory as of {new Date().toLocaleDateString(i18n.locale)} — {fmt(researchers.length)} records with an active affiliation to {structureLabel}. Live data, independent of the period and scope above.
+            Druid directory as of {new Date().toLocaleDateString(i18n.locale)} — {fmtNumber(researchers.length)} records with an active affiliation to {structureLabel}. Live data, independent of the period and scope above.
           </Trans>
         </p>
         {onOpenPeople && (
@@ -226,11 +224,11 @@ export const StaffTab: React.FC<{
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
-        <KpiCard label={tr`Headcount`} value={fmt(kpis.total)} hint={presentHint} icon={<Users className="w-4 h-4" />} color={kpiColor(3)} />
-        <KpiCard label={tr`Present`} value={fmt(kpis.present)} hint={tr`${fmt(stillPresent.home)} institution · ${fmt(stillPresent.external)} other employer`} icon={<UserCheck className="w-4 h-4" />} color={kpiColor(2)} />
-        <KpiCard label={tr`HDR holders`} value={fmt(kpis.hdr)} hint={tr`${pctText(kpis.hdrRate)} of the headcount`} icon={<GraduationCap className="w-4 h-4" />} color={kpiColor(1)} />
-        <KpiCard label={tr`Women`} value={pctText(kpis.womenShare)} hint={tr`${fmt(kpis.women)} women · ${fmt(kpis.men)} men`} icon={<PersonStanding className="w-4 h-4" />} color={kpiColor(6)} />
-        <KpiCard label={tr`ORCID filled in`} value={pctText(kpis.orcidRate)} hint={tr`${fmt(kpis.orcid)} records`} icon={<IdCard className="w-4 h-4" />} color={kpiColor(0)} />
+        <KpiCard label={tr`Headcount`} value={fmtNumber(kpis.total)} hint={presentHint} icon={<Users className="w-4 h-4" />} color={kpiColor(3)} />
+        <KpiCard label={tr`Present`} value={fmtNumber(kpis.present)} hint={tr`${fmtNumber(stillPresent.home)} institution · ${fmtNumber(stillPresent.external)} other employer`} icon={<UserCheck className="w-4 h-4" />} color={kpiColor(2)} />
+        <KpiCard label={tr`HDR holders`} value={fmtNumber(kpis.hdr)} hint={tr`${pctLabel(kpis.hdrRate)} of the headcount`} icon={<GraduationCap className="w-4 h-4" />} color={kpiColor(1)} />
+        <KpiCard label={tr`Women`} value={pctLabel(kpis.womenShare)} hint={tr`${fmtNumber(kpis.women)} women · ${fmtNumber(kpis.men)} men`} icon={<PersonStanding className="w-4 h-4" />} color={kpiColor(6)} />
+        <KpiCard label={tr`ORCID filled in`} value={pctLabel(kpis.orcidRate)} hint={tr`${fmtNumber(kpis.orcid)} records`} icon={<IdCard className="w-4 h-4" />} color={kpiColor(0)} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
