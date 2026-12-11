@@ -94,7 +94,8 @@ const TASK_TYPES = {
   // Person on several directory rows not qualified yet (rule appartenance_a_qualifier, formerly the « Doublons » tab).
   annuaire_appartenance_a_qualifier: { base: 'Annuaire', canal: 'interne', email: false },
   // Departure validated without any date, present again once the presence comes from the dates only (decision 0017,
-  // scripts/migrations/017-departure-without-date.cjs): the membership end to enter, or the membership to confirm.
+  // written once by the script scripts/migrations/017-departure-without-date.cjs, removed after its run, see the git
+  // history): the membership end to enter, or the membership to confirm.
   annuaire_depart_sans_date: { base: 'Annuaire', canal: 'interne', email: false },
   // Person put in two labs by a reliable list (DRPI): which membership is the main one, is the other still current.
   annuaire_double_rattachement: { base: 'Annuaire', canal: 'interne', email: false },

@@ -26,7 +26,7 @@ const PROGRESS_PATH = 'ldap_candidates_progress.json';
 
 const norm = (s) => String(s || '').trim().toLowerCase();
 const deburr = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-/** Tolerant name key (tokens ≥ 2 letters, deduplicated, sorted) — identical to lib/validation.ts. */
+/** Tolerant name key (tokens ≥ 2 letters, deduplicated, sorted) — identical to nameKey of lib/reliableList.ts. */
 const nameKey = (s) =>
   Array.from(new Set(deburr(s).split(/[^a-z]+/).filter((t) => t.length >= 2))).sort().join(' ');
 

@@ -7,7 +7,7 @@
 import { ResearcherStatus, Researcher, Structure, StructureLevel, Presence } from '../types';
 import { employerKindOf, ldapAccountOf } from './presence';
 import { ldapGradeFor } from './emeritus';
-import { HOME_EMPLOYER, isExternalEmployer } from './validation';
+import { HOME_EMPLOYER, isExternalEmployer } from './homeEmployer';
 import { translateApiError } from './apiErrors';
 import { normalizeHrId } from './hrId';
 import { hostingToolsOf, inferLdapEmployer, LdapEmployer } from './ldapEmployer';

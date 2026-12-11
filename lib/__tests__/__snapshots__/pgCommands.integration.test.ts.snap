@@ -140,6 +140,9 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
           "team": "TEAMA|Free team",
         },
         {
+          "confirmation": {
+            "date": "2026-09-01",
+          },
           "endDate": "",
           "gristRowId": 102,
           "isPrimary": false,
@@ -221,17 +224,6 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       },
       "status": "INTERNE",
       "uid": "dupont-a",
-      "validation": {
-        "validated": true,
-        "validatedBy": undefined,
-        "validatedStatus": undefined,
-        "validationDate": undefined,
-        "validationScope": [
-          "statut",
-          "rattachement",
-        ],
-        "validationSource": undefined,
-      },
     },
     {
       "affiliations": [
@@ -317,17 +309,6 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       },
       "status": "INTERNE",
       "uid": "durand-c",
-      "validation": {
-        "validated": true,
-        "validatedBy": undefined,
-        "validatedStatus": undefined,
-        "validationDate": undefined,
-        "validationScope": [
-          "statut",
-          "rattachement",
-        ],
-        "validationSource": undefined,
-      },
     },
     {
       "affiliations": [
@@ -408,14 +389,6 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       },
       "status": "INTERNE",
       "uid": "twin-t",
-      "validation": {
-        "validated": false,
-        "validatedBy": undefined,
-        "validatedStatus": undefined,
-        "validationDate": undefined,
-        "validationScope": [],
-        "validationSource": undefined,
-      },
     },
     {
       "affiliations": [
@@ -496,16 +469,6 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       },
       "status": "EXTERNE",
       "uid": "nouveau-x",
-      "validation": {
-        "validated": false,
-        "validatedBy": "alice",
-        "validatedStatus": "PRESENT",
-        "validationDate": "2026-10-01",
-        "validationScope": [
-          "statut",
-        ],
-        "validationSource": "contrat",
-      },
     },
     {
       "affiliations": [
@@ -586,14 +549,6 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       },
       "status": "EXTERNE",
       "uid": "",
-      "validation": {
-        "validated": false,
-        "validatedBy": undefined,
-        "validatedStatus": undefined,
-        "validationDate": undefined,
-        "validationScope": [],
-        "validationSource": undefined,
-      },
     },
     {
       "affiliations": [
@@ -674,14 +629,6 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       },
       "status": "PARTI",
       "uid": "twin-t",
-      "validation": {
-        "validated": false,
-        "validatedBy": undefined,
-        "validatedStatus": undefined,
-        "validationDate": undefined,
-        "validationScope": [],
-        "validationSource": undefined,
-      },
     },
   ],
   "rows": [
@@ -707,8 +654,6 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         "etp_quotite": 1,
         "team": "TEAMA",
         "uid_dyna": "durand-c",
-        "validated": true,
-        "validation_scope": "statut,rattachement",
       },
       "rowId": 105,
     },
@@ -757,12 +702,6 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         "statut_dyna": "NORMAL",
         "team": "TEAMA",
         "uid_dyna": "nouveau-x",
-        "validated": true,
-        "validated_by": "alice",
-        "validated_status": "PRESENT",
-        "validation_date": 1790812800,
-        "validation_scope": "statut",
-        "validation_source": "contrat",
       },
       "rowId": 112,
     },
@@ -1066,44 +1005,44 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
     "result": {
       "recordId": 112,
     },
-    "state": "d96e07b2167b97b0",
-    "step": "create a record (LDAP prefill, employer, identifiers, several LinkedIn URLs, validation)",
+    "state": "704d06bfb922b25f",
+    "step": "create a record (LDAP prefill, employer, identifiers, several LinkedIn URLs)",
   },
   {
     "result": {
       "recordId": 113,
     },
-    "state": "8c38d276ee796c24",
+    "state": "0f034c609000964f",
     "step": "create a record from a lab website import (directory URL, source; lot 8 d)",
   },
   {
     "result": undefined,
-    "state": "8804e993e8fa3c4d",
+    "state": "b48761c17e8e838c",
     "step": "write a directory URL on an existing record (site import)",
   },
   {
     "result": undefined,
-    "state": "0fd4ace3dffda458",
-    "step": "update a single-row record (identity, identifiers, links, employment, validation)",
+    "state": "c99a889e6e84d1c7",
+    "step": "update a single-row record (identity, identifiers, links, employment)",
   },
   {
     "result": undefined,
-    "state": "edb4945b74567f0e",
+    "state": "bf8f69529b1b5355",
     "step": "secondary HAL identifiers: the primary one typed among them is dropped (IdHAL_i plan, lot 1)",
   },
   {
     "result": undefined,
-    "state": "6b623eb6702dbcb1",
+    "state": "a4d69aea03b3855a",
     "step": "secondary HAL identifiers: one made primary, the former primary becomes a secondary",
   },
   {
     "result": undefined,
-    "state": "abf6f82147913649",
+    "state": "3ea774b44be9ee1c",
     "step": "add a secondary membership to the qualified record (reuses its SECONDAIRE row, creates another)",
   },
   {
     "result": undefined,
-    "state": "a445010042faf08d",
+    "state": "8e9983263e06d50f",
     "step": "remove a membership (deleted, snapshot in the merge log)",
   },
   {
@@ -1111,10 +1050,9 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       undefined,
       undefined,
       1,
-      1,
     ],
-    "state": "e772e732170df859",
-    "step": "groups, OpenAlex author id, validations, ABES marks",
+    "state": "648fb07239c9bec5",
+    "step": "groups, OpenAlex author id, ABES marks",
   },
   {
     "result": [
@@ -1132,6 +1070,12 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
           },
         ],
         [
+          102,
+          {
+            "date": "2026-09-01",
+          },
+        ],
+        [
           105,
           {
             "by": "gestionnaire",
@@ -1141,12 +1085,12 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         ],
       ],
     ],
-    "state": "ef9c08f98d624624",
+    "state": "f2f83bc7bdcd8f9a",
     "step": "confirm memberships (author = the account by default), unconfirm one, refuse a bad date or a lab out of scope",
   },
   {
     "result": "S-17",
-    "state": "2b3a7d44911921e8",
+    "state": "c1856103bb0ef0ba",
     "step": "create a structure, then update it",
   },
   {
@@ -1163,7 +1107,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       "403 Institutions require the institution right",
       8,
     ],
-    "state": "2b3a7d44911921e8",
+    "state": "c1856103bb0ef0ba",
     "step": "create an employing institution, update it, refuse a duplicate (row ids differ: fields compared)",
   },
   {
@@ -1182,7 +1126,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       },
       "400 Qualification: primary row required",
     ],
-    "state": "a86e799355ef5ec4",
+    "state": "b8f82813405ae9e9",
     "step": "qualify concomitant, unqualify, qualify successive with an end, then « à revoir »",
   },
   {
@@ -1193,7 +1137,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       },
       "404 Record not found in the directory: uid nobody",
     ],
-    "state": "4532a694513399ed",
+    "state": "54efaf503fa775a7",
     "step": "uid switch: refused onto a uid in use, then done",
   },
   {
@@ -1211,7 +1155,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         "restoredRowId": 115,
       },
     },
-    "state": "e4b25e78c1e28884",
+    "state": "f6c5d893f3289289",
     "step": "merge the duplicate row as the assistant does (proposal → patch), then restore it",
   },
   {
@@ -1223,7 +1167,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       "404 Merge: one of the records no longer exists in the directory",
       "404 Merge not found: 9999",
     ],
-    "state": "afd7db23fee1de0c",
+    "state": "f81368b26f29b4a6",
     "step": "merge two different people (the absorbed person goes), refusals",
   },
   {
@@ -1232,7 +1176,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         "logId": 25,
       },
     ],
-    "state": "55c587ff84009e5a",
+    "state": "6ee92d8b66240beb",
     "step": "merge where the kept row takes the uid and the ORCID of the absorbed person",
   },
   {
@@ -1242,7 +1186,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       "403 Write outside scope: LABO",
       "403 Rows outside scope or unknown: Annuaire",
     ],
-    "state": "4e1bf7b1125306ea",
+    "state": "a9ffedbaf32eabbd",
     "step": "lab right: write inside its lab, refused outside",
   },
 ]

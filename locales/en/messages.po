@@ -608,7 +608,7 @@ msgstr "The group will be kept as soon as it has at least one member."
 #: components/researchers/ImportConflictsPage.tsx:149
 #: components/researchers/ImportConflictsPage.tsx:220
 #: components/researchers/MembershipConfirmPanel.tsx:146
-#: components/researchers/MergeResearchersModal.tsx:303
+#: components/researchers/MergeResearchersModal.tsx:297
 #: components/researchers/PeopleFileImport.tsx:302
 #: components/researchers/SiteImportReview.tsx:325
 #: components/researchers/SuggestionsSection.tsx:189
@@ -2349,7 +2349,6 @@ msgstr "{valid, plural, one {Import # call} other {Import # calls}}"
 
 #: components/admin/ManualCallsAdmin.tsx:548
 #: components/dashboard/MediaMentionsPanel.tsx:555
-#: components/researchers/MergeResearchersModal.tsx:193
 msgid "validated"
 msgstr "validated"
 
@@ -13096,7 +13095,7 @@ msgid "Take {source} for this record"
 msgstr "Take {source} for this record"
 
 #: components/researchers/ImportConflictsPage.tsx:190
-#: components/researchers/MergeResearchersModal.tsx:225
+#: components/researchers/MergeResearchersModal.tsx:223
 msgid "Field"
 msgstr "Field"
 
@@ -13339,7 +13338,7 @@ msgid "duplicate of {0}"
 msgstr "duplicate of {0}"
 
 #: components/researchers/LdapCandidatesPage.tsx:228
-#: components/researchers/MergeResearchersModal.tsx:311
+#: components/researchers/MergeResearchersModal.tsx:305
 msgid "Merge"
 msgstr "Merge"
 
@@ -13732,141 +13731,127 @@ msgid "One of the two records cannot be found in the directory (already merged o
 msgstr "One of the two records cannot be found in the directory (already merged or deleted?)"
 
 #: components/researchers/MergeResearchersModal.tsx:95
-msgid "the manually validated row wins"
-msgstr "the manually validated row wins"
-
-#: components/researchers/MergeResearchersModal.tsx:96
 msgid "active LDAP account (the other one is closing)"
 msgstr "active LDAP account (the other one is closing)"
 
-#: components/researchers/MergeResearchersModal.tsx:97
+#: components/researchers/MergeResearchersModal.tsx:96
 msgid "the confirmed membership wins"
 msgstr "the confirmed membership wins"
 
-#: components/researchers/MergeResearchersModal.tsx:98
+#: components/researchers/MergeResearchersModal.tsx:97
 msgid "most recent confirmation"
 msgstr "most recent confirmation"
 
-#: components/researchers/MergeResearchersModal.tsx:99
+#: components/researchers/MergeResearchersModal.tsx:98
 msgid "most recent LDAP update"
 msgstr "most recent LDAP update"
 
-#: components/researchers/MergeResearchersModal.tsx:100
+#: components/researchers/MergeResearchersModal.tsx:99
 msgid "civil-status spelling (LDAP row)"
 msgstr "civil-status spelling (LDAP row)"
 
-#: components/researchers/MergeResearchersModal.tsx:101
+#: components/researchers/MergeResearchersModal.tsx:100
 msgid "fills an empty field"
 msgstr "fills an empty field"
 
-#: components/researchers/MergeResearchersModal.tsx:102
+#: components/researchers/MergeResearchersModal.tsx:101
 msgid "most recent date"
 msgstr "most recent date"
 
-#: components/researchers/MergeResearchersModal.tsx:103
+#: components/researchers/MergeResearchersModal.tsx:102
 msgid "union of both values"
 msgstr "union of both values"
 
-#: components/researchers/MergeResearchersModal.tsx:104
+#: components/researchers/MergeResearchersModal.tsx:103
 msgid "default: kept row"
 msgstr "default: kept row"
 
-#: components/researchers/MergeResearchersModal.tsx:150
+#: components/researchers/MergeResearchersModal.tsx:149
 msgid "Merge two records"
 msgstr "Merge two records"
 
 #. placeholder {0}: series.position
 #. placeholder {1}: series.total
-#: components/researchers/MergeResearchersModal.tsx:151
+#: components/researchers/MergeResearchersModal.tsx:150
 msgid "pair {0} of {1}"
 msgstr "pair {0} of {1}"
 
-#: components/researchers/MergeResearchersModal.tsx:153
+#: components/researchers/MergeResearchersModal.tsx:152
 msgid "The kept row is completed, then the other one is deleted. The operation is logged in the merge log and can be restored."
 msgstr "The kept row is completed, then the other one is deleted. The operation is logged in the merge log and can be restored."
 
-#: components/researchers/MergeResearchersModal.tsx:165
+#: components/researchers/MergeResearchersModal.tsx:164
 msgid "Loading both rows…"
 msgstr "Loading both rows…"
 
-#: components/researchers/MergeResearchersModal.tsx:186
-#: components/researchers/MergeResearchersModal.tsx:226
+#: components/researchers/MergeResearchersModal.tsx:185
+#: components/researchers/MergeResearchersModal.tsx:224
 msgid "Kept"
 msgstr "Kept"
 
-#: components/researchers/MergeResearchersModal.tsx:186
-#: components/researchers/MergeResearchersModal.tsx:227
+#: components/researchers/MergeResearchersModal.tsx:185
+#: components/researchers/MergeResearchersModal.tsx:225
 msgid "Absorbed"
 msgstr "Absorbed"
 
-#: components/researchers/MergeResearchersModal.tsx:202
+#: components/researchers/MergeResearchersModal.tsx:200
 msgid "Click a record to make it the kept row (suggested: outside the holding area, then validated, then the most complete)."
 msgstr "Click a record to make it the kept row (suggested: outside the holding area, then validated, then the most complete)."
 
-#: components/researchers/MergeResearchersModal.tsx:208
+#: components/researchers/MergeResearchersModal.tsx:206
 msgid "The two rows do not share the same uid_dyna. I confirm they are the same person."
 msgstr "The two rows do not share the same uid_dyna. I confirm they are the same person."
 
 #. placeholder {0}: decisions.length
-#: components/researchers/MergeResearchersModal.tsx:215
+#: components/researchers/MergeResearchersModal.tsx:213
 msgid "Fields to decide ({0})"
 msgstr "Fields to decide ({0})"
 
-#: components/researchers/MergeResearchersModal.tsx:216
+#: components/researchers/MergeResearchersModal.tsx:214
 msgid "Suggested value pre-selected — change it if needed."
 msgstr "Suggested value pre-selected — change it if needed."
 
-#: components/researchers/MergeResearchersModal.tsx:219
+#: components/researchers/MergeResearchersModal.tsx:217
 msgid "No difference: the absorbed row adds nothing and will simply be deleted."
 msgstr "No difference: the absorbed row adds nothing and will simply be deleted."
 
-#. placeholder {0}: fmt('validation_source', (side === 'keep' ? effective.keep : effective.drop).fields['validation_source']) || '—'
-#. placeholder {1}: fmt('validation_date', (side === 'keep' ? effective.keep : effective.drop).fields['validation_date']) || '—'
-#: components/researchers/MergeResearchersModal.tsx:237
-msgid "validated ({0}, {1})"
-msgstr "validated ({0}, {1})"
-
-#: components/researchers/MergeResearchersModal.tsx:238
-msgid "not validated"
-msgstr "not validated"
-
-#: components/researchers/MergeResearchersModal.tsx:246
+#: components/researchers/MergeResearchersModal.tsx:240
 msgid "empty"
 msgstr "empty"
 
-#: components/researchers/MergeResearchersModal.tsx:256
+#: components/researchers/MergeResearchersModal.tsx:250
 msgid "fill-in"
 msgstr "fill-in"
 
-#: components/researchers/MergeResearchersModal.tsx:257
+#: components/researchers/MergeResearchersModal.tsx:251
 msgid "union"
 msgstr "union"
 
-#: components/researchers/MergeResearchersModal.tsx:258
+#: components/researchers/MergeResearchersModal.tsx:252
 #: components/structures/StructureAlignPanel.tsx:108
 msgid "conflict"
 msgstr "conflict"
 
 #. placeholder {0}: sameFields.length
-#: components/researchers/MergeResearchersModal.tsx:276
+#: components/researchers/MergeResearchersModal.tsx:270
 msgid "Fields without decision ({0}) — identical, or filled only on the kept row"
 msgstr "Fields without decision ({0}) — identical, or filled only on the kept row"
 
 #. placeholder {0}: effective.drop.rowId
 #. placeholder {1}: effective.keep.rowId
-#: components/researchers/MergeResearchersModal.tsx:294
+#: components/researchers/MergeResearchersModal.tsx:288
 msgid "Will be deleted: G-{0}. A trace is added to Data_source and Commentaires of G-{1}."
 msgstr "Will be deleted: G-{0}. A trace is added to Data_source and Commentaires of G-{1}."
 
-#: components/researchers/MergeResearchersModal.tsx:298
+#: components/researchers/MergeResearchersModal.tsx:292
 msgid "Leaves this pair as it is and opens the next one"
 msgstr "Leaves this pair as it is and opens the next one"
 
-#: components/researchers/MergeResearchersModal.tsx:299
+#: components/researchers/MergeResearchersModal.tsx:293
 msgid "Skip"
 msgstr "Skip"
 
-#: components/researchers/MergeResearchersModal.tsx:311
+#: components/researchers/MergeResearchersModal.tsx:305
 msgid "Merging…"
 msgstr "Merging…"
 

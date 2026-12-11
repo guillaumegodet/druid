@@ -11,14 +11,11 @@
  * 3. concatenable "trace" fields (`Data_source`, `Commentaires`, `groupes`…) → union;
  * 4. Nom/Prenom → the spelling of the LDAP row (civil status); the other spelling remains
  *    readable in the merge note (Commentaires);
- * 5. validation block (validated, validated_status, validation_*, kept until the columns are dropped) →
- *    handled as a whole: the validated row wins, otherwise the conflict winner below;
- * 6. other conflict → the row whose membership is confirmed wins (decision 0017), then the row whose LDAP
+ * 5. other conflict → the row whose membership is confirmed wins (decision 0017), then the row whose LDAP
  *    account is active when the other one is closing, then the most recent confirmation, then the most
  *    recent LDAP update, then the retained row.
  */
 
-import { isValidatedCell, normStatus } from './validation';
 import { FTE_COLUMNS } from './fte';
 
 /** LABO values that do not designate a lab: `zzz` = parking of LDAP people outside the
@@ -31,11 +28,6 @@ const MERGE_CONCAT_FIELDS: ReadonlySet<string> = new Set([
   // Secondary HAL identifiers of the two records (the writer drops the one that is primary, lib/halIds.ts).
   'IdHAL_i_secondaires',
 ]);
-
-/** Columns of the validation block, arbitrated together. */
-const VALIDATION_BLOCK: readonly string[] = [
-  'validated', 'validated_status', 'validation_date', 'validation_source', 'validation_scope', 'validated_by',
-];
 
 /** "Last update" columns (ISO dates): the most recent one is kept, no arbitration. */
 const LATEST_WINS_FIELDS: ReadonlySet<string> = new Set(['LDAP_derniere_maj', 'IdRef_derniere_maj']);
@@ -62,7 +54,7 @@ export function classifyDuplicate(labos: string[]): LdapDuplicateKind {
 }
 
 export type MergeChoice = 'keep' | 'drop' | 'both';
-export type MergeKind = 'same' | 'fill' | 'concat' | 'conflict' | 'validation';
+export type MergeKind = 'same' | 'fill' | 'concat' | 'conflict';
 
 export interface MergeField {
   col: string;
@@ -70,7 +62,7 @@ export interface MergeField {
   kind: MergeKind;
   keepValue: any;
   dropValue: any;
-  /** Suggested choice (editable by the user for `conflict`/`validation`). */
+  /** Suggested choice (editable by the user for `conflict`). */
   choice: MergeChoice;
   /** Reason for the suggestion, for the tooltip. */
   reason: string;
@@ -165,7 +157,6 @@ function conflictWinner(keep: Record<string, any>, drop: Record<string, any>): {
  */
 export function buildMergeProposal(keep: MergeRow, drop: MergeRow, columns: MergeColumnMeta[]): MergeProposal {
   const fields: MergeField[] = [];
-  const validationDone = new Set<string>();
   const winner = conflictWinner(keep.fields, drop.fields);
   const keepIsLdap = hasLdapSource(keep.fields);
   const dropIsLdap = hasLdapSource(drop.fields);
@@ -175,19 +166,6 @@ export function buildMergeProposal(keep: MergeRow, drop: MergeRow, columns: Merg
     const kv = keep.fields[col.id];
     const dv = drop.fields[col.id];
     const base = { col: col.id, label: col.label || col.id, keepValue: kv, dropValue: dv };
-
-    if (VALIDATION_BLOCK.includes(col.id)) {
-      // Validation block: a single decision for the 6 columns (represented on `validated`).
-      if (validationDone.has('validation')) continue;
-      validationDone.add('validation');
-      const anyDiff = VALIDATION_BLOCK.some((c) => norm(keep.fields[c]) !== norm(drop.fields[c]));
-      if (!anyDiff) { fields.push({ ...base, col: 'validated', label: 'Validation', kind: 'same', choice: 'keep', reason: 'equal' }); continue; }
-      const vk = isValidatedCell(keep.fields['validated']);
-      const vd = isValidatedCell(drop.fields['validated']);
-      const choice: MergeChoice = vk && !vd ? 'keep' : vd && !vk ? 'drop' : winner.choice;
-      fields.push({ ...base, col: 'validated', label: 'Validation', kind: 'validation', choice, reason: vk !== vd ? 'validated' : winner.reason });
-      continue;
-    }
 
     if (normCol(col.id, kv) === normCol(col.id, dv)) { fields.push({ ...base, kind: 'same', choice: 'keep', reason: 'equal' }); continue; }
     if (isEmptyCell(col.id, kv) && !isEmptyCell(col.id, dv)) { fields.push({ ...base, kind: 'fill', choice: 'drop', reason: 'fill' }); continue; }
@@ -231,11 +209,6 @@ export function resolveMergeFields(p: MergeProposal, today: string): Record<stri
   const set = (col: string, v: any) => { if (norm(v) !== norm(p.keep.fields[col])) out[col] = v; };
 
   for (const f of p.fields) {
-    if (f.kind === 'validation') {
-      const src = f.choice === 'drop' ? p.drop.fields : p.keep.fields;
-      for (const c of VALIDATION_BLOCK) set(c, src[c] ?? null);
-      continue;
-    }
     if (f.kind === 'same') continue;
     if (f.kind === 'concat' || f.choice === 'both') { set(f.col, concatValues(f.col, f.keepValue, f.dropValue)); continue; }
     if (f.choice === 'drop') set(f.col, f.dropValue);
@@ -261,8 +234,7 @@ const AUTO_MERGE_OK_CONFLICTS: ReadonlySet<string> = new Set(['Nom', 'Prenom', '
  * - both rows share the uid_dyna;
  * - the group is `same_labo` or `parking` (never a multiple affiliation);
  * - no value conflict beyond spelling/format (`AUTO_MERGE_OK_CONFLICTS`) — a different
- *   `LABO` is only tolerated in the parking case;
- * - the validation block is not contradictory (two validated rows with different `validated_status`).
+ *   `LABO` is only tolerated in the parking case.
  * Returns the refusal reasons (empty = eligible).
  */
 export function autoMergeEligibility(p: MergeProposal, kind: LdapDuplicateKind): string[] {
@@ -272,16 +244,6 @@ export function autoMergeEligibility(p: MergeProposal, kind: LdapDuplicateKind):
   for (const f of p.fields) {
     if (f.kind === 'conflict' && !AUTO_MERGE_OK_CONFLICTS.has(f.col)) reasons.push(`conflit ${f.col}`);
     if (f.kind === 'conflict' && f.col === 'LABO' && kind !== 'parking') reasons.push('conflit LABO');
-    if (f.kind === 'validation') {
-      // Two validations (e.g. DRPI list + lab website) are only contradictory when the
-      // validated presence differs (PRESENT vs PARTI; INTERNE and EXTERNE both read as PRESENT):
-      // otherwise the most recent one is kept and the Data_source union preserves both provenances.
-      const vk = isValidatedCell(p.keep.fields['validated']);
-      const vd = isValidatedCell(p.drop.fields['validated']);
-      const sk = normStatus(p.keep.fields['validated_status']) || String(p.keep.fields['validated_status'] || '').trim().toUpperCase();
-      const sd = normStatus(p.drop.fields['validated_status']) || String(p.drop.fields['validated_status'] || '').trim().toUpperCase();
-      if (vk && vd && sk && sd && sk !== sd) reasons.push(`statuts validés contradictoires (${sk} / ${sd})`);
-    }
   }
   return reasons;
 }

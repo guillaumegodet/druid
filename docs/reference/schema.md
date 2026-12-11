@@ -49,6 +49,7 @@ le sens de leur nom (`id`, `created_at`, `updated_at`…).
 | [`person_identifier_check`](#person_identifier_check) | Checked absence of an identifier: the source was searched and has no profile for the person (so the alignment does not propose it again). |
 | [`person_identifier_source`](#person_identifier_source) | Provenance of the identifiers: every source that brought or confirmed a value (alignment, import, LDAP, SoVisu+, record…), with its author and dates. Rows stay when the value leaves the record. |
 | [`person_link`](#person_link) | Web profiles of a person (institutional CV, lab page, LinkedIn, Google Scholar, ResearchGate…). |
+| [`person_presence_validation_2026`](#person_presence_validation_2026) | Archive of the former presence validation (person.presence_*), copied when it was retired in December 2026 (decision 0017). Read only. |
 | [`person_thesis`](#person_thesis) | Doctoral theses of a person, read from theses.fr by the IdRef (scripts/sync_theses.ts) or typed by hand. The year of the PhD drives the eligibility to career-stage calls. |
 | [`person_thesis_check`](#person_thesis_check) | Last search of the theses of a person in theses.fr, whether found or not. |
 | [`ref_corps_grade`](#ref_corps_grade) | Reference list of the corps / grades and their category. |
@@ -703,6 +704,21 @@ Web profiles of a person (institutional CV, lab page, LinkedIn, Google Scholar, 
 | `kind` | `text` |  |  | Type of profile (cv_institutionnel, cv_site_labo, cv_hal, academia…). |
 | `url` | `text` |  |  |  |
 | `created_at` | `timestamp with time zone` |  | `now()` |  |
+
+## person_presence_validation_2026
+
+Archive of the former presence validation (person.presence_*), copied when it was retired in December 2026 (decision 0017). Read only.
+
+| Colonne | Type | Clés | Défaut | Description |
+|---|---|---|---|---|
+| `person_id` | `uuid` | PK → `person.id` |  |  |
+| `validated` | `boolean` |  |  | Former person.presence_validated. |
+| `status` | `text` | ∅ |  | Former person.presence_status: validated presence (PRESENT, DEPART, PARTI). |
+| `validated_on` | `date` | ∅ |  | Former person.presence_validated_on. |
+| `validation_source` | `text` | ∅ |  | Former person.presence_validation_source: the reliable list. |
+| `validation_scope` | `text[]` |  |  | Former person.presence_validation_scope (statut, rattachement). |
+| `validated_by` | `text` | ∅ |  | Former person.presence_validated_by. |
+| `archived_at` | `timestamp with time zone` |  | `now()` | When the row was copied. |
 
 ## person_thesis
 

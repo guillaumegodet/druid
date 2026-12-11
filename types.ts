@@ -39,28 +39,6 @@ export enum Presence {
   PARTI = 'PARTI',
 }
 
-// Reliability layer (manually validated status/affiliation), read and written by lib/validation.ts.
-
-/** What a reliable list can validate. */
-export type ValidationScope = 'statut' | 'rattachement';
-
-/** Manual validation layer applied to a researcher record. */
-export interface ValidationInfo {
-  /** Has the row been manually validated? */
-  validated: boolean;
-  /** Authoritative presence when `scope` includes 'statut' (takes precedence over LDAP/dates).
-   * Grist `validated_status`: PRESENT / DEPART / PARTI; INTERNE and EXTERNE (before 2026-10-07) read as PRESENT. */
-  validatedStatus?: Presence;
-  /** Validation date (YYYY-MM-DD) — drives staleness. */
-  validationDate?: string;
-  /** Source: « Liste Centrale 2026-06 », « Enquête LPPL »… (traceability). */
-  validationSource?: string;
-  /** What the validation covers. Historical default: status + affiliation. */
-  validationScope: ValidationScope[];
-  /** Author of the validation (application account), optional. */
-  validatedBy?: string;
-}
-
 /** Institution LDAP account of a record: active, closing (dynaEtat D) or none. */
 export type LdapAccountState = 'active' | 'closing' | 'none';
 /** Employer axis: the home institution, another one, or not filled in. */
@@ -258,7 +236,6 @@ export interface Researcher {
     noResearchDuty?: FieldProvenance;
   };
   lastSync?: string;       // Date of the last update from an external source
-  validation?: ValidationInfo; // Manual reliability layer (takes precedence over the derived status)
   /** Set by « Fill from LDAP » on a record being created (lib/ldapPerson.ts): createResearcher then
    *  writes the LDAP traceability (statut_dyna, Data_source, LDAP_derniere_maj). Never read from Grist. */
   ldapPrefill?: { etat: string; date: string };

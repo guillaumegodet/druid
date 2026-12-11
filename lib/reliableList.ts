@@ -1,6 +1,5 @@
 import { Presence, type MembershipListEntry } from '../types';
 import { isFuzzyDatePast, normalizeFuzzyDate, todayIso } from './dates';
-import { normStatus } from './validation';
 import { normalizeAcronym } from './normalize';
 
 /**
@@ -96,6 +95,18 @@ export interface ReliableListDiff {
 
 const deburr = (s: string): string =>
   String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/**
+ * Status cell of a list → presence (else undefined). PRESENT / DEPART / PARTI, plus the values used before the three
+ * axes (2026-10-07): INTERNE and EXTERNE both mean « present ».
+ */
+export const normStatus = (raw: unknown): Presence | undefined => {
+  const s = String(raw ?? '').trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (s === 'PRESENT' || s === 'INTERNE' || s === 'EXTERNE') return Presence.PRESENT;
+  if (s === 'DEPART') return Presence.DEPART;
+  if (s === 'PARTI') return Presence.PARTI;
+  return undefined;
+};
 
 /** Tolerant name key (tokens ≥ 2 letters, sorted) for matching. */
 export const nameKey = (s: string): string =>

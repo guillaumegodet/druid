@@ -5,7 +5,7 @@
 // over the LDAP, and an LDAP value that changes after it is a conflict to review instead of a silent override.
 import { sql, type Transaction } from 'kysely';
 import { withActor, type DB, type Db } from '../../db/client';
-import { isExternalEmployer } from '../../validation';
+import { isExternalEmployer } from '../../homeEmployer';
 import { FieldValueError } from '../fieldMerge';
 import { ldapGradeTarget } from '../ldap';
 import { normalizeCivility } from '../../civility';

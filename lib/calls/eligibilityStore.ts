@@ -76,8 +76,8 @@ export const createEligibilityStore = (db: Kysely<DB>) => {
       .map((c) => ({ callId: c.call_id, programmeId: c.programme_id, scheme: c.scheme || c.subset, title: c.title, objectives: c.objectives, scope: c.scope, deadlines: c.deadlines }));
 
   /**
-   * People who may be candidates: not gone (presence), with a current membership (no end, or an end not past), and a
-   * defended thesis; their labs are those of the current memberships.
+   * People who may be candidates: employment not ended (no end, or an end not past), with a current membership (no end,
+   * or an end not past), and a defended thesis; their labs are those of the current memberships.
    */
   const people = async (today: string): Promise<EligibilityPerson[]> => {
     const rows = await db.selectFrom('person as p')
@@ -85,7 +85,7 @@ export const createEligibilityStore = (db: Kysely<DB>) => {
       .innerJoin('person_thesis as t', 't.person_id', 'p.id')
       .leftJoin('structure as s', 's.id', 'm.structure_id')
       .select(['p.id', 'p.uid', 'p.first_name', 'p.last_name', 'p.corps_grade', 'm.id as membership_id', 'm.lab_label', 's.acronym', 't.status', 't.defended_on'])
-      .where((eb) => eb.or([eb('p.presence_status', 'is', null), eb('p.presence_status', '<>', 'PARTI')]))
+      .where((eb) => eb.or([eb('p.employment_end_upper', 'is', null), eb('p.employment_end_upper', '>=', today)]))
       .where((eb) => eb.or([eb('m.end_upper', 'is', null), eb('m.end_upper', '>=', today)]))
       .where('t.status', '=', 'defended')
       .execute();

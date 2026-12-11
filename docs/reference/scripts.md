@@ -82,12 +82,6 @@ lire alors l’en-tête.
 | `scripts/instances/instanceConfig.cjs` | Instance registry: every instance is described by instances/&lt;slug&gt;/instance.json — never a secret, only the NAMES of the secrets it needs. The folder lives in this repository for instances without personal data (demo), in the private repository guillaumegodet/druid-instances otherwise (Centrale, Nantes). |  |  | `node scripts/instances/instanceConfig.cjs` |
 | `scripts/instances/validate.cjs` | Validates the instance registry: every &lt;dir&gt;/&lt;slug&gt;/instance.json, against scripts/instances/instanceConfig.cjs. | `--private` `--rm` |  | `node scripts/instances/validate.cjs` |
 
-## scripts/migrations/
-
-| Script | Rôle | Options | Effet | Lancement |
-|---|---|---|---|---|
-| `scripts/migrations/017-departure-without-date.cjs` | Migration 017 — presence from the sources alone. | `--apply` `--ldap` | simulation par défaut ; écrit avec `--apply` | `node scripts/migrations/017-departure-without-date.cjs` |
-
 ## scripts/publication/
 
 | Script | Rôle | Options | Effet | Lancement |

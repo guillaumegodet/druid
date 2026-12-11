@@ -30,7 +30,7 @@ const ALL: DirectoryScope = { all: true, labAnchors: [] };
 
 /**
  * Record fields read back: the representations PostgreSQL normalizes are brought to one form (an empty text cell '' or
- * null, a civility « Mme » / « M. », a legacy validated status, the former Grist formula columns) — as when the
+ * null, a civility « Mme » / « M. », the former Grist formula columns) — as when the
  * scenario was compared with the Grist implementation.
  */
 const normalizedRows = (rows: { rowId: number; fields: Record<string, any> }[]) => rows.map((r) => ({
@@ -38,8 +38,7 @@ const normalizedRows = (rows: { rowId: number; fields: Record<string, any> }[]) 
   fields: Object.fromEntries(Object.entries(r.fields)
     .filter(([k]) => !['institution_identifier', 'Alignement_annuaire'].includes(k))
     .map(([k, v]) => [k, k === 'Civilite' ? ({ MME: 'F', 'M.': 'M' } as Record<string, string>)[String(v).toUpperCase()] ?? v
-      : k === 'validated_status' && ['INTERNE', 'EXTERNE'].includes(String(v)) ? 'PRESENT'
-        : typeof v === 'string' ? v.trim() : v ?? ''])
+      : typeof v === 'string' ? v.trim() : v ?? ''])
     .filter(([, v]) => v !== '' && v !== null && v !== 0 && v !== false)
     .sort(([a], [b]) => a.localeCompare(b))),
 }));
@@ -50,7 +49,7 @@ interface Store { repo: DirectoryRepository; commands: DirectoryCommands }
 /** One step of the scenario: its result (or error), then what the directory reads. */
 type Step = (s: Store, people: Researcher[]) => Promise<unknown>;
 const STEPS: [string, Step][] = [
-  ['create a record (LDAP prefill, employer, identifiers, several LinkedIn URLs, validation)', (s) => s.commands.createPerson({
+  ['create a record (LDAP prefill, employer, identifiers, several LinkedIn URLs)', (s) => s.commands.createPerson({
     id: '', uid: 'nouveau-x', civility: 'M', lastName: 'Nouveau', firstName: 'Xavier', displayName: '', email: 'x@example.org', nationality: 'FR',
     birthDate: '1990-01-02', hrId: '4321', photoUrl: ' https://photo.example.org/x.png ',
     employment: { employer: 'CNRS', contractType: 'TITULAIRE', grade: 'CR', startDate: '2024-09', endDate: '', fte: 0.8, researchFte: 0.5 } as any,
@@ -58,7 +57,6 @@ const STEPS: [string, Step][] = [
     identifiers: { orcid: '0000-0003-0000-0005', idref: '', halId: 'xavier-nouveau', halIdNum: '12-34', scopusId: '', openalexId: '', openalexIds: '' },
     socials: { bluesky: '@x.bsky.social', mastodon: '', youtube: '', podcast: '', blog: '', linkedin: 'https://linkedin.com/in/x1, https://linkedin.com/in/x2' },
     profiles: { cvHal: 'https://cv.hal.science/x' },
-    validation: { validated: true, validatedStatus: 'PRESENT', validationDate: '2026-10-01', validationSource: 'contrat', validationScope: ['statut'], validatedBy: 'alice' },
     ldapPrefill: { etat: 'N', date: '2026-10-08' },
   } as any, ctxOf())],
   ['create a record from a lab website import (directory URL, source; lot 8 d)', (s) => s.commands.createPerson({
@@ -72,14 +70,13 @@ const STEPS: [string, Step][] = [
     const r = people.find((p) => p.gristRowId === 104)!;
     return s.commands.updatePerson(104, { ...r, annuaireUrl: 'https://lab.example.org/annuaire/104' } as any, ctxOf());
   }],
-  ['update a single-row record (identity, identifiers, links, employment, validation)', (s, people) => {
+  ['update a single-row record (identity, identifiers, links, employment)', (s, people) => {
     const r = people.find((p) => p.gristRowId === 105)!;
     return s.commands.updatePerson(105, {
       ...r, lastName: 'Petit-Grand', firstName: 'Denis', civility: 'M', email: 'd@example.org', birthDate: '1975-03',
       identifiers: { ...r.identifiers, orcid: ' 0000-0004-0000-0004 ', scopusId: 'absent' },
       socials: { ...r.socials, linkedin: 'https://linkedin.com/in/d' }, profiles: { ...r.profiles, website: 'https://d.example.org' },
       employment: { ...r.employment, employer: 'NANTES UNIVERSITE', grade: 'MCF', startDate: '2010', endDate: '2031-08', fte: 1, researchFte: null },
-      validation: { validated: false, validationScope: [] },
     } as any, ctxOf());
   }],
   ['secondary HAL identifiers: the primary one typed among them is dropped (IdHAL_i plan, lot 1)', (s, people) => {
@@ -104,10 +101,9 @@ const STEPS: [string, Step][] = [
     const r = people.find((p) => p.gristRowId === 101)!;
     return s.commands.updatePerson(101, { ...r, affiliations: r.affiliations.filter((a) => a.structureName !== 'LAB1' || a.isPrimary) } as any, ctxOf());
   }],
-  ['groups, OpenAlex author id, validations, ABES marks', async (s) => [
+  ['groups, OpenAlex author id, ABES marks', async (s) => [
     await s.commands.setGroups([{ recordId: 101, groups: ['g1', 'g2'] }, { recordId: 104, groups: [] }], ctxOf()),
     await s.commands.setOpenalexId(104, 'A777', ctxOf()),
-    await s.commands.applyValidations([{ recordId: 104, validation: { validated: true, validatedStatus: 'PARTI' as any, validationDate: '2026-10-02', validationScope: ['statut', 'rattachement'] } as any }], ctxOf()),
     await s.commands.markAbesSent([{ recordId: 105, hash: 'abc123' }], '2026-10-09', ctxOf()),
   ]],
   ['confirm memberships (author = the account by default), unconfirm one, refuse a bad date or a lab out of scope', async (s) => [
@@ -231,7 +227,7 @@ describe.skipIf(!url)('DirectoryCommands scenario', () => {
 });
 
 describe.skipIf(!url)('PostgreSQL commands: memberships, teams, identifiers, deletion', () => {
-  it('a reliable list ends a membership and clears an employment end; validation.validated follows the confirmations', async () => {
+  it('a reliable list ends a membership and clears an employment end', async () => {
     const directory = transformDirectory(gristDirectoryFixture());
     const got: Record<string, unknown> = {};
     await expect(db!.transaction().execute(async (trx) => {
@@ -242,7 +238,7 @@ describe.skipIf(!url)('PostgreSQL commands: memberships, teams, identifiers, del
       const row = async (id: number) => {
         const p = (await repo.people(ALL)).items.find((x) => x.affiliations.some((a) => (a.gristRowId ?? x.gristRowId) === id))!;
         const a = p.affiliations.find((x) => (x.gristRowId ?? p.gristRowId) === id)!;
-        return { end: a.endDate ?? '', confirmed: a.confirmation?.date ?? '', employmentEnd: p.employment?.endDate ?? '', validated: !!p.validation?.validated, presence: p.presence };
+        return { end: a.endDate ?? '', confirmed: a.confirmation?.date ?? '', employmentEnd: p.employment?.endDate ?? '', presence: p.presence };
       };
       // Nothing to write on 105: left out of the count.
       got.written = await commands.confirmMemberships([
@@ -260,11 +256,11 @@ describe.skipIf(!url)('PostgreSQL commands: memberships, teams, identifiers, del
     })).rejects.toBeInstanceOf(Rollback);
     expect(got.written).toBe(2);
     // A past membership end: Left from that lab (decision 0017).
-    expect(got.r104).toMatchObject({ end: '2026-01', confirmed: '', presence: 'PARTI', validated: false });
+    expect(got.r104).toMatchObject({ end: '2026-01', confirmed: '', presence: 'PARTI' });
     // The list confirms the membership and its employment end is cleared by a manual correction (empty value wins).
-    expect(got.r101).toMatchObject({ confirmed: '2026-12-02', employmentEnd: '', validated: true });
+    expect(got.r101).toMatchObject({ confirmed: '2026-12-02', employmentEnd: '' });
     expect(got.manual).toEqual([{ value: null }]);
-    expect(got.r105).toMatchObject({ confirmed: '', validated: false });
+    expect(got.r105).toMatchObject({ confirmed: '' });
     expect(got.badDate).toBe('400 Invalid date');
   });
 
@@ -279,7 +275,7 @@ describe.skipIf(!url)('PostgreSQL commands: memberships, teams, identifiers, del
       const commands = createPgDirectoryCommands({ db: trx, repository: repo, today: TODAY });
       const { recordId } = await commands.createPerson({
         uid: 'petit-d', lastName: 'Autre', firstName: 'Saisie', affiliations: [{ structureName: 'zzz', isPrimary: true }],
-        employment: {}, identifiers: {}, socials: {}, profiles: {}, validation: { validated: false, validationScope: [] },
+        employment: {}, identifiers: {}, socials: {}, profiles: {},
       } as any, ctxOf());
       got.people = (await sql<{ uid: string; last_name: string; n: string }>`SELECT p.uid, p.last_name, count(m.id)::text AS n FROM person p
         JOIN membership m ON m.person_id = p.id WHERE lower(p.uid) = 'petit-d' GROUP BY p.uid, p.last_name`.execute(trx)).rows;

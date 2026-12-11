@@ -28,42 +28,22 @@ describe('buildMergeProposal — FTE columns (0 is a value, lib/fte.ts)', () => 
   });
 });
 
-describe('autoMergeEligibility — validated presences', () => {
-  const cols2: MergeColumnMeta[] = ['uid_dyna', 'validated', 'validated_status'].map((id) => ({ id, label: id, type: 'Text', isFormula: false }));
-  const pair = (a: string, b: string) => buildMergeProposal(
-    row(1, { uid_dyna: 'x', validated: true, validated_status: a }), row(2, { uid_dyna: 'x', validated: true, validated_status: b }), cols2);
-  it('INTERNE / EXTERNE / PRESENT all mean present: not contradictory', () => {
-    expect(autoMergeEligibility(pair('INTERNE', 'PRESENT'), 'same_labo').some((r) => r.includes('statuts validés'))).toBe(false);
-    expect(autoMergeEligibility(pair('INTERNE', 'EXTERNE'), 'same_labo').some((r) => r.includes('statuts validés'))).toBe(false);
-  });
-  it('present vs left is contradictory', () => {
-    expect(autoMergeEligibility(pair('PRESENT', 'PARTI'), 'same_labo').some((r) => r.includes('statuts validés contradictoires'))).toBe(true);
-  });
-});
-
 describe('buildMergeProposal — active LDAP account over a closing one', () => {
-  const cols: MergeColumnMeta[] = ['statut_dyna', 'TYPE_EMPLOI', 'validated', 'validated_status', 'validation_date']
+  const cols: MergeColumnMeta[] = ['statut_dyna', 'TYPE_EMPLOI']
     .map((id) => ({ id, label: id, type: 'Text', isFormula: false }));
   // Staff record confirmed in July; former post-doc account confirmed in September (decision 0017).
-  const staff = row(1, { statut_dyna: 'NORMAL', TYPE_EMPLOI: 'TITULAIRE', validated: true, validated_status: 'PRESENT', validation_date: '2026-07-13', confirmed_on: '2026-07-13' });
-  const postdoc = row(2, { statut_dyna: 'DEPART', TYPE_EMPLOI: 'DOCTORANT', validated: true, validated_status: 'DEPART', validation_date: '2026-09-15', confirmed_on: '2026-09-15' });
+  const staff = row(1, { statut_dyna: 'NORMAL', TYPE_EMPLOI: 'TITULAIRE', confirmed_on: '2026-07-13' });
+  const postdoc = row(2, { statut_dyna: 'DEPART', TYPE_EMPLOI: 'DOCTORANT', confirmed_on: '2026-09-15' });
   const field = (p: ReturnType<typeof buildMergeProposal>, col: string) => p.fields.find((f) => f.col === col)!;
 
-  it('the active account wins the validation and the conflicts, although its confirmation is older', () => {
+  it('the active account wins the conflicts, although its confirmation is older', () => {
     const p = buildMergeProposal(staff, postdoc, cols);
-    expect(field(p, 'validated')).toMatchObject({ kind: 'validation', choice: 'keep', reason: 'ldap_active' });
     expect(field(p, 'TYPE_EMPLOI')).toMatchObject({ kind: 'conflict', choice: 'keep', reason: 'ldap_active' });
   });
 
   it('whichever row is kept', () => {
     const p = buildMergeProposal(postdoc, staff, cols);
-    expect(field(p, 'validated')).toMatchObject({ choice: 'drop', reason: 'ldap_active' });
     expect(field(p, 'TYPE_EMPLOI')).toMatchObject({ choice: 'drop', reason: 'ldap_active' });
-  });
-
-  it('a validated row still wins the validation block over a non-validated one', () => {
-    const p = buildMergeProposal({ ...staff, fields: { ...staff.fields, validated: false } }, postdoc, cols);
-    expect(field(p, 'validated')).toMatchObject({ choice: 'drop', reason: 'validated' });
   });
 
   it('a confirmed membership wins the conflicts over an unconfirmed one, whatever the LDAP account', () => {
@@ -75,7 +55,7 @@ describe('buildMergeProposal — active LDAP account over a closing one', () => 
 
   it('same or unknown LDAP state: the most recent confirmation decides', () => {
     const both = buildMergeProposal({ ...staff, fields: { ...staff.fields, statut_dyna: 'DEPART' } }, postdoc, cols);
-    expect(field(both, 'validated')).toMatchObject({ choice: 'drop', reason: 'confirmation_date' });
+    expect(field(both, 'TYPE_EMPLOI')).toMatchObject({ choice: 'drop', reason: 'confirmation_date' });
     const unknown = buildMergeProposal({ ...staff, fields: { ...staff.fields, statut_dyna: '' } }, postdoc, cols);
     expect(field(unknown, 'TYPE_EMPLOI')).toMatchObject({ choice: 'drop', reason: 'confirmation_date' });
   });

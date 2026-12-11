@@ -1,7 +1,7 @@
 /**
  * @file home_employer.mjs
  * @description Home institution (the one whose LDAP is synchronized) and the test that tells another employer
- * from it. Single definition, shared by lib/validation.ts (front, server bundle, Pages Functions) and the Node
+ * from it. Single definition, shared by lib/homeEmployer.ts (front, server bundle, Pages Functions) and the Node
  * jobs (scripts/sync_tasks.cjs, through `require()` of this ES module, supported by Node 24).
  *
  * It lives under scripts/lib/ and not lib/ because the Docker image ships scripts/ but not lib/ (Dockerfile):

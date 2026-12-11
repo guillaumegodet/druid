@@ -608,7 +608,7 @@ msgstr "Le groupe sera conservé dès qu'il comptera au moins un membre."
 #: components/researchers/ImportConflictsPage.tsx:149
 #: components/researchers/ImportConflictsPage.tsx:220
 #: components/researchers/MembershipConfirmPanel.tsx:146
-#: components/researchers/MergeResearchersModal.tsx:303
+#: components/researchers/MergeResearchersModal.tsx:297
 #: components/researchers/PeopleFileImport.tsx:302
 #: components/researchers/SiteImportReview.tsx:325
 #: components/researchers/SuggestionsSection.tsx:189
@@ -2349,7 +2349,6 @@ msgstr "{valid, plural, one {Importer # appel} other {Importer # appels}}"
 
 #: components/admin/ManualCallsAdmin.tsx:548
 #: components/dashboard/MediaMentionsPanel.tsx:555
-#: components/researchers/MergeResearchersModal.tsx:193
 msgid "validated"
 msgstr "validée"
 
@@ -13096,7 +13095,7 @@ msgid "Take {source} for this record"
 msgstr "Tout prendre de {source} pour cette fiche"
 
 #: components/researchers/ImportConflictsPage.tsx:190
-#: components/researchers/MergeResearchersModal.tsx:225
+#: components/researchers/MergeResearchersModal.tsx:223
 msgid "Field"
 msgstr "Champ"
 
@@ -13339,7 +13338,7 @@ msgid "duplicate of {0}"
 msgstr "doublon de {0}"
 
 #: components/researchers/LdapCandidatesPage.tsx:228
-#: components/researchers/MergeResearchersModal.tsx:311
+#: components/researchers/MergeResearchersModal.tsx:305
 msgid "Merge"
 msgstr "Fusionner"
 
@@ -13732,141 +13731,127 @@ msgid "One of the two records cannot be found in the directory (already merged o
 msgstr "Une des deux fiches est introuvable dans l'Annuaire (déjà fusionnée ou supprimée ?)"
 
 #: components/researchers/MergeResearchersModal.tsx:95
-msgid "the manually validated row wins"
-msgstr "la ligne validée manuellement gagne"
-
-#: components/researchers/MergeResearchersModal.tsx:96
 msgid "active LDAP account (the other one is closing)"
 msgstr "compte LDAP actif (l’autre est en cours de fermeture)"
 
-#: components/researchers/MergeResearchersModal.tsx:97
+#: components/researchers/MergeResearchersModal.tsx:96
 msgid "the confirmed membership wins"
 msgstr "l’appartenance confirmée l’emporte"
 
-#: components/researchers/MergeResearchersModal.tsx:98
+#: components/researchers/MergeResearchersModal.tsx:97
 msgid "most recent confirmation"
 msgstr "confirmation la plus récente"
 
-#: components/researchers/MergeResearchersModal.tsx:99
+#: components/researchers/MergeResearchersModal.tsx:98
 msgid "most recent LDAP update"
 msgstr "mise à jour LDAP la plus récente"
 
-#: components/researchers/MergeResearchersModal.tsx:100
+#: components/researchers/MergeResearchersModal.tsx:99
 msgid "civil-status spelling (LDAP row)"
 msgstr "graphie de l'état civil (ligne LDAP)"
 
-#: components/researchers/MergeResearchersModal.tsx:101
+#: components/researchers/MergeResearchersModal.tsx:100
 msgid "fills an empty field"
 msgstr "complète un champ vide"
 
-#: components/researchers/MergeResearchersModal.tsx:102
+#: components/researchers/MergeResearchersModal.tsx:101
 msgid "most recent date"
 msgstr "date la plus récente"
 
-#: components/researchers/MergeResearchersModal.tsx:103
+#: components/researchers/MergeResearchersModal.tsx:102
 msgid "union of both values"
 msgstr "union des deux valeurs"
 
-#: components/researchers/MergeResearchersModal.tsx:104
+#: components/researchers/MergeResearchersModal.tsx:103
 msgid "default: kept row"
 msgstr "par défaut : ligne conservée"
 
-#: components/researchers/MergeResearchersModal.tsx:150
+#: components/researchers/MergeResearchersModal.tsx:149
 msgid "Merge two records"
 msgstr "Fusionner deux fiches"
 
 #. placeholder {0}: series.position
 #. placeholder {1}: series.total
-#: components/researchers/MergeResearchersModal.tsx:151
+#: components/researchers/MergeResearchersModal.tsx:150
 msgid "pair {0} of {1}"
 msgstr "paire {0} sur {1}"
 
-#: components/researchers/MergeResearchersModal.tsx:153
+#: components/researchers/MergeResearchersModal.tsx:152
 msgid "The kept row is completed, then the other one is deleted. The operation is logged in the merge log and can be restored."
 msgstr "La ligne conservée est complétée puis l'autre est supprimée. L'opération est consignée dans le journal des fusions et restaurable."
 
-#: components/researchers/MergeResearchersModal.tsx:165
+#: components/researchers/MergeResearchersModal.tsx:164
 msgid "Loading both rows…"
 msgstr "Chargement des deux lignes…"
 
-#: components/researchers/MergeResearchersModal.tsx:186
-#: components/researchers/MergeResearchersModal.tsx:226
+#: components/researchers/MergeResearchersModal.tsx:185
+#: components/researchers/MergeResearchersModal.tsx:224
 msgid "Kept"
 msgstr "Conservée"
 
-#: components/researchers/MergeResearchersModal.tsx:186
-#: components/researchers/MergeResearchersModal.tsx:227
+#: components/researchers/MergeResearchersModal.tsx:185
+#: components/researchers/MergeResearchersModal.tsx:225
 msgid "Absorbed"
 msgstr "Absorbée"
 
-#: components/researchers/MergeResearchersModal.tsx:202
+#: components/researchers/MergeResearchersModal.tsx:200
 msgid "Click a record to make it the kept row (suggested: outside the holding area, then validated, then the most complete)."
 msgstr "Cliquez sur une fiche pour en faire la ligne conservée (proposée : hors parking, puis validée, puis la plus renseignée)."
 
-#: components/researchers/MergeResearchersModal.tsx:208
+#: components/researchers/MergeResearchersModal.tsx:206
 msgid "The two rows do not share the same uid_dyna. I confirm they are the same person."
 msgstr "Les deux lignes n'ont pas le même uid_dyna. Je confirme qu'il s'agit bien de la même personne."
 
 #. placeholder {0}: decisions.length
-#: components/researchers/MergeResearchersModal.tsx:215
+#: components/researchers/MergeResearchersModal.tsx:213
 msgid "Fields to decide ({0})"
 msgstr "Champs à arbitrer ({0})"
 
-#: components/researchers/MergeResearchersModal.tsx:216
+#: components/researchers/MergeResearchersModal.tsx:214
 msgid "Suggested value pre-selected — change it if needed."
 msgstr "Valeur proposée pré-cochée — modifiez au besoin."
 
-#: components/researchers/MergeResearchersModal.tsx:219
+#: components/researchers/MergeResearchersModal.tsx:217
 msgid "No difference: the absorbed row adds nothing and will simply be deleted."
 msgstr "Aucune divergence : la ligne absorbée n'apporte rien, elle sera simplement supprimée."
 
-#. placeholder {0}: fmt('validation_source', (side === 'keep' ? effective.keep : effective.drop).fields['validation_source']) || '—'
-#. placeholder {1}: fmt('validation_date', (side === 'keep' ? effective.keep : effective.drop).fields['validation_date']) || '—'
-#: components/researchers/MergeResearchersModal.tsx:237
-msgid "validated ({0}, {1})"
-msgstr "validée ({0}, {1})"
-
-#: components/researchers/MergeResearchersModal.tsx:238
-msgid "not validated"
-msgstr "non validée"
-
-#: components/researchers/MergeResearchersModal.tsx:246
+#: components/researchers/MergeResearchersModal.tsx:240
 msgid "empty"
 msgstr "vide"
 
-#: components/researchers/MergeResearchersModal.tsx:256
+#: components/researchers/MergeResearchersModal.tsx:250
 msgid "fill-in"
 msgstr "complément"
 
-#: components/researchers/MergeResearchersModal.tsx:257
+#: components/researchers/MergeResearchersModal.tsx:251
 msgid "union"
 msgstr "union"
 
-#: components/researchers/MergeResearchersModal.tsx:258
+#: components/researchers/MergeResearchersModal.tsx:252
 #: components/structures/StructureAlignPanel.tsx:108
 msgid "conflict"
 msgstr "conflit"
 
 #. placeholder {0}: sameFields.length
-#: components/researchers/MergeResearchersModal.tsx:276
+#: components/researchers/MergeResearchersModal.tsx:270
 msgid "Fields without decision ({0}) — identical, or filled only on the kept row"
 msgstr "Champs sans décision ({0}) — identiques, ou renseignés seulement sur la ligne conservée"
 
 #. placeholder {0}: effective.drop.rowId
 #. placeholder {1}: effective.keep.rowId
-#: components/researchers/MergeResearchersModal.tsx:294
+#: components/researchers/MergeResearchersModal.tsx:288
 msgid "Will be deleted: G-{0}. A trace is added to Data_source and Commentaires of G-{1}."
 msgstr "Sera supprimée : G-{0}. Trace ajoutée dans Data_source et Commentaires de G-{1}."
 
-#: components/researchers/MergeResearchersModal.tsx:298
+#: components/researchers/MergeResearchersModal.tsx:292
 msgid "Leaves this pair as it is and opens the next one"
 msgstr "Laisse cette paire en l’état et ouvre la suivante"
 
-#: components/researchers/MergeResearchersModal.tsx:299
+#: components/researchers/MergeResearchersModal.tsx:293
 msgid "Skip"
 msgstr "Passer"
 
-#: components/researchers/MergeResearchersModal.tsx:311
+#: components/researchers/MergeResearchersModal.tsx:305
 msgid "Merging…"
 msgstr "Fusion…"
 
