@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { canonicalTeamLabels, sameTeamLabels } from '../directory/teamLabels';
+import { canonicalTeamLabels, parseTeamLabelAliases, sameTeamLabels } from '../directory/teamLabels';
 
 const teams = [
   { id: '1', acronym: 'ALPHA' },
@@ -33,6 +33,30 @@ describe('canonicalTeamLabels', () => {
 
   it('changes nothing for a lab without teams', () => {
     expect(canonicalTeamLabels(['Alpha'], [])).toBeNull();
+  });
+
+  it('replaces a label by the lab table before looking up the team', () => {
+    const aliases = parseTeamLabelAliases({ LAB: { 'E1 - A Alpha': 'ALPHA', '2': 'BÊTA', raster: 'RASTeR' } }).get('lab')!;
+    expect(canonicalTeamLabels(['E1 - A Alpha'], teams, aliases)).toEqual({ before: ['E1 - A Alpha'], after: ['ALPHA'], teamIds: ['1'] });
+    expect(canonicalTeamLabels(['2', 'Gamma'], teams, aliases)).toEqual({ before: ['2', 'Gamma'], after: ['BÊTA', 'Gamma'], teamIds: ['2'] });
+    // A team not declared as a structure: one spelling, no link.
+    expect(canonicalTeamLabels(['RASTER'], teams, aliases)).toEqual({ before: ['RASTER'], after: ['RASTeR'], teamIds: [] });
+    expect(canonicalTeamLabels(['RASTeR', 'ALPHA'], teams, aliases)).toBeNull();
+    expect(canonicalTeamLabels(['ALPHA', 'e1 - a alpha'], teams, aliases)).toEqual({ before: ['ALPHA', 'e1 - a alpha'], after: ['ALPHA'], teamIds: ['1'] });
+  });
+});
+
+describe('parseTeamLabelAliases', () => {
+  it('keys the tables on the normalized lab and label', () => {
+    const t = parseTeamLabelAliases({ CReAAH: { plateforme: 'Plateforme' } });
+    expect(t.get('creaah')?.get('plateforme')).toBe('Plateforme');
+  });
+
+  it('refuses a malformed file', () => {
+    expect(() => parseTeamLabelAliases([])).toThrow();
+    expect(() => parseTeamLabelAliases({ LAB: ['E1'] })).toThrow();
+    expect(() => parseTeamLabelAliases({ LAB: { E1: '' } })).toThrow();
+    expect(() => parseTeamLabelAliases({ LAB: { E1: 'A', e1: 'B' } })).toThrow();
   });
 });
 

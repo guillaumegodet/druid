@@ -5,7 +5,9 @@
  *     person_field_value (every source, and the values a manual correction acknowledged) and in person.corps_grade,
  *     so that the merge by source does not bring the former spelling back;
  *   - teams: the labels of a membership that already resolve to a team of its lab, rewritten as the team's acronym
- *     (lib/directory/teamLabels.ts), with the membership_team link.
+ *     (lib/directory/teamLabels.ts), with the membership_team link; with `--team-aliases=<file.json>`, first the
+ *     labels a lab's table names (`{ "<lab acronym>": { "<label>": "<label to write>" } }`: « E1 - F Altare » →
+ *     ALTARE, « 1 » → TH1…). The table is the instance's data, kept with its deployment files, not in this repository.
  *
  * DRY-RUN by default: writes the report (JSON + Markdown) and changes nothing. `--apply` writes everything in ONE
  * transaction attributed to `job:consolidate_values` in the audit log (before/after of every row: the way back).
@@ -13,14 +15,15 @@
  * The report names uids and membership ids, never a person's name.
  *
  * Usage (env DRUID_STORAGE=postgres, DRUID_DATABASE_URL):
- *   node scripts/.build/consolidate_values.cjs [--only=grades|teams] [--apply] [--out=<directory>]
+ *   node scripts/.build/consolidate_values.cjs [--only=grades|teams] [--team-aliases=<file.json>] [--apply] [--out=<directory>]
  */
-import { mkdirSync, writeFileSync } from 'fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { sql } from 'kysely';
 import { withActor } from '../lib/db/core';
 import { checkStorageEnv, closeDatabases, databaseFromEnv } from '../lib/directory/jobStorage';
-import { canonicalTeamLabels, type LabTeam, type TeamLabelChange } from '../lib/directory/teamLabels';
+import { canonicalTeamLabels, parseTeamLabelAliases, type LabTeam, type TeamLabelChange } from '../lib/directory/teamLabels';
+import { normalizeAcronym } from '../lib/normalize';
 import { canonicalGrade } from '../lib/gradeAliases';
 
 const args = process.argv.slice(2);
@@ -30,6 +33,9 @@ const ONLY = arg('only');
 const OUT = arg('out') || 'scripts/.build/consolidate_values';
 const ACTOR = 'job:consolidate_values';
 if (ONLY && ONLY !== 'grades' && ONLY !== 'teams') throw new Error(`--only=${ONLY}: expected grades or teams`);
+const TEAM_ALIASES_FILE = arg('team-aliases');
+if (TEAM_ALIASES_FILE && ONLY === 'grades') throw new Error('--team-aliases: not with --only=grades');
+const TEAM_ALIASES = TEAM_ALIASES_FILE ? parseTeamLabelAliases(JSON.parse(readFileSync(TEAM_ALIASES_FILE, 'utf8'))) : new Map();
 
 interface FieldValueChange { id: string; personId: string; source: string; before: string | null; after: string | null;
   acknowledgedBefore: Record<string, unknown>; acknowledgedAfter: Record<string, unknown> | null }
@@ -88,6 +94,10 @@ async function main() {
   const membershipChanges: MembershipChange[] = [];
   if (doTeams) {
     const structures = await db.selectFrom('structure').select(['id', 'acronym', 'parent_id']).execute();
+    const knownLabs = new Set(structures.map((s) => normalizeAcronym(String(s.acronym || ''))));
+    for (const lab of TEAM_ALIASES.keys()) {
+      if (!knownLabs.has(lab)) throw new Error(`--team-aliases: no structure with the acronym « ${lab} »`);
+    }
     const acronymOf = new Map(structures.map((s) => [String(s.id), String(s.acronym || '')]));
     const teamsOf = new Map<string, LabTeam[]>();
     for (const s of structures) {
@@ -100,7 +110,8 @@ async function main() {
       .where('structure_id', 'is not', null).where(sql<boolean>`cardinality(team_labels) > 0`).execute();
     for (const m of memberships) {
       const lab = String(m.structure_id);
-      const change = canonicalTeamLabels(m.team_labels || [], teamsOf.get(lab) || []);
+      const change = canonicalTeamLabels(m.team_labels || [], teamsOf.get(lab) || [],
+        TEAM_ALIASES.get(normalizeAcronym(acronymOf.get(lab) || '')));
       if (change) membershipChanges.push({ id: String(m.id), lab: acronymOf.get(lab) || lab, ...change });
     }
   }
@@ -111,6 +122,7 @@ async function main() {
   const teamSummary = countBy(membershipChanges, (c) => `${c.lab} : ${c.before.join('|')} → ${c.after.join('|')}`);
   const doc = {
     generatedAt: new Date().toISOString(), mode: APPLY ? 'apply' : 'dry-run', only: ONLY || 'all',
+    teamAliases: TEAM_ALIASES_FILE || null,
     grades: {
       persons: personChanges.length, fieldValues: fieldChanges.filter((c) => c.before !== c.after).length,
       acknowledged: fieldChanges.filter((c) => c.acknowledgedAfter).length,
@@ -132,7 +144,7 @@ async function main() {
   writeFileSync(join(OUT, `consolidate-values-${stamp}.json`), JSON.stringify(doc, null, 1));
   const table = (rows: Array<[string, number]>) => (rows.length ? ['| Changement | Nombre |', '|---|---:|', ...rows.map(([k, n]) => `| ${k} | ${n} |`)] : ['—']);
   writeFileSync(join(OUT, `consolidate-values-${stamp}.md`), [
-    `# Consolidation des valeurs, lot 1 — ${doc.generatedAt} (${doc.mode})`, '',
+    `# Consolidation des valeurs — ${doc.generatedAt} (${doc.mode})`, '',
     `## Grades : ${doc.grades.persons} fiches, ${doc.grades.fieldValues} valeurs de source, ${doc.grades.acknowledged} corrections manuelles`, '',
     ...table(gradeSummary), '', '### Par source', '', ...table(sourceSummary), '',
     `## Équipes : ${doc.teams.memberships} appartenances, ${doc.teams.links} liens d'équipe`, '', ...table(teamSummary), '',
