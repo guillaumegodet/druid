@@ -4,10 +4,9 @@ import {
   byCountryName,
   countryBounds,
   countryOptions,
-  hasCountry,
-  publicationCountries,
   searchCountryOptions,
 } from '../../components/dashboard/countryAggregates';
+import { hasCountry, publicationCountries } from '../../components/dashboard/publicationCountries';
 import { buildFilterContext, matchesFilters } from '../../components/dashboard/publicationFilters';
 import type { DashboardDataset, DashboardPublication } from '../../components/dashboard/types';
 

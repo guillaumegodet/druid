@@ -1,4 +1,4 @@
-import { Presence } from '../types';
+import { Presence, type ValidationInfo, type ValidationScope } from '../types';
 
 /**
  * @file validation.ts
@@ -20,27 +20,7 @@ import { Presence } from '../types';
  * testable and replicated verbatim in both Druids (Nantes U + demo).
  */
 
-/** What a reliable list can validate. */
-export type ValidationScope = 'statut' | 'rattachement';
-
 const SCOPE_VALUES: readonly ValidationScope[] = ['statut', 'rattachement'];
-
-/** Manual validation layer applied to a researcher record. */
-export interface ValidationInfo {
-  /** Has the row been manually validated? */
-  validated: boolean;
-  /** Authoritative presence when `scope` includes 'statut' (takes precedence over LDAP/dates).
-   * Grist `validated_status`: PRESENT / DEPART / PARTI; INTERNE and EXTERNE (before 2026-10-07) read as PRESENT. */
-  validatedStatus?: Presence;
-  /** Validation date (YYYY-MM-DD) — drives staleness. */
-  validationDate?: string;
-  /** Source: « Liste Centrale 2026-06 », « Enquête LPPL »… (traceability). */
-  validationSource?: string;
-  /** What the validation covers. Historical default: status + affiliation. */
-  validationScope: ValidationScope[];
-  /** Author of the validation (application account), optional. */
-  validatedBy?: string;
-}
 
 /** Beyond this age, a validation is considered "stale" (to be reviewed). */
 const VALIDATION_STALE_MONTHS = 18;

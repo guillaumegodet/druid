@@ -5,7 +5,7 @@
 import { i18n } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { funderCategory, fundersOf, hasFunding } from './fundersAggregates';
-import type { KpiItem } from './kpiItems';
+import type { KpiItem } from './kpiItem';
 import { aggregateOverview, type YearRange } from './overviewAggregates';
 import { median, type PartnerKpiContext } from './partnerKpis';
 import { aggregateCharte, aggregateJournals } from './phase4Aggregates';

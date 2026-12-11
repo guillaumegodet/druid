@@ -15,23 +15,13 @@ import type { CountItem, YearRange } from './overviewAggregates';
 import { compareImpact, halfTrend, LARGE_COLLAB_AUTHORS, OPEN_STATUSES, type ImpactComparison } from './partnerKpis';
 import type { CountryName, DashboardDataset, DashboardPublication } from './types';
 import { inYear } from './yearRange';
+import { hasCountry, publicationCountries } from './publicationCountries';
 
 type Institution = DashboardPublication['partnerInstitutions'][number];
-
-/** Countries of a publication: `countries` plus the countries of its partner institutions. */
-export function publicationCountries(p: DashboardPublication): string[] {
-  const out = new Set(p.countries.filter(Boolean));
-  for (const o of p.partnerInstitutions) if (o.cc) out.add(o.cc);
-  return [...out];
-}
 
 /** Foreign (non-FR) countries of a publication. */
 const foreignCountriesOf = (p: DashboardPublication): string[] =>
   publicationCountries(p).filter((c) => c !== 'FR');
-
-/** Is `cc` a country of the publication (the « Pays » filter)? */
-export const hasCountry = (p: DashboardPublication, cc: string): boolean =>
-  p.countries.includes(cc) || p.partnerInstitutions.some((o) => o.cc === cc);
 
 /** International publication: flagged so, or with a foreign country (safety net, see above). */
 const isInternational = (p: DashboardPublication) => p.isInternational === true || foreignCountriesOf(p).length > 0;

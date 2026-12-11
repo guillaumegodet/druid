@@ -32,7 +32,8 @@ import { PubFilters } from './publicationFilters';
 import { useVizTheme } from './EChartCard';
 // Runtime hook (not the macro): only subscribes the cards to locale changes, labels come from i18n._.
 import { useLingui } from '@lingui/react';
-import { KPI_SETS, KpiItem, impactKpiItems, overviewKpiItems } from './kpiItems';
+import { KPI_SETS, impactKpiItems, overviewKpiItems } from './kpiItems';
+import type { KpiItem } from './kpiItem';
 import { DashboardDataset } from './types';
 
 interface KpiCardData {

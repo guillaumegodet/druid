@@ -4,7 +4,7 @@
 
 import { i18n } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
-import type { KpiItem } from './kpiItems';
+import type { KpiItem } from './kpiItem';
 import { DISTANT_PROFILES, type PairAuthor, type PairTrend, type PairsResponse } from './pairsApi';
 import { fmtNumber } from '../../lib/format';
 

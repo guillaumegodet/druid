@@ -30,7 +30,8 @@ import { isSuperAdmin, hasFullAccess, canUseEstablishmentTools, isLabViewer, has
 import { useUrlState } from './hooks/useUrlState';
 import { MainLayout } from './components/layout/MainLayout';
 import { ChatWidget } from './components/ChatWidget';
-import { TODO_TABS, TodoPage, type TodoTab } from './components/researchers/TodoPage';
+import { TodoPage } from './components/researchers/TodoPage';
+import { TODO_TABS, type TodoTab } from './lib/navTabs';
 import { offReferenceSummary, teamReferenceOf } from './lib/offReference';
 import { useImportConflicts } from './hooks/useImportConflicts';
 import { useFieldConflicts } from './hooks/useFieldConflicts';

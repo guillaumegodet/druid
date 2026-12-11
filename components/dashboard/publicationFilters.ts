@@ -17,7 +17,7 @@ import { msg } from '@lingui/core/macro';
 import { accessLabel, AXE_OTHER, charterCompliant } from './phase4Aggregates';
 import { comboLabelOf } from './sourcesAggregates';
 import { buildPartnerCatalog, partnerKey } from './collabAggregates';
-import { hasCountry } from './countryAggregates';
+import { hasCountry } from './publicationCountries';
 import { FUNDER_CATEGORY_LABELS, funderCategory, fundersOf, hasFunding } from './fundersAggregates';
 import { sdgLabel, sdgsOf } from './sdg';
 

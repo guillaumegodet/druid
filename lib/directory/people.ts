@@ -3,11 +3,11 @@
 // overrides, grouping of qualified multi-row people, public ids. Both stores feed them the same `DirectoryRow`
 // view: the Grist Annuaire rows (gristMapping.ts) and the PostgreSQL people and memberships (lib/directory/pg/).
 // Moved from gristMapping.mapAnnuaireRecords, rules unchanged. Pure.
-import { Researcher, MembershipType, type FieldProvenance, type MembershipConfirmation } from '../../types';
+import { Researcher, MembershipType, type FieldProvenance, type MembershipConfirmation, type ValidationInfo } from '../../types';
 import { getPoleFromLab } from '../mappings';
 import { ResearcherListSchema } from '../schemas';
 import { ldapGradeFor, resolveGrade, isRetireeWithoutEmeritus, EmeritusSignals } from '../emeritus';
-import { isExternalEmployer, ValidationInfo } from '../validation';
+import { isExternalEmployer } from '../validation';
 import { normalizeCivility } from '../civility';
 import { derivePresence, employerKindOf, ldapAccountOf, legacyStatus, PresenceInput } from '../presence';
 
