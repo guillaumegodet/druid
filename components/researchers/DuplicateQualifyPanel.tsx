@@ -4,7 +4,8 @@ import { Trans, useLingui } from '@lingui/react/macro';
 
 export type QualifyMode = 'concomitant' | 'successif' | 'a_revoir';
 
-interface Row { gristRowId: number; name: string; labo: string; validated: boolean }
+/** `confirmedOn`: date of the membership's confirmation (YYYY-MM-DD), '' when none. */
+interface Row { gristRowId: number; name: string; labo: string; confirmedOn: string }
 
 interface DuplicateQualifyPanelProps {
   rows: Row[];
@@ -20,7 +21,9 @@ interface DuplicateQualifyPanelProps {
  */
 export const DuplicateQualifyPanel: React.FC<DuplicateQualifyPanelProps> = ({ rows, busy = false, onQualify }) => {
   const { t } = useLingui();
-  const defaultPrincipal = rows.find((r) => r.validated)?.gristRowId ?? rows[0]?.gristRowId;
+  // Main row by default: the most recently confirmed membership (decision 0017), else the first row.
+  const defaultPrincipal = [...rows].filter((r) => r.confirmedOn).sort((a, b) => b.confirmedOn.localeCompare(a.confirmedOn))[0]?.gristRowId
+    ?? rows[0]?.gristRowId;
   const [principal, setPrincipal] = useState<number | undefined>(defaultPrincipal);
   const [endDate, setEndDate] = useState('');
 
@@ -34,7 +37,7 @@ export const DuplicateQualifyPanel: React.FC<DuplicateQualifyPanelProps> = ({ ro
             <input type="radio" name={`principal-${rows[0].gristRowId}`} checked={principal === r.gristRowId} onChange={() => setPrincipal(r.gristRowId)} disabled={busy} />
             <span>{r.name || '—'}</span>
             <span className="font-mono text-muted dark:text-[#8f897c]">{r.labo || '∅'}</span>
-            {r.validated && <ShieldCheck className="w-3 h-3 text-[#1f7a4d] dark:text-[#5fd39a]" />}
+            {r.confirmedOn && <span title={t`Membership confirmed on ${r.confirmedOn}`}><ShieldCheck className="w-3 h-3 text-[#1f7a4d] dark:text-[#5fd39a]" /></span>}
           </label>
         ))}
       </div>

@@ -231,6 +231,43 @@ describe.skipIf(!url)('DirectoryCommands scenario', () => {
 });
 
 describe.skipIf(!url)('PostgreSQL commands: memberships, teams, identifiers, deletion', () => {
+  it('a reliable list ends a membership and clears an employment end; validation.validated follows the confirmations', async () => {
+    const directory = transformDirectory(gristDirectoryFixture());
+    const got: Record<string, unknown> = {};
+    await expect(db!.transaction().execute(async (trx) => {
+      await sql`SELECT pg_advisory_xact_lock(726104)`.execute(trx);
+      await loadDirectory(trx, directory.rows, directory.report);
+      const repo = createPgDirectoryRepository({ db: trx });
+      const commands = createPgDirectoryCommands({ db: trx, repository: repo, today: TODAY });
+      const row = async (id: number) => {
+        const p = (await repo.people(ALL)).items.find((x) => x.affiliations.some((a) => (a.gristRowId ?? x.gristRowId) === id))!;
+        const a = p.affiliations.find((x) => (x.gristRowId ?? p.gristRowId) === id)!;
+        return { end: a.endDate ?? '', confirmed: a.confirmation?.date ?? '', employmentEnd: p.employment?.endDate ?? '', validated: !!p.validation?.validated, presence: p.presence };
+      };
+      // Nothing to write on 105: left out of the count.
+      got.written = await commands.confirmMemberships([
+        { recordId: 104, endDate: '2026-01' },
+        { recordId: 101, confirmation: { date: '2026-12-02', source: 'Liste LAB1' }, clearEmploymentEnd: true },
+        { recordId: 105 },
+      ], ctxOf());
+      got.r104 = await row(104);
+      got.r101 = await row(101);
+      got.r105 = await row(105);
+      got.badDate = await commands.confirmMemberships([{ recordId: 104, endDate: 'bientôt' }], ctxOf()).catch((e) => `${e.status} ${e.message}`);
+      got.manual = (await sql<{ value: string | null }>`SELECT value FROM person_field_value v JOIN membership m ON m.person_id = v.person_id
+        WHERE m.id = '101' AND v.field = 'employment_end' AND v.source = 'manual'`.execute(trx)).rows;
+      throw new Rollback();
+    })).rejects.toBeInstanceOf(Rollback);
+    expect(got.written).toBe(2);
+    // A past membership end: Left from that lab (decision 0017).
+    expect(got.r104).toMatchObject({ end: '2026-01', confirmed: '', presence: 'PARTI', validated: false });
+    // The list confirms the membership and its employment end is cleared by a manual correction (empty value wins).
+    expect(got.r101).toMatchObject({ confirmed: '2026-12-02', employmentEnd: '', validated: true });
+    expect(got.manual).toEqual([{ value: null }]);
+    expect(got.r105).toMatchObject({ confirmed: '', validated: false });
+    expect(got.badDate).toBe('400 Invalid date');
+  });
+
   it('a record created with a uid already in the directory is a new membership of that person, qualified at once', async () => {
     const dir = gristDirectoryFixture();
     const directory = transformDirectory(dir);

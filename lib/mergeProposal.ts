@@ -11,11 +11,11 @@
  * 3. concatenable "trace" fields (`Data_source`, `Commentaires`, `groupes`…) → union;
  * 4. Nom/Prenom → the spelling of the LDAP row (civil status); the other spelling remains
  *    readable in the merge note (Commentaires);
- * 5. validation block (validated, validated_status, validation_*) → handled as a
- *    whole: the validated row wins, otherwise the most recent validation;
- * 6. other conflict → the validated row wins, then the row whose LDAP account is active when the
- *    other one is closing, then the most recent validation, then the most recent LDAP update, then
- *    the retained row.
+ * 5. validation block (validated, validated_status, validation_*, kept until the columns are dropped) →
+ *    handled as a whole: the validated row wins, otherwise the conflict winner below;
+ * 6. other conflict → the row whose membership is confirmed wins (decision 0017), then the row whose LDAP
+ *    account is active when the other one is closing, then the most recent confirmation, then the most
+ *    recent LDAP update, then the retained row.
  */
 
 import { isValidatedCell, normStatus } from './validation';
@@ -41,7 +41,10 @@ const VALIDATION_BLOCK: readonly string[] = [
 const LATEST_WINS_FIELDS: ReadonlySet<string> = new Set(['LDAP_derniere_maj', 'IdRef_derniere_maj']);
 
 /** Columns never copied (technical or derived). */
-const MERGE_SKIP_FIELDS: ReadonlySet<string> = new Set(['id', 'manualSort']);
+const MERGE_SKIP_FIELDS: ReadonlySet<string> = new Set(['id', 'manualSort', 'confirmed_on']);
+
+/** Date of the membership's confirmation (YYYY-MM-DD, '' when none): compares as text. */
+const confirmedOn = (f: Record<string, any>): string => String(f['confirmed_on'] || '');
 
 /** Class of a group of rows sharing a uid_dyna (see docs/domaines/taches-doublons.md). */
 export type LdapDuplicateKind = 'same_labo' | 'parking' | 'multi_labo';
@@ -108,23 +111,6 @@ const normCol = (col: string, v: any): string => {
   return CASE_INSENSITIVE_FIELDS.has(col) ? norm(v).toLowerCase() : norm(v);
 };
 
-/**
- * Decodes a Grist Date cell into a comparable value (epoch seconds as a number,
- * or YYYY-MM-DD / DD-MM-YYYY text). `Number(v)` alone returns NaN on text
- * (review lot 3, finding 4: it silently tipped `conflictWinner` toward
- * `drop`, whichever row was validated).
- */
-const dateSortKey = (v: any): number => {
-  if (typeof v === 'number' && Number.isFinite(v)) return v;
-  const s = String(v || '').trim();
-  if (!s) return 0;
-  const parts = s.split(/[-/]/);
-  if (parts.length !== 3) return 0;
-  const iso = parts[0].length === 2 && parts[2].length === 4 ? `${parts[2]}-${parts[1]}-${parts[0]}` : s;
-  const t = Date.parse(iso);
-  return Number.isFinite(t) ? t : 0;
-};
-
 const hasLdapSource = (f: Record<string, any>): boolean =>
   String(f['Data_source'] || '').split(/[|,]/).map((s) => s.trim().toUpperCase()).includes('LDAP');
 
@@ -133,17 +119,17 @@ const filledCount = (f: Record<string, any>): number =>
   Object.entries(f).filter(([k, v]) => !MERGE_SKIP_FIELDS.has(k) && !isEmpty(v)).length;
 
 /**
- * Picks the row to keep by default: non-parking (`zzz`/empty) first, then the
- * validated row, then the most filled one, then the smallest rowId (= the one that
+ * Picks the row to keep by default: non-parking (`zzz`/empty) first, then the most
+ * recently confirmed membership, then the most filled one, then the smallest rowId (= the one that
  * carries the bare uid in Druid and therefore the public URL).
  */
 export function pickDefaultKeep(a: MergeRow, b: MergeRow): { keep: MergeRow; drop: MergeRow; reason: string } {
   const parkA = PARKING_LABOS.has(String(a.fields['LABO'] || '').trim());
   const parkB = PARKING_LABOS.has(String(b.fields['LABO'] || '').trim());
   if (parkA !== parkB) return parkA ? { keep: b, drop: a, reason: 'parking' } : { keep: a, drop: b, reason: 'parking' };
-  const valA = isValidatedCell(a.fields['validated']);
-  const valB = isValidatedCell(b.fields['validated']);
-  if (valA !== valB) return valA ? { keep: a, drop: b, reason: 'validated' } : { keep: b, drop: a, reason: 'validated' };
+  const ca = confirmedOn(a.fields);
+  const cb = confirmedOn(b.fields);
+  if (ca !== cb) return ca > cb ? { keep: a, drop: b, reason: 'confirmed' } : { keep: b, drop: a, reason: 'confirmed' };
   const fa = filledCount(a.fields);
   const fb = filledCount(b.fields);
   if (fa !== fb) return fa > fb ? { keep: a, drop: b, reason: 'filled' } : { keep: b, drop: a, reason: 'filled' };
@@ -156,19 +142,17 @@ const ldapAccountActivity = (v: unknown): 'active' | 'closing' | undefined => {
   return c === 'N' ? 'active' : c === 'D' ? 'closing' : undefined;
 };
 
-/** Compares two validated rows: which one "wins" a conflict? ('keep' | 'drop') + reason. */
+/** Compares two rows: which one "wins" a conflict? ('keep' | 'drop') + reason. */
 function conflictWinner(keep: Record<string, any>, drop: Record<string, any>): { choice: MergeChoice; reason: string } {
-  const vk = isValidatedCell(keep['validated']);
-  const vd = isValidatedCell(drop['validated']);
-  if (vk !== vd) return { choice: vk ? 'keep' : 'drop', reason: 'validated' };
+  const ck = confirmedOn(keep);
+  const cd = confirmedOn(drop);
+  if (!ck !== !cd) return { choice: ck ? 'keep' : 'drop', reason: 'confirmed' };
   // A former student or post-doc account (LDAP state D) merged into the staff record of the same person: the
-  // departure validation of the old account is often the most recent one, yet it describes the past situation.
+  // confirmation of the old account may be the most recent one, yet it describes the past situation.
   const ak = ldapAccountActivity(keep['statut_dyna']);
   const ad = ldapAccountActivity(drop['statut_dyna']);
   if (ak && ad && ak !== ad) return { choice: ak === 'active' ? 'keep' : 'drop', reason: 'ldap_active' };
-  const dk = dateSortKey(keep['validation_date']);
-  const dd = dateSortKey(drop['validation_date']);
-  if (dk !== dd) return { choice: dk > dd ? 'keep' : 'drop', reason: 'validation_date' };
+  if (ck !== cd) return { choice: ck > cd ? 'keep' : 'drop', reason: 'confirmation_date' };
   const lk = String(keep['LDAP_derniere_maj'] || '');
   const ld = String(drop['LDAP_derniere_maj'] || '');
   if (lk !== ld) return { choice: lk > ld ? 'keep' : 'drop', reason: 'ldap_date' };

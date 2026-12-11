@@ -652,13 +652,30 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
     }),
 
     confirmMemberships: (entries, ctx) => writing(ctx, async (trx) => {
-      const valid = entries.filter((e) => isRowId(e.recordId));
+      const valid = entries.filter((e) => isRowId(e.recordId) && (e.confirmation !== undefined || e.endDate !== undefined || e.clearEmploymentEnd));
       if (valid.length === 0) return 0;
-      await membershipsInScope(trx, ctx.scope, valid.map((e) => e.recordId));
+      const rows = await membershipsInScope(trx, ctx.scope, valid.map((e) => e.recordId));
+      const personOf = new Map(rows.map((m) => [Number(m.id), m.person_id]));
+      const fields = new Set<string>();
       for (const e of valid) {
-        await trx.updateTable('membership').set(confirmationColumns(e.confirmation, ctx.actor)).where('id', '=', String(e.recordId)).execute();
+        const set: Record<string, unknown> = {};
+        if (e.confirmation !== undefined) {
+          Object.assign(set, confirmationColumns(e.confirmation, ctx.actor));
+          ['confirmed_on', 'confirmed_source', 'confirmed_by'].forEach((f) => fields.add(f));
+        }
+        if (e.endDate !== undefined) {
+          const end = normalizeFuzzyDate(String(e.endDate).trim());
+          if (!end) throw new ApiError(400, 'Invalid date');
+          set.end_date = end;
+          fields.add('affiliation_end_date');
+        }
+        if (Object.keys(set).length) await trx.updateTable('membership').set(set as any).where('id', '=', String(e.recordId)).execute();
+        if (e.clearEmploymentEnd) {
+          await correctFieldValue(trx, personOf.get(e.recordId)!, 'employment_end', '', (await actorOf(trx)).actor || 'unknown');
+          fields.add('employment_end');
+        }
       }
-      ctx.audit({ table: 'Annuaire', kind: 'update', rows: valid.map((e) => e.recordId), fields: ['confirmed_on', 'confirmed_source', 'confirmed_by'], count: valid.length });
+      ctx.audit({ table: 'Annuaire', kind: 'update', rows: valid.map((e) => e.recordId), fields: [...fields], count: valid.length });
       return valid.length;
     }),
 

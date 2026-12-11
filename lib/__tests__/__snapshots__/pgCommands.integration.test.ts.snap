@@ -24,6 +24,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       "qualified": false,
       "rows": [
         {
+          "confirmedOn": "",
           "dataSource": "LDAP",
           "endDate": "",
           "gristRowId": 110,
@@ -31,9 +32,9 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
           "labo": "LAB1",
           "name": "JUMEAU Tom",
           "role": "",
-          "validated": false,
         },
         {
+          "confirmedOn": "",
           "dataSource": "LDAP",
           "endDate": "2025-06",
           "gristRowId": 115,
@@ -41,7 +42,6 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
           "labo": "zzz",
           "name": "JUMEAU Tom",
           "role": "",
-          "validated": false,
         },
       ],
       "uid": "twin-t",
@@ -224,8 +224,8 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       "validation": {
         "validated": true,
         "validatedBy": undefined,
-        "validatedStatus": "PRESENT",
-        "validationDate": "2026-09-01",
+        "validatedStatus": undefined,
+        "validationDate": undefined,
         "validationScope": [
           "statut",
           "rattachement",
@@ -318,11 +318,14 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       "status": "INTERNE",
       "uid": "durand-c",
       "validation": {
-        "validated": false,
+        "validated": true,
         "validatedBy": undefined,
         "validatedStatus": undefined,
         "validationDate": undefined,
-        "validationScope": [],
+        "validationScope": [
+          "statut",
+          "rattachement",
+        ],
         "validationSource": undefined,
       },
     },
@@ -494,7 +497,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       "status": "EXTERNE",
       "uid": "nouveau-x",
       "validation": {
-        "validated": true,
+        "validated": false,
         "validatedBy": "alice",
         "validatedStatus": "PRESENT",
         "validationDate": "2026-10-01",
@@ -698,11 +701,14 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         "ORCID": "0000-0003-0000-0001",
         "Prenom": "Denis",
         "Site_web": "https://d.example.org",
+        "confirmed_on": "2026-12-01",
         "employment_end_date": "2031-08",
         "employment_start_date": "2010",
         "etp_quotite": 1,
         "team": "TEAMA",
         "uid_dyna": "durand-c",
+        "validated": true,
+        "validation_scope": "statut,rattachement",
       },
       "rowId": 105,
     },
@@ -1060,44 +1066,44 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
     "result": {
       "recordId": 112,
     },
-    "state": "deb61fa25f2c3058",
+    "state": "d96e07b2167b97b0",
     "step": "create a record (LDAP prefill, employer, identifiers, several LinkedIn URLs, validation)",
   },
   {
     "result": {
       "recordId": 113,
     },
-    "state": "ba29336960d6f075",
+    "state": "8c38d276ee796c24",
     "step": "create a record from a lab website import (directory URL, source; lot 8 d)",
   },
   {
     "result": undefined,
-    "state": "21d9eaea6478abe4",
+    "state": "8804e993e8fa3c4d",
     "step": "write a directory URL on an existing record (site import)",
   },
   {
     "result": undefined,
-    "state": "9d5803cbddadb412",
+    "state": "0fd4ace3dffda458",
     "step": "update a single-row record (identity, identifiers, links, employment, validation)",
   },
   {
     "result": undefined,
-    "state": "1754675a1809038f",
+    "state": "edb4945b74567f0e",
     "step": "secondary HAL identifiers: the primary one typed among them is dropped (IdHAL_i plan, lot 1)",
   },
   {
     "result": undefined,
-    "state": "5b3742361c448ad4",
+    "state": "6b623eb6702dbcb1",
     "step": "secondary HAL identifiers: one made primary, the former primary becomes a secondary",
   },
   {
     "result": undefined,
-    "state": "f96035c362c8a6dc",
+    "state": "abf6f82147913649",
     "step": "add a secondary membership to the qualified record (reuses its SECONDAIRE row, creates another)",
   },
   {
     "result": undefined,
-    "state": "3df6da53f0c90e07",
+    "state": "a445010042faf08d",
     "step": "remove a membership (deleted, snapshot in the merge log)",
   },
   {
@@ -1107,7 +1113,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       1,
       1,
     ],
-    "state": "1305bd62924e279e",
+    "state": "e772e732170df859",
     "step": "groups, OpenAlex author id, validations, ABES marks",
   },
   {
@@ -1135,12 +1141,12 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         ],
       ],
     ],
-    "state": "d81a1de4e72883b7",
+    "state": "ef9c08f98d624624",
     "step": "confirm memberships (author = the account by default), unconfirm one, refuse a bad date or a lab out of scope",
   },
   {
     "result": "S-17",
-    "state": "760ce9e3dc585b89",
+    "state": "2b3a7d44911921e8",
     "step": "create a structure, then update it",
   },
   {
@@ -1157,7 +1163,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       "403 Institutions require the institution right",
       8,
     ],
-    "state": "760ce9e3dc585b89",
+    "state": "2b3a7d44911921e8",
     "step": "create an employing institution, update it, refuse a duplicate (row ids differ: fields compared)",
   },
   {
@@ -1176,7 +1182,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       },
       "400 Qualification: primary row required",
     ],
-    "state": "5321eb60b0616a9f",
+    "state": "a86e799355ef5ec4",
     "step": "qualify concomitant, unqualify, qualify successive with an end, then « à revoir »",
   },
   {
@@ -1187,7 +1193,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       },
       "404 Record not found in the directory: uid nobody",
     ],
-    "state": "3278e8dd6eff6df3",
+    "state": "4532a694513399ed",
     "step": "uid switch: refused onto a uid in use, then done",
   },
   {
@@ -1205,7 +1211,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         "restoredRowId": 115,
       },
     },
-    "state": "b57be17d553e82c7",
+    "state": "e4b25e78c1e28884",
     "step": "merge the duplicate row as the assistant does (proposal → patch), then restore it",
   },
   {
@@ -1217,7 +1223,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       "404 Merge: one of the records no longer exists in the directory",
       "404 Merge not found: 9999",
     ],
-    "state": "528d04c513ed4c7b",
+    "state": "afd7db23fee1de0c",
     "step": "merge two different people (the absorbed person goes), refusals",
   },
   {
@@ -1226,7 +1232,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         "logId": 25,
       },
     ],
-    "state": "0b7c3b768c817660",
+    "state": "55c587ff84009e5a",
     "step": "merge where the kept row takes the uid and the ORCID of the absorbed person",
   },
   {
@@ -1236,7 +1242,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       "403 Write outside scope: LABO",
       "403 Rows outside scope or unknown: Annuaire",
     ],
-    "state": "189afb533816d355",
+    "state": "4e1bf7b1125306ea",
     "step": "lab right: write inside its lab, refused outside",
   },
 ]

@@ -37,8 +37,8 @@ interface ResearcherListProps {
   duplicatesCount?: number;
   /** Callback exporting to people.csv (SoVisu+) */
   /** Callback running the IdRef alignment (search = missing, verify = check existing) */
-  /** Opens the import workshop for a verified list (manual validation) */
-  onImportValidation?: () => void;
+  /** Opens the import workshop for a reliable list (confirmations and membership ends, decision 0017) */
+  onImportReliableList?: () => void;
   /** Opens Tableau de bord › People › Directory on the lab of the filter (null = default structure). */
   onOpenStaffDashboard?: (labAcronym: string | null) => void;
   onImportSite?: () => void;
@@ -65,7 +65,7 @@ interface ResearcherListProps {
 export const ResearcherList: React.FC<ResearcherListProps> = ({
   researchers, setResearchers, onSelectResearcher, onNewResearcher,
   loading = false, onManualSync, onOpenDuplicates, duplicatesCount,
-  onImportValidation, onImportSite, onImportFile, onMergeResearchers, onOpenStaffDashboard,
+  onImportReliableList, onImportSite, onImportFile, onMergeResearchers, onOpenStaffDashboard,
 }) => {
   const { t } = useLingui();
   // Career-path signals (docs/domaines/binomes-reseau.md): server job only; a failure just
@@ -198,7 +198,7 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
         onManualSync={onManualSync}
         onOpenDuplicates={onOpenDuplicates}
         duplicatesCount={duplicatesCount}
-        onImportValidation={onImportValidation}
+        onImportReliableList={onImportReliableList}
         onImportSite={onImportSite}
         onImportFile={onImportFile}
         onNewResearcher={onNewResearcher}

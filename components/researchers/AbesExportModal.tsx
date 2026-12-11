@@ -13,7 +13,7 @@ import { helpUrl } from '../../lib/helpLinks';
 /**
  * @component AbesExportModal
  * @description « enrichissement IdRef » export for ABES (help/src/content/docs/guides/identifiants/export-abes.mdx).
- * The scope is the **already filtered** list (statuses, validation, employers, labs, grades…
+ * The scope is the **already filtered** list (statuses, confirmation, employers, labs, grades…
  * of ResearcherList); the modal adds the export-specific options, computes the diff
  * (lib/abesExport, pure) against the IdRef cache re-read by `sync_idref.cjs --mode=verify`, shows
  * a preview, then downloads the workbook (4 sheets) or the CSV, and allows flagging the rows
@@ -21,7 +21,7 @@ import { helpUrl } from '../../lib/helpLinks';
  */
 interface Props {
   researchers: Researcher[];
-  /** Applies the « Nantes U validés » preset to the list (employer + status + validation). */
+  /** Applies the « Nantes U confirmed » preset to the list (employer + status + confirmation). */
   onApplyPreset?: () => void;
   onClose: () => void;
 }
@@ -53,7 +53,7 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
   const [alreadySent, setAlreadySent] = useState<Record<string, { hash: string; date: string }>>({});
   const [error, setError] = useState<string | null>(null);
 
-  const [validatedOnly, setValidatedOnly] = useState(true);
+  const [confirmedOnly, setConfirmedOnly] = useState(true);
   const [excludePhdStudents, setExcludeDoctorants] = useState(true);
   // D9 of the no-research-duty plan: support staff have no IdRef authority to enrich, ticked by default.
   const [excludeNoResearchDuty, setExcludeNoResearchDuty] = useState(true);
@@ -90,7 +90,7 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
     for (const [uid, v] of Object.entries(alreadySent)) sentHashes[uid] = v.hash;
     return computeAbesDiff(researchers, structures, etablissements, cache, {
       extractionDate,
-      validatedOnly,
+      confirmedOnly,
       excludeEmploymentTypes: excludePhdStudents ? ['DOCTORANT', 'VACATAIRE'] : [],
       excludeNoResearchDuty,
       proposeNotes,
@@ -98,7 +98,7 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
       alreadySent: sentHashes,
       includeAlreadySent,
     });
-  }, [researchers, structures, etablissements, cache, alreadySent, validatedOnly, excludePhdStudents, excludeNoResearchDuty, proposeNotes, includeSansNotice, includeAlreadySent, extractionDate]);
+  }, [researchers, structures, etablissements, cache, alreadySent, confirmedOnly, excludePhdStudents, excludeNoResearchDuty, proposeNotes, includeSansNotice, includeAlreadySent, extractionDate]);
 
   const fileBase = `abes-idref-${extractionDate}`;
 
@@ -178,15 +178,15 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
           )}
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <label className={checkbox}><input type="checkbox" checked={validatedOnly} onChange={(e) => setValidatedOnly(e.target.checked)} /> <Trans>Validated records only</Trans></label>
+            <label className={checkbox}><input type="checkbox" checked={confirmedOnly} onChange={(e) => setConfirmedOnly(e.target.checked)} /> <Trans>Records with a confirmed membership only</Trans></label>
             <label className={checkbox}><input type="checkbox" checked={excludePhdStudents} onChange={(e) => setExcludeDoctorants(e.target.checked)} /> <Trans>Exclude PhD students and adjuncts</Trans></label>
             <label className={checkbox}><input type="checkbox" checked={excludeNoResearchDuty} onChange={(e) => setExcludeNoResearchDuty(e.target.checked)} /> <Trans>Exclude staff with no research duty</Trans></label>
             <label className={checkbox}><input type="checkbox" checked={proposeNotes} onChange={(e) => setProposeNotes(e.target.checked)} /> <Trans>Propose 340 notes</Trans></label>
             <label className={checkbox}><input type="checkbox" checked={includeSansNotice} onChange={(e) => setIncludeSansNotice(e.target.checked)} /> <Trans>“No record” sheet (people without IdRef)</Trans></label>
             <label className={checkbox}><input type="checkbox" checked={includeAlreadySent} onChange={(e) => setIncludeAlreadySent(e.target.checked)} /> <Trans>Include rows already sent</Trans></label>
             {onApplyPreset && (
-              <button onClick={onApplyPreset} className="btn-pill text-[13px]" title={t`Employer Nantes Université, status INTERNE, validated records`}>
-                <Trans>Preset “Nantes U validated”</Trans>
+              <button onClick={onApplyPreset} className="btn-pill text-[13px]" title={t`Employer Nantes Université, status INTERNE, confirmed memberships`}>
+                <Trans>Preset “Nantes U confirmed”</Trans>
               </button>
             )}
           </div>

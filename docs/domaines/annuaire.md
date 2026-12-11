@@ -22,7 +22,8 @@ script. Les tables et leurs liens sont décrits dans le [modèle de données](..
 | `lib/directory/structureWrite.ts`, `lib/directory/pg/structures.ts` | contrôles et écriture des structures |
 | `lib/directory/institutionWrite.ts` | contrôles des établissements |
 | `lib/directory/siteImport.ts`, `lib/directory/peopleImport.ts` | import du site d'un labo, import d'un tableur |
-| `lib/presence.ts`, `lib/validation.ts`, `lib/emeritus.ts` | statut en trois axes, validation, éméritat |
+| `lib/presence.ts`, `lib/confirmation.ts`, `lib/emeritus.ts` | statut en trois axes, confirmation des appartenances, éméritat |
+| `lib/reliableList.ts` | ce qu'écrit une liste fiable : confirmations, fins d'appartenance |
 | `lib/researchDuty.ts`, `lib/researchDutyFilter.ts`, `lib/directory/pg/researchDutyBackfill.ts` | case « Sans obligation de recherche » : valeurs des sources, « à vérifier », reprise |
 | `lib/directory/pg/storage.ts` | assemblage, commun au serveur Node et aux Pages Functions |
 
@@ -63,6 +64,14 @@ script. Les tables et leurs liens sont décrits dans le [modèle de données](..
    fin d'emploi ou d'appartenance est repoussée au-delà de trois mois ou effacée. Aucun statut saisi ne l'emporte sur
    les sources ; une liste fiable confirme les appartenances qu'elle cite, sans effet sur la présence
    ([décision 0017](../decisions/0017-presence-deduite-des-sources.md)).
+
+   Ce qu'écrit une liste fiable (atelier **Importer une liste fiable**, `lib/reliableList.ts`), sur l'appartenance du
+   labo choisi (sans labo : la seule appartenance en cours, sinon la ligne est écartée) : présent ⇒ confirmation ;
+   parti ⇒ fin d'appartenance, à la date de la ligne ou à défaut à celle de la liste ; départ ⇒ fin d'appartenance à
+   la date de la ligne, obligatoire. Un présent dont la fin d'emploi est passée est signalé, avec une case décochée
+   pour effacer cette fin. Depuis la fiche, **Confirmer l'appartenance** et **Déclarer un départ** (date exigée)
+   écrivent la même chose (`MembershipConfirmPanel`), et les **départs en lot** des tâches de parcours écrivent une fin
+   d'appartenance : la fin d'emploi reste réservée au départ de l'établissement.
 
 ### Écriture d'une fiche
 
@@ -128,8 +137,9 @@ script. Les tables et leurs liens sont décrits dans le [modèle de données](..
     - dans un tableur, une personne listée dans deux labos donne **une** fiche avec deux appartenances ;
     - une valeur que Druid n'a pas est un **complément** ; une valeur différente est un **écart**, jamais appliqué sans
       être coché ; la photo n'est jamais remplacée ;
-    - une personne créée par l'import d'un site n'est jamais validée ; celle d'un tableur ne l'est que si l'option de validation
-      des fiches créées est choisie (la liste est alors la référence de l'établissement) ;
+    - un membre présent sur le site dont l'appartenance au labo n'est pas confirmée (ou l'a été il y a plus de 18 mois)
+      est proposé à la confirmation, sauf si le site le donne parti ; une personne créée n'est confirmée que si l'option
+      est cochée (site du labo : son appartenance au labo ; tableur : son appartenance principale) ;
     - les équipes inconnues du labo sont proposées à la création avant l'écriture des fiches.
 18. Chaque import appliqué ouvre un lot (`import_batch`). Les valeurs qu'il a apportées aux champs fusionnés en portent
     le numéro, et **Annuler l'import** les retire puis recalcule les fiches ; les fiches, appartenances et identifiants

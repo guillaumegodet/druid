@@ -120,7 +120,9 @@ const ValidationsBody = z.object({ entries: z.array(z.object({ recordId: RecordI
 const ConfirmationsBody = z.object({
   entries: z.array(z.object({
     recordId: RecordId,
-    confirmation: z.object({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), source: z.string().optional(), by: z.string().optional() }).nullable(),
+    confirmation: z.object({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), source: z.string().optional(), by: z.string().optional() }).nullable().optional(),
+    endDate: z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/).optional(),
+    clearEmploymentEnd: z.boolean().optional(),
   })),
 });
 const AbesBody = z.object({
@@ -342,7 +344,7 @@ export const createDirectoryApi = (): Hono<Env> => {
     if (!body) return c.json({ error: 'Invalid record' }, 400, NO_STORE);
     return c.json({ updated: await c.env.commands!.applyValidations(body.entries as any, ctxOf(c)) }, 200, NO_STORE);
   });
-  // Confirms (or unconfirms, `confirmation: null`) memberships from a reliable list → { updated } memberships.
+  // What a reliable list says of memberships: confirmation (`null` removes it) and/or membership end → { updated }.
   writes.post('/people/confirmations', async (c) => {
     const body = await bodyOf(c, ConfirmationsBody);
     if (!body) return c.json({ error: 'Invalid record' }, 400, NO_STORE);

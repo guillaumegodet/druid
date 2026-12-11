@@ -151,7 +151,7 @@ exports[`DirectoryRepository reads > people, structures, institutions, merges, A
       "status": "INTERNE",
       "uid": "dupont-a",
       "validation": {
-        "validated": true,
+        "validated": false,
         "validatedStatus": "PRESENT",
         "validationDate": "2026-09-01",
         "validationScope": [
@@ -479,7 +479,7 @@ exports[`DirectoryRepository reads > people, structures, institutions, merges, A
       "status": "INTERNE",
       "uid": "dupont-a",
       "validation": {
-        "validated": true,
+        "validated": false,
         "validatedStatus": "PRESENT",
         "validationDate": "2026-09-01",
         "validationScope": [

@@ -89,8 +89,10 @@ dans cet ordre (`scripts/lib/presence.mjs`, partagé par `lib/presence.ts` et `s
 
 Aucun statut saisi ne l'emporte. Une liste fiable **confirme les appartenances** qu'elle cite
 (`membership.confirmed_on`, `confirmed_source`, `confirmed_by`) : la confirmation délimite les effectifs des bilans
-bibliométriques et de l'export ABES, jamais la présence. Les colonnes `person.presence_*` de l'ancienne validation
-restent lues par l'API (`validation`) le temps de la transition.
+bibliométriques et de l'export ABES, jamais la présence. Elle s'écrit par `POST people/confirmations`
+(`confirmMemberships`), qui porte aussi une fin d'appartenance et, sur demande, l'effacement d'une fin d'emploi
+(correction manuelle). Plus rien n'écrit les colonnes `person.presence_*` de l'ancienne validation ; l'API garde
+`validation.validated` le temps de la transition, **calculé** : au moins une appartenance non terminée confirmée.
 
 Un compte LDAP chez un autre employeur est un compte d'hébergement : il ne dit rien de la présence.
 

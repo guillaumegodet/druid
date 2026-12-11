@@ -6,12 +6,12 @@
 import { Presence } from '../../types';
 import { normalizeCivility } from '../civility';
 import { ldapGradeFor, resolveGrade, hasEmeritusTrace, EmeritusSignals } from '../emeritus';
-import { parseValidation, isExternalEmployer } from '../validation';
+import { isExternalEmployer } from '../validation';
 import { fuzzyDateUpperBound } from '../dates';
 import { HR_ID_COLUMN, hrIdCell, hrIdProposal } from '../hrId';
 import { STATUT_DYNA_MAP } from '../ldapCodes';
 import { computeDuplicateGroups, DuplicateGroup } from './duplicates';
-import { AFFILIATION_END_COL, GristRecord, fromGristDate, fromGristFuzzyDate, parseMultiLabel } from './gristMapping';
+import { AFFILIATION_END_COL, GristRecord, fromGristFuzzyDate, parseMultiLabel } from './gristMapping';
 import { FuzzyDateEncoder, toGristEpoch } from './annuaireWrite';
 import type { LdapDuplicateKind } from '../mergeProposal';
 
@@ -37,10 +37,8 @@ export interface LdapDiff {
     orphelins: number;
     ldapWithoutRecord: number;
   };
-  /** Existing records (uid_dyna match) where ≥1 LDAP-authoritative field differs.
-   * `validated`: the record carries a manual validation (shown, nothing to arbitrate: a departure the LDAP
-   * reports overrides a validated presence by itself, lib/presence.ts rule 2). */
-  aMettreAJour: { id: string; uid: string; displayName: string; labo?: string; changes: LdapFieldChange[]; validated?: boolean;
+  /** Existing records (uid_dyna match) where ≥1 LDAP-authoritative field differs. */
+  aMettreAJour: { id: string; uid: string; displayName: string; labo?: string; changes: LdapFieldChange[];
     /** The record holds another HR staff number than LDAP: unchecked by default (two people mixed up, or a wrong uid). */
     hrIdConflict?: boolean }[];
   /** Same uid_dyna on ≥2 Annuaire rows. `kind` classifies the group (see docs/domaines/taches-doublons.md):
@@ -49,9 +47,8 @@ export interface LdapDiff {
    * - multi_labo : different LABOs → multi-affiliation (concurrent or successive) to qualify.
    * `ids`/`names` kept for compatibility; `rows` carries the per-row detail. */
   doublonsUid: DuplicateGroup[];
-  /** Grist record whose uid_dyna is missing from LDAP (probable departure).
-   * `validated`: presence validated manually → do not conclude a departure without review. */
-  orphelins: { id: string; uid: string; displayName: string; validated?: boolean }[];
+  /** Record whose uid_dyna is missing from LDAP (probable departure, decision 0017: the record reads Left). */
+  orphelins: { id: string; uid: string; displayName: string }[];
   /** uids present in LDAP but missing from the Annuaire (creation in Phase 2) */
   ldapWithoutRecord: string[];
 }
@@ -239,12 +236,10 @@ export function computeLdapDiffFrom(records: GristRecord[], etablissementsRows: 
           after: STATUT_DYNA_MAP[String(e.etat).toUpperCase()] || String(e.etat),
         });
       }
-      const v = parseValidation(f, fromGristDate);
       if (changes.length) {
         aMettreAJour.push({
           id: `G-${rec.id}`, uid, displayName: nameOf(f), changes,
           labo: recs.length > 1 ? String(f['LABO'] || '').trim() : undefined,
-          validated: v.validated,
           hrIdConflict: hrId?.kind === 'conflict',
         });
       }
@@ -255,8 +250,7 @@ export function computeLdapDiffFrom(records: GristRecord[], etablissementsRows: 
   for (const [uid, recs] of Object.entries(byUid)) {
     if (!ldapCache[uid]) {
       for (const rec of recs) {
-        const v = parseValidation(rec.fields, fromGristDate);
-        orphelins.push({ id: `G-${rec.id}`, uid, displayName: nameOf(rec.fields), validated: v.validated });
+        orphelins.push({ id: `G-${rec.id}`, uid, displayName: nameOf(rec.fields) });
       }
     }
   }

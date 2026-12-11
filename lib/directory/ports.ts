@@ -95,6 +95,17 @@ export interface WriteAudit {
   count: number;
 }
 
+/** What a reliable list writes on one membership (confirmMemberships). */
+export interface MembershipListEntry {
+  recordId: number;
+  /** Confirmation by the list; `null` removes it; absent leaves it as it is. */
+  confirmation?: MembershipConfirmation | null;
+  /** Membership end (YYYY, YYYY-MM or YYYY-MM-DD): the person leaves or left the lab. */
+  endDate?: string;
+  /** Clears the person's employment end (a past end contradicted by the list: manual correction of employment_end). */
+  clearEmploymentEnd?: boolean;
+}
+
 export interface CommandContext {
   scope: DirectoryScope;
   /** Who writes (Keycloak user, Cloudflare Access e-mail, job name): the PostgreSQL audit log records it. */
@@ -151,9 +162,9 @@ export interface DirectoryCommands {
   setNoResearchDuty(recordIds: number[], value: boolean, ctx: CommandContext): Promise<{ updated: number }>;
   setOpenalexId(recordId: number, openalexId: string, ctx: CommandContext): Promise<void>;
   applyValidations(entries: { recordId: number; validation: ValidationInfo }[], ctx: CommandContext): Promise<number>;
-  /** Confirms (or, with `confirmation: null`, unconfirms) memberships from a reliable list; `recordId` = the
-   *  membership. Returns the number of memberships written. */
-  confirmMemberships(entries: { recordId: number; confirmation: MembershipConfirmation | null }[], ctx: CommandContext): Promise<number>;
+  /** Writes what a reliable list says of memberships (`recordId` = the membership): a confirmation (`null` removes it,
+   *  absent leaves it), and/or a membership end (fuzzy date: a departure from the lab). Returns the memberships written. */
+  confirmMemberships(entries: MembershipListEntry[], ctx: CommandContext): Promise<number>;
   markAbesSent(entries: { recordId: number; hash: string }[], date: string, ctx: CommandContext): Promise<number>;
   /** New structure (lot 2 b); returns its Druid id `S-<rowId>`. */
   createStructure(structure: Structure, ctx: CommandContext): Promise<{ id: string }>;

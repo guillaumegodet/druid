@@ -50,7 +50,7 @@ describe.skipIf(!url)('people import on PostgreSQL', () => {
         row({ lastName: 'Solo', firstName: 'Sam', lab: 'LAB1', email: 'sam@example.org' }),
       ], (p) => ({
         teams: p.teams.map((t) => teamKey(t.lab, t.acronym)), creations: p.creations.map((c) => c.index), joins: [],
-        fields: p.updates.flatMap((u) => u.complements.map((c) => ({ index: u.index, field: c.field }))), validateNew: false,
+        fields: p.updates.flatMap((u) => u.complements.map((c) => ({ index: u.index, field: c.field }))), confirmNew: false,
       }));
       seen.zoe = (await zoe()).map((r) => ({
         uid: r.uid, email: r.email, orcid: r.identifiers.orcid, grade: r.employment.grade,
@@ -61,12 +61,12 @@ describe.skipIf(!url)('people import on PostgreSQL', () => {
 
       // A later file: a person created with one lab, found again by email in another → a membership added to her record.
       seen.second = await run([row({ lastName: 'Solo', firstName: 'Sam', lab: 'LAB2', email: 'sam@example.org' })],
-        (p) => ({ teams: [], creations: [], joins: p.joins.map((j) => j.index), fields: [], validateNew: false }));
+        (p) => ({ teams: [], creations: [], joins: p.joins.map((j) => j.index), fields: [], confirmNew: false }));
       seen.samAfter = (await repository.people(ALL)).items.filter((r) => r.lastName === 'Solo').map((r) => r.affiliations.map((a) => a.structureName));
       throw new Rollback();
     })).rejects.toBeInstanceOf(Rollback);
 
-    expect(seen.first).toEqual({ teamsCreated: 1, created: 2, joined: 1, updated: 1, stale: 0, errors: [] });
+    expect(seen.first).toEqual({ teamsCreated: 1, created: 2, joined: 1, updated: 1, confirmed: 0, stale: 0, errors: [] });
     expect(seen.zoe).toEqual([{
       uid: '', email: 'zoe@example.org', orcid: '0000-0002-0000-0001', grade: 'MCF',
       labs: [['LAB1', 'TEAMA', true], ['LAB2', 'NEWT', false]],

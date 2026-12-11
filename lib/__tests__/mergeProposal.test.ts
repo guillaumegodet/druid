@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildMergeProposal, autoMergeEligibility, MergeColumnMeta, MergeRow } from '../mergeProposal';
+import { buildMergeProposal, autoMergeEligibility, pickDefaultKeep, MergeColumnMeta, MergeRow } from '../mergeProposal';
 
 const numCol = (id: string): MergeColumnMeta => ({ id, label: id, type: 'Numeric', isFormula: false });
 const row = (rowId: number, fields: Record<string, any>): MergeRow => ({ rowId, fields: { LABO: 'LPPL', ...fields } });
@@ -44,12 +44,12 @@ describe('autoMergeEligibility — validated presences', () => {
 describe('buildMergeProposal — active LDAP account over a closing one', () => {
   const cols: MergeColumnMeta[] = ['statut_dyna', 'TYPE_EMPLOI', 'validated', 'validated_status', 'validation_date']
     .map((id) => ({ id, label: id, type: 'Text', isFormula: false }));
-  // Staff record validated present in July; former post-doc account validated as leaving in September.
-  const staff = row(1, { statut_dyna: 'NORMAL', TYPE_EMPLOI: 'TITULAIRE', validated: true, validated_status: 'PRESENT', validation_date: '2026-07-13' });
-  const postdoc = row(2, { statut_dyna: 'DEPART', TYPE_EMPLOI: 'DOCTORANT', validated: true, validated_status: 'DEPART', validation_date: '2026-09-15' });
+  // Staff record confirmed in July; former post-doc account confirmed in September (decision 0017).
+  const staff = row(1, { statut_dyna: 'NORMAL', TYPE_EMPLOI: 'TITULAIRE', validated: true, validated_status: 'PRESENT', validation_date: '2026-07-13', confirmed_on: '2026-07-13' });
+  const postdoc = row(2, { statut_dyna: 'DEPART', TYPE_EMPLOI: 'DOCTORANT', validated: true, validated_status: 'DEPART', validation_date: '2026-09-15', confirmed_on: '2026-09-15' });
   const field = (p: ReturnType<typeof buildMergeProposal>, col: string) => p.fields.find((f) => f.col === col)!;
 
-  it('the active account wins the validation and the conflicts, although its validation is older', () => {
+  it('the active account wins the validation and the conflicts, although its confirmation is older', () => {
     const p = buildMergeProposal(staff, postdoc, cols);
     expect(field(p, 'validated')).toMatchObject({ kind: 'validation', choice: 'keep', reason: 'ldap_active' });
     expect(field(p, 'TYPE_EMPLOI')).toMatchObject({ kind: 'conflict', choice: 'keep', reason: 'ldap_active' });
@@ -61,15 +61,28 @@ describe('buildMergeProposal — active LDAP account over a closing one', () => 
     expect(field(p, 'TYPE_EMPLOI')).toMatchObject({ choice: 'drop', reason: 'ldap_active' });
   });
 
-  it('a validated row still wins over a non-validated one', () => {
+  it('a validated row still wins the validation block over a non-validated one', () => {
     const p = buildMergeProposal({ ...staff, fields: { ...staff.fields, validated: false } }, postdoc, cols);
     expect(field(p, 'validated')).toMatchObject({ choice: 'drop', reason: 'validated' });
   });
 
-  it('same or unknown LDAP state: the most recent validation decides, as before', () => {
+  it('a confirmed membership wins the conflicts over an unconfirmed one, whatever the LDAP account', () => {
+    const p = buildMergeProposal(staff, { ...postdoc, fields: { ...postdoc.fields, confirmed_on: '' } }, cols);
+    expect(field(p, 'TYPE_EMPLOI')).toMatchObject({ choice: 'keep', reason: 'confirmed' });
+    const q = buildMergeProposal({ ...staff, fields: { ...staff.fields, confirmed_on: '' } }, postdoc, cols);
+    expect(field(q, 'TYPE_EMPLOI')).toMatchObject({ choice: 'drop', reason: 'confirmed' });
+  });
+
+  it('same or unknown LDAP state: the most recent confirmation decides', () => {
     const both = buildMergeProposal({ ...staff, fields: { ...staff.fields, statut_dyna: 'DEPART' } }, postdoc, cols);
-    expect(field(both, 'validated')).toMatchObject({ choice: 'drop', reason: 'validation_date' });
+    expect(field(both, 'validated')).toMatchObject({ choice: 'drop', reason: 'confirmation_date' });
     const unknown = buildMergeProposal({ ...staff, fields: { ...staff.fields, statut_dyna: '' } }, postdoc, cols);
-    expect(field(unknown, 'validated')).toMatchObject({ choice: 'drop', reason: 'validation_date' });
+    expect(field(unknown, 'TYPE_EMPLOI')).toMatchObject({ choice: 'drop', reason: 'confirmation_date' });
+  });
+
+  it('the main row by default is the most recently confirmed membership', () => {
+    expect(pickDefaultKeep(staff, postdoc)).toMatchObject({ keep: postdoc, reason: 'confirmed' });
+    expect(pickDefaultKeep({ ...staff, fields: { ...staff.fields, confirmed_on: '' } }, { ...postdoc, fields: { ...postdoc.fields, confirmed_on: '' } }).reason)
+      .not.toBe('confirmed');
   });
 });

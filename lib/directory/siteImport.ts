@@ -7,19 +7,22 @@
 //     name, then the same last name with a compatible first name (prefix or same first word), or the only member
 //     with that last name; a last name shared by several members without a compatible first name = ambiguous
 //     (left out, listed);
-//   - creation of the people the site has and the lab has not (never validated by default), typed from the site's
+//   - creation of the people the site has and the lab has not (membership not confirmed by default), typed from the site's
 //     position (post-doc, PhD student) and grade, employer resolved from its label (the institution the lab already
 //     uses first), with the other labs where the same email already exists (multi-affiliation, probably);
 //   - complements: a site value written where Druid has none (email, team, profile URL, directory URL, grade, photo);
 //   - differences: a site value other than Druid's (never applied unless the user ticks it — « the site is right »);
 //     the photo is never overwritten;
-//   - members present on the site but not validated (to validate), and members absent from the site (to review:
+//   - members present on the site whose membership is not confirmed, or was confirmed more than 18 months ago (to
+//     confirm, docs/decisions/0017-presence-deduite-des-sources.md), and members absent from the site (to review:
 //     departures, other spellings) — SECONDAIRE / HISTORIQUE memberships excepted, their absence is expected;
 //   - teams the site declares and the lab has not (`teams` of the file, optional): created under the lab before the
 //     records are written, so that the team labels of the members link to them
 //     (docs/domaines/binomes-reseau.md: the themes of a lab site).
 import { z } from 'zod';
-import { MEMBERSHIP_TYPES, StructureLevel, type MembershipType, type Researcher, type Structure } from '../../types';
+import { MEMBERSHIP_TYPES, StructureLevel, type MembershipConfirmation, type MembershipType, type Researcher, type Structure } from '../../types';
+import { isConfirmationStale } from '../confirmation';
+import type { MembershipListEntry } from './ports';
 import type { Institution } from './gristMapping';
 import { canonicalGrade, membershipTypeOfGrade } from '../gradeAliases';
 import { noResearchDutyFromCell } from '../researchDuty';
@@ -46,7 +49,7 @@ export const SitePersonSchema = z.object({
   photoUrl: Text,
   /** Corps_grade code read on the site (MCF, PR, ATER, IE…). */
   grade: Text,
-  /** Presence given by the site (PRESENT; INTERNE / EXTERNE read as PRESENT), used when validating. */
+  /** Presence given by the site (PRESENT; INTERNE / EXTERNE read as PRESENT); a person given as left is not confirmed. */
   status: Text,
   uid: Text,
   /** Membership type in the lab (cdb vocabulary: stat_mmb, assoc_mmb…) when the site tells it; any other value = ''. */
@@ -115,9 +118,11 @@ export interface SiteImportMatch {
   matchedBy: MatchedBy;
   complements: { field: SiteField; value: string }[];
   differences: { field: SiteField; current: string; site: string }[];
-  /** Present on the site, member not validated yet: proposed for validation (with the site's presence). */
-  toValidate: boolean;
-  validated: boolean;
+  /** Present on the site, membership of the lab not confirmed (or confirmed more than 18 months ago): proposed for
+   * confirmation. A person the site gives as left is not. */
+  toConfirm: boolean;
+  /** The membership of the lab carries a confirmation less than 18 months old. */
+  confirmed: boolean;
 }
 
 export interface SiteImportPlan {
@@ -130,7 +135,7 @@ export interface SiteImportPlan {
   matches: SiteImportMatch[];
   ambiguous: { index: number; person: SitePerson; candidates: { researcherId: string; name: string }[] }[];
   /** Lab members (PRINCIPAL or unqualified memberships) the site does not list. */
-  absent: { researcherId: string; recordId: number | null; name: string; grade: string; team: string; validated: boolean }[];
+  absent: { researcherId: string; recordId: number | null; name: string; grade: string; team: string; confirmed: boolean }[];
   /** Teams of the file missing under the lab (to create), and the team labels of the people that match no team of
    * the lab nor of the file (left as free labels). */
   teams: { toCreate: SiteTeam[]; unknownLabels: string[] };
@@ -215,9 +220,14 @@ export const employerResolver = (institutions: Institution[], labMembers: Resear
   };
 };
 
-interface LabMembership { researcher: Researcher; recordId: number | null; team: string; role: string; membershipType: string }
+interface LabMembership {
+  researcher: Researcher; recordId: number | null; team: string; role: string; membershipType: string; confirmation?: MembershipConfirmation;
+}
 
 const normTeam = (s: unknown): string => String(s ?? '').trim().toUpperCase();
+
+/** The membership carries a confirmation less than 18 months old (lib/confirmation.ts). */
+const isConfirmed = (m: LabMembership, now = new Date()): boolean => !!m.confirmation?.date && !isConfirmationStale(m.confirmation, now);
 
 /** The lab's structure and its teams, matched on the lab of the file. */
 const labStructures = (lab: string, structures: Structure[]) => ({
@@ -240,7 +250,7 @@ export function planSiteImport(doc: SiteImportDocument, people: Researcher[], in
         // Row of the membership; a single-membership record carries it on the researcher only (PostgreSQL model).
         memberships.push({
           researcher: r, recordId: a.gristRowId ?? r.gristRowId ?? null, team: a.team || '', role: String(a.role || '').toUpperCase(),
-          membershipType: a.membershipType || '',
+          membershipType: a.membershipType || '', confirmation: a.confirmation,
         });
       }
       const email = (r.email || '').trim().toLowerCase();
@@ -316,16 +326,16 @@ export function planSiteImport(doc: SiteImportDocument, people: Researcher[], in
       if (!current) complements.push({ field, value: site });
       else if (!sameValue(field, current, site) && !COMPLEMENT_ONLY.includes(field)) differences.push({ field, current, site });
     }
-    const validated = !!m.researcher.validation?.validated;
+    const confirmed = isConfirmed(m);
     plan.matches.push({
       index, person: p, researcherId: m.researcher.id, recordId: m.recordId, name: m.researcher.displayName, matchedBy: by,
-      complements, differences, validated,
-      // A SECONDAIRE / HISTORIQUE membership is not validated from another lab's site.
-      toValidate: !validated && m.role !== 'SECONDAIRE' && m.role !== 'HISTORIQUE',
+      complements, differences, confirmed,
+      // A SECONDAIRE / HISTORIQUE membership is not confirmed from another lab's site.
+      toConfirm: !confirmed && presenceOfSite(p.status) !== 'PARTI' && m.role !== 'SECONDAIRE' && m.role !== 'HISTORIQUE',
     });
   });
-  // Present on the site under another spelling than the matched one: the name rule of sync_annuaire (validate
-  // present) also counts them as present.
+  // Present on the site under another spelling than the matched one: the name rule of sync_annuaire also counts
+  // them as present.
   const siteNames = doc.people.map((p) => ({ last: normName(p.lastName), first: normName(p.firstName) }));
   const onSite = (r: Researcher) => {
     const last = normName(r.lastName);
@@ -337,7 +347,7 @@ export function planSiteImport(doc: SiteImportDocument, people: Researcher[], in
     if (onSite(m.researcher)) continue;
     plan.absent.push({
       researcherId: m.researcher.id, recordId: m.recordId, name: m.researcher.displayName,
-      grade: m.researcher.employment?.grade || '', team: m.team, validated: !!m.researcher.validation?.validated,
+      grade: m.researcher.employment?.grade || '', team: m.team, confirmed: isConfirmed(m),
     });
   }
   return plan;
@@ -352,10 +362,10 @@ export const SiteImportSelectionSchema = z.object({
   creations: z.array(z.number().int().min(0)).max(5000).default([]),
   /** Fields to write on matched members: complements and the differences ticked (« the site is right »). */
   fields: z.array(z.object({ index: z.number().int().min(0), field: z.enum(SITE_FIELDS as [SiteField, ...SiteField[]]) })).max(30000).default([]),
-  /** Matched members to validate (present on the site). */
-  validate: z.array(z.number().int().min(0)).max(5000).default([]),
-  /** Validate the created records too. */
-  validateNew: z.boolean().default(false),
+  /** Matched members whose membership of the lab is confirmed (present on the site). */
+  confirm: z.array(z.number().int().min(0)).max(5000).default([]),
+  /** Confirm the membership of the created records too. */
+  confirmNew: z.boolean().default(false),
 });
 export type SiteImportSelection = z.infer<typeof SiteImportSelectionSchema>;
 
@@ -363,7 +373,8 @@ export interface SiteImportResult {
   teamsCreated: number;
   created: number;
   updated: number;
-  validated: number;
+  /** Memberships confirmed (matched members and created records). */
+  confirmed: number;
   /** Items the plan no longer has (the directory changed since the preview): not applied. */
   stale: number;
   errors: { index: number; name: string; error: string }[];
@@ -376,10 +387,10 @@ export interface SiteImportCommands {
   createStructure(structure: Structure, ctx: any): Promise<{ id: string }>;
   createPerson(researcher: Researcher, ctx: any): Promise<{ recordId: number }>;
   updatePerson(recordId: number, researcher: Researcher, ctx: any): Promise<void>;
-  applyValidations(entries: { recordId: number; validation: any }[], ctx: any): Promise<number>;
+  confirmMemberships(entries: MembershipListEntry[], ctx: any): Promise<number>;
 }
 
-/** Site presence → validated presence (INTERNE / EXTERNE written by older parsers read as PRESENT). */
+/** Presence the site gives (INTERNE / EXTERNE written by older parsers read as PRESENT). */
 const presenceOfSite = (status: string): 'PRESENT' | 'DEPART' | 'PARTI' => {
   const s = status.trim().toUpperCase();
   return s === 'DEPART' || s === 'PARTI' ? s : 'PRESENT';
@@ -406,10 +417,9 @@ export const lazyImportBatch = (commands: { openImportBatch?(source: string, lab
   return (): Promise<string | null> => (batch ??= commands.openImportBatch ? commands.openImportBatch(source, label, ctx) : Promise.resolve(null));
 };
 
-export const validationOf = (status: string, source: string, today: string, actor: string) => ({
-  validated: true, validatedStatus: presenceOfSite(status), validationDate: today, validationSource: source,
-  validationScope: ['statut', 'rattachement'], validatedBy: actor,
-});
+/** Confirmation of a membership by an import (the site, a file of the establishment). */
+export const confirmationOf = (source: string, today: string, actor: string): MembershipConfirmation =>
+  ({ date: today, source, ...(actor ? { by: actor } : {}) });
 
 /** A researcher with the site's values written on the given fields (the lab's membership for the team). */
 const withSiteFields = (r: Researcher, lab: string, p: SitePerson, fields: SiteField[]): Researcher => {
@@ -434,7 +444,7 @@ const withSiteFields = (r: Researcher, lab: string, p: SitePerson, fields: SiteF
 };
 
 /** New record of a site person (creation of the plan). */
-const newResearcherOf = (c: SiteImportCreation, lab: string, source: string, validation: ReturnType<typeof validationOf> | null): Researcher => {
+const newResearcherOf = (c: SiteImportCreation, lab: string, source: string): Researcher => {
   const p = c.person;
   return {
     id: '', uid: p.uid, lastName: p.lastName, firstName: p.firstName, displayName: `${p.lastName.toUpperCase()} ${p.firstName}`.trim(),
@@ -443,7 +453,6 @@ const newResearcherOf = (c: SiteImportCreation, lab: string, source: string, val
     affiliations: [{ structureName: lab, team: p.team, startDate: '', isPrimary: true, ...(p.membershipType ? { membershipType: p.membershipType } : {}) }],
     groups: [], identifiers: {}, photoUrl: p.photoUrl, annuaireUrl: p.directoryUrl,
     profiles: p.profileUrl ? { cvSiteLabo: p.profileUrl } : {},
-    ...(validation ? { validation: validation as any } : {}),
     importSource: source,
   } as Researcher;
 };
@@ -457,7 +466,7 @@ export const newTeamOf = (t: SiteTeam, labAcronym: string): Structure => ({
 /**
  * Applies the rows the user kept. The plan is computed again here from the file and the current directory (the
  * browser's copy is never trusted): an item the plan no longer has is counted as stale and skipped. Order: teams,
- * creations, then field updates, then validations (an update rewrites the record, its validation included).
+ * creations, then field updates, then confirmations.
  */
 export async function applySiteImport(args: {
   doc: SiteImportDocument; selection: SiteImportSelection; people: Researcher[]; institutions: Institution[];
@@ -471,7 +480,8 @@ export async function applySiteImport(args: {
     siteObservation(ctx, values, Object.values(values).some(Boolean) ? await batchOf() : null);
   // Lab label as the directory writes it (the file may differ in case or accents).
   const lab = people.flatMap((r) => r.affiliations || []).find((a) => normLab(a.structureName) === normLab(doc.lab))?.structureName || doc.lab;
-  const result: SiteImportResult = { teamsCreated: 0, created: 0, updated: 0, validated: 0, stale: 0, errors: [] };
+  const result: SiteImportResult = { teamsCreated: 0, created: 0, updated: 0, confirmed: 0, stale: 0, errors: [] };
+  const confirmations: MembershipListEntry[] = [];
   const fail = (index: number, name: string, e: unknown) =>
     result.errors.push({ index, name, error: e instanceof Error ? e.message : String(e) });
 
@@ -492,12 +502,15 @@ export async function applySiteImport(args: {
     const c = creations.get(index);
     if (!c) { result.stale++; continue; }
     try {
-      const created = newResearcherOf(c, lab, source, selection.validateNew ? validationOf(c.person.status, source, today, actor) : null);
-      await commands.createPerson(created, await observing({
+      const created = newResearcherOf(c, lab, source);
+      const { recordId } = await commands.createPerson(created, await observing({
         corps_grade: created.employment?.grade, employment_type: created.employment?.contractType, employer_id: created.employment?.employer,
         no_research_duty: c.person.noResearchDuty,
       }));
       result.created++;
+      if (selection.confirmNew && recordId && presenceOfSite(c.person.status) !== 'PARTI') {
+        confirmations.push({ recordId, confirmation: confirmationOf(source, today, actor) });
+      }
     } catch (e) { fail(index, `${c.person.firstName} ${c.person.lastName}`.trim(), e); }
   }
 
@@ -522,14 +535,13 @@ export async function applySiteImport(args: {
     } catch (e) { fail(index, m.name, e); }
   }
 
-  const toValidate = [...new Set(selection.validate)].map((index) => ({ index, m: matches.get(index) }));
-  const entries: { recordId: number; validation: any }[] = [];
-  for (const { m } of toValidate) {
-    if (!m || !m.toValidate || !m.recordId) { result.stale++; continue; }
-    entries.push({ recordId: m.recordId, validation: validationOf(m.person.status, source, today, actor) });
+  for (const index of new Set(selection.confirm)) {
+    const m = matches.get(index);
+    if (!m || !m.toConfirm || !m.recordId) { result.stale++; continue; }
+    confirmations.push({ recordId: m.recordId, confirmation: confirmationOf(source, today, actor) });
   }
-  if (entries.length) {
-    try { result.validated = await commands.applyValidations(entries, ctx); } catch (e) { fail(-1, 'validations', e); }
+  if (confirmations.length) {
+    try { result.confirmed = await commands.confirmMemberships(confirmations, ctx); } catch (e) { fail(-1, 'confirmations', e); }
   }
   return result;
 }

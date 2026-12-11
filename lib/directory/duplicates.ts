@@ -1,10 +1,9 @@
 // Duplicate groups of the Annuaire (several rows sharing a uid_dyna), docs/domaines/taches-doublons.md.
 // Pure module shared by the browser (LDAP diff) and the domain API (GET /api/v1/duplicates, lot 2 c of
 // docs/decisions/0001-postgresql-seul-stockage.md); moved verbatim out of lib/gristService.ts.
-import { parseValidation } from '../validation';
 import { classifyDuplicate, LdapDuplicateKind } from '../mergeProposal';
 import {
-  AFFILIATION_END_COL, DUPLICATE_DECISION_COL, RATTACHEMENT_COL, RattachementRole, fromGristDate, fromGristFuzzyDate,
+  AFFILIATION_END_COL, DUPLICATE_DECISION_COL, RATTACHEMENT_COL, RattachementRole, fromGristFuzzyDate,
 } from './gristMapping';
 
 /** Same uid_dyna on ≥2 Annuaire rows. `kind` classifies the group (see docs/domaines/taches-doublons.md):
@@ -19,7 +18,7 @@ export interface DuplicateGroup {
    * or an « À revoir » decision recorded → leaves the list of duplicates to process. */
   qualified: boolean;
   decision: string;
-  rows: { id: string; gristRowId: number; name: string; labo: string; validated: boolean; dataSource: string; role: RattachementRole | ''; endDate: string }[];
+  rows: { id: string; gristRowId: number; name: string; labo: string; confirmedOn: string; dataSource: string; role: RattachementRole | ''; endDate: string }[];
 }
 
 /** « Doublons » page: uid_dyna groups of the Annuaire, without LDAP (docs/domaines/ldap.md). */
@@ -45,10 +44,9 @@ export function computeDuplicateGroups(records: any[]): { doublonsUid: Duplicate
   for (const [uid, recs] of Object.entries(byUid)) {
     if (recs.length < 2) continue;
     const rows = recs.map((r) => {
-      const v = parseValidation(r.fields, fromGristDate);
       return {
         id: `G-${r.id}`, gristRowId: r.id, name: nameOf(r.fields),
-        labo: String(r.fields['LABO'] || '').trim(), validated: v.validated,
+        labo: String(r.fields['LABO'] || '').trim(), confirmedOn: String(r.fields['confirmed_on'] || ''),
         dataSource: String(r.fields['Data_source'] || ''),
         role: ((String(r.fields[RATTACHEMENT_COL] || '').trim().toUpperCase() as RattachementRole) || '') as RattachementRole | '',
         endDate: fromGristFuzzyDate(r.fields[AFFILIATION_END_COL]) || fromGristFuzzyDate(r.fields['employment_end_date']),

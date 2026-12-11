@@ -897,7 +897,6 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
             "hrIdConflict": false,
             "id": "G-120",
             "uid": "lemoine-e",
-            "validated": false,
           },
           {
             "changes": [
@@ -912,7 +911,6 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
             "hrIdConflict": false,
             "id": "G-121",
             "uid": "roux-f",
-            "validated": false,
           },
           {
             "changes": [
@@ -927,7 +925,6 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
             "hrIdConflict": false,
             "id": "G-122",
             "uid": "faure-g",
-            "validated": false,
           },
         ],
         "doublonsUid": [],
@@ -941,13 +938,11 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
             "displayName": "DURAND Chloé",
             "id": "G-104",
             "uid": "ext_durand-c",
-            "validated": false,
           },
           {
             "displayName": "PETIT",
             "id": "G-105",
             "uid": "Petit-D",
-            "validated": false,
           },
         ],
         "stats": {
@@ -981,13 +976,11 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
             "displayName": "DURAND Chloé",
             "id": "G-104",
             "uid": "ext_durand-c",
-            "validated": false,
           },
           {
             "displayName": "PETIT",
             "id": "G-105",
             "uid": "Petit-D",
-            "validated": false,
           },
         ],
         "stats": {

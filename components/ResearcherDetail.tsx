@@ -5,9 +5,9 @@ import { GristService } from '../lib/gristService';
 import { DirectoryApi } from '../lib/directoryApi';
 import { ExportService } from '../lib/exportService';
 import { canUseEstablishmentTools, getUserInfo, hasCapability } from '../lib/auth';
-import type { ValidationInfo, ValidationScope } from '../lib/validation';
+import type { MembershipListEntry } from '../lib/directory/ports';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { PRESENCE_LABELS, VALIDATION_SCOPE_LABELS } from '../lib/researcherLabels';
+import { PRESENCE_LABELS } from '../lib/researcherLabels';
 
 // Sub-components
 import { GeneralTab } from './researchers/GeneralTab';
@@ -18,6 +18,8 @@ import { CallsSection } from './researchers/CallsSection';
 import { DeleteRecordModal } from './researchers/DeleteRecordModal';
 import { ResearcherPairsSection } from './researchers/ResearcherPairsSection';
 import { ConfirmationMark, LdapAccountMark } from './researchers/PresenceBadge';
+import { MembershipConfirmPanel } from './researchers/MembershipConfirmPanel';
+import { latestConfirmation } from '../lib/confirmation';
 import { Presence } from '../lib/presence';
 import { HelpButton } from './HelpButton';
 import { VIEW_HELP } from '../lib/helpLinks';
@@ -44,10 +46,10 @@ interface ResearcherDetailProps {
   /** Grist structures — feeds the Structure/Team dropdowns of the memberships */
   structures?: Structure[];
   /**
-   * Validation callback: persists the record's validation layer
-   * (date + validator set automatically here, Grist write on the parent side).
+   * « Confirm the membership » / « Declare a departure » (decision 0017): writes the entries, then the parent reloads
+   * the directory. Throws to keep the panel open with the error.
    */
-  onValidate?: (updated: Researcher) => void;
+  onConfirmMemberships?: (entries: MembershipListEntry[]) => Promise<void>;
   /** « Ajouter une équipe… » in the Team menu: opens the creation of a team attached to this lab. */
   onCreateTeam?: (structureName: string) => void;
   /** « Report a correction »: opens the « À traiter › Tâches » form with this researcher
@@ -68,7 +70,7 @@ interface ResearcherDetailProps {
  * @component ResearcherDetail
  * @description Detail view allowing full editing of a researcher profile.
  */
-export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, onBack, onSave, isSaving, onNavigateToStructure, onValidate, structures = [], onCreateTeam, onReportTask, autoLdapLookup, researchers, onOpenResearcher, onDelete }) => {
+export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, onBack, onSave, isSaving, onNavigateToStructure, onConfirmMemberships, structures = [], onCreateTeam, onReportTask, autoLdapLookup, researchers, onOpenResearcher, onDelete }) => {
   const { t } = useLingui();
   // Local state for the form
   const [localResearcher, setLocalResearcher] = useState<Researcher>({...researcher});
@@ -121,43 +123,13 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
   const photoDraftValid = photoDraftTrimmed === '' || /^https?:\/\/\S+$/i.test(photoDraftTrimmed);
   const initials = ((researcher.lastName?.[0] || '') + (researcher.firstName?.[0] || '')).toUpperCase();
 
-  // ─── Validation (manual validation of the record) ──────────────────────────
-  const existingValidation = localResearcher.validation;
-  const [validationOpen, setValidationOpen] = useState(false);
-  const [vStatus, setVStatus] = useState<Presence>(existingValidation?.validatedStatus ?? localResearcher.presence ?? Presence.PRESENT);
-  const [vScope, setVScope] = useState<ValidationScope[]>(
-    existingValidation?.validationScope?.length ? existingValidation.validationScope : ['statut', 'rattachement'],
-  );
-  const [vSource, setVSource] = useState<string>(existingValidation?.validationSource ?? t`Manual validation (Druid)`);
-  // Today's date + author: filled in automatically, not editable.
-  const today = new Date().toISOString().slice(0, 10);
+  // ─── Membership confirmation (decision 0017) ────────────────────────────────
+  const [membershipOpen, setMembershipOpen] = useState(false);
   const user = getUserInfo();
-  const validatedBy = user.preferred_username || user.email || user.name || '';
-  // Writing to Grist is only possible if the record has a rowId and is not a local creation.
-  // Manual validation: not applicable on an instance without status/validation (HAS_STATUS_VALIDATION).
-  const canValidate = hasCapability('HAS_STATUS_VALIDATION') && !!onValidate && !!researcher.gristRowId && !researcher.id.startsWith('NEW-');
-  const isValidated = !!existingValidation?.validated;
-
-  const toggleScope = (s: ValidationScope) =>
-    setVScope((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]));
-
-  /** Applies (or removes) the validation then delegates the write to the parent. */
-  const submitValidation = (validated: boolean) => {
-    const validation: ValidationInfo = validated
-      ? {
-          validated: true,
-          validatedStatus: vStatus,
-          validationDate: today,
-          validationSource: vSource.trim() || undefined,
-          validationScope: vScope,
-          validatedBy: validatedBy || undefined,
-        }
-      : { validated: false, validationScope: [] };
-    const updated: Researcher = { ...localResearcher, affiliations, groups, validation };
-    setLocalResearcher(updated);
-    onValidate?.(updated);
-    setValidationOpen(false);
-  };
+  const confirmedBy = user.preferred_username || user.email || user.name || '';
+  // Only a record already written has membership rows to confirm.
+  const canConfirm = !!onConfirmMemberships && !!researcher.gristRowId && !researcher.id.startsWith('NEW-');
+  const confirmation = latestConfirmation(researcher.affiliations);
 
   /** Adds an empty affiliation row */
   const handleAddAffiliation = () => {
@@ -282,13 +254,13 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
                 <ExternalLink className="w-4 h-4" /> <Trans>Directory</Trans>
               </a>
             )}
-            {canValidate && (
+            {canConfirm && (
               <button
-                onClick={() => setValidationOpen(true)}
-                title={isValidated ? t`Validated record — click to review / unvalidate` : t`Validate this record`}
-                className={isValidated ? 'btn-pill-accent' : 'btn-pill'}
+                onClick={() => setMembershipOpen(true)}
+                title={confirmation ? t`Membership confirmed on ${confirmation.date} — click to confirm again or declare a departure` : t`Confirm the membership or declare a departure`}
+                className={confirmation ? 'btn-pill-accent' : 'btn-pill'}
               >
-                <ShieldCheck className="w-4 h-4" /> {isValidated ? t`Validated record` : t`Validate the record`}
+                <ShieldCheck className="w-4 h-4" /> {confirmation ? t`Membership confirmed` : t`Confirm the membership`}
               </button>
             )}
             {onReportTask && !researcher.id.startsWith('NEW-') && (
@@ -367,7 +339,7 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
               </span>
             )}
             <div className="absolute left-0 right-0 bottom-0 p-5">
-              {/* Presence + LDAP account + validation: configurable per instance (HAS_STATUS_VALIDATION). */}
+              {/* Presence + LDAP account + membership confirmation: configurable per instance (HAS_STATUS_VALIDATION). */}
               {hasCapability('HAS_STATUS_VALIDATION') && (
                 <div className="flex flex-wrap items-center gap-2 mb-2.5">
                   {researcher.presence === Presence.PRESENT && <span className={`${heroStatusPill} bg-[rgba(46,160,102,.85)]`}>● {t(PRESENCE_LABELS[researcher.presence])}</span>}
@@ -512,113 +484,8 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
         <DeleteRecordModal researcher={researcher} onClose={() => setDeleteOpen(false)} onConfirm={(note) => onDelete(researcher, note)} />
       )}
 
-      {/* Validation panel (manual validation → Grist columns) */}
-      {validationOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={() => setValidationOpen(false)}>
-          <div
-            className="w-full max-w-md rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
-              <h3 className="font-disp text-lg font-bold text-ink dark:text-[#f5f2ea] flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-[#1f7a4d] dark:text-[#5fd39a]" /> <Trans>Validate the record</Trans>
-              </h3>
-              <button onClick={() => setValidationOpen(false)} className="w-9 h-9 rounded-full flex items-center justify-center text-muted hover:bg-ink/5 dark:text-[#8f897c] dark:hover:bg-white/10 transition-colors"><X className="w-5 h-5" /></button>
-            </div>
-
-            <div className="px-6 py-5 space-y-4">
-              <p className="text-sm text-muted dark:text-[#8f897c]">
-                {researcher.lastName} {researcher.firstName}
-              </p>
-
-              {/* Validated status */}
-              <label className="block">
-                <span className="block text-xs text-muted-lighter dark:text-[#8f897c] mb-1"><Trans>Validated presence</Trans></span>
-                <select
-                  value={vStatus}
-                  onChange={(e) => setVStatus(e.target.value as Presence)}
-                  className="input-soft"
-                >
-                  {Object.values(Presence).map((s) => (
-                    <option key={s} value={s}>{t(PRESENCE_LABELS[s])}</option>
-                  ))}
-                </select>
-              </label>
-
-              {/* Validation scope */}
-              <div>
-                <span className="block text-xs text-muted-lighter dark:text-[#8f897c] mb-1"><Trans>Scope</Trans></span>
-                <div className="mt-1 flex gap-4">
-                  {(['statut', 'rattachement'] as ValidationScope[]).map((s) => (
-                    <label key={s} className="flex items-center gap-2 text-sm font-semibold text-ink dark:text-[#f5f2ea] cursor-pointer">
-                      <input type="checkbox" checked={vScope.includes(s)} onChange={() => toggleScope(s)} className="w-4 h-4 rounded accent-ink dark:accent-accent" />
-                      {t(VALIDATION_SCOPE_LABELS[s])}
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              {/* Source */}
-              <label className="block">
-                <span className="block text-xs text-muted-lighter dark:text-[#8f897c] mb-1"><Trans>Source</Trans></span>
-                <input
-                  type="text"
-                  value={vSource}
-                  onChange={(e) => setVSource(e.target.value)}
-                  placeholder={t`E.g. 2026 lab survey, HR list…`}
-                  className="input-soft"
-                />
-              </label>
-
-              {/* Automatic fields (read-only) */}
-              <div className="grid grid-cols-2 gap-3 text-sm">
-                <div className="rounded-xl bg-white/60 dark:bg-white/5 border border-ink/10 dark:border-white/10 px-3 py-2">
-                  <div className="text-[11px] uppercase tracking-[.06em] text-muted-lighter dark:text-[#8f897c]"><Trans>Date (auto)</Trans></div>
-                  <div className="font-semibold text-ink dark:text-[#f5f2ea]">{today}</div>
-                </div>
-                <div className="rounded-xl bg-white/60 dark:bg-white/5 border border-ink/10 dark:border-white/10 px-3 py-2">
-                  <div className="text-[11px] uppercase tracking-[.06em] text-muted-lighter dark:text-[#8f897c]"><Trans>Validated by (auto)</Trans></div>
-                  <div className="font-semibold text-ink dark:text-[#f5f2ea] truncate" title={validatedBy}>{validatedBy || '—'}</div>
-                </div>
-              </div>
-
-              {isValidated && existingValidation?.validationDate && (
-                <p className="text-xs text-muted-light dark:text-[#8f897c]">
-                  {existingValidation.validatedBy
-                    ? t`Already validated on ${existingValidation.validationDate} by ${existingValidation.validatedBy}.`
-                    : t`Already validated on ${existingValidation.validationDate}.`}
-                </p>
-              )}
-            </div>
-
-            <div className="flex items-center justify-between gap-3 px-6 py-4 border-t border-ink/5 dark:border-white/5">
-              {isValidated ? (
-                <button
-                  onClick={() => submitValidation(false)}
-                  className="inline-flex items-center justify-center h-10 px-4 rounded-full font-disp font-semibold text-sm bg-[rgba(214,69,69,.14)] text-[#b23b3b] hover:bg-[rgba(214,69,69,.22)] dark:text-[#f08c8c] transition-colors"
-                >
-                  <Trans>Unvalidate</Trans>
-                </button>
-              ) : <span />}
-              <div className="flex gap-2.5">
-                <button
-                  onClick={() => setValidationOpen(false)}
-                  className="btn-pill h-10"
-                >
-                  <Trans>Cancel</Trans>
-                </button>
-                <button
-                  onClick={() => submitValidation(true)}
-                  disabled={isSaving}
-                  className="btn-pill-dark h-10 disabled:opacity-50"
-                >
-                  {isSaving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4" />}
-                  {isValidated ? t`Revalidate` : t`Validate`}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+      {membershipOpen && onConfirmMemberships && (
+        <MembershipConfirmPanel researcher={researcher} by={confirmedBy} onWrite={onConfirmMemberships} onClose={() => setMembershipOpen(false)} />
       )}
     </div>
   );
