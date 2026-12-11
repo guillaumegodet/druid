@@ -194,9 +194,9 @@ msgstr "Chargement du tableau de bord…"
 #: components/reports/HistoryDialog.tsx:75
 #: components/reports/ReportEditor.tsx:275
 #: components/reports/ReportsPage.tsx:133
-#: components/researchers/AffiliationHistorySection.tsx:212
+#: components/researchers/AffiliationHistorySection.tsx:209
 #: components/researchers/GeneralTab.tsx:92
-#: components/researchers/IdentifierSourcesPanel.tsx:74
+#: components/researchers/IdentifierSourcesPanel.tsx:71
 #: components/researchers/MergeLogPanel.tsx:68
 #: components/researchers/TasksPage.tsx:488
 #: components/rights/FollowUpAdmin.tsx:141
@@ -439,7 +439,7 @@ msgstr "Envoyer"
 #: components/DashboardPage.tsx:354
 #: components/dashboard/FundersTab.tsx:53
 #: components/dashboard/FundersTab.tsx:202
-#: components/researchers/AffiliationHistorySection.tsx:42
+#: components/researchers/AffiliationHistorySection.tsx:43
 msgid "publications"
 msgstr "publications"
 
@@ -1235,7 +1235,7 @@ msgstr "Programmes de financement connus de cette instance. Un programme actif v
 #: components/admin/CallsProgrammesAdmin.tsx:86
 #: components/admin/InstitutionsAdmin.tsx:177
 #: components/dashboard/MediaSourcesAdmin.tsx:197
-#: components/researchers/AffiliationHistorySection.tsx:205
+#: components/researchers/AffiliationHistorySection.tsx:202
 #: components/researchers/FieldConflictsPage.tsx:106
 #: components/researchers/ImportConflictsPage.tsx:115
 #: components/researchers/LdapMovesPanel.tsx:124
@@ -2066,19 +2066,19 @@ msgstr "Ajouter un appel"
 #: components/dashboard/NetworkTab.tsx:357
 #: components/dashboard/NewsTab.tsx:779
 #: components/dashboard/NewsletterPanel.tsx:435
-#: components/dashboard/PublicationsListModal.tsx:67
+#: components/dashboard/PublicationsListModal.tsx:59
 #: components/reports/AddToReportDialog.tsx:119
 #: components/reports/ChartPicker.tsx:63
 #: components/reports/HistoryDialog.tsx:69
 #: components/reports/NewReportDialog.tsx:176
 #: components/reports/ShareDialog.tsx:91
-#: components/researchers/AffiliationHistorySection.tsx:101
+#: components/researchers/AffiliationHistorySection.tsx:98
 #: components/researchers/AlignLaunchModal.tsx:103
 #: components/researchers/BulkDepartureModal.tsx:118
 #: components/researchers/BulkDepartureModal.tsx:170
 #: components/researchers/GeneralTab.tsx:89
-#: components/researchers/IdentifierSourcesPanel.tsx:29
-#: components/researchers/IdentifierSourcesPanel.tsx:29
+#: components/researchers/IdentifierSourcesPanel.tsx:26
+#: components/researchers/IdentifierSourcesPanel.tsx:26
 #: components/researchers/PeopleFileImport.tsx:162
 #: components/researchers/PeopleFileImport.tsx:302
 #: components/researchers/SiteImportReview.tsx:119
@@ -2882,7 +2882,7 @@ msgstr "Types de publication par axe stratégique"
 #: components/dashboard/report/composeReportPdf.ts:70
 #: components/dashboard/report/pdfDoc.ts:128
 #: components/reports/HistoryDialog.tsx:103
-#: components/researchers/AffiliationHistorySection.tsx:259
+#: components/researchers/AffiliationHistorySection.tsx:256
 msgid "Publications"
 msgstr "Publications"
 
@@ -3628,7 +3628,7 @@ msgstr "Groupe de {0} établissements trop grand pour ce calcul à la demande (m
 
 #: components/dashboard/BenchmarkTab.tsx:1438
 #: components/dashboard/SdgTab.tsx:247
-#: components/researchers/AffiliationHistorySection.tsx:205
+#: components/researchers/AffiliationHistorySection.tsx:202
 msgid "Computing…"
 msgstr "Calcul en cours…"
 
@@ -5574,7 +5574,7 @@ msgstr "Les publications n'ont pas pu être chargées."
 
 #: components/dashboard/NetworkTab.tsx:375
 #: components/dashboard/NewsTab.tsx:693
-#: components/researchers/AffiliationHistorySection.tsx:108
+#: components/researchers/AffiliationHistorySection.tsx:105
 msgid "(untitled)"
 msgstr "(sans titre)"
 
@@ -6666,18 +6666,18 @@ msgstr "Évolution des publications de doctorants"
 msgid "Publications per PhD student"
 msgstr "Publications par doctorant"
 
-#: components/dashboard/PublicationsListModal.tsx:46
+#: components/dashboard/PublicationsListModal.tsx:38
 #: components/dashboard/PublicationsListTab.tsx:204
 #: components/dashboard/dashboardNav.ts:70
 #: components/reports/ReportEditor.tsx:446
 msgid "Publication list"
 msgstr "Liste des publications"
 
-#: components/dashboard/PublicationsListModal.tsx:59
+#: components/dashboard/PublicationsListModal.tsx:51
 msgid "Open in the « Publication list » tab"
 msgstr "Ouvrir dans l’onglet « Liste des publications »"
 
-#: components/dashboard/PublicationsListModal.tsx:62
+#: components/dashboard/PublicationsListModal.tsx:54
 msgid "Open in the tab"
 msgstr "Ouvrir dans l’onglet"
 
@@ -8267,7 +8267,7 @@ msgstr "Toutes les publications, filtrables et exportables en CSV."
 
 #: components/dashboard/dashboardNav.ts:71
 #: components/dashboard/report/reportCatalog.ts:121
-#: components/researchers/IdentifierSourcesPanel.tsx:66
+#: components/researchers/IdentifierSourcesPanel.tsx:63
 msgid "Sources"
 msgstr "Sources"
 
@@ -11610,154 +11610,154 @@ msgstr "Classeur XLSX"
 msgid "Mark as sent"
 msgstr "Marquer comme envoyé"
 
-#: components/researchers/AffiliationHistorySection.tsx:44
+#: components/researchers/AffiliationHistorySection.tsx:45
 msgid "Departure confirmed by {sources}: left around {date}, towards {dest}."
 msgstr "Départ confirmé par {sources} : parti vers {date}, pour {dest}."
 
-#: components/researchers/AffiliationHistorySection.tsx:44
+#: components/researchers/AffiliationHistorySection.tsx:45
 msgid "Departure confirmed by {sources}: left around {date}."
 msgstr "Départ confirmé par {sources} : parti vers {date}."
 
-#: components/researchers/AffiliationHistorySection.tsx:48
+#: components/researchers/AffiliationHistorySection.tsx:49
 msgid "ORCID: the last position at the institution ended in {date}."
 msgstr "ORCID : le dernier poste dans l’établissement s’est terminé en {date}."
 
-#: components/researchers/AffiliationHistorySection.tsx:52
+#: components/researchers/AffiliationHistorySection.tsx:53
 msgid "ORCID: new position at {dest} since {date}."
 msgstr "ORCID : nouveau poste à {dest} depuis {date}."
 
-#: components/researchers/AffiliationHistorySection.tsx:61
+#: components/researchers/AffiliationHistorySection.tsx:62
 msgid "Publications: mostly affiliated elsewhere since {since} ({count} against {local} at the institution), mostly {dest}; last one affiliated to the institution in {date}."
 msgstr "Publications : surtout affiliées ailleurs depuis {since} ({count} contre {local} à l’établissement), surtout {dest} ; dernière affiliée à l’établissement en {date}."
 
-#: components/researchers/AffiliationHistorySection.tsx:62
+#: components/researchers/AffiliationHistorySection.tsx:63
 msgid "Publications: mostly affiliated elsewhere since {since} ({count} against {local} at the institution); last one affiliated to the institution in {date}."
 msgstr "Publications : surtout affiliées ailleurs depuis {since} ({count} contre {local} à l’établissement) ; dernière affiliée à l’établissement en {date}."
 
-#: components/researchers/AffiliationHistorySection.tsx:65
+#: components/researchers/AffiliationHistorySection.tsx:66
 msgid "Publications: none affiliated to the institution after {date}; {count} affiliated elsewhere, mostly {dest}."
 msgstr "Publications : aucune affiliée à l’établissement après {date} ; {count} affiliées ailleurs, surtout {dest}."
 
-#: components/researchers/AffiliationHistorySection.tsx:66
+#: components/researchers/AffiliationHistorySection.tsx:67
 msgid "Publications: none affiliated to the institution after {date}; {count} affiliated elsewhere."
 msgstr "Publications : aucune affiliée à l’établissement après {date} ; {count} affiliées ailleurs."
 
-#: components/researchers/AffiliationHistorySection.tsx:69
+#: components/researchers/AffiliationHistorySection.tsx:70
 msgid "Scopus: current affiliation {dest} (computed by Elsevier from the latest publications)."
 msgstr "Scopus : affiliation courante {dest} (déduite par Elsevier des dernières publications)."
 
-#: components/researchers/AffiliationHistorySection.tsx:74
+#: components/researchers/AffiliationHistorySection.tsx:75
 msgid "The record ended in {endYear}, yet publications are still affiliated to the institution in {lastLocal}."
 msgstr "La fiche est close en {endYear}, mais des publications sont encore affiliées à l’établissement en {lastLocal}."
 
-#: components/researchers/AffiliationHistorySection.tsx:75
+#: components/researchers/AffiliationHistorySection.tsx:76
 msgid "The record ended in {endYear}, yet ORCID shows an ongoing position at the institution."
 msgstr "La fiche est close en {endYear}, mais ORCID indique un poste en cours dans l’établissement."
 
-#: components/researchers/AffiliationHistorySection.tsx:78
+#: components/researchers/AffiliationHistorySection.tsx:79
 msgid "Identifiers to check: their publications or profile never mention the institution (homonym or wrong identifier?)."
 msgstr "Identifiants à vérifier : leurs publications ou leur profil ne mentionnent jamais l’établissement (homonyme ou identifiant erroné ?)."
 
-#: components/researchers/AffiliationHistorySection.tsx:100
+#: components/researchers/AffiliationHistorySection.tsx:97
 msgid "Publications affiliated to {name}"
 msgstr "Publications affiliées à {name}"
 
-#: components/researchers/AffiliationHistorySection.tsx:103
+#: components/researchers/AffiliationHistorySection.tsx:100
 msgid "Only the most recent publications of the record are kept for this list."
 msgstr "Seules les publications les plus récentes de la fiche sont conservées pour cette liste."
 
-#: components/researchers/AffiliationHistorySection.tsx:117
+#: components/researchers/AffiliationHistorySection.tsx:114
 msgid "No publication: this establishment only comes from ORCID."
 msgstr "Aucune publication : cet établissement ne vient que d’ORCID."
 
-#: components/researchers/AffiliationHistorySection.tsx:170
+#: components/researchers/AffiliationHistorySection.tsx:167
 msgid "CRISalid graph ({nGraph})"
 msgstr "graphe CRISalid ({nGraph})"
 
-#: components/researchers/AffiliationHistorySection.tsx:171
+#: components/researchers/AffiliationHistorySection.tsx:168
 msgid "OpenAlex ({nOpenalex})"
 msgstr "OpenAlex ({nOpenalex})"
 
-#: components/researchers/AffiliationHistorySection.tsx:172
+#: components/researchers/AffiliationHistorySection.tsx:169
 msgid "Scopus ({nScopus})"
 msgstr "Scopus ({nScopus})"
 
-#: components/researchers/AffiliationHistorySection.tsx:173
+#: components/researchers/AffiliationHistorySection.tsx:170
 msgid "ORCID ({nOrcid} positions)"
 msgstr "ORCID ({nOrcid} postes)"
 
-#: components/researchers/AffiliationHistorySection.tsx:194
+#: components/researchers/AffiliationHistorySection.tsx:191
 #: components/researchers/FilterPanel.tsx:211
 #: components/researchers/FilterPanel.tsx:375
 msgid "Career path"
 msgstr "Parcours"
 
-#: components/researchers/AffiliationHistorySection.tsx:198
+#: components/researchers/AffiliationHistorySection.tsx:195
 msgid "Computed on {computedAt} · {sourcesText}"
 msgstr "Calculé le {computedAt} · {sourcesText}"
 
-#: components/researchers/AffiliationHistorySection.tsx:199
+#: components/researchers/AffiliationHistorySection.tsx:196
 msgid "incomplete (source unavailable at that time)"
 msgstr "incomplet (source indisponible au moment du calcul)"
 
-#: components/researchers/AffiliationHistorySection.tsx:204
+#: components/researchers/AffiliationHistorySection.tsx:201
 msgid "Recompute now from the identifiers of the record (about ten seconds)"
 msgstr "Recalculer maintenant à partir des identifiants de la fiche (une dizaine de secondes)"
 
-#: components/researchers/AffiliationHistorySection.tsx:216
+#: components/researchers/AffiliationHistorySection.tsx:213
 msgid "Not computed yet: the weekly computation is in progress ({runDone}/{runTotal} records). Use « Refresh » to compute this record now."
 msgstr "Pas encore calculé : le calcul hebdomadaire est en cours ({runDone}/{runTotal} fiches). Utilisez « Actualiser » pour calculer cette fiche tout de suite."
 
-#: components/researchers/AffiliationHistorySection.tsx:217
+#: components/researchers/AffiliationHistorySection.tsx:214
 msgid "Not computed yet. The path is built from the ORCID, IdHAL, IdRef, OpenAlex and Scopus identifiers of the record (see « Researcher identifiers alignment »): use « Refresh » once they are filled."
 msgstr "Pas encore calculé. Le parcours est construit à partir des identifiants ORCID, IdHAL, IdRef, OpenAlex et Scopus de la fiche (voir « Alignement des identifiants chercheurs ») : utilisez « Actualiser » une fois qu’ils sont renseignés."
 
-#: components/researchers/AffiliationHistorySection.tsx:235
+#: components/researchers/AffiliationHistorySection.tsx:232
 msgid "End of employment set to {reportedEnd} — save the record to keep it."
 msgstr "Fin d’emploi renseignée à {reportedEnd} — enregistrez la fiche pour la conserver."
 
-#: components/researchers/AffiliationHistorySection.tsx:236
+#: components/researchers/AffiliationHistorySection.tsx:233
 msgid "Report {endSuggestion} as end of employment"
 msgstr "Reporter {endSuggestion} en fin d’emploi"
 
-#: components/researchers/AffiliationHistorySection.tsx:238
+#: components/researchers/AffiliationHistorySection.tsx:235
 msgid "Start of employment set to {reportedStart} — save the record to keep it."
 msgstr "Début d’emploi renseigné à {reportedStart} — enregistrez la fiche pour le conserver."
 
-#: components/researchers/AffiliationHistorySection.tsx:239
+#: components/researchers/AffiliationHistorySection.tsx:236
 msgid "Report {startSuggestion} as start of employment"
 msgstr "Reporter {startSuggestion} en début d’emploi"
 
-#: components/researchers/AffiliationHistorySection.tsx:248
+#: components/researchers/AffiliationHistorySection.tsx:245
 msgid "No affiliated publication and no ORCID position found for the identifiers of this record."
 msgstr "Aucune publication affiliée ni aucun poste ORCID trouvé pour les identifiants de cette fiche."
 
-#: components/researchers/AffiliationHistorySection.tsx:256
+#: components/researchers/AffiliationHistorySection.tsx:253
 msgid "Establishment"
 msgstr "Établissement"
 
-#: components/researchers/AffiliationHistorySection.tsx:260
+#: components/researchers/AffiliationHistorySection.tsx:257
 msgid "Count"
 msgstr "Nombre"
 
-#: components/researchers/AffiliationHistorySection.tsx:279
+#: components/researchers/AffiliationHistorySection.tsx:276
 #: components/researchers/AffiliationTimelineChart.tsx:81
 msgid "ongoing"
 msgstr "en cours"
 
-#: components/researchers/AffiliationHistorySection.tsx:279
+#: components/researchers/AffiliationHistorySection.tsx:276
 msgid "invited"
 msgstr "invité"
 
-#: components/researchers/AffiliationHistorySection.tsx:281
+#: components/researchers/AffiliationHistorySection.tsx:278
 msgid "current"
 msgstr "courante"
 
-#: components/researchers/AffiliationHistorySection.tsx:281
+#: components/researchers/AffiliationHistorySection.tsx:278
 msgid "history"
 msgstr "historique"
 
-#: components/researchers/AffiliationHistorySection.tsx:290
+#: components/researchers/AffiliationHistorySection.tsx:287
 msgid "{totalPubs} publications, {withAffiliation} with an affiliation. A publication counts for each establishment it declares, so the counts may exceed the total. National organisms (CNRS, Inserm…) are shown but never read as a departure."
 msgstr "{totalPubs} publications, dont {withAffiliation} avec une affiliation. Une publication compte pour chaque établissement qu’elle déclare : la somme peut dépasser le total. Les organismes nationaux (CNRS, Inserm…) sont affichés mais jamais lus comme un départ."
 
@@ -11846,7 +11846,7 @@ msgid "former"
 msgstr "historique"
 
 #: components/researchers/AffiliationsTable.tsx:146
-#: components/researchers/IdentifierSourcesPanel.tsx:86
+#: components/researchers/IdentifierSourcesPanel.tsx:83
 #: components/researchers/UnifiedAlignPage.tsx:78
 msgid "secondary"
 msgstr "secondaire"
@@ -12390,7 +12390,7 @@ msgid "To review"
 msgstr "À revoir"
 
 #: components/researchers/FieldConflictsPage.tsx:43
-#: components/researchers/IdentifierSourcesPanel.tsx:50
+#: components/researchers/IdentifierSourcesPanel.tsx:47
 msgid "Alignment {name}"
 msgstr "Alignement {name}"
 
@@ -12954,71 +12954,71 @@ msgstr "Sélectionnez ou créez…"
 msgid "{selectedCount, plural, one {# researcher selected} other {# researchers selected}}"
 msgstr "{selectedCount, plural, one {# chercheur sélectionné} other {# chercheurs sélectionnés}}"
 
+#: components/researchers/IdentifierSourcesPanel.tsx:22
 #: components/researchers/IdentifierSourcesPanel.tsx:25
-#: components/researchers/IdentifierSourcesPanel.tsx:28
 msgid "Sources of the identifiers"
 msgstr "Sources des identifiants"
 
-#: components/researchers/IdentifierSourcesPanel.tsx:51
+#: components/researchers/IdentifierSourcesPanel.tsx:48
 msgid "Automatic job"
 msgstr "Traitement automatique"
 
-#: components/researchers/IdentifierSourcesPanel.tsx:52
+#: components/researchers/IdentifierSourcesPanel.tsx:49
 msgid "SoVisu+, authenticated by the researcher"
 msgstr "SoVisu+, authentifié par le chercheur"
 
-#: components/researchers/IdentifierSourcesPanel.tsx:53
+#: components/researchers/IdentifierSourcesPanel.tsx:50
 msgid "SoVisu+, typed by library staff"
 msgstr "SoVisu+, saisi par la bibliothèque"
 
-#: components/researchers/IdentifierSourcesPanel.tsx:65
+#: components/researchers/IdentifierSourcesPanel.tsx:62
 msgid "Where each identifier comes from"
 msgstr "D’où vient chaque identifiant"
 
-#: components/researchers/IdentifierSourcesPanel.tsx:75
+#: components/researchers/IdentifierSourcesPanel.tsx:72
 msgid "No identifier recorded yet."
 msgstr "Aucun identifiant enregistré pour l’instant."
 
-#: components/researchers/IdentifierSourcesPanel.tsx:81
+#: components/researchers/IdentifierSourcesPanel.tsx:78
 msgid "the researcher in SoVisu+"
 msgstr "le chercheur dans SoVisu+"
 
-#: components/researchers/IdentifierSourcesPanel.tsx:86
+#: components/researchers/IdentifierSourcesPanel.tsx:83
 #: components/researchers/UnifiedAlignPage.tsx:77
 #: components/structures/IdentifiersTab.tsx:71
 #: components/structures/StructureAlignPanel.tsx:170
 msgid "primary"
 msgstr "principal"
 
-#: components/researchers/IdentifierSourcesPanel.tsx:95
+#: components/researchers/IdentifierSourcesPanel.tsx:92
 msgid "set aside by {by} on {on}: no longer proposed nor written back"
 msgstr "écarté par {by} le {on} : plus proposé ni réécrit"
 
-#: components/researchers/IdentifierSourcesPanel.tsx:96
+#: components/researchers/IdentifierSourcesPanel.tsx:93
 msgid "mixed identity, reported by {by} on {on}"
 msgstr "identité mêlée, signalée par {by} le {on}"
 
-#: components/researchers/IdentifierSourcesPanel.tsx:136
+#: components/researchers/IdentifierSourcesPanel.tsx:133
 msgid "Authenticated by the researcher in SoVisu+ on {on}: the researcher proved this identifier is theirs."
 msgstr "Authentifié par le chercheur dans SoVisu+ le {on} : le chercheur a prouvé que cet identifiant est le sien."
 
-#: components/researchers/IdentifierSourcesPanel.tsx:138
+#: components/researchers/IdentifierSourcesPanel.tsx:135
 msgid "Typed in SoVisu+ by library staff on {on}."
 msgstr "Saisi dans SoVisu+ par la bibliothèque le {on}."
 
-#: components/researchers/IdentifierSourcesPanel.tsx:139
+#: components/researchers/IdentifierSourcesPanel.tsx:136
 msgid "{value} removed by the researcher in SoVisu+ on {on}: set aside, no longer proposed by the alignments."
 msgstr "{value} retiré par le chercheur dans SoVisu+ le {on} : écarté, plus proposé par les alignements."
 
-#: components/researchers/IdentifierSourcesPanel.tsx:140
+#: components/researchers/IdentifierSourcesPanel.tsx:137
 msgid "authenticated in SoVisu+"
 msgstr "authentifié dans SoVisu+"
 
-#: components/researchers/IdentifierSourcesPanel.tsx:140
+#: components/researchers/IdentifierSourcesPanel.tsx:137
 msgid "from SoVisu+"
 msgstr "de SoVisu+"
 
-#: components/researchers/IdentifierSourcesPanel.tsx:140
+#: components/researchers/IdentifierSourcesPanel.tsx:137
 msgid "removed in SoVisu+"
 msgstr "retiré dans SoVisu+"
 

@@ -10,6 +10,7 @@ import {
 } from '../../lib/affiliationHistory';
 import { AffiliationTimelineChart } from './AffiliationTimelineChart';
 import { fmtDate } from '../../lib/format';
+import { useEscapeKey } from '../../hooks/useEscapeKey';
 
 // « Parcours » block of the researcher record (docs/domaines/binomes-reseau.md): affiliations
 // observed in the publications (CRISalid graph, OpenAlex, Scopus), positions declared in ORCID and the
@@ -86,11 +87,7 @@ const PublicationsModal: React.FC<{ entry: AhEntry; row: TimelineRow; onClose: (
   const { t } = useLingui();
   const pubs = row.estIndex === null ? [] : publicationsOf(entry, row.mergedIndexes?.length ? row.mergedIndexes : row.estIndex);
   const truncated = entry.totals.pubs > entry.pubs.length;
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopImmediatePropagation(); onClose(); } };
-    window.addEventListener('keydown', onKey, true);
-    return () => window.removeEventListener('keydown', onKey, true);
-  }, [onClose]);
+  useEscapeKey(onClose, true, { exclusive: true });
   const name = row.name;
   // Portal: the block's glass card has a backdrop-filter, which would make `fixed` relative to the card.
   return createPortal(

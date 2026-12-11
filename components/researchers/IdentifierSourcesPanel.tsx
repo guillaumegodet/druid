@@ -6,6 +6,7 @@ import { DirectoryApi } from '../../lib/directoryApi';
 import { sourceName as fieldSourceName } from '../../lib/fieldConflicts';
 import { isSovisuplusAuthor, sovisuplusMarks, type SovisuplusMark } from '../../lib/identifierMarks';
 import type { IdentifierSourceDetail } from '../../types';
+import { useEscapeKey } from '../../hooks/useEscapeKey';
 
 const SCHEME_LABELS: Record<string, string> = {
   orcid: 'ORCID', idref: 'IdRef', idhal: 'IdHAL', idhal_i: 'IdHAL_i', scopus: 'Scopus', openalex: 'OpenAlex',
@@ -15,11 +16,7 @@ const ALIGN_LABELS: Record<string, string> = { orcid: 'ORCID', idref: 'IdRef', h
 /** Modal frame of the identifier sources: closes on Escape and on a click outside. */
 const SourcesDialog: React.FC<{ onClose: () => void; children: React.ReactNode }> = ({ onClose, children }) => {
   const { t } = useLingui();
-  React.useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  useEscapeKey(onClose);
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label={t`Sources of the identifiers`} onClick={(e) => e.stopPropagation()}
