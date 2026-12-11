@@ -27,6 +27,10 @@ données à exécuter au déploiement).
 ### Migration
 - Table `membership_unknown` (`20261212120000_membership_unknown.sql`, réponses « inconnu » des indicateurs de
   « Mon suivi »), auditée.
+- Suppression des colonnes `person.presence_*` de l'ancienne validation de présence
+  (`20261214090000_drop_person_presence_validation.sql`), que rien ne lit depuis la 3.8.0 : la version en prod doit
+  être au moins la 3.8.0 avant de la passer. Les validations écrites depuis la copie de la 3.8.0 sont recopiées dans
+  `person_presence_validation_2026` avant la suppression ; un retour arrière remet les colonnes depuis cette archive.
 
 ## [3.8.0] — 2026-12-11
 

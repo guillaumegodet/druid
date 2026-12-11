@@ -625,12 +625,6 @@ One person of the directory (researcher, doctoral student, staff). The columns o
 | `fte_research` | `numeric` | ∅ |  | Research full-time equivalent. NULL = not provided, which is not 0 (a person fully discharged from research has 0). |
 | `photo_url` | `text` | ∅ |  |  |
 | `directory_url` | `text` | ∅ |  | Page of the person in the public directory of the institution. |
-| `presence_validated` | `boolean` |  | `false` | A manager validated this record from a reliable list: the validation overrides the LDAP and the dates for what presence_validation_scope covers. |
-| `presence_status` | `text` | ∅ |  | Presence stated by the validation: PRESENT, DEPART (end announced) or PARTI (left). |
-| `presence_validated_on` | `date` | ∅ |  | Date of the validation; an old validation is shown as to review. |
-| `presence_validation_source` | `text` | ∅ |  | Where the validation comes from (name and date of the list or survey). |
-| `presence_validation_scope` | `text[]` |  | `'{}'::text[]` | What the validation covers: statut (presence), rattachement (memberships). Empty on a validated record = both. |
-| `presence_validated_by` | `text` | ∅ |  | Account that validated the record. |
 | `note` | `text` | ∅ |  | Free notes of the managers and dated lines appended by the syncs and imports (MAJ LDAP, Arbitrage, Fusion…). |
 | `sources` | `text[]` |  | `'{}'::text[]` | Sources the record was built from (import names), shown as Data_source. |
 | `extra` | `jsonb` |  | `'{}'::jsonb` | Fields without a normalized column, by field name of the record. |

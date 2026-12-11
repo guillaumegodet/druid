@@ -896,30 +896,6 @@ export interface Person {
   note: string | null;
   photo_url: string | null;
   /**
-   * Presence stated by the validation: PRESENT, DEPART (end announced) or PARTI (left).
-   */
-  presence_status: string | null;
-  /**
-   * A manager validated this record from a reliable list: the validation overrides the LDAP and the dates for what presence_validation_scope covers.
-   */
-  presence_validated: Generated<boolean>;
-  /**
-   * Account that validated the record.
-   */
-  presence_validated_by: string | null;
-  /**
-   * Date of the validation; an old validation is shown as to review.
-   */
-  presence_validated_on: string | null;
-  /**
-   * What the validation covers: statut (presence), rattachement (memberships). Empty on a validated record = both.
-   */
-  presence_validation_scope: Generated<string[]>;
-  /**
-   * Where the validation comes from (name and date of the list or survey).
-   */
-  presence_validation_source: string | null;
-  /**
    * Sources the record was built from (import names), shown as Data_source.
    */
   sources: Generated<string[]>;
