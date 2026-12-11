@@ -19,6 +19,9 @@ instances that have them (see [Instances and features](/en/donnees/instances-fon
   [Research duty](/en/donnees/obligation-de-recherche/).
 - The box puts the records in the **No research duty** tab of the alignment pages, is added to the list exports,
   and the ABES export leaves the ticked records out by default.
+- **Off-reference values**: a tab of **To process** lists the grades outside the typology and the team labels naming
+  no declared team, with a link to the filtered list; in the Grade and Team filters, these values are in italics. See
+  [Off-reference values](/en/guides/personnes/taches-a-traiter/#off-reference-values).
 
 ### Dashboard
 

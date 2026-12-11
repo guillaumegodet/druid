@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLingui } from '@lingui/react/macro';
 import { KeyFiguresStrip } from './researchers/KeyFiguresStrip';
-import { Researcher } from '../types';
+import { Researcher, type Structure } from '../types';
+import { teamReferenceOf } from '../lib/offReference';
 import { GristService } from '../lib/gristService';
 import { AbesExportModal } from './researchers/AbesExportModal';
 import { useResearcherFilters } from '../hooks/useResearcherFilters';
@@ -47,6 +48,8 @@ interface ResearcherListProps {
   /** Opens the ORCID or HAL alignment page (search = missing, verify = check existing). */
   /** Opens the merge assistant on two records (Grist row numbers) */
   onMergeResearchers?: (rowIds: [number, number]) => void;
+  /** Structures of the directory: the teams declared by lab mark the off-reference team labels of the filter. */
+  structures?: Structure[];
 }
 
 /**
@@ -65,7 +68,7 @@ interface ResearcherListProps {
 export const ResearcherList: React.FC<ResearcherListProps> = ({
   researchers, setResearchers, onSelectResearcher, onNewResearcher,
   loading = false, onManualSync, onOpenDuplicates, duplicatesCount,
-  onImportValidation, onImportSite, onImportFile, onMergeResearchers, onOpenStaffDashboard,
+  onImportValidation, onImportSite, onImportFile, onMergeResearchers, onOpenStaffDashboard, structures,
 }) => {
   const { t } = useLingui();
   // Career-path signals (docs/domaines/binomes-reseau.md): server job only; a failure just
@@ -81,7 +84,8 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
     () => (parcoursSignals ? new Set(Object.entries(parcoursSignals).filter(([, types]) => isProbableDeparture(types)).map(([k]) => k)) : null),
     [parcoursSignals],
   );
-  const filters = useResearcherFilters(researchers, parcoursSignals);
+  const teamReference = useMemo(() => (structures && structures.length ? teamReferenceOf(structures) : null), [structures]);
+  const filters = useResearcherFilters(researchers, parcoursSignals, teamReference);
 
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [isGroupModalOpen, setIsGroupModalOpen] = useState(false);
@@ -255,6 +259,7 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
           employers={filters.employers}
           labs={filters.labs}
           teams={filters.teams}
+          offReferenceTeams={filters.offReferenceTeams}
           grades={filters.grades}
           contractTypes={filters.contractTypes}
           poles={filters.poles}

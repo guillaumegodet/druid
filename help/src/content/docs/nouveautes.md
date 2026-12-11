@@ -20,6 +20,9 @@ n'existent que sur les instances qui en disposent (voir
   personnes acceptent une colonne « Sans obligation de recherche ». Voir [Obligation de recherche](/donnees/obligation-de-recherche/).
 - La case range les fiches dans l'onglet **Sans obligation de recherche** des pages d'alignement, s'ajoute aux
   exports de la liste, et l'export ABES écarte par défaut les fiches cochées.
+- **Valeurs hors référentiel** : un onglet de **À traiter** recense les grades hors typologie et les libellés d'équipe
+  qui ne nomment aucune équipe déclarée, avec un lien vers la liste filtrée ; dans les filtres Grade et Équipe, ces
+  valeurs sont en italique. Voir [Les valeurs hors référentiel](/guides/personnes/taches-a-traiter/#les-valeurs-hors-référentiel).
 
 ### Tableau de bord
 
