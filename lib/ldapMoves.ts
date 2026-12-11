@@ -57,8 +57,6 @@ export interface LdapDeparture {
   since: string;
 }
 
-/** Categories unchecked by default in the arrivals filter (not research staff). */
-export const DEFAULT_HIDDEN_CATEGORIES = ['VACATAIRE', 'STAGIAIRE', 'PRESTATAIRE', 'PRESTATAIRE INTEGRE', 'APPRENTI'];
 
 /** First day of the previous month (on 2026-10-02 → 2026-09-01). */
 export const defaultSince = (today: Date = new Date()): string => {

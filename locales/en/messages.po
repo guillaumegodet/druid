@@ -18025,303 +18025,303 @@ msgstr "Merged record"
 msgid "Grist copy of {month}/{year}"
 msgstr "Grist copy of {month}/{year}"
 
-#: lib/followUp.ts:41
+#: lib/followUp.ts:26
 msgid "{n, plural, one {arrival to add} other {arrivals to add}}"
 msgstr "{n, plural, one {arrival to add} other {arrivals to add}}"
 
-#: lib/followUp.ts:42
+#: lib/followUp.ts:27
 msgid "University accounts created in your lab with no Druid record yet"
 msgstr "University accounts created in your lab with no Druid record yet"
 
-#: lib/followUp.ts:46
+#: lib/followUp.ts:31
 msgid "{n, plural, one {departure to confirm} other {departures to confirm}}"
 msgstr "{n, plural, one {departure to confirm} other {departures to confirm}}"
 
-#: lib/followUp.ts:47
+#: lib/followUp.ts:32
 msgid "A source says the person left or is leaving: enter the date"
 msgstr "A source says the person left or is leaving: enter the date"
 
-#: lib/followUp.ts:51
+#: lib/followUp.ts:36
 msgid "{n, plural, one {departure without a date} other {departures without a date}}"
 msgstr "{n, plural, one {departure without a date} other {departures without a date}}"
 
-#: lib/followUp.ts:52
+#: lib/followUp.ts:37
 msgid "The person left, but the end of the membership is missing"
 msgstr "The person left, but the end of the membership is missing"
 
-#: lib/followUp.ts:56
+#: lib/followUp.ts:41
 msgid "{n, plural, one {person still in the lab?} other {people still in the lab?}}"
 msgstr "{n, plural, one {person still in the lab?} other {people still in the lab?}}"
 
-#: lib/followUp.ts:57
+#: lib/followUp.ts:42
 msgid "Shown as gone, but recently publishing with the lab"
 msgstr "Shown as gone, but recently publishing with the lab"
 
-#: lib/followUp.ts:61
+#: lib/followUp.ts:46
 msgid "{n, plural, one {PhD student now a doctor} other {PhD students now doctors}}"
 msgstr "{n, plural, one {PhD student now a doctor} other {PhD students now doctors}}"
 
-#: lib/followUp.ts:62
+#: lib/followUp.ts:47
 msgid "Thesis defended: did they leave or stay with a new status?"
 msgstr "Thesis defended: did they leave or stay with a new status?"
 
-#: lib/followUp.ts:66
+#: lib/followUp.ts:51
 msgid "{n, plural, one {record to complete} other {records to complete}}"
 msgstr "{n, plural, one {record to complete} other {records to complete}}"
 
-#: lib/followUp.ts:67
+#: lib/followUp.ts:52
 msgid "Employer, main lab or end of employment to enter"
 msgstr "Employer, main lab or end of employment to enter"
 
-#: lib/followUp.ts:71
+#: lib/followUp.ts:56
 msgid "{n, plural, one {identifier proposed} other {identifiers proposed}}"
 msgstr "{n, plural, one {identifier proposed} other {identifiers proposed}}"
 
-#: lib/followUp.ts:72
+#: lib/followUp.ts:57
 msgid "Reliable matches: one click each"
 msgstr "Reliable matches: one click each"
 
-#: lib/followUp.ts:76
+#: lib/followUp.ts:61
 msgid "{n, plural, one {case to review} other {cases to review}}"
 msgstr "{n, plural, one {case to review} other {cases to review}}"
 
-#: lib/followUp.ts:77
+#: lib/followUp.ts:62
 msgid "Several candidates with a clue, diverging names or identifiers"
 msgstr "Several candidates with a clue, diverging names or identifiers"
 
-#: lib/followUp.ts:81
+#: lib/followUp.ts:66
 msgid "{n, plural, one {researcher to contact} other {researchers to contact}}"
 msgstr "{n, plural, one {researcher to contact} other {researchers to contact}}"
 
-#: lib/followUp.ts:82
+#: lib/followUp.ts:67
 msgid "Two ORCID, two IdHAL, a profile to fix: a ready-to-copy email"
 msgstr "Two ORCID, two IdHAL, a profile to fix: a ready-to-copy email"
 
-#: lib/followUp.ts:86
+#: lib/followUp.ts:71
 msgid "{n, plural, one {doubtful identifier} other {doubtful identifiers}}"
 msgstr "{n, plural, one {doubtful identifier} other {doubtful identifiers}}"
 
-#: lib/followUp.ts:87
+#: lib/followUp.ts:72
 msgid "An identifier that may belong to a namesake"
 msgstr "An identifier that may belong to a namesake"
 
-#: lib/followUp.ts:94
+#: lib/followUp.ts:79
 msgid "Several sources (ORCID, publications, university account) show that this person left the lab."
 msgstr "Several sources (ORCID, publications, university account) show that this person left the lab."
 
-#: lib/followUp.ts:95
+#: lib/followUp.ts:80
 msgid "Confirm the departure with its date. The year or the month is enough."
 msgstr "Confirm the departure with its date. The year or the month is enough."
 
-#: lib/followUp.ts:98
+#: lib/followUp.ts:83
 msgid "The person's ORCID profile shows a position elsewhere, or the end of the position here."
 msgstr "The person's ORCID profile shows a position elsewhere, or the end of the position here."
 
-#: lib/followUp.ts:99
-#: lib/followUp.ts:103
-#: lib/followUp.ts:123
+#: lib/followUp.ts:84
+#: lib/followUp.ts:88
+#: lib/followUp.ts:108
 msgid "Confirm the departure with its date, or say the person is still in the lab."
 msgstr "Confirm the departure with its date, or say the person is still in the lab."
 
-#: lib/followUp.ts:102
+#: lib/followUp.ts:87
 msgid "The recent publications of this person are signed with another institution."
 msgstr "The recent publications of this person are signed with another institution."
 
-#: lib/followUp.ts:106
+#: lib/followUp.ts:91
 msgid "Human resources reported the departure of this person."
 msgstr "Human resources reported the departure of this person."
 
-#: lib/followUp.ts:107
-#: lib/followUp.ts:115
+#: lib/followUp.ts:92
+#: lib/followUp.ts:100
 msgid "Confirm the departure with its date."
 msgstr "Confirm the departure with its date."
 
-#: lib/followUp.ts:110
+#: lib/followUp.ts:95
 msgid "Human resources reported the retirement of this person."
 msgstr "Human resources reported the retirement of this person."
 
-#: lib/followUp.ts:111
+#: lib/followUp.ts:96
 msgid "Confirm the departure with its date, unless the person stays as emeritus."
 msgstr "Confirm the departure with its date, unless the person stays as emeritus."
 
-#: lib/followUp.ts:114
+#: lib/followUp.ts:99
 msgid "Human resources reported the transfer of this person."
 msgstr "Human resources reported the transfer of this person."
 
-#: lib/followUp.ts:118
+#: lib/followUp.ts:103
 msgid "Human resources reported the death of this person."
 msgstr "Human resources reported the death of this person."
 
-#: lib/followUp.ts:119
+#: lib/followUp.ts:104
 msgid "Enter the date; the record is then shown as gone."
 msgstr "Enter the date; the record is then shown as gone."
 
-#: lib/followUp.ts:122
+#: lib/followUp.ts:107
 msgid "The university account of this person, employed elsewhere and hosted here, is closing."
 msgstr "The university account of this person, employed elsewhere and hosted here, is closing."
 
-#: lib/followUp.ts:126
+#: lib/followUp.ts:111
 msgid "A list said this person was leaving, but gave no date."
 msgstr "A list said this person was leaving, but gave no date."
 
-#: lib/followUp.ts:127
+#: lib/followUp.ts:112
 msgid "Enter the end of the membership, or confirm the membership if the person stays."
 msgstr "Enter the end of the membership, or confirm the membership if the person stays."
 
-#: lib/followUp.ts:130
+#: lib/followUp.ts:115
 msgid "The record is closed, yet this person recently published with the lab."
 msgstr "The record is closed, yet this person recently published with the lab."
 
-#: lib/followUp.ts:131
+#: lib/followUp.ts:116
 msgid "If the person came back, enter the date of return; otherwise close this task."
 msgstr "If the person came back, enter the date of return; otherwise close this task."
 
-#: lib/followUp.ts:134
+#: lib/followUp.ts:119
 msgid "This PhD student defended the thesis (theses.fr)."
 msgstr "This PhD student defended the thesis (theses.fr)."
 
-#: lib/followUp.ts:135
+#: lib/followUp.ts:120
 msgid "Say whether the person left the lab (date proposed: the defence) or stays with a new status."
 msgstr "Say whether the person left the lab (date proposed: the defence) or stays with a new status."
 
-#: lib/followUp.ts:138
+#: lib/followUp.ts:123
 msgid "The record has no employer, so Druid cannot tell whether the person is staff of the university."
 msgstr "The record has no employer, so Druid cannot tell whether the person is staff of the university."
 
-#: lib/followUp.ts:139
+#: lib/followUp.ts:124
 msgid "Enter the employer."
 msgstr "Enter the employer."
 
-#: lib/followUp.ts:142
+#: lib/followUp.ts:127
 msgid "This person appears in several labs and Druid does not know which membership is the main one."
 msgstr "This person appears in several labs and Druid does not know which membership is the main one."
 
-#: lib/followUp.ts:143
+#: lib/followUp.ts:128
 msgid "Choose the main membership; say whether the others are current or ended."
 msgstr "Choose the main membership; say whether the others are current or ended."
 
-#: lib/followUp.ts:146
+#: lib/followUp.ts:131
 msgid "A source gives an end of employment that the record does not have."
 msgstr "A source gives an end of employment that the record does not have."
 
-#: lib/followUp.ts:147
+#: lib/followUp.ts:132
 msgid "Enter the end of employment."
 msgstr "Enter the end of employment."
 
-#: lib/followUp.ts:150
+#: lib/followUp.ts:135
 msgid "A reliable list places this person in two labs."
 msgstr "A reliable list places this person in two labs."
 
-#: lib/followUp.ts:151
+#: lib/followUp.ts:136
 msgid "Choose the main membership; enter the end of the other one if it is over."
 msgstr "Choose the main membership; enter the end of the other one if it is over."
 
-#: lib/followUp.ts:154
+#: lib/followUp.ts:139
 msgid "This researcher has two ORCID profiles."
 msgstr "This researcher has two ORCID profiles."
 
-#: lib/followUp.ts:155
+#: lib/followUp.ts:140
 msgid "Send the ready-to-copy email asking the researcher to merge them."
 msgstr "Send the ready-to-copy email asking the researcher to merge them."
 
-#: lib/followUp.ts:158
+#: lib/followUp.ts:143
 msgid "This researcher has no ORCID."
 msgstr "This researcher has no ORCID."
 
-#: lib/followUp.ts:159
-#: lib/followUp.ts:179
+#: lib/followUp.ts:144
+#: lib/followUp.ts:164
 msgid "Send the ready-to-copy email inviting the researcher to create one."
 msgstr "Send the ready-to-copy email inviting the researcher to create one."
 
-#: lib/followUp.ts:162
+#: lib/followUp.ts:147
 msgid "The ORCID profile of this researcher shows only a name."
 msgstr "The ORCID profile of this researcher shows only a name."
 
-#: lib/followUp.ts:163
+#: lib/followUp.ts:148
 msgid "Send the ready-to-copy email inviting the researcher to complete it."
 msgstr "Send the ready-to-copy email inviting the researcher to complete it."
 
-#: lib/followUp.ts:166
+#: lib/followUp.ts:151
 msgid "The ORCID profile of this researcher does not mention the position here."
 msgstr "The ORCID profile of this researcher does not mention the position here."
 
-#: lib/followUp.ts:167
+#: lib/followUp.ts:152
 msgid "Send the ready-to-copy email asking the researcher to add it."
 msgstr "Send the ready-to-copy email asking the researcher to add it."
 
-#: lib/followUp.ts:170
+#: lib/followUp.ts:155
 msgid "The Scopus profile of this researcher is not linked to the ORCID profile."
 msgstr "The Scopus profile of this researcher is not linked to the ORCID profile."
 
-#: lib/followUp.ts:171
+#: lib/followUp.ts:156
 msgid "Send the ready-to-copy email asking the researcher to link them."
 msgstr "Send the ready-to-copy email asking the researcher to link them."
 
-#: lib/followUp.ts:174
+#: lib/followUp.ts:159
 msgid "This researcher has two IdHAL."
 msgstr "This researcher has two IdHAL."
 
-#: lib/followUp.ts:175
+#: lib/followUp.ts:160
 msgid "Send the ready-to-copy email; the merge is made by the HAL support."
 msgstr "Send the ready-to-copy email; the merge is made by the HAL support."
 
-#: lib/followUp.ts:178
+#: lib/followUp.ts:163
 msgid "This researcher has no IdHAL."
 msgstr "This researcher has no IdHAL."
 
-#: lib/followUp.ts:182
+#: lib/followUp.ts:167
 msgid "The HAL profile of this researcher shows an old affiliation."
 msgstr "The HAL profile of this researcher shows an old affiliation."
 
-#: lib/followUp.ts:183
+#: lib/followUp.ts:168
 msgid "Send the ready-to-copy email asking the researcher to update it."
 msgstr "Send the ready-to-copy email asking the researcher to update it."
 
-#: lib/followUp.ts:186
+#: lib/followUp.ts:171
 msgid "The publications of this researcher are split between several OpenAlex profiles."
 msgstr "The publications of this researcher are split between several OpenAlex profiles."
 
-#: lib/followUp.ts:187
+#: lib/followUp.ts:172
 msgid "Send the ready-to-copy email explaining how to claim and merge them."
 msgstr "Send the ready-to-copy email explaining how to claim and merge them."
 
-#: lib/followUp.ts:190
+#: lib/followUp.ts:175
 msgid "This researcher has two Scopus author profiles."
 msgstr "This researcher has two Scopus author profiles."
 
-#: lib/followUp.ts:191
+#: lib/followUp.ts:176
 msgid "Send the ready-to-copy email; the merge is requested from Scopus."
 msgstr "Send the ready-to-copy email; the merge is requested from Scopus."
 
-#: lib/followUp.ts:194
+#: lib/followUp.ts:179
 msgid "The Scopus profile of this researcher mixes in someone else's publications."
 msgstr "The Scopus profile of this researcher mixes in someone else's publications."
 
-#: lib/followUp.ts:195
+#: lib/followUp.ts:180
 msgid "Send the ready-to-copy email asking the researcher to request the fix."
 msgstr "Send the ready-to-copy email asking the researcher to request the fix."
 
-#: lib/followUp.ts:198
+#: lib/followUp.ts:183
 msgid "The publications behind these identifiers never mention the university: they may belong to a namesake."
 msgstr "The publications behind these identifiers never mention the university: they may belong to a namesake."
 
-#: lib/followUp.ts:199
+#: lib/followUp.ts:184
 msgid "Check the identifier; remove it from the record if it is not this person's."
 msgstr "Check the identifier; remove it from the record if it is not this person's."
 
-#: lib/followUp.ts:202
+#: lib/followUp.ts:187
 msgid "The IdRef of this PhD student holds a thesis defended long ago: it may be a namesake."
 msgstr "The IdRef of this PhD student holds a thesis defended long ago: it may be a namesake."
 
-#: lib/followUp.ts:203
+#: lib/followUp.ts:188
 msgid "Check the IdRef; remove it from the record if it is not this person's."
 msgstr "Check the IdRef; remove it from the record if it is not this person's."
 
-#: lib/followUp.ts:206
+#: lib/followUp.ts:191
 msgid "The same identifier is on two records of different people."
 msgstr "The same identifier is on two records of different people."
 
-#: lib/followUp.ts:207
+#: lib/followUp.ts:192
 msgid "Remove it from the record of the person it does not belong to."
 msgstr "Remove it from the record of the person it does not belong to."
 

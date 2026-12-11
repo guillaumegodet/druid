@@ -2,9 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
 import { i18n } from '@lingui/core';
 import { TASK_TYPE_IDS } from '../tasks';
-import {
-  TASK_FAMILIES, FOLLOW_UP_CARDS, TASK_GUIDANCE, familyOfTaskType, audienceOfTaskType, alignCellFamilies, alignRowFamilies,
-} from '../followUp';
+import { FOLLOW_UP_CARDS, TASK_GUIDANCE } from '../followUp';
+import { TASK_FAMILIES, familyOfTaskType, audienceOfTaskType, alignCellFamilies, alignRowFamilies } from '../followUpFamilies';
 import type { PersonAlignCell, PersonAlignRow } from '../directory/alignments';
 
 // The server validates the task types with the CommonJS schema and filters them with scripts/lib/follow_up.mjs.
