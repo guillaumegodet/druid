@@ -23,7 +23,8 @@ sont restés en français (`labo`, `annuaire`, `doublons`) ; les nouveaux sont e
 | dates imprécises | *fuzzy dates* (`lib/dates.ts`) | une date d'emploi ou d'appartenance peut être `AAAA`, `AAAA-MM` ou `AAAA-MM-JJ` |
 | statut (trois axes) | `employerKind`, `presence`, `ldapAccount` (`lib/presence.ts`) | **employeur** (`home`, `external`, `unknown`), **présence** dans l'unité (`PRESENT`, `DEPART` = départ annoncé, `PARTI`), **compte LDAP** (`active`, `closing`, `none`) |
 | ancien statut | `ResearcherStatus` (`INTERNE`, `EXTERNE`, `DEPART`, `PARTI`) | statut unique d'avant les trois axes, encore calculé pour quelques écrans |
-| validation | `validation`, `validated_status` | statut confirmé par une liste fiable (liste d'un labo, liste RH), qui passe avant le LDAP et expire |
+| confirmation | `confirmation`, `membership.confirmed_on` | appartenance confirmée par une liste fiable (liste d'un labo, liste RH) : délimite les effectifs, jamais la présence ; « à reconfirmer » après 18 mois |
+| validation (ancienne) | `validation`, `validated_status` | statut imposé par une liste fiable, remplacé par la confirmation des appartenances (décision 0017) |
 | ETP recherche | *FTE* (`lib/fte.ts`) | part du temps consacrée à la recherche ; vide n'est pas zéro |
 | éméritat | *emeritus status* (`lib/emeritus.ts`) | statut d'un enseignant-chercheur retraité qui reste dans l'unité |
 | provenance par champ | *field provenance* ; tables `person_field_value`, `field_source_priority` | chaque source (LDAP, import, saisie…) garde sa valeur d'un champ ; la correction manuelle l'emporte ; les désaccords sont à revoir |

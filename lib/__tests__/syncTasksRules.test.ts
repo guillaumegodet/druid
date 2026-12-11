@@ -30,7 +30,7 @@ describe('scripts/sync_tasks.cjs rules', () => {
         rec(11, { uid_dyna: 'durand-l', TYPE_EMPLOI: 'DOCTORANT', LABO: 'IETR' }),   // second row of the same person
         rec(20, { uid_dyna: 'petit-m', TYPE_EMPLOI: 'CDD UNIVERSITE', Corps_grade: 'Doctorant' }),
         rec(30, { uid_dyna: 'roux-a', TYPE_EMPLOI: 'CDD UNIVERSITE', Corps_grade: 'POST-DOC' }),   // no longer a PhD student
-        rec(40, { uid_dyna: 'blanc-c', TYPE_EMPLOI: 'DOCTORANT', validated_status: 'PARTI' }),   // gone
+        rec(40, { uid_dyna: 'blanc-c', TYPE_EMPLOI: 'DOCTORANT', affiliation_end_date: '2020' }),   // gone
         rec(50, { uid_dyna: 'noir-e', TYPE_EMPLOI: 'DOCTORANT' }),   // no thesis known
       ],
       ldap: { 'durand-l': { etat: 'N' }, 'petit-m': { etat: 'N' }, 'roux-a': { etat: 'N' }, 'blanc-c': { etat: 'N' }, 'noir-e': { etat: 'N' } },
@@ -301,9 +301,9 @@ describe('annuaire_ids_partages — records with different uid sharing an export
         rec(3, { uid_dyna: 'c-x', Nom: 'C', Employeur: 2 }),                                 // account active
         rec(4, { uid_dyna: 'd-x', Nom: 'D', Employeur: 2, employment_end_date: '2026-12' }), // end entered
         rec(5, { uid_dyna: 'e-x', Nom: 'E', Employeur: 3 }),                                 // employer not specified
-        rec(6, { uid_dyna: 'f-x', Nom: 'F', Employeur: 2, validated_status: 'PARTI' }),      // validated departure
+        rec(6, { uid_dyna: 'f-x', Nom: 'F', Employeur: 2, validated_status: 'PARTI' }),      // a former validation settles nothing
       ] }));
-      expect(out.map((d: { key: string }) => d.key)).toEqual(['a-x']);
+      expect(out.map((d: { key: string }) => d.key)).toEqual(['a-x', 'f-x']);
       expect(out[0].description).toContain('Employeur CNRS ; le compte LDAP hébergé a-x est en fermeture (état D, fin 2026-12-31)');
     });
   });
@@ -336,7 +336,7 @@ describe('annuaire_ids_partages — records with different uid sharing an export
         rec(3, { uid_dyna: 'ext_c-x' }),                            // no LDAP uid: already external
         rec(4, { Nom: 'D' }),                                       // no uid at all
         rec(5, { uid_dyna: 'e-x', Employeur: 2 }),                  // employer entered
-        rec(6, { uid_dyna: 'e-x', validated_status: 'PARTI' }),     // validated gone
+        rec(6, { uid_dyna: 'e-x', affiliation_end_date: '2020' }),  // gone
       ], tasks: [
         task(101, 1), task(102, 2), task(103, 3), task(104, 4), task(105, 5), task(106, 6),
         task(107, 99),                                              // record deleted
@@ -344,7 +344,7 @@ describe('annuaire_ids_partages — records with different uid sharing an export
         task(109, 3, { origine: 'manuel' }),                        // typed by hand: untouched
       ] }));
       expect(out.map((x: { task: { id: number }; reason: string }) => [x.task.id, x.reason.split(' ')[0]])).toEqual([
-        [103, 'Fiche'], [104, 'Fiche'], [105, 'Employeur'], [106, 'Personne'], [107, 'Fiche'],
+        [103, 'Fiche'], [104, 'Fiche'], [105, 'Employeur'], [106, 'Druid'], [107, 'Fiche'],
       ]);
       expect(out[2].reason).toBe('Employeur renseigné (CNRS).');
       expect(out[0].reason).toContain('sans uid LDAP');
@@ -379,7 +379,7 @@ describe('annuaire_ids_partages — records with different uid sharing an export
         rec(3, { uid_dyna: 'c-c' }),                                  // LDAP account gone ⇒ gone
         rec(4, { uid_dyna: 'd-d', Employeur: 1 }),                    // LDAP active but confirmed departure: kept
         rec(5, { uid_dyna: 'e-e', Employeur: 2 }),                    // hosted account of another employer: kept
-        rec(6, { uid_dyna: 'f-f', validated: true, validation_scope: 'statut', validated_status: 'PARTI' }),
+        rec(6, { uid_dyna: 'f-f', TYPE_EMPLOI: 'RETRAITE' }),         // retired without emeritus ⇒ gone
         rec(7, { uid_dyna: 'ext_g-g' }),                              // no LDAP account: kept
       ] });
       expect(RULES.parcours_depart.detect(c).map((x: { key: string }) => x.key)).toEqual(['d-d', 'e-e', 'ext_g-g']);
@@ -387,29 +387,29 @@ describe('annuaire_ids_partages — records with different uid sharing an export
       expect(why(1)).toContain('Compte LDAP a-a actif');
       expect(why(2)).toBe('Druid compte déjà la personne sur le départ (compte LDAP b-b en fermeture).');
       expect(why(3)).toBe('Druid compte déjà la personne partie (compte LDAP c-c disparu).');
-      expect(why(6)).toContain('partie (présence validée');
+      expect(why(6)).toBe('Druid compte déjà la personne partie (retraité sans éméritat).');
       expect(why(99)).toBe('');
     });
-    it('presenceOf follows lib/presence.ts derivePresence', () => {
-      const c = ctx({ ldap: { 'a-a': { etat: 'N' } }, etablissements: { 2: { Employeur: 'CNRS', UAI: '0753639Y' } } });
+    it('presenceOf follows lib/presence.ts derivePresence (sources only, same module)', () => {
+      const c = ctx({ ldap: { 'a-a': { etat: 'N' }, 'r-r': { etat: 'N', categorie: 'RETRAITE' }, 'm-m': { etat: 'N', categorie: 'PROFESSEUR EMERITE' } },
+        etablissements: { 2: { Employeur: 'CNRS', UAI: '0753639Y' } } });
       const p = (f: Record<string, unknown>) => presenceOf(f, c).presence;
       const soon = new Date(Date.now() + 30 * 86400e3).toISOString().slice(0, 10);
       expect(p({ uid_dyna: 'a-a' })).toBe('PRESENT');
       expect(p({ uid_dyna: 'z-z' })).toBe('PARTI');                                  // uid gone from LDAP
       expect(p({ uid_dyna: 'z-z', Employeur: 2 })).toBe('PRESENT');                  // hosted account says nothing
-      expect(p({ uid_dyna: 'a-a', validated: true, validation_scope: 'statut,rattachement', validated_status: 'INTERNE' })).toBe('PRESENT');
-      expect(p({ uid_dyna: 'z-z', validated: true, validation_scope: 'statut,rattachement', validated_status: 'INTERNE' })).toBe('PARTI');   // departure since the validation
-      expect(p({ uid_dyna: 'z-z', validated: true, validation_scope: 'statut', validated_status: 'PARTI' })).toBe('PARTI');
-      expect(p({ uid_dyna: 'ext_x', employment_end_date: '2020', validated: true, validation_scope: 'statut', validated_status: 'PRESENT', validation_date: '2021-03-01' })).toBe('PRESENT');   // end known to the validator
-      expect(p({ uid_dyna: 'ext_x', employment_end_date: '2020', validated: true, validation_scope: 'statut', validated_status: 'PRESENT', validation_date: '2019-03-01' })).toBe('PARTI');
-      expect(p({ uid_dyna: 'z-z', validated: true, validation_scope: 'rattachement', validated_status: 'PRESENT' })).toBe('PARTI');   // scope without status
+      expect(p({ uid_dyna: 'a-a', validated: true, validation_scope: 'statut', validated_status: 'PARTI' })).toBe('PRESENT');   // a validation sets nothing
+      expect(p({ uid_dyna: 'a-a', affiliation_end_date: '2020-06', employment_end_date: '2031' })).toBe('PARTI');   // membership end past (D1)
+      expect(p({ uid_dyna: 'a-a', affiliation_end_date: soon })).toBe('DEPART');     // membership end announced (D13)
+      expect(p({ uid_dyna: 'r-r' })).toBe('PARTI');                                  // retired without emeritus
+      expect(p({ uid_dyna: 'm-m', Corps_grade: 'PREM' })).toBe('PRESENT');           // emeritus
       expect(p({ uid_dyna: 'ext_x', employment_end_date: '2020' })).toBe('PARTI');
       expect(p({ uid_dyna: 'ext_x', employment_end_date: soon })).toBe('DEPART');
-      expect(p({ uid_dyna: 'ext_x', employment_end_date: '2020', affiliation_end_date: '2020-06', validated: true, validation_scope: 'statut', validated_status: 'PRESENT' })).toBe('PARTI');   // both ends past win
+      expect(presenceOf({ uid_dyna: 'z-z' }, ctx({ ldap: {} })).presence).toBe('PRESENT');   // no LDAP cache: says nothing
     });
-    it('parcours_statut_incoherent: an ORCID-only signal yields to a departure a reliable source confirms', () => {
+    it('parcours_statut_incoherent: an ORCID-only signal yields to a departure another source reports', () => {
       const etablissements = { 1: { Employeur: 'NANTES UNIVERSITE', UAI: '0442953W' }, 2: { Employeur: 'CNRS', UAI: '0753639Y' } };
-      const ldap = { 'a-a': { etat: 'D' }, 'b-b': { etat: 'N' }, 'e-e': { etat: 'N' } };
+      const ldap = { 'a-a': { etat: 'D' }, 'b-b': { etat: 'N' }, 'e-e': { etat: 'N' }, 'f-f': { etat: 'N' } };
       const orcid = line([{ type: 'statut_incoherent', endYear: 2020, orcidOpenLocal: true }]);
       const pubs = line([{ type: 'statut_incoherent', endYear: 2020, lastLocal: 2024 }]);
       const end = { employment_end_date: '2020-12-31' };
@@ -420,8 +420,8 @@ describe('annuaire_ids_partages — records with different uid sharing an export
           rec(2, { uid_dyna: 'b-b', ...end }),                                                                     // LDAP active: kept
           rec(3, { uid_dyna: 'c-c', ...end }),                                                                     // LDAP account gone ⇒ ORCID out of date
           rec(4, { uid_dyna: 'd-d', ...end }),                                                                     // local publications: kept (account gone)
-          rec(5, { uid_dyna: 'e-e', ...end, validated: true, validation_scope: 'statut', validated_status: 'DEPART', validation_source: 'Liste X' }),
-          rec(6, { uid_dyna: 'f-f', ...end, validated: true, validation_scope: 'statut', validated_status: 'PRESENT' }),   // validated present: kept
+          rec(5, { uid_dyna: 'e-e', ...end, TYPE_EMPLOI: 'RETRAITE' }),                                            // retired ⇒ ORCID out of date
+          rec(6, { uid_dyna: 'f-f', ...end, validated: true, validation_scope: 'statut', validated_status: 'DEPART' }),   // a validation settles nothing: kept
           rec(7, { uid_dyna: 'ext_g', ...end }),                                                                   // end dates only: kept
           rec(8, { uid_dyna: 'h-h', ...end, Employeur: 2 }),                                                       // hosted account says nothing: kept
         ] });
@@ -429,7 +429,7 @@ describe('annuaire_ids_partages — records with different uid sharing an export
       const why = (id: number) => RULES.parcours_statut_incoherent.settled((c.annuaire as { id: number }[]).find((r) => r.id === id), c);
       expect(why(1)).toBe('Profil ORCID pas à jour : le compte LDAP a-a est en fermeture ; rien à corriger dans Druid.');
       expect(why(3)).toContain('le compte LDAP c-c est fermé');
-      expect(why(5)).toBe('Profil ORCID pas à jour : la personne est validée sur le départ (« Liste X ») ; rien à corriger dans Druid.');
+      expect(why(5)).toBe('Profil ORCID pas à jour : la personne est retraitée sans éméritat ; rien à corriger dans Druid.');
     });
     it('parcours_identifiant_suspect: not for a person employed by another institution', () => {
       const etablissements = { 1: { Employeur: 'NANTES UNIVERSITE', UAI: '0442953W' }, 2: { Employeur: 'U RENNES 2', UAI: '0350937D' }, 3: { Employeur: 'non renseigné' } };

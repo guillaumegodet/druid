@@ -2,7 +2,8 @@
 title: 0009. Un départ constaté l'emporte sur une validation
 description: Une présence validée par une liste cède devant un départ que les sources constatent (compte LDAP fermé ou en fermeture, fin d'emploi postérieure à la validation) ; la fiche l'affiche d'elle-même.
 date: 2026-12-08
-status: accepted
+status: superseded
+supersededBy: '0017'
 ---
 
 ## Contexte
@@ -32,6 +33,11 @@ La fiche affiche « Validation dépassée » au lieu d'un conflit.
 - Une validation « départ » tient tant qu'on ne la change pas : un compte LDAP redevenu actif ne fait pas revenir la
   fiche en « présent ».
 - Voir [LDAP](../domaines/ldap.md) et [Annuaire](../domaines/annuaire.md).
+
+## Remplacée
+
+Le 2026-12-11 par [0017](0017-presence-deduite-des-sources.md) : la validation n'impose plus de statut, la
+présence se déduit des sources seules.
 
 ## Origine
 

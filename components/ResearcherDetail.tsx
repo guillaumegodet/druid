@@ -17,7 +17,7 @@ import { SuggestionsSection } from './researchers/SuggestionsSection';
 import { CallsSection } from './researchers/CallsSection';
 import { DeleteRecordModal } from './researchers/DeleteRecordModal';
 import { ResearcherPairsSection } from './researchers/ResearcherPairsSection';
-import { ValidationMark, LdapAccountMark } from './researchers/PresenceBadge';
+import { ConfirmationMark, LdapAccountMark } from './researchers/PresenceBadge';
 import { Presence } from '../lib/presence';
 import { HelpButton } from './HelpButton';
 import { VIEW_HELP } from '../lib/helpLinks';
@@ -374,7 +374,7 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
                   {researcher.presence === Presence.DEPART && <span className={`${heroStatusPill} bg-[rgba(214,69,69,.85)]`}>● {t(PRESENCE_LABELS[researcher.presence])}</span>}
                   {researcher.presence === Presence.PARTI && <span className={`${heroStatusPill} bg-[rgba(59,91,219,.85)]`}>● {t(PRESENCE_LABELS[researcher.presence])}</span>}
                   <LdapAccountMark state={researcher.ldapAccount} onDark />
-                  <ValidationMark validation={researcher.validation} presence={researcher.presence} />
+                  <ConfirmationMark affiliations={researcher.affiliations} />
                 </div>
               )}
               <div className="font-disp text-[22px] leading-tight font-bold text-white tracking-tight">

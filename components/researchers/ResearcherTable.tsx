@@ -152,7 +152,7 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
                   : <span className="text-muted-faint dark:text-[#8f897c] font-normal" title={t`Employer not specified`}>—</span>}
               </td>
               <td className="px-5 py-4"><ResearcherIcons identifiers={person.identifiers} /></td>
-              {hasCapability('HAS_STATUS_VALIDATION') && <td className="px-5 py-4"><PresenceBadge presence={person.presence} ldapAccount={person.ldapAccount} validation={person.validation} /></td>}
+              {hasCapability('HAS_STATUS_VALIDATION') && <td className="px-5 py-4"><PresenceBadge presence={person.presence} ldapAccount={person.ldapAccount} affiliations={person.affiliations} /></td>}
               <td className="px-5 py-4 text-right">
                 <button className="text-muted-faint hover:text-ink dark:text-[#8f897c] dark:hover:text-[#f5f2ea] transition-colors">
                   <MoreHorizontal className="w-5 h-5" />

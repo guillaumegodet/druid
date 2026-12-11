@@ -113,14 +113,16 @@ describe('ResearcherListSchema', () => {
 });
 
 describe('ResearcherSchema keeps the computed axes', () => {
-  it('presence, LDAP account, employer kind, derived status and eppn survive the parse', async () => {
+  it('presence, LDAP account, employer kind, eppn and the membership confirmation survive the parse', async () => {
     const { Presence } = await import('../presence');
+    const confirmation = { date: '2026-12-08', source: 'Liste du labo', by: 'gestionnaire' };
     const parsed = ResearcherSchema.parse({
       id: 'x', civility: '', lastName: 'A', firstName: 'B', displayName: 'A B', email: '', status: 'INTERNE',
       employment: { employer: '' }, identifiers: {},
-      presence: Presence.DEPART, derivedPresence: Presence.PRESENT, ldapAccount: 'closing', employerKind: 'home',
-      derivedStatus: 'DEPART', eppn: 'a@example.org',
+      presence: Presence.DEPART, ldapAccount: 'closing', employerKind: 'home', eppn: 'a@example.org',
+      affiliations: [{ structureName: 'LAB1', team: '', startDate: '', isPrimary: true, confirmation }],
     });
-    expect(parsed).toMatchObject({ presence: 'DEPART', derivedPresence: 'PRESENT', ldapAccount: 'closing', employerKind: 'home', derivedStatus: 'DEPART', eppn: 'a@example.org' });
+    expect(parsed).toMatchObject({ presence: 'DEPART', ldapAccount: 'closing', employerKind: 'home', eppn: 'a@example.org' });
+    expect(parsed.affiliations[0].confirmation).toEqual(confirmation);
   });
 });

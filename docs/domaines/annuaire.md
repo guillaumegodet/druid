@@ -56,13 +56,13 @@ script. Les tables et leurs liens sont décrits dans le [modèle de données](..
    `DREM`, `CREM`) se déduit des traces d'éméritat même quand le grade stocké ne l'est pas encore (`lib/emeritus.ts`) ;
    un retraité sans éméritat est `PARTI`.
 4. Sans cache LDAP (instance sans LDAP, synchronisation jamais lancée), l'absence d'un uid dans le cache ne prouve
-   rien : la présence ne vient alors que des dates et des validations.
+   rien : la présence ne vient alors que des dates.
 
    Rien n'est stocké : une fiche sort de « Départ » ou de « Parti » dès que les données lues changent. Le compte LDAP
    redevient actif ; l'employeur devient un autre établissement, ce qui fait du compte un compte d'hébergement ; la
-   fin d'emploi est repoussée au-delà de trois mois ou effacée. Une validation « présent » ne suffit pas tant que le
-   compte LDAP est en fermeture ou absent ; une validation « départ » maintient la fiche en « Départ » même si le compte
-   redevient actif, jusqu'à ce qu'on la change ([décision 0009](../decisions/0009-depart-constate-prioritaire.md)).
+   fin d'emploi ou d'appartenance est repoussée au-delà de trois mois ou effacée. Aucun statut saisi ne l'emporte sur
+   les sources ; une liste fiable confirme les appartenances qu'elle cite, sans effet sur la présence
+   ([décision 0017](../decisions/0017-presence-deduite-des-sources.md)).
 
 ### Écriture d'une fiche
 
@@ -174,11 +174,9 @@ CRISalid le lisent chaque nuit (voir [Tâches planifiées](../exploitation/tache
 
 ## Pièges connus
 
-- **La règle de présence a une copie** : `scripts/sync_tasks.cjs` (section « Presence as Druid shows it ») réécrit
-  `derivePresence` en CommonJS, faute de pouvoir importer `lib/presence.ts`. La copie a déjà dérivé : une validation
-  sans portée n'y compte pas (alors que `lib/validation.ts` la lit comme « statut et rattachement »), et sans cache LDAP
-  elle tient tout uid réel pour « parti ». Elle laisse de côté, volontairement, la règle du retraité (voir son
-  en-tête). Toute modification de la règle se reporte dans les deux.
+- **La règle de présence est un module ES** : `scripts/lib/presence.mjs`, importé par `lib/presence.ts` et chargé par
+  `scripts/sync_tasks.cjs` par `require()` (Node 24), pour la même raison que `home_employer.mjs` ci-dessous. Chaque
+  appelant lit ses propres cellules et lui passe des dates déjà ramenées à leur dernier jour possible.
 - **L'établissement « maison » est écrit en dur** : `HOME_EMPLOYER` dans `scripts/lib/home_employer.mjs` désigne
   Nantes Université. L'axe employeur (`home` / `external`) et la lecture des comptes LDAP hébergés en dépendent ; une
   autre instance doit le savoir. Ce module ES est la seule définition : `lib/validation.ts` le réexporte et
@@ -195,7 +193,7 @@ CRISalid le lisent chaque nuit (voir [Tâches planifiées](../exploitation/tache
 ## Décisions
 
 - PostgreSQL est le seul stockage ; Grist ne reçoit plus qu'une copie nocturne en lecture ([0001](../decisions/0001-postgresql-seul-stockage.md)).
-- Statut en trois axes ; un départ constaté par les sources l'emporte sur une validation antérieure ([0008](../decisions/0008-statut-en-trois-axes.md), [0009](../decisions/0009-depart-constate-prioritaire.md)).
+- Statut en trois axes ; présence déduite des sources seules, appartenances confirmées par les listes fiables ([0008](../decisions/0008-statut-en-trois-axes.md), [0017](../decisions/0017-presence-deduite-des-sources.md)).
 - Provenance par champ : une correction manuelle l'emporte, une source qui la contredit ensuite ouvre un conflit au lieu
   de l'écraser ([0010](../decisions/0010-provenance-par-champ.md)).
 - Dates imprécises : `AAAA`, `AAAA-MM` ou `AAAA-MM-JJ` ([0007](../decisions/0007-dates-imprecises.md)).

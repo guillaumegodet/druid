@@ -169,13 +169,9 @@ export interface Researcher {
   phone?: string;
   
   status: ResearcherStatus;
-  /** Status derived from the sources (LDAP / dates), BEFORE the validation layer — used to flag a conflict. */
-  derivedStatus?: ResearcherStatus;
   /** Three axes replacing `status` (lib/presence.ts, docs/decisions/0008-statut-en-trois-axes.md). `status` is
    * kept, computed from them, until every screen has moved. */
   presence?: Presence;
-  /** Presence before the validation layer (conflict badge). */
-  derivedPresence?: Presence;
   ldapAccount?: LdapAccountState;
   employerKind?: EmployerKind;
   employment: Employment;
