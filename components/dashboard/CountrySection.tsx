@@ -18,7 +18,7 @@ import {
   CountryMap, CountryMatrix, CountryRank, CountryResearchers, CountrySpecialization, CountrySubfields,
   CountryRegions, CountryThirdCountries, CountryUnits, type CountryChartProps,
 } from './CountryCharts';
-import { numberLocale } from '../../lib/i18n';
+import { fmtNumber, pctLabel, ratioPct } from '../../lib/format';
 
 // URL parameters of the sub-tab (shareable link, docs/domaines/tableau-de-bord.md).
 const readUrlState = () => {
@@ -99,8 +99,6 @@ export const CountrySection: React.FC<{
     );
   }
 
-  const fmt = (n: number) => n.toLocaleString(numberLocale());
-  const pctOf = (n: number) => (focus.total ? `${Math.round((n / focus.total) * 100)} %` : '—');
   const listFilters: PubFilters = { country: cc, ...(maxAuthors ? { maxAuthors } : {}) };
   const open = onOpenList ? (extra: PubFilters = {}) => onOpenList({ ...listFilters, ...extra }) : undefined;
   const country = focus.label;
@@ -154,7 +152,7 @@ export const CountrySection: React.FC<{
             onClick={() => open()}
             className="pill px-3 py-1.5 text-xs bg-accent text-ink shadow-nav-active cursor-pointer sm:ml-auto"
           >
-            <Trans>View the {fmt(focus.total)} publications</Trans>
+            <Trans>View the {fmtNumber(focus.total)} publications</Trans>
           </button>
         )}
       </div>
@@ -218,7 +216,7 @@ export const CountrySection: React.FC<{
           <h3 className={sectionTitle}><Trans>Funding</Trans></h3>
           <p className={note}>
             <Trans>
-              {fmt(focus.funded)} co-publications acknowledge at least one funder ({pctOf(focus.funded)}): {fmt(focus.funderOrigins.country)} a funder of {country}, {fmt(focus.funderOrigins.europe)} a European one, {fmt(focus.funderOrigins.france)} a French one.
+              {fmtNumber(focus.funded)} co-publications acknowledge at least one funder ({pctLabel(ratioPct(focus.funded, focus.total))}): {fmtNumber(focus.funderOrigins.country)} a funder of {country}, {fmtNumber(focus.funderOrigins.europe)} a European one, {fmtNumber(focus.funderOrigins.france)} a French one.
             </Trans>
           </p>
           <CountryFunders {...chartProps} />

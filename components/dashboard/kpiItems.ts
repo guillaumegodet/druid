@@ -15,6 +15,7 @@ import type { PairsResponse } from './pairsApi';
 import { pairsKpiItems } from './pairsKpis';
 import type { PubFilters } from './publicationFilters';
 import type { DashboardDataset } from './types';
+import { fmtNumber } from '../../lib/format';
 
 export interface KpiItem {
   /** Stable key (icon and color of the card). */
@@ -26,7 +27,6 @@ export interface KpiItem {
   filter?: PubFilters;
 }
 
-const fmt = (n: number) => n.toLocaleString(numberLocale());
 
 export function overviewKpiItems(kpis: OverviewKpis): KpiItem[] {
   const intlHint =
@@ -34,38 +34,38 @@ export function overviewKpiItems(kpis: OverviewKpis): KpiItem[] {
       ? (kpis.intlUnknown > 0 ? i18n._(msg`${kpis.intlPct}% (excluding undetermined)`) : `${kpis.intlPct} %`)
       : undefined;
   return [
-    { key: 'publications', label: i18n._(msg`Publications`), value: fmt(kpis.total) },
+    { key: 'publications', label: i18n._(msg`Publications`), value: fmtNumber(kpis.total) },
     {
       key: 'international',
       label: i18n._(msg({ message: `International`, context: "feminine plural" })),
-      value: fmt(kpis.intl),
+      value: fmtNumber(kpis.intl),
       hint: intlHint,
       filter: { international: true },
     },
     {
       key: 'foreign',
       label: i18n._(msg`In a foreign language`),
-      value: fmt(kpis.foreign),
+      value: fmtNumber(kpis.foreign),
       hint: kpis.foreignPct != null ? `${kpis.foreignPct} %` : undefined,
     },
     {
       key: 'apc',
       label: i18n._(msg`Publications with APC`),
-      value: fmt(kpis.apcCount),
-      hint: kpis.apcTotalEur > 0 ? `${fmt(Math.round(kpis.apcTotalEur))} EUR` : undefined,
+      value: fmtNumber(kpis.apcCount),
+      hint: kpis.apcTotalEur > 0 ? `${fmtNumber(Math.round(kpis.apcTotalEur))} EUR` : undefined,
       filter: { hasApc: true },
     },
     {
       key: 'french',
       label: i18n._(msg`In French`),
-      value: fmt(kpis.french),
+      value: fmtNumber(kpis.french),
       hint: kpis.frenchPct != null ? `${kpis.frenchPct} %` : undefined,
       filter: { language: 'fr' },
     },
     {
       key: 'citations',
       label: i18n._(msg`Total citations`),
-      value: fmt(kpis.citations),
+      value: fmtNumber(kpis.citations),
       hint: kpis.citationsPerPub != null
         ? i18n._(msg`${kpis.citationsPerPub.toLocaleString(numberLocale())} / publication`)
         : undefined,
@@ -73,14 +73,14 @@ export function overviewKpiItems(kpis: OverviewKpis): KpiItem[] {
     {
       key: 'conferences',
       label: i18n._(msg`Conference papers`),
-      value: fmt(kpis.conf),
+      value: fmtNumber(kpis.conf),
       hint: kpis.confPct != null ? `${kpis.confPct} %` : undefined,
       filter: { pubType: CONFERENCE_LABEL },
     },
     {
       key: 'phd',
       label: i18n._(msg`Involving PhD students`),
-      value: kpis.phdKnown ? fmt(kpis.phd) : '—',
+      value: kpis.phdKnown ? fmtNumber(kpis.phd) : '—',
       hint: kpis.phdKnown ? undefined : i18n._(msg`staff not matched`),
       filter: kpis.phdKnown ? { hasPhd: true } : undefined,
     },
@@ -92,19 +92,19 @@ export function impactKpiItems(kpis: ImpactKpis): KpiItem[] {
     {
       key: 'fwci-known',
       label: i18n._(msg`Known FWCI`),
-      value: fmt(kpis.nbFwci),
+      value: fmtNumber(kpis.nbFwci),
       hint: kpis.pctFwci != null ? i18n._(msg`${kpis.pctFwci}% of the corpus`) : undefined,
     },
     {
       key: 'top10',
       label: i18n._(msg`Top 10% most cited`),
-      value: fmt(kpis.nbTop10),
+      value: fmtNumber(kpis.nbTop10),
       hint: kpis.pctTop10 != null ? `${kpis.pctTop10} %` : undefined,
     },
     {
       key: 'top1',
       label: i18n._(msg`Top 1% most cited`),
-      value: fmt(kpis.nbTop1),
+      value: fmtNumber(kpis.nbTop1),
       hint: kpis.pctTop1 != null ? `${kpis.pctTop1} %` : undefined,
     },
     {

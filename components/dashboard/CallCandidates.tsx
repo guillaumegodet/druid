@@ -9,6 +9,7 @@ import type { Researcher } from '../../types';
 import { apiErrorText } from '../../lib/apiErrors';
 import { saveCsv } from '../../lib/download';
 import type { EligibilityReason, EligibilityVerdict } from '../../lib/calls/eligibility';
+import { fmtDate } from '../../lib/format';
 
 interface RuleView {
   callId: string;
@@ -35,7 +36,6 @@ interface CandidateView {
 }
 
 const SELECT_CLASS = 'px-3 py-1.5 rounded-full text-[13px] bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-ink dark:text-[#f5f2ea]';
-const fmtDate = (d: string): string => (/^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(0, 10).split('-').reverse().join('/') : d);
 
 /** Sentence of a reason of the eligibility engine (also used by the block of the researcher record). */
 export const useEligibilityReasonLabel = (): ((r: EligibilityReason) => string) => {
@@ -152,7 +152,7 @@ export const CallCandidates: React.FC<{
       {rule && (
         <p className="text-[13px] rounded-2xl px-4 py-2 bg-white/60 dark:bg-white/5 text-muted dark:text-[#c3beb0]">
           <Trans>PhD defended between {fmtDate(rule.phdFrom)} and {fmtDate(rule.phdTo)}</Trans>
-          {rule.deadlines.length > 0 && <> · <Trans>Deadline {rule.deadlines.map(fmtDate).join(', ')}</Trans></>}
+          {rule.deadlines.length > 0 && <> · <Trans>Deadline {rule.deadlines.map((d) => fmtDate(d)).join(', ')}</Trans></>}
           {rule.sourceText && <span className="block italic mt-0.5">« {rule.sourceText} »</span>}
           <span className="block mt-0.5"><Trans>From the date of the PhD on theses.fr only: the other conditions of the call (previous grants, host institution, time in Europe) are not checked.</Trans></span>
         </p>

@@ -2,6 +2,7 @@
 // mockups (overviewAggregates.ts). Pure client-side computations on the publication set.
 
 import { DashboardPublication } from './types';
+import { ratioPct } from '../../lib/format';
 
 export interface YearRange {
   start: number;
@@ -85,10 +86,6 @@ export function getYearBounds(pubs: DashboardPublication[]): { min: number; max:
   return { min: Math.min(...years), max: Math.max(...years) };
 }
 
-function pct(part: number, whole: number): number | null {
-  return whole > 0 ? Math.round((part / whole) * 100) : null;
-}
-
 function tally(values: (string | null | undefined)[]): CountItem[] {
   const map = new Map<string, number>();
   for (const v of values) {
@@ -140,17 +137,17 @@ export function aggregateOverview(
     intl,
     intlKnown,
     intlUnknown,
-    intlPct: pct(intl, intlKnown),
+    intlPct: ratioPct(intl, intlKnown),
     foreign,
-    foreignPct: pct(foreign, total),
+    foreignPct: ratioPct(foreign, total),
     french,
-    frenchPct: pct(french, total),
+    frenchPct: ratioPct(french, total),
     apcCount: apcPubs.length,
     apcTotalEur,
     citations,
     citationsPerPub: total > 0 ? Math.round((citations / total) * 10) / 10 : null,
     conf,
-    confPct: pct(conf, total),
+    confPct: ratioPct(conf, total),
     phd,
     phdKnown,
     ricl,

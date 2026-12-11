@@ -7,8 +7,9 @@ import { getUserInfo, hasCapability } from '../../lib/auth';
 import { affiliationHistoryKey } from '../../lib/affiliationHistory';
 import { callsWithMatches, withMyFeedback, type Call, type CallMatch, type FeedbackVerdict, type ProgrammeView } from '../../lib/calls/aggregate';
 import type { EligibilityReason, EligibilityVerdict } from '../../lib/calls/eligibility';
-import { CallMeta, MatchCard, fmtDate, localized, today, type PublicationLinks } from '../dashboard/CallMatchCard';
+import { CallMeta, MatchCard, localized, today, type PublicationLinks } from '../dashboard/CallMatchCard';
 import { useEligibilityReasonLabel } from '../dashboard/CallCandidates';
+import { fmtDate } from '../../lib/format';
 
 // « Calls for proposals » block of the researcher record (docs/domaines/appels-financement.md): the calls
 // where the engines retained the person, with the same opinion buttons as the dashboard tab, and — institution right

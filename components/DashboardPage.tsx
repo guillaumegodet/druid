@@ -51,6 +51,7 @@ import { researchersOfSlug } from '../lib/staffDirectoryAggregates';
 import { HelpButton } from './HelpButton';
 import { visibleTabKeys } from './dashboard/tabAvailability';
 import { DASHBOARD_TAB_HELP } from '../lib/helpLinks';
+import { fmtNumber } from '../lib/format';
 
 
 interface DashboardPageProps {
@@ -349,14 +350,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       citations += p.citedByCount ?? 0;
       if (p.isInternational != null) { intlKnown++; if (p.isInternational) intl++; }
     }
-    const n = (v: number) => v.toLocaleString(numberLocale());
     const out: Partial<Record<DashboardFamily, { value: string; label: string }>> = {
-      publications: { value: n(pubs), label: t`publications` },
-      impact: { value: n(citations), label: t`citations` },
+      publications: { value: fmtNumber(pubs), label: t`publications` },
+      impact: { value: fmtNumber(citations), label: t`citations` },
     };
     if (intlKnown > 0) out.collaborations = { value: `${Math.round((intl / intlKnown) * 100)} %`, label: t`international` };
     const people = staffResearchers?.length ?? scopedData.members?.length ?? 0;
-    if (people > 0) out.people = { value: n(people), label: t`members` };
+    if (people > 0) out.people = { value: fmtNumber(people), label: t`members` };
     return out;
   }, [scopedData, range, staffResearchers, t]);
 

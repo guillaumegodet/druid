@@ -3,7 +3,7 @@ import { ChevronDown, Search } from 'lucide-react';
 import { useLingui } from '@lingui/react/macro';
 import { byCountryName, searchCountryOptions, type CountryOption } from './countryAggregates';
 import type { CountryName } from './types';
-import { numberLocale } from '../../lib/i18n';
+import { fmtNumber } from '../../lib/format';
 
 /**
  * Partner country selector of the « Pays » sub-tab: the countries in alphabetical order, with a
@@ -31,7 +31,6 @@ export const CountryPicker: React.FC<{
   const sorted = useMemo(() => byCountryName(options, i18n.locale), [options, i18n.locale]);
   const matches = useMemo(() => searchCountryOptions(sorted, query, countryNames), [sorted, query, countryNames]);
   const current = options.find((o) => o.cc === value);
-  const fmt = (n: number) => n.toLocaleString(numberLocale());
 
   useEffect(() => {
     if (!open) return;
@@ -82,7 +81,7 @@ export const CountryPicker: React.FC<{
         disabled={disabled}
         onClick={() => setOpen((o) => !o)}
       >
-        {current ? `${current.label} (${fmt(current.count)})` : value ? `${valueLabel ?? value} (0)` : placeholder}
+        {current ? `${current.label} (${fmtNumber(current.count)})` : value ? `${valueLabel ?? value} (0)` : placeholder}
         <ChevronDown className="w-4 h-4 opacity-60" />
       </button>
       {open && (
@@ -121,7 +120,7 @@ export const CountryPicker: React.FC<{
                 } ${o.cc === value ? 'font-semibold' : ''}`}
               >
                 <span>{o.label}</span>
-                <span className="text-xs text-muted-lighter shrink-0">{fmt(o.count)}</span>
+                <span className="text-xs text-muted-lighter shrink-0">{fmtNumber(o.count)}</span>
               </li>
             ))}
             {!matches.length && (

@@ -12,6 +12,7 @@ import { STRUCTURE_ID_META, type StructureIdType } from '../../lib/structures/id
 import { isActionable, type StructureAlignCell, type StructureAlignOverview, type StructureAlignRow, type StructureCandidateView, type StructureCellStatus } from '../../lib/structures/alignView';
 import { PixelBtn, StatCard } from '../researchers/alignAtoms';
 import { DashboardBuildBar } from './DashboardBuildBar';
+import { fmtDateTime } from '../../lib/format';
 
 /**
  * « Structures » tab of the alignment page (docs/domaines/saas.md): one row per lab (the only
@@ -325,7 +326,7 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
 
   const types = overview?.types || [];
   const running = !!progress?.running;
-  const generatedAt = overview && overview.generatedAt > '1971' ? new Date(overview.generatedAt).toLocaleString(numberLocale()) : '';
+  const generatedAt = overview && overview.generatedAt > '1971' ? fmtDateTime(overview.generatedAt) : '';
 
   return (
     <>

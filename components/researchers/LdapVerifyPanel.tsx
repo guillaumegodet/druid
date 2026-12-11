@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, RefreshCw, AlertTriangle, UserMinus, Save, CheckSquare, Square, ShieldAlert } from 'lucide-react';
 import type { LdapDiff } from '../../lib/gristService';
-import { numberLocale } from '../../lib/i18n';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
+import { fmtDateTime } from '../../lib/format';
 
 /**
  * « Vérifier les existants » tab of the LDAP alignment (docs/domaines/ldap.md): « À mettre à jour » sections
@@ -56,7 +56,7 @@ export const LdapVerifyPanel: React.FC<Props> = ({ diff, progress, applying = fa
   const toggle = (id: string) => setSelected((prev) => { const next = new Set(prev); next.has(id) ? next.delete(id) : next.add(id); return next; });
   const toggleAll = () => setSelected(allSelected ? new Set() : new Set(allIds));
   const running = !!progress?.running;
-  const generatedAt = diff ? new Date(diff.generatedAt).toLocaleString(numberLocale()) : '';
+  const generatedAt = fmtDateTime(diff?.generatedAt);
 
   if (!diff) {
     return (

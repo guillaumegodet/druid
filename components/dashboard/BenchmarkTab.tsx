@@ -43,8 +43,8 @@ import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { i18n, type MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { apiErrorText } from '../../lib/apiErrors';
+import { fmtDate, fmtNumber } from '../../lib/format';
 
-const nf = (v: number) => v.toLocaleString(numberLocale());
 
 /** Short HTML ordinal for ECharts tooltips (« 42<sup>e</sup> » / « 42<sup>nd</sup> »). */
 const ordinalHtml = (n: number): string => {
@@ -125,8 +125,7 @@ const FilterChipRow: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   <div className="flex flex-wrap gap-1.5 px-1 -mt-1">{children}</div>
 );
 
-const fmtDate = (iso: string | null) =>
-  iso ? new Date(iso).toLocaleDateString(numberLocale(), { year: 'numeric', month: 'long', day: 'numeric' }) : null;
+const longDate = (iso: string | null) => fmtDate(iso, { year: 'numeric', month: 'long', day: 'numeric' });
 
 /** Section title (page level — groups several charts under the same reading
  * question), distinct from individual chart titles. */
@@ -241,7 +240,7 @@ const SignatureChart: React.FC<{ data: SignatureSubfield[] }> = ({ data }) => {
         axisPointer: { type: 'shadow' },
         formatter: (p: { dataIndex: number }[]) => {
           const d = sorted[p[0].dataIndex];
-          return `${d.key}<br/>${tr`${nf(d.count)} publication(s) — × ${d.ratio.toFixed(1)} vs world share (${(d.worldShare * 100).toFixed(2)}% of world publications)`}`;
+          return `${d.key}<br/>${tr`${fmtNumber(d.count)} publication(s) — × ${d.ratio.toFixed(1)} vs world share (${(d.worldShare * 100).toFixed(2)}% of world publications)`}`;
         },
         ...baseTooltip(t),
       },
@@ -293,7 +292,7 @@ const CitationImpactChart: React.FC<{ data: SubfieldCitationImpact[] }> = ({ dat
         axisPointer: { type: 'shadow' },
         formatter: (p: { dataIndex: number }[]) => {
           const d = sorted[p[0].dataIndex];
-          return `${d.key}<br/>${tr`${nf(d.citations)} citation(s) over ${nf(d.count)} publication(s) — × ${d.impactRatio.toFixed(1)} this subfield's share of publications`}`;
+          return `${d.key}<br/>${tr`${fmtNumber(d.citations)} citation(s) over ${fmtNumber(d.count)} publication(s) — × ${d.impactRatio.toFixed(1)} this subfield's share of publications`}`;
         },
         ...baseTooltip(t),
       },
@@ -347,7 +346,7 @@ const TopicPeerSignatureChart: React.FC<{ data: TopicPeerSignature[]; peerCount:
         axisPointer: { type: 'shadow' },
         formatter: (p: { dataIndex: number }[]) => {
           const d = sorted[p[0].dataIndex];
-          return `${d.key}<br/>${tr`${nf(d.count)} publication(s) — × ${d.ratio.toFixed(1)} vs the peer group (${(d.peerShare * 100).toFixed(2)}% of the group's publications on this topic)`}`;
+          return `${d.key}<br/>${tr`${fmtNumber(d.count)} publication(s) — × ${d.ratio.toFixed(1)} vs the peer group (${(d.peerShare * 100).toFixed(2)}% of the group's publications on this topic)`}`;
         },
         ...baseTooltip(t),
       },
@@ -373,7 +372,7 @@ const TopicPeerSignatureChart: React.FC<{ data: TopicPeerSignature[]; peerCount:
   return (
     <EChartCard
       title={tr`Disciplinary signature vs peer group (Topic level)`}
-      subtitle={tr`Ratio local share / share of the group of ${nf(peerCount)} selected peers · subfields with ≥ ${MIN_SIGNATURE_COUNT} publications`}
+      subtitle={tr`Ratio local share / share of the group of ${fmtNumber(peerCount)} selected peers · subfields with ≥ ${MIN_SIGNATURE_COUNT} publications`}
       option={option}
       exportName="benchmark-topic-peer-signature"
       height={Math.max(280, data.length * 28 + 90)}
@@ -384,7 +383,7 @@ const TopicPeerSignatureChart: React.FC<{ data: TopicPeerSignature[]; peerCount:
 
 /** P (count) as an integer; the other Leiden indicators are 0-1 fractions → %. */
 const formatIndicatorValue = (key: string, value: number) =>
-  key === 'P' || key === 'MNCS' ? nf(Math.round(value * 100) / 100) : `${(value * 100).toFixed(1)} %`;
+  key === 'P' || key === 'MNCS' ? fmtNumber(Math.round(value * 100) / 100) : `${(value * 100).toFixed(1)} %`;
 
 // usePersistedState (per-structure preference: peer group, weighting, views) is
 // extracted into lib/usePersistedState.ts (lot 3 of the multi-instance architecture plan) —
@@ -570,7 +569,7 @@ const PeerGroupPicker: React.FC<{
                   title={t`Load this list (replaces the current selection)`}
                   className="pill inline-flex items-center gap-1 pl-3 pr-2 py-1 text-xs bg-ink/5 dark:bg-white/10 text-ink dark:text-[#f5f2ea] hover:bg-accent/25 dark:hover:bg-accent/20 cursor-pointer"
                 >
-                  {g.name} · {nf(g.rors.length)}
+                  {g.name} · {fmtNumber(g.rors.length)}
                   {onDeleteGroup && (
                     <X
                       className="w-3 h-3 opacity-60 hover:opacity-100"
@@ -891,7 +890,7 @@ const SynthesisHeader: React.FC<{
     // weighting, not to display an isolated rank — the sentence names the closest peers
     // rather than sticking to the percentile alone.
     const peerNames = joinList(nearestPeers.slice(0, 3).map((p) => p.university));
-    const count = nf(peerCount);
+    const count = fmtNumber(peerCount);
     const percentile = ordinalText(Number(score.score.toFixed(0)));
     const base =
       peerNames
@@ -1212,9 +1211,9 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
           />
           {leiden.period && <FilterChip label={tr`Period ${leiden.period}`} />}
           {selectedDomain && <FilterChip label={tr`Field: ${selectedDomain}`} />}
-          {fmtDate(leiden.importedAt) && (
+          {longDate(leiden.importedAt) && (
             <FilterChip
-              label={tr`Reference set imported on ${fmtDate(leiden.importedAt)}`}
+              label={tr`Reference set imported on ${longDate(leiden.importedAt)}`}
               hint={tr`Date of the last import of the Leiden Ranking Open Edition — published yearly, no automatic update between two imports.`}
             />
           )}
@@ -1224,21 +1223,21 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <KpiCard
           label={tr`Publications (OpenAlex)`}
-          value={nf(oa.worksCount ?? 0)}
+          value={fmtNumber(oa.worksCount ?? 0)}
           hint={tr`Whole institution, all years`}
           icon={<Target className="w-5 h-5" />}
           color={t.series[0]}
         />
         <KpiCard
           label={tr`Citations received`}
-          value={nf(oa.citedByCount ?? 0)}
+          value={fmtNumber(oa.citedByCount ?? 0)}
           icon={<Quote className="w-5 h-5" />}
           color={t.series[3]}
         />
         <KpiCard
           label={tr`h-index`}
-          value={oa.hIndex != null ? nf(oa.hIndex) : '—'}
-          hint={oa.i10Index != null ? tr`i10: ${nf(oa.i10Index)}` : undefined}
+          value={oa.hIndex != null ? fmtNumber(oa.hIndex) : '—'}
+          hint={oa.i10Index != null ? tr`i10: ${fmtNumber(oa.i10Index)}` : undefined}
           icon={<Award className="w-5 h-5" />}
           color={t.series[2]}
         />
@@ -1335,7 +1334,7 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
             defaultOpen
           >
             <p className="text-xs text-muted-light dark:text-[#8f897c] -mt-1">
-              <Trans>Period {leiden.period} · {nf(activePeers.length)} universities in the reference set</Trans>
+              <Trans>Period {leiden.period} · {fmtNumber(activePeers.length)} universities in the reference set</Trans>
               {selectedDomain ? <> <Trans>in this field</Trans></> : ''}
               {leiden.university ? <> · <Trans>listed as “{leiden.university}”</Trans></> : ''}
               {leiden.country ? ` (${leiden.country})` : ''}.
@@ -1361,7 +1360,7 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
                 <LeidenPercentileChart
                   indicators={peerGroupIndicators}
                   title={tr`Position vs chosen universities`}
-                  subtitle={tr`Percentile among the ${nf(selectedPeers.length + 1)} universities of the group (the selected ones + the institution) · higher = better ranked`}
+                  subtitle={tr`Percentile among the ${fmtNumber(selectedPeers.length + 1)} universities of the group (the selected ones + the institution) · higher = better ranked`}
                   exportName="benchmark-peer-group-percentiles"
                   percentileLabel={tr`percentile within this group`}
                 />
@@ -1424,7 +1423,7 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
           ) : selectedPeerRors.length > MAX_PEER_TOPIC_RORS ? (
             <div className="glass-card p-4 text-sm text-muted-light dark:text-[#8f897c]">
               <Trans>
-                Group of {nf(selectedPeerRors.length)} institutions too large for this on-demand computation (max {MAX_PEER_TOPIC_RORS}) — reduce the selection above.
+                Group of {fmtNumber(selectedPeerRors.length)} institutions too large for this on-demand computation (max {MAX_PEER_TOPIC_RORS}) — reduce the selection above.
               </Trans>
             </div>
           ) : (
@@ -1439,7 +1438,7 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
                   ? tr`Computing…`
                   : peerTopicData
                     ? tr`Recompute for the current selection`
-                    : tr`Compute the signature vs these ${nf(selectedPeerRors.length)} peers`}
+                    : tr`Compute the signature vs these ${fmtNumber(selectedPeerRors.length)} peers`}
               </button>
               {peerTopicError && (
                 <div className="text-sm text-red-600 dark:text-red-400">{peerTopicError}</div>
@@ -1470,20 +1469,20 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
           />
           <KpiCard
             label={tr`Active subfields`}
-            value={nf(profile.nbSubfields)}
-            hint={tr`out of ${nf(profile.totalPubs)} publications over the period`}
+            value={fmtNumber(profile.nbSubfields)}
+            hint={tr`out of ${fmtNumber(profile.totalPubs)} publications over the period`}
             icon={<Layers3 className="w-5 h-5" />}
             color={t.series[7]}
           />
         </div>
         {specialisationReading && (
           <p className="text-xs text-muted-light dark:text-[#8f897c] px-1 -mt-1">
-            <Trans>{specialisationReading.qualifier} profile: the observed concentration is equivalent to {nf(specialisationReading.effectiveN)} subfields of equal weight</Trans>
+            <Trans>{specialisationReading.qualifier} profile: the observed concentration is equivalent to {fmtNumber(specialisationReading.effectiveN)} subfields of equal weight</Trans>
             {specialisationReading.coreCount > 0 && (
               <>
                 {' '}— {specialisationReading.coreCount === 1
-                  ? tr`the most active subfield alone accounts for ${specialisationReading.corePct}% of publications, out of ${nf(profile.nbSubfields)} active in total.`
-                  : tr`the ${nf(specialisationReading.coreCount)} most active subfields account for ${specialisationReading.corePct}% of publications, out of ${nf(profile.nbSubfields)} active in total.`}
+                  ? tr`the most active subfield alone accounts for ${specialisationReading.corePct}% of publications, out of ${fmtNumber(profile.nbSubfields)} active in total.`
+                  : tr`the ${fmtNumber(specialisationReading.coreCount)} most active subfields account for ${specialisationReading.corePct}% of publications, out of ${fmtNumber(profile.nbSubfields)} active in total.`}
               </>
             )}
           </p>

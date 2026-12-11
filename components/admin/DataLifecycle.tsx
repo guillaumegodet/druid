@@ -3,6 +3,7 @@ import { AlertCircle, AlertTriangle, Archive, Download, Loader2, RotateCcw, Tras
 import { Trans, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { numberLocale } from '../../lib/i18n';
+import { SHORT_DATE_TIME, fmtDate, fmtDateTime } from '../../lib/format';
 
 /**
  * « Data of the institution » card of « My institution » on a tenant (docs/domaines/saas.md),
@@ -45,8 +46,7 @@ export const DataLifecycle: React.FC<{ slug: string; deletion: DeletionView | nu
   const [confirm, setConfirm] = useState('');
   const timer = useRef<number | null>(null);
 
-  const date = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(numberLocale(), { day: 'numeric', month: 'long', year: 'numeric' }) : '');
-  const dateTime = (iso: string | null) => (iso ? new Date(iso).toLocaleString(numberLocale(), { dateStyle: 'short', timeStyle: 'short' }) : '');
+  const date = (iso: string | null) => fmtDate(iso, { day: 'numeric', month: 'long', year: 'numeric' });
 
   const load = async () => {
     try {
@@ -98,7 +98,7 @@ export const DataLifecycle: React.FC<{ slug: string; deletion: DeletionView | nu
           <ul className="flex flex-col gap-1.5">
             {exports.map((e) => (
               <li key={e.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px]">
-                <span className="text-muted dark:text-[#8f897c]">{dateTime(e.createdAt)}</span>
+                <span className="text-muted dark:text-[#8f897c]">{fmtDateTime(e.createdAt, SHORT_DATE_TIME)}</span>
                 <span className={e.status === 'failed' ? 'text-[#b3441f] dark:text-[#e08a6a]' : 'text-ink dark:text-[#f5f2ea]'}>{statusText(e)}</span>
                 {e.available && (
                   <a className={btnLight} href={`/api/tenant/exports/${e.id}/download`} download={e.fileName ?? undefined}>

@@ -10,9 +10,9 @@ import {
 } from './collabAggregates';
 import type { ConsortiumMember } from './consortia';
 import { RankBarChart, StackedAreaChart } from './charts/TeamCharts';
-import { numberLocale } from '../../lib/i18n';
 import { doiUrl } from '../../lib/doi';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
+import { fmtNumber } from '../../lib/format';
 
 /** « grande collaboration » threshold (ALICE/CMS hyper-authorship…) — cf. plan §4, to be tuned with use. */
 const HYPER_AUTHORED_THRESHOLD = 50;
@@ -80,7 +80,6 @@ export const PartnerBreakdownSection: React.FC<{
   // handles an empty `entries` (detail panel guarded by `current &&`, lists that simply render nothing).
   if (entries.length === 0 && !excludeHyper) return null;
 
-  const fmt = (n: number) => n.toLocaleString(numberLocale());
 
   return (
     <div className="glass-card p-4 flex flex-col gap-4">
@@ -91,7 +90,7 @@ export const PartnerBreakdownSection: React.FC<{
           </h3>
           <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
             <Trans>
-              Nantes Université's collaborations with each member of {groupLabel}. A publication co-signed by several members counts for each of them: the bars add up to more than the total of {fmt(breakdown.total)} publications.
+              Nantes Université's collaborations with each member of {groupLabel}. A publication co-signed by several members counts for each of them: the bars add up to more than the total of {fmtNumber(breakdown.total)} publications.
             </Trans>
           </p>
         </div>
@@ -160,7 +159,7 @@ export const PartnerBreakdownSection: React.FC<{
                 : 'bg-accent/20 dark:bg-accent/15 text-ink dark:text-[#f5f2ea] hover:bg-accent/35 dark:hover:bg-accent/25'
             }`}
           >
-            {e.name} · {fmt(e.total)}
+            {e.name} · {fmtNumber(e.total)}
           </button>
         ))}
       </div>
@@ -170,7 +169,7 @@ export const PartnerBreakdownSection: React.FC<{
           <div className="glass-card-strong p-4 flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-muted dark:text-[#c3beb0]">
               <strong className="text-ink dark:text-[#f5f2ea]">{current.name}</strong> —{' '}
-              <strong className="text-ink dark:text-[#f5f2ea]">{fmt(current.total)}</strong>{' '}
+              <strong className="text-ink dark:text-[#f5f2ea]">{fmtNumber(current.total)}</strong>{' '}
               <Plural value={current.total} one="joint publication" other="joint publications" />{' '}
               <Trans>over the period.</Trans>
             </p>
@@ -180,7 +179,7 @@ export const PartnerBreakdownSection: React.FC<{
                 onClick={() => onOpenList({ partnerKeys: [current.key], maxAuthors })}
                 className="pill px-3 py-1.5 text-xs bg-accent text-ink shadow-nav-active cursor-pointer shrink-0"
               >
-                <Trans>View the {fmt(current.total)} publications</Trans>
+                <Trans>View the {fmtNumber(current.total)} publications</Trans>
               </button>
             )}
           </div>
