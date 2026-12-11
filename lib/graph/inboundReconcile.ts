@@ -93,13 +93,13 @@ export const selectReplays = (missing: ReconcileMessage[], latestHandled: Map<st
 // ── Database side ───────────────────────────────────────────────────────────────────────────────────────────────────
 
 /** Columns of `Action` as the SoVisu+ connection resolves it. */
-export const readActionColumns = async (svp: Kysely<any>): Promise<{ name: string; type: string }[]> =>
+const readActionColumns = async (svp: Kysely<any>): Promise<{ name: string; type: string }[]> =>
   (await sql<{ name: string; type: string }>`
     SELECT attname AS name, format_type(atttypid, atttypmod) AS type FROM pg_catalog.pg_attribute
     WHERE attrelid = to_regclass('"Action"') AND attnum > 0 AND NOT attisdropped`.execute(svp)).rows;
 
 /** Identifier actions on a person since `since` (ISO date), in the order of the table. */
-export const readIdentifierActions = async (svp: Kysely<any>, since: string): Promise<ActionRow[]> =>
+const readIdentifierActions = async (svp: Kysely<any>, since: string): Promise<ActionRow[]> =>
   (await sql<ActionRow>`
     SELECT id, "actionType"::text AS "actionType", "targetType"::text AS "targetType", "targetUid", path, parameters,
            "timestamp"::text AS "timestamp", dispatched, "personUid"

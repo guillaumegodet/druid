@@ -30,7 +30,7 @@ export const inboundModeFromEnv = (env: Record<string, string | undefined>): Inb
 export const MAX_INBOUND_ATTEMPTS = 3;
 
 /** Task type of each conflict (« To process »); the shared identifier keeps the existing type. */
-export const TASK_OF_CONFLICT: Record<InboundConflictKind, string> = {
+const TASK_OF_CONFLICT: Record<InboundConflictKind, string> = {
   removed_by_researcher: 'sovisuplus_retrait_identifiant',
   replaced_by_researcher: 'sovisuplus_identifiant_remplace',
   differs_from_directory: 'sovisuplus_identifiant_different',
@@ -79,7 +79,7 @@ interface LoadedPerson {
 
 /** The record of the action's uid with its identifiers of that scheme, their sources, the values set aside and the
  * other records carrying the value; null when no record has that uid. */
-export const loadInboundState = async (trx: Transaction<DB> | Kysely<DB>, a: InboundAction): Promise<LoadedPerson | null> => {
+const loadInboundState = async (trx: Transaction<DB> | Kysely<DB>, a: InboundAction): Promise<LoadedPerson | null> => {
   const person = await trx.selectFrom('person').select(['id', 'first_name', 'last_name']).where('uid', '=', a.uid).executeTakeFirst();
   if (!person) return null;
   const [ids, sources, rejected, holders] = await Promise.all([
@@ -114,7 +114,7 @@ const demoteOthers = (trx: Transaction<DB>, personId: string, scheme: string, va
     .where('value', '<>', value).where('is_primary', '=', true).execute();
 
 /** Applies the effects of a plan to the record (same tables and provenance functions as the record's own writes). */
-export const applyInboundEffects = async (trx: Transaction<DB>, p: LoadedPerson, a: InboundAction, effects: InboundEffect[]): Promise<void> => {
+const applyInboundEffects = async (trx: Transaction<DB>, p: LoadedPerson, a: InboundAction, effects: InboundEffect[]): Promise<void> => {
   const by = `sovisuplus:${a.personUid}`;
   let n = 0;
   for (const e of effects) {
@@ -156,7 +156,7 @@ export const applyInboundEffects = async (trx: Transaction<DB>, p: LoadedPerson,
 };
 
 /** The graph applied the same message: the known state follows (one value per type, as in the graph). */
-export const updateGraphStateForAction = async (trx: Transaction<DB>, a: InboundAction): Promise<void> => {
+const updateGraphStateForAction = async (trx: Transaction<DB>, a: InboundAction): Promise<void> => {
   const type = GRAPH_TYPE_OF_SCHEME[a.scheme];
   await lockGraphActions(trx);
   if (a.actionType === 'ADD') {

@@ -508,9 +508,6 @@ export function halPatchFields(cur: Record<string, any>, want: Record<string, st
   return out;
 }
 
-/** Grist table for the collaborative review of IdRef suggestions (created on the fly by pushIdrefReview). */
-export const IDREF_REVIEW_TABLE = 'Alignement_IdRef';
-
 /**
  * A numeric string written into a Numeric/Int column is stored by Grist as text (invalid cell in
  * red) — the alignment proposals are strings (`ID_SCOPUS` of the Scopus alignment, or of an ORCID
@@ -589,36 +586,8 @@ export const DECISION_MIXED = 'Identité mêlée';
 
 export type ReviewDecision = 'Rejeté' | typeof DECISION_MIXED;
 
-const REVIEW_DECISIONS = ['À traiter', 'Validé', 'Rejeté', DECISION_MIXED];
-
-const DECISION_CHOICE_OPTIONS = {
-  'À traiter': { fillColor: '#FFE5B4', textColor: '#000000' },
-  'Validé': { fillColor: '#C7F0C2', textColor: '#000000' },
-  'Rejeté': { fillColor: '#F2C2C2', textColor: '#000000' },
-  [DECISION_MIXED]: { fillColor: '#D9C8F5', textColor: '#000000' },
-};
-
-
 /** Excluded from proposals: rejected or mixed identity. */
 const isExcluded = (d: string) => d === 'Rejeté' || d === DECISION_MIXED;
-
-const reviewDecisionColumns = (table: string): { id: string; fields: Record<string, any> }[] => [
-  { id: 'Decision', fields: { label: 'Décision', type: 'Choice', widgetOptions: JSON.stringify({ choices: REVIEW_DECISIONS, choiceOptions: DECISION_CHOICE_OPTIONS }) } },
-  { id: 'Note', fields: { label: 'Note (identité mêlée : qui possède quoi)', type: 'Text' } },
-  { id: 'Signale_le', fields: { label: 'Signalé à la source le', type: 'Text' } },
-  {
-    id: 'Meler_action',
-    fields: {
-      label: 'Identité mêlée (action)', type: 'Any', isFormula: true,
-      formula: [
-        `if $Decision != "À traiter":`,
-        `  return {"button": "—", "description": "Ligne déjà traitée (%s)" % $Decision, "actions": []}`,
-        `today = NOW().strftime("%Y-%m-%d")`,
-        `return {"button": "Identité mêlée", "description": "Profil qui mélange plusieurs personnes pour %s : ni validé ni rejeté, à démêler à la source (renseigner Note et Signale_le)" % $Nom_annuaire, "actions": [["UpdateRecord", "${table}", $id, {"Decision": "${DECISION_MIXED}", "Date_application": today}]]}`,
-      ].join('\n'),
-    },
-  },
-];
 
 /** « Identité mêlée » row of the Alignement_IdRef table → ReviewMixedItem. The record id is found
  * by uid_dyna in the Annuaire index: the IdRef table has no Annuaire_id column (unlike the
@@ -632,94 +601,6 @@ const idrefMelee = (r: any, byUid: Record<string, any>): ReviewMixedItem => {
     candidateId: ppn, url: `https://www.idref.fr/${ppn}`, fullName: r.fields['Nom_notice'] || '',
     note: r.fields['Note'] || '', signaleLe: r.fields['Signale_le'] || '',
   };
-};
-
-export const buildIdrefReviewColumns = (): { id: string; fields: Record<string, any> }[] => {
-  const validerFormula = [
-    // Rows already processed: inert button (empty actions) — returning None would make
-    // the Action Button widget display a « Missing keys » error.
-    `if $Decision == "Validé":`,
-    `  return {"button": "Validé ✓", "description": "Déjà appliqué%s" % ((" le " + $Date_application) if $Date_application else ""), "actions": []}`,
-    `if $Decision != "À traiter":`,
-    `  return {"button": "—", "description": "Ligne déjà traitée (%s)" % $Decision, "actions": []}`,
-    `ann = Annuaire.lookupOne(uid_dyna=$uid_dyna)`,
-    `if not ann:`,
-    `  return {"button": "Fiche introuvable", "description": "Aucune fiche Annuaire avec uid_dyna=%s" % $uid_dyna, "actions": []}`,
-    `import re`,
-    `def _ppn(v):`,
-    `  m = re.search(r"([0-9]{6,}[0-9Xx])", str(v or ""))`,
-    `  return m.group(1).upper() if m else ""`,
-    `fields = {}`,
-    `done = []`,
-    `cur = str(ann.IdRef or "").strip()`,
-    `if not cur:`,
-    `  fields["IdRef"] = $PPN_candidat`,
-    `  done.append("IdRef")`,
-    `elif _ppn(cur) != _ppn($PPN_candidat):`,
-    `  return {"button": "Conflit IdRef", "description": "L'Annuaire contient déjà l'IdRef %s (différent de %s) : à régler dans Druid" % (cur, $PPN_candidat), "actions": []}`,
-    `if str($ORCID_candidat or "").strip() and not str(ann.ORCID or "").strip():`,
-    `  fields["ORCID"] = $ORCID_candidat`,
-    `  done.append("ORCID")`,
-    `if str($IdHAL_candidat or "").strip() and not str(ann.IdHAL or "").strip():`,
-    `  fields["IdHAL"] = $IdHAL_candidat`,
-    `  done.append("IdHAL")`,
-    `today = NOW().strftime("%Y-%m-%d")`,
-    `actions = []`,
-    `if fields:`,
-    `  src = str(ann.Data_source or "")`,
-    `  parts = [s.strip().upper() for s in re.split(r"[|,]", src) if s.strip()]`,
-    `  if "IDREF" not in parts:`,
-    `    fields["Data_source"] = (src + "|IdRef") if src else "IdRef"`,
-    `  fields["IdRef_derniere_maj"] = today`,
-    `  fields["IdRef_champs_modifies"] = "|".join(done)`,
-    `  note = "[%s] MAJ IdRef (revue Grist): %s" % (today, ", ".join(done))`,
-    `  com = str(ann.Commentaires or "")`,
-    `  fields["Commentaires"] = (com + "\\n" + note) if com else note`,
-    `  actions.append(["UpdateRecord", "Annuaire", ann.id, fields])`,
-    `actions.append(["UpdateRecord", "${IDREF_REVIEW_TABLE}", $id, {"Decision": "Validé", "Applique": True, "Date_application": today}])`,
-    `# Les autres candidats encore en attente pour la même personne sont auto-rejetés.`,
-    `for sib in ${IDREF_REVIEW_TABLE}.lookupRecords(uid_dyna=$uid_dyna):`,
-    `  if sib.id != $id and sib.Decision == "À traiter":`,
-    `    actions.append(["UpdateRecord", "${IDREF_REVIEW_TABLE}", sib.id, {"Decision": "Rejeté", "Date_application": today}])`,
-    `label = ("Valider " + " + ".join(done)) if done else "Valider (rien à écrire)"`,
-    `return {"button": label, "description": "%s -> IdRef %s" % ($Nom_annuaire, $PPN_candidat), "actions": actions}`,
-  ].join('\n');
-
-  const rejeterFormula = [
-    `if $Decision != "À traiter":`,
-    `  return {"button": "—", "description": "Ligne déjà traitée (%s)" % $Decision, "actions": []}`,
-    `today = NOW().strftime("%Y-%m-%d")`,
-    `return {"button": "Rejeter", "description": "Écarte ce candidat pour %s (il ne sera plus reproposé)" % $Nom_annuaire, "actions": [["UpdateRecord", "${IDREF_REVIEW_TABLE}", $id, {"Decision": "Rejeté", "Date_application": today}]]}`,
-  ].join('\n');
-
-  const text = (id: string, label: string) => ({ id, fields: { label, type: 'Text' } });
-  return [
-    text('uid_dyna', 'uid_dyna'),
-    text('Nom_annuaire', 'Nom annuaire'),
-    text('LABO', 'LABO'),
-    { id: 'Nb_candidats', fields: { label: 'Nb candidats', type: 'Int' } },
-    text('PPN_candidat', 'PPN candidat'),
-    {
-      id: 'Lien_IdRef',
-      fields: {
-        label: 'Lien IdRef', type: 'Text', isFormula: true,
-        formula: `"https://www.idref.fr/" + str($PPN_candidat or "")`,
-        widgetOptions: JSON.stringify({ widget: 'HyperLink' }),
-      },
-    },
-    text('Nom_notice', 'Nom notice'),
-    text('Profession', 'Profession'),
-    text('Naissance', 'Naissance'),
-    text('Description_notice', 'Description notice'),
-    text('ORCID_candidat', 'ORCID candidat'),
-    text('IdHAL_candidat', 'IdHAL candidat'),
-    ...reviewDecisionColumns(IDREF_REVIEW_TABLE),   // Decision (4 values), Note, Signale_le, Meler_action
-    { id: 'Applique', fields: { label: 'Appliqué', type: 'Bool' } },
-    text('Date_application', 'Date application'),
-    text('Pousse_le', 'Poussé le'),
-    { id: 'Valider_action', fields: { label: 'Valider (action)', type: 'Any', isFormula: true, formula: validerFormula } },
-    { id: 'Rejeter_action', fields: { label: 'Rejeter (action)', type: 'Any', isFormula: true, formula: rejeterFormula } },
-  ];
 };
 
 /** What a diff computation reads: the Annuaire rows, the cache of the alignment script (null when absent) and the
