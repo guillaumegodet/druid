@@ -1,12 +1,12 @@
 /**
  * @file offReference.ts
- * @description Values of the researcher list that are outside the reference (lot 6 of the value consolidation,
- * druid-internal docs/plan-consolidation-valeurs.md): a grade that is not a code of the typology (lib/gradeTypology.ts),
- * a team label that names no team declared under the lab of the primary affiliation. The « Grade » and « Team » filters
- * show them in italics, and the « Off-reference values » tab of « To process » counts them, lab by lab.
+ * @description Values of the researcher list that are outside the reference: a grade that is not a code of the
+ * typology (lib/gradeTypology.ts), a team label that names no team declared under the lab of the primary affiliation.
+ * The « Grade » and « Team » filters show them in italics, and the « Off-reference values » tab of « To process »
+ * counts them, lab by lab.
  *
- * A lab with no team declared at all is counted apart: its labels wait for the lab's teams to be declared (lot 4),
- * not for a correction of each record.
+ * A lab with no team declared at all is counted apart: its labels wait for the lab's teams to be declared, not for a
+ * correction of each record.
  */
 import { findGradeByCode } from './gradeTypology';
 import { normalizeAcronym } from './normalize';
