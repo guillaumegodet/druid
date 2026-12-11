@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.4.0] — 2026-12-11
+
 ### Modifié
 - **Associé et invité deviennent des types d'appartenance**, comme dans le modèle CRISalid (`assoc_mmb`,
   `visit_mmb`) : les grades Chercheur_Asso et Chercheur_inv sortent de la typologie (avec Benevole et CREM, inutilisés ;
