@@ -39,6 +39,8 @@ jobs:
         run: npm test
       - name: Comment language
         run: npm run lint:comments
+      - name: Code health (dead code, import rules, duplication)
+        run: npm run -s lint:health
       - name: Reference up to date (npm run docs:reference)
         run: npm run -s docs:reference -- --check
       - name: Documentation references (npm run docs:refs)

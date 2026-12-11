@@ -1,0 +1,31 @@
+{
+  "minLines": 8,
+  "minTokens": 70,
+  "format": [
+    "typescript",
+    "tsx",
+    "javascript",
+    "jsx"
+  ],
+  "ignore": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/public/**",
+    "**/help/**",
+    "**/docs-site/**",
+    "**/instances/**",
+    "**/locales/**",
+    "**/scripts/.build/**",
+    "**/*.gen.ts",
+    "**/__tests__/**",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "server-api.cjs"
+  ],
+  "gitignore": true,
+  "reporters": [
+    "console"
+  ],
+  "threshold": 1.1,
+  "silent": true
+}

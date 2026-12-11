@@ -28,8 +28,8 @@ export type InboundScheme = (typeof SCHEME_OF_SOVISUPLUS_TYPE)[SovisuplusIdentif
 const REJECTABLE: ReadonlySet<InboundScheme> = new Set<InboundScheme>(['orcid', 'idref', 'idhal_i']);
 
 /** Source written in person_identifier_source for a value brought by SoVisu+. */
-export const SOVISUPLUS_SOURCE = 'sovisuplus';
-export const SOVISUPLUS_AUTH_SOURCE = 'sovisuplus:auth';
+const SOVISUPLUS_SOURCE = 'sovisuplus';
+const SOVISUPLUS_AUTH_SOURCE = 'sovisuplus:auth';
 
 export interface InboundAction {
   /** Action id from SoVisu+: key of idempotence (inbound_graph_action, lot 3). */
