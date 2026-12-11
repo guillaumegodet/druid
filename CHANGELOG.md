@@ -26,6 +26,12 @@ données à exécuter au déploiement).
 
 ## [3.8.0] — 2026-12-11
 
+### Ajouté
+- **Synthèse de « Mon suivi »** (`GET /api/follow-up/summary`) : pour chaque laboratoire suivi, le nombre d'actions
+  par famille (tâches, identifiants proposés et cas à examiner de l'alignement, arrivées LDAP sans fiche), la
+  confirmation des appartenances et les cas réglés sur 30 jours, selon les rôles tenus. Le décompte d'alignement et
+  les arrivées LDAP sont mis en cache. Rien ne change encore à l'écran.
+
 ### Retiré
 - **Ancienne validation de présence** (décision 0017) : route `POST /api/v1/people/validations`, champ `validation`
   des fiches de l'API (dont `validation.validated`, remplacé depuis 3.6.0 par `affiliations[].confirmation`), bloc
@@ -53,10 +59,6 @@ données à exécuter au déploiement).
   (identifiants des chercheurs, alignement), par laboratoire et par personne, avec les laboratoires sans
   correspondant. À la connexion suivante, les laboratoires du portefeuille rejoignent le périmètre de la personne.
   Capacité `HAS_FOLLOW_UP` (fausse sur Cloudflare).
-- **Synthèse de « Mon suivi »** (`GET /api/follow-up/summary`) : pour chaque laboratoire suivi, le nombre d'actions
-  par famille (tâches, identifiants proposés et cas à examiner de l'alignement, arrivées LDAP sans fiche), la
-  confirmation des appartenances et les cas réglés sur 30 jours, selon les rôles tenus. Le décompte d'alignement et
-  les arrivées LDAP sont mis en cache. Rien ne change encore à l'écran.
 
 ### Migration
 - Nouvelle table `lab_follower` (`20261212100000_lab_follower.sql`), vide au départ : aucune reprise de données.
