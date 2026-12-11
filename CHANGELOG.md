@@ -20,6 +20,12 @@ données à exécuter au déploiement).
   d'emploi et la date d'arrivée d'après le début d'emploi ; le correspondant confirme un groupe en une fois, ou répond
   « inconnu » pour que la valeur ne soit plus demandée.
 
+### Migration
+- Table `membership_unknown` (`20261212120000_membership_unknown.sql`, réponses « inconnu » des indicateurs de
+  « Mon suivi »), auditée.
+
+## [3.8.0] — 2026-12-11
+
 ### Retiré
 - **Ancienne validation de présence** (décision 0017) : route `POST /api/v1/people/validations`, champ `validation`
   des fiches de l'API (dont `validation.validated`, remplacé depuis 3.6.0 par `affiliations[].confirmation`), bloc
@@ -32,8 +38,6 @@ données à exécuter au déploiement).
 - Nouvelle table `person_presence_validation_2026` (`20261212110000_person_presence_validation_archive.sql`) :
   copie des colonnes `person.presence_*`, que plus rien ne lit. Ajout seul ; les colonnes seront supprimées une
   version plus tard.
-- Table `membership_unknown` (`20261212120000_membership_unknown.sql`, réponses « inconnu » des indicateurs de
-  « Mon suivi »), auditée.
 
 ## [3.7.0] — 2026-12-11
 
