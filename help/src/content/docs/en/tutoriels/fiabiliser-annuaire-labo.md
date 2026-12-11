@@ -1,6 +1,6 @@
 ---
 title: "Make a laboratory's directory reliable before sending it to CRISalid"
-description: "Complete walkthrough: statuses, affiliations, duplicates, identifiers, then export to SoVisu+."
+description: "Complete walkthrough: confirmed memberships, departures, duplicates, identifiers, then export to SoVisu+."
 sidebar:
   order: 1
 ---
@@ -24,7 +24,7 @@ This walkthrough puts the guides in the right order.
 1. In **People**, filter on the laboratory (**Lab (primary affil.)**).
 2. Note the number of records, then open **All the headcount analyses** (dashboard): breakdown by presence and employer,
    identifier coverage. Keep these figures: they will help measure progress.
-3. Filter **Validation › Not validated**: these are the records to handle first.
+3. Filter **Confirmation › Not confirmed** (and **To confirm again**): these are the records to handle first.
 
 See [Search and filter staff](/en/guides/personnes/rechercher-filtrer/).
 
@@ -56,8 +56,8 @@ Compare the laboratory's list with Druid's, person by person:
 
 | Situation | What to do |
 |---|---|
-| Present in both, record correct | Nothing: it will be validated in step 5. |
-| Present in Druid, **left** according to the lab | Fill in the **membership end** and the **employment end** (**→ employment end** button). |
+| Present in both, record correct | Nothing: their membership will be confirmed in step 5. |
+| Present in Druid, **left** according to the lab | Keep them in the list with the status “left” and their date: the import of step 5 will write their end of membership. For a departure from the institution, also fill in the **employment end**. |
 | Present in Druid, **employed by a research organisation** (CNRS, Inserm…) | Fill in the **Employing institution**: they leave **Internal staff** and their hosted LDAP account no longer decides their presence. |
 | Wrong **team** or wrong **primary affiliation** | Correct the **Affiliations & history** card. |
 | Missing from Druid | Ask for their record to be created (**New** button, technical administrators). |
@@ -65,20 +65,23 @@ Compare the laboratory's list with Druid's, person by person:
 An approximate date is enough: `2025` or `2025-09` (see
 [Enter imprecise employment dates](/en/guides/personnes/dates-imprecises/)).
 
-## Step 5 — Validate the records
+## Step 5 — Import the laboratory's list
 
-Once the records are corrected, validate them **with the laboratory's list as the source**:
+Once the records are corrected, import the list **with the laboratory as the source**:
+**People › Synchronise › Import a reliable list** (lab of the list, source “Lab list,
+September 2026”, date of the list). The import:
 
-- in bulk with **People › Synchronise › Import a validated list** (source: “Lab list,
-  September 2026”, scope: status and affiliation);
-- or record by record with **Validate the record**.
+- **confirms** the membership of the laboratory for the people who are present;
+- **ends** the membership of the people the list says have left (on their date, otherwise on
+  the date of the list);
+- sets aside, for a look by hand, departures without a date, homonyms and people not found.
 
-Handle by hand the **homonyms** and the rows **not found** reported by the import. See
-[Correct a person's status or affiliation](/en/guides/personnes/fiabiliser-statut-rattachement/).
+Without the right to import, confirm record by record with **Confirm the membership**. See
+[Confirm a membership or declare a departure](/en/guides/personnes/fiabiliser-statut-rattachement/).
 
 :::tip[Checkpoint]
-Filter the laboratory again with **Validation › Not validated**: only records deliberately
-left aside (former members, for example) should remain.
+Filter the laboratory again with **Confirmation › Not confirmed**: only records deliberately
+left aside (support staff, for example) should remain.
 :::
 
 ## Step 6 — Complete the identifiers
@@ -106,7 +109,7 @@ A few days later:
 - in SoVisu+, the laboratory's members appear with their publications;
 - in the laboratory's dashboard, the **Publications › Sources** view shows the share of publications found
   by CRISalid;
-- the **Headcount** scope now recognises the validated members (after the dashboard is
+- the **Headcount** scope now recognises the confirmed members (after the dashboard is
   regenerated).
 
 ## Summary
@@ -114,16 +117,15 @@ A few days later:
 - [ ] The laboratory's duplicates handled
 - [ ] Records linked to the LDAP directory (if available)
 - [ ] Departures, employers, teams and affiliations corrected
-- [ ] Records validated with the laboratory's list as the source
+- [ ] Laboratory's list imported: memberships confirmed, departures written
 - [ ] Identifiers completed
 - [ ] List sent to CRISalid
 - [ ] Result checked in SoVisu+ and in the Sources view
 
 ## What next
 
-Validation lasts **18 months**: plan the same review every year, for example at the start of
-the academic year. Records whose validation has **Expired** come up with the **Validation**
-filter.
+A confirmation lasts **18 months**: plan the same review every year, for example at the start
+of the academic year. Memberships **To confirm again** come up with the **Confirmation** filter.
 
 ## See also
 

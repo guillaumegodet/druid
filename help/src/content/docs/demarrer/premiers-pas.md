@@ -88,7 +88,7 @@ Voir [Traiter un doublon](/guides/personnes/traiter-un-doublon/) et
 Profil réservé à l'équipe qui exploite Druid : **console ETL** (régénération des tableaux
 de bord), vues masquées du tableau de bord. Cumulé avec un droit sur tout
 l'établissement, il donne aussi le menu **Synchroniser** de Personnel (dont **Importer une
-liste fiabilisée**, pour valider d'un coup les fiches d'un labo à partir d'une liste sûre)
+liste fiable**, pour confirmer d'un coup les appartenances à un labo à partir d'une liste sûre)
 et le bouton **Nouveau** (créer une fiche). Voir [Piloter la console ETL](/guides/administration/console-etl/).
 
 ## Chargé·es de communication

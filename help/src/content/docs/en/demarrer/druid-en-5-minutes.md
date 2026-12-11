@@ -61,8 +61,8 @@ The details, with update frequencies, are in
 ## Three notions to know
 
 - **Presence, employer, LDAP account**: presence (Present, Leaving, Left) is calculated
-  automatically, and an authorised person can confirm it by hand (“validate the record”);
-  the employer and the LDAP account are shown separately. See
+  automatically from the dates and the LDAP directory; an authorised person confirms a
+  person's membership of their lab; the employer and the LDAP account are shown separately. See
   [Statuses of people](/en/donnees/statuts-des-personnes/).
 - **Primary affiliation**: the laboratory (and team) that counts for the affiliation of
   publications and for the export to CRISalid. See

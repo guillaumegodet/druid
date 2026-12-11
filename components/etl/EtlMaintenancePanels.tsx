@@ -84,7 +84,7 @@ export const EffectifsPanel: React.FC<{ slug: string; laboAcronym: string; disab
       {stats && (
         <p className="text-[12px] text-muted-light dark:text-[#8f897c]">
           <Trans>
-            Out of {stats.total_labo ?? 0} row(s) LABO = {laboAcronym} in the directory: {stats.valides_retenus ?? 0} validated kept, {stats.non_valides_ignores ?? 0} unvalidated ignored, {stats.departs_ignores ?? 0} departing ignored.
+            Out of {stats.total_labo ?? 0} row(s) LABO = {laboAcronym} in the directory: {stats.valides_retenus ?? 0} confirmed kept, {stats.non_valides_ignores ?? 0} unconfirmed ignored, {stats.departs_ignores ?? 0} departing ignored.
           </Trans>
         </p>
       )}

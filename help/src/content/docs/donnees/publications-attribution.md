@@ -33,8 +33,8 @@ l'affiliation de la structure**, ou parce qu'elle a été moissonnée pour un de
 
 ## Comment les auteurs sont reconnus
 
-La liste des **membres** d'une structure vient de l'annuaire : ce sont les fiches **validées**
-de la structure, hors personnes en départ.
+La liste des **membres** d'une structure vient de l'annuaire : ce sont les personnes dont
+l'appartenance à la structure est **confirmée**, hors personnes en départ.
 
 Pour chaque auteur d'une publication, Druid compare son nom à ceux des membres : **nom de
 famille** et **initiale du prénom**, en tenant compte des particules (*de*, *Le*, *El*…),
@@ -56,7 +56,7 @@ En haut du tableau de bord, le sélecteur de périmètre propose deux vues :
 
 *Affiliation* répond à la question « qu'a publié la structure ? », *Effectifs* à « qu'ont
 publié ses membres actuels, sous cette affiliation ? ». Un écart important entre les deux
-signale souvent des fiches non validées, des membres absents de l'annuaire, ou des
+signale souvent des appartenances non confirmées, des membres absents de l'annuaire, ou des
 affiliations erronées dans les bases.
 
 ## Fédérations et établissements
@@ -113,8 +113,8 @@ choisi.
 
 - **Homonymes** : la reconnaissance par nom et initiale peut confondre deux personnes au
   même nom de famille et à la même initiale dans une même structure.
-- **Membres non validés** : une fiche non validée n'est pas un membre ; ses publications
-  sortent du périmètre *Effectifs*.
+- **Appartenances non confirmées** : une personne dont l'appartenance n'est pas confirmée
+  n'est pas un membre ; ses publications sortent du périmètre *Effectifs*.
 - **Anciens membres** : le périmètre *Effectifs* repose sur la liste **actuelle** des
   membres. Les publications d'une personne partie n'y figurent plus, même si elles datent
   de sa présence. Pour un bilan sur plusieurs années, préférez le périmètre *Affiliation*.

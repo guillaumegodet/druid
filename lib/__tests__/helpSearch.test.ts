@@ -10,7 +10,7 @@ const { loadHelpIndex, searchHelp, buildHelpSystemPrompt, tokenize } = createReq
 const index = loadHelpIndex(path.resolve(__dirname, '../../help/src/content/docs'));
 
 const REFERENCE: [string, string][] = [
-  ['Comment valider une fiche ?', '/guides/personnes/fiabiliser-statut-rattachement/'],
+  ['Comment confirmer l’appartenance d’une personne ?', '/guides/personnes/fiabiliser-statut-rattachement/'],
   ['Que veut dire le statut Parti ?', '/donnees/statuts-des-personnes/'],
   ['Comment fusionner deux fiches en doublon ?', '/guides/personnes/traiter-un-doublon/'],
   ['Qui peut donner des droits à un collègue ?', '/guides/administration/donner-des-droits/'],
@@ -37,7 +37,7 @@ describe('help_search', () => {
   });
 
   it('puts the retrieved excerpts, with absolute links, in the system prompt', () => {
-    const hits = searchHelp(index, 'Comment valider une fiche ?', 2);
+    const hits = searchHelp(index, 'Comment confirmer l’appartenance d’une personne ?', 2);
     const prompt = buildHelpSystemPrompt(hits, 'https://aide.example');
     expect(prompt).toContain(`(https://aide.example${hits[0].url})`);
     expect(prompt).toContain('UNIQUEMENT');
@@ -52,7 +52,7 @@ describe('help_search', () => {
 const indexEn = loadHelpIndex(path.resolve(__dirname, '../../help/src/content/docs'), 'en');
 
 const REFERENCE_EN: [string, string][] = [
-  ['How do I validate a record?', '/en/guides/personnes/fiabiliser-statut-rattachement/'],
+  ['How do I confirm a membership?', '/en/guides/personnes/fiabiliser-statut-rattachement/'],
   ['What does the status Left mean?', '/en/donnees/statuts-des-personnes/'],
   ['How do I merge two duplicate records?', '/en/guides/personnes/traiter-un-doublon/'],
   ['Who can give rights to a colleague?', '/en/guides/administration/donner-des-droits/'],
@@ -76,7 +76,7 @@ describe('help_search (English)', () => {
   });
 
   it('asks for an English answer', () => {
-    const hits = searchHelp(indexEn, 'How do I validate a record?', 2);
+    const hits = searchHelp(indexEn, 'How do I confirm a membership?', 2);
     const prompt = buildHelpSystemPrompt(hits, 'https://help.example', undefined, 'en');
     expect(prompt).toContain(`(https://help.example${hits[0].url})`);
     expect(prompt).toContain('Answer in English');

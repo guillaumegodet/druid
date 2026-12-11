@@ -62,8 +62,8 @@ Le détail, avec les fréquences de mise à jour, est dans
 ## Trois notions à connaître
 
 - **Présence, employeur, compte LDAP** : la présence (Présent, Départ, Parti) est calculée
-  automatiquement, et une personne habilitée peut la confirmer à la main (« valider la
-  fiche ») ; l'employeur et le compte LDAP sont affichés à part. Voir
+  automatiquement à partir des dates et de l'annuaire LDAP ; une personne habilitée confirme
+  l'appartenance d'une personne à son labo ; l'employeur et le compte LDAP sont affichés à part. Voir
   [Statuts des personnes](/donnees/statuts-des-personnes/).
 - **Rattachement principal** : le laboratoire (et l'équipe) qui compte pour la signature des
   publications et pour l'export vers CRISalid. Voir

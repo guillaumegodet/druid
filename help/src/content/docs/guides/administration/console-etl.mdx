@@ -47,8 +47,8 @@ La configuration est organisée en quatre sections :
    minutes à une heure selon la taille de la structure.
 3. Une fois terminé, **Voir le tableau de bord**.
 
-À chaque génération, les **effectifs** (fiches validées de la structure dans l'annuaire, hors
-départs), les quartiles des revues et leur accès sont mis à jour automatiquement.
+À chaque génération, les **effectifs** (appartenances confirmées à la structure dans l'annuaire,
+hors départs), les quartiles des revues et leur accès sont mis à jour automatiquement.
 
 ## Créer le tableau de bord d'une nouvelle structure
 
@@ -60,7 +60,7 @@ départs), les quartiles des revues et leur accès sont mis à jour automatiquem
 
 ## Maintenance
 
-- **Effectifs (Annuaire)** : combien de membres ont été retenus (validés, non validés
+- **Effectifs (Annuaire)** : combien de membres ont été retenus (confirmés, non confirmés
   ignorés, départs ignorés). **Resynchroniser depuis l'Annuaire** met à jour la liste sans
   régénérer.
 
@@ -74,8 +74,8 @@ chiffres dès la fin de la génération, en rechargeant la page.
 - **Une seule génération à la fois** pour toute l'instance : une demande attend la fin de
   la génération en cours.
 - **Les quotas d'OpenAlex** limitent le nombre de régénérations complètes par jour.
-- **Les membres non validés sont ignorés** : un effectif trop faible vient souvent de fiches
-  non validées dans l'annuaire.
+- **Les appartenances non confirmées sont ignorées** : un effectif trop faible vient souvent
+  d'appartenances non confirmées dans l'annuaire (importez la liste du laboratoire).
 - **Un mauvais identifiant OpenAlex** ou des marqueurs BSO trop larges font entrer des
   publications d'autres structures : vérifiez la vue Publications › Sources et la liste des publications
   après chaque changement.

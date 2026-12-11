@@ -1,6 +1,6 @@
 ---
-title: "Corriger le statut ou le rattachement d'une personne"
-description: "Valider manuellement une fiche ou importer une liste fiabilisée pour qu'elle prime sur l'annuaire."
+title: "Confirmer une appartenance ou déclarer un départ"
+description: "Confirmer qu'une personne appartient à un laboratoire, déclarer son départ par une date, ou importer la liste fiable d'un laboratoire."
 sidebar:
   order: 3
 ---
@@ -9,95 +9,116 @@ import QuiOu from '../../../../components/QuiOu.astro';
 
 <QuiOu
 	profils="Tous les profils pour une fiche ; administrateurs techniques avec un accès à tout l'établissement pour l'import de liste"
-	menu="Personnel › fiche › Valider la fiche ; Personnel › Synchroniser › Importer une liste fiabilisée"
-	disponibilite="instances où les statuts et la validation manuelle sont activés"
+	menu="Personnel › fiche › Confirmer l'appartenance ; Personnel › Synchroniser › Importer une liste fiable"
+	disponibilite="instances où la présence est activée"
 />
 
-La présence d’une personne est calculée à partir de l'annuaire LDAP et des dates d'emploi, qui
-sont parfois en retard ou incomplets. Quand vous savez avec certitude qu'une personne est
-présente, en départ ou partie, vous **validez sa fiche** : votre information l'emporte sur
-le calcul pendant 18 mois.
+La présence d'une personne se calcule à partir des dates de fin et de l'annuaire LDAP
+([Statuts des personnes](/donnees/statuts-des-personnes/)) : aucun statut saisi ne l'emporte.
+Deux gestes restent à faire à la main :
 
-## Avant de valider : corriger les données
+- **confirmer l'appartenance** quand une source sûre (liste du laboratoire, vérification
+  directe) cite la personne : c'est ce qui la fait compter parmi les **membres** du
+  laboratoire ;
+- **déclarer un départ** en saisissant une **date** de fin d'appartenance.
 
-Beaucoup d'erreurs de statut viennent d'une donnée manquante. Vérifiez d'abord sur la fiche :
+## Avant tout : corriger les données
+
+Beaucoup d'erreurs de présence viennent d'une donnée manquante ou périmée. Vérifiez d'abord
+sur la fiche :
 
 - l'**établissement employeur** : un chercheur CNRS ou Inserm doit avoir son organisme
   comme employeur, sinon son compte LDAP hébergé décide de sa présence et il apparaît dans
   les **Personnels internes** ;
-- les **dates de fin** : une personne partie doit avoir une **fin d'emploi** et une **fin
-  d'appartenance**. Le bouton **→ fin d'emploi** recopie l'une dans l'autre ;
+- la **fin d'emploi** : une fin de contrat passée fait passer la personne en **Partie**. Si
+  elle est toujours là, saisissez la nouvelle fin (ou effacez-la) ;
 - le **laboratoire et l'équipe** dans la carte Appartenances, et le rattachement principal.
 
-Enregistrez. Si la présence calculée est alors la bonne, une validation n'est utile que pour
-protéger la fiche des prochaines mises à jour de l'annuaire.
-
-## Valider une fiche
+## Confirmer une appartenance
 
 1. Ouvrez la fiche de la personne.
-2. Cliquez sur **Valider la fiche**.
-3. Choisissez la **Présence validée** : Présent, Départ ou Parti. L'employeur ne se valide pas :
-   il se renseigne sur la fiche.
-4. Choisissez la **Portée** : le statut (la présence), le rattachement, ou les deux.
-5. Indiquez la **Source** : d'où vient votre information (par exemple « Enquête labo 2026,
-   liste RH »). La date et votre identifiant sont ajoutés automatiquement.
-6. Cliquez sur **Valider**.
+2. Cliquez sur **Confirmer l'appartenance**.
+3. Si la personne appartient à plusieurs laboratoires, choisissez l'**appartenance**.
+4. Indiquez la **Source** : d'où vient votre information (par exemple « Enquête labo 2026 »).
+   La date du jour et votre identifiant sont ajoutés automatiquement.
+5. Cliquez sur **Confirmer**.
 
-La pastille **Validé** apparaît à côté de la présence.
+La pastille **Confirmée** apparaît à côté de la présence. La présence, elle, ne change pas.
 
-### Revoir ou retirer une validation
+Sur une appartenance déjà confirmée, le bouton devient **Appartenance confirmée** :
 
-Sur une fiche validée, le bouton **Valider la fiche** devient **Fiche validée**. Cliquez
-dessus :
+- **Reconfirmer** remet la date à aujourd'hui, par exemple sur une appartenance **À
+  reconfirmer** ;
+- **Retirer la confirmation** l'efface, par exemple après une erreur de fiche.
 
-- **Revalider** remet la date à aujourd'hui, par exemple après une nouvelle vérification
-  d'une fiche **Périmée** ;
-- **Dévalider** retire la validation : la présence calculée s’applique de nouveau.
+## Déclarer un départ
 
-## Valider une liste en une fois
+1. Sur la fiche, cliquez sur **Confirmer l'appartenance**, puis sur l'onglet **Déclarer un
+   départ**.
+2. Choisissez l'appartenance qui se termine.
+3. Saisissez la **fin d'appartenance** : `AAAA`, `AAAA-MM` ou `AAAA-MM-JJ`. La date est
+   obligatoire.
+4. Cliquez sur **Déclarer le départ**.
 
-Quand un laboratoire envoie la liste de ses membres, vous pouvez valider toutes les fiches
-d'un coup.
+Une date passée fait passer la personne en **Partie** de ce laboratoire ; une date dans les
+3 prochains mois la fait passer en **Départ**. Un départ de l'établissement (fin de contrat,
+retraite) se saisit dans la **fin d'emploi**, onglet Général de la fiche.
 
-1. Dans **Personnel**, ouvrez **Synchroniser › Importer une liste fiabilisée**.
-2. Collez la liste (colonnes **nom**, **email**, **uid**, **statut**, séparées par des
-   virgules, points-virgules ou tabulations) ou chargez un fichier CSV. Une liste de noms
-   seuls, sans en-tête, fonctionne aussi.
-3. Renseignez la **Source (traçabilité)**, la **Date de validation**, la **Portée de la
-   validation** et la **Présence par défaut** (utilisée pour les lignes sans statut ; une
-   colonne statut « interne » ou « externe » vaut « présent »).
-4. Cliquez sur **Analyser l'appariement**. Druid retrouve chaque ligne par uid, puis
-   e-mail, puis nom, et affiche trois listes :
-   - **Fiches qui seront validées** ;
-   - **Homonymes** : plusieurs fiches correspondent, rien n'est appliqué ;
-   - **Non trouvés** : aucune fiche ne correspond.
-5. Vérifiez la première liste, puis cliquez sur **Valider N fiches**.
+Les tâches **Annuaire — départ annoncé sans date** demandent exactement ce geste : saisir la fin
+d'appartenance, ou confirmer l'appartenance si la personne reste.
 
-Traitez ensuite les homonymes et les non-trouvés à la main, fiche par fiche.
+## Importer la liste fiable d'un laboratoire
+
+Quand un laboratoire envoie la liste de ses membres, vous confirmez toutes les appartenances
+d'un coup et vous écrivez les départs qu'elle annonce.
+
+1. Dans **Personnel**, ouvrez **Synchroniser › Importer une liste fiable**.
+2. Choisissez le **Labo de la liste** : une liste ne confirme que les appartenances à son
+   laboratoire.
+3. Collez la liste (colonnes **nom**, **e-mail**, **uid**, **statut**, **date de fin**,
+   séparées par des virgules, points-virgules ou tabulations) ou chargez un fichier CSV. Une
+   liste de noms seuls, sans en-tête, fonctionne aussi.
+4. Renseignez la **Source (traçabilité)**, la **Date de la liste** et la **Présence par
+   défaut**, utilisée pour les lignes sans statut :
+   - **Présent** : l'appartenance est confirmée ;
+   - **Parti** : l'appartenance se termine à la date de la ligne, sinon à la date de la
+     liste ;
+   - **Départ** : l'appartenance se termine à la date de la ligne, obligatoire.
+5. Cliquez sur **Analyser l'appariement**. Druid retrouve chaque ligne par uid, puis e-mail,
+   puis nom, et affiche :
+   - **Appartenances qui seront confirmées** ;
+   - **Appartenances qui se terminent** ;
+   - **Non appliqué — à examiner à la main** : départ sans date, appartenance déjà terminée,
+     personne absente de ce laboratoire, date illisible ;
+   - **Homonymes** et **Non trouvés**.
+6. Une personne que la liste dit présente alors que sa fin d'emploi est passée reste
+   **Partie** : cochez **effacer la fin d'emploi** sur sa ligne si la liste vous l'apprend.
+7. Vérifiez, puis appliquez.
+
+Traitez ensuite les lignes non appliquées, les homonymes et les non-trouvés à la main, fiche
+par fiche.
 
 ## Ce qui se passe ensuite
 
-- La validation est écrite immédiatement dans l'annuaire, avec sa source, sa date et son
-  auteur.
-- Les synchronisations suivantes avec l'annuaire LDAP ne modifient pas la validation. Si
-  l'annuaire ou la fin d'emploi signalent ensuite un départ, la fiche passe d'elle-même en
-  **Départ** ou **Parti** et la pastille devient **Validation dépassée** : rien à revalider.
-- Les fiches validées deviennent des **membres** de la structure pour le tableau de bord
-  (périmètre *Effectifs*), à la prochaine régénération.
-- Au bout de **18 mois**, la pastille passe à **Périmé** : la validation s'applique
-  toujours, mais la fiche est à revérifier.
+- La confirmation et les fins d'appartenance sont écrites immédiatement, avec leur source,
+  leur date et leur auteur.
+- Les synchronisations avec l'annuaire LDAP ne touchent pas aux confirmations. Si l'annuaire
+  ou une fin d'emploi signalent un départ, la présence suit d'elle-même.
+- Les appartenances confirmées comptent parmi les **membres** de la structure pour le tableau
+  de bord (périmètre *Effectifs*), à la prochaine régénération.
+- Au bout de **18 mois**, la pastille passe à **À reconfirmer** : la confirmation compte
+  toujours, mais elle est à revoir.
 
 ## Limites connues
 
-- **Un départ constaté après la validation l'emporte** : compte LDAP fermé ou en fermeture,
-  fin d'emploi passée ou proche (pastille **Validation dépassée**). Voir
-  [Statuts des personnes](/donnees/statuts-des-personnes/#2-la-validation-manuelle).
+- **La confirmation ne fait pas revenir une personne partie** : si une date de fin passée ou
+  le compte LDAP la donnent partie, corrigez la date ou le compte.
 - **L'import apparie par nom en dernier recours** : deux personnes au même nom sont
-  classées en homonymes, jamais validées au hasard. Préférez des listes avec e-mail ou uid.
-- **La validation porte sur une fiche** : une personne qui a deux fiches (deux
-  laboratoires) doit être validée sur chacune.
+  classées en homonymes, jamais confirmées au hasard. Préférez des listes avec e-mail ou uid.
+- **Une personne dans deux laboratoires** a deux appartenances : chacune se confirme avec la
+  liste de son laboratoire.
 - **L'import est réservé** aux administrateurs techniques ayant un accès à tout
-  l'établissement. Les autres profils valident fiche par fiche, ou transmettent la liste au
+  l'établissement. Les autres profils confirment fiche par fiche, ou transmettent la liste au
   [support](/guides/support/).
 
 ## Voir aussi

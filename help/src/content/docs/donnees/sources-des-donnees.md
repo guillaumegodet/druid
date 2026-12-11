@@ -31,10 +31,10 @@ corriger**.
 |---|---|---|
 | **Annuaire** (la base de Druid) | Les fiches des personnes et des structures. C'est la **source de vérité** : tout ce que vous modifiez dans Druid y est écrit immédiatement. | En continu |
 | **Annuaire LDAP** de l'établissement (si votre instance y est reliée) | État du compte, grade, employeur, dates d'emploi, structures de l'établissement. | À chaque synchronisation lancée depuis Druid, après revue des différences |
-| **Listes fiabilisées** | Listes transmises par les laboratoires, importées pour valider des fiches en masse. | À la demande |
+| **Listes fiables** | Listes transmises par les laboratoires, importées pour confirmer les appartenances et écrire les départs en masse. | À la demande |
 
 Druid ne recopie pas aveuglément l'annuaire LDAP : une synchronisation affiche d'abord les
-différences, et les fiches validées à la main sont protégées (voir
+différences, et les confirmations d'appartenance ne sont jamais touchées (voir
 [Statuts des personnes](/donnees/statuts-des-personnes/)).
 
 Sur certaines instances, l'annuaire est aussi recopié chaque nuit dans un document Grist en

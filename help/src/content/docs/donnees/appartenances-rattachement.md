@@ -81,10 +81,10 @@ Voir [Saisir des dates d'emploi imprécises](/guides/personnes/dates-imprecises/
 
 ## Ce que les dates changent
 
-- **Le statut** : une fin d'emploi **et** une fin d'appartenance passées font passer la
-  personne en **Parti**, même si sa fiche est validée (voir
-  [Statuts des personnes](/donnees/statuts-des-personnes/#1-le-départ-certain)). Pour une
-  personne sans compte dans l'établissement, la fin d'emploi seule suffit.
+- **Le statut** : une fin d'appartenance passée fait passer la personne en **Parti** de ce
+  laboratoire, même si son emploi continue ; une fin d'emploi passée la fait partir de
+  l'établissement (voir
+  [Statuts des personnes](/donnees/statuts-des-personnes/#comment-la-présence-est-calculée)).
 - **L'export vers CRISalid** : les dates de l'appartenance principale sont transmises, ce
   qui permet de dater les publications moissonnées.
 - Une période n'est « passée » qu'une fois **entièrement** écoulée : une fin `2026` compte à

@@ -1,6 +1,6 @@
 ---
-title: "Correct a person's status or affiliation"
-description: "Validate a record by hand or import a validated list so that it prevails over the directory."
+title: "Confirm a membership or declare a departure"
+description: "Confirm that a person belongs to a laboratory, declare their departure with a date, or import a laboratory's reliable list."
 sidebar:
   order: 3
 ---
@@ -9,94 +9,109 @@ import QuiOu from '../../../../../components/QuiOu.astro';
 
 <QuiOu
 	profils="All profiles for a single record; technical administrators with access to the whole institution for importing a list"
-	menu="People › record › Validate the record; People › Synchronise › Import a validated list"
-	disponibilite="instances where statuses and manual validation are enabled"
+	menu="People › record › Confirm the membership; People › Synchronise › Import a reliable list"
+	disponibilite="instances where presence is enabled"
 />
 
-A person's presence is calculated from the LDAP directory and the employment dates, which
-are sometimes late or incomplete. When you know for sure that a person is present, leaving
-or has left, you **validate their record**: your information prevails over the calculation
-for 18 months.
+A person's presence is calculated from the end dates and the LDAP directory
+([Statuses of people](/en/donnees/statuts-des-personnes/)): no status entered by hand
+prevails. Two actions remain manual:
 
-## Before validating: correct the data
+- **confirm the membership** when a reliable source (the laboratory's list, a direct check)
+  names the person: this is what makes them count among the laboratory's **members**;
+- **declare a departure** by entering an end-of-membership **date**.
 
-Many status errors come from missing data. First check on the record:
+## First of all: correct the data
+
+Many presence errors come from missing or outdated data. First check on the record:
 
 - the **employing institution**: a CNRS or Inserm researcher must have their organisation as
-  employer, otherwise their hosted LDAP account decides their presence and they appear in
-  **Internal staff**;
-- the **end dates**: a person who has left must have an **employment end** and a
-  **membership end**. The **→ employment end** button copies one into the other;
-- the **laboratory and team** in the Memberships card, and the primary affiliation.
+  employer, otherwise their hosted LDAP account decides their presence and they appear among
+  the **Internal staff**;
+- the **employment end**: a past contract end makes the person **Left**. If they are still
+  there, enter the new end (or clear it);
+- the **laboratory and team** in the Memberships card, and the main affiliation.
 
-Save. If the calculated presence is then correct, a validation is only useful to protect the
-record from the next directory updates.
-
-## Validate a record
+## Confirm a membership
 
 1. Open the person's record.
-2. Click **Validate the record**.
-3. Choose the **Validated presence**: Present, Leaving or Left. The employer is not
-   validated: it is filled in on the record.
-4. Choose the **Scope**: the status (the presence), the affiliation, or both.
-5. Enter the **Source**: where your information comes from (for example “Lab survey 2026,
-   HR list”). The date and your identifier are added automatically.
-6. Click **Validate**.
+2. Click **Confirm the membership**.
+3. If the person belongs to several laboratories, choose the **membership**.
+4. Fill in the **Source**: where your information comes from (for example “2026 lab survey”).
+   Today's date and your identifier are added automatically.
+5. Click **Confirm**.
 
-The **Validated** badge appears next to the presence.
+The **Confirmed** badge appears next to the presence. The presence itself does not change.
 
-### Review or remove a validation
+On a membership that is already confirmed, the button becomes **Membership confirmed**:
 
-On a validated record, the **Validate the record** button becomes **Validated record**.
-Click it:
+- **Confirm again** resets the date to today, for example on a membership **To confirm
+  again**;
+- **Remove the confirmation** deletes it, for example after a record mix-up.
 
-- **Revalidate** resets the date to today, for example after checking an **Expired** record
-  again;
-- **Unvalidate** removes the validation: the calculated presence applies again.
+## Declare a departure
 
-## Validate a list in one go
+1. On the record, click **Confirm the membership**, then the **Declare a departure** tab.
+2. Choose the membership that ends.
+3. Enter the **end of membership**: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. The date is required.
+4. Click **Declare the departure**.
 
-When a laboratory sends the list of its members, you can validate all the records at once.
+A past date makes the person **Left** from that laboratory; a date within the next 3 months
+makes them **Leaving**. A departure from the institution (end of contract, retirement) goes in
+the **employment end**, General tab of the record.
 
-1. In **People**, open **Synchronise › Import a validated list**.
-2. Paste the list (columns **name**, **email**, **uid**, **status**, separated by commas,
-   semicolons or tabs) or load a CSV file. A list of names only, without a header, also
-   works.
-3. Fill in the **Source (traceability)**, the **Validation date**, the **Validation scope**
-   and the **Default presence** (used for rows without a status; a status column saying
-   “internal” or “external” counts as “present”).
-4. Click **Analyse matching**. Druid finds each row by uid, then e-mail, then name, and
-   shows three lists:
-   - **Records that will be validated**;
-   - **Homonyms**: several records match, nothing is applied;
-   - **Not found**: no record matches.
-5. Check the first list, then click **Validate N records**.
+**Directory — departure announced without a date** tasks ask for exactly this: enter the end
+of membership, or confirm the membership if the person stays.
 
-Then handle the homonyms and the rows not found by hand, record by record.
+## Import a laboratory's reliable list
+
+When a laboratory sends the list of its members, you confirm all the memberships at once and
+write the departures it announces.
+
+1. In **People**, open **Synchronise › Import a reliable list**.
+2. Choose the **Lab of the list**: a list only confirms memberships of its own laboratory.
+3. Paste the list (columns **name**, **email**, **uid**, **status**, **end date**, separated
+   by commas, semicolons or tabs) or load a CSV file. A list of names only, without a header,
+   also works.
+4. Fill in the **Source (traceability)**, the **Date of the list** and the **Default
+   presence**, used for lines without a status:
+   - **Present**: the membership is confirmed;
+   - **Left**: the membership ends on the date of the line, otherwise on the date of the list;
+   - **Leaving**: the membership ends on the date of the line, which is required.
+5. Click **Analyse matching**. Druid finds each line by uid, then email, then name, and shows:
+   - **Memberships that will be confirmed**;
+   - **Memberships that will end**;
+   - **Not applied — to look at by hand**: departure without a date, membership already
+     ended, person not in this laboratory, unreadable date;
+   - **Homonyms** and **Not found**.
+6. A person the list says is present while their employment end is past stays **Left**: tick
+   **clear the employment end** on their line if the list tells you so.
+7. Check, then apply.
+
+Then handle the lines not applied, the homonyms and the people not found by hand, record by
+record.
 
 ## What happens next
 
-- The validation is written immediately to the directory, with its source, date and author.
-- The following synchronisations with the LDAP directory do not change the validation. If
-  the directory or the employment end later report a departure, the record moves to
-  **Leaving** or **Left** on its own and the badge becomes **Validation superseded**: nothing
-  to validate again.
-- Validated records become **members** of the structure for the dashboard (*Headcount*
-  scope), at the next regeneration.
-- After **18 months**, the badge changes to **Expired**: the validation still applies, but
-  the record needs checking again.
+- The confirmation and the ends of membership are written immediately, with their source,
+  date and author.
+- Synchronisations with the LDAP directory do not touch the confirmations. If the directory
+  or an employment end signals a departure, the presence follows on its own.
+- Confirmed memberships count among the structure's **members** for the dashboard
+  (*Headcount* scope), at the next regeneration.
+- After **18 months**, the badge changes to **To confirm again**: the confirmation still
+  counts, but it needs reviewing.
 
 ## Known limitations
 
-- **A departure observed after the validation prevails**: LDAP account closed or closing,
-  employment end past or near (**Validation superseded** badge). See
-  [Statuses of people](/en/donnees/statuts-des-personnes/#2-manual-validation).
-- **The import matches by name as a last resort**: two people with the same name are
-  classified as homonyms, never validated at random. Prefer lists with e-mail or uid.
-- **A validation applies to one record**: a person with two records (two laboratories) must
-  be validated on each.
-- **The import is reserved** for technical administrators with access to the whole
-  institution. Other profiles validate record by record, or send the list to
+- **A confirmation does not bring back a person who has left**: if a past end date or the
+  LDAP account make them Left, correct the date or the account.
+- **The import matches by name as a last resort**: two people with the same name are listed
+  as homonyms, never confirmed at random. Prefer lists with email or uid.
+- **A person in two laboratories** has two memberships: each one is confirmed with the list of
+  its laboratory.
+- **The import is restricted** to technical administrators with access to the whole
+  institution. Other profiles confirm record by record, or send the list to
   [support](/en/guides/support/).
 
 ## See also

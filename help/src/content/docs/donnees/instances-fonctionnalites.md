@@ -22,7 +22,7 @@ dispose pas de la fonction, ou que votre profil ne la permet pas.
 | Fonction | Ce qu'elle apporte | Ce qui manque sans elle |
 |---|---|---|
 | **Annuaire LDAP de l'établissement** | Statuts calculés depuis l'état des comptes, synchronisation des grades et dates d'emploi, page **Alignement LDAP**, import des structures. | Statuts et données d'emploi saisis à la main ; pas d'onglet LDAP. |
-| **Statuts et validation manuelle** | Présence (Présent/Départ/Parti), raccourci Personnels internes, pastilles de validation, import de listes fiabilisées. | Pas de colonne Présence ni de validation. |
+| **Présence** | Présence (Présent/Départ/Parti), raccourci Personnels internes, confirmation des appartenances, import de listes fiables. | Pas de colonne Présence ni de confirmation. |
 | **Relance des recherches d'identifiants** | Boutons **Rechercher manquants**, **Rechercher partout**, **Vérifier les existants** sur la page d'alignement. | Les candidats sont calculés par l'équipe technique ; la page permet toujours de les valider. |
 | **Alignement IdRef enrichi** | Choix entre homonymes IdRef affiné grâce au graphe CRISalid. | Recherche IdRef simple, par nom et dates. |
 | **Console ETL** | Régénération des tableaux de bord depuis Druid, configuration des structures, contrôle des affiliations. | Tableaux de bord régénérés hors de Druid. |
@@ -58,8 +58,8 @@ communication n'existent pas.
 ## Exemple
 
 Sur une instance **reliée** à l'annuaire LDAP et à CRISalid, une directrice de laboratoire
-voit le statut de chaque membre calculé depuis l'annuaire, peut valider les fiches de son
-labo, et les identifiants qu'elle fait compléter partent vers CRISalid.
+voit le statut de chaque membre calculé depuis l'annuaire, peut confirmer les appartenances à
+son labo, et les identifiants qu'elle fait compléter partent vers CRISalid.
 
 Sur une instance **autonome**, la même personne consulte l'annuaire et les tableaux de bord,
 mais les statuts ne sont pas affichés et l'export vers CRISalid n'est pas proposé.

@@ -10723,8 +10723,8 @@ msgstr "Pas d'effectifs en cache pour cette structure."
 #. placeholder {2}: stats.non_valides_ignores ?? 0
 #. placeholder {3}: stats.departs_ignores ?? 0
 #: components/etl/EtlMaintenancePanels.tsx:86
-msgid "Out of {0} row(s) LABO = {laboAcronym} in the directory: {1} validated kept, {2} unvalidated ignored, {3} departing ignored."
-msgstr "Sur {0} ligne(s) LABO = {laboAcronym} dans l'Annuaire : {1} validée(s) retenue(s), {2} non validée(s) ignorée(s), {3} en départ ignorée(s)."
+msgid "Out of {0} row(s) LABO = {laboAcronym} in the directory: {1} confirmed kept, {2} unconfirmed ignored, {3} departing ignored."
+msgstr "Sur {0} ligne(s) LABO = {laboAcronym} dans l'Annuaire : {1} confirmée(s) retenue(s), {2} non confirmée(s) ignorée(s), {3} en départ ignorée(s)."
 
 #: components/etl/EtlMaintenancePanels.tsx:111
 msgid "Collapse the preview"

@@ -51,9 +51,9 @@ quand elle vient du LDAP, qui donne toujours une date complète.
 ## Ce qui se passe ensuite
 
 - La date est enregistrée **avec sa précision** : `2025` reste `2025`.
-- Le **statut** est recalculé : une fin d'emploi **et** une fin d'appartenance passées font
-  passer la personne en **Parti** (voir
-  [Statuts des personnes](/donnees/statuts-des-personnes/#1-le-départ-certain)).
+- Le **statut** est recalculé : une fin d'appartenance passée fait passer la personne en
+  **Parti** de ce laboratoire, une fin d'emploi passée en **Parti** de l'établissement (voir
+  [Statuts des personnes](/donnees/statuts-des-personnes/#1-la-fin-dappartenance-passée)).
 - Vers CRISalid, une date imprécise est transmise comme la borne de sa période : premier
   jour pour un début, dernier jour pour une fin.
 

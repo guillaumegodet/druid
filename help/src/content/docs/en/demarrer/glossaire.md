@@ -16,15 +16,16 @@ Terms are grouped by theme. Each definition links to the page that explains it i
 - **uid**: the person's identifier in the institution's LDAP directory. External people
   (without an account) get a dummy uid starting with `ext_`.
 - **Presence**: *Present*, *Leaving* (end announced) or *Left* (no longer here). Calculated
-  automatically, unless validated by hand. In October 2026 it replaced the *Internal /
+  automatically from the dates and the LDAP directory. In October 2026 it replaced the *Internal /
   External* status, which mixed up presence and employer. → [Statuses of people](/en/donnees/statuts-des-personnes/)
 - **Internal staff**: a shortcut of the list, people still in the unit (present or
   leaving) and employed by the institution. → [Statuses of people](/en/donnees/statuts-des-personnes/)
 - **LDAP account**: the person's account in the institution's directory (active, closing,
   none); it only decides the presence for the institution's staff.
-- **Validation**: manual confirmation of the presence and/or the affiliation of a record, with
-  a source and a date. It prevails over the automatic calculation for 18 months, after which
-  the record is flagged *expired*. → [Statuses of people](/en/donnees/statuts-des-personnes/#manual-validation)
+- **Membership confirmation**: a reliable source (the laboratory's list, a check) saw the person in the
+  laboratory, on a date. It defines a laboratory's members without changing the presence; after 18 months,
+  the membership is *to confirm again*. In December 2026 it replaced the *validation*, which imposed a status.
+  → [Statuses of people](/en/donnees/statuts-des-personnes/#membership-confirmation)
 - **Emeritus**: a retired academic or researcher who keeps a research activity. Druid gives
   them a grade of their own (MCFEM, DREM, PREM). → [Statuses of people](/en/donnees/statuts-des-personnes/#emeritus-and-retired-staff)
 - **Employment**: the employment contract: employer, grade, start and end dates. Not to be
@@ -79,7 +80,7 @@ Terms are grouped by theme. Each definition links to the page that explains it i
 ## Publications and dashboard
 
 - **Scope**: for the dashboard, *Affiliation* (all publications signed by the structure) or
-  *Headcount* (those with at least one author recognised among the validated members).
+  *Headcount* (those with at least one author recognised among the confirmed members).
   → [Publications and attribution](/en/donnees/publications-attribution/#the-two-scopes-of-the-dashboard)
 - **Signature charter**: the affiliation form recommended by the institution; the dashboard
   measures how well publications comply with it. → [Publications and attribution](/en/donnees/publications-attribution/)

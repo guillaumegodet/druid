@@ -1,6 +1,6 @@
 ---
 title: "Lire une fiche chercheur"
-description: "Ce que contient une fiche : identifiants, emploi, appartenances, validation, présence médias."
+description: "Ce que contient une fiche : identifiants, emploi, appartenances, confirmation, présence médias."
 sidebar:
   order: 2
 ---
@@ -13,7 +13,7 @@ import QuiOu from '../../../../components/QuiOu.astro';
 />
 
 La fiche réunit tout ce que Druid sait d'une personne dans une structure. C'est là que l'on
-vérifie une information, qu'on la corrige et qu'on valide la fiche.
+vérifie une information, qu'on la corrige et qu'on confirme une appartenance.
 
 ## Ouvrir une fiche
 
@@ -26,11 +26,12 @@ vérifie une information, qu'on la corrige et qu'on valide la fiche.
 
 - **Nom, photo et présence** (Présent, Départ, Parti), la clé **LDAP** si la personne a un
   compte dans l'annuaire de l'établissement (« en fermeture » s'il va fermer), et la pastille de
-  validation si la fiche a été validée : **Validé**, **Périmé** ou **Validation dépassée** (départ constaté depuis la validation). Le
-  survol de la pastille indique la source et la date de la validation.
+  confirmation si l'appartenance a été confirmée : **Confirmée** ou **À reconfirmer** (plus de
+  18 mois). Le survol de la pastille indique la source et la date de la confirmation.
 - **UID** : l'identifiant de la personne dans l'annuaire de l'établissement (ou `ext_…`
   pour une personne extérieure), et la date de dernière synchronisation.
-- Les boutons d'action : **Valider la fiche** (ou **Fiche validée**), **Signaler une
+- Les boutons d'action : **Confirmer l'appartenance** (ou **Appartenance confirmée**), qui
+  permet aussi de **déclarer un départ**, **Signaler une
   correction** (administrateurs), **Export PDF** et **Enregistrer**.
 
 Selon la fiche et votre instance, l'en-tête propose aussi **Annuaire** (la page de la
@@ -96,11 +97,11 @@ les tableaux de bord à leur prochaine régénération.
 ## Limites connues
 
 - **Une personne peut avoir plusieurs fiches** (une par laboratoire). La fiche affiche
-  toutes ses appartenances, mais la validation et l'enregistrement portent sur la fiche
-  ouverte.
-- **La présence ne se modifie pas directement** : elle est calculée. Pour la corriger, validez la
-  fiche ou renseignez les dates de fin (voir
-  [Corriger le statut ou le rattachement](/guides/personnes/fiabiliser-statut-rattachement/)).
+  toutes ses appartenances, mais l'enregistrement porte sur la fiche ouverte ; une
+  confirmation porte sur une appartenance.
+- **La présence ne se modifie pas directement** : elle est calculée à partir des dates et de
+  l'annuaire LDAP. Pour la corriger, renseignez les dates de fin ou déclarez un départ (voir
+  [Confirmer une appartenance ou déclarer un départ](/guides/personnes/fiabiliser-statut-rattachement/)).
 
 ## Voir aussi
 
