@@ -17,6 +17,7 @@ import { normalizeAcronym } from '../../normalize';
 import { normalizeFuzzyDate } from '../../dates';
 import { normalizeHrId } from '../../hrId';
 import { parseFteCell, FTE_COLUMNS } from '../../fte';
+import { dropThesesOfFormerIdref } from '../../thesisStore';
 import { HR_ID_COLUMN } from '../../hrId';
 import { STATUT_DYNA_MAP } from '../../ldapCodes';
 import { fromGristDate, fromGristFuzzyDate, parseMultiLabel } from '../gristMapping';
@@ -424,6 +425,8 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
       await removed('idhal_i', before.filter((v) => !ids.includes(v) && v !== primaryNow));
       delete extra[HAL_ID_NUM_SECONDARY_COLUMN];
     }
+    // A thesis found with an IdRef the record no longer carries belonged to that IdRef (often a homonym's).
+    await dropThesesOfFormerIdref(trx, [personId]);
     // OpenAlex A-ids: written only by the record form (it sends r.baseIdentifiers) and only when the person changed
     // them, so that a list sync_openalex rewrote in the meantime is kept, and an import that does not carry the field
     // never empties it. A removed A-id is « Rejeté » for the OpenAlex alignment (it does not come back).

@@ -16,6 +16,7 @@ import {
   type InboundAction, type InboundConflictKind, type InboundEffect, type InboundPersonState, type InboundPlan,
 } from './inboundActions';
 import { lockGraphActions } from './pg';
+import { dropThesesOfFormerIdref } from '../thesisStore';
 
 export type InboundMode = 'off' | 'dry-run' | 'on';
 const MODES: InboundMode[] = ['off', 'dry-run', 'on'];
@@ -153,6 +154,7 @@ const applyInboundEffects = async (trx: Transaction<DB>, p: LoadedPerson, a: Inb
       }
     }
   }
+  if (a.scheme === 'idref') await dropThesesOfFormerIdref(trx, [p.personId]);
 };
 
 /** The graph applied the same message: the known state follows (one value per type, as in the graph). */

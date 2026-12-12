@@ -12,7 +12,7 @@
  */
 import { checkStorageEnv, closeDatabases, databaseFromEnv } from '../lib/directory/jobStorage';
 import { parseThesesPerson, phdOf, THESES_PERSON_API, type Thesis } from '../lib/thesis';
-import { createThesisStore, type ThesisCheckTarget } from '../lib/thesisStore';
+import { createThesisStore, dropThesesOfFormerIdref, type ThesisCheckTarget } from '../lib/thesisStore';
 
 const args = process.argv.slice(2);
 const option = (name: string): string | undefined => args.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -42,6 +42,11 @@ async function main() {
   checkStorageEnv(process.env);
   const db = databaseFromEnv(process.env);
   const store = createThesisStore(db);
+  // Theses of an IdRef removed or replaced since its check (any path: merge, script, SQL): dropped first.
+  if (!DRY_RUN) {
+    const cleared = await dropThesesOfFormerIdref(db);
+    if (cleared) console.log(`theses: ${cleared} people no longer carry the IdRef of their check, their theses.fr theses dropped`);
+  }
   const targets = await store.due({ limit: LIMIT, maxAgeDays: MAX_AGE_DAYS, uids: UIDS });
   console.log(`theses: ${targets.length} people to check${DRY_RUN ? ' (dry run)' : ''}`);
   const stats = { checked: 0, unknown: 0, withPhd: 0, inProgress: 0, errors: 0 };
