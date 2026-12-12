@@ -87,6 +87,11 @@ date entered as a year only (`2026`) is only “past” once the whole year is o
 A person classified as **retired** by human resources, **with no trace of emeritus status**,
 is **Left**. See [Emeritus and retired staff](#emeritus-and-retired-staff).
 
+Human resources often classify a person as retired a few months **before** they leave. As long as
+the departure date is still to come, the rule does not apply: that date is the record's
+**employment end** or, failing it, the end date of the account in the LDAP directory. Within three
+months the person is **Leaving**; before that, they stay **Present**.
+
 ### 3. The LDAP directory, for the institution's staff
 
 When the employer is the institution or is not specified, and the record has a real uid:
@@ -141,7 +146,7 @@ Druid assigns an **emeritus grade** based on the original corps:
 | All others (professors, PU-PH, research fellows, unknown corps) | **PREM** |
 
 An emeritus keeps the presence given by the LDAP directory (most often **Present**).
-Conversely, a **retired person without emeritus status** becomes **Left**.
+Conversely, a **retired person without emeritus status** becomes **Left** once their departure date has passed.
 
 ## Membership confirmation
 

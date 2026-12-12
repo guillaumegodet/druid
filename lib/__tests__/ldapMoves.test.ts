@@ -51,6 +51,11 @@ describe('ldap_moves.cjs', () => {
       .toEqual({ state: 'A', subState: 'SupannSursis', start: '2026-08-31', end: '' });
     expect(M.parseAccountState(['{COMPTE}A:SupannActif::20261231'])).toEqual({ state: 'A', subState: 'SupannActif', start: '', end: '2026-12-31' });
     expect(M.parseAccountState(['{VPN}A'])).toBeNull();
+    // End of an active account only (the retirement date of a person filed under « RETRAITE »).
+    expect(M.activeAccountEnd(['{COMPTE}A:SupannActif::20270226', '{UAI:0000000X:CLOUD}I::20180112:20270226'])).toBe('2027-02-26');
+    expect(M.activeAccountEnd(['{COMPTE}A:SupannSursis:20261201:'])).toBe('');
+    expect(M.activeAccountEnd(['{COMPTE}A:SupannActif::'])).toBe('');
+    expect(M.activeAccountEnd([])).toBe('');
   });
 
   it('departure = grace period, lock or inactive, never a pre-created or active account', () => {

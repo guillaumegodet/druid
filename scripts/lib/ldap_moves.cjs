@@ -44,6 +44,16 @@ function parseAccountState(values) {
   return { state, subState, start: isoDay(start), end: isoDay(end) };
 }
 
+/**
+ * Planned end of an account still active (« {COMPTE}A:SupannActif::<end> »), YYYY-MM-DD or ''. For a person the HR
+ * category already calls « RETRAITE », it is the retirement date: a retiree has no supannEmpProfil, hence no
+ * [datefin=…] (scripts/lib/presence.mjs).
+ */
+function activeAccountEnd(values) {
+  const acc = parseAccountState(values);
+  return acc && acc.state === 'A' && acc.subState === 'SupannActif' ? acc.end : '';
+}
+
 /** Account state meaning the person left: grace period, lock or inactive — not a pre-created account. */
 const isDepartureState = (acc) => !!acc && acc.subState !== 'SupannPrecree'
   && ((acc.state === 'A' && acc.subState === 'SupannSursis') || acc.state === 'S' || acc.state === 'I');
@@ -114,4 +124,4 @@ async function findLdapMoves(since) {
   }
 }
 
-module.exports = { findLdapMoves, parseAccountState, isDepartureState, toLdapDay };
+module.exports = { findLdapMoves, parseAccountState, activeAccountEnd, isDepartureState, toLdapDay };

@@ -80,7 +80,8 @@ La **présence** se déduit des sources seules ([décision 0017](decisions/0017-
 dans cet ordre (`scripts/lib/presence.mjs`, partagé par `lib/presence.ts` et `scripts/sync_tasks.cjs`) :
 
 1. fin d'appartenance passée : `PARTI` (de cette unité, même si l'emploi continue) ;
-2. retraité sans éméritat : `PARTI` ;
+2. retraité sans éméritat : `PARTI`, sauf départ en retraite à venir (fin d'emploi, à défaut fin du compte LDAP
+   `accountEnd` du cache) : `DEPART` dans les trois mois, sinon les règles suivantes ;
 3. compte LDAP disparu (`PARTI`) ou en fermeture (`DEPART`), sauf pour une personne employée par un autre
    établissement, et seulement si le cache LDAP est chargé ;
 4. fin d'emploi passée (`PARTI`) ou dans les trois mois (`DEPART`) ;

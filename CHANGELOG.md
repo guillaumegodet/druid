@@ -24,6 +24,12 @@ données à exécuter au déploiement).
   d'un an à laquelle il manque le type, la date d'arrivée ou l'équipe ; personne comptée partie ou sur le départ
   (compte LDAP, retraite) dont la fiche n'a aucune date de fin. Chaque tâche se ferme seule une fois la fiche complétée.
 
+### Modifié
+- **Retraite à venir** : une personne que les RH classent déjà « RETRAITE » n'est plus « Parti » tant que la date de
+  son départ est à venir. Cette date est la fin d'emploi de la fiche ou, à défaut, la fin de son compte LDAP
+  (`supannRessourceEtatDate`, désormais relevée par la synchronisation LDAP dans `accountEnd`) : à moins de trois mois
+  « Départ », avant « Présent ». Sans date ou une fois la date passée, rien ne change : « Parti ».
+
 ### Migration
 - Table `membership_unknown` (`20261212120000_membership_unknown.sql`, réponses « inconnu » des indicateurs de
   « Mon suivi »), auditée.

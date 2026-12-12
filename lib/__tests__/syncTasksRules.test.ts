@@ -495,8 +495,12 @@ describe('« Mon suivi » rules', () => {
 
   it('depart_a_dater: counted gone or leaving from a source without a date, and no end at all', () => {
     const present = rec(3, { uid_dyna: 'c-c', LABO: 'LS2N' });
+    // Retirement still to come, dated by the end of the LDAP account only: soon (a task), or far off (present).
+    const inMonths = (n: number) => { const d = new Date(); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 10); };
+    const soon = inMonths(1);
     const c = ctx({
-      ldap: { 'b-b': { etat: 'D', dateFin: '2027-01-31' }, 'c-c': { etat: 'N' }, 'e-e': { etat: 'N' } },
+      ldap: { 'b-b': { etat: 'D', dateFin: '2027-01-31' }, 'c-c': { etat: 'N' }, 'e-e': { etat: 'N' },
+        'g-g': { etat: 'N', categorie: 'RETRAITE', accountEnd: soon }, 'h-h': { etat: 'N', categorie: 'RETRAITE', accountEnd: inMonths(9) } },
       annuaire: [
         rec(1, { uid_dyna: 'a-a', LABO: 'LS2N' }),   // account gone
         rec(2, { uid_dyna: 'b-b', LABO: 'LS2N' }),   // closing
@@ -504,10 +508,13 @@ describe('« Mon suivi » rules', () => {
         rec(4, { uid_dyna: 'd-d', LABO: 'LS2N', affiliation_end_date: '2024-06' }),   // gone with a date
         rec(5, { uid_dyna: 'e-e', LABO: 'LS2N', TYPE_EMPLOI: 'RETRAITE' }),   // retired
         rec(6, { uid_dyna: 'f-f', LABO: 'zzz' }),   // parked
+        rec(7, { uid_dyna: 'g-g', LABO: 'LS2N' }),   // retiring within three months
+        rec(8, { uid_dyna: 'h-h', LABO: 'LS2N' }),   // retiring in nine months: present
       ],
     });
     const out = RULES.depart_a_dater.detect(c);
-    expect(out.map((x: { key: string }) => x.key)).toEqual(['a-a', 'b-b', 'e-e']);
+    expect(out.map((x: { key: string }) => x.key)).toEqual(['a-a', 'b-b', 'e-e', 'g-g']);
+    expect(out[3].description).toContain(`sur le départ (départ en retraite dans moins de 3 mois (fin du compte LDAP : ${soon}))`);
     expect(out[0].description).toContain('partie (compte LDAP a-a disparu)');
     expect(out[1].description).toContain('sur le départ (compte LDAP b-b en fermeture (fin annoncée par le LDAP : 2027-01-31))');
     expect(out[2].description).toContain('retraité sans éméritat');
