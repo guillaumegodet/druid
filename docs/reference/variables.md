@@ -20,8 +20,8 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 
 | Variable | Lue par | Défaut | Guide | Fichiers |
 |---|---|---|---|---|
-| `AFFILIATION_HISTORY_CONFIG` | scripts, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/sync_affiliation_history.cjs:77`, `server.cjs:3623` |
-| `AFFILIATION_HISTORY_DIR` | scripts, serveur | `affiliation_history` | [oui](../exploitation/configuration.md) | `scripts/sync_affiliation_history.cjs:52`, `server.cjs:3461` |
+| `AFFILIATION_HISTORY_CONFIG` | scripts, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/sync_affiliation_history.cjs:77`, `server.cjs:3629` |
+| `AFFILIATION_HISTORY_DIR` | scripts, serveur | `affiliation_history` | [oui](../exploitation/configuration.md) | `scripts/sync_affiliation_history.cjs:52`, `server.cjs:3467` |
 | `ALLOW_ANONYMOUS_WRITES` | Functions |  |  | `functions/api/calls/[[path]].js:70`, `functions/api/network/[[path]].js:141`, `functions/api/report-ai.js:21`, `functions/api/reports/[[path]].js:40` (+1) |
 | `APP_URL` | serveur | `http://localhost:3006` | [oui](../exploitation/configuration.md) | `server.cjs:58` |
 | `ASSETS` | Functions |  |  | `functions/_lib/instanceAssets.js:91`, `functions/_lib/network.js:25`, `functions/_lib/storage.js:32` |
@@ -127,9 +127,9 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 | `SAAS_TERMS_URL` | Functions |  |  | `functions/start/[[path]].js:164` |
 | `SAAS_WORKER_NAME` | scripts |  |  | `scripts/saas/runner.ts:44` |
 | `SAAS_WORK_DIR` | scripts |  |  | `scripts/saas/runner.ts:55` |
-| `SCOPUS_API_KEY` | scripts, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/sync_scopus.cjs:59`, `server.cjs:3979` |
-| `SCOPUS_API_KEY_2` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:3979` |
-| `SCOPUS_KEY1_RESERVE` | scripts, serveur | `0.3` | [oui](../exploitation/configuration.md) | `scripts/sync_scopus.cjs:90`, `server.cjs:3981` |
+| `SCOPUS_API_KEY` | scripts, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/sync_scopus.cjs:59`, `server.cjs:3985` |
+| `SCOPUS_API_KEY_2` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:3985` |
+| `SCOPUS_KEY1_RESERVE` | scripts, serveur | `0.3` | [oui](../exploitation/configuration.md) | `scripts/sync_scopus.cjs:90`, `server.cjs:3987` |
 | `SESSION_SECRET` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:283` |
 | `SHOW_PRESENCE` | Functions |  |  | `functions/_lib/instance.js:52` |
 | `SHOW_STATUS_VALIDATION` | Functions |  |  | `functions/_lib/instance.js:52` |

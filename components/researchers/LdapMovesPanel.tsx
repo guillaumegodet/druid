@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { RefreshCw, RotateCw, UserPlus, UserMinus, AlertTriangle, CheckCircle2, CalendarClock } from 'lucide-react';
+import { RefreshCw, RotateCw, UserPlus, UserMinus, UserCheck, AlertTriangle, CheckCircle2, CalendarClock } from 'lucide-react';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import type { Researcher, Structure } from '../../types';
 import {
-  LdapMoves, LdapAccountState, LdapDeparture, buildArrivals, buildDepartures, defaultSince, fetchLdapMoves,
+  LdapArrival, LdapMoves, LdapAccountState, LdapDeparture, buildArrivals, buildDepartures, defaultSince, fetchLdapMoves,
 } from '../../lib/ldapMoves';
 import { DEFAULT_HIDDEN_CATEGORIES } from '../../lib/ldapCategories';
 import { formatFuzzyDate } from '../../lib/dates';
@@ -13,6 +13,8 @@ import { usePersistedState } from '../../lib/usePersistedState';
 import { PresenceBadge } from './PresenceBadge';
 import { PixelBtn } from './alignAtoms';
 import { normalizeAcronym } from '../../lib/normalize';
+import { canSeeStructure } from '../../lib/auth';
+import { ArrivalAttachModal } from '../followUp/ArrivalAttachModal';
 
 /**
  * « Arrivals and departures » tab of the LDAP alignment page: staff accounts created since a date
@@ -28,6 +30,9 @@ interface Props {
   structures: Structure[];
   /** Opens the creation form for this uid, filled from LDAP (absent = read-only right). */
   onCreate?: (uid: string) => void;
+  /** « Attach » (« Mon suivi »): the record created from LDAP with its membership confirmed, then this reload of the
+   * directory (absent = no « Attach »). */
+  onAttached?: () => void;
   onOpenResearcher: (researcher: Researcher) => void;
   /** Writes the departure on the uid's rows (absent = read-only right). */
   onMarkDeparted?: (departure: LdapDeparture, accountLabel: string) => Promise<void>;
@@ -51,7 +56,7 @@ const Chip: React.FC<{ children: React.ReactNode; title?: string }> = ({ childre
 const th = 'px-3 py-2 text-left text-[10.5px] font-bold uppercase tracking-[.06em] text-muted-lighter dark:text-[#8f897c] whitespace-nowrap';
 const td = 'px-3 py-2 align-top text-[12.5px] text-ink dark:text-[#e7e2d6]';
 
-export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCreate, onOpenResearcher, onMarkDeparted, lab = null }) => {
+export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCreate, onAttached, onOpenResearcher, onMarkDeparted, lab = null }) => {
   const { t } = useLingui();
   const [since, setSince] = usePersistedState<string>('druid.ldapMoves.since', defaultSince());
   const [view, setView] = usePersistedState<MovesView>('druid.ldapMoves.view', 'arrivals');
@@ -62,6 +67,7 @@ export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCre
   const [error, setError] = useState('');
   const [busy, setBusy] = useState<Record<string, 'saving' | 'done' | string>>({});
   const requestRef = useRef(0);
+  const [attaching, setAttaching] = useState<LdapArrival | null>(null);
 
   const load = async (date: string) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
@@ -85,6 +91,9 @@ export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCre
   }, [since]);
 
   const labKey = lab ? normalizeAcronym(lab) : '';
+  /** Labs an arrival can be attached to: its LDAP labs within the scope, the card's lab first. */
+  const attachLabsOf = (a: LdapArrival): string[] => a.labs.filter(canSeeStructure)
+    .sort((x, y) => Number(normalizeAcronym(y) === labKey) - Number(normalizeAcronym(x) === labKey));
   const arrivals = useMemo(() => buildArrivals(moves?.arrivals ?? [], researchers, structures)
     .filter((a) => !labKey || a.labs.some((l) => normalizeAcronym(l) === labKey)), [moves, researchers, structures, labKey]);
   const departures = useMemo(() => buildDepartures(moves?.departures ?? [], researchers)
@@ -176,7 +185,7 @@ export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCre
                       <th className={th}><Trans>Lab</Trans></th>
                       <th className={th}><Trans>Account created</Trans></th>
                       <th className={th}><Trans>Contract end</Trans></th>
-                      {onCreate && <th className={th} />}
+                      {(onCreate || onAttached) && <th className={th} />}
                     </tr>
                   </thead>
                   <tbody>
@@ -197,11 +206,20 @@ export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCre
                             : formatFuzzyDate(a.createdAt) || '—'}
                         </td>
                         <td className={`${td} whitespace-nowrap`}>{formatFuzzyDate(a.dateFin) || '—'}</td>
-                        {onCreate && (
+                        {(onCreate || onAttached) && (
                           <td className={`${td} text-right`}>
-                            <button className="btn-pill" onClick={() => onCreate(a.uid)} title={t`Open the creation form filled from LDAP`}>
-                              <UserPlus className="w-4 h-4" /><Trans>Create</Trans>
-                            </button>
+                            <div className="flex justify-end gap-1.5">
+                              {onAttached && attachLabsOf(a).length > 0 && (
+                                <button className="btn-pill" onClick={() => setAttaching(a)} title={t`Create the record in the lab with its arrival date, type and team`}>
+                                  <UserCheck className="w-4 h-4" /><Trans>Attach</Trans>
+                                </button>
+                              )}
+                              {onCreate && (
+                                <button className="btn-pill" onClick={() => onCreate(a.uid)} title={t`Open the creation form filled from LDAP`}>
+                                  <UserPlus className="w-4 h-4" /><Trans>Create</Trans>
+                                </button>
+                              )}
+                            </div>
                           </td>
                         )}
                       </tr>
@@ -282,6 +300,10 @@ export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCre
           {' · '}
           <Plural value={moves.departures.length} one="# account left since this date (all staff)" other="# accounts left since this date (all staff)" />
         </footer>
+      )}
+      {attaching && onAttached && (
+        <ArrivalAttachModal arrival={attaching} labs={attachLabsOf(attaching)} structures={structures}
+          onClose={() => setAttaching(null)} onAttached={onAttached} />
       )}
     </div>
   );

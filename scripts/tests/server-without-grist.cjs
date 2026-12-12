@@ -190,6 +190,9 @@ const call = (method, routePath, { params = {}, body } = {}) => new Promise((res
   // LDAP arrivals: the institution tools, or a correspondent for the lab management (the accounts of its labs only).
   check('LDAP moves: identifiers role only ⇒ refused', (await routeAs({ allSlugs: false, labAnchors: ['ls2n'], follows: [correspondent.follows[0]] }, 'get', '/api/ldap/moves', { query: { since: '2026-01-01' } })).status, 403);
   check('LDAP moves: management correspondent admitted (no LDAP here ⇒ 404)', (await routeAs(correspondent, 'get', '/api/ldap/moves', { query: { since: '2026-01-01' } })).status, 404);
+  check('LDAP person: lab right without follow-up ⇒ refused', (await routeAs({ allSlugs: false, labAnchors: ['ls2n'] }, 'get', '/api/ldap/person/:uid', { params: { uid: 'dupont-a' } })).status, 403);
+  check('LDAP person: identifiers role only ⇒ refused', (await routeAs({ allSlugs: false, labAnchors: ['ls2n'], follows: [correspondent.follows[0]] }, 'get', '/api/ldap/person/:uid', { params: { uid: 'dupont-a' } })).status, 403);
+  check('LDAP person: management correspondent admitted (no LDAP here ⇒ 404)', (await routeAs(correspondent, 'get', '/api/ldap/person/:uid', { params: { uid: 'dupont-a' } })).status, 404);
 
   // Alignment runs (D5): a correspondent for the identifiers launches the incremental search of one lab it follows.
   const run = (access, query, source = 'orcid') => routeAs(access, 'get', '/api/align/:source/trigger', { params: { source }, query });

@@ -88,7 +88,9 @@ La fonction n'existe que sur une instance qui a la capacité `HAS_LDAP` et les v
     passé depuis en sursis, verrouillé ou inactif. Une personne revenue avec son ancien compte n'apparaît pas.
     Un correspondant de « Mon suivi » au rôle gestion lit aussi cette liste, réduite aux comptes affectés (affectation
     principale ou autre) aux labos de son portefeuille ; marquer parti reste une écriture de fiche, soumise au droit
-    sur la fiche.
+    sur la fiche. **Rattacher** crée la fiche d'une arrivée dans un de ces labos, avec sa date d'arrivée, son type et
+    son équipe, et confirme l'appartenance du même geste (voir
+    [Tâches et doublons](taches-doublons.md#rattacher-une-arrivée-ldap)) ; « Créer » ouvre le formulaire complet.
 13. **Marquer parti** passe l'état du compte à départ et pose la date comme fin d'emploi et fin d'appartenance, sauf
     si une fin antérieure est déjà connue, avec une note datée. C'est la décision de la personne qui clique : la fin
     d'emploi est enregistrée comme une correction manuelle.
@@ -96,7 +98,8 @@ La fonction n'existe que sur une instance qui a la capacité `HAS_LDAP` et les v
     d'entité (`supannCodeEntite`), qui est le `local_id` de la structure. Les entités purement administratives sont
     exclues.
 15. **Remplir depuis le LDAP** (création d'une fiche) cherche un uid en direct, pour une personne trop récente pour le
-    cache.
+    cache (`/api/ldap/person/:uid`). Le droit établissement lit tout compte ; un correspondant au rôle gestion, les
+    seuls comptes affectés aux labos de son portefeuille (« introuvable » sinon), pour « Rattacher ».
 
 ### Effet sur le statut
 

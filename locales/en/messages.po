@@ -19049,3 +19049,74 @@ msgstr "Sent to the central team"
 #: lib/tasks.ts:126
 msgid "Handed back to the lab"
 msgstr "Handed back to the lab"
+
+#: components/followUp/ArrivalAttachModal.tsx:64
+msgid "Arrival attached by the lab (Druid)"
+msgstr "Arrival attached by the lab (Druid)"
+
+#: components/followUp/ArrivalAttachModal.tsx:81
+msgid "Attach the arrival"
+msgstr "Attach the arrival"
+
+#: components/followUp/ArrivalAttachModal.tsx:90
+msgid "The record is created from LDAP and its membership is confirmed by the lab. Arrival date proposed: the creation of the account (none for a pre-created account); membership type proposed by the LDAP category."
+msgstr "The record is created from LDAP and its membership is confirmed by the lab. Arrival date proposed: the creation of the account (none for a pre-created account); membership type proposed by the LDAP category."
+
+#: components/followUp/ArrivalAttachModal.tsx:105
+#: components/researchers/LdapMovesPanel.tsx:214
+msgid "Attach"
+msgstr "Attach"
+
+#: components/followUp/ArrivalFields.tsx:50
+#: components/followUp/ArrivalFields.tsx:66
+msgid "— Choose —"
+msgstr "— Choose —"
+
+#: components/followUp/ArrivalFields.tsx:57
+msgid "YYYY-MM or YYYY-MM-DD"
+msgstr "YYYY-MM or YYYY-MM-DD"
+
+#: components/followUp/ArrivalFields.tsx:60
+msgid "The month is needed for an arrival since 2020."
+msgstr "The month is needed for an arrival since 2020."
+
+#: components/followUp/ArrivalFields.tsx:61
+msgid "The month is enough; the year alone before 2020."
+msgstr "The month is enough; the year alone before 2020."
+
+#: components/researchers/LdapMovesPanel.tsx:213
+msgid "Create the record in the lab with its arrival date, type and team"
+msgstr "Create the record in the lab with its arrival date, type and team"
+
+#: components/researchers/TaskFollowUpActions.tsx:178
+msgid "Membership not found among the loaded records: complete it on the record."
+msgstr "Membership not found among the loaded records: complete it on the record."
+
+#: components/researchers/TaskFollowUpActions.tsx:179
+msgid "Open the record"
+msgstr "Open the record"
+
+#: components/researchers/TaskFollowUpActions.tsx:188
+#: components/researchers/TaskFollowUpActions.tsx:198
+msgid "Arrival completed"
+msgstr "Arrival completed"
+
+#: components/researchers/TaskFollowUpActions.tsx:191
+msgid "Save the arrival"
+msgstr "Save the arrival"
+
+#: components/researchers/TaskFollowUpActions.tsx:197
+msgid "Nothing left to complete on this membership."
+msgstr "Nothing left to complete on this membership."
+
+#: components/researchers/TaskFollowUpActions.tsx:198
+msgid "Close the task"
+msgstr "Close the task"
+
+#: lib/apiErrors.ts:313
+msgid "Invalid membership type"
+msgstr "Invalid membership type"
+
+#: lib/apiErrors.ts:314
+msgid "Unknown team"
+msgstr "Unknown team"

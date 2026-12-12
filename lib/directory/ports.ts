@@ -13,6 +13,19 @@ import type {
   AlignCandidate, AlignMode, IdrefCandidate, ReviewDecision, UnifiedAlignDiff, UnifiedAlignSource, UnifiedArbitrateDecision,
 } from './alignments';
 import type { LabQuality, ProposalField, ProposalGroup, UnknownField } from '../followUpQuality';
+import type { MembershipType } from '../../types';
+
+/** Values of one membership a correspondent completes (« Mon suivi »); a field left out is not touched. */
+export interface MembershipCompletion {
+  membershipId: number;
+  membershipType?: MembershipType;
+  /** Fuzzy date (AAAA, AAAA-MM, AAAA-MM-JJ). */
+  arrivalDate?: string;
+  /** Label of a team of the membership's lab. */
+  team?: string;
+  /** Fields the lab does not know: recorded as « unknown », never with a value given in the same call. */
+  unknown?: UnknownField[];
+}
 
 // ── Reading ──
 
@@ -166,6 +179,9 @@ export interface DirectoryCommands {
   confirmFollowUpProposals(input: { field: ProposalField; group: ProposalGroup; membershipIds: number[] }, ctx: CommandContext): Promise<{ updated: number; skipped: number }>;
   /** Records (or withdraws) the lab's « unknown » answer on memberships: the indicator stops asking for the value. */
   setMembershipUnknown(input: { field: UnknownField; membershipIds: number[]; unknown: boolean }, ctx: CommandContext): Promise<{ updated: number }>;
+  /** Completes one membership of the scope (« new arrival to complete », LDAP arrival attached): membership type,
+   * arrival date and team given, and the values the lab answers « unknown ». 403 outside the scope. */
+  completeMembership(input: MembershipCompletion, ctx: CommandContext): Promise<{ updated: number }>;
   /** New structure (lot 2 b); returns its Druid id `S-<rowId>`. */
   createStructure(structure: Structure, ctx: CommandContext): Promise<{ id: string }>;
   updateStructure(recordId: number, structure: Structure, ctx: CommandContext): Promise<void>;

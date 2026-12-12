@@ -3,7 +3,7 @@
 // Druid model and keeps only what the user's rights allow: the browser no longer reads the raw rows.
 import { t } from '@lingui/core/macro';
 import type { FieldProvenance, FieldSourceDetail, IdentifierSourceDetail, MembershipListEntry, Researcher, Structure } from '../types';
-import type { SourceOrderEffectView, SourceOrders } from './directory/ports';
+import type { MembershipCompletion, SourceOrderEffectView, SourceOrders } from './directory/ports';
 import type { AnnuaireColumnMeta } from './directory/annuaireWrite';
 import type { InstitutionInput } from './directory/institutionWrite';
 import type { DuplicatesDiff } from './directory/duplicates';
@@ -62,6 +62,8 @@ export const DirectoryApi = {
   /** Quality indicators of the « Mon suivi » page for the labs given (lib/followUpQuality.ts). */
   followUpQuality: (labs: string[]): Promise<LabQuality[]> =>
     fetchItems<LabQuality>(`follow-up/quality?labs=${encodeURIComponent(labs.join(','))}`),
+  /** Completes one membership (« Mon suivi »): type, arrival date, team, values answered « unknown ». */
+  completeMembership: (input: MembershipCompletion): Promise<{ updated: number }> => send('POST', 'follow-up/membership', input),
   abesExports: (): Promise<AbesExportMark[]> => fetchItems<AbesExportMark>('abes-exports'),
   merges: (limit: number): Promise<MergeLogEntry[]> => fetchItems<MergeLogEntry>(`merges?limit=${limit}`),
   newsletter: (slug: string): Promise<NewsletterItem[]> =>

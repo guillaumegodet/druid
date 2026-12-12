@@ -62,6 +62,26 @@ const isoBirthDate = (b: string): string => {
   return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : '';
 };
 
+/** Empty record of the creation form (« New record », « Create » of an LDAP arrival: `uid` filled from LDAP next). */
+export const blankResearcher = (uid = '', now: Date = new Date()): Researcher => ({
+  id: `NEW-${now.getTime()}`,
+  uid,
+  lastName: '',
+  firstName: '',
+  displayName: 'Nouveau personnel',
+  email: '',
+  nationality: '',
+  birthDate: '',
+  status: ResearcherStatus.EXTERNE,
+  employment: { employer: '', contractType: '', grade: '', startDate: '', endDate: '' },
+  affiliations: [{ structureName: '', team: '', startDate: '', isPrimary: true }],
+  groups: [],
+  identifiers: {},
+  nuFields: {},
+  lastSync: now.toISOString().split('T')[0],
+  civility: '',
+});
+
 interface LdapPrefill {
   researcher: Researcher;
   /** Lab (acronym, as in the membership menu) found among the LDAP affectations — the principal

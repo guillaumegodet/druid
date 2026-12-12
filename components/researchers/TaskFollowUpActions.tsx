@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { CalendarCheck, HelpCircle, Undo2, UserRound } from 'lucide-react';
+import { CalendarCheck, HelpCircle, Undo2, UserCheck, UserRound } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import type { Researcher } from '../../types';
+import type { Researcher, Structure } from '../../types';
 import { isHandedOver, isOpenStatus, type Task } from '../../lib/tasks';
 import type { TasksState } from '../../hooks/useTasks';
 import { AffiliationHistoryApi, affiliationHistoryKey, suggestedEndDate } from '../../lib/affiliationHistory';
-import { defenceDateOf, membershipsToEnd, taskActionOf, typedDate } from '../../lib/followUpActions';
+import {
+  arrivalDraftOf, arrivalGapsOf, completionOf, defenceDateOf, membershipOf, membershipsToEnd, taskActionOf, teamsOfLab, typedDate, type ArrivalDraft,
+} from '../../lib/followUpActions';
+import { DirectoryApi } from '../../lib/directoryApi';
+import { todayIso } from '../../lib/dates';
+import { ArrivalFields } from '../followUp/ArrivalFields';
 import { GristService } from '../../lib/gristService';
 import { apiErrorText } from '../../lib/apiErrors';
 import { SHORT_DATE_TIME, fmtDateTime } from '../../lib/format';
@@ -24,6 +29,8 @@ interface Props {
   correspondent: boolean;
   /** Super admin: hands a task sent back by a lab back to it. */
   centralTeam: boolean;
+  /** Structures (the teams of a new arrival's lab). */
+  structures?: Structure[];
 }
 
 /**
@@ -33,7 +40,7 @@ interface Props {
  * the defence) or stays (status changed on the record); an ended record still active locally is gone for good or
  * corrected on the record. « I don't know » sends the task to the central team (decision D13).
  */
-export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTransition, onHandOver, onOpenResearcher, onWritten, correspondent, centralTeam }) => {
+export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTransition, onHandOver, onOpenResearcher, onWritten, correspondent, centralTeam, structures = [] }) => {
   const { t } = useLingui();
   const action = taskActionOf(String(task.type));
   const open = isOpenStatus(task.statut);
@@ -42,6 +49,16 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
   const [unknown, setUnknown] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  // New arrival to complete: the membership the task names (its directory row), what it misses, the values typed.
+  const membershipId = Number(task.chercheur) || 0;
+  const membership = action === 'arrival' && researcher ? membershipOf(researcher, membershipId) : undefined;
+  const teams = membership ? teamsOfLab(structures, membership.structureName || task.labo) : [];
+  const gaps = membership ? arrivalGapsOf(membership, teams.length > 0) : [];
+  const [draft, setDraft] = useState<ArrivalDraft | null>(null);
+  useEffect(() => {
+    setDraft(membership && researcher ? arrivalDraftOf(researcher, membership, todayIso()) : null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- per task, once its record is loaded
+  }, [task.id, !!membership]);
 
   // Departure date proposed by the career path (same date as the « Report the departures in batch » window).
   useEffect(() => {
@@ -156,6 +173,31 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
           </PixelBtn>
         </div>
       )}
+      {action === 'arrival' && onWritten && (!membership || !draft ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-[12px] text-muted dark:text-[#8f897c]"><Trans>Membership not found among the loaded records: complete it on the record.</Trans></p>
+          <PixelBtn disabled={busy} onClick={onOpenResearcher}><UserRound className="w-4 h-4" /> <Trans>Open the record</Trans></PixelBtn>
+        </div>
+      ) : gaps.length ? (
+        <>
+          <ArrivalFields draft={draft} onChange={setDraft} fields={gaps} teams={teams} disabled={busy} />
+          <div>
+            <PixelBtn disabled={busy || !completionOf(draft, gaps, teams)} tone="bg-[#1f7a4d] text-white hover:bg-[#186540]"
+              onClick={() => run(async () => {
+                await DirectoryApi.completeMembership({ membershipId, ...completionOf(draft, gaps, teams)! });
+                await onTransition(task.id, 'fait', { resolution: t`Arrival completed` });
+                onWritten();
+              })}>
+              <UserCheck className="w-4 h-4" /> <Trans>Save the arrival</Trans>
+            </PixelBtn>
+          </div>
+        </>
+      ) : (
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-[12px] text-muted dark:text-[#8f897c]"><Trans>Nothing left to complete on this membership.</Trans></p>
+          <PixelBtn disabled={busy} onClick={() => run(() => onTransition(task.id, 'fait', { resolution: t`Arrival completed` }))}><Trans>Close the task</Trans></PixelBtn>
+        </div>
+      ))}
       {correspondent && (unknown === null ? (
         <div>
           <button type="button" className="btn-pill h-8 text-[12px]" disabled={busy} onClick={() => setUnknown('')}
