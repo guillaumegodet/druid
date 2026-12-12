@@ -3872,13 +3872,31 @@ app.get('/api/sync-idref-progress', requireEstablishmentScope, (req, res) => {
 // pushed to the Grist tables Alignement_ORCID / Alignement_HAL / Alignement_OpenAlex / Alignement_Scopus.
 // mode=push = re-pushes the cache without API calls (« Envoyer en revue Grist » button). See
 // docs/domaines/alignements.md.
+/**
+ * Who may launch, follow and stop the runs below (decision D5 of « Mon suivi »): the institution right, anything; a
+ * correspondent with the identifiers role, the ORCID / HAL / OpenAlex / Scopus searches and checks of one lab it follows,
+ * incremental only (no --force, --limit, --record or push), one run at a time per source (409 below). Answers
+ * { all: true }, or { labOf(labo) → the lab as given when it is followed, else null }; null after a 403.
+ */
+const alignRunScope = (req, res) => {
+  const access = req.session.user?.access;
+  if (access?.allSlugs) return { all: true };
+  const labs = CAPABILITIES.HAS_FOLLOW_UP ? followedLabsOf(access, 'identifiers', normalizeAcronym) : new Set();
+  if (!labs.size) { res.status(403).json({ error: 'Forbidden' }); return null; }
+  return { all: false, labOf: (labo) => (labo && labs.has(normalizeAcronym(labo)) ? labo : null) };
+};
+/** Progress of a run as a correspondent may see it: the whole of a run on one of its labs, otherwise only that one runs. */
+const progressFor = (scope, progress) => (scope.all || scope.labOf(String(progress?.labo || ''))
+  ? progress : { running: !!progress?.running, total: 0, done: 0 });
 const ALIGN_SOURCES = {
   orcid: { script: 'scripts/sync_orcid.cjs', progress: 'orcid_align_progress.json', label: 'ORCID' },
   hal: { script: 'scripts/sync_hal.cjs', progress: 'hal_align_progress.json', label: 'HAL' },
   openalex: { script: 'scripts/sync_openalex.cjs', progress: 'openalex_align_progress.json', label: 'OpenAlex' },
   scopus: { script: 'scripts/sync_scopus.cjs', progress: 'scopus_align_progress.json', label: 'Scopus' },
 };
-app.get('/api/align/:source/trigger', requireEstablishmentScope, (req, res) => {
+app.get('/api/align/:source/trigger', (req, res) => {
+  const scope = alignRunScope(req, res);
+  if (!scope) return;
   const src = ALIGN_SOURCES[req.params.source];
   if (!src) return res.status(404).json({ error: `Unknown alignment source: ${req.params.source}` });
   const mode = ['search', 'verify', 'push'].includes(req.query.mode) ? req.query.mode : 'search';
@@ -3889,6 +3907,9 @@ app.get('/api/align/:source/trigger', requireEstablishmentScope, (req, res) => {
   const force = req.query.force === '1' || req.query.force === 'true';
   // ?record=<Grist row>: one record, searched again from its drawer (lot 3 of the controlled search plan).
   const record = parseInt(req.query.record, 10) || 0;
+  if (!scope.all && (mode === 'push' || force || limit > 0 || record > 0 || !scope.labOf(labo))) {
+    return res.status(403).json({ error: 'Forbidden' });
+  }
   const running = runningProgress(src.progress);
   if (running) return res.status(409).json({ error: `Alignment already running: ${src.label}`, progress: running });
   try {
@@ -3914,9 +3935,12 @@ app.get('/api/align/:source/trigger', requireEstablishmentScope, (req, res) => {
 const alignTargets = require('./scripts/lib/align_targets.cjs');
 const alignEstimate = require('./scripts/lib/align_estimate.cjs');
 let estimateAnnuaire = { at: 0, rows: null };
-app.get('/api/align/estimate', requireEstablishmentScope, async (req, res) => {
+app.get('/api/align/estimate', async (req, res) => {
+  const scope = alignRunScope(req, res);
+  if (!scope) return;
   const mode = req.query.mode === 'verify' ? 'verify' : 'search';
   const labo = String(req.query.labo || '').trim().toUpperCase().slice(0, 120);
+  if (!scope.all && !scope.labOf(labo)) return res.status(403).json({ error: 'Forbidden' });
   const group = ALIGN_GROUPS.includes(req.query.group) ? req.query.group : '';
   try {
     if (!estimateAnnuaire.rows || Date.now() - estimateAnnuaire.at > 60000) {
@@ -3945,19 +3969,25 @@ app.get('/api/align/estimate', requireEstablishmentScope, async (req, res) => {
 });
 
 // « Stop » button of the unified alignment page (docs/domaines/alignements.md).
-app.post('/api/align/:source/stop', requireEstablishmentScope, (req, res) => {
+app.post('/api/align/:source/stop', (req, res) => {
+  const scope = alignRunScope(req, res);
+  if (!scope) return;
   const src = ALIGN_SOURCES[req.params.source];
   if (!src) return res.status(404).json({ error: `Unknown alignment source: ${req.params.source}` });
+  // A correspondent stops a run on one of its labs only.
+  if (!scope.all && !scope.labOf(String(readProgress(src.progress)?.labo || ''))) return res.status(404).json({ error: 'No alignment running' });
   if (!stopBackgroundRun(src.label, src.progress)) return res.status(404).json({ error: 'No alignment running' });
   res.json({ stopping: true });
 });
 
-app.get('/api/align/:source/progress', requireEstablishmentScope, (req, res) => {
+app.get('/api/align/:source/progress', (req, res) => {
+  const scope = alignRunScope(req, res);
+  if (!scope) return;
   const src = ALIGN_SOURCES[req.params.source];
   if (!src) return res.status(404).json({ error: `Unknown alignment source: ${req.params.source}` });
   try {
     if (!fs.existsSync(src.progress)) return res.json({ running: false, total: 0, done: 0 });
-    res.json(JSON.parse(fs.readFileSync(src.progress, 'utf8')));
+    res.json(progressFor(scope, JSON.parse(fs.readFileSync(src.progress, 'utf8'))));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

@@ -181,6 +181,19 @@ const call = (method, routePath, { params = {}, body } = {}) => new Promise((res
   check('LDAP moves: identifiers role only ⇒ refused', (await routeAs({ allSlugs: false, labAnchors: ['ls2n'], follows: [correspondent.follows[0]] }, 'get', '/api/ldap/moves', { query: { since: '2026-01-01' } })).status, 403);
   check('LDAP moves: management correspondent admitted (no LDAP here ⇒ 404)', (await routeAs(correspondent, 'get', '/api/ldap/moves', { query: { since: '2026-01-01' } })).status, 404);
 
+  // Alignment runs (D5): a correspondent for the identifiers launches the incremental search of one lab it follows.
+  const run = (access, query, source = 'orcid') => routeAs(access, 'get', '/api/align/:source/trigger', { params: { source }, query });
+  const management = { allSlugs: false, labAnchors: ['gem'], follows: [{ structureId: 2, lab: 'GeM', name: null, roles: ['management'] }] };
+  check('align runs: management role only ⇒ refused', (await run(management, { labo: 'GeM' })).status, 403);
+  check('align runs: a lab not followed ⇒ refused', (await run(correspondent, { labo: 'CRINI' })).status, 403);
+  check('align runs: no lab ⇒ refused', (await run(correspondent, {})).status, 403);
+  check('align runs: --force refused', (await run(correspondent, { labo: 'LS2N', force: '1' })).status, 403);
+  check('align runs: --limit, --record, push refused', [(await run(correspondent, { labo: 'LS2N', limit: '5' })).status,
+    (await run(correspondent, { labo: 'LS2N', record: '12' })).status, (await run(correspondent, { labo: 'LS2N', mode: 'push' })).status], [403, 403, 403]);
+  check('align runs: estimate of a lab not followed ⇒ refused', (await routeAs(correspondent, 'get', '/api/align/estimate', { query: { labo: 'CRINI' } })).status, 403);
+  check('align runs: IdRef stays with the institution', (await routeAs(correspondent, 'get', '/api/sync-idref-trigger', { query: { labo: 'LS2N' } })).status, 403);
+  check('align runs: stop of a run outside its labs ⇒ 404', (await routeAs(correspondent, 'post', '/api/align/:source/stop', { params: { source: 'hal' } })).status, 404);
+
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(ko ? `\n${ko} failure(s)` : '\nAll checks passed');
   process.exit(ko ? 1 : 0);

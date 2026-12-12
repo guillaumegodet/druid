@@ -11,6 +11,7 @@ import { AUDIT_HEADER, createDirectoryApi } from '../lib/directory/api';
 import { tokenAlignTexts } from '../lib/directory/alignTexts';
 import { UNIFIED_ALIGN_SOURCES } from '../lib/directory/alignments';
 import type { DirectoryScope } from '../lib/directory/ports';
+import { normalizeAcronym } from '../lib/normalize';
 import { createDb } from '../lib/db/client';
 import { createPgLdapCommands } from '../lib/directory/pg/ldapCommands';
 import { createPgStorage } from '../lib/directory/pg/storage';
@@ -40,7 +41,7 @@ interface NodeRequest {
   originalUrl: string;
   headers: Record<string, string | string[] | undefined>;
   body?: unknown;
-  session?: { user?: { preferred_username?: string; access?: { allSlugs?: boolean; labAnchors?: string[] } } };
+  session?: { user?: { preferred_username?: string; access?: { allSlugs?: boolean; labAnchors?: string[]; follows?: { lab?: string; roles?: string[] }[] } } };
   /** Machine client authenticated by a service token (server.cjs, scripts/lib/service_tokens.cjs). */
   service?: { name: string };
 }
@@ -91,7 +92,13 @@ export const scopeOfSession = (req: Pick<NodeRequest, 'session' | 'service'>): D
   if (req.service?.name) return { all: true, labAnchors: [] };
   const access = req.session?.user?.access;
   if (!req.session?.user || !access) return null;
-  return { all: !!access.allSlugs, labAnchors: Array.isArray(access.labAnchors) ? access.labAnchors : [] };
+  const scope: DirectoryScope = { all: !!access.allSlugs, labAnchors: Array.isArray(access.labAnchors) ? access.labAnchors : [] };
+  // Labs followed for the identifiers in « Mon suivi » (server.cjs addFollowedLabs): their alignment is open.
+  const alignLabs = (Array.isArray(access.follows) ? access.follows : [])
+    .filter((f) => Array.isArray(f?.roles) && f.roles.includes('identifiers'))
+    .map((f) => normalizeAcronym(String(f.lab || '')))
+    .filter(Boolean);
+  return alignLabs.length ? { ...scope, alignLabs } : scope;
 };
 
 /** Reads a JSON cache of the app root (dist/ being the fallback) again only when its modification time or size
