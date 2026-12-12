@@ -54,6 +54,12 @@ données à exécuter au déploiement).
   source), et mettent à jour le PPN d'une notice IdRef remplacée. Ce qui se fait dans IdRef même (créer une notice, y
   ajouter un ORCID…, tâches `idref_*`) reste à l'équipe centrale.
 
+### Corrigé
+- **Recette « Mon suivi »** : les fenêtres « Compléter » et « Rattacher » couvrent toute la page (elles restaient
+  prises dans la carte qui les ouvre, coupées en haut et en bas) ; le tableau de saisie a des colonnes fixes et la case
+  « Inconnu » alignée. Dans « À traiter », les filtres défilent avec la liste, qui n'est plus cantonnée à la moitié
+  basse de l'écran ; la pastille de statut ne se coupe plus et le champ de date de départ affiche son format en entier.
+
 ## [3.9.0] — 2026-12-12
 
 ### Ajouté
