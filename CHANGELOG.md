@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.10.0] — 2026-12-12
+
 ### Ajouté
 - **Aide « Mon suivi »** (FR / EN) : une page par profil (gestion du labo, identifiants, droit établissement),
   ouverte par le bouton d'aide de la page. La désignation des correspondants est décrite dans « Donner des droits »,
