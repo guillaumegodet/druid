@@ -10,6 +10,7 @@ import type { DB } from '../../db/schema.gen';
 import { normalizeAcronym } from '../../normalize';
 import { canonicalTeamLabels } from '../teamLabels';
 import { normalizeFuzzyDate } from '../../dates';
+import { dropThesesOfFormerIdref } from '../../thesisStore';
 import { HR_ID_COLUMN, normalizeHrId } from '../../hrId';
 import { parseFteCell, FTE_COLUMNS } from '../../fte';
 import { fromGristDate, fromGristFuzzyDate } from '../gristMapping';
@@ -373,6 +374,7 @@ export const writeRecordFields = async (trx: Transaction<DB>, personId: string, 
     }
     await trx.updateTable('membership').set(membership).where('id', '=', membershipId).execute();
   }
+  if ('IdRef' in fields) await dropThesesOfFormerIdref(trx, [personId]);
 };
 
 /**

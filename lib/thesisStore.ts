@@ -1,6 +1,6 @@
 // PostgreSQL store of the doctoral theses of the researchers (docs/domaines/appels-financement.md):
 // people due for a check against theses.fr, result of a check, theses of a person. Server side only.
-import { sql, type Kysely } from 'kysely';
+import { sql, type Kysely, type Transaction } from 'kysely';
 import type { DB } from './db/schema.gen';
 import type { Thesis, ThesisStatus } from './thesis';
 
@@ -21,6 +21,26 @@ interface ThesisCheckInfo {
   found: number;
   error: string;
 }
+
+/**
+ * Theses read from theses.fr under an IdRef that is no longer the primary IdRef of the person (removed or replaced):
+ * dropped with their check, so that the record, the eligibility and the reports no longer show the thesis of a homonym
+ * found with a wrong IdRef. A new IdRef is checked again by the next sync; a thesis typed by hand stays. Called after
+ * the writes of identifiers (`personIds`) and by scripts/sync_theses.ts for everyone. Returns the people cleared.
+ */
+export const dropThesesOfFormerIdref = async (db: Kysely<DB> | Transaction<DB>, personIds?: string[]): Promise<number> => {
+  if (personIds && !personIds.length) return 0;
+  let q = db.selectFrom('person_thesis_check as c')
+    .leftJoin('person_identifier as i', (j) => j.onRef('i.person_id', '=', 'c.person_id').on('i.scheme', '=', 'idref').on('i.is_primary', '=', true))
+    .select('c.person_id')
+    .where((eb) => eb.or([eb('i.value', 'is', null), eb('i.value', '<>', eb.ref('c.idref'))]));
+  if (personIds) q = q.where('c.person_id', 'in', personIds);
+  const stale = [...new Set((await q.execute()).map((r) => r.person_id))];
+  if (!stale.length) return 0;
+  await db.deleteFrom('person_thesis').where('person_id', 'in', stale).where('source', '=', 'theses.fr').execute();
+  await db.deleteFrom('person_thesis_check').where('person_id', 'in', stale).execute();
+  return stale.length;
+};
 
 const iso = (v: unknown): string => (v instanceof Date ? v.toISOString() : String(v ?? ''));
 

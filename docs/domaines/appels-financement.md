@@ -106,7 +106,10 @@ Tout ce domaine exige le stockage PostgreSQL : sans lui, les routes répondent 5
 21. `sync_theses` interroge theses.fr par l'IdRef principal de la fiche. Une fiche est vérifiée une fois, puis à
     nouveau après `--max-age-days` (180 jours par défaut) ou quand son IdRef change.
 22. Les thèses dont la personne est l'auteur remplacent celles de la vérification précédente ; une thèse saisie à la
-    main reste.
+    main reste. Les thèses suivent l'IdRef avec lequel elles ont été lues : quand la fiche, un alignement ou SoVisu+
+    retire ou remplace cet IdRef, elles sont effacées avec la vérification (`dropThesesOfFormerIdref`, souvent la
+    thèse d'un homonyme trouvée avec un IdRef faux) ; `sync_theses` efface aussi, au début de chaque passage, celles
+    qu'un autre chemin (fusion, SQL) aurait laissées.
 23. Une thèse soutenue sur une fiche qui indique encore « doctorant » ouvre une tâche (voir
     [Tâches et doublons](taches-doublons.md)).
 
@@ -144,7 +147,8 @@ se lance à la main après chaque traitement de crisalid-agents.
   (`/api/calls/eligibility`) avant de chercher ailleurs.
 - **Sans proxy, les collectes échouent en silence réseau** : `fetch` ignore `HTTPS_PROXY` sans `NODE_USE_ENV_PROXY=1`.
 - **Un IdRef absent ou faux prive la personne d'éligibilité** : la date de thèse ne vient que de theses.fr par l'IdRef
-  principal (ou d'une saisie à la main).
+  principal (ou d'une saisie à la main). Un IdRef faux donne la thèse d'un homonyme : la corriger, c'est corriger
+  l'IdRef (la thèse part avec lui).
 - **Le rapprochement suit les identifiants du graphe** : les noms d'un rapport de crisalid-agents sont ceux du graphe
   CRISalid, et l'onglet relie les couples aux fiches par l'uid.
 
