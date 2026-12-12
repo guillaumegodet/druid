@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Users, Building2, Layers, UserSearch, Wrench, ChevronDown, BarChart3, Sparkles, FileText, Lock, Menu, X } from 'lucide-react';
+import { Users, Building2, Layers, UserSearch, Wrench, ChevronDown, BarChart3, Sparkles, FileText, Lock, Menu, X, Compass } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ViewState } from '../types';
-import { canUseEstablishmentTools, isSuperAdmin, hasCapability, isLockedByPlan } from '../lib/auth';
+import { canUseEstablishmentTools, canSeeFollowUp, isSuperAdmin, hasCapability, isLockedByPlan } from '../lib/auth';
+import { fmtNumber } from '../lib/format';
 import { AccountMenuButton, AccountPanel } from './AccountMenu';
 import { versionDetails, versionLabel } from '../lib/buildInfo';
 
@@ -16,6 +17,8 @@ interface SidebarProps {
   onClose: () => void;
   isDarkMode: boolean;
   toggleTheme: () => void;
+  /** Actions waiting in « Mon suivi » (lib/followUpView.ts badgeCount); null or 0: no badge. */
+  followUpBadge?: number | null;
 }
 
 interface NavPillProps {
@@ -23,11 +26,17 @@ interface NavPillProps {
   onClick: () => void;
   icon?: React.ReactNode;
   label: string;
+  badge?: number | null;
 }
 
-// Pills of the top bar (from 1180 px wide, tighter below 1536 px); the icon is only shown in the
+/** Count next to a label of the bar (« Mon suivi »); nothing at zero. */
+const NavBadge: React.FC<{ n?: number | null }> = ({ n }) => (n
+  ? <span className="px-1.5 py-0.5 rounded-full bg-[rgba(231,111,154,.2)] text-[#b23b3b] dark:text-[#f08c8c] text-[11px] font-bold tabular-nums">{fmtNumber(n)}</span>
+  : null);
+
+// Pills of the top bar (from 1280 px wide, tighter below 1536 px); the icon is only shown in the
 // menu of narrower screens (MenuItem).
-const NavPill: React.FC<NavPillProps> = ({ active, onClick, label }) => (
+const NavPill: React.FC<NavPillProps> = ({ active, onClick, label, badge }) => (
   <button
     onClick={onClick}
     aria-current={active ? 'page' : undefined}
@@ -38,11 +47,12 @@ const NavPill: React.FC<NavPillProps> = ({ active, onClick, label }) => (
     }`}
   >
     <span>{label}</span>
+    <NavBadge n={badge} />
   </button>
 );
 
-/** Entry of the menu of narrow screens (< 1180 px): icon + label, full width. */
-const MenuItem: React.FC<NavPillProps> = ({ active, onClick, icon, label }) => (
+/** Entry of the menu of narrow screens (< 1280 px): icon + label, full width. */
+const MenuItem: React.FC<NavPillProps> = ({ active, onClick, icon, label, badge }) => (
   <button
     onClick={onClick}
     aria-current={active ? 'page' : undefined}
@@ -54,6 +64,7 @@ const MenuItem: React.FC<NavPillProps> = ({ active, onClick, icon, label }) => (
   >
     {icon}
     <span>{label}</span>
+    <NavBadge n={badge} />
   </button>
 );
 
@@ -121,7 +132,7 @@ const AlignToolsDropdown: React.FC<AlignToolsDropdownProps> = ({ isUnified, isLd
   );
 };
 
-export const Sidebar: React.FC<SidebarProps> = ({ currentView, onChangeView, isOpen, onClose, isDarkMode, toggleTheme }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ currentView, onChangeView, isOpen, onClose, isDarkMode, toggleTheme, followUpBadge }) => {
   const { t } = useLingui();
   const isResearchers = currentView === ViewState.RESEARCHERS_LIST || currentView === ViewState.RESEARCHER_DETAIL;
   const isStructures = currentView === ViewState.STRUCTURES_LIST || currentView === ViewState.STRUCTURE_DETAIL;
@@ -132,7 +143,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentView, onChangeView, isO
   const isLdapCandidates = currentView === ViewState.LDAP_ALIGN;
   const isAdmin = currentView === ViewState.ADMIN;
 
-  // Menu of narrow screens (< 1180 px, where the pill bar no longer fits): closed on a click
+  // Menu of narrow screens (< 1280 px, where the pill bar no longer fits): closed on a click
   // outside, on Escape and after a navigation.
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -154,7 +165,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentView, onChangeView, isO
   // Entries visible to the current user. Structures: hidden for lab-level rights (director/manager),
   // who only get « Personnel » + « Tableau de bord ». Groups: super admin. Administration is in the
   // « My account » menu (AccountMenu).
-  const entries: { view: ViewState; active: boolean; label: string; icon: React.ReactNode }[] = [
+  // « Mon suivi » first, for the correspondents of a lab and the institution rights (D1 of the plan).
+  const entries: { view: ViewState; active: boolean; label: string; icon: React.ReactNode; badge?: number | null }[] = [
+    ...(canSeeFollowUp() ? [{ view: ViewState.FOLLOW_UP, active: currentView === ViewState.FOLLOW_UP, label: t`My follow-up`, icon: <Compass className="w-5 h-5" />, badge: followUpBadge }] : []),
     { view: ViewState.RESEARCHERS_LIST, active: isResearchers, label: t`People`, icon: <Users className="w-5 h-5" /> },
     ...(canUseEstablishmentTools() ? [{ view: ViewState.STRUCTURES_LIST, active: isStructures, label: t`Structures`, icon: <Building2 className="w-5 h-5" /> }] : []),
     ...(isSuperAdmin() ? [{ view: ViewState.GROUPS_LIST, active: isGroups, label: t`Groups`, icon: <Layers className="w-5 h-5" /> }] : []),
@@ -187,15 +200,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentView, onChangeView, isO
           </div>
         </div>
 
-        {/* Pill navigation (wide screens: 1180 px and more, measured on the French labels of a super admin) */}
-        <nav className="hidden min-[1180px]:flex items-center gap-1 bg-white/70 dark:bg-white/5 backdrop-blur-xl border border-white/70 dark:border-white/10 p-1.5 rounded-full shadow-pixel-sm">
-          {entries.map((e) => <NavPill key={e.view} active={e.active} onClick={() => handleNavClick(e.view)} label={e.label} />)}
+        {/* Pill navigation (wide screens: 1280 px and more, measured on the French labels of a super admin; « Mon suivi » added about 100 px to the 1180 px measured before it) */}
+        <nav className="hidden min-[1280px]:flex items-center gap-1 bg-white/70 dark:bg-white/5 backdrop-blur-xl border border-white/70 dark:border-white/10 p-1.5 rounded-full shadow-pixel-sm">
+          {entries.map((e) => <NavPill key={e.view} active={e.active} onClick={() => handleNavClick(e.view)} label={e.label} badge={e.badge} />)}
           {alignTools.length > 0 && <AlignToolsDropdown isUnified={isUnified} isLdapCandidates={isLdapCandidates} onNavigate={handleNavClick} />}
         </nav>
 
         {/* Right area: « My account » menu (wide screens) or the menu button (narrow screens) */}
         <div className="flex items-center gap-2.5 shrink-0">
-          <div className="hidden min-[1180px]:block">
+          <div className="hidden min-[1280px]:block">
             <AccountMenuButton isAdminActive={isAdmin} onOpenAdmin={() => handleNavClick(ViewState.ADMIN)} isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
           </div>
 
@@ -205,7 +218,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentView, onChangeView, isO
             aria-controls="druid-nav-menu"
             title={menuOpen ? t`Close the menu` : t`Menu`}
             aria-label={menuOpen ? t`Close the menu` : t`Menu`}
-            className={`min-[1180px]:hidden ${roundBtn} ${menuOpen ? '!bg-ink !text-white dark:!bg-accent dark:!text-ink' : ''}`}
+            className={`min-[1280px]:hidden ${roundBtn} ${menuOpen ? '!bg-ink !text-white dark:!bg-accent dark:!text-ink' : ''}`}
           >
             {menuOpen ? <X className="w-[18px] h-[18px]" /> : <Menu className="w-[18px] h-[18px]" />}
           </button>
@@ -214,8 +227,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentView, onChangeView, isO
 
       {/* Menu of narrow screens: the sections, the alignment tools, then the « My account » section. */}
       {menuOpen && (
-        <nav id="druid-nav-menu" className="min-[1180px]:hidden absolute left-4 right-4 md:left-auto md:right-7 md:w-96 top-full mt-1 max-h-[calc(100vh-6rem)] overflow-auto glass-card-strong rounded-3xl shadow-soft-lg p-2 z-50">
-          {entries.map((e) => <MenuItem key={e.view} active={e.active} onClick={() => handleNavClick(e.view)} label={e.label} icon={e.icon} />)}
+        <nav id="druid-nav-menu" className="min-[1280px]:hidden absolute left-4 right-4 md:left-auto md:right-7 md:w-96 top-full mt-1 max-h-[calc(100vh-6rem)] overflow-auto glass-card-strong rounded-3xl shadow-soft-lg p-2 z-50">
+          {entries.map((e) => <MenuItem key={e.view} active={e.active} onClick={() => handleNavClick(e.view)} label={e.label} icon={e.icon} badge={e.badge} />)}
           {alignTools.length > 0 && (
             <>
               <div className="flex items-center gap-2 px-4 pt-3 pb-1 text-[11px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c]">
