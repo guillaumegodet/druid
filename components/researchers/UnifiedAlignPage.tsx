@@ -25,6 +25,11 @@ import { Building2 } from 'lucide-react';
 import { VIEW_HELP } from '../../lib/helpLinks';
 import { ViewState } from '../../types';
 import { hasCapability } from '../../lib/auth';
+import {
+  ALIGN_GROUP_URL_KEY, ALIGN_KIND_URL_KEY, ALIGN_LAB_URL_KEY, ALIGN_SOURCE_URL_KEY, alignLabOf, cellInFamily, isAlignFamily, readUrlKey, writeUrlKey,
+} from '../../lib/followUpView';
+import type { AlignFamily } from '../../lib/followUpFamilies';
+import { familyLabel } from '../../lib/followUp';
 import { fmtDateTime } from '../../lib/format';
 import {
   StatCard, ProposalRow, PixelBtn, MatchedBadge, MixedBtn, RejectBtn, MixedSection, ArbitrageCard,
@@ -382,7 +387,13 @@ interface UnifiedAlignPageProps {
   /** The « Structures » tab (identifiers of the labs and teams, docs/domaines/saas.md) may
    * write: a user allowed to write. Absent = tab hidden (instance without the structure identifiers). */
   structuresWritable?: boolean | null;
+  /** Correspondent of « Mon suivi » for the identifiers (docs/domaines/alignements.md rule 3): the diff holds its labs
+   * only; a run needs one lab and never reruns everything, caps nor searches IdRef or one record alone. */
+  restricted?: boolean;
 }
+
+const GROUPS: AlignGroup[] = ['personnel', 'doctorants', 'hors_recherche'];
+const groupOfUrl = (value: string): AlignGroup => (GROUPS.includes(value as AlignGroup) ? value as AlignGroup : 'personnel');
 
 /** What the page sends when applying: its selection, rebuilt into updates by the server. */
 export interface UnifiedSelection {
@@ -391,20 +402,31 @@ export interface UnifiedSelection {
   decisions: Record<string, UnifiedArbitrateDecision>;
 }
 
-export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, onModeChange, progress, applying = false, onRerunAll, onStop, onApply, onApplyRedirection, onRejectCandidate, onMixedCandidate, structuresWritable = null }) => {
+export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, onModeChange, progress, applying = false, onRerunAll, onStop, onApply, onApplyRedirection, onRejectCandidate, onMixedCandidate, structuresWritable = null, restricted = false }) => {
   const { t } = useLingui();
   const [toast, setToast] = useState<string | null>(null);
   // « People » (the five authority sources, one row per person) or « Structures » (identifiers of the labs and teams).
   const [tab, setTab] = usePersistedState<'people' | 'structures'>('druid.unifiedAlign.tab', 'people');
   const structuresTab = structuresWritable !== null && tab === 'structures';
+  // Lab, group, source and family filters live in the URL: the cards of « Mon suivi » open the page on them, and a
+  // link can be shared. The lab is resolved once the diff brings its list.
   const [labo, setLabo] = useState('');
-  const [group, setGroup] = useState<AlignGroup>('personnel');
+  const labResolved = React.useRef(false);
+  const [group, setGroup] = useState<AlignGroup>(() => groupOfUrl(readUrlKey(ALIGN_GROUP_URL_KEY)));
   const [openKey, setOpenKey] = useState<string | null>(null);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [chosen, setChosen] = useState<Record<string, string>>({});
   const [decisions, setDecisions] = useState<Record<string, UnifiedArbitrateDecision>>({});
   // Filters on what to disambiguate: one source (IdRef, ORCID…) and/or one kind of work.
-  const [srcFilter, setSrcFilter] = useState<UnifiedAlignSource | ''>('');
+  const [srcFilter, setSrcFilter] = useState<UnifiedAlignSource | ''>(() => {
+    const s = readUrlKey(ALIGN_SOURCE_URL_KEY);
+    return (SOURCE_ORDER as string[]).includes(s) ? s as UnifiedAlignSource : '';
+  });
+  // Family of a card of « Mon suivi » (identifiers proposed / cases to review), on top of the kind of work.
+  const [familyFilter, setFamilyFilter] = useState<AlignFamily | ''>(() => {
+    const f = readUrlKey(ALIGN_KIND_URL_KEY);
+    return isAlignFamily(f) ? f : '';
+  });
   // Sources whose « Stop » was clicked, until their run closes its progress.
   const [stopping, setStopping] = useState<Set<UnifiedAlignSource>>(new Set());
   const [launchOpen, setLaunchOpen] = useState(false);
@@ -423,6 +445,20 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
 
   const sources = useMemo(() => SOURCE_ORDER.filter((s) => diff?.sources.includes(s)), [diff]);
   const laboOptions = diff?.labos || [];
+  useEffect(() => {
+    if (!diff || labResolved.current) return;
+    labResolved.current = true;
+    setLabo(alignLabOf(laboOptions, readUrlKey(ALIGN_LAB_URL_KEY), restricted));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [diff]);
+  useEffect(() => {
+    if (labResolved.current) writeUrlKey(ALIGN_LAB_URL_KEY, labo);
+  }, [labo]);
+  useEffect(() => {
+    writeUrlKey(ALIGN_GROUP_URL_KEY, group === 'personnel' ? '' : group);
+    writeUrlKey(ALIGN_SOURCE_URL_KEY, srcFilter);
+    writeUrlKey(ALIGN_KIND_URL_KEY, familyFilter);
+  }, [group, srcFilter, familyFilter]);
   // Same "<rowId>::<source>" shape as the arbitration keys (unifiedAmbigKey) — reused here
   // as identifier of the (row, source) pair for the drawer open state and the decisions.
   const rowSourceKey = unifiedAmbigKey;
@@ -432,7 +468,11 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
   // candidate to check, ambiguous case or name mismatch to arbitrate, replaced record, conflict. A record whose
   // authority sources are all already filled, without candidate or never processed has nothing to show.
   const filterSources = srcFilter ? [srcFilter] : sources;
-  const isActionable = (r: PersonAlignRow) => filterSources.some((s) => cellHasKind(r.sources[s], kindFilter));
+  const cellMatches = (r: PersonAlignRow, s: UnifiedAlignSource) =>
+    familyFilter
+      ? cellInFamily(r, r.sources[s], familyFilter) && (!kindFilter || cellHasKind(r.sources[s], kindFilter))
+      : cellHasKind(r.sources[s], kindFilter);
+  const isActionable = (r: PersonAlignRow) => filterSources.some((s) => cellMatches(r, s));
   // Sort: strong candidates (cross identifier / strong score) first — quick validation, like the
   // « Score fort » group of the per-source pages — then other candidates, then arbitrations, then conflicts.
   const rank = (r: PersonAlignRow) => {
@@ -452,34 +492,34 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
     const counts: Record<AlignGroup, number> = { personnel: 0, doctorants: 0, hors_recherche: 0 };
     for (const r of diff?.rows || []) if (matchLabo(r) && isActionable(r)) counts[r.group || 'personnel']++;
     return counts;
-  }, [diff, labo, sources, srcFilter, kindFilter]);
+  }, [diff, labo, sources, srcFilter, kindFilter, familyFilter]);
   // Per-source count of records to process in the current lab/group (and kind), for the source chips.
   const sourceCounts = useMemo(() => {
     const counts = {} as Record<UnifiedAlignSource, number>;
     for (const s of sources) counts[s] = 0;
     for (const r of diff?.rows || []) {
       if (!matchLabo(r) || (r.group || 'personnel') !== group) continue;
-      for (const s of sources) if (cellHasKind(r.sources[s], kindFilter)) counts[s]++;
+      for (const s of sources) if (cellMatches(r, s)) counts[s]++;
     }
     return counts;
-  }, [diff, labo, group, sources, kindFilter]);
+  }, [diff, labo, group, sources, kindFilter, familyFilter]);
 
   const filteredRows = useMemo(
     () => (diff ? diff.rows.filter((r) => matchLabo(r) && (r.group || 'personnel') === group && isActionable(r)).map((r, i) => ({ r, i, k: rank(r) })).sort((a, b) => a.k - b.k || a.i - b.i).map((x) => x.r) : []),
-    [diff, labo, group, sources, srcFilter, kindFilter],
+    [diff, labo, group, sources, srcFilter, kindFilter, familyFilter],
   );
   const counts = useMemo(() => {
     let strong = 0, ambiguous = 0, arbitrate = 0, conflicts = 0;
     for (const r of filteredRows) for (const s of filterSources) {
       const c = r.sources[s];
-      if (!c) continue;
+      if (!c || (familyFilter && !cellInFamily(r, c, familyFilter))) continue;
       if (c.fill?.length) strong++;
       if (c.ambiguous) ambiguous++;
       if (c.arbitrate || c.redirection) arbitrate++;
       if (c.conflicts?.length) conflicts += c.conflicts.length;
     }
     return { strong, ambiguous, arbitrate, conflicts };
-  }, [filteredRows, filterSources]);
+  }, [filteredRows, filterSources, familyFilter]);
 
   // New queue (new generatedAt, e.g. after « Rechercher partout »): unapplied selections/arbitrations
   // no longer make sense (same precaution as AlignPage/IdrefAlignPage).
@@ -577,6 +617,8 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
   // Runs and their estimate are server.cjs routes: without server jobs (Cloudflare instances) the
   // page only reviews the already computed candidates — a click would reach the SPA fallback.
   const canRun = hasCapability('HAS_SERVER_JOBS');
+  // A correspondent searches one of its labs at a time (the server refuses a run without a followed lab).
+  const runNeedsLab = restricted && !labo;
   const anyRunning = sources.some((s) => !!progress?.[s]?.running);
   const generatedAt = fmtDateTime(diff?.generatedAt);
   const melees = useMemo<ReviewMixedItem[]>(() => sources.flatMap((s) => diff?.melees?.[s] || []), [diff, sources]);
@@ -621,7 +663,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
             <select value={labo} onChange={(e) => setLabo(e.target.value)} disabled={anyRunning}
               title={t`Restricts both the display AND the run to one structure`}
               className="input-soft !w-auto h-10 py-1.5 pr-7 text-[13px] font-semibold cursor-pointer disabled:opacity-50">
-              <option value="">{t`All structures`}</option>
+              <option value="">{restricted ? t`All my labs` : t`All structures`}</option>
               {laboOptions.map((l) => <option key={l} value={l}>{l}</option>)}
             </select>
           )}
@@ -632,8 +674,8 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
               t`Records with the « No research duty » box ticked (support staff) — they may hold researcher identifiers, but aligning them is a low priority, as for PhD students`)}
           </div>
           <div className="flex-1" />
-          {canRun && <PixelBtn onClick={confirmRerun} disabled={anyRunning} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong"
-            title={t`Choose the sources, see the number of records and the cost, then start the search on the filtered lab and group`}>
+          {canRun && <PixelBtn onClick={confirmRerun} disabled={anyRunning || runNeedsLab} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong"
+            title={runNeedsLab ? t`Choose one of your labs to start a search` : t`Choose the sources, see the number of records and the cost, then start the search on the filtered lab and group`}>
             {anyRunning ? <RefreshCw className="w-4 h-4 animate-spin" /> : <RotateCw className="w-4 h-4" />}
             {anyRunning ? t`Search running…` : t`Search everywhere…`}
           </PixelBtn>}
@@ -670,7 +712,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
       </header>
       {launchOpen && (
         <AlignLaunchModal mode={mode} labo={labo || undefined} group={group} sources={sources} sourceLabel={SOURCE_LABEL}
-          onClose={() => setLaunchOpen(false)} onLaunch={launch} />
+          onClose={() => setLaunchOpen(false)} onLaunch={launch} restricted={restricted} />
       )}
 
       {structuresTab ? <StructureAlignPanel writable={!!structuresWritable} onToast={setToast} /> : (
@@ -698,10 +740,10 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
                 </button>
               ))}
             </div>
-            {(srcFilter || kindFilter) && (
+            {(srcFilter || kindFilter || familyFilter) && (
               <p className="text-[12px] font-semibold text-muted dark:text-[#8f897c] -mt-3 mb-4">
-                <Trans>Filtered view</Trans>{srcFilter ? ` · ${SOURCE_LABEL[srcFilter]}` : ''}{kindFilter ? ` · ${{ strong: t`candidates to check`, ambiguous: t`ambiguous`, arbitrate: t`name mismatches / replaced entries`, conflict: t`conflicts` }[kindFilter]}` : ''}
-                {' '}<button type="button" onClick={() => { setSrcFilter(''); setKindFilter(''); }} className="underline hover:text-ink dark:hover:text-[#f5f2ea]"><Trans>Reset</Trans></button>
+                <Trans>Filtered view</Trans>{familyFilter ? ` · ${familyLabel(familyFilter)}` : ''}{srcFilter ? ` · ${SOURCE_LABEL[srcFilter]}` : ''}{kindFilter ? ` · ${{ strong: t`candidates to check`, ambiguous: t`ambiguous`, arbitrate: t`name mismatches / replaced entries`, conflict: t`conflicts` }[kindFilter]}` : ''}
+                {' '}<button type="button" onClick={() => { setSrcFilter(''); setKindFilter(''); setFamilyFilter(''); }} className="underline hover:text-ink dark:hover:text-[#f5f2ea]"><Trans>Reset</Trans></button>
               </p>
             )}
 
@@ -783,7 +825,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
                               onReject={onRejectCandidate ? (c, nb) => rejectCand(row, rowOpenSrc, c, nb) : undefined}
                               onMixed={onMixedCandidate ? (c, nb) => mixedCand(row, rowOpenSrc, c, nb) : undefined}
                               mode={mode} sourceBusy={!!progress?.[rowOpenSrc]?.running}
-                              onSearchRecord={!canRun || (rowOpenSrc === 'idref' && mode === 'verify') ? undefined : () => searchRecord(row, rowOpenSrc)} />
+                              onSearchRecord={!canRun || restricted || (rowOpenSrc === 'idref' && mode === 'verify') ? undefined : () => searchRecord(row, rowOpenSrc)} />
                           </div>
                         )}
                       </div>

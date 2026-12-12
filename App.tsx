@@ -39,7 +39,7 @@ import { TaskForm } from './components/researchers/TaskForm';
 import { useTasks } from './hooks/useTasks';
 import { useFollowUp } from './hooks/useFollowUp';
 import { FollowUpPage } from './components/followUp/FollowUpPage';
-import { TASK_FAMILY_URL_KEY, TASK_LAB_URL_KEY, badgeCount, familyTotal, openTasksOf, writeUrlKey } from './lib/followUpView';
+import { ALIGN_KIND_URL_KEY, ALIGN_LAB_URL_KEY, FOLLOW_UP_URL_KEYS, TASK_FAMILY_URL_KEY, TASK_LAB_URL_KEY, badgeCount, familyTotal, openTasksOf, writeUrlKey } from './lib/followUpView';
 import { FollowUpBanner } from './components/followUp/FollowUpBanner';
 import { LdapMovesPanel } from './components/researchers/LdapMovesPanel';
 import { TasksPage } from './components/researchers/TasksPage';
@@ -204,7 +204,15 @@ function App() {
   /** Screen of a card of « Mon suivi », already filtered, for the viewers who can open it. */
   const followUpOpener = (family: FollowUpFamily): ((lab: string | null) => void) | undefined => {
     if (family === 'proposed' || family === 'review') {
-      return canUseEstablishmentTools() ? (lab) => { setFollowUpOrigin({ family, lab }); setViewAndUrl(ViewState.UNIFIED_ALIGN); } : undefined;
+      return canUseEstablishmentTools() || followsRole('identifiers')
+        ? (lab) => {
+          setFollowUpOrigin({ family, lab });
+          setViewAndUrl(ViewState.UNIFIED_ALIGN);
+          // Read by the alignment page when it mounts (after this handler).
+          writeUrlKey(ALIGN_LAB_URL_KEY, lab ?? '');
+          writeUrlKey(ALIGN_KIND_URL_KEY, family);
+        }
+        : undefined;
     }
     if (family === 'arrivals') {
       return hasCapability('HAS_LDAP') && (canUseEstablishmentTools() || followsRole('management'))
@@ -426,11 +434,13 @@ function App() {
     // « À traiter » (duplicates + tasks): admins only (decision of 2026-09-23), like /api/tasks.
     // The task list and the LDAP arrivals also open to the correspondents of « Mon suivi » (their labs only).
     const superAdminOnly: ViewState[] = [ViewState.GROUPS_LIST];
-    const establishmentOnly: ViewState[] = [ViewState.STRUCTURES_LIST, ViewState.UNIFIED_ALIGN];
+    // The alignment page also opens to the identifiers correspondents (their labs only, restricted runs).
+    const establishmentOnly: ViewState[] = [ViewState.STRUCTURES_LIST];
     if ((superAdminOnly.includes(currentView) && !isSuperAdmin()) ||
         (establishmentOnly.includes(currentView) && !canUseEstablishmentTools()) ||
         (currentView === ViewState.TASKS && !isSuperAdmin() && !tasksListEnabled) ||
         (currentView === ViewState.LDAP_ALIGN && !canUseEstablishmentTools() && !followsRole('management')) ||
+        (currentView === ViewState.UNIFIED_ALIGN && !canUseEstablishmentTools() && !followsRole('identifiers')) ||
         (currentView === ViewState.FOLLOW_UP && !canSeeFollowUp()) ||
         (currentView === ViewState.LDAP_ALIGN && !hasCapability('HAS_LDAP'))) {
       setViewAndUrl(ViewState.RESEARCHERS_LIST, false);
@@ -947,8 +957,14 @@ function App() {
             onOpenDashboard={openDashboardFor}
           />
         );
-      case ViewState.UNIFIED_ALIGN:
+      case ViewState.UNIFIED_ALIGN: {
+        // A correspondent for the identifiers: the people of its labs, restricted runs, no structure tab nor IdRef
+        // redirection (both institution-wide).
+        const restricted = !canUseEstablishmentTools();
         return (
+          <div className="flex flex-col h-full">
+          {followUpBanner}
+          <div className="flex-1 min-h-0">
           <UnifiedAlignPage
             diff={unifiedDiff}
             mode={unifiedMode}
@@ -958,12 +974,16 @@ function App() {
             onRerunAll={rerunUnifiedAlign}
             onStop={stopUnifiedRun}
             onApply={writable ? handleApplyUnified : undefined}
-            onApplyRedirection={writable ? handleApplyIdrefRedirection : undefined}
+            onApplyRedirection={writable && !restricted ? handleApplyIdrefRedirection : undefined}
             onRejectCandidate={writable ? handleRejectUnifiedCandidate : undefined}
             onMixedCandidate={writable ? handleMixedUnifiedCandidate : undefined}
-            structuresWritable={hasCapability('HAS_STRUCTURE_IDS') ? writable : null}
+            structuresWritable={hasCapability('HAS_STRUCTURE_IDS') && !restricted ? writable : null}
+            restricted={restricted}
           />
+          </div>
+          </div>
         );
+      }
       case ViewState.LDAP_ALIGN:
         // A correspondent for the lab management: the arrivals and departures of its labs, nothing else of the page.
         if (!canUseEstablishmentTools()) {
@@ -1129,7 +1149,7 @@ function App() {
       sidebar={
         <Sidebar 
           currentView={currentView} 
-          onChangeView={(view) => { setFollowUpOrigin(null); writeUrlKey(TASK_FAMILY_URL_KEY, ''); setViewAndUrl(view); }} 
+          onChangeView={(view) => { setFollowUpOrigin(null); FOLLOW_UP_URL_KEYS.forEach((key) => writeUrlKey(key, '')); setViewAndUrl(view); }} 
           followUpBadge={followUpBadge}
           isOpen={isSidebarOpen}
           onClose={() => setIsSidebarOpen(false)}

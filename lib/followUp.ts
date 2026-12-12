@@ -9,7 +9,7 @@
 import { msg, plural, t } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import type { TaskType } from './tasks';
-import type { FollowUpAudience, FollowUpFamily, TaskFamily } from './followUpFamilies';
+import type { AlignFamily, FollowUpAudience, FollowUpFamily, TaskFamily } from './followUpFamilies';
 
 interface FollowUpCard {
   audience: Exclude<FollowUpAudience, 'central'>;
@@ -79,7 +79,7 @@ export const FOLLOW_UP_CARDS: Record<FollowUpFamily, FollowUpCard> = {
 };
 
 /** Name of a family of tasks, without a number (filter of the task list, banner of « Mon suivi »). */
-export const familyLabel = (family: TaskFamily): string => {
+export const familyLabel = (family: TaskFamily | AlignFamily): string => {
   if (family === 'central') return t`Central team`;
   const title = FOLLOW_UP_CARDS[family].title(2);
   return title.charAt(0).toUpperCase() + title.slice(1);

@@ -13,6 +13,10 @@ données à exécuter au déploiement).
 ## [Non publié]
 
 ### Ajouté
+- **« Mon suivi » : les cartes « Identifiants proposés » et « Cas à examiner » ouvrent la page d'alignement** filtrée
+  sur le laboratoire et la famille (clés d'URL `alignLab`, `alignKind`, avec `alignGroup` et `alignSource`), aussi pour
+  un correspondant des identifiants : il n'y voit que ses labos, lance une recherche sur un labo à la fois, sans
+  IdRef, sans « tout retraiter » ni plafond, et sans l'onglet Structures.
 - **« Mon suivi » : les cartes ouvrent leur écran, filtré** sur le laboratoire et la famille (clés d'URL `taskLab`,
   `taskFamily`), sous un bandeau « ← Mon suivi » qui rappelle ce qui reste. Un correspondant y retrouve les tâches de
   ses labos dans une liste allégée (pourquoi, que faire, sans les outils de l'équipe centrale), et le gestionnaire les

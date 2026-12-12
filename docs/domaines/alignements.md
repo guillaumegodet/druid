@@ -58,6 +58,9 @@ recherche) et l'onglet **Structures**. L'alignement demande le droit établissem
    page, il ne voit, n'applique et ne rejette que les fiches de ses laboratoires : le serveur coupe le diff avant
    toute écriture et relit le laboratoire et l'uid d'une fiche rejetée. IdRef (lancement et notice remplacée)
    reste à l'établissement.
+   À l'écran, la page lui retire ce que le serveur refuserait : la fenêtre de lancement ne propose ni IdRef, ni
+   « tout retraiter », ni plafond, et le bouton attend qu'un laboratoire soit choisi (choisi d'office s'il n'en suit
+   qu'un) ; ni l'onglet **Structures**, ni « Chercher cette fiche », ni « Mettre à jour » d'une notice remplacée.
 4. Les fiches se rangent en trois groupes, qui sont les onglets de la page : **Doctorants** (`TYPE_EMPLOI`
    doctorant), **Sans obligation de recherche** (case `no_research_duty` cochée, voir [l'annuaire](annuaire.md#sans-obligation-de-recherche)), **Personnel de recherche** pour les autres. Les deux
    premiers sont moins prioritaires et ne noient pas le personnel de recherche.
