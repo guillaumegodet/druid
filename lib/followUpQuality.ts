@@ -114,7 +114,7 @@ export const membershipIdOf = (r: Researcher, a: Membership): number | null => {
 const nameOf = (r: Researcher) => r.displayName || [r.lastName, r.firstName].filter(Boolean).join(' ');
 
 /** Is a field of a membership filled (the arrival date precise enough, the month since 2020)? */
-export const isMembershipFieldFilled = (a: Membership, field: UnknownField): boolean =>
+const isMembershipFieldFilled = (a: Membership, field: UnknownField): boolean =>
   (field === 'membership_type' ? !!a.membershipType
     : field === 'arrival_date' ? isArrivalDateSufficient(a.startDate)
       : !!String(a.team || '').trim());
