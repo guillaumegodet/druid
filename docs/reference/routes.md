@@ -30,55 +30,55 @@ sur le site dans la rubrique *API /api/v1*. Résumés en anglais, repris des com
 | GET | `/api/v1/ldap/diff` | LDAP review: differences between the LDAP cache and the directory (institution right; LDAP instances only). | `lib/directory/api.ts:259` |
 | GET | `/api/v1/ldap/candidates` | LDAP review: records without uid that an LDAP account could match (institution right; LDAP instances only). | `lib/directory/api.ts:264` |
 | GET | `/api/v1/ldap/structures` | LDAP review: structures of the LDAP missing or different in the directory (institution right; LDAP instances only). | `lib/directory/api.ts:269` |
-| GET | `/api/v1/alignments/unified` | Unified alignment page: records with something to decide, by source (`?mode=search\|verify&sources=idref,orcid,…`; institution right). | `lib/directory/api.ts:274` |
-| GET | `/api/v1/duplicates` | Duplicate groups among the records of the user's labs (DuplicatesDiff). | `lib/directory/api.ts:283` |
-| GET | `/api/v1/people/:recordId/field-sources` | Sources of the fields merged by source of a record, with their values and conflicts. | `lib/directory/api.ts:285` |
-| GET | `/api/v1/people/:recordId/identifier-sources` | Identifiers of a record and the sources that brought them. | `lib/directory/api.ts:292` |
-| GET | `/api/v1/source-priorities` | Order of the sources of each merged field of the records (institution right). | `lib/directory/api.ts:299` |
-| GET | `/api/v1/people/rows` | Raw directory rows of the scope (`?ids=1,2`, at most 500), for the merge assistant. | `lib/directory/api.ts:304` |
-| GET | `/api/v1/people/uid/:uid/labs` | Labs of the records carrying this uid, within the user's labs. | `lib/directory/api.ts:310` |
-| POST | `/api/v1/people` | Creates a record (Researcher) → 201 { recordId }; the scope is checked by the command. | `lib/directory/api.ts:334` |
-| PATCH | `/api/v1/people/groups` | Sets the groups of several records ({ entries: [{ recordId, groups }] }). | `lib/directory/api.ts:340` |
-| PATCH | `/api/v1/people/no-research-duty` | Ticks or unticks « Sans obligation de recherche » on several records ({ recordIds, value }) → { updated } persons. | `lib/directory/api.ts:347` |
-| POST | `/api/v1/people/confirmations` | What a reliable list says of memberships: confirmation (`null` removes it) and/or membership end → { updated }. | `lib/directory/api.ts:353` |
-| GET | `/api/v1/follow-up/quality` | « Mon suivi » quality indicators of labs (`?labs=A,B`) within the user's scope ({ items }): filled values per field and lab, against their threshold, with Dr… | `lib/directory/api.ts:360` |
-| POST | `/api/v1/follow-up/proposals` | Confirms Druid's proposal of one group on memberships of the user's labs (membership type, arrival date) → { updated, skipped }: a membership whose proposal … | `lib/directory/api.ts:368` |
-| POST | `/api/v1/follow-up/unknown` | Records (`unknown: true`) or withdraws the lab's « unknown » answer on memberships of the user's labs → { updated }. | `lib/directory/api.ts:375` |
-| PUT | `/api/v1/people/:recordId` | Updates a record (the full Researcher object; fields merged by source become manual corrections). | `lib/directory/api.ts:381` |
-| POST | `/api/v1/people/:recordId/field-sources/:field/drop` | « Back to the sources »: removes the manual correction of a merged field of the record. | `lib/directory/api.ts:389` |
-| POST | `/api/v1/source-priorities/:field/preview` | What a new order of the sources of a field would change ({ order: string[] }), without writing (institution right). | `lib/directory/api.ts:395` |
-| PUT | `/api/v1/source-priorities/:field` | Sets the order of the sources of a field ({ order: string[] }) and recomputes its records (institution right). | `lib/directory/api.ts:400` |
-| PATCH | `/api/v1/people/:recordId/openalex-id` | Sets the OpenAlex author id of a record. | `lib/directory/api.ts:405` |
-| POST | `/api/v1/abes-exports` | Marks records as sent to the ABES on a date ({ entries: [{ recordId, hash }], date }) → { updated }. | `lib/directory/api.ts:413` |
-| POST | `/api/v1/structures` | Creates a structure → 201 { id: 'S-&lt;rowId&gt;' }. | `lib/directory/api.ts:419` |
-| POST | `/api/v1/structures/alignment/accept` | Accepts identifier candidates of structures (institution right). | `lib/directory/api.ts:425` |
-| POST | `/api/v1/structures/alignment/reject` | Rejects an identifier candidate of a structure: never proposed again (institution right). | `lib/directory/api.ts:432` |
-| POST | `/api/v1/structures/:recordId/identifiers` | Adds an identifier to a structure → 201 { items } (rights of the structure). | `lib/directory/api.ts:439` |
-| POST | `/api/v1/structures/:recordId/identifiers/remove` | Removes an identifier of a structure (kept as rejected, with the note). | `lib/directory/api.ts:447` |
-| POST | `/api/v1/structures/:recordId/identifiers/primary` | Makes an identifier the primary one of its type. | `lib/directory/api.ts:455` |
-| PUT | `/api/v1/structures/:recordId` | Updates a structure. | `lib/directory/api.ts:463` |
-| POST | `/api/v1/institutions` | Creates an institution → 201 { id } (institution right). | `lib/directory/api.ts:471` |
-| PUT | `/api/v1/institutions/:recordId` | Updates an institution (institution right). | `lib/directory/api.ts:477` |
-| POST | `/api/v1/duplicates/qualification` | Qualifies a duplicate group: concomitant, successive or to review (with the principal row and an end date). | `lib/directory/api.ts:485` |
-| POST | `/api/v1/duplicates/unqualification` | Removes the qualification of a duplicate group. | `lib/directory/api.ts:491` |
-| POST | `/api/v1/people/uid-switch` | Moves the records of a uid to another uid (an ext_ record that got an LDAP account). | `lib/directory/api.ts:497` |
-| POST | `/api/v1/merges` | Merges two records: keeps one, drops the other, logs both → 201 { logId }. | `lib/directory/api.ts:503` |
-| POST | `/api/v1/people/:recordId/deletion` | Deletes a record, restorable from the merge log → { logIds, deletedRows } (institution right). | `lib/directory/api.ts:509` |
-| POST | `/api/v1/merges/:logId/restore` | Undoes a merge or a deletion of the merge log → { restoredRowId }. | `lib/directory/api.ts:516` |
-| POST | `/api/v1/ldap/updates` | LDAP review: applies the selected differences ({ ids }) (institution right). | `lib/directory/api.ts:522` |
-| POST | `/api/v1/ldap/departures` | LDAP review: records the departure of a person whose LDAP account closed (institution right). | `lib/directory/api.ts:530` |
-| POST | `/api/v1/ldap/candidates` | LDAP review: gives their LDAP uid to records without one (institution right). | `lib/directory/api.ts:538` |
-| POST | `/api/v1/ldap/structures` | LDAP review: updates or creates the selected structures (institution right). | `lib/directory/api.ts:546` |
-| POST | `/api/v1/alignments/apply` | Unified alignment page: applies the selected candidates and decisions (institution right). | `lib/directory/api.ts:554` |
-| POST | `/api/v1/alignments/redirection` | Replaces the IdRef of a record by the record its old one redirects to (institution right). | `lib/directory/api.ts:561` |
-| POST | `/api/v1/alignments/reject` | Rejects a candidate of a source, or marks it as a mixed identity: never proposed again (institution right). | `lib/directory/api.ts:568` |
-| PATCH | `/api/v1/newsletter/:id` | Edits a news item of one of the user's structures ({ fields }). | `lib/directory/api.ts:575` |
-| PUT | `/api/v1/axis-reviews/:slug` | Records the decision of the user on the axes of a publication → { item } (structure of the user). | `lib/directory/api.ts:587` |
-| DELETE | `/api/v1/axis-reviews/:slug` | Removes the decision on a publication (`?workKey=`) (structure of the user). | `lib/directory/api.ts:598` |
-| POST | `/api/v1/site-imports/preview` | Import of a lab website directory, preview: the plan of the changes → SiteImportPlan, nothing written. | `lib/directory/api.ts:611` |
-| POST | `/api/v1/site-imports/apply` | Applies the rows of the import plan the user kept → SiteImportResult (institution right). | `lib/directory/api.ts:621` |
-| POST | `/api/v1/people-imports/preview` | Import of a spreadsheet of researchers, preview: the plan of the changes → PeopleImportPlan, nothing written (institution right; same preview / apply split a… | `lib/directory/api.ts:636` |
-| POST | `/api/v1/people-imports/apply` | Applies the rows of the spreadsheet the user kept → PeopleImportResult (institution right). | `lib/directory/api.ts:646` |
+| GET | `/api/v1/alignments/unified` | Unified alignment page: records with something to decide, by source (`?mode=search\|verify&sources=idref,orcid,…`); institution right, or a correspondent for … | `lib/directory/api.ts:275` |
+| GET | `/api/v1/duplicates` | Duplicate groups among the records of the user's labs (DuplicatesDiff). | `lib/directory/api.ts:284` |
+| GET | `/api/v1/people/:recordId/field-sources` | Sources of the fields merged by source of a record, with their values and conflicts. | `lib/directory/api.ts:286` |
+| GET | `/api/v1/people/:recordId/identifier-sources` | Identifiers of a record and the sources that brought them. | `lib/directory/api.ts:293` |
+| GET | `/api/v1/source-priorities` | Order of the sources of each merged field of the records (institution right). | `lib/directory/api.ts:300` |
+| GET | `/api/v1/people/rows` | Raw directory rows of the scope (`?ids=1,2`, at most 500), for the merge assistant. | `lib/directory/api.ts:305` |
+| GET | `/api/v1/people/uid/:uid/labs` | Labs of the records carrying this uid, within the user's labs. | `lib/directory/api.ts:311` |
+| POST | `/api/v1/people` | Creates a record (Researcher) → 201 { recordId }; the scope is checked by the command. | `lib/directory/api.ts:335` |
+| PATCH | `/api/v1/people/groups` | Sets the groups of several records ({ entries: [{ recordId, groups }] }). | `lib/directory/api.ts:341` |
+| PATCH | `/api/v1/people/no-research-duty` | Ticks or unticks « Sans obligation de recherche » on several records ({ recordIds, value }) → { updated } persons. | `lib/directory/api.ts:348` |
+| POST | `/api/v1/people/confirmations` | What a reliable list says of memberships: confirmation (`null` removes it) and/or membership end → { updated }. | `lib/directory/api.ts:354` |
+| GET | `/api/v1/follow-up/quality` | « Mon suivi » quality indicators of labs (`?labs=A,B`) within the user's scope ({ items }): filled values per field and lab, against their threshold, with Dr… | `lib/directory/api.ts:361` |
+| POST | `/api/v1/follow-up/proposals` | Confirms Druid's proposal of one group on memberships of the user's labs (membership type, arrival date) → { updated, skipped }: a membership whose proposal … | `lib/directory/api.ts:369` |
+| POST | `/api/v1/follow-up/unknown` | Records (`unknown: true`) or withdraws the lab's « unknown » answer on memberships of the user's labs → { updated }. | `lib/directory/api.ts:376` |
+| PUT | `/api/v1/people/:recordId` | Updates a record (the full Researcher object; fields merged by source become manual corrections). | `lib/directory/api.ts:382` |
+| POST | `/api/v1/people/:recordId/field-sources/:field/drop` | « Back to the sources »: removes the manual correction of a merged field of the record. | `lib/directory/api.ts:390` |
+| POST | `/api/v1/source-priorities/:field/preview` | What a new order of the sources of a field would change ({ order: string[] }), without writing (institution right). | `lib/directory/api.ts:396` |
+| PUT | `/api/v1/source-priorities/:field` | Sets the order of the sources of a field ({ order: string[] }) and recomputes its records (institution right). | `lib/directory/api.ts:401` |
+| PATCH | `/api/v1/people/:recordId/openalex-id` | Sets the OpenAlex author id of a record. | `lib/directory/api.ts:406` |
+| POST | `/api/v1/abes-exports` | Marks records as sent to the ABES on a date ({ entries: [{ recordId, hash }], date }) → { updated }. | `lib/directory/api.ts:414` |
+| POST | `/api/v1/structures` | Creates a structure → 201 { id: 'S-&lt;rowId&gt;' }. | `lib/directory/api.ts:420` |
+| POST | `/api/v1/structures/alignment/accept` | Accepts identifier candidates of structures (institution right). | `lib/directory/api.ts:426` |
+| POST | `/api/v1/structures/alignment/reject` | Rejects an identifier candidate of a structure: never proposed again (institution right). | `lib/directory/api.ts:433` |
+| POST | `/api/v1/structures/:recordId/identifiers` | Adds an identifier to a structure → 201 { items } (rights of the structure). | `lib/directory/api.ts:440` |
+| POST | `/api/v1/structures/:recordId/identifiers/remove` | Removes an identifier of a structure (kept as rejected, with the note). | `lib/directory/api.ts:448` |
+| POST | `/api/v1/structures/:recordId/identifiers/primary` | Makes an identifier the primary one of its type. | `lib/directory/api.ts:456` |
+| PUT | `/api/v1/structures/:recordId` | Updates a structure. | `lib/directory/api.ts:464` |
+| POST | `/api/v1/institutions` | Creates an institution → 201 { id } (institution right). | `lib/directory/api.ts:472` |
+| PUT | `/api/v1/institutions/:recordId` | Updates an institution (institution right). | `lib/directory/api.ts:478` |
+| POST | `/api/v1/duplicates/qualification` | Qualifies a duplicate group: concomitant, successive or to review (with the principal row and an end date). | `lib/directory/api.ts:486` |
+| POST | `/api/v1/duplicates/unqualification` | Removes the qualification of a duplicate group. | `lib/directory/api.ts:492` |
+| POST | `/api/v1/people/uid-switch` | Moves the records of a uid to another uid (an ext_ record that got an LDAP account). | `lib/directory/api.ts:498` |
+| POST | `/api/v1/merges` | Merges two records: keeps one, drops the other, logs both → 201 { logId }. | `lib/directory/api.ts:504` |
+| POST | `/api/v1/people/:recordId/deletion` | Deletes a record, restorable from the merge log → { logIds, deletedRows } (institution right). | `lib/directory/api.ts:510` |
+| POST | `/api/v1/merges/:logId/restore` | Undoes a merge or a deletion of the merge log → { restoredRowId }. | `lib/directory/api.ts:517` |
+| POST | `/api/v1/ldap/updates` | LDAP review: applies the selected differences ({ ids }) (institution right). | `lib/directory/api.ts:523` |
+| POST | `/api/v1/ldap/departures` | LDAP review: records the departure of a person whose LDAP account closed (institution right). | `lib/directory/api.ts:531` |
+| POST | `/api/v1/ldap/candidates` | LDAP review: gives their LDAP uid to records without one (institution right). | `lib/directory/api.ts:539` |
+| POST | `/api/v1/ldap/structures` | LDAP review: updates or creates the selected structures (institution right). | `lib/directory/api.ts:547` |
+| POST | `/api/v1/alignments/apply` | Unified alignment page: applies the selected candidates and decisions (institution right, or a correspondent for its labs). | `lib/directory/api.ts:555` |
+| POST | `/api/v1/alignments/redirection` | Replaces the IdRef of a record by the record its old one redirects to (institution right). | `lib/directory/api.ts:562` |
+| POST | `/api/v1/alignments/reject` | Rejects a candidate of a source, or marks it as a mixed identity: never proposed again (institution right, or a correspondent for the records of its labs). | `lib/directory/api.ts:570` |
+| PATCH | `/api/v1/newsletter/:id` | Edits a news item of one of the user's structures ({ fields }). | `lib/directory/api.ts:577` |
+| PUT | `/api/v1/axis-reviews/:slug` | Records the decision of the user on the axes of a publication → { item } (structure of the user). | `lib/directory/api.ts:589` |
+| DELETE | `/api/v1/axis-reviews/:slug` | Removes the decision on a publication (`?workKey=`) (structure of the user). | `lib/directory/api.ts:600` |
+| POST | `/api/v1/site-imports/preview` | Import of a lab website directory, preview: the plan of the changes → SiteImportPlan, nothing written. | `lib/directory/api.ts:613` |
+| POST | `/api/v1/site-imports/apply` | Applies the rows of the import plan the user kept → SiteImportResult (institution right). | `lib/directory/api.ts:623` |
+| POST | `/api/v1/people-imports/preview` | Import of a spreadsheet of researchers, preview: the plan of the changes → PeopleImportPlan, nothing written (institution right; same preview / apply split a… | `lib/directory/api.ts:638` |
+| POST | `/api/v1/people-imports/apply` | Applies the rows of the spreadsheet the user kept → PeopleImportResult (institution right). | `lib/directory/api.ts:648` |
 
 ## Serveur Express (cible Docker)
 
@@ -353,32 +353,32 @@ qui précède la route, quand il y en a un.
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/align/:source/trigger` |  | `server.cjs:3881` |
-| GET | `/api/align/estimate` |  | `server.cjs:3917` |
-| POST | `/api/align/:source/stop` | « Stop » button of the unified alignment page. | `server.cjs:3948` |
-| GET | `/api/align/:source/progress` |  | `server.cjs:3955` |
+| GET | `/api/align/:source/trigger` |  | `server.cjs:3897` |
+| GET | `/api/align/estimate` |  | `server.cjs:3938` |
+| POST | `/api/align/:source/stop` | « Stop » button of the unified alignment page. | `server.cjs:3972` |
+| GET | `/api/align/:source/progress` |  | `server.cjs:3983` |
 
 ### Structure identifiers alignment (scripts/align_structures.ts → scripts/.build/align_structures.cjs)
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/structures-align/trigger` |  | `server.cjs:3971` |
-| POST | `/api/structures-align/stop` |  | `server.cjs:3993` |
-| GET | `/api/structures-align/progress` |  | `server.cjs:3997` |
+| GET | `/api/structures-align/trigger` |  | `server.cjs:4001` |
+| POST | `/api/structures-align/stop` |  | `server.cjs:4023` |
+| GET | `/api/structures-align/progress` |  | `server.cjs:4027` |
 
 ### LDAP candidate search (affiliation of records without uid)
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/sync-ldap-candidates-trigger` |  | `server.cjs:4012` |
-| GET | `/api/sync-ldap-candidates-progress` |  | `server.cjs:4026` |
+| GET | `/api/sync-ldap-candidates-trigger` |  | `server.cjs:4042` |
+| GET | `/api/sync-ldap-candidates-progress` |  | `server.cjs:4056` |
 
 ### Static + SPA fallback
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/${cacheFile}` |  | `server.cjs:4057` |
-| GET | `/{*splat}` |  | `server.cjs:4078` |
+| GET | `/${cacheFile}` |  | `server.cjs:4087` |
+| GET | `/{*splat}` |  | `server.cjs:4108` |
 
 ## Pages Functions (cible Cloudflare)
 

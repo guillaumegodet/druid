@@ -2,12 +2,15 @@
 // writes as the Grist ones (lib/directory/alignCommands.ts) — the pure functions of lib/directory/alignments.ts run on
 // the directory rows read as record fields (lib/directory/pg/recordFields.ts) and on the reviews of
 // alignment_candidate (lib/directory/pg/review.ts); their patches are written back by writeRecordFields, in one
-// transaction. Institution tools: every route requires the institution right.
+// transaction. The institution right works on every record; a correspondent of « Mon suivi » with the identifiers role,
+// on the records of the labs it follows (scope.alignLabs): the diff is cut to them before anything is read or written.
+// Replacing a redirected IdRef record stays with the institution.
 import { sql, Transaction } from 'kysely';
 import type { DB } from '../../db/schema.gen';
 import type { Db } from '../../db/client';
 import { commandTransaction } from './transaction';
 import { ApiError } from '../errors';
+import { normalizeAcronym } from '../../normalize';
 import type { CommandContext } from '../ports';
 import type { DirectoryRepository } from '../ports';
 import type { AlignCacheSource, AlignCommands } from '../ports';
@@ -70,6 +73,19 @@ export const createPgAlignCommands = ({ db, repository, caches, texts, hasQualin
   const institutionOnly = (ctx: CommandContext) => {
     if (!ctx.scope.all) throw new ApiError(403, 'Forbidden');
   };
+  /** Lab filter of the caller: null = every record (institution right); refused without a lab to align. */
+  const alignFilter = (ctx: CommandContext): ((labo: string | null | undefined) => boolean) | null => {
+    if (ctx.scope.all) return null;
+    const labs = new Set(ctx.scope.alignLabs ?? []);
+    if (!labs.size) throw new ApiError(403, 'Forbidden');
+    return (labo) => labs.has(normalizeAcronym(String(labo || '')));
+  };
+  /** The diff cut to the caller's labs: rows, lab list and mixed-identity tickets. */
+  const withinLabs = (diff: UnifiedAlignDiff, inLabs: ReturnType<typeof alignFilter>): UnifiedAlignDiff => {
+    if (!inLabs) return diff;
+    const melees = diff.melees && Object.fromEntries(Object.entries(diff.melees).map(([src, items]) => [src, (items ?? []).filter((m) => inLabs(m.labo))]));
+    return { ...diff, rows: diff.rows.filter((r) => inLabs(r.labo)), labos: diff.labos?.filter((l) => inLabs(l)), ...(melees ? { melees } : {}) };
+  };
 
   /** The diff, and the directory rows it was computed from (reused by the writes that follow). */
   const unifiedDiff = async (conn: any, sources: UnifiedAlignSource[], mode: AlignMode): Promise<{ diff: UnifiedAlignDiff; records: GristRecord[] }> => {
@@ -100,15 +116,16 @@ export const createPgAlignCommands = ({ db, repository, caches, texts, hasQualin
 
   return {
     unifiedDiff: async (sources, mode, ctx) => {
-      institutionOnly(ctx);
-      return (await unifiedDiff(db, sources, mode)).diff;
+      const inLabs = alignFilter(ctx);
+      return withinLabs((await unifiedDiff(db, sources, mode)).diff, inLabs);
     },
 
     applySelection: async ({ mode, selected, chosen, decisions }, ctx) => {
-      institutionOnly(ctx);
+      const inLabs = alignFilter(ctx);
       return writing(ctx, async (trx) => {
         const { diff, records } = await unifiedDiff(trx, UNIFIED_ALIGN_SOURCES, mode);
-        return applyUpdates(trx, buildUnifiedUpdates(diff, new Set(selected), chosen, decisions), records, ctx);
+        // A cell outside the caller's labs is not in the cut diff: selected or decided, it is ignored.
+        return applyUpdates(trx, buildUnifiedUpdates(withinLabs(diff, inLabs), new Set(selected), chosen, decisions), records, ctx);
       });
     },
 
@@ -128,8 +145,14 @@ export const createPgAlignCommands = ({ db, repository, caches, texts, hasQualin
     },
 
     reject: async ({ source, row, candidate, candidateCount = 1, decision, note }, ctx) => {
-      institutionOnly(ctx);
+      const inLabs = alignFilter(ctx);
       return writing(ctx, async (trx) => {
+        // The lab and the uid of the row are read from the directory, not taken from the request.
+        if (inLabs) {
+          const owner = await trx.selectFrom('membership').innerJoin('person', 'person.id', 'membership.person_id')
+            .select(['membership.lab_label', 'person.uid']).where('membership.id', '=', String(row.id).replace(/^G-/, '')).executeTakeFirst();
+          if (!owner || !inLabs(owner.lab_label) || String(owner.uid ?? '') !== row.uid) throw new ApiError(404, 'Not found');
+        }
         const today = todayIso();
         const revRecs = await readReviewRecords(trx, source);
         const writes = source === 'idref'

@@ -23,6 +23,9 @@ import type { LabQuality, ProposalField, ProposalGroup, UnknownField } from '../
 export interface DirectoryScope {
   all: boolean;
   labAnchors: string[];
+  /** Labs whose alignment the caller may work on without the institution right: the labs it follows for the
+   * identifiers in « Mon suivi » (normalized acronyms). Absent or empty: alignment refused. */
+  alignLabs?: string[];
 }
 
 /** A list and the version of the data it was read from (PostgreSQL: the last audit log entry). */

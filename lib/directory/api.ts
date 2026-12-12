@@ -270,7 +270,8 @@ export const createDirectoryApi = (): Hono<Env> => {
     const ldap = ldapOf(c);
     return ldap ? c.json(await ldap.structuresDiff(), 200, NO_STORE) : c.json({ error: 'Unknown API route' }, 404, NO_STORE);
   });
-  // Unified alignment page: records with something to decide, by source (`?mode=search|verify&sources=idref,orcid,…`; institution right).
+  // Unified alignment page: records with something to decide, by source (`?mode=search|verify&sources=idref,orcid,…`); institution
+  // right, or a correspondent for the identifiers (the records of its labs: lib/directory/pg/alignCommands.ts).
   app.get('/alignments/unified', async (c) => {
     if (!c.env.align) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
     const mode = AlignMode.safeParse(c.req.query('mode') || 'search');
@@ -550,7 +551,7 @@ export const createDirectoryApi = (): Hono<Env> => {
     if (!body) return c.json({ error: 'Invalid record' }, 400, NO_STORE);
     return c.json(await ldap.applyStructures(body.updateIds, body.createKeys, ctxOf(c)), 200, NO_STORE);
   });
-  // Unified alignment page: applies the selected candidates and decisions (institution right).
+  // Unified alignment page: applies the selected candidates and decisions (institution right, or a correspondent for its labs).
   writes.post('/alignments/apply', async (c) => {
     const body = await bodyOf(c, AlignApplyBody);
     if (!c.env.align) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
@@ -564,7 +565,8 @@ export const createDirectoryApi = (): Hono<Env> => {
     if (!body) return c.json({ error: 'Invalid record' }, 400, NO_STORE);
     return c.json(await c.env.align.applyRedirection(body.rowId, body.ppn, ctxOf(c)), 200, NO_STORE);
   });
-  // Rejects a candidate of a source, or marks it as a mixed identity: never proposed again (institution right).
+  // Rejects a candidate of a source, or marks it as a mixed identity: never proposed again (institution right, or a
+  // correspondent for the records of its labs).
   writes.post('/alignments/reject', async (c) => {
     const body = await bodyOf(c, AlignRejectBody);
     if (!c.env.align) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);

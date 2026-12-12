@@ -27,7 +27,8 @@ la revue est la règle.
 | `scripts/align_structures.ts`, `lib/structures/` | alignement des structures |
 
 À l'écran : **Outils d'alignement › Alignement des identifiants**, avec les onglets des personnes (Personnel, Doctorants, Sans obligation de
-recherche) et l'onglet **Structures**. Tout l'alignement demande le droit établissement.
+recherche) et l'onglet **Structures**. L'alignement demande le droit établissement, sauf pour un correspondant de
+« Mon suivi » au rôle identifiants, limité aux fiches des labos qu'il suit (voir la règle 3).
 
 ## Données lues et écrites
 
@@ -50,6 +51,13 @@ recherche) et l'onglet **Structures**. Tout l'alignement demande le droit établ
    route `/api/align/estimate`) ; pour Scopus, elle montre aussi le quota hebdomadaire restant.
 3. Un seul passage par source à la fois (409 sinon) ; **Arrêter** interrompt le script, les fiches non traitées
    restent à faire.
+   Un **correspondant** de « Mon suivi » au rôle identifiants (voir
+   [Authentification et droits](auth-droits.md#portefeuille-de-suivi)) lance une recherche ou une vérification
+   ORCID, HAL, OpenAlex ou Scopus sur **un** laboratoire qu'il suit, incrémentale seulement : ni `--force`, ni
+   limite, ni relance d'une fiche, ni renvoi en revue. Il suit et arrête les passages de ses laboratoires. Sur la
+   page, il ne voit, n'applique et ne rejette que les fiches de ses laboratoires : le serveur coupe le diff avant
+   toute écriture et relit le laboratoire et l'uid d'une fiche rejetée. IdRef (lancement et notice remplacée)
+   reste à l'établissement.
 4. Les fiches se rangent en trois groupes, qui sont les onglets de la page : **Doctorants** (`TYPE_EMPLOI`
    doctorant), **Sans obligation de recherche** (case `no_research_duty` cochée, voir [l'annuaire](annuaire.md#sans-obligation-de-recherche)), **Personnel de recherche** pour les autres. Les deux
    premiers sont moins prioritaires et ne noient pas le personnel de recherche.

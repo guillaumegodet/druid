@@ -17,6 +17,10 @@ données à exécuter au déploiement).
   avancer les tâches de ses familles (gestion du laboratoire, identifiants) dans les labos de son portefeuille ; un
   droit établissement, celles de tous les labos hors équipe centrale. Le rôle gestion lit les arrivées et départs LDAP
   des comptes affectés à ses labos. Création, modification, assignation et détection restent aux super admins.
+- **Alignement ouvert aux correspondants « identifiants » de « Mon suivi »** : sur les fiches des labos qu'ils suivent,
+  ils voient, appliquent et rejettent les candidats de la page d'alignement, et lancent une recherche ou une
+  vérification ORCID, HAL, OpenAlex ou Scopus limitée à un de ces labos (incrémentale, une à la fois par source).
+  IdRef reste à l'établissement.
 
 ## [3.9.0] — 2026-12-12
 

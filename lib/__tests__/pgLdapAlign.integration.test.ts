@@ -118,6 +118,8 @@ interface Store { repo: DirectoryRepository; ldap: LdapCommands; align: AlignCom
 const withoutDate = <T>(x: T): T => (x && typeof x === 'object' ? { ...x, generatedAt: '' } : x);
 const attempt = (p: Promise<unknown>) => p.then((x) => withoutDate(x), (e) => `${e.status ?? ''} ${e.message}`);
 const lab2 = ctxOf({ all: false, labAnchors: ['lab2'] });
+/** Correspondent of « Mon suivi » for the identifiers of LAB2: aligns the records of LAB2 only. */
+const follower = ctxOf({ all: false, labAnchors: ['lab2'], alignLabs: ['lab2'] });
 
 /** One step of the scenario, run on both stores: its result (or error), then what the directory reads. */
 type Step = (s: Store) => Promise<unknown>;
@@ -147,6 +149,17 @@ const STEPS: [string, Step][] = [
     await attempt(s.align.unifiedDiff(['orcid'], 'search', lab2)),
     await attempt(s.align.applyRedirection('G-120', '999999999', ctxOf())),
   ]],
+  ['alignment of a correspondent: its records only, forged rows refused', async (s) => {
+    const diff = await s.align.unifiedDiff(UNIFIED_ALIGN_SOURCES, 'search', follower);
+    const rejection = (id: string, uid: string) => ({ source: 'orcid' as const, row: { id, uid, displayName: 'x', labo: 'LAB2' },
+      candidate: { id: '0000-0002-0000-0007' } as any, decision: 'Rejeté' as const, note: '' });
+    return [
+      diff.rows.map((r) => [r.id, r.labo]), diff.labos, diff.melees,
+      await attempt(s.align.reject(rejection('G-120', 'lemoine-e'), follower)),
+      await attempt(s.align.reject(rejection('G-121', 'lemoine-e'), follower)),
+      await attempt(s.align.applyRedirection('G-121', '999999999', follower)),
+    ];
+  }],
   ['reject candidates (ambiguous ones, the strong IdRef one), then change the decision', async (s) => {
     const diff = await s.align.unifiedDiff(UNIFIED_ALIGN_SOURCES, 'search', ctxOf());
     const out: number[] = [];
@@ -171,7 +184,9 @@ const STEPS: [string, Step][] = [
       for (const f of cell?.fill || []) selected.push(unifiedFillKey(r.id, src, unifiedCandidateId(src, f.candidate)));
       if (cell?.ambiguous?.candidates.length) chosen[unifiedAmbigKey(r.id, src)] = unifiedCandidateId(src, cell.ambiguous.candidates[0]);
     }
-    return [await s.align.applySelection({ mode: 'search', selected, chosen, decisions: {} }, ctxOf()),
+    // The correspondent of LAB2 first: only the cells of its records are written; the institution then writes the rest.
+    return [await s.align.applySelection({ mode: 'search', selected, chosen, decisions: {} }, follower),
+      await s.align.applySelection({ mode: 'search', selected, chosen, decisions: {} }, ctxOf()),
       await attempt(s.align.applySelection({ mode: 'search', selected, chosen, decisions: {} }, lab2)),
       withoutDate(await s.align.unifiedDiff(UNIFIED_ALIGN_SOURCES, 'search', ctxOf()))];
   }],

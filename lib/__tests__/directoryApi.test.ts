@@ -151,6 +151,10 @@ describe('scopeOfSession (server/apiV1.ts)', () => {
     expect(scopeOfSession({ session: {} })).toBeNull();
     expect(scopeOfSession({ session: { user: { access: { allSlugs: true, labAnchors: [] } } } })).toEqual({ all: true, labAnchors: [] });
     expect(scopeOfSession({ session: { user: { access: { allSlugs: false, labAnchors: ['laba'] } } } })).toEqual({ all: false, labAnchors: ['laba'] });
+    // « Mon suivi »: the labs followed for the identifiers open their alignment; the management role does not.
+    const follows = [{ lab: 'LS²N', roles: ['identifiers'] }, { lab: 'GeM', roles: ['management'] }];
+    expect(scopeOfSession({ session: { user: { access: { allSlugs: false, labAnchors: ['ls2n', 'gem'], follows } } } }))
+      .toEqual({ all: false, labAnchors: ['ls2n', 'gem'], alignLabs: ['ls2n'] });
   });
 
   it('gives a service token the institution scope (server.cjs restricts its routes)', () => {
