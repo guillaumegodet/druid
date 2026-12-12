@@ -17,7 +17,8 @@ export type TaskStatus = 'a_faire' | 'en_cours' | 'en_attente' | 'fait' | 'aband
 export type TaskPriority = 'basse' | 'normale' | 'haute';
 export type TaskEventAction =
   | 'creation' | 'prise_en_charge' | 'email_prepare' | 'en_attente' | 'fait' | 'abandon'
-  | 'reouverture' | 'reassignation' | 'modification' | 'commentaire' | 'resolution_auto';
+  | 'reouverture' | 'reassignation' | 'modification' | 'commentaire' | 'resolution_auto'
+  | 'renvoi_central' | 'retour_labo';
 
 interface TaskTypeMeta {
   base: TaskBase;
@@ -121,6 +122,8 @@ export const EVENT_ACTION_LABELS: Record<TaskEventAction, MessageDescriptor> = {
   modification: msg`Edited`,
   commentaire: msg`Comment`,
   resolution_auto: msg`Resolved automatically`,
+  renvoi_central: msg`Sent to the central team`,
+  retour_labo: msg`Handed back to the lab`,
 };
 
 export const TASK_STATUSES: TaskStatus[] = ['a_faire', 'en_cours', 'en_attente', 'fait', 'abandonnee', 'resolue_auto'];
@@ -234,7 +237,14 @@ export interface Task {
   fait_le: string;
   resolution: string;
   verifie_le: string;
+  /** Sent back to the central team by a correspondent of « Mon suivi » (« I don't know »): when, by whom. Absent or
+   * empty = with the lab. */
+  renvoye_le?: string;
+  renvoye_par?: string;
 }
+
+/** The task waits for the central team (« I don't know » of a correspondent, scripts/lib/tasks_schema.cjs). */
+export const isHandedOver = (task: Pick<Task, 'renvoye_le'>): boolean => !!task.renvoye_le;
 
 export interface TaskEvent {
   id: number;
@@ -318,6 +328,9 @@ export const TasksApi = {
     request<{ task: Task }>(`/api/tasks/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }).then((d) => d.task),
   transition: (id: number, statut: TaskStatus, extra: { motif?: string; resolution?: string } = {}) =>
     request<{ task: Task }>(`/api/tasks/${id}/transition`, { method: 'POST', body: JSON.stringify({ statut, ...extra }) }).then((d) => d.task),
+  /** « I don't know »: to the central team with a note, or (`back`, super admin) back to the lab. */
+  handOver: (id: number, body: { note?: string; back?: boolean }) =>
+    request<{ task: Task }>(`/api/tasks/${id}/handover`, { method: 'POST', body: JSON.stringify(body) }).then((d) => d.task),
   abesSent: (date: string, items: AbesSentItem[]) =>
     request<{ closed: number }>('/api/tasks/abes-sent', { method: 'POST', body: JSON.stringify({ date, items }) }).then((d) => d.closed),
   addEvent: (id: number, action: 'commentaire' | 'email_prepare', detail: string) =>

@@ -35,12 +35,14 @@ const TABLES = {
 const calls = [];
 const port = (name, rows = {}) => new Proxy({}, { get: (_, m) => async () => { calls.push(`${name}.${String(m)}`); return rows[m] || []; } });
 // Tasks of « Mon suivi » (scripts/lib/follow_up.mjs): a management and an identifiers task in the labs the
-// correspondent follows, a central one, and a management one in a lab it follows for the identifiers only.
+// correspondent follows, a central one, a management one in a lab it follows for the identifiers only, and one the
+// lab sent back to the central team (« I don't know »).
 const TASK_ROWS = [
   { id: 1, fields: { type: 'annuaire_depart_a_dater', labo: 'GeM', statut: 'a_faire' } },
   { id: 2, fields: { type: 'orcid_deux_ids', labo: 'LS2N', statut: 'a_faire' } },
   { id: 3, fields: { type: 'idref_creer', labo: 'GeM', statut: 'a_faire' } },
   { id: 4, fields: { type: 'annuaire_depart_a_dater', labo: 'LS2N', statut: 'a_faire' } },
+  { id: 5, fields: { type: 'annuaire_depart_a_dater', labo: 'GeM', statut: 'a_faire', renvoye_le: '2026-12-12T09:00:00.000Z', renvoye_par: 'lab-user' } },
 ];
 // Follow-up portfolio (lib/labFollowers.ts): one login follows two labs; the store refuses an unknown role as the real
 // one does (LabFollowerError, carried across the bundle by its name).
@@ -127,7 +129,7 @@ const call = (method, routePath, { params = {}, body } = {}) => new Promise((res
   for (const [name, r] of Object.entries(answers)) {
     check(`${name}: answered without a Grist variable`, [r.status, /GRIST/.test(JSON.stringify(r.body))], [r.status < 500 ? r.status : 'not 5xx', false]);
   }
-  check('tasks: list read from the work ports', answers.tasks.body.tasks.map((t) => t.id), [1, 2, 3, 4]);
+  check('tasks: list read from the work ports', answers.tasks.body.tasks.map((t) => t.id), [1, 2, 3, 4, 5]);
   check('import conflicts: tables read from the work ports', answers.conflicts.body, { tables: [] });
   check('peer lists: read from the work ports', answers.peerGroups.body, { groups: [] });
   check('structures.csv: written from the directory tables', [answers.structuresCsv.body, fs.existsSync(process.env.CDB_STRUCT_PATH)], [{ success: true, count: 1 }, true]);
@@ -176,6 +178,14 @@ const call = (method, routePath, { params = {}, body } = {}) => new Promise((res
   check('tasks: transition of its own task', [moved.status, moved.body.task?.statut], [200, 'en_cours']);
   check('tasks: comment on its own task', (await routeAs(correspondent, 'post', '/api/tasks/:id/events', { params: { id: '2' }, body: { action: 'commentaire', detail: 'Vu' } })).status, 200);
   check('tasks: creation stays with the super admins', (await routeAs(correspondent, 'post', '/api/tasks', { body: { type: 'autre' } })).status, 403);
+  // « I don't know »: the task goes to the central team, which alone hands it back.
+  const handedOver = await routeAs(correspondent, 'post', '/api/tasks/:id/handover', { params: { id: '1' }, body: { note: 'Pas d’information' } });
+  check('tasks: « I don\'t know » sends its task to the central team', [handedOver.status, !!handedOver.body.task?.renvoye_le, handedOver.body.task?.statut], [200, true, 'a_faire']);
+  check('tasks: a task sent back is no longer the lab\'s', (await routeAs(correspondent, 'post', '/api/tasks/:id/handover', { params: { id: '5' }, body: {} })).status, 404);
+  check('tasks: only the central team hands a task back', (await routeAs({ allSlugs: true, labAnchors: [] }, 'post', '/api/tasks/:id/handover', { params: { id: '5' }, body: { back: true } })).status, 403);
+  const back = await routeAs({ isSuperAdmin: true, allSlugs: true, labAnchors: [] }, 'post', '/api/tasks/:id/handover', { params: { id: '5' }, body: { back: true } });
+  check('tasks: the central team hands it back to the lab', [back.status, back.body.task?.renvoye_le], [200, '']);
+  check('tasks: handing back a task with the lab ⇒ 400', (await routeAs({ isSuperAdmin: true, allSlugs: true, labAnchors: [] }, 'post', '/api/tasks/:id/handover', { params: { id: '2' }, body: { back: true } })).status, 400);
 
   // LDAP arrivals: the institution tools, or a correspondent for the lab management (the accounts of its labs only).
   check('LDAP moves: identifiers role only ⇒ refused', (await routeAs({ allSlugs: false, labAnchors: ['ls2n'], follows: [correspondent.follows[0]] }, 'get', '/api/ldap/moves', { query: { since: '2026-01-01' } })).status, 403);

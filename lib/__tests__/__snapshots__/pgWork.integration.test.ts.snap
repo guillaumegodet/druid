@@ -157,6 +157,21 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
         "id": 21,
         "tache": 3,
       },
+      {
+        "action": "renvoi_central",
+        "auteur": "lab-user",
+        "date": "2026-10-09T08:00:16.000Z",
+        "detail": "Personne ne sait",
+        "id": 23,
+        "tache": 3,
+      },
+      {
+        "action": "retour_labo",
+        "auteur": "alice",
+        "date": "2026-10-09T08:00:18.000Z",
+        "id": 24,
+        "tache": 3,
+      },
     ],
     "4": [
       {
@@ -174,7 +189,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
         "auteur": "alice",
         "date": "2026-10-09T09:00:00.000Z",
         "detail": "Suggestion",
-        "id": 23,
+        "id": 25,
         "tache": 5,
       },
       {
@@ -182,7 +197,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
         "auteur": "alice",
         "date": "2026-10-09T09:00:00.000Z",
         "detail": "Masquée",
-        "id": 24,
+        "id": 26,
         "tache": 5,
       },
     ],
@@ -266,15 +281,15 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
       ],
       "mine": [
         {
-          "createdAt": "2026-10-09T08:00:20.000Z",
+          "createdAt": "2026-10-09T08:00:24.000Z",
           "id": 62,
-          "lastGeneratedAt": "2026-10-09T08:00:24.000Z",
+          "lastGeneratedAt": "2026-10-09T08:00:28.000Z",
           "name": "Renommé",
           "owner": "alice",
           "publishedTemplate": false,
           "role": "owner",
           "shareCount": 2,
-          "updatedAt": "2026-10-09T08:00:21.000Z",
+          "updatedAt": "2026-10-09T08:00:25.000Z",
           "visibility": "private",
         },
       ],
@@ -321,7 +336,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
         200,
         {
           "report": {
-            "createdAt": "2026-10-09T08:00:20.000Z",
+            "createdAt": "2026-10-09T08:00:24.000Z",
             "definition": {
               "blocks": [
                 {
@@ -350,7 +365,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
                 "role": "editor",
               },
             ],
-            "updatedAt": "2026-10-09T08:00:21.000Z",
+            "updatedAt": "2026-10-09T08:00:25.000Z",
             "visibility": "private",
           },
         },
@@ -368,7 +383,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
                 ],
                 "b": 1,
               },
-              "generatedAt": "2026-10-09T08:00:24.000Z",
+              "generatedAt": "2026-10-09T08:00:28.000Z",
               "generatedBy": "bob",
               "hasPdf": false,
               "id": 81,
@@ -383,7 +398,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
       "instance": [],
       "mine": [
         {
-          "createdAt": "2026-10-09T08:00:25.000Z",
+          "createdAt": "2026-10-09T08:00:29.000Z",
           "description": "Partagé",
           "id": 63,
           "name": "Copie",
@@ -391,7 +406,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
           "publishedTemplate": false,
           "role": "owner",
           "shareCount": 0,
-          "updatedAt": "2026-10-09T08:00:25.000Z",
+          "updatedAt": "2026-10-09T08:00:29.000Z",
           "visibility": "private",
         },
         {
@@ -410,14 +425,14 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
       ],
       "shared": [
         {
-          "createdAt": "2026-10-09T08:00:20.000Z",
+          "createdAt": "2026-10-09T08:00:24.000Z",
           "id": 62,
-          "lastGeneratedAt": "2026-10-09T08:00:24.000Z",
+          "lastGeneratedAt": "2026-10-09T08:00:28.000Z",
           "name": "Renommé",
           "owner": "alice",
           "publishedTemplate": false,
           "role": "viewer",
-          "updatedAt": "2026-10-09T08:00:21.000Z",
+          "updatedAt": "2026-10-09T08:00:25.000Z",
           "visibility": "private",
         },
       ],
@@ -464,7 +479,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
         200,
         {
           "report": {
-            "createdAt": "2026-10-09T08:00:20.000Z",
+            "createdAt": "2026-10-09T08:00:24.000Z",
             "definition": {
               "blocks": [
                 {
@@ -483,7 +498,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
             "owner": "alice",
             "publishedTemplate": false,
             "role": "viewer",
-            "updatedAt": "2026-10-09T08:00:21.000Z",
+            "updatedAt": "2026-10-09T08:00:25.000Z",
             "visibility": "private",
           },
         },
@@ -501,7 +516,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
         200,
         {
           "report": {
-            "createdAt": "2026-10-09T08:00:25.000Z",
+            "createdAt": "2026-10-09T08:00:29.000Z",
             "definition": {
               "blocks": [],
               "context": {
@@ -518,7 +533,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
             "publishedTemplate": false,
             "role": "owner",
             "shares": [],
-            "updatedAt": "2026-10-09T08:00:25.000Z",
+            "updatedAt": "2026-10-09T08:00:29.000Z",
             "visibility": "private",
           },
         },
@@ -859,6 +874,70 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
       {
         "base": "ORCID",
         "canal": "email_chercheur",
+        "chercheur": 0,
+        "cree_le": "2026-10-03T09:00:00.000Z",
+        "cree_par": "bob",
+        "id": 3,
+        "origine": "manuel",
+        "priorite": "basse",
+        "renvoye_le": "2026-10-09T08:00:16.000Z",
+        "renvoye_par": "lab-user",
+        "statut": "a_faire",
+        "titre": "Sans fiche",
+        "type": "orcid_absent",
+      },
+      {
+        "base": "ORCID",
+        "canal": "email_chercheur",
+        "chercheur": 0,
+        "cree_le": "2026-10-03T09:00:00.000Z",
+        "cree_par": "bob",
+        "id": 3,
+        "origine": "manuel",
+        "priorite": "basse",
+        "renvoye_le": "2026-10-09T08:00:16.000Z",
+        "renvoye_par": "lab-user",
+        "statut": "a_faire",
+        "titre": "Sans fiche",
+        "type": "orcid_absent",
+      },
+      " Task already handed over",
+      {
+        "base": "ORCID",
+        "canal": "email_chercheur",
+        "chercheur": 0,
+        "cree_le": "2026-10-03T09:00:00.000Z",
+        "cree_par": "bob",
+        "id": 3,
+        "origine": "manuel",
+        "priorite": "basse",
+        "statut": "a_faire",
+        "titre": "Sans fiche",
+        "type": "orcid_absent",
+      },
+      {
+        "base": "ORCID",
+        "canal": "email_chercheur",
+        "chercheur": 0,
+        "cree_le": "2026-10-03T09:00:00.000Z",
+        "cree_par": "bob",
+        "id": 3,
+        "origine": "manuel",
+        "priorite": "basse",
+        "statut": "a_faire",
+        "titre": "Sans fiche",
+        "type": "orcid_absent",
+      },
+      " Task closed",
+    ],
+    "state": "9c5d8a8001870a2d",
+    "step": "tasks: « I don't know » to the central team (extra), back to the lab, refusals",
+  },
+  {
+    "result": [
+      {
+        "base": "ORCID",
+        "canal": "email_chercheur",
         "chercheur": 105,
         "cle": "suggestion:orcid_ajouter_poste:Petit-D",
         "cree_le": "2026-10-09T09:00:00.000Z",
@@ -890,12 +969,12 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
       ],
       [],
     ],
-    "state": "d6110a58f3cb15a9",
+    "state": "f280f0934b617be6",
     "step": "tasks: suggestion of a record (created, dismissed), tasks of a uid",
   },
   {
     "result": " Conflict 3 not found or already resolved",
-    "state": "6b48c52c6ba986ab",
+    "state": "7f64de85447f30c6",
     "step": "import conflicts: list, resolve (import, current, other: employer, date, link), refusals",
   },
   {
@@ -907,14 +986,14 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
       true,
       false,
     ],
-    "state": "e4495331655f4fe0",
+    "state": "d18cdc9af850a16c",
     "step": "peer lists: save, save again under the same name, remove (another owner refused)",
   },
   {
     "result": [
       {
         "report": {
-          "createdAt": "2026-10-09T08:00:20.000Z",
+          "createdAt": "2026-10-09T08:00:24.000Z",
           "definition": {
             "blocks": [
               {
@@ -934,7 +1013,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
           "publishedTemplate": false,
           "role": "owner",
           "shares": [],
-          "updatedAt": "2026-10-09T08:00:20.000Z",
+          "updatedAt": "2026-10-09T08:00:24.000Z",
           "visibility": "private",
         },
       },
@@ -942,7 +1021,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
         200,
         {
           "report": {
-            "createdAt": "2026-10-09T08:00:20.000Z",
+            "createdAt": "2026-10-09T08:00:24.000Z",
             "definition": {
               "blocks": [
                 {
@@ -962,7 +1041,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
             "publishedTemplate": false,
             "role": "owner",
             "shares": [],
-            "updatedAt": "2026-10-09T08:00:21.000Z",
+            "updatedAt": "2026-10-09T08:00:25.000Z",
             "visibility": "private",
           },
         },
@@ -978,13 +1057,13 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
         {
           "shares": [
             {
-              "grantedAt": "2026-10-09T08:00:22.000Z",
+              "grantedAt": "2026-10-09T08:00:26.000Z",
               "grantedBy": "alice",
               "grantee": "bob",
               "role": "viewer",
             },
             {
-              "grantedAt": "2026-10-09T08:00:22.000Z",
+              "grantedAt": "2026-10-09T08:00:26.000Z",
               "grantedBy": "alice",
               "grantee": "carol",
               "role": "editor",
@@ -997,7 +1076,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
         {
           "shares": [
             {
-              "grantedAt": "2026-10-09T08:00:23.000Z",
+              "grantedAt": "2026-10-09T08:00:27.000Z",
               "grantedBy": "alice",
               "grantee": "bob",
               "role": "viewer",
@@ -1009,7 +1088,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
         200,
         {
           "report": {
-            "createdAt": "2026-10-09T08:00:20.000Z",
+            "createdAt": "2026-10-09T08:00:24.000Z",
             "definition": {
               "blocks": [
                 {
@@ -1028,7 +1107,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
             "owner": "alice",
             "publishedTemplate": false,
             "role": "viewer",
-            "updatedAt": "2026-10-09T08:00:21.000Z",
+            "updatedAt": "2026-10-09T08:00:25.000Z",
             "visibility": "private",
           },
         },
@@ -1050,7 +1129,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
               ],
               "b": 1,
             },
-            "generatedAt": "2026-10-09T08:00:24.000Z",
+            "generatedAt": "2026-10-09T08:00:28.000Z",
             "generatedBy": "bob",
             "hasPdf": false,
             "id": 81,
@@ -1072,7 +1151,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
                 ],
                 "b": 1,
               },
-              "generatedAt": "2026-10-09T08:00:24.000Z",
+              "generatedAt": "2026-10-09T08:00:28.000Z",
               "generatedBy": "bob",
               "hasPdf": false,
               "id": 81,
@@ -1114,7 +1193,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
         201,
         {
           "report": {
-            "createdAt": "2026-10-09T08:00:25.000Z",
+            "createdAt": "2026-10-09T08:00:29.000Z",
             "definition": {
               "blocks": [],
               "context": {
@@ -1131,7 +1210,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
             "publishedTemplate": false,
             "role": "owner",
             "shares": [],
-            "updatedAt": "2026-10-09T08:00:25.000Z",
+            "updatedAt": "2026-10-09T08:00:29.000Z",
             "visibility": "private",
           },
         },
@@ -1167,7 +1246,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
         },
       ],
     ],
-    "state": "534e170260bdac62",
+    "state": "d49fa64c7c6ea7e5",
     "step": "reports: create, update (and a stale one), share, generations, duplicate, delete, refusals",
   },
 ]

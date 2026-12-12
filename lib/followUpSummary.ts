@@ -203,7 +203,8 @@ export function createFollowUpSummary({ db, repository, align, alignStamp, ldapA
   const countTasks = async (since: Date) => {
     const rows = await db.selectFrom('task').select(['lab', 'type', 'status', sql<string>`count(*)`.as('n')])
       .where((eb) => eb.or([
-        eb('status', 'in', OPEN_STATUSES),
+        // An open task sent back to the central team (« I don't know », `renvoye_le` in `extra`) leaves the lab.
+        eb.and([eb('status', 'in', OPEN_STATUSES), sql<boolean>`coalesce(extra->>'renvoye_le', '') = ''`]),
         eb.and([eb('status', 'in', ['fait', 'resolue_auto']), eb('done_at', '>=', since)]),
       ]))
       .groupBy(['lab', 'type', 'status']).execute();

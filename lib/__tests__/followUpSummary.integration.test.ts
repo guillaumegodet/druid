@@ -38,6 +38,8 @@ describe.skipIf(!url)('summary of the follow-up (PostgreSQL)', () => {
         { type: 'rh_depart', title: 't', lab: 'TSUMLAB', status: 'fait', done_at: recent },
         { type: 'rh_depart', title: 't', lab: 'TSUMLAB', status: 'resolue_auto', done_at: recent },
         { type: 'rh_depart', title: 't', lab: 'TSUMLAB', status: 'fait', done_at: old },
+        // « I don't know »: sent back to the central team, no longer counted for the lab.
+        { type: 'rh_depart', title: 't', lab: 'TSUMLAB', extra: sql`'{"renvoye_le": "2026-12-12T09:00:00.000Z", "renvoye_par": "test"}'::jsonb` },
       ] as never).execute();
       await trx.insertInto('alignment_candidate').values({ person_id: ana.id, source: 'hal', candidate_id: 'test-1', decision: 'Rejeté', decided_at: recent } as never).execute();
 

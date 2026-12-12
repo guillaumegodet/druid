@@ -107,6 +107,16 @@ function createTasksService(port, { now = () => new Date() } = {}) {
       return taskOut({ id, fields: { ...rec.fields, ...patch } });
     },
 
+    /** « I don't know » (« Mon suivi »): to the central team, or back to the lab (`back`); status unchanged. */
+    async handOver(id, body, author) {
+      await ensure();
+      const rec = await loadTask(id);
+      const { patch, event } = tasksSchema.handOverPatch(rec.fields, { back: !!body?.back, note: body?.note, author, nowIso: now().toISOString() });
+      await port.updateTasks([{ id, fields: patch }]);
+      await appendEvent(id, event);
+      return taskOut({ id, fields: { ...rec.fields, ...patch } });
+    },
+
     /** Free events: comment, or « email prepared » (lot 3: copied / opened in the mail client). */
     async addEvent(id, body, author) {
       await ensure();

@@ -2660,6 +2660,15 @@ app.post('/api/tasks/:id/transition', requireTaskAccess, withTasks(async (req, r
   res.json({ task: await tasks.transition(id, req.body, taskAuthor(req)) });
 }));
 
+// « I don't know » of a correspondent of « Mon suivi »: { note? } sends the task to the central team,
+// which then alone sees it; { back: true } (super admin) hands it back to the lab.
+app.post('/api/tasks/:id/handover', requireTaskAccess, withTasks(async (req, res, tasks) => {
+  if (req.body?.back && !req.session.user?.access?.isSuperAdmin) return res.status(403).json({ error: 'Forbidden' });
+  const id = await taskInAccess(req, res, tasks);
+  if (id === null) return;
+  res.json({ task: await tasks.handOver(id, req.body, taskAuthor(req)) });
+}));
+
 // Free events: comment, or « email prepared » (lot 3: copied / opened in the mail client).
 app.post('/api/tasks/:id/events', requireTaskAccess, withTasks(async (req, res, tasks) => {
   const id = await taskInAccess(req, res, tasks);
