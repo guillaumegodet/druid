@@ -247,6 +247,7 @@ export function mapDirectoryRows(rows: DirectoryRow[], employers: EmployerIndex,
       employmentEnd: row.employmentEnd,
       membershipEnd: row.membershipEnd,
       retireeWithoutEmeritus: isRetireeWithoutEmeritus(emeritusSignals),
+      ldapAccountEnd: (!externalEmployer && uid && ldapCache[uid] && (ldapCache[uid] as any).accountEnd) || '',
     };
     const presence = derivePresence(presenceInput);
 

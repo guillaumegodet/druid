@@ -76,6 +76,23 @@ describe('derivePresence', () => {
     expect(derivePresence({ ...base, retireeWithoutEmeritus: true })).toBe(Presence.PARTI);
     expect(derivePresence({ ...base, retireeWithoutEmeritus: true, ldapEtat: 'D' })).toBe(Presence.PARTI);
   });
+
+  it('retiree whose retirement is still to come: the employment end, failing it the end of the LDAP account, decides', () => {
+    const retiree = { ...base, retireeWithoutEmeritus: true };
+    // Filed under « RETRAITE » ahead of the day: leaving within three months, present before.
+    expect(derivePresence({ ...retiree, employmentEnd: '2026-12-15' })).toBe(Presence.DEPART);
+    expect(derivePresence({ ...retiree, ldapAccountEnd: '2026-12-15' })).toBe(Presence.DEPART);
+    expect(derivePresence({ ...retiree, ldapAccountEnd: '2027-08-31' })).toBe(Presence.PRESENT);
+    // Past, or no date at all: gone.
+    expect(derivePresence({ ...retiree, employmentEnd: '2026-09-30' })).toBe(Presence.PARTI);
+    expect(derivePresence({ ...retiree, ldapAccountEnd: '2026-09-30' })).toBe(Presence.PARTI);
+    // The employment end comes first; the account of another employer says nothing.
+    expect(derivePresence({ ...retiree, employmentEnd: '2026-09-30', ldapAccountEnd: '2027-08-31' })).toBe(Presence.PARTI);
+    expect(derivePresence({ ...retiree, employer: 'external', ldapAccountEnd: '2027-08-31' })).toBe(Presence.PARTI);
+    // A membership end past still wins, an account closing still announces the departure.
+    expect(derivePresence({ ...retiree, ldapAccountEnd: '2027-08-31', membershipEnd: '2026-08-31' })).toBe(Presence.PARTI);
+    expect(derivePresence({ ...retiree, ldapAccountEnd: '2027-08-31', ldapEtat: 'D' })).toBe(Presence.DEPART);
+  });
 });
 
 // The situations where the former validation decided, as measured on 2026-12-11 (anonymous): the sources now decide.
@@ -104,6 +121,9 @@ describe('presenceFromFacts (rule shared with the task jobs)', () => {
     expect(presenceFromFacts(facts)).toEqual({ presence: 'PRESENT', reason: '' });
     expect(presenceFromFacts({ ...facts, membershipEnd: '2026-08-31' })).toEqual({ presence: 'PARTI', reason: 'membership_end_past' });
     expect(presenceFromFacts({ ...facts, retireeWithoutEmeritus: true })).toEqual({ presence: 'PARTI', reason: 'retired' });
+    expect(presenceFromFacts({ ...facts, retireeWithoutEmeritus: true, employmentEnd: '2027-02-26' })).toEqual({ presence: 'DEPART', reason: 'retiring_soon' });
+    expect(presenceFromFacts({ ...facts, retireeWithoutEmeritus: true, ldapAccountEnd: '2027-08-31' })).toEqual({ presence: 'PRESENT', reason: '' });
+    expect(presenceFromFacts({ ...facts, retireeWithoutEmeritus: true, ldapAccountEnd: '2027-02-26', readsLdap: false })).toEqual({ presence: 'PARTI', reason: 'retired' });
     expect(presenceFromFacts({ ...facts, ldapEtat: undefined })).toEqual({ presence: 'PARTI', reason: 'ldap_gone' });
     expect(presenceFromFacts({ ...facts, ldapEtat: 'D' })).toEqual({ presence: 'DEPART', reason: 'ldap_closing' });
     expect(presenceFromFacts({ ...facts, employmentEnd: '2026-12-10' })).toEqual({ presence: 'PARTI', reason: 'employment_end_past' });

@@ -430,6 +430,7 @@ const ldapStateOf = (f, ctx) => {
 const PRESENCE_WHY = {
   membership_end_past: () => 'fin d’appartenance passée',
   retired: () => 'retraité sans éméritat',
+  retiring_soon: () => 'départ en retraite dans moins de 3 mois',
   ldap_gone: (uid) => `compte LDAP ${uid} disparu`,
   ldap_closing: (uid) => `compte LDAP ${uid} en fermeture`,
   employment_end_past: () => 'fin d’emploi passée',
@@ -452,6 +453,7 @@ function presenceOf(f, ctx) {
     membershipEnd: fuzzyUpper(f.affiliation_end_date),
     employmentEnd: fuzzyUpper(f.employment_end_date),
     retireeWithoutEmeritus: isRetireeWithoutEmeritus({ grade: f.Corps_grade, typeEmploi: f.TYPE_EMPLOI, ldapCategory }),
+    ldapAccountEnd: !external && l && typeof l === 'object' ? l.accountEnd || '' : '',
     readsLdap: !external && !!uid && !uid.startsWith('ext_') && Object.keys(ctx.ldap || {}).length > 0,
     ldapEtat,
   });
@@ -612,8 +614,9 @@ function arrivalSettled(rec, ctx) {
   if (!g) return 'Arrivée de plus d’un an, ou appartenance terminée : les indicateurs de qualité de « Mon suivi » prennent le relais.';
   return g.gaps.length ? '' : 'Appartenance complétée (ou valeurs déclarées inconnues par le laboratoire).';
 }
-/** Presence reasons that come with no date: LDAP account gone or closing, retirement. */
-const UNDATED_REASONS = new Set(['ldap_gone', 'ldap_closing', 'retired']);
+/** Presence reasons that come with no date on the record: LDAP account gone or closing, retirement (past, or still to
+ * come with only the end of the LDAP account to date it). */
+const UNDATED_REASONS = new Set(['ldap_gone', 'ldap_closing', 'retired', 'retiring_soon']);
 const undatedDeparture = (rec, ctx) => {
   const f = rec.fields;
   if (String(f.rattachement || '').trim().toUpperCase() === 'HISTORIQUE' || PARKING.has(String(f.LABO || '').trim().toUpperCase())) return null;
@@ -973,7 +976,8 @@ const RULES = {
         const p = undatedDeparture(rec, ctx);
         if (!p) continue;
         const l = ctx.ldap[String(rec.fields.uid_dyna || '').trim()];
-        const hint = p.reason === 'ldap_closing' && l && l.dateFin ? ` (fin annoncée par le LDAP : ${l.dateFin})` : '';
+        const hint = p.reason === 'ldap_closing' && l && l.dateFin ? ` (fin annoncée par le LDAP : ${l.dateFin})`
+          : p.reason === 'retiring_soon' && l && l.accountEnd ? ` (fin du compte LDAP : ${l.accountEnd})` : '';
         out.push({
           key: rec.key, rec,
           description: [

@@ -21,7 +21,10 @@ effectifs des bilans bibliométriques et de l'export ABES. C'est le seul qui por
 - **La présence se déduit des sources seules** (`scripts/lib/presence.mjs`, partagé par `lib/presence.ts` et les
   tâches) :
   1. une fin d'appartenance passée donne « parti » (de cette unité, même si l'emploi continue) ;
-  2. un retraité sans éméritat est « parti » ;
+  2. un retraité sans éméritat est « parti », sauf si son départ en retraite est encore à venir : les RH classent la
+     personne « RETRAITE » avant le jour, et la fin d'emploi ou, à défaut, la fin du compte LDAP
+     (`{COMPTE}A:SupannActif::<fin>`) donne la date ; dans les trois mois « départ », au-delà les règles suivantes
+     (précision du 2026-12-12, cas d'une MCF classée retraitée trois mois avant son départ) ;
   3. pour l'employeur de l'instance ou un employeur inconnu, un compte LDAP disparu donne « parti », en fermeture
      « départ » ;
   4. une fin d'emploi passée donne « parti », une fin d'emploi dans les trois mois « départ » ;

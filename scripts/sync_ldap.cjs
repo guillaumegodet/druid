@@ -8,6 +8,7 @@
 // The search base is hard-coded to the People branch of the original instance directory, see the search call.
 const fs = require('fs');
 const { BIND_DN, BIND_PW, createLdapClient, getArg, writeProgress, extractDateFin } = require('./lib/ldap_common.cjs');
+const { activeAccountEnd } = require('./lib/ldap_moves.cjs');
 
 const PROGRESS_PATH = getArg('progress', 'ldap_status_progress.json');
 const client = createLdapClient();
@@ -22,7 +23,7 @@ async function syncAllStatuses() {
             const opts = {
                 filter: '(&(objectClass=supannPerson)(population=PERSONNEL))',
                 scope: 'sub',
-                attributes: ['uid', 'dynaEtat', 'dynaCategorie', 'supannEmpCorps', 'supannCivilite', 'supannOIDCDateDeNaissance', 'eduPersonPrincipalName', 'supannEmpProfil', 'supannEmpId'],
+                attributes: ['uid', 'dynaEtat', 'dynaCategorie', 'supannEmpCorps', 'supannCivilite', 'supannOIDCDateDeNaissance', 'eduPersonPrincipalName', 'supannEmpProfil', 'supannEmpId', 'supannRessourceEtatDate'],
             };
 
             const results = {};
@@ -53,6 +54,9 @@ async function syncAllStatuses() {
                     // « [datefin=AAAAMMJJhhmmssZ] ». A single date is kept: the latest one, and
                     // only if ALL profiles have one (otherwise an open-ended contract is ongoing).
                     const dateFin = extractDateFin(multi['supannempprofil'] || []);
+                    // Planned end of the active account: the retirement date of a person already in the
+                    // « RETRAITE » category (no supannEmpProfil then), read by scripts/lib/presence.mjs.
+                    const accountEnd = activeAccountEnd(multi['supannressourceetatdate'] || []);
                     // HR staff number (Mangue) — the stable key between HR lists and the Annuaire (lib/hrId.ts).
                     const empId = String(p['supannempid'] || '').trim();
 
@@ -65,6 +69,7 @@ async function syncAllStatuses() {
                           birthDate: birthDate || '',
                           eppn: eppn,
                           dateFin: dateFin,
+                          accountEnd: accountEnd,
                           empId: empId,
                         };
                         stats[etat] = (stats[etat] || 0) + 1;

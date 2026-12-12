@@ -47,6 +47,8 @@ export interface PresenceInput {
   membershipEnd?: string;
   /** Retired without emeritus status (lib/emeritus.ts). */
   retireeWithoutEmeritus?: boolean;
+  /** Planned end of the active LDAP account (`accountEnd` of the LDAP cache): the retirement date of a retiree. */
+  ldapAccountEnd?: string;
   today?: string;
 }
 
@@ -54,7 +56,8 @@ export interface PresenceInput {
  * Presence in the unit, from the sources alone (docs/decisions/0017-presence-deduite-des-sources.md; rule shared with
  * the task jobs in scripts/lib/presence.mjs):
  * 1. membership end past ⇒ PARTI (of this unit, even if the employment goes on);
- * 2. retired without emeritus status ⇒ PARTI;
+ * 2. retired without emeritus status ⇒ PARTI, unless the retirement is still to come (employment end, failing it the
+ *    end of the LDAP account): within DEPARTURE_NOTICE_MONTHS ⇒ DEPART, otherwise the rules below;
  * 3. home (or unknown) employer with a real uid: uid gone from LDAP ⇒ PARTI, LDAP D ⇒ DEPART — for another employer
  *    the LDAP account is a hosted one and says nothing;
  * 4. employment end past ⇒ PARTI, within DEPARTURE_NOTICE_MONTHS ⇒ DEPART;
@@ -66,6 +69,7 @@ export const derivePresence = (p: PresenceInput): Presence => presenceFromFacts(
   membershipEnd: fuzzyDateUpperBound(p.membershipEnd),
   employmentEnd: fuzzyDateUpperBound(p.employmentEnd),
   retireeWithoutEmeritus: !!p.retireeWithoutEmeritus,
+  ldapAccountEnd: p.ldapAccountEnd || '',
   readsLdap: p.employer !== 'external' && p.hasRealUid,
   ldapEtat: p.ldapEtat,
 }).presence as Presence;

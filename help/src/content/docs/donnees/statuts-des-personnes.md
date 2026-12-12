@@ -89,6 +89,11 @@ l'année seule (`2026`) n'est « passée » qu'une fois l'année entière écoul
 Une personne classée **retraitée** par les ressources humaines, **sans trace d'éméritat**, est
 **Partie**. Voir [Émérites et retraités](#émérites-et-retraités).
 
+Les ressources humaines classent souvent la personne « retraitée » quelques mois **avant** son
+départ. Tant que la date du départ est à venir, la règle ne s'applique pas : cette date est la
+**fin d'emploi** de la fiche ou, à défaut, la date de fin du compte dans l'annuaire LDAP. À moins de
+trois mois, la personne est en **Départ** ; avant, elle reste **Présente**.
+
 ### 3. L'annuaire LDAP, pour le personnel de l'établissement
 
 Quand l'employeur est l'établissement ou n'est pas renseigné, et que la fiche a un vrai uid :
@@ -144,7 +149,7 @@ d'émérite** d'après le corps d'origine :
 | Tous les autres (professeurs, PU-PH, chargés de recherche, corps inconnu) | **PREM** |
 
 Un émérite garde la présence que lui donne l'annuaire LDAP (le plus souvent **Présent**). À
-l'inverse, un **retraité sans éméritat** passe en **Parti**.
+l'inverse, un **retraité sans éméritat** passe en **Parti**, une fois la date de son départ passée.
 
 ## Confirmation des appartenances
 
