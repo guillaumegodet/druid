@@ -68,3 +68,42 @@ describe('alignment families', () => {
     expect(alignRowFamilies(row('hors_recherche'))).toEqual([]);
   });
 });
+
+describe('access of a correspondent (scripts/lib/follow_up.mjs)', () => {
+  const norm = (s: string) => s.trim().toLowerCase();
+  const follows = [
+    { structureId: 1, lab: 'LS2N', name: 'Lab', roles: ['identifiers'] },
+    { structureId: 2, lab: 'GeM', name: null, roles: ['management', 'identifiers'] },
+  ];
+  const task = (type: string, labo: string) => ({ type, labo });
+
+  it('followedLabsOf keeps the labs followed for one role', () => {
+    expect([...followUpCjs.followedLabsOf({ follows }, 'management', norm)]).toEqual(['gem']);
+    expect([...followUpCjs.followedLabsOf({ follows }, 'identifiers', norm)].sort()).toEqual(['gem', 'ls2n']);
+    expect(followUpCjs.followedLabsOf(undefined, 'management', norm).size).toBe(0);
+  });
+
+  it('taskAccessOf: the families of the roles held, in the labs followed, never the central team', () => {
+    const can = followUpCjs.taskAccessOf({ allSlugs: false, labAnchors: ['ls2n', 'gem'], follows }, norm);
+    expect(can(task('annuaire_depart_a_dater', 'GeM'))).toBe(true);
+    expect(can(task('annuaire_depart_a_dater', 'LS2N'))).toBe(false);
+    expect(can(task('orcid_deux_ids', 'LS2N'))).toBe(true);
+    expect(can(task('idref_creer', 'GeM'))).toBe(false);
+    expect(can(task('orcid_deux_ids', 'CRINI'))).toBe(false);
+  });
+
+  it('taskAccessOf: super admin all, institution right all but central, nobody else', () => {
+    expect(followUpCjs.taskAccessOf({ isSuperAdmin: true }, norm)(task('idref_creer', 'GeM'))).toBe(true);
+    const inst = followUpCjs.taskAccessOf({ allSlugs: true }, norm);
+    expect([inst(task('orcid_deux_ids', 'X')), inst(task('idref_creer', 'X'))]).toEqual([true, false]);
+    expect(followUpCjs.taskAccessOf({ allSlugs: false, labAnchors: ['ls2n'] }, norm)).toBeNull();
+    expect(followUpCjs.taskAccessOf(null, norm)).toBeNull();
+  });
+
+  it('accountInLabs reads the main and the other assignments', () => {
+    const labOfCode = new Map([['U1', 'gem'], ['U2', 'ls2n']]);
+    expect(followUpCjs.accountInLabs({ affectationPrincipale: 'U9', affectationCodes: ['U1'] }, new Set(['gem']), labOfCode)).toBe(true);
+    expect(followUpCjs.accountInLabs({ affectationPrincipale: 'U2' }, new Set(['gem']), labOfCode)).toBe(false);
+    expect(followUpCjs.accountInLabs({ affectationPrincipale: 'U3' }, new Set(['']), labOfCode)).toBe(false);
+  });
+});

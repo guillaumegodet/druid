@@ -62,3 +62,44 @@ export const isArrivalDateSufficient = (value) => {
   if (!m || (m[2] && (Number(m[2]) < 1 || Number(m[2]) > 12))) return false;
   return !!m[2] || Number(m[1]) < ARRIVAL_DATE_FULL_FROM;
 };
+
+/**
+ * Labs a session follows for an audience (« Mon suivi » portfolio, `access.follows` set at login): normalized lab keys.
+ * @param {{ follows?: { lab: string, roles: string[] }[] } | null | undefined} access
+ * @param {'management' | 'identifiers'} audience
+ * @param {(lab: string) => string} normalize lab key (normalizeAcronym)
+ * @returns {Set<string>}
+ */
+export const followedLabsOf = (access, audience, normalize) =>
+  new Set((access?.follows || []).filter((f) => (f.roles || []).includes(audience)).map((f) => normalize(String(f.lab || ''))).filter(Boolean));
+
+/**
+ * Which tasks a session may see and handle: a super admin every task; an institution right the tasks of the
+ * correspondents (not the central team's) in every lab; a correspondent those of its audiences in the labs it follows;
+ * anyone else none (null).
+ * @param {{ isSuperAdmin?: boolean, allSlugs?: boolean, follows?: { lab: string, roles: string[] }[] } | null | undefined} access
+ * @param {(lab: string) => string} normalize lab key (normalizeAcronym)
+ * @returns {null | ((task: { type?: string, labo?: string }) => boolean)}
+ */
+export const taskAccessOf = (access, normalize) => {
+  if (!access) return null;
+  if (access.isSuperAdmin) return () => true;
+  if (access.allSlugs) return (task) => audienceOfTaskType(String(task.type || '')) !== 'central';
+  const labs = { management: followedLabsOf(access, 'management', normalize), identifiers: followedLabsOf(access, 'identifiers', normalize) };
+  if (!labs.management.size && !labs.identifiers.size) return null;
+  return (task) => {
+    const audience = audienceOfTaskType(String(task.type || ''));
+    return audience !== 'central' && labs[audience].has(normalize(String(task.labo || '')));
+  };
+};
+
+/**
+ * Is an LDAP account (scripts/lib/ldap_moves.cjs) assigned to one of the labs? Its main and other assignments,
+ * through the structure codes of the labs (`labOfCode`: supann code → normalized lab key).
+ * @param {{ affectationPrincipale?: string, affectationCodes?: string[] }} account
+ * @param {Set<string>} labs normalized lab keys
+ * @param {Map<string, string>} labOfCode
+ * @returns {boolean}
+ */
+export const accountInLabs = (account, labs, labOfCode) =>
+  [account.affectationPrincipale, ...(account.affectationCodes || [])].some((c) => { const lab = c ? labOfCode.get(String(c)) : undefined; return lab !== undefined && labs.has(lab); });

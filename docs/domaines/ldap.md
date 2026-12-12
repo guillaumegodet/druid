@@ -86,6 +86,9 @@ La fonction n'existe que sur une instance qui a la capacité `HAS_LDAP` et les v
 12. **Arrivées et départs** interroge le LDAP en direct depuis une date. Une arrivée est un compte créé depuis
     (`createTimestamp`) ou pré-créé (`dynaEtat` A). Un départ est un compte dont l'état (`supannRessourceEtatDate`) est
     passé depuis en sursis, verrouillé ou inactif. Une personne revenue avec son ancien compte n'apparaît pas.
+    Un correspondant de « Mon suivi » au rôle gestion lit aussi cette liste, réduite aux comptes affectés (affectation
+    principale ou autre) aux labos de son portefeuille ; marquer parti reste une écriture de fiche, soumise au droit
+    sur la fiche.
 13. **Marquer parti** passe l'état du compte à départ et pose la date comme fin d'emploi et fin d'appartenance, sauf
     si une fin antérieure est déjà connue, avec une note datée. C'est la décision de la personne qui clique : la fin
     d'emploi est enregistrée comme une correction manuelle.
