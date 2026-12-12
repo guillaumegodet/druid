@@ -47,13 +47,15 @@ interface Props {
   researchers: Researcher[];
   structures: Structure[];
   onCreateFromLdap?: (uid: string) => void;
+  /** « Attach » of an LDAP arrival (record created with its membership confirmed): reload of the directory. */
+  onAttachedFromLdap?: () => void;
   onOpenResearcher: (researcher: Researcher) => void;
   onMarkDeparted?: (departure: LdapDeparture, accountLabel: string) => Promise<void>;
   /** « Arrivals and departures » of one lab only (opened from a card of « Mon suivi »). */
   movesLab?: string | null;
 }
 
-export const LdapAlignPage: React.FC<Props> = ({ mode, onModeChange, candDiff, candProgress, candApplying, onRerunCandidates, onApplyCandidates, onMerge, ldapDiff, ldapProgress, ldapApplying, onRerunLdap, onApplyLdap, researchers, structures, onCreateFromLdap, onOpenResearcher, onMarkDeparted, movesLab = null }) => {
+export const LdapAlignPage: React.FC<Props> = ({ mode, onModeChange, candDiff, candProgress, candApplying, onRerunCandidates, onApplyCandidates, onMerge, ldapDiff, ldapProgress, ldapApplying, onRerunLdap, onApplyLdap, researchers, structures, onCreateFromLdap, onAttachedFromLdap, onOpenResearcher, onMarkDeparted, movesLab = null }) => {
   const { t } = useLingui();
   const running = mode === 'search' ? !!candProgress?.running : mode === 'verify' ? !!ldapProgress?.running : false;
   const ldapWithoutRecord = ldapDiff?.ldapWithoutRecord ?? [];
@@ -123,7 +125,7 @@ export const LdapAlignPage: React.FC<Props> = ({ mode, onModeChange, candDiff, c
         </div>
       ) : mode === 'moves' ? (
         <div className="flex-1 min-h-0">
-          <LdapMovesPanel researchers={researchers} structures={structures} onCreate={onCreateFromLdap} onOpenResearcher={onOpenResearcher} onMarkDeparted={onMarkDeparted} lab={movesLab} />
+          <LdapMovesPanel researchers={researchers} structures={structures} onCreate={onCreateFromLdap} onAttached={onAttachedFromLdap} onOpenResearcher={onOpenResearcher} onMarkDeparted={onMarkDeparted} lab={movesLab} />
         </div>
       ) : (
         <div className="flex-1 min-h-0">

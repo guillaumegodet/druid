@@ -25,6 +25,7 @@ rubrique est réservée aux administrateurs.
 | `lib/followUpSummary.ts`, `server.cjs` (`/api/follow-up/summary`) | synthèse de « Mon suivi » : actions par laboratoire et par famille, confirmation des appartenances, cas réglés sur 30 jours |
 | `lib/followUpQuality.ts`, `lib/directory/pg/followUpQuality.ts` (`/api/v1/follow-up/*`) | indicateurs de qualité de « Mon suivi » : valeurs renseignées par laboratoire et seuils, propositions par groupe, confirmation en lot, réponses « inconnu » |
 | `components/followUp/FollowUpPage.tsx`, `lib/followUpView.ts`, `hooks/useFollowUp.ts` | page « Mon suivi » : cartes, puces de laboratoire, jauges, tableau par laboratoire, pastille de la barre de navigation |
+| `components/researchers/TaskFollowUpActions.tsx`, `components/followUp/ArrivalFields.tsx`, `components/followUp/ArrivalAttachModal.tsx`, `lib/followUpActions.ts` | « Mon suivi » : la valeur qui conclut chaque tâche, formulaire d'arrivée, « Rattacher » une arrivée LDAP |
 | `scripts/lib/work_services.cjs` | ce que font les routes « À traiter » de `server.cjs` |
 | `lib/work/pg/workPorts.ts` | tâches, arbitrages et journaux sur PostgreSQL |
 | `lib/directory/duplicates.ts` | groupes de lignes qui partagent un uid |
@@ -68,7 +69,12 @@ seule).
    - un doctorant devenu docteur quitte le laboratoire (date proposée : la soutenance, lue dans la description de la
      tâche) ou y reste : son statut se change alors sur la fiche, et la tâche se ferme seule à la détection suivante ;
    - une fiche close encore active (« Toujours dans le laboratoire ? ») est confirmée partie, ou se corrige sur la
-     fiche.
+     fiche ;
+   - un nouvel arrivant incomplet demande les valeurs qui manquent à son appartenance : type, date d'arrivée (le
+     mois depuis 2020), équipe si le laboratoire en a (`components/followUp/ArrivalFields.tsx`). Chacune se remplit
+     d'après la fiche ou la proposition de Druid, ou se répond « Inconnu ». L'enregistrement
+     (`POST /api/v1/follow-up/membership`) écrit les valeurs et les réponses « inconnu », puis la tâche passe à
+     « fait ».
 
    Un correspondant n'a pas, sur ces tâches, les boutons « Marquer comme fait » et « Abandonner ». Sur toutes ses
    tâches, **« Je ne sais pas »** les renvoie à l'équipe centrale, avec une note
@@ -224,7 +230,7 @@ seule).
 26. **« Inconnu »** (`membership_unknown`) : le laboratoire dit qu'il ne connaît pas le type, la date d'arrivée ou
     l'équipe d'une appartenance. La valeur reste vide, l'indicateur ne la demande plus (le seuil se calcule sur les
     appartenances restantes) ; l'auteur et la date sont gardés, et la réponse passe au journal d'audit. Elle
-    disparaît avec l'appartenance, ou quand une proposition est confirmée.
+    disparaît avec l'appartenance, quand la valeur est saisie ou quand une proposition est confirmée.
 27. **Propositions par groupe** : le type d'appartenance d'après le type d'emploi (titulaire et CNRS-Inserm, puis
     doctorant : statutaire ; personnel d'une structure partenaire, vacataire, enseignant hébergé : associé ; jamais
     pour un émérite, ni pour les autres types d'emploi) ; la date d'arrivée d'après le début d'emploi, s'il est assez
@@ -234,6 +240,20 @@ seule).
     recalcule chaque proposition au moment d'écrire et saute celles qui ont changé (valeur écrite entre-temps, autre
     groupe) ; l'écriture est celle de l'utilisateur, au journal d'audit. Lecture et écriture demandent le droit du
     laboratoire (ou le droit établissement) : le portefeuille seul n'ouvre pas ces écritures.
+
+### Rattacher une arrivée LDAP
+
+29. Dans les arrivées LDAP d'un laboratoire, **« Rattacher »** (`components/followUp/ArrivalAttachModal.tsx`) crée la
+    fiche d'un compte sans fiche, remplie depuis le LDAP comme « Créer ». Le correspondant choisit le laboratoire parmi
+    ceux des affectations du compte dans son périmètre, et donne la date d'arrivée (proposée : la création du compte,
+    sauf pour un compte pré-créé),
+    le type d'appartenance (proposé d'après la catégorie LDAP, même règle que les propositions) et l'équipe, chacun
+    pouvant être « Inconnu ». L'appartenance est **confirmée** du même geste (source « Arrivée rattachée par le
+    labo »). Le droit établissement garde aussi « Créer », le formulaire complet.
+30. **Compléter une appartenance** (`POST /api/v1/follow-up/membership`, `completeMembership`) : type, date d'arrivée
+    et équipe donnés, et champs répondus « inconnu », sur une appartenance du périmètre (refus sinon). L'équipe doit
+    être une équipe du laboratoire de l'appartenance ; un champ ne peut être à la fois donné et « inconnu ». Une
+    valeur donnée efface la réponse « inconnu » de son champ. L'écriture passe au journal d'audit.
 
 ## Tâches planifiées liées
 
@@ -245,7 +265,8 @@ seule).
 `syncTasksRules.test.ts`, `tasks.test.ts`, `taskEmailTemplates.test.ts`, `mergeProposal.test.ts`,
 `pgWork.integration.test.ts` (tâches et arbitrages sur PostgreSQL), `followUp.test.ts`, `followUpSummary.test.ts`,
 `followUpSummary.integration.test.ts` (synthèse de « Mon suivi »), `followUpQuality.test.ts`,
-`followUpQuality.integration.test.ts` (indicateurs, propositions, « inconnu »), `pgCommands.integration.test.ts` (qualification,
+`followUpQuality.integration.test.ts` (indicateurs, propositions, « inconnu », appartenance complétée),
+`followUpActions.test.ts` (valeur de chaque tâche, formulaire d'arrivée), `pgCommands.integration.test.ts` (qualification,
 fusion, restauration, suppression), `pgImportUndo.integration.test.ts`.
 
 ## Pièges connus

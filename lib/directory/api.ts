@@ -135,6 +135,13 @@ const FollowUpUnknownBody = z.object({
   membershipIds: z.array(RecordId).min(1).max(5000),
   unknown: z.boolean(),
 });
+const FollowUpMembershipBody = z.object({
+  membershipId: RecordId,
+  membershipType: z.enum(['stat_mmb', 'assoc_mmb', 'second_mmb', 'visit_mmb']).optional(),
+  arrivalDate: z.string().max(20).optional(),
+  team: z.string().max(200).optional(),
+  unknown: z.array(z.enum(UNKNOWN_FIELDS)).max(3).optional(),
+});
 const AbesBody = z.object({
   entries: z.array(z.object({ recordId: RecordId, hash: z.string().min(1) })),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -148,6 +155,7 @@ export const REQUEST_BODIES = {
   AxisReviewBody,
   ConfirmationsBody,
   DeletionBody,
+  FollowUpMembershipBody,
   FollowUpProposalsBody,
   FollowUpUnknownBody,
   GroupsBody,
@@ -377,6 +385,13 @@ export const createDirectoryApi = (): Hono<Env> => {
     const body = await bodyOf(c, FollowUpUnknownBody);
     if (!body) return c.json({ error: 'Invalid answer' }, 400, NO_STORE);
     return c.json(await c.env.commands!.setMembershipUnknown(body, ctxOf(c)), 200, NO_STORE);
+  });
+  // Completes one membership of the user's labs (« Mon suivi »: new arrival, LDAP arrival attached): membership type,
+  // arrival date, team, and the values answered « unknown » → { updated }.
+  writes.post('/follow-up/membership', async (c) => {
+    const body = await bodyOf(c, FollowUpMembershipBody);
+    if (!body) return c.json({ error: 'Invalid answer' }, 400, NO_STORE);
+    return c.json(await c.env.commands!.completeMembership(body, ctxOf(c)), 200, NO_STORE);
   });
   // Updates a record (the full Researcher object; fields merged by source become manual corrections).
   writes.put('/people/:recordId', async (c) => {

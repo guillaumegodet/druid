@@ -3395,31 +3395,6 @@ app.get('/api/sync-ldap-progress', requireEstablishmentScope, (req, res) => {
   }
 });
 
-// ── Single-person LDAP lookup (researcher creation form) ─────────────────────
-// « Fill from LDAP » button: live search by uid (scripts/lib/ldap_person.cjs). Open to every
-// right that can create an Annuaire record (institution or lab), not only institution tools.
-// Directory lookup of ANY university account by uid: institution right only (docs/exploitation/deploiement.md — it
-// was open to every lab right, i.e. to any signed-in account through the implicit right).
-app.get('/api/ldap/person/:uid', requireEstablishmentScope, async (req, res) => {
-  if (!process.env.LDAP_URL || !process.env.LDAP_BIND_DN || !process.env.LDAP_BIND_PASSWORD) {
-    return res.status(404).json({ error: 'LDAP not configured on this instance' });
-  }
-  const { lookupLdapPerson, isValidUid } = require('./scripts/lib/ldap_person.cjs');
-  const uid = String(req.params.uid || '').trim();
-  if (!isValidUid(uid)) return res.status(400).json({ error: 'Invalid uid' });
-  try {
-    const person = await lookupLdapPerson(uid);
-    if (!person) return res.status(404).json({ error: 'No LDAP entry for this uid' });
-    res.json(person);
-  } catch (err) {
-    console.error('[LDAP lookup]', err.message);
-    res.status(502).json({ error: 'LDAP directory unreachable' });
-  }
-});
-
-// « Arrivals and departures » tab of the LDAP alignment page: staff accounts created / left since
-// ?since=AAAA-MM-JJ (scripts/lib/ldap_moves.cjs). Live search. Institution tools; a « Mon suivi » correspondent for
-// the lab management gets the accounts assigned to the labs it follows only.
 const { accountInLabs, followedLabsOf } = require('./scripts/lib/follow_up.mjs');
 /** Supann code of each lab (structures of level « entité ») → normalized lab key. */
 const labOfStructureCode = async () => {
@@ -3430,6 +3405,37 @@ const labOfStructureCode = async () => {
   }
   return out;
 };
+
+// ── Single-person LDAP lookup (researcher creation form) ─────────────────────
+// « Fill from LDAP » button and « Attach the arrival » of « Mon suivi »: live search by uid (scripts/lib/ldap_person.cjs).
+// Directory lookup of ANY university account by uid: institution right (docs/exploitation/deploiement.md — it was open
+// to every lab right, i.e. to any signed-in account through the implicit right). A « Mon suivi » correspondent for the
+// lab management reads the accounts assigned to the labs it follows only (same rule as /api/ldap/moves): 404 otherwise.
+app.get('/api/ldap/person/:uid', async (req, res) => {
+  const access = req.session.user?.access;
+  const labs = access?.allSlugs ? null : CAPABILITIES.HAS_FOLLOW_UP ? followedLabsOf(access, 'management', normalizeAcronym) : new Set();
+  if (labs && !labs.size) return res.status(403).json({ error: 'Forbidden' });
+  if (!process.env.LDAP_URL || !process.env.LDAP_BIND_DN || !process.env.LDAP_BIND_PASSWORD) {
+    return res.status(404).json({ error: 'LDAP not configured on this instance' });
+  }
+  const { lookupLdapPerson, isValidUid } = require('./scripts/lib/ldap_person.cjs');
+  const uid = String(req.params.uid || '').trim();
+  if (!isValidUid(uid)) return res.status(400).json({ error: 'Invalid uid' });
+  try {
+    const person = await lookupLdapPerson(uid);
+    if (!person || (labs && !accountInLabs(person, labs, await labOfStructureCode()))) {
+      return res.status(404).json({ error: 'No LDAP entry for this uid' });
+    }
+    res.json(person);
+  } catch (err) {
+    console.error('[LDAP lookup]', err.message);
+    res.status(502).json({ error: 'LDAP directory unreachable' });
+  }
+});
+
+// « Arrivals and departures » tab of the LDAP alignment page: staff accounts created / left since
+// ?since=AAAA-MM-JJ (scripts/lib/ldap_moves.cjs). Live search. Institution tools; a « Mon suivi » correspondent for
+// the lab management gets the accounts assigned to the labs it follows only.
 app.get('/api/ldap/moves', async (req, res) => {
   const access = req.session.user?.access;
   const labs = access?.allSlugs ? null : CAPABILITIES.HAS_FOLLOW_UP ? followedLabsOf(access, 'management', normalizeAcronym) : new Set();

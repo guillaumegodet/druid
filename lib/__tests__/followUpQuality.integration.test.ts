@@ -104,4 +104,56 @@ describe.skipIf(!url)('« Mon suivi » quality commands', () => {
       after: { type: [{ group: 'phd_student', ids: [phd] }], arrival: [], unknownArrival: 0 },
     });
   });
+
+  it('completes one membership of a new arrival: type, arrival date, team of its lab, « unknown » answers', async () => {
+    const directory = transformDirectory(gristDirectoryFixture());
+    const got: Record<string, unknown> = {};
+    await expect(db!.transaction().execute(async (trx) => {
+      await sql`SELECT pg_advisory_xact_lock(726104)`.execute(trx);
+      await loadDirectory(trx, directory.rows, directory.report);
+      const repo = createPgDirectoryRepository({ db: trx });
+      const commands = createPgDirectoryCommands({ db: trx, repository: repo, today: () => '2026-12-12' });
+      const id = (await commands.createPerson({
+        uid: 'q-arrival', lastName: 'Arrival', firstName: 'Test', affiliations: [{ structureName: 'LAB2', isPrimary: true, startDate: '' }],
+        employment: {}, identifiers: {}, socials: {}, profiles: {}, validation: { validated: false, validationScope: [] },
+      } as any, ctxOf())).recordId;
+      got.id = id;
+      const complete = (input: Record<string, unknown>, ctx = lab('lab2')) => attempt(commands.completeMembership({ membershipId: id, ...input } as any, ctx));
+      got.refused = [
+        await complete({ membershipType: 'stat_mmb' }, lab('lab1')),
+        await complete({ membershipType: 'chief' }),
+        await complete({ arrivalDate: 'demain' }),
+        await complete({ team: 'NOPE' }),
+        await complete({ team: 'TEAMA', unknown: ['team'] }),
+        await complete({}),
+      ];
+      const audits: any[] = [];
+      got.first = await complete({ membershipType: 'assoc_mmb', team: 'TEAMA', unknown: ['arrival_date'] }, ctxOf(ALL, audits));
+      const state = async () => {
+        const m = await trx.selectFrom('membership').select(['type', 'start_date', 'team_labels']).where('id', '=', String(id)).executeTakeFirstOrThrow();
+        const teams = await trx.selectFrom('membership_team').innerJoin('structure', 'structure.id', 'membership_team.team_structure_id')
+          .select('structure.local_id').where('membership_id', '=', String(id)).execute();
+        const unknown = await trx.selectFrom('membership_unknown').select('field').where('membership_id', '=', String(id)).orderBy('field').execute();
+        return { type: m.type, start: m.start_date ?? '', teams: teams.map((t) => t.local_id), unknown: unknown.map((u) => u.field) };
+      };
+      got.afterFirst = await state();
+      got.second = await complete({ arrivalDate: '2024-9' });
+      got.afterSecond = await state();
+      got.audit = audits.map((a) => ({ rows: a.rows, fields: a.fields }));
+      throw new Rollback();
+    })).rejects.toBeInstanceOf(Rollback);
+
+    expect(got).toEqual({
+      id: got.id,
+      refused: [
+        '403 Rows outside scope or unknown: Annuaire', '400 Invalid membership type', '400 Invalid date', '400 Unknown team',
+        '400 Invalid answer', '400 Nothing to update',
+      ],
+      first: { updated: 1 },
+      afterFirst: { type: 'assoc_mmb', start: '', teams: ['U-LAB2-TEAMA'], unknown: ['arrival_date'] },
+      second: { updated: 1 },
+      afterSecond: { type: 'assoc_mmb', start: '2024-09', teams: ['U-LAB2-TEAMA'], unknown: [] },
+      audit: [{ rows: [got.id], fields: ['membership_type', 'team', 'affiliation_start_date_unknown'] }],
+    });
+  });
 });

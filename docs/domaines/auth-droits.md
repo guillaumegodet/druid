@@ -73,7 +73,8 @@ qui se donne dans Druid.
    désignation. Un échec de lecture ne bloque pas la connexion : le portefeuille reste vide.
    Le portefeuille ouvre aussi, sur ses labos seulement : les tâches des familles de chaque rôle (voir
    [Tâches et doublons](taches-doublons.md#les-tâches)) et, pour le rôle `management`, les arrivées et départs LDAP
-   des comptes affectés à ces labos (`/api/ldap/moves`, réservé sinon au droit établissement) ; pour le rôle
+   des comptes affectés à ces labos (`/api/ldap/moves` et `/api/ldap/person/:uid`, réservés sinon au droit
+   établissement) ; pour le rôle
    `identifiers`, l'alignement des identifiants des fiches de ces labos et le lancement de leurs recherches (voir
    [Alignements](alignements.md#les-passages)).
 

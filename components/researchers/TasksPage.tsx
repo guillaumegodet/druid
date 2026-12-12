@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { RefreshCw, RotateCw, Plus, ExternalLink, User, ChevronDown, ChevronRight, MessageSquare, AlertTriangle, Mail, Copy, Check, Radar, GitMerge, ArrowRightLeft, CalendarCheck } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import type { Researcher } from '../../types';
+import type { Researcher, Structure } from '../../types';
 import {
   TASK_TYPES, TASK_BASES, CANAL_LABELS, STATUS_LABELS, PRIORITY_LABELS, EVENT_ACTION_LABELS, TASK_STATUSES,
   isTaskType, isOpenStatus, isHandedOver, nextStatuses, mergePairsOf, mergeSeriesOf, uidSwitchOf, TasksApi, BATCH_DEPARTURE_TYPES, TASK_TYPE_IDS, NO_TASK_LAB, taskLabKey, taskLabOptions,
@@ -46,6 +46,8 @@ interface Props {
   /** View of a correspondent of « Mon suivi » (docs/domaines/taches-doublons.md): the tasks of its labs only, without
    * the columns and tools of the central team (base, channel, assignment, detection, creation, batches). */
   light?: boolean;
+  /** Structures: the teams a new arrival is attached to (« Mon suivi »). */
+  structures?: Structure[];
 }
 
 type QualifyHandler = (args: { rowIds: number[]; principalRowId?: number; mode: QualifyMode; endDate?: string }) => Promise<void>;
@@ -67,7 +69,7 @@ const STATUS_TONE: Record<TaskStatus, string> = {
 /** « À traiter › Tâches » tab (docs/domaines/taches-doublons.md): filters, table, inline detail
  * with the event log and the workflow actions. Statuses come from lib/tasks (same table as the
  * server: a forbidden transition is refused there too). */
-export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, onOpenResearcher, onMerge, onUidSwitched, onMergeSeries, onResearchersChanged, onQualify, light = false }) => {
+export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, onOpenResearcher, onMerge, onUidSwitched, onMergeSeries, onResearchersChanged, onQualify, light = false, structures = [] }) => {
   const { t, i18n } = useLingui();
   const { tasks, loading, error, reload, transition, patch, create, handOver } = state;
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('open');
@@ -321,7 +323,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
                           <tr className="border-t border-ink/5 dark:border-white/5 bg-white/50 dark:bg-white/[.03]">
                             <td colSpan={light ? 5 : 8} className="px-4 py-4">
                               <TaskDetail task={x} me={me} light={light} researcher={resolveResearcher(x)} onTransition={transition} onPatch={patch}
-                                onHandOver={handOver} onOpenResearcher={() => onOpenResearcher(x)} onWritten={onResearchersChanged}
+                                onHandOver={handOver} onOpenResearcher={() => onOpenResearcher(x)} onWritten={onResearchersChanged} structures={structures}
                                 mergePairs={onMerge ? mergePairsOf(x, rowIdOfUid) : []} onMerge={onMerge}
                                 onCreate={create} onUidSwitched={onUidSwitched}
                                 qualifyRows={qualifyRowsOf(x)} onQualify={onQualify} />
@@ -359,6 +361,7 @@ const TaskDetail: React.FC<{
   onOpenResearcher: () => void;
   /** After a record was written from the task: reload of the directory (absent on a read-only instance). */
   onWritten?: () => void;
+  structures: Structure[];
   /** Record pairs of a « shared identifiers » task the merge assistant can open. */
   mergePairs: { uids: [string, string]; rowIds: [number, number] }[];
   onMerge?: (rowIds: [number, number]) => void;
@@ -369,7 +372,7 @@ const TaskDetail: React.FC<{
   onQualify?: QualifyHandler;
   /** Correspondent view: no assignment, no uid switch (a central team task). */
   light: boolean;
-}> = ({ task, me, researcher, onTransition, onPatch, onHandOver, onOpenResearcher, onWritten, mergePairs, onMerge, onCreate, onUidSwitched, qualifyRows, onQualify, light }) => {
+}> = ({ task, me, researcher, onTransition, onPatch, onHandOver, onOpenResearcher, onWritten, structures, mergePairs, onMerge, onCreate, onUidSwitched, qualifyRows, onQualify, light }) => {
   const { t, i18n } = useLingui();
   const [events, setEvents] = useState<TaskEvent[] | null>(null);
   const [pending, setPending] = useState<PendingAction>(null);
@@ -456,7 +459,7 @@ const TaskDetail: React.FC<{
         )}
         {task.description && <p className="whitespace-pre-wrap text-ink dark:text-[#f5f2ea]">{task.description}</p>}
         <TaskFollowUpActions task={task} researcher={researcher} onTransition={onTransition} onHandOver={onHandOver}
-          onOpenResearcher={onOpenResearcher} onWritten={onWritten} correspondent={light} centralTeam={!light} />
+          onOpenResearcher={onOpenResearcher} onWritten={onWritten} correspondent={light} centralTeam={!light} structures={structures} />
         {task.statut === 'en_attente' && task.attente_motif && <p><Trans>Waiting for:</Trans> <i>{task.attente_motif}</i></p>}
         {task.resolution && <p><Trans>Resolution:</Trans> <i>{task.resolution}</i></p>}
         <div className="flex flex-wrap items-center gap-2">

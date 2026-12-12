@@ -22,7 +22,7 @@ const AdminPage = React.lazy(() =>
 import type { AdminTab } from './lib/auth';
 import { LockedFeature, TrialBanner } from './components/saas/PlanOffer';
 import { ImpersonationBanner } from './components/saas/ImpersonationBanner';
-import { ViewState, Researcher, Structure, ResearcherStatus, StructureLevel, type MembershipListEntry } from './types';
+import { ViewState, Researcher, Structure, StructureLevel, type MembershipListEntry } from './types';
 import { GristService, NEW_STRUCTURE_ID, LdapDiff, StructuresLdapDiff, IdrefCandidate, AlignMode, AlignCandidate, DECISION_MIXED, ReviewDecision, AlignGroup, UnifiedAlignDiff, UnifiedAlignSource, UNIFIED_ALIGN_SOURCES, unifiedCandidateId } from './lib/gristService';
 import { runUnifiedAlign, stopUnifiedRun, UnifiedRunProgress } from './lib/unifiedAlignRuns';
 import { useDruidData } from './hooks/useDruidData';
@@ -42,6 +42,7 @@ import { FollowUpPage } from './components/followUp/FollowUpPage';
 import { ALIGN_KIND_URL_KEY, ALIGN_LAB_URL_KEY, FOLLOW_UP_URL_KEYS, TASK_FAMILY_URL_KEY, TASK_LAB_URL_KEY, badgeCount, familyTotal, openTasksOf, writeUrlKey } from './lib/followUpView';
 import { FollowUpBanner } from './components/followUp/FollowUpBanner';
 import { LdapMovesPanel } from './components/researchers/LdapMovesPanel';
+import { blankResearcher } from './lib/ldapPerson';
 import { TasksPage } from './components/researchers/TasksPage';
 import { isOpenStatus, taskLabKey } from './lib/tasks';
 import type { FollowUpFamily } from './lib/followUpFamilies';
@@ -526,37 +527,7 @@ function App() {
   /** New record; with `ldapUid` (« Create » of the LDAP arrivals) the form fills itself from LDAP
    * and returns to the LDAP page. */
   const handleNewResearcher = (ldapUid?: string) => {
-    const newResearcher: Researcher = {
-      id: `NEW-${Date.now()}`,
-      uid: ldapUid || '',
-      lastName: '',
-      firstName: '',
-      displayName: 'Nouveau personnel',
-      email: '',
-      nationality: '',
-      birthDate: '',
-      status: ResearcherStatus.EXTERNE,
-      employment: {
-        employer: '',
-        contractType: '',
-        grade: '',
-        startDate: '',
-        endDate: '',
-      },
-      affiliations: [
-        {
-          structureName: '',
-          team: '',
-          startDate: '',
-          isPrimary: true
-        }
-      ],
-      groups: [],
-      identifiers: {},
-      nuFields: {},
-      lastSync: new Date().toISOString().split('T')[0],
-      civility: ''
-    };
+    const newResearcher = blankResearcher(ldapUid);
     setSelectedResearcher(newResearcher);
     setDetailReturnView(ldapUid ? ViewState.LDAP_ALIGN : ViewState.RESEARCHERS_LIST);
     setCurrentView(ViewState.RESEARCHER_DETAIL);
@@ -992,7 +963,7 @@ function App() {
               {followUpBanner}
               <div className="flex-1 min-h-0">
                 <LdapMovesPanel researchers={researchers} structures={structures} lab={followUpOrigin?.lab ?? null}
-                  onCreate={writable ? (uid) => handleNewResearcher(uid) : undefined}
+                  onAttached={writable ? () => { void refreshData(); } : undefined}
                   onOpenResearcher={(r) => handleResearcherSelect(r, ViewState.LDAP_ALIGN)}
                   onMarkDeparted={writable ? handleMarkDeparted : undefined} />
               </div>
@@ -1020,6 +991,7 @@ function App() {
             researchers={researchers}
             structures={structures}
             onCreateFromLdap={writable ? (uid) => handleNewResearcher(uid) : undefined}
+            onAttachedFromLdap={writable ? () => { void refreshData(); } : undefined}
             onOpenResearcher={(r) => handleResearcherSelect(r, ViewState.LDAP_ALIGN)}
             onMarkDeparted={writable ? handleMarkDeparted : undefined}
             movesLab={followUpOrigin?.family === 'arrivals' ? followUpOrigin.lab : null}
@@ -1039,7 +1011,7 @@ function App() {
                 <h1 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-ink dark:text-[#f5f2ea] leading-none"><Trans>Tasks of my labs</Trans></h1>
               </header>
               <TasksPage light state={tasksState} researchers={researchers} me={getUserInfo().preferred_username}
-                onNewTask={() => {}} onOpenResearcher={openTaskResearcher} onResearchersChanged={writable ? afterMergeChange : undefined}
+                onNewTask={() => {}} onOpenResearcher={openTaskResearcher} onResearchersChanged={writable ? afterMergeChange : undefined} structures={structures}
                 onQualify={writable ? async ({ rowIds, principalRowId, mode, endDate }) => {
                   const user = getUserInfo();
                   await GristService.qualifyDoublon({ rowIds, principalRowId, mode, endDate, author: user.preferred_username || user.name || 'druid' });
@@ -1066,6 +1038,7 @@ function App() {
             tasks={{
               state: tasksState,
               researchers,
+              structures,
               me: getUserInfo().preferred_username,
               onNewTask: () => setTaskForm({ researcher: null }),
               onOpenResearcher: openTaskResearcher,

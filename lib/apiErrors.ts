@@ -310,6 +310,8 @@ export const API_ERRORS = [
   msg`Invalid proposal`,
   msg`Invalid answer`,
   msg`Invalid field`,
+  msg`Invalid membership type`,
+  msg`Unknown team`,
   // LDAP arrivals and departures since a date
   msg`Invalid date`,
   // inter-lab « Réseau » (docs/domaines/binomes-reseau.md)

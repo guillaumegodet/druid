@@ -13,6 +13,12 @@ données à exécuter au déploiement).
 ## [Non publié]
 
 ### Ajouté
+- **« Mon suivi » : formulaire d'arrivée.** La tâche « Nouvel arrivant à compléter » demande le type d'appartenance,
+  la date d'arrivée (le mois depuis 2020) et l'équipe qui manquent, préremplis d'après la fiche ou les propositions de
+  Druid ; chaque valeur peut se répondre « Inconnu », et la tâche se ferme à l'enregistrement. Dans les arrivées LDAP,
+  **« Rattacher »** crée la fiche depuis le LDAP dans le labo, avec sa date d'arrivée (proposée : la création du
+  compte, sauf compte pré-créé), son type (d'après la catégorie) et son équipe, et confirme l'appartenance du même geste. Ouvert aux
+  correspondants de la gestion du labo ; le droit établissement garde aussi « Créer ».
 - **« Mon suivi » : les cartes « Identifiants proposés » et « Cas à examiner » ouvrent la page d'alignement** filtrée
   sur le laboratoire et la famille (clés d'URL `alignLab`, `alignKind`, avec `alignGroup` et `alignSource`), aussi pour
   un correspondant des identifiants : il n'y voit que ses labos, lance une recherche sur un labo à la fois, IdRef
