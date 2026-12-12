@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.9.0] — 2026-12-12
+
 ### Ajouté
 - **Indicateurs de qualité de « Mon suivi »** (API `/api/v1/follow-up/quality`, `/proposals`, `/unknown`, pas encore
   d'écran) : par laboratoire, part des appartenances en cours dont le type, la date d'arrivée et l'équipe sont
@@ -37,6 +39,8 @@ données à exécuter au déploiement).
   (`20261214090000_drop_person_presence_validation.sql`), que rien ne lit depuis la 3.8.0 : la version en prod doit
   être au moins la 3.8.0 avant de la passer. Les validations écrites depuis la copie de la 3.8.0 sont recopiées dans
   `person_presence_validation_2026` avant la suppression ; un retour arrière remet les colonnes depuis cette archive.
+- Après le déploiement, relancer une fois la synchronisation LDAP (`scripts/sync_ldap.cjs`) : elle remplit
+  `accountEnd` dans le cache, dont dépend la règle de la retraite à venir.
 
 ## [3.8.0] — 2026-12-11
 
