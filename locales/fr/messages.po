@@ -19116,3 +19116,116 @@ msgstr "Type d’appartenance invalide"
 #: lib/apiErrors.ts:314
 msgid "Unknown team"
 msgstr "Équipe inconnue"
+
+#: components/followUp/QualityCampaign.tsx:20
+msgid "Tenured staff of the university, the CNRS or Inserm"
+msgstr "Titulaires de l’université, du CNRS ou de l’Inserm"
+
+#: components/followUp/QualityCampaign.tsx:22
+msgid "Staff of partner structures, temporary lecturers, hosted teachers"
+msgstr "Personnels de structures partenaires, vacataires, enseignants hébergés"
+
+#: components/followUp/QualityCampaign.tsx:23
+msgid "Arrival date taken from the start of employment"
+msgstr "Date d’arrivée reprise du début d’emploi"
+
+#: components/followUp/QualityCampaign.tsx:85
+msgid "{updated} confirmed, {skipped} skipped (value changed meanwhile)."
+msgstr "{updated} confirmées, {skipped} ignorées (valeur changée entre-temps)."
+
+#: components/followUp/QualityCampaign.tsx:85
+msgid "{updated} confirmed."
+msgstr "{updated} confirmées."
+
+#. placeholder {0}: toSave.length
+#: components/followUp/QualityCampaign.tsx:97
+msgid "{0} saved."
+msgstr "{0} enregistrées."
+
+#: components/followUp/QualityCampaign.tsx:112
+msgid "Current members of the lab without this value. « Unknown » is an answer: the value is no longer asked for."
+msgstr "Membres actuels du labo sans cette valeur. « Inconnu » est une réponse : la valeur n’est plus demandée."
+
+#: components/followUp/QualityCampaign.tsx:124
+msgid "Druid's proposals, by group"
+msgstr "Propositions de Druid, par groupe"
+
+#: components/followUp/QualityCampaign.tsx:125
+msgid "Confirm a group in one click; open it to untick the exceptions, which are then completed in the table below."
+msgstr "Confirmez un groupe d’un clic ; ouvrez-le pour décocher les exceptions, à compléter ensuite dans le tableau ci-dessous."
+
+#: components/followUp/QualityCampaign.tsx:134
+msgid "To fill in"
+msgstr "À renseigner"
+
+#: components/followUp/QualityCampaign.tsx:136
+msgid "Nothing left to fill in for this lab."
+msgstr "Plus rien à renseigner pour ce labo."
+
+#. placeholder {0}: rows.length
+#: components/followUp/QualityCampaign.tsx:140
+msgid "{0, plural, one {# membership, the latest arrivals first. A row left blank is skipped.} other {# memberships, the latest arrivals first. A row left blank is skipped.}}"
+msgstr "{0, plural, one {# appartenance, les arrivées les plus récentes d’abord. Une ligne laissée vide est ignorée.} other {# appartenances, les arrivées les plus récentes d’abord. Une ligne laissée vide est ignorée.}}"
+
+#: components/followUp/QualityCampaign.tsx:147
+msgid "Known"
+msgstr "Connu"
+
+#. placeholder {0}: formatFuzzyDate(x.startDate)
+#: components/followUp/QualityCampaign.tsx:155
+msgid "arrived {0}"
+msgstr "arrivée {0}"
+
+#. placeholder {0}: valueLabel(x.proposal)
+#: components/followUp/QualityCampaign.tsx:166
+msgid "Druid proposes: {0}"
+msgstr "Druid propose : {0}"
+
+#: components/followUp/QualityCampaign.tsx:187
+msgid "Previous page"
+msgstr "Page précédente"
+
+#: components/followUp/QualityCampaign.tsx:189
+msgid "Next page"
+msgstr "Page suivante"
+
+#: components/followUp/QualityCampaign.tsx:192
+msgid "A value is not valid: correct it or empty it."
+msgstr "Une valeur n’est pas valide : corrigez-la ou videz-la."
+
+#: components/followUp/QualityCampaign.tsx:194
+msgid "Save this page"
+msgstr "Enregistrer cette page"
+
+#: components/followUp/QualityCampaign.tsx:224
+msgid "Hide the list"
+msgstr "Masquer la liste"
+
+#: components/followUp/QualityCampaign.tsx:224
+msgid "See the list"
+msgstr "Voir la liste"
+
+#: components/followUp/QualityCampaign.tsx:227
+msgid "Confirm the {count}"
+msgstr "Confirmer les {count}"
+
+#: components/researchers/OpenalexIdsField.tsx:47
+msgid "A removed A-id is no longer proposed by the OpenAlex alignment"
+msgstr "Un A-id retiré n’est plus proposé par l’alignement OpenAlex"
+
+#: components/researchers/OpenalexIdsField.tsx:72
+msgid "Remove this OpenAlex ID (saved with the record)"
+msgstr "Retirer cet identifiant OpenAlex (enregistré avec la fiche)"
+
+#: components/researchers/OpenalexIdsField.tsx:73
+msgid "Remove {id}"
+msgstr "Retirer {id}"
+
+#: components/researchers/OpenalexIdsField.tsx:89
+msgid "Add an A-id, e.g. A5012345678"
+msgstr "Ajouter un A-id, par ex. A5012345678"
+
+#: components/followUp/FollowUpPage.tsx:303
+msgctxt "action"
+msgid "Complete"
+msgstr "Compléter"

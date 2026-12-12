@@ -11,7 +11,7 @@ import { normalizeAcronym } from '../../normalize';
 import { normalizeFuzzyDate } from '../../dates';
 import { resolveStructures } from './recordFields';
 import { observeGradeRule } from './fieldValues';
-import { computeQuality, isCurrentMembership, membershipIdOf, proposalFor, UNKNOWN_FIELDS, type UnknownAnswers, type UnknownField } from '../../followUpQuality';
+import { computeQuality, isCurrentMembership, membershipIdOf, missingMemberships, proposalFor, UNKNOWN_FIELDS, type UnknownAnswers, type UnknownField } from '../../followUpQuality';
 import type { CommandContext, DirectoryCommands, DirectoryRepository, DirectoryScope } from '../ports';
 
 interface FollowUpQualityDeps {
@@ -22,7 +22,7 @@ interface FollowUpQualityDeps {
   membershipsInScope: (trx: Transaction<DB>, scope: DirectoryScope, ids: number[]) => Promise<{ id: string; type: string | null; start_date: string | null; lab_label: string | null; person_id: string }[]>;
 }
 
-type QualityCommands = Pick<DirectoryCommands, 'followUpQuality' | 'confirmFollowUpProposals' | 'setMembershipUnknown' | 'completeMembership'>;
+type QualityCommands = Pick<DirectoryCommands, 'followUpQuality' | 'followUpMissing' | 'confirmFollowUpProposals' | 'setMembershipUnknown' | 'completeMembership'>;
 
 /** Audited field of the record for each written membership field. */
 const AUDIT_FIELD = { membership_type: 'membership_type', arrival_date: 'affiliation_start_date', team: 'team' } as const;
@@ -37,15 +37,29 @@ const readUnknown = async (db: Db): Promise<UnknownAnswers> => {
   return out;
 };
 
+/** The labs asked for, all within the scope (403 otherwise). */
+const labsInScope = (labs: string[], scope: DirectoryScope): string[] => {
+  const wanted = [...new Set(labs.map((l) => String(l ?? '').trim()).filter(Boolean))];
+  if (!scope.all) {
+    const anchors = new Set(scope.labAnchors);
+    if (wanted.some((l) => !anchors.has(normalizeAcronym(l)))) throw new ApiError(403, 'Forbidden');
+  }
+  return wanted;
+};
+
 export const followUpQualityCommands = ({ db, repository, today, writing, membershipsInScope }: FollowUpQualityDeps): QualityCommands => ({
   followUpQuality: async (labs, ctx) => {
-    const wanted = [...new Set(labs.map((l) => String(l ?? '').trim()).filter(Boolean))];
-    if (!ctx.scope.all) {
-      const anchors = new Set(ctx.scope.labAnchors);
-      if (wanted.some((l) => !anchors.has(normalizeAcronym(l)))) throw new ApiError(403, 'Forbidden');
-    }
+    const wanted = labsInScope(labs, ctx.scope);
     const [people, unknown] = await Promise.all([repository.people(ctx.scope), readUnknown(db)]);
     return computeQuality(people.items, unknown, wanted, today());
+  },
+
+  followUpMissing: async ({ lab, field }, ctx) => {
+    if (!(UNKNOWN_FIELDS as readonly string[]).includes(field)) throw new ApiError(400, 'Invalid field');
+    const [wanted] = labsInScope([lab], ctx.scope);
+    if (!wanted) throw new ApiError(400, 'Invalid labs');
+    const [people, unknown] = await Promise.all([repository.people(ctx.scope), readUnknown(db)]);
+    return missingMemberships(people.items, unknown, wanted, field, today());
   },
 
   // The proposals are computed again from the records: an id whose proposal changed or vanished (written meanwhile,

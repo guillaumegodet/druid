@@ -25,7 +25,7 @@ rubrique est réservée aux administrateurs.
 | `lib/followUpSummary.ts`, `server.cjs` (`/api/follow-up/summary`) | synthèse de « Mon suivi » : actions par laboratoire et par famille, confirmation des appartenances, cas réglés sur 30 jours |
 | `lib/followUpQuality.ts`, `lib/directory/pg/followUpQuality.ts` (`/api/v1/follow-up/*`) | indicateurs de qualité de « Mon suivi » : valeurs renseignées par laboratoire et seuils, propositions par groupe, confirmation en lot, réponses « inconnu » |
 | `components/followUp/FollowUpPage.tsx`, `lib/followUpView.ts`, `hooks/useFollowUp.ts` | page « Mon suivi » : cartes, puces de laboratoire, jauges, tableau par laboratoire, pastille de la barre de navigation |
-| `components/researchers/TaskFollowUpActions.tsx`, `components/followUp/ArrivalFields.tsx`, `components/followUp/ArrivalAttachModal.tsx`, `lib/followUpActions.ts` | « Mon suivi » : la valeur qui conclut chaque tâche, formulaire d'arrivée, « Rattacher » une arrivée LDAP |
+| `components/researchers/TaskFollowUpActions.tsx`, `components/followUp/ArrivalFields.tsx`, `components/followUp/ArrivalAttachModal.tsx`, `components/followUp/QualityCampaign.tsx`, `lib/followUpActions.ts` | « Mon suivi » : la valeur qui conclut chaque tâche, formulaire d'arrivée, « Rattacher » une arrivée LDAP, « Compléter » un indicateur |
 | `scripts/lib/work_services.cjs` | ce que font les routes « À traiter » de `server.cjs` |
 | `lib/work/pg/workPorts.ts` | tâches, arbitrages et journaux sur PostgreSQL |
 | `lib/directory/duplicates.ts` | groupes de lignes qui partagent un uid |
@@ -255,6 +255,20 @@ seule).
     être une équipe du laboratoire de l'appartenance ; un champ ne peut être à la fois donné et « inconnu ». Une
     valeur donnée efface la réponse « inconnu » de son champ. L'écriture passe au journal d'audit.
 
+### Compléter un indicateur
+
+31. Dans le bloc qualité d'un laboratoire, **« Compléter »** (gestion du laboratoire, instance en écriture) ouvre, pour
+    le type d'appartenance, la date d'arrivée ou l'équipe (`components/followUp/QualityCampaign.tsx`) :
+    - les **propositions de Druid par groupe** (règle 27), une ligne par groupe avec « Confirmer les N ». Ouvrir un
+      groupe montre ses personnes, à décocher pour les exceptions ; la confirmation suit la règle 28 ;
+    - la **saisie en tableau** de ce qui reste : les appartenances en cours sans la valeur ni réponse « inconnu »
+      (`GET /api/v1/follow-up/missing?lab=&field=`, `missingMemberships`), les arrivées les plus récentes d'abord, une
+      date inconnue en dernier. Chaque ligne montre ce qui est connu (type d'emploi, arrivée, équipe), la valeur
+      proposée s'il y en a une (un clic la reprend), un champ et une case « Inconnu ».
+32. La saisie s'enregistre **par page de 8** : une ligne laissée vide est ignorée, une valeur invalide (date trop vague
+    pour une arrivée depuis 2020, équipe d'un autre laboratoire) bloque l'enregistrement de la page. Chaque ligne
+    passe par `completeMembership` (règle 30). La liste et les jauges se rechargent après chaque écriture.
+
 ## Tâches planifiées liées
 
 `sync_tasks.cjs --apply` chaque nuit, après les alignements dont il lit les caches. Relancé, il ne crée aucun doublon
@@ -266,7 +280,7 @@ seule).
 `pgWork.integration.test.ts` (tâches et arbitrages sur PostgreSQL), `followUp.test.ts`, `followUpSummary.test.ts`,
 `followUpSummary.integration.test.ts` (synthèse de « Mon suivi »), `followUpQuality.test.ts`,
 `followUpQuality.integration.test.ts` (indicateurs, propositions, « inconnu », appartenance complétée),
-`followUpActions.test.ts` (valeur de chaque tâche, formulaire d'arrivée), `pgCommands.integration.test.ts` (qualification,
+`followUpActions.test.ts` (valeur de chaque tâche, formulaire d'arrivée, saisie en tableau), `pgCommands.integration.test.ts` (qualification,
 fusion, restauration, suppression), `pgImportUndo.integration.test.ts`.
 
 ## Pièges connus

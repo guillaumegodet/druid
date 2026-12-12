@@ -1000,7 +1000,8 @@ function App() {
           </div>
         );
       case ViewState.FOLLOW_UP:
-        return <FollowUpPage state={followUpState} institutionWide={institutionWideFollowUp} openerOf={followUpOpener} />;
+        return <FollowUpPage state={followUpState} institutionWide={institutionWideFollowUp} openerOf={followUpOpener} structures={structures}
+          onDirectoryChanged={writable ? () => { void refreshData(); } : undefined} />;
       case ViewState.TASKS:
         // A correspondent of « Mon suivi »: the tasks of its labs, in the light list (no tab of the central team).
         if (!isSuperAdmin()) {

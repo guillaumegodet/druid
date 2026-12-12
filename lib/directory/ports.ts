@@ -12,7 +12,7 @@ import type { LdapCandidatesDiff, LdapDiff, StructuresLdapDiff } from './ldap';
 import type {
   AlignCandidate, AlignMode, IdrefCandidate, ReviewDecision, UnifiedAlignDiff, UnifiedAlignSource, UnifiedArbitrateDecision,
 } from './alignments';
-import type { LabQuality, ProposalField, ProposalGroup, UnknownField } from '../followUpQuality';
+import type { LabQuality, MissingItem, ProposalField, ProposalGroup, UnknownField } from '../followUpQuality';
 import type { MembershipType } from '../../types';
 
 /** Values of one membership a correspondent completes (« Mon suivi »); a field left out is not touched. */
@@ -174,6 +174,8 @@ export interface DirectoryCommands {
   // ── « Mon suivi » quality (docs/domaines/taches-doublons.md) ──
   /** Quality indicators of labs within the scope (403 outside), with Druid's proposals by group. */
   followUpQuality(labs: string[], ctx: CommandContext): Promise<LabQuality[]>;
+  /** Current memberships of one lab within the scope (403 outside) missing one field, not answered « unknown ». */
+  followUpMissing(input: { lab: string; field: UnknownField }, ctx: CommandContext): Promise<MissingItem[]>;
   /** Writes the value Druid proposes on memberships of one group (membership type, arrival date). A membership whose
    * proposal changed, or that left the group, is skipped. */
   confirmFollowUpProposals(input: { field: ProposalField; group: ProposalGroup; membershipIds: number[] }, ctx: CommandContext): Promise<{ updated: number; skipped: number }>;

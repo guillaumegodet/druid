@@ -5,13 +5,15 @@ import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { HelpButton } from '../HelpButton';
 import { VIEW_HELP } from '../../lib/helpLinks';
-import { ViewState } from '../../types';
+import { ViewState, type Structure } from '../../types';
 import { useCompactHeader } from '../../hooks/useCompactHeader';
 import type { FollowUpState } from '../../hooks/useFollowUp';
 import { FOLLOW_UP_CARDS } from '../../lib/followUp';
 import type { FollowUpFamily } from '../../lib/followUpFamilies';
 import type { FollowUpLabSummary } from '../../lib/followUpSummary';
-import type { IndicatorSummary, LabQuality, QualityIndicator } from '../../lib/followUpQuality';
+import type { IndicatorSummary, LabQuality, QualityIndicator, UnknownField } from '../../lib/followUpQuality';
+import { COMPLETABLE_INDICATORS, proposedTotal, teamsOfLab } from '../../lib/followUpActions';
+import { QualityCampaign } from './QualityCampaign';
 import { DirectoryApi } from '../../lib/directoryApi';
 import { fmtDate, fmtDateTime, fmtNumber, ratioPct, SHORT_DATE_TIME } from '../../lib/format';
 import {
@@ -26,6 +28,10 @@ interface Props {
   /** Handler of the « Start » button of a card for the lab chosen (null = every lab); undefined when the viewer
    * cannot open the screen of that family yet (the direct links come with the next lot). */
   openerOf: (family: FollowUpFamily) => ((lab: string | null) => void) | undefined;
+  /** Structures: the teams of a lab (« Complete » the team). */
+  structures?: Structure[];
+  /** After a write from « Complete »: reload of the directory. Absent = read-only instance (no « Complete »). */
+  onDirectoryChanged?: () => void;
 }
 
 const COLUMN_LABELS: Record<FollowUpColumn, MessageDescriptor> = {
@@ -58,7 +64,7 @@ const MAX_CHIPS = 12;
  * follows, by family of actions (one card each), with the cases settled over 30 days, the confirmation of the
  * memberships and, for one lab, the quality of its directory. A guide to the existing screens, not a new one.
  */
-export const FollowUpPage: React.FC<Props> = ({ state, institutionWide, openerOf }) => {
+export const FollowUpPage: React.FC<Props> = ({ state, institutionWide, openerOf, structures = [], onDirectoryChanged }) => {
   const { t } = useLingui();
   const { compact, onScrollCapture } = useCompactHeader();
   const { summary, loading, error, reload } = state;
@@ -139,7 +145,7 @@ export const FollowUpPage: React.FC<Props> = ({ state, institutionWide, openerOf
           );
         })}
         {summary && audiences.includes('management') && <MembershipsGauge labs={selected.filter((l) => l.roles.includes('management'))} />}
-        {summary && qualityLab && <QualityBlock lab={qualityLab} />}
+        {summary && qualityLab && <QualityBlock lab={qualityLab} structures={structures} onDirectoryChanged={onDirectoryChanged} />}
         {summary && selected.length > 1 && <LabTable labs={selected} onPick={setLab} />}
       </div>
     </div>
@@ -226,20 +232,26 @@ const Gauge: React.FC<{ part: number; whole: number; ok?: boolean }> = ({ part, 
   );
 };
 
-/** Quality of the directory of one lab (lib/followUpQuality.ts): a share filled per indicator, never a backlog (D10). */
-const QualityBlock: React.FC<{ lab: FollowUpLabSummary }> = ({ lab }) => {
+/** Quality of the directory of one lab (lib/followUpQuality.ts): a share filled per indicator, never a backlog (D10).
+ * « Complete » (lab management) opens the confirmation by group and the table entry of a membership field. */
+const QualityBlock: React.FC<{ lab: FollowUpLabSummary; structures: Structure[]; onDirectoryChanged?: () => void }> = ({ lab, structures, onDirectoryChanged }) => {
   const { t, i18n } = useLingui();
   const [quality, setQuality] = useState<LabQuality | null>(null);
   const [error, setError] = useState('');
+  const [completing, setCompleting] = useState<UnknownField | null>(null);
+  const [version, setVersion] = useState(0);
   useEffect(() => {
     let live = true;
-    setQuality(null);
+    if (!version) setQuality(null);
     setError('');
     DirectoryApi.followUpQuality([lab.lab])
       .then((items) => { if (live) setQuality(items[0] ?? null); })
       .catch((e) => { if (live) setError(e instanceof Error ? e.message : String(e)); });
     return () => { live = false; };
-  }, [lab.lab]);
+  }, [lab.lab, version]);
+  useEffect(() => { setCompleting(null); setVersion(0); }, [lab.lab]);
+  const canComplete = !!onDirectoryChanged && lab.roles.includes('management');
+  const teams = useMemo(() => teamsOfLab(structures, lab.lab), [structures, lab.lab]);
   const labName = lab.lab;
   const indicators = (['management', 'identifiers'] as const).filter((a) => lab.roles.includes(a)).flatMap((a) => INDICATORS_BY_AUDIENCE[a]);
   return (
@@ -254,28 +266,42 @@ const QualityBlock: React.FC<{ lab: FollowUpLabSummary }> = ({ lab }) => {
         <div className="flex flex-col gap-2.5">
           {indicators.map((key) => {
             const ind = quality.indicators[key];
-            return ind ? <IndicatorRow key={key} label={i18n._(INDICATOR_LABELS[key])} ind={ind} /> : null;
+            const field = COMPLETABLE_INDICATORS.find((f) => f === key);
+            return ind ? (
+              <IndicatorRow key={key} label={i18n._(INDICATOR_LABELS[key])} ind={ind}
+                onComplete={canComplete && field && (field !== 'team' || teams.length > 0) ? () => setCompleting(field) : undefined} />
+            ) : null;
           })}
         </div>
+      )}
+      {completing && quality?.indicators[completing] && (
+        <QualityCampaign lab={lab.lab} field={completing} indicator={quality.indicators[completing]!} teams={teams}
+          onClose={() => setCompleting(null)}
+          onWritten={() => { setVersion((v) => v + 1); onDirectoryChanged?.(); }} />
       )}
     </section>
   );
 };
 
-const IndicatorRow: React.FC<{ label: string; ind: IndicatorSummary }> = ({ label, ind }) => {
+const IndicatorRow: React.FC<{ label: string; ind: IndicatorSummary; onComplete?: () => void }> = ({ label, ind, onComplete }) => {
   const pct = ratioPct(ind.filled, ind.total);
   const missing = Math.max(0, ind.total - ind.filled - ind.unknown);
-  const proposed = (ind.proposals ?? []).filter((p) => p.value).reduce((n, p) => n + p.count, 0);
+  const proposed = proposedTotal(ind.proposals);
   const ok = ind.threshold !== null && !ind.belowThreshold;
   const [missingText, proposedText] = [fmtNumber(missing), fmtNumber(proposed)];
   return (
-    <div className="grid grid-cols-[minmax(8rem,12rem)_1fr_auto] items-center gap-3 text-[13px]">
+    <div className="grid grid-cols-[minmax(8rem,12rem)_1fr_auto_auto] items-center gap-3 text-[13px]">
       <span className="font-semibold text-ink dark:text-[#f5f2ea]">{label}</span>
       <Gauge part={ind.filled} whole={ind.total} ok={ok} />
       <span className="tabular-nums text-muted dark:text-[#8f897c] whitespace-nowrap">
         {pct === null ? '—' : `${pct} %`}
         {ok ? <> · <Trans>enough</Trans></> : missing > 0 && <> · <Trans>{missingText} missing</Trans></>}
         {!ok && proposed > 0 && <> · <Trans>Druid proposes {proposedText}</Trans></>}
+      </span>
+      <span>
+        {onComplete && missing > 0 && (
+          <button className="btn-pill" onClick={onComplete}><Trans context="action">Complete</Trans></button>
+        )}
       </span>
     </div>
   );

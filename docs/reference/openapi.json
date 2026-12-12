@@ -53,7 +53,7 @@
           "abes-exports"
         ],
         "summary": "Marks records as sent to the ABES on a date ({ entries: [{ recordId, hash }], date }) → { updated }.",
-        "description": "Marks records as sent to the ABES on a date ({ entries: [{ recordId, hash }], date }) → { updated }.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:429.",
+        "description": "Marks records as sent to the ABES on a date ({ entries: [{ recordId, hash }], date }) → { updated }.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:439.",
         "requestBody": {
           "required": true,
           "content": {
@@ -115,7 +115,7 @@
           "alignments"
         ],
         "summary": "Unified alignment page: applies the selected candidates and decisions (institution right, or a correspondent for its labs).",
-        "description": "Unified alignment page: applies the selected candidates and decisions (institution right, or a correspondent for its labs).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:570.",
+        "description": "Unified alignment page: applies the selected candidates and decisions (institution right, or a correspondent for its labs).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:580.",
         "requestBody": {
           "required": true,
           "content": {
@@ -187,7 +187,7 @@
           "alignments"
         ],
         "summary": "Replaces the IdRef of a record by the record its old one redirects to (institution right).",
-        "description": "Replaces the IdRef of a record by the record its old one redirects to (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:577.",
+        "description": "Replaces the IdRef of a record by the record its old one redirects to (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:587.",
         "requestBody": {
           "required": true,
           "content": {
@@ -259,7 +259,7 @@
           "alignments"
         ],
         "summary": "Rejects a candidate of a source, or marks it as a mixed identity: never proposed again (institution right, or a correspondent for the records of its labs).",
-        "description": "Rejects a candidate of a source, or marks it as a mixed identity: never proposed again (institution right, or a correspondent for the records of its labs).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:585.",
+        "description": "Rejects a candidate of a source, or marks it as a mixed identity: never proposed again (institution right, or a correspondent for the records of its labs).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:595.",
         "requestBody": {
           "required": true,
           "content": {
@@ -401,7 +401,7 @@
           "axis-reviews"
         ],
         "summary": "Removes the decision on a publication (`?workKey=`) (structure of the user).",
-        "description": "Removes the decision on a publication (`?workKey=`) (structure of the user).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:615.",
+        "description": "Removes the decision on a publication (`?workKey=`) (structure of the user).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:625.",
         "parameters": [
           {
             "name": "slug",
@@ -529,7 +529,7 @@
           "axis-reviews"
         ],
         "summary": "Records the decision of the user on the axes of a publication → { item } (structure of the user).",
-        "description": "Records the decision of the user on the axes of a publication → { item } (structure of the user).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:604.",
+        "description": "Records the decision of the user on the axes of a publication → { item } (structure of the user).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:614.",
         "parameters": [
           {
             "name": "slug",
@@ -643,7 +643,7 @@
           "duplicates"
         ],
         "summary": "Qualifies a duplicate group: concomitant, successive or to review (with the principal row and an end date).",
-        "description": "Qualifies a duplicate group: concomitant, successive or to review (with the principal row and an end date).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:501.",
+        "description": "Qualifies a duplicate group: concomitant, successive or to review (with the principal row and an end date).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:511.",
         "requestBody": {
           "required": true,
           "content": {
@@ -705,7 +705,7 @@
           "duplicates"
         ],
         "summary": "Removes the qualification of a duplicate group.",
-        "description": "Removes the qualification of a duplicate group.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:507.",
+        "description": "Removes the qualification of a duplicate group.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:517.",
         "requestBody": {
           "required": true,
           "content": {
@@ -767,7 +767,7 @@
           "follow-up"
         ],
         "summary": "Completes one membership of the user's labs (« Mon suivi »: new arrival, LDAP arrival attached): membership type, arrival date, team, and the values answered…",
-        "description": "Completes one membership of the user's labs (« Mon suivi »: new arrival, LDAP arrival attached): membership type, arrival date, team, and the values answered « unknown » → { updated }.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:391.",
+        "description": "Completes one membership of the user's labs (« Mon suivi »: new arrival, LDAP arrival attached): membership type, arrival date, team, and the values answered « unknown » → { updated }.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:401.",
         "requestBody": {
           "required": true,
           "content": {
@@ -822,6 +822,76 @@
         }
       }
     },
+    "/api/v1/follow-up/missing": {
+      "get": {
+        "operationId": "getFollowupMissing",
+        "tags": [
+          "follow-up"
+        ],
+        "summary": "« Mon suivi » table entry: current memberships of one lab of the user's scope (`?lab=&field=membership_type|arrival_date|team`) missing that field and not an…",
+        "description": "« Mon suivi » table entry: current memberships of one lab of the user's scope (`?lab=&field=membership_type|arrival_date|team`) missing that field and not answered « unknown », the latest arrivals first ({ items }).\n\nSource: lib/directory/api.ts:377.",
+        "parameters": [
+          {
+            "name": "lab",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown record, or route not served by this instance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/follow-up/proposals": {
       "post": {
         "operationId": "postFollowupProposals",
@@ -829,7 +899,7 @@
           "follow-up"
         ],
         "summary": "Confirms Druid's proposal of one group on memberships of the user's labs (membership type, arrival date) → { updated, skipped }: a membership whose proposal …",
-        "description": "Confirms Druid's proposal of one group on memberships of the user's labs (membership type, arrival date) → { updated, skipped }: a membership whose proposal changed meanwhile is skipped.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:377.",
+        "description": "Confirms Druid's proposal of one group on memberships of the user's labs (membership type, arrival date) → { updated, skipped }: a membership whose proposal changed meanwhile is skipped.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:387.",
         "requestBody": {
           "required": true,
           "content": {
@@ -953,7 +1023,7 @@
           "follow-up"
         ],
         "summary": "Records (`unknown: true`) or withdraws the lab's « unknown » answer on memberships of the user's labs → { updated }.",
-        "description": "Records (`unknown: true`) or withdraws the lab's « unknown » answer on memberships of the user's labs → { updated }.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:384.",
+        "description": "Records (`unknown: true`) or withdraws the lab's « unknown » answer on memberships of the user's labs → { updated }.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:394.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1053,7 +1123,7 @@
           "institutions"
         ],
         "summary": "Creates an institution → 201 { id } (institution right).",
-        "description": "Creates an institution → 201 { id } (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:487.",
+        "description": "Creates an institution → 201 { id } (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:497.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1115,7 +1185,7 @@
           "institutions"
         ],
         "summary": "Updates an institution (institution right).",
-        "description": "Updates an institution (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:493.",
+        "description": "Updates an institution (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:503.",
         "parameters": [
           {
             "name": "recordId",
@@ -1237,7 +1307,7 @@
           "ldap"
         ],
         "summary": "LDAP review: gives their LDAP uid to records without one (institution right).",
-        "description": "LDAP review: gives their LDAP uid to records without one (institution right).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:554.",
+        "description": "LDAP review: gives their LDAP uid to records without one (institution right).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:564.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1319,7 +1389,7 @@
           "ldap"
         ],
         "summary": "LDAP review: records the departure of a person whose LDAP account closed (institution right).",
-        "description": "LDAP review: records the departure of a person whose LDAP account closed (institution right).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:546.",
+        "description": "LDAP review: records the departure of a person whose LDAP account closed (institution right).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:556.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1503,7 +1573,7 @@
           "ldap"
         ],
         "summary": "LDAP review: updates or creates the selected structures (institution right).",
-        "description": "LDAP review: updates or creates the selected structures (institution right).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:562.",
+        "description": "LDAP review: updates or creates the selected structures (institution right).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:572.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1585,7 +1655,7 @@
           "ldap"
         ],
         "summary": "LDAP review: applies the selected differences ({ ids }) (institution right).",
-        "description": "LDAP review: applies the selected differences ({ ids }) (institution right).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:538.",
+        "description": "LDAP review: applies the selected differences ({ ids }) (institution right).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:548.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1717,7 +1787,7 @@
           "merges"
         ],
         "summary": "Merges two records: keeps one, drops the other, logs both → 201 { logId }.",
-        "description": "Merges two records: keeps one, drops the other, logs both → 201 { logId }.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:519.",
+        "description": "Merges two records: keeps one, drops the other, logs both → 201 { logId }.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:529.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1779,7 +1849,7 @@
           "merges"
         ],
         "summary": "Undoes a merge or a deletion of the merge log → { restoredRowId }.",
-        "description": "Undoes a merge or a deletion of the merge log → { restoredRowId }.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:532.",
+        "description": "Undoes a merge or a deletion of the merge log → { restoredRowId }.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:542.",
         "parameters": [
           {
             "name": "logId",
@@ -1903,7 +1973,7 @@
           "newsletter"
         ],
         "summary": "Edits a news item of one of the user's structures ({ fields }).",
-        "description": "Edits a news item of one of the user's structures ({ fields }).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:592.",
+        "description": "Edits a news item of one of the user's structures ({ fields }).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:602.",
         "parameters": [
           {
             "name": "id",
@@ -2125,7 +2195,7 @@
           "people-imports"
         ],
         "summary": "Applies the rows of the spreadsheet the user kept → PeopleImportResult (institution right).",
-        "description": "Applies the rows of the spreadsheet the user kept → PeopleImportResult (institution right).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:663.",
+        "description": "Applies the rows of the spreadsheet the user kept → PeopleImportResult (institution right).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:673.",
         "requestBody": {
           "required": true,
           "content": {
@@ -2207,7 +2277,7 @@
           "people-imports"
         ],
         "summary": "Import of a spreadsheet of researchers, preview: the plan of the changes → PeopleImportPlan, nothing written (institution right; same preview / apply split a…",
-        "description": "Import of a spreadsheet of researchers, preview: the plan of the changes → PeopleImportPlan, nothing written (institution right; same preview / apply split as the site import).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:653.",
+        "description": "Import of a spreadsheet of researchers, preview: the plan of the changes → PeopleImportPlan, nothing written (institution right; same preview / apply split as the site import).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:663.",
         "requestBody": {
           "required": true,
           "content": {
@@ -2279,7 +2349,7 @@
           "people"
         ],
         "summary": "Updates a record (the full Researcher object; fields merged by source become manual corrections).",
-        "description": "Updates a record (the full Researcher object; fields merged by source become manual corrections).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:397.",
+        "description": "Updates a record (the full Researcher object; fields merged by source become manual corrections).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:407.",
         "parameters": [
           {
             "name": "recordId",
@@ -2351,7 +2421,7 @@
           "people"
         ],
         "summary": "Deletes a record, restorable from the merge log → { logIds, deletedRows } (institution right).",
-        "description": "Deletes a record, restorable from the merge log → { logIds, deletedRows } (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:525.",
+        "description": "Deletes a record, restorable from the merge log → { logIds, deletedRows } (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:535.",
         "parameters": [
           {
             "name": "recordId",
@@ -2485,7 +2555,7 @@
           "people"
         ],
         "summary": "« Back to the sources »: removes the manual correction of a merged field of the record.",
-        "description": "« Back to the sources »: removes the manual correction of a merged field of the record.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:405.",
+        "description": "« Back to the sources »: removes the manual correction of a merged field of the record.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:415.",
         "parameters": [
           {
             "name": "recordId",
@@ -2617,7 +2687,7 @@
           "people"
         ],
         "summary": "Sets the OpenAlex author id of a record.",
-        "description": "Sets the OpenAlex author id of a record.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:421.",
+        "description": "Sets the OpenAlex author id of a record.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:431.",
         "parameters": [
           {
             "name": "recordId",
@@ -2979,7 +3049,7 @@
           "people"
         ],
         "summary": "Moves the records of a uid to another uid (an ext_ record that got an LDAP account).",
-        "description": "Moves the records of a uid to another uid (an ext_ record that got an LDAP account).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:513.",
+        "description": "Moves the records of a uid to another uid (an ext_ record that got an LDAP account).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:523.",
         "requestBody": {
           "required": true,
           "content": {
@@ -3103,7 +3173,7 @@
           "site-imports"
         ],
         "summary": "Applies the rows of the import plan the user kept → SiteImportResult (institution right).",
-        "description": "Applies the rows of the import plan the user kept → SiteImportResult (institution right).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:638.",
+        "description": "Applies the rows of the import plan the user kept → SiteImportResult (institution right).\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:648.",
         "requestBody": {
           "required": true,
           "content": {
@@ -3175,7 +3245,7 @@
           "site-imports"
         ],
         "summary": "Import of a lab website directory, preview: the plan of the changes → SiteImportPlan, nothing written.",
-        "description": "Import of a lab website directory, preview: the plan of the changes → SiteImportPlan, nothing written. The file is exported by druid-biblio. Institution right only (the plan reads the whole directory: other labs, employers); the apply route computes the plan again and writes the rows the user kept through the domain commands.\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:628.",
+        "description": "Import of a lab website directory, preview: the plan of the changes → SiteImportPlan, nothing written. The file is exported by druid-biblio. Institution right only (the plan reads the whole directory: other labs, employers); the apply route computes the plan again and writes the rows the user kept through the domain commands.\n\nRequires the institution right.\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:638.",
         "requestBody": {
           "required": true,
           "content": {
@@ -3289,7 +3359,7 @@
           "source-priorities"
         ],
         "summary": "Sets the order of the sources of a field ({ order: string[] }) and recomputes its records (institution right).",
-        "description": "Sets the order of the sources of a field ({ order: string[] }) and recomputes its records (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:416.",
+        "description": "Sets the order of the sources of a field ({ order: string[] }) and recomputes its records (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:426.",
         "parameters": [
           {
             "name": "field",
@@ -3351,7 +3421,7 @@
           "source-priorities"
         ],
         "summary": "What a new order of the sources of a field would change ({ order: string[] }), without writing (institution right).",
-        "description": "What a new order of the sources of a field would change ({ order: string[] }), without writing (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:411.",
+        "description": "What a new order of the sources of a field would change ({ order: string[] }), without writing (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:421.",
         "parameters": [
           {
             "name": "field",
@@ -3451,7 +3521,7 @@
           "structures"
         ],
         "summary": "Creates a structure → 201 { id: 'S-<rowId>' }.",
-        "description": "Creates a structure → 201 { id: 'S-<rowId>' }.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:435.",
+        "description": "Creates a structure → 201 { id: 'S-<rowId>' }.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:445.",
         "requestBody": {
           "required": true,
           "content": {
@@ -3513,7 +3583,7 @@
           "structures"
         ],
         "summary": "Updates a structure.",
-        "description": "Updates a structure.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:479.",
+        "description": "Updates a structure.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:489.",
         "parameters": [
           {
             "name": "recordId",
@@ -3645,7 +3715,7 @@
           "structures"
         ],
         "summary": "Adds an identifier to a structure → 201 { items } (rights of the structure).",
-        "description": "Adds an identifier to a structure → 201 { items } (rights of the structure).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:455.",
+        "description": "Adds an identifier to a structure → 201 { items } (rights of the structure).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:465.",
         "parameters": [
           {
             "name": "recordId",
@@ -3727,7 +3797,7 @@
           "structures"
         ],
         "summary": "Makes an identifier the primary one of its type.",
-        "description": "Makes an identifier the primary one of its type.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:471.",
+        "description": "Makes an identifier the primary one of its type.\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:481.",
         "parameters": [
           {
             "name": "recordId",
@@ -3809,7 +3879,7 @@
           "structures"
         ],
         "summary": "Removes an identifier of a structure (kept as rejected, with the note).",
-        "description": "Removes an identifier of a structure (kept as rejected, with the note).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:463.",
+        "description": "Removes an identifier of a structure (kept as rejected, with the note).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:473.",
         "parameters": [
           {
             "name": "recordId",
@@ -3933,7 +4003,7 @@
           "structures"
         ],
         "summary": "Accepts identifier candidates of structures (institution right).",
-        "description": "Accepts identifier candidates of structures (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:441.",
+        "description": "Accepts identifier candidates of structures (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:451.",
         "requestBody": {
           "required": true,
           "content": {
@@ -4005,7 +4075,7 @@
           "structures"
         ],
         "summary": "Rejects an identifier candidate of a structure: never proposed again (institution right).",
-        "description": "Rejects an identifier candidate of a structure: never proposed again (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:448.",
+        "description": "Rejects an identifier candidate of a structure: never proposed again (institution right).\n\nWrite: refused on a read-only instance; the scope of the user is checked by the command.\nSource: lib/directory/api.ts:458.",
         "requestBody": {
           "required": true,
           "content": {

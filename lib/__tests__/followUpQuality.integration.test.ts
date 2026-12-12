@@ -127,6 +127,11 @@ describe.skipIf(!url)('« Mon suivi » quality commands', () => {
         await complete({ team: 'TEAMA', unknown: ['team'] }),
         await complete({}),
       ];
+      // The table entry lists the membership while a field is missing, no more once completed or answered « unknown »;
+      // a lab outside the scope is refused.
+      const missing = async (field: string, ctx = lab('lab2')) => attempt(commands.followUpMissing({ lab: 'LAB2', field } as any, ctx)
+        .then((items) => items.filter((x) => x.membershipId === id).length));
+      got.missingBefore = [await missing('membership_type'), await missing('arrival_date'), await missing('team')];
       const audits: any[] = [];
       got.first = await complete({ membershipType: 'assoc_mmb', team: 'TEAMA', unknown: ['arrival_date'] }, ctxOf(ALL, audits));
       const state = async () => {
@@ -137,7 +142,12 @@ describe.skipIf(!url)('« Mon suivi » quality commands', () => {
         return { type: m.type, start: m.start_date ?? '', teams: teams.map((t) => t.local_id), unknown: unknown.map((u) => u.field) };
       };
       got.afterFirst = await state();
+      got.missing = [
+        await missing('membership_type'), await missing('arrival_date'), await missing('team'),
+        await missing('team', lab('lab1')), await missing('employer'),
+      ];
       got.second = await complete({ arrivalDate: '2024-9' });
+      got.missingAfter = await missing('arrival_date');
       got.afterSecond = await state();
       got.audit = audits.map((a) => ({ rows: a.rows, fields: a.fields }));
       throw new Rollback();
@@ -151,7 +161,10 @@ describe.skipIf(!url)('« Mon suivi » quality commands', () => {
       ],
       first: { updated: 1 },
       afterFirst: { type: 'assoc_mmb', start: '', teams: ['U-LAB2-TEAMA'], unknown: ['arrival_date'] },
+      missingBefore: [1, 1, 1],
+      missing: [0, 0, 0, '403 Forbidden', '400 Invalid field'],
       second: { updated: 1 },
+      missingAfter: 0,
       afterSecond: { type: 'assoc_mmb', start: '2024-09', teams: ['U-LAB2-TEAMA'], unknown: [] },
       audit: [{ rows: [got.id], fields: ['membership_type', 'team', 'affiliation_start_date_unknown'] }],
     });
