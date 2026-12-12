@@ -59,6 +59,22 @@ seule).
    laboratoires de son portefeuille ; un droit établissement, celles de tous les laboratoires ; les familles de
    l'équipe centrale restent aux super admins, qui seuls créent, modifient, assignent et lancent la détection. Une
    tâche hors de ce périmètre répond « introuvable » (`taskAccessOf`, `scripts/lib/follow_up.mjs`).
+   Une tâche de « Mon suivi » se ferme par la **valeur qui la conclut** (`components/researchers/TaskFollowUpActions.tsx`,
+   `lib/followUpActions.ts`) :
+   - un départ (départs à confirmer, départs sans date) demande sa **date** (AAAA, AAAA-MM ou AAAA-MM-JJ), proposée
+     par le parcours comme dans « Reporter les départs en lot ». Elle s'écrit en fin des appartenances ouvertes du
+     laboratoire de la tâche (`POST /api/v1/people/confirmations`), puis la tâche passe à « fait ». « Toujours dans
+     le labo » l'abandonne avec ce motif, et la détection ne la recrée pas ;
+   - un doctorant devenu docteur quitte le laboratoire (date proposée : la soutenance, lue dans la description de la
+     tâche) ou y reste : son statut se change alors sur la fiche, et la tâche se ferme seule à la détection suivante ;
+   - une fiche close encore active (« Toujours dans le laboratoire ? ») est confirmée partie, ou se corrige sur la
+     fiche.
+
+   Un correspondant n'a pas, sur ces tâches, les boutons « Marquer comme fait » et « Abandonner ». Sur toutes ses
+   tâches, **« Je ne sais pas »** les renvoie à l'équipe centrale, avec une note
+   facultative (`POST /api/tasks/:id/handover`). La tâche garde son statut ; `renvoye_le` et `renvoye_par` (colonne
+   `extra`) la retirent de la liste et des compteurs des correspondants et d'un droit établissement. Les super admins
+   la voient marquée « renvoyée par le labo » et peuvent la **rendre au labo** (`{ back: true }`).
 
 ### Les règles de détection
 
@@ -188,9 +204,13 @@ seule).
       assignation, ni détection, ni création ; chaque tâche dit « Pourquoi » et « Que faire » ;
     - « Arrivées à rattacher » ouvre l'onglet « Arrivées et départs » de l'alignement LDAP. Un correspondant de la
       gestion n'y voit que cet onglet, et seulement les comptes de ses laboratoires ;
-    - les cartes de l'alignement ne s'ouvrent encore que pour l'établissement.
+    - « Identifiants proposés » et « Cas à examiner » ouvrent la page d'alignement des identifiants, filtrée par les
+      clés d'URL `alignLab` et `alignKind` ; la page garde aussi son groupe et sa source dans `alignGroup` et
+      `alignSource`. Un correspondant des identifiants n'y voit que les fiches de ses laboratoires, avec un lancement
+      restreint (voir [Alignements](alignements.md), règle 3).
 
-    Le bandeau disparaît dès qu'on passe par la barre de navigation.
+    Le bandeau disparaît dès qu'on passe par la barre de navigation, qui retire aussi ces clés d'URL (sauf `taskLab`,
+    que la liste des tâches pose d'elle-même).
 
 ### Les indicateurs de qualité de « Mon suivi »
 

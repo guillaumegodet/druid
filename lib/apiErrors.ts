@@ -220,6 +220,9 @@ export const API_ERRORS = [
   msg`Unknown task type`,
   msg`Unknown status`,
   msg`Transition not allowed`,
+  msg`Task closed`,
+  msg`Task already handed over`,
+  msg`Task not handed over`,
   msg`Task detection already running`,
   msg`Tasks can only be assigned to an administrator`,
   // groups, media

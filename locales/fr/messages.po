@@ -18906,18 +18906,142 @@ msgstr "Que faire"
 msgid "Central team"
 msgstr "Équipe centrale"
 
-#: components/researchers/OpenalexIdsField.tsx
-msgid "A removed A-id is no longer proposed by the OpenAlex alignment"
-msgstr "Un A-id retiré n’est plus proposé par l’alignement OpenAlex"
+#: components/researchers/AlignLaunchModal.tsx:169
+msgid "Beyond the Elsevier calls available this week"
+msgstr "Au-delà des appels Elsevier disponibles cette semaine"
 
-#: components/researchers/OpenalexIdsField.tsx
-msgid "Remove this OpenAlex ID (saved with the record)"
-msgstr "Retirer cet identifiant OpenAlex (enregistré avec la fiche)"
+#: components/researchers/UnifiedAlignPage.tsx:678
+msgid "Choose one of your labs to start a search"
+msgstr "Choisissez l'un de vos labos pour lancer une recherche"
 
-#: components/researchers/OpenalexIdsField.tsx
-msgid "Remove {id}"
-msgstr "Retirer {id}"
+#: components/researchers/AlignLaunchModal.tsx:117
+msgid "The search covers the records of this lab never searched (or in error)."
+msgstr "La recherche porte sur les fiches de ce labo jamais cherchées (ou en erreur)."
 
-#: components/researchers/OpenalexIdsField.tsx
-msgid "Add an A-id, e.g. A5012345678"
-msgstr "Ajouter un A-id, ex. A5012345678"
+#. placeholder {0}: task.renvoye_par
+#. placeholder {1}: fmtDateTime(task.renvoye_le, SHORT_DATE_TIME)
+#: components/researchers/TaskFollowUpActions.tsx:76
+msgid "Sent to the central team by {0} on {1}: the lab did not know."
+msgstr "Renvoyée à l'équipe centrale par {0} le {1} : le labo ne savait pas."
+
+#: components/researchers/TaskFollowUpActions.tsx:79
+msgid "Hand back to the lab"
+msgstr "Rendre au labo"
+
+#: components/researchers/TaskFollowUpActions.tsx:100
+msgid "YYYY, YYYY-MM or YYYY-MM-DD"
+msgstr "AAAA, AAAA-MM ou AAAA-MM-JJ"
+
+#: components/researchers/TaskFollowUpActions.tsx:103
+msgid "Proposed from the career path; the year or the month is enough."
+msgstr "Proposée d'après le parcours ; l'année ou le mois suffisent."
+
+#: components/researchers/TaskFollowUpActions.tsx:104
+msgid "Proposed: the defence date; the year or the month is enough."
+msgstr "Proposée : la date de soutenance ; l'année ou le mois suffisent."
+
+#: components/researchers/TaskFollowUpActions.tsx:105
+msgid "The year or the month is enough."
+msgstr "L'année ou le mois suffisent."
+
+#: components/researchers/TaskFollowUpActions.tsx:107
+msgid "Not a date."
+msgstr "Ce n'est pas une date."
+
+#: components/researchers/TaskFollowUpActions.tsx:111
+msgid "No open membership of this lab on the record: correct it on the record."
+msgstr "Aucune appartenance en cours à ce labo sur la fiche : corrigez-la sur la fiche."
+
+#: components/researchers/TaskFollowUpActions.tsx:118
+msgid "Departure date"
+msgstr "Date de départ"
+
+#: components/researchers/TaskFollowUpActions.tsx:121
+msgid "Departure confirmed, end of membership {value}"
+msgstr "Départ confirmé, fin d'appartenance {value}"
+
+#: components/researchers/TaskFollowUpActions.tsx:123
+msgid "Confirm the departure"
+msgstr "Confirmer le départ"
+
+#: components/researchers/TaskFollowUpActions.tsx:125
+#: components/researchers/TaskFollowUpActions.tsx:126
+msgid "Still in the lab"
+msgstr "Toujours dans le labo"
+
+#: components/researchers/TaskFollowUpActions.tsx:133
+msgid "Leaves the lab on"
+msgstr "Quitte le labo le"
+
+#: components/researchers/TaskFollowUpActions.tsx:136
+msgid "New doctor left the lab, end of membership {value}"
+msgstr "Nouveau docteur parti du labo, fin d'appartenance {value}"
+
+#: components/researchers/TaskFollowUpActions.tsx:138
+msgid "Leaves the lab"
+msgstr "Quitte le labo"
+
+#: components/researchers/TaskFollowUpActions.tsx:141
+msgid "Post-doc, ATER, lecturer…: change the employment type and the grade on the record; the task closes itself once the record no longer says PhD student"
+msgstr "Post-doctorant, ATER, MCF… : changez le type d'emploi et le grade sur la fiche ; la tâche se ferme seule quand la fiche ne dit plus « doctorant »"
+
+#: components/researchers/TaskFollowUpActions.tsx:142
+msgid "Stays: change the status on the record"
+msgstr "Reste : changer le statut sur la fiche"
+
+#: components/researchers/TaskFollowUpActions.tsx:149
+#: components/researchers/TaskFollowUpActions.tsx:151
+msgid "Gone: the end date is right"
+msgstr "Parti : la date de fin est juste"
+
+#: components/researchers/TaskFollowUpActions.tsx:154
+msgid "Back in the lab, or end entered too early: correct the membership on the record (new membership with its arrival date, or end date)"
+msgstr "Revenu au labo, ou fin saisie trop tôt : corrigez l'appartenance sur la fiche (nouvelle appartenance avec sa date d'arrivée, ou date de fin)"
+
+#: components/researchers/TaskFollowUpActions.tsx:155
+msgid "Still here or back: correct the record"
+msgstr "Toujours là ou revenu : corriger la fiche"
+
+#: components/researchers/TaskFollowUpActions.tsx:162
+msgid "The task goes to the central team and leaves your list"
+msgstr "La tâche passe à l'équipe centrale et quitte votre liste"
+
+#: components/researchers/TaskFollowUpActions.tsx:163
+msgid "I don't know"
+msgstr "Je ne sais pas"
+
+#: components/researchers/TaskFollowUpActions.tsx:168
+msgid "The task goes to the central team. What do you know? (optional)"
+msgstr "La tâche passe à l'équipe centrale. Que savez-vous ? (facultatif)"
+
+#: components/researchers/TaskFollowUpActions.tsx:173
+msgid "Send to the central team"
+msgstr "Envoyer à l'équipe centrale"
+
+#: components/researchers/TasksPage.tsx:299
+msgid "The lab did not know: the task waits for the central team"
+msgstr "Le labo ne savait pas : la tâche attend l'équipe centrale"
+
+#: components/researchers/TasksPage.tsx:299
+msgid "sent back by the lab"
+msgstr "renvoyée par le labo"
+
+#: lib/apiErrors.ts:223
+msgid "Task closed"
+msgstr "Tâche fermée"
+
+#: lib/apiErrors.ts:224
+msgid "Task already handed over"
+msgstr "Tâche déjà renvoyée à l'équipe centrale"
+
+#: lib/apiErrors.ts:225
+msgid "Task not handed over"
+msgstr "Tâche non renvoyée à l'équipe centrale"
+
+#: lib/tasks.ts:125
+msgid "Sent to the central team"
+msgstr "Renvoyée à l'équipe centrale"
+
+#: lib/tasks.ts:126
+msgid "Handed back to the lab"
+msgstr "Rendue au labo"

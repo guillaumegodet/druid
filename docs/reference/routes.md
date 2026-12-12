@@ -82,7 +82,7 @@ sur le site dans la rubrique *API /api/v1*. Résumés en anglais, repris des com
 
 ## Serveur Express (cible Docker)
 
-119 routes de `server.cjs`, par section du fichier. Toutes passent par la garde d’authentification,
+120 routes de `server.cjs`, par section du fichier. Toutes passent par la garde d’authentification,
 sauf `/auth/*`, les fichiers statiques et les pages publiques (`/embed`, `/api/public/*`). Résumé : le commentaire
 qui précède la route, quand il y en a un.
 
@@ -224,161 +224,162 @@ qui précède la route, quand il y en a un.
 | POST | `/api/tasks` |  | `server.cjs:2643` |
 | PATCH | `/api/tasks/:id` | Editable fields only (assignee, priorite, canal, description, titre, lien). | `server.cjs:2649` |
 | POST | `/api/tasks/:id/transition` | Workflow: { statut, motif?, resolution? } — transitions checked server-side. | `server.cjs:2657` |
-| POST | `/api/tasks/:id/events` | Free events: comment, or « email prepared » (lot 3: copied / opened in the mail client). | `server.cjs:2664` |
+| POST | `/api/tasks/:id/handover` | « I don't know » of a correspondent of « Mon suivi »: { note? } sends the task to the central team, which then alone sees it; { back: true } (super admin) ha… | `server.cjs:2665` |
+| POST | `/api/tasks/:id/events` | Free events: comment, or « email prepared » (lot 3: copied / opened in the mail client). | `server.cjs:2673` |
 
 ### Media monitoring (media_watch): press/video/radio/podcast mentions
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/mentions` | Read-only (phase 1). | `server.cjs:2673` |
-| POST | `/api/mentions/:id/review` | Validation of a mention (« À valider » queue of the « Médias » tab). | `server.cjs:2681` |
+| GET | `/api/mentions` | Read-only (phase 1). | `server.cjs:2682` |
+| POST | `/api/mentions/:id/review` | Validation of a mention (« À valider » queue of the « Médias » tab). | `server.cjs:2690` |
 
 ### « Calls for proposals » tab
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/calls/overview` |  | `server.cjs:2717` |
-| GET | `/api/calls/programmes` |  | `server.cjs:2718` |
-| GET | `/api/calls/calls` |  | `server.cjs:2719` |
-| GET | `/api/calls/matches` |  | `server.cjs:2720` |
-| POST | `/api/calls/feedback` |  | `server.cjs:2726` |
-| GET | `/api/calls/feedback.csv` |  | `server.cjs:2739` |
-| GET | `/api/calls/eligibility` |  | `server.cjs:2762` |
-| GET | `/api/calls/eligibility/:callId` |  | `server.cjs:2765` |
-| POST | `/api/calls/project-chat` | « My project » assistant: the project described by the user is compared with the passages of the open calls (storage().projectChat: queries written by ILAAS,… | `server.cjs:2786` |
-| GET | `/api/calls/admin/programmes` | Administration › Calls for proposals: programmes of the collectors (activate / deactivate) and the log of the collections. | `server.cjs:2870` |
-| POST | `/api/calls/admin/programmes/:id` |  | `server.cjs:2874` |
-| GET | `/api/calls/admin/manual` |  | `server.cjs:2900` |
-| POST | `/api/calls/admin/manual/read` | Text of a call → proposed fields: JSON { url } or { text } (pasted), or the bytes of a PDF (application/pdf) or of a page saved from a website the server can… | `server.cjs:2905` |
-| POST | `/api/calls/admin/manual` | Saves a call (new, or edited with callId): { call, callId?, validate, force? }. | `server.cjs:2928` |
-| POST | `/api/calls/admin/manual/:id/review` |  | `server.cjs:2941` |
-| DELETE | `/api/calls/admin/manual/:id` |  | `server.cjs:2948` |
-| POST | `/api/calls/admin/manual/catalogue` | Catalogue: { headers, rows, apply, validate } — rows as the spreadsheet reader of the browser gives them. | `server.cjs:2957` |
-| GET | `/api/media-sources` | « Veille &gt; Médias » tab) — media_admin role or super admin, NOT open to any logged-in user like /api/mentions above: it writes to the registry of collected f… | `server.cjs:2972` |
-| POST | `/api/media-sources` |  | `server.cjs:2974` |
-| DELETE | `/api/media-sources/:id` |  | `server.cjs:2980` |
-| POST | `/api/media-mentions/manual` |  | `server.cjs:2986` |
+| GET | `/api/calls/overview` |  | `server.cjs:2726` |
+| GET | `/api/calls/programmes` |  | `server.cjs:2727` |
+| GET | `/api/calls/calls` |  | `server.cjs:2728` |
+| GET | `/api/calls/matches` |  | `server.cjs:2729` |
+| POST | `/api/calls/feedback` |  | `server.cjs:2735` |
+| GET | `/api/calls/feedback.csv` |  | `server.cjs:2748` |
+| GET | `/api/calls/eligibility` |  | `server.cjs:2771` |
+| GET | `/api/calls/eligibility/:callId` |  | `server.cjs:2774` |
+| POST | `/api/calls/project-chat` | « My project » assistant: the project described by the user is compared with the passages of the open calls (storage().projectChat: queries written by ILAAS,… | `server.cjs:2795` |
+| GET | `/api/calls/admin/programmes` | Administration › Calls for proposals: programmes of the collectors (activate / deactivate) and the log of the collections. | `server.cjs:2879` |
+| POST | `/api/calls/admin/programmes/:id` |  | `server.cjs:2883` |
+| GET | `/api/calls/admin/manual` |  | `server.cjs:2909` |
+| POST | `/api/calls/admin/manual/read` | Text of a call → proposed fields: JSON { url } or { text } (pasted), or the bytes of a PDF (application/pdf) or of a page saved from a website the server can… | `server.cjs:2914` |
+| POST | `/api/calls/admin/manual` | Saves a call (new, or edited with callId): { call, callId?, validate, force? }. | `server.cjs:2937` |
+| POST | `/api/calls/admin/manual/:id/review` |  | `server.cjs:2950` |
+| DELETE | `/api/calls/admin/manual/:id` |  | `server.cjs:2957` |
+| POST | `/api/calls/admin/manual/catalogue` | Catalogue: { headers, rows, apply, validate } — rows as the spreadsheet reader of the browser gives them. | `server.cjs:2966` |
+| GET | `/api/media-sources` | « Veille &gt; Médias » tab) — media_admin role or super admin, NOT open to any logged-in user like /api/mentions above: it writes to the registry of collected f… | `server.cjs:2981` |
+| POST | `/api/media-sources` |  | `server.cjs:2983` |
+| DELETE | `/api/media-sources/:id` |  | `server.cjs:2989` |
+| POST | `/api/media-mentions/manual` |  | `server.cjs:2995` |
 
 ### SoVisu+ sync (people.csv write)
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| POST | `/api/sync-sovisuplus` |  | `server.cjs:3099` |
+| POST | `/api/sync-sovisuplus` |  | `server.cjs:3108` |
 
 ### structures.csv generation (from Grist, for cdb)
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| POST | `/api/sync-structures-csv` |  | `server.cjs:3177` |
+| POST | `/api/sync-structures-csv` |  | `server.cjs:3186` |
 
 ### SoVisu+ export status (Administration)
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/sovisu-export-status` |  | `server.cjs:3221` |
-| GET | `/api/graph-actions-status` | Identifier removals sent to the CRISalid graph: outbox by status, what the next pass would queue, persons of the graph without a record, known state. | `server.cjs:3233` |
-| GET | `/api/graph-inbound-status` | Identifier actions received from SoVisu+: `available: false` before any message. | `server.cjs:3246` |
+| GET | `/api/sovisu-export-status` |  | `server.cjs:3230` |
+| GET | `/api/graph-actions-status` | Identifier removals sent to the CRISalid graph: outbox by status, what the next pass would queue, persons of the graph without a record, known state. | `server.cjs:3242` |
+| GET | `/api/graph-inbound-status` | Identifier actions received from SoVisu+: `available: false` before any message. | `server.cjs:3255` |
 
 ### Structures hierarchy dataviz (vendored crisalid-directory-bridge tool)
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/structures-hierarchy.html` |  | `server.cjs:3264` |
+| GET | `/api/structures-hierarchy.html` |  | `server.cjs:3273` |
 
 ### Directory domain API (/api/v1)
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| ALL | `/api/v1/*splat` |  | `server.cjs:3327` |
-| ALL | `/api/grist/*splat` | The Grist proxy of the browser is closed: every read and write goes through the domain API above. | `server.cjs:3334` |
+| ALL | `/api/v1/*splat` |  | `server.cjs:3336` |
+| ALL | `/api/grist/*splat` | The Grist proxy of the browser is closed: every read and write goes through the domain API above. | `server.cjs:3343` |
 
 ### LDAP sync
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/sync-ldap-trigger` |  | `server.cjs:3350` |
-| GET | `/api/sync-ldap-progress` |  | `server.cjs:3373` |
+| GET | `/api/sync-ldap-trigger` |  | `server.cjs:3359` |
+| GET | `/api/sync-ldap-progress` |  | `server.cjs:3382` |
 
 ### Single-person LDAP lookup (researcher creation form)
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/ldap/person/:uid` | « Fill from LDAP » button: live search by uid (scripts/lib/ldap_person.cjs). | `server.cjs:3394` |
-| GET | `/api/ldap/moves` |  | `server.cjs:3424` |
+| GET | `/api/ldap/person/:uid` | « Fill from LDAP » button: live search by uid (scripts/lib/ldap_person.cjs). | `server.cjs:3403` |
+| GET | `/api/ldap/moves` |  | `server.cjs:3433` |
 
 ### Career path of a researcher
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/researchers/:key/affiliation-history` |  | `server.cjs:3486` |
-| GET | `/api/affiliation-history/signals` |  | `server.cjs:3499` |
-| POST | `/api/researchers/:key/affiliation-history/refresh` |  | `server.cjs:3516` |
+| GET | `/api/researchers/:key/affiliation-history` |  | `server.cjs:3495` |
+| GET | `/api/affiliation-history/signals` |  | `server.cjs:3508` |
+| POST | `/api/researchers/:key/affiliation-history/refresh` |  | `server.cjs:3525` |
 
 ### Doctoral theses of a researcher
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/researchers/:key/theses` |  | `server.cjs:3556` |
-| GET | `/api/researchers/by-row/:rowId/theses` |  | `server.cjs:3561` |
+| GET | `/api/researchers/:key/theses` |  | `server.cjs:3565` |
+| GET | `/api/researchers/by-row/:rowId/theses` |  | `server.cjs:3570` |
 
 ### Calls for proposals of a researcher
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/researchers/:key/calls` | Block of the record: the calls where the engines retained the person (same rule as the tab: a lab scope sees the matches of its labs' records, the researcher… | `server.cjs:3572` |
+| GET | `/api/researchers/:key/calls` | Block of the record: the calls where the engines retained the person (same rule as the tab: a lab scope sees the matches of its labs' records, the researcher… | `server.cjs:3581` |
 
 ### « Suggestions de l'établissement » of a record
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/researchers/:key/suggestions` |  | `server.cjs:3641` |
-| POST | `/api/researchers/:key/suggestions/:id/task` | « Create a task » (action: task) or « Hide » (action: dismiss, with a reason) — decision S2: both are tasks keyed `suggestion:&lt;id&gt;:&lt;key&gt;`; a hidden suggestio… | `server.cjs:3701` |
+| GET | `/api/researchers/:key/suggestions` |  | `server.cjs:3650` |
+| POST | `/api/researchers/:key/suggestions/:id/task` | « Create a task » (action: task) or « Hide » (action: dismiss, with a reason) — decision S2: both are tasks keyed `suggestion:&lt;id&gt;:&lt;key&gt;`; a hidden suggestio… | `server.cjs:3710` |
 
 ### LDAP Structures sync
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/sync-structures-ldap-trigger` |  | `server.cjs:3727` |
-| GET | `/api/sync-structures-ldap-progress` |  | `server.cjs:3739` |
+| GET | `/api/sync-structures-ldap-trigger` |  | `server.cjs:3736` |
+| GET | `/api/sync-structures-ldap-progress` |  | `server.cjs:3748` |
 
 ### IdRef alignment
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/sync-idref-trigger` |  | `server.cjs:3813` |
-| POST | `/api/sync-idref-stop` |  | `server.cjs:3855` |
-| GET | `/api/sync-idref-progress` |  | `server.cjs:3860` |
+| GET | `/api/sync-idref-trigger` | The IdRef search and check open to a correspondent with the identifiers role like the other sources (alignRunScope below: one lab it follows, incremental onl… | `server.cjs:3825` |
+| POST | `/api/sync-idref-stop` |  | `server.cjs:3873` |
+| GET | `/api/sync-idref-progress` |  | `server.cjs:3881` |
 
 ### ORCID / HAL / OpenAlex / Scopus alignments (scripts/sync_orcid.cjs, sync_hal.cjs, sync_openalex.cjs, sync_scopus.cjs — base scripts/lib/align_common.cjs)
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/align/:source/trigger` |  | `server.cjs:3897` |
-| GET | `/api/align/estimate` |  | `server.cjs:3938` |
-| POST | `/api/align/:source/stop` | « Stop » button of the unified alignment page. | `server.cjs:3972` |
-| GET | `/api/align/:source/progress` |  | `server.cjs:3983` |
+| GET | `/api/align/:source/trigger` |  | `server.cjs:3920` |
+| GET | `/api/align/estimate` |  | `server.cjs:3961` |
+| POST | `/api/align/:source/stop` | « Stop » button of the unified alignment page. | `server.cjs:3995` |
+| GET | `/api/align/:source/progress` |  | `server.cjs:4006` |
 
 ### Structure identifiers alignment (scripts/align_structures.ts → scripts/.build/align_structures.cjs)
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/structures-align/trigger` |  | `server.cjs:4001` |
-| POST | `/api/structures-align/stop` |  | `server.cjs:4023` |
-| GET | `/api/structures-align/progress` |  | `server.cjs:4027` |
+| GET | `/api/structures-align/trigger` |  | `server.cjs:4024` |
+| POST | `/api/structures-align/stop` |  | `server.cjs:4046` |
+| GET | `/api/structures-align/progress` |  | `server.cjs:4050` |
 
 ### LDAP candidate search (affiliation of records without uid)
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/sync-ldap-candidates-trigger` |  | `server.cjs:4042` |
-| GET | `/api/sync-ldap-candidates-progress` |  | `server.cjs:4056` |
+| GET | `/api/sync-ldap-candidates-trigger` |  | `server.cjs:4065` |
+| GET | `/api/sync-ldap-candidates-progress` |  | `server.cjs:4079` |
 
 ### Static + SPA fallback
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/${cacheFile}` |  | `server.cjs:4087` |
-| GET | `/{*splat}` |  | `server.cjs:4108` |
+| GET | `/${cacheFile}` |  | `server.cjs:4110` |
+| GET | `/{*splat}` |  | `server.cjs:4131` |
 
 ## Pages Functions (cible Cloudflare)
 

@@ -4,7 +4,9 @@
  * held, the columns of the per-lab table, the badge of the navigation bar. No text here: lib/followUp.ts holds them.
  */
 import type { FollowUpLabSummary, FollowUpSummary } from './followUpSummary';
-import { TASK_FAMILIES, type FollowUpAudience, type FollowUpFamily, type TaskFamily } from './followUpFamilies';
+import { TASK_FAMILIES, alignCellFamilies, type AlignFamily, type FollowUpAudience, type FollowUpFamily, type TaskFamily } from './followUpFamilies';
+import type { PersonAlignCell, PersonAlignRow } from './directory/alignments';
+import { normalizeAcronym } from './normalize';
 
 /** Cards of each block, in display order (the keys of lib/followUp.ts FOLLOW_UP_CARDS, by audience). */
 export const FAMILIES_BY_AUDIENCE: Record<Exclude<FollowUpAudience, 'central'>, FollowUpFamily[]> = {
@@ -95,3 +97,33 @@ export const writeUrlKey = (key: string, value: string): void => {
 /** Open tasks one card of « Mon suivi » counts: its family, in one lab or in every lab. */
 export const openTasksOf = <T extends { type: string; labo: string; statut: string }>(tasks: T[], family: TaskFamily, lab: string | null, labKey: (labo: string) => string, isOpen: (statut: T['statut']) => boolean): T[] =>
   tasks.filter((x) => isOpen(x.statut) && TASK_FAMILIES[family].types.includes(x.type as never) && (!lab || labKey(x.labo) === lab));
+
+// --- Alignment page -----------------------------------------------------------------------------------------------
+// The two alignment cards open the unified alignment page (components/researchers/UnifiedAlignPage.tsx) on one lab and
+// one family; the page also keeps its group and source filters there.
+
+/** Lab of the alignment page: the follow-up key (normalized acronym) or a label of the diff. */
+export const ALIGN_LAB_URL_KEY = 'alignLab';
+/** Family of « Mon suivi » (lib/followUpFamilies.ts AlignFamily) shown by the alignment page. */
+export const ALIGN_KIND_URL_KEY = 'alignKind';
+export const ALIGN_GROUP_URL_KEY = 'alignGroup';
+export const ALIGN_SOURCE_URL_KEY = 'alignSource';
+
+/** Keys a card of « Mon suivi » leaves in the URL, cleared when the navigation bar opens another screen. The task lab
+ * stays: the task list also sets it on its own. */
+export const FOLLOW_UP_URL_KEYS = [TASK_FAMILY_URL_KEY, ALIGN_LAB_URL_KEY, ALIGN_KIND_URL_KEY, ALIGN_GROUP_URL_KEY, ALIGN_SOURCE_URL_KEY];
+
+export const isAlignFamily = (value: string): value is AlignFamily => value === 'proposed' || value === 'review';
+
+/** Lab of the alignment page for a URL value: the label of the diff whose normalized acronym matches it; the only lab
+ * of a restricted page when the URL names none (a correspondent of one lab). */
+export const alignLabOf = (options: string[], urlValue: string, onlyOne: boolean): string => {
+  const wanted = normalizeAcronym(urlValue.trim());
+  if (wanted) return options.find((l) => normalizeAcronym(l.trim()) === wanted) ?? '';
+  return onlyOne && options.length === 1 ? options[0] : '';
+};
+
+/** Whether a cell (person × source) belongs to the family of a card; staff without research duty are not followed
+ * (lib/followUpFamilies.ts alignRowFamilies). */
+export const cellInFamily = (row: Pick<PersonAlignRow, 'group'>, cell: PersonAlignCell | undefined, family: AlignFamily): boolean =>
+  row.group !== 'hors_recherche' && alignCellFamilies(cell).includes(family);

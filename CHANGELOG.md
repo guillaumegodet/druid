@@ -13,6 +13,15 @@ données à exécuter au déploiement).
 ## [Non publié]
 
 ### Ajouté
+- **« Mon suivi » : les cartes « Identifiants proposés » et « Cas à examiner » ouvrent la page d'alignement** filtrée
+  sur le laboratoire et la famille (clés d'URL `alignLab`, `alignKind`, avec `alignGroup` et `alignSource`), aussi pour
+  un correspondant des identifiants : il n'y voit que ses labos, lance une recherche sur un labo à la fois, IdRef
+  compris, sans « tout retraiter » ni plafond, et sans l'onglet Structures.
+- **« Mon suivi » : chaque tâche demande la valeur qui la conclut.** Un départ se confirme avec sa date, proposée par
+  le parcours et écrite en fin d'appartenance au labo ; « Toujours dans le labo » le ferme sans écriture. Un nouveau
+  docteur quitte le labo (date proposée : la soutenance) ou y reste, avec son statut à changer sur la fiche. Une fiche
+  close encore active est confirmée partie ou se corrige sur la fiche. **« Je ne sais pas »** renvoie une tâche à
+  l'équipe centrale : elle quitte la liste et les compteurs du labo, et un super admin peut la rendre au labo.
 - **« Mon suivi » : les cartes ouvrent leur écran, filtré** sur le laboratoire et la famille (clés d'URL `taskLab`,
   `taskFamily`), sous un bandeau « ← Mon suivi » qui rappelle ce qui reste. Un correspondant y retrouve les tâches de
   ses labos dans une liste allégée (pourquoi, que faire, sans les outils de l'équipe centrale), et le gestionnaire les
@@ -28,8 +37,9 @@ données à exécuter au déploiement).
   des comptes affectés à ses labos. Création, modification, assignation et détection restent aux super admins.
 - **Alignement ouvert aux correspondants « identifiants » de « Mon suivi »** : sur les fiches des labos qu'ils suivent,
   ils voient, appliquent et rejettent les candidats de la page d'alignement, et lancent une recherche ou une
-  vérification ORCID, HAL, OpenAlex ou Scopus limitée à un de ces labos (incrémentale, une à la fois par source).
-  IdRef reste à l'établissement.
+  vérification IdRef, ORCID, HAL, OpenAlex ou Scopus limitée à un de ces labos (incrémentale, une à la fois par
+  source), et mettent à jour le PPN d'une notice IdRef remplacée. Ce qui se fait dans IdRef même (créer une notice, y
+  ajouter un ORCID…, tâches `idref_*`) reste à l'équipe centrale.
 
 ## [3.9.0] — 2026-12-12
 

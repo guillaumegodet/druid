@@ -91,6 +91,18 @@ describe('tasks_schema.cjs — server-side validation', () => {
     expect(reopen.patch).toEqual({ statut: 'a_faire', fait_par: '', fait_le: '', resolution: '', attente_motif: '' });
     expect(reopen.event.action).toBe('reouverture');
   });
+  it('handOverPatch: « I don\'t know » to the central team and back, open tasks only, status unchanged', () => {
+    const sent = schema.handOverPatch({ statut: 'en_cours' }, { author: 'nat', nowIso: now, note: ' no idea ' });
+    expect(sent.patch).toEqual({ renvoye_le: now, renvoye_par: 'nat' });
+    expect(sent.event).toEqual({ date: now, auteur: 'nat', action: 'renvoi_central', detail: 'no idea' });
+    expect(schema.isHandedOver(sent.patch)).toBe(true);
+    expect(() => schema.handOverPatch(sent.patch, { author: 'nat' })).toThrow(/already handed over/);
+    const back = schema.handOverPatch({ statut: 'a_faire', ...sent.patch }, { author: 'admin', nowIso: now, back: true });
+    expect(back.patch).toEqual({ renvoye_le: '', renvoye_par: '' });
+    expect(back.event.action).toBe('retour_labo');
+    expect(() => schema.handOverPatch({ statut: 'a_faire' }, { author: 'admin', back: true })).toThrow(/not handed over/);
+    expect(() => schema.handOverPatch({ statut: 'fait' }, { author: 'nat' })).toThrow(/Task closed/);
+  });
   it('statusOf: an empty status typed in Grist reads as a_faire; normalizePatch refuses empty patches', () => {
     expect(schema.statusOf({ statut: '' })).toBe('a_faire');
     expect(schema.statusOf({ statut: 'en_attente' })).toBe('en_attente');

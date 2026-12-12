@@ -2660,6 +2660,15 @@ app.post('/api/tasks/:id/transition', requireTaskAccess, withTasks(async (req, r
   res.json({ task: await tasks.transition(id, req.body, taskAuthor(req)) });
 }));
 
+// « I don't know » of a correspondent of « Mon suivi »: { note? } sends the task to the central team,
+// which then alone sees it; { back: true } (super admin) hands it back to the lab.
+app.post('/api/tasks/:id/handover', requireTaskAccess, withTasks(async (req, res, tasks) => {
+  if (req.body?.back && !req.session.user?.access?.isSuperAdmin) return res.status(403).json({ error: 'Forbidden' });
+  const id = await taskInAccess(req, res, tasks);
+  if (id === null) return;
+  res.json({ task: await tasks.handOver(id, req.body, taskAuthor(req)) });
+}));
+
 // Free events: comment, or « email prepared » (lot 3: copied / opened in the mail client).
 app.post('/api/tasks/:id/events', requireTaskAccess, withTasks(async (req, res, tasks) => {
   const id = await taskInAccess(req, res, tasks);
@@ -3810,7 +3819,12 @@ const stopBackgroundRun = (label, progressPath) => {
 // same list as scripts/lib/align_common.cjs::ALIGN_GROUPS and lib/gristService.ts::AlignGroup.
 const ALIGN_GROUPS = ['personnel', 'doctorants', 'hors_recherche'];
 
-app.get('/api/sync-idref-trigger', requireEstablishmentScope, (req, res) => {
+// The IdRef search and check open to a correspondent with the identifiers role like the other sources (alignRunScope
+// below: one lab it follows, incremental only), the unified page's Qualinka search (mode=align) included. What is done
+// in IdRef itself (create a record, add an ORCID…) stays with the central team (idref_* tasks).
+app.get('/api/sync-idref-trigger', (req, res) => {
+  const scope = alignRunScope(req, res);
+  if (!scope) return;
   // 'align' = Qualinka prototype (disambiguation scoring); otherwise search/verify (sync_idref.cjs).
   const mode = ['verify', 'align'].includes(req.query.mode) ? req.query.mode : 'search';
   // `?labo=ACRONYM`: run restricted to one structure (`LABO` column) — lab by lab, much shorter
@@ -3822,6 +3836,10 @@ app.get('/api/sync-idref-trigger', requireEstablishmentScope, (req, res) => {
   // « Personnel de recherche » = the rest. Incremental whatever the scope (decision D2 of 2026-09-30,
   // docs/domaines/alignements.md): ?force=1 to reprocess the cached records.
   const group = ALIGN_GROUPS.includes(req.query.group) ? req.query.group : '';
+  const forced = req.query.force === '1' || req.query.force === 'true';
+  if (!scope.all && (forced || (parseInt(req.query.limit, 10) || 0) > 0 || (parseInt(req.query.record, 10) || 0) > 0 || !scope.labOf(labo))) {
+    return res.status(403).json({ error: 'Forbidden' });
+  }
   // Refuse if a run is already in progress (unreadable progress: start anyway)
   const running = runningProgress(IDREF_PROGRESS_PATH);
   if (running) return res.status(409).json({ error: 'An IdRef alignment is already running', progress: running });
@@ -3834,7 +3852,7 @@ app.get('/api/sync-idref-trigger', requireEstablishmentScope, (req, res) => {
     const alignArgs = ['scripts/sync_idref_qualinka.cjs', '--mode=search', '--neo4j', '--labos', `--progress=${IDREF_PROGRESS_PATH}`];
     const alignLimit = Math.max(0, parseInt(req.query.limit, 10) || 0);
     if (alignLimit > 0) alignArgs.push(`--limit=${alignLimit}`);
-    if (req.query.force === '1' || req.query.force === 'true') alignArgs.push('--force');
+    if (forced) alignArgs.push('--force');
     // ?record=<Grist row>: one record, searched again from its drawer (lot 3 of the controlled search plan).
     const alignRecord = parseInt(req.query.record, 10) || 0;
     if (alignRecord > 0) alignArgs.push(`--record=${alignRecord}`);
@@ -3852,15 +3870,20 @@ app.get('/api/sync-idref-trigger', requireEstablishmentScope, (req, res) => {
   }
 });
 
-app.post('/api/sync-idref-stop', requireEstablishmentScope, (req, res) => {
+app.post('/api/sync-idref-stop', (req, res) => {
+  const scope = alignRunScope(req, res);
+  if (!scope) return;
+  if (!scope.all && !scope.labOf(String(readProgress(IDREF_PROGRESS_PATH)?.labo || ''))) return res.status(404).json({ error: 'No alignment running' });
   if (!stopBackgroundRun('IdRef', IDREF_PROGRESS_PATH)) return res.status(404).json({ error: 'No alignment running' });
   res.json({ stopping: true });
 });
 
-app.get('/api/sync-idref-progress', requireEstablishmentScope, (req, res) => {
+app.get('/api/sync-idref-progress', (req, res) => {
+  const scope = alignRunScope(req, res);
+  if (!scope) return;
   try {
     if (!fs.existsSync(IDREF_PROGRESS_PATH)) return res.json({ running: false, total: 0, done: 0 });
-    res.json(JSON.parse(fs.readFileSync(IDREF_PROGRESS_PATH, 'utf8')));
+    res.json(progressFor(scope, JSON.parse(fs.readFileSync(IDREF_PROGRESS_PATH, 'utf8'))));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -3873,8 +3896,8 @@ app.get('/api/sync-idref-progress', requireEstablishmentScope, (req, res) => {
 // mode=push = re-pushes the cache without API calls (« Envoyer en revue Grist » button). See
 // docs/domaines/alignements.md.
 /**
- * Who may launch, follow and stop the runs below (decision D5 of « Mon suivi »): the institution right, anything; a
- * correspondent with the identifiers role, the ORCID / HAL / OpenAlex / Scopus searches and checks of one lab it follows,
+ * Who may launch, follow and stop the alignment runs (decision D5 of « Mon suivi »): the institution right, anything; a
+ * correspondent with the identifiers role, the IdRef / ORCID / HAL / OpenAlex / Scopus searches and checks of one lab it follows,
  * incremental only (no --force, --limit, --record or push), one run at a time per source (409 below). Answers
  * { all: true }, or { labOf(labo) → the lab as given when it is followed, else null }; null after a 403.
  */

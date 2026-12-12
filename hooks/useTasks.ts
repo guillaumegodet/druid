@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { TasksApi, countOpenTasks, type Task, type TaskCreateInput, type TaskPatchInput, type TaskStatus } from '../lib/tasks';
+import { TasksApi, countOpenTasks, isHandedOver, type Task, type TaskCreateInput, type TaskPatchInput, type TaskStatus } from '../lib/tasks';
 import { apiErrorText } from '../lib/apiErrors';
 
 /**
  * State of the « À traiter › Tâches » tab (docs/domaines/taches-doublons.md): the task
  * list lives in App (the « À traiter (n) » pill of the Personnel header counts the open ones),
  * every mutation goes through /api/tasks and replaces the row in place from the server answer.
- * `enabled` = false (not an admin) → nothing is fetched (the routes answer 403 anyway).
+ * `enabled` = false (not an admin) → nothing is fetched (the routes answer 403 anyway). `keepHandedOver`: the
+ * central team keeps the tasks a correspondent sent back to it; a correspondent's list drops them, as the server does.
  */
-export function useTasks(enabled: boolean) {
+export function useTasks(enabled: boolean, keepHandedOver = true) {
   const [tasks, setTasks] = useState<Task[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -35,10 +36,15 @@ export function useTasks(enabled: boolean) {
     replace(await TasksApi.transition(id, statut, extra));
   }, []);
   const patch = useCallback(async (id: number, p: TaskPatchInput) => { replace(await TasksApi.patch(id, p)); }, []);
+  const handOver = useCallback(async (id: number, body: { note?: string; back?: boolean }) => {
+    const task = await TasksApi.handOver(id, body);
+    if (isHandedOver(task) && !keepHandedOver) setTasks((prev) => (prev ? prev.filter((x) => x.id !== id) : prev));
+    else replace(task);
+  }, [keepHandedOver]);
 
   const openCount = useMemo(() => (tasks ? countOpenTasks(tasks) : 0), [tasks]);
 
-  return { tasks, loading, error, reload, create, transition, patch, openCount };
+  return { tasks, loading, error, reload, create, transition, patch, handOver, openCount };
 }
 
 export type TasksState = ReturnType<typeof useTasks>;

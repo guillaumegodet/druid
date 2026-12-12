@@ -18906,18 +18906,142 @@ msgstr "What to do"
 msgid "Central team"
 msgstr "Central team"
 
-#: components/researchers/OpenalexIdsField.tsx
-msgid "A removed A-id is no longer proposed by the OpenAlex alignment"
-msgstr "A removed A-id is no longer proposed by the OpenAlex alignment"
+#: components/researchers/AlignLaunchModal.tsx:169
+msgid "Beyond the Elsevier calls available this week"
+msgstr "Beyond the Elsevier calls available this week"
 
-#: components/researchers/OpenalexIdsField.tsx
-msgid "Remove this OpenAlex ID (saved with the record)"
-msgstr "Remove this OpenAlex ID (saved with the record)"
+#: components/researchers/UnifiedAlignPage.tsx:678
+msgid "Choose one of your labs to start a search"
+msgstr "Choose one of your labs to start a search"
 
-#: components/researchers/OpenalexIdsField.tsx
-msgid "Remove {id}"
-msgstr "Remove {id}"
+#: components/researchers/AlignLaunchModal.tsx:117
+msgid "The search covers the records of this lab never searched (or in error)."
+msgstr "The search covers the records of this lab never searched (or in error)."
 
-#: components/researchers/OpenalexIdsField.tsx
-msgid "Add an A-id, e.g. A5012345678"
-msgstr "Add an A-id, e.g. A5012345678"
+#. placeholder {0}: task.renvoye_par
+#. placeholder {1}: fmtDateTime(task.renvoye_le, SHORT_DATE_TIME)
+#: components/researchers/TaskFollowUpActions.tsx:76
+msgid "Sent to the central team by {0} on {1}: the lab did not know."
+msgstr "Sent to the central team by {0} on {1}: the lab did not know."
+
+#: components/researchers/TaskFollowUpActions.tsx:79
+msgid "Hand back to the lab"
+msgstr "Hand back to the lab"
+
+#: components/researchers/TaskFollowUpActions.tsx:100
+msgid "YYYY, YYYY-MM or YYYY-MM-DD"
+msgstr "YYYY, YYYY-MM or YYYY-MM-DD"
+
+#: components/researchers/TaskFollowUpActions.tsx:103
+msgid "Proposed from the career path; the year or the month is enough."
+msgstr "Proposed from the career path; the year or the month is enough."
+
+#: components/researchers/TaskFollowUpActions.tsx:104
+msgid "Proposed: the defence date; the year or the month is enough."
+msgstr "Proposed: the defence date; the year or the month is enough."
+
+#: components/researchers/TaskFollowUpActions.tsx:105
+msgid "The year or the month is enough."
+msgstr "The year or the month is enough."
+
+#: components/researchers/TaskFollowUpActions.tsx:107
+msgid "Not a date."
+msgstr "Not a date."
+
+#: components/researchers/TaskFollowUpActions.tsx:111
+msgid "No open membership of this lab on the record: correct it on the record."
+msgstr "No open membership of this lab on the record: correct it on the record."
+
+#: components/researchers/TaskFollowUpActions.tsx:118
+msgid "Departure date"
+msgstr "Departure date"
+
+#: components/researchers/TaskFollowUpActions.tsx:121
+msgid "Departure confirmed, end of membership {value}"
+msgstr "Departure confirmed, end of membership {value}"
+
+#: components/researchers/TaskFollowUpActions.tsx:123
+msgid "Confirm the departure"
+msgstr "Confirm the departure"
+
+#: components/researchers/TaskFollowUpActions.tsx:125
+#: components/researchers/TaskFollowUpActions.tsx:126
+msgid "Still in the lab"
+msgstr "Still in the lab"
+
+#: components/researchers/TaskFollowUpActions.tsx:133
+msgid "Leaves the lab on"
+msgstr "Leaves the lab on"
+
+#: components/researchers/TaskFollowUpActions.tsx:136
+msgid "New doctor left the lab, end of membership {value}"
+msgstr "New doctor left the lab, end of membership {value}"
+
+#: components/researchers/TaskFollowUpActions.tsx:138
+msgid "Leaves the lab"
+msgstr "Leaves the lab"
+
+#: components/researchers/TaskFollowUpActions.tsx:141
+msgid "Post-doc, ATER, lecturer…: change the employment type and the grade on the record; the task closes itself once the record no longer says PhD student"
+msgstr "Post-doc, ATER, lecturer…: change the employment type and the grade on the record; the task closes itself once the record no longer says PhD student"
+
+#: components/researchers/TaskFollowUpActions.tsx:142
+msgid "Stays: change the status on the record"
+msgstr "Stays: change the status on the record"
+
+#: components/researchers/TaskFollowUpActions.tsx:149
+#: components/researchers/TaskFollowUpActions.tsx:151
+msgid "Gone: the end date is right"
+msgstr "Gone: the end date is right"
+
+#: components/researchers/TaskFollowUpActions.tsx:154
+msgid "Back in the lab, or end entered too early: correct the membership on the record (new membership with its arrival date, or end date)"
+msgstr "Back in the lab, or end entered too early: correct the membership on the record (new membership with its arrival date, or end date)"
+
+#: components/researchers/TaskFollowUpActions.tsx:155
+msgid "Still here or back: correct the record"
+msgstr "Still here or back: correct the record"
+
+#: components/researchers/TaskFollowUpActions.tsx:162
+msgid "The task goes to the central team and leaves your list"
+msgstr "The task goes to the central team and leaves your list"
+
+#: components/researchers/TaskFollowUpActions.tsx:163
+msgid "I don't know"
+msgstr "I don't know"
+
+#: components/researchers/TaskFollowUpActions.tsx:168
+msgid "The task goes to the central team. What do you know? (optional)"
+msgstr "The task goes to the central team. What do you know? (optional)"
+
+#: components/researchers/TaskFollowUpActions.tsx:173
+msgid "Send to the central team"
+msgstr "Send to the central team"
+
+#: components/researchers/TasksPage.tsx:299
+msgid "The lab did not know: the task waits for the central team"
+msgstr "The lab did not know: the task waits for the central team"
+
+#: components/researchers/TasksPage.tsx:299
+msgid "sent back by the lab"
+msgstr "sent back by the lab"
+
+#: lib/apiErrors.ts:223
+msgid "Task closed"
+msgstr "Task closed"
+
+#: lib/apiErrors.ts:224
+msgid "Task already handed over"
+msgstr "Task already handed over"
+
+#: lib/apiErrors.ts:225
+msgid "Task not handed over"
+msgstr "Task not handed over"
+
+#: lib/tasks.ts:125
+msgid "Sent to the central team"
+msgstr "Sent to the central team"
+
+#: lib/tasks.ts:126
+msgid "Handed back to the lab"
+msgstr "Handed back to the lab"
