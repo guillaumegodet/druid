@@ -6,7 +6,7 @@ import { parseOpenalexIds } from '../../lib/directory/alignments';
 /** OpenAlex A-ids of the record: the reviewed list (`OpenAlex_ids`, order kept: the first one is the primary in
  * PostgreSQL), then the author id confirmed by hand (`openalex_author_id`) when it is not in the list. URLs and
  * separators tolerated, deduplicated. */
-export const openalexIdsOf = (list?: string | null, authorId?: string | null): { id: string; confirmed: boolean }[] => {
+const openalexIdsOf = (list?: string | null, authorId?: string | null): { id: string; confirmed: boolean }[] => {
   const confirmed = parseOpenalexIds(authorId)[0];
   const ids = [...new Set([...parseOpenalexIds(list), ...(confirmed ? [confirmed] : [])])];
   return ids.map((id) => ({ id, confirmed: id === confirmed }));
