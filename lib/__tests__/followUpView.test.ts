@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { FollowUpLabSummary, FollowUpSummary } from '../followUpSummary';
-import { FAMILIES_BY_AUDIENCE, TABLE_COLUMNS, audiencesOf, badgeCount, columnTotal, columnsOf, familyTotal, labTotal, labsByTotal, membershipsOf, settledTotal } from '../followUpView';
+import { FAMILIES_BY_AUDIENCE, TABLE_COLUMNS, isTaskFamily, openTasksOf, audiencesOf, badgeCount, columnTotal, columnsOf, familyTotal, labTotal, labsByTotal, membershipsOf, settledTotal } from '../followUpView';
 import { FOLLOW_UP_CARDS } from '../followUp';
 
 const lab = (name: string, roles: FollowUpLabSummary['roles'], actions: FollowUpLabSummary['actions'], extra: Partial<FollowUpLabSummary> = {}): FollowUpLabSummary => ({
@@ -41,5 +41,20 @@ describe('« Mon suivi » page (lib/followUpView.ts)', () => {
     expect(badgeCount(summary, false)).toBe(27);
     expect(badgeCount(summary, true)).toBeNull();
     expect(badgeCount(null, false)).toBeNull();
+  });
+
+  it('a card opens the open tasks of its family, in its lab', () => {
+    const task = (id: number, type: string, labo: string, statut = 'a_faire') => ({ id, type, labo, statut });
+    const tasks = [task(1, 'annuaire_depart_a_dater', 'GeM'), task(2, 'annuaire_depart_sans_date', 'LS2N'), task(3, 'annuaire_depart_a_dater', 'GeM', 'fait'),
+      task(4, 'orcid_deux_ids', 'GeM'), task(5, 'annuaire_depart_a_dater', ' gem ')];
+    const open = (statut: string) => statut === 'a_faire';
+    const key = (labo: string) => labo.trim().toUpperCase();
+    expect(openTasksOf(tasks, 'undated_departures', null, key, open).map((x) => x.id)).toEqual([1, 2, 5]);
+    expect(openTasksOf(tasks, 'undated_departures', 'GEM', key, open).map((x) => x.id)).toEqual([1, 5]);
+    expect(openTasksOf(tasks, 'contact', 'GEM', key, open).map((x) => x.id)).toEqual([4]);
+  });
+
+  it('only the task families are valid in the URL', () => {
+    expect([isTaskFamily('departures'), isTaskFamily('central'), isTaskFamily('proposed'), isTaskFamily('toString')]).toEqual([true, true, false, false]);
   });
 });

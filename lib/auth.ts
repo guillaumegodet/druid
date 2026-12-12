@@ -286,6 +286,10 @@ export const canUseEstablishmentTools = (): boolean => hasFullAccess();
 export const canSeeFollowUp = (): boolean =>
   hasCapability('HAS_FOLLOW_UP') && (hasFullAccess() || (_userInfo?.access.follows?.length ?? 0) > 0);
 
+/** The session follows at least one lab for this role of « Mon suivi » (lab management, identifiers). */
+export const followsRole = (role: 'management' | 'identifiers'): boolean =>
+  hasCapability('HAS_FOLLOW_UP') && (_userInfo?.access.follows ?? []).some((f) => f.roles.includes(role));
+
 /**
  * Effective scope: is the given acronym/slug visible to the user?
  * `allowedSlugs` holds the Keycloak group anchors (already lowercase, see

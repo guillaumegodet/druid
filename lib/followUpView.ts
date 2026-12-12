@@ -4,7 +4,7 @@
  * held, the columns of the per-lab table, the badge of the navigation bar. No text here: lib/followUp.ts holds them.
  */
 import type { FollowUpLabSummary, FollowUpSummary } from './followUpSummary';
-import type { FollowUpAudience, FollowUpFamily } from './followUpFamilies';
+import { TASK_FAMILIES, type FollowUpAudience, type FollowUpFamily, type TaskFamily } from './followUpFamilies';
 
 /** Cards of each block, in display order (the keys of lib/followUp.ts FOLLOW_UP_CARDS, by audience). */
 export const FAMILIES_BY_AUDIENCE: Record<Exclude<FollowUpAudience, 'central'>, FollowUpFamily[]> = {
@@ -69,3 +69,29 @@ export const labsByTotal = (labs: FollowUpLabSummary[]): FollowUpLabSummary[] =>
  */
 export const badgeCount = (summary: FollowUpSummary | null, institutionWide: boolean): number | null =>
   !summary || institutionWide ? null : summary.labs.reduce((n, l) => n + labTotal(l), 0);
+
+// --- Direct links -------------------------------------------------------------------------------------------------
+// The cards open the existing screens already filtered; the filters live in the URL so that a link can be shared and
+// survives a reload. Not the `lab` key of the People filters: URL keys survive navigation, and the People lab would
+// filter the tasks too.
+
+/** Lab of the task list (lib/tasks.ts taskLabKey). */
+export const TASK_LAB_URL_KEY = 'taskLab';
+/** Family of « Mon suivi » of the task list (scripts/lib/follow_up.mjs TASK_FAMILIES). */
+export const TASK_FAMILY_URL_KEY = 'taskFamily';
+
+export const isTaskFamily = (value: string): value is TaskFamily => Object.prototype.hasOwnProperty.call(TASK_FAMILIES, value);
+
+/** Value of a key of the current URL ('' when absent). */
+export const readUrlKey = (key: string): string => new URLSearchParams(window.location.search).get(key) ?? '';
+
+/** Sets (or removes, when empty) a key of the current URL, without a history entry. */
+export const writeUrlKey = (key: string, value: string): void => {
+  const p = new URLSearchParams(window.location.search);
+  if (value) p.set(key, value); else p.delete(key);
+  window.history.replaceState(window.history.state, '', `${window.location.pathname}?${p.toString()}`);
+};
+
+/** Open tasks one card of « Mon suivi » counts: its family, in one lab or in every lab. */
+export const openTasksOf = <T extends { type: string; labo: string; statut: string }>(tasks: T[], family: TaskFamily, lab: string | null, labKey: (labo: string) => string, isOpen: (statut: T['statut']) => boolean): T[] =>
+  tasks.filter((x) => isOpen(x.statut) && TASK_FAMILIES[family].types.includes(x.type as never) && (!lab || labKey(x.labo) === lab));

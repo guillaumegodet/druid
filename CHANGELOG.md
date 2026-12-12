@@ -13,6 +13,10 @@ données à exécuter au déploiement).
 ## [Non publié]
 
 ### Ajouté
+- **« Mon suivi » : les cartes ouvrent leur écran, filtré** sur le laboratoire et la famille (clés d'URL `taskLab`,
+  `taskFamily`), sous un bandeau « ← Mon suivi » qui rappelle ce qui reste. Un correspondant y retrouve les tâches de
+  ses labos dans une liste allégée (pourquoi, que faire, sans les outils de l'équipe centrale), et le gestionnaire les
+  arrivées et départs LDAP de ses labos. La liste des tâches de « À traiter » gagne un filtre par famille.
 - **Page « Mon suivi »** (rubrique en tête de la barre, avec une pastille) : ce qui attend les laboratoires d'un
   correspondant, une carte par action (arrivées, départs, doctorants devenus docteurs, identifiants proposés, cas à
   examiner…), les cas réglés sur 30 jours, la confirmation des appartenances, la qualité de l'annuaire d'un
