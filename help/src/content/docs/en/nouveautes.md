@@ -12,6 +12,12 @@ instances that have them (see [Instances and features](/en/donnees/instances-fon
 
 ### People
 
+- **My follow-up**, at the top of the navigation bar: the correspondents of a lab (management, identifiers) find
+  there what waits for their labs, one card per action (arrivals to add, departures to confirm, PhD students now
+  doctors, identifiers proposed…). Each card opens the screen filtered on the lab. Druid proposes the answer when
+  it can (departure date, membership type), and **I don't know** sends a case to the central team. The **Quality
+  of the directory** block is completed by group, then in a table. The correspondents are named in
+  **Administration › Access rights › Lab follow-up**. See [My follow-up](/en/guides/personnes/mon-suivi/).
 - **Presence deduced from the dates and the directory, confirmed memberships**: record validation is gone.
   Presence (Present, Leaving, Left) is calculated from the ends of membership and employment and the LDAP
   account, with no entered status prevailing. On the record, **Confirm the membership** says that a reliable

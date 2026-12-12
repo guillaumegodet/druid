@@ -1,0 +1,160 @@
+---
+title: "My follow-up: what waits for your labs"
+description: "The page of the lab correspondents: arrivals, departures, PhD students, identifiers and directory quality, and how to handle each case."
+sidebar:
+  order: 8
+---
+
+import QuiOu from '../../../../../components/QuiOu.astro';
+
+<QuiOu
+	profils="Lab correspondents (management, identifiers); institution right"
+	menu="My follow-up, at the top of the navigation bar"
+	disponibilite="instances where “My follow-up” is enabled"
+/>
+
+**My follow-up** gathers what waits for the labs you are a correspondent of: a person who arrived without a
+record, a departure to date, a PhD student who became a doctor, an identifier to confirm. Each card opens the
+screen where the case is handled, already filtered on the lab. Druid prepares the answer when it can (a date, a
+membership type): you confirm or correct it.
+
+## Who the page is for
+
+A correspondent follows one or more labs, for one role or both:
+
+| Role | For whom | What they see |
+|---|---|---|
+| **Management** | The lab's administrative manager | Arrivals, departures, PhD students now doctors, records to complete, directory quality |
+| **Identifiers** | The library's HAL correspondent | Identifiers proposed, cases to review, researchers to contact, doubtful identifiers, ORCID, IdHAL and IdRef coverage |
+
+An administrator names the correspondents in **Administration › Access rights › Lab follow-up** (see
+[Give rights to a user](/en/guides/administration/donner-des-droits/#name-the-correspondents-of-my-follow-up)).
+The labs followed join your rights at your next login.
+
+An **institution right** sees the same page for every lab, chosen in a list. Each correspondent sees only their
+own labs: the page does not compare labs with each other.
+
+## Read the page
+
+- **At the top**: what waits for your labs, and the number of cases settled over the last 30 days.
+- **Lab chips** (**All my labs**, then one lab): they filter the cards.
+- **The cards**, in two blocks according to your roles: **Who is in the lab** (management) and **The
+  researchers' identifiers** (identifiers). Each card gives a number, the reason in one line and a **Get
+  started** button. A card at zero shows **Nothing to do**.
+- **By lab**: the table of cases per lab and per column, when you follow several; a click on a lab selects it.
+- **Memberships confirmed**: the share of current memberships confirmed by a reliable list, and those to confirm
+  again after 18 months (see [Confirm a membership](/en/guides/personnes/fiabiliser-statut-rattachement/)).
+- **Quality of the directory**, when a single lab is chosen: see below.
+
+The **badge** of the navigation bar counts the cases of the cards, never the gaps of the directory quality. An
+institution right has no badge.
+
+The screen opened by **Get started** carries a **← My follow-up** banner, with the lab and what is left of the card
+(for example “4 departures to confirm”); it takes you back to the page. When everything is done, it shows “nothing
+left: well done”.
+
+## You manage a lab
+
+### The management cards
+
+| Card | What it reports | What you do |
+|---|---|---|
+| **Arrivals to add** | A university account created in your lab, with no Druid record | **Attach** (see below) |
+| **New arrivals to complete** | An arrival of less than a year without membership type, arrival date or team | Fill in the missing values, then **Save the arrival** |
+| **Departures to confirm** | A source (ORCID, publications, university account, HR) says the person left | **Confirm the departure** with its date, or **Still in the lab** |
+| **Departures without a date** | The person left, but the end of the membership is missing | Enter the date, then **Confirm the departure** |
+| **People still in the lab?** | A closed record, while the person still publishes with the lab | **Gone: the end date is right**, or **Still here or back: correct the record** |
+| **PhD students now doctors** | A thesis defended (theses.fr) | **Leaves the lab** (date proposed: the defence), or **Stays: change the status on the record** |
+| **Records to complete** | An employer, a main lab or an end of employment missing | Correct the record |
+
+The cards other than the arrivals open the **Tasks of my labs** list; each task says why it is there and what to
+do. The date proposed comes from the person's career path or from the defence; **the year or the month is
+enough**. A departure confirmed is written as the **end of the membership** in the lab, then the task closes.
+
+### Attach an arrival
+
+**Arrivals to add** opens the LDAP arrivals of the lab: the accounts created since a date, without a record.
+**Attach** creates the record from the university directory and asks for:
+
+- the **lab**, among those of the account's assignment;
+- the **arrival date**, proposed from the creation of the account (none for an account created in advance, whose
+  arrival is still to come);
+- the **membership type**, proposed from the category of the account;
+- the **team**, if the lab has teams.
+
+The membership is **confirmed** in the same gesture. Each value can be answered **Unknown**.
+
+### Complete a new arrival
+
+The task asks for the values the membership misses: the **membership type**, the **arrival date** and the
+**team**. For an arrival since 2020, the date needs at least the **month**; before, the year is enough. The fields
+are prefilled from the record or from what Druid proposes. **Save the arrival** writes the values and closes the
+task.
+
+### “I don't know”
+
+On each of your tasks, **I don't know** sends it to the central team, with an optional note (what you know). The
+task leaves your list and your counts.
+
+### Directory quality
+
+When a single lab is chosen, the **Quality of the directory** block gives, for its current members, the share
+filled in of the **membership type**, the **arrival date**, the **team** (in a lab that uses teams) and the
+**employer**. A gauge at 95 % or more is **enough**. These gaps are to complete at your own pace: they are not
+counted in “My follow-up”.
+
+**Complete**, on the type, the arrival date or the team, opens a window in two steps:
+
+1. **Druid's proposals, by group**: for example “312 tenured staff of the university, the CNRS or Inserm →
+   statutory member”. **See the list** shows the people of the group; untick the exceptions, then **Confirm the
+   N**.
+2. **To fill in**: what is left, the latest arrivals first. Each row shows what is known (employment type,
+   arrival, team) and a field to fill in. When Druid proposes a value, **Druid proposes: …** takes it in one click.
+   Tick **Unknown** if the lab does not know. **Save this page** writes the rows filled in, 8 per page; a row left
+   blank is skipped.
+
+**Unknown** is an answer: the value is no longer asked for, and the gauge is computed on the other members.
+
+## You are the identifiers correspondent
+
+| Card | What it reports | What you do |
+|---|---|---|
+| **Identifiers proposed** | Reliable matches | Accept them in one click on the alignment page |
+| **Cases to review** | Several candidates, diverging names or identifiers | Accept, reject or leave pending |
+| **Researchers to contact** | Two ORCID, two IdHAL, a profile to fix | Send the task's ready-to-copy email |
+| **Doubtful identifiers** | An identifier that may belong to a namesake | Check, then correct the record or close the task |
+
+**Identifiers proposed** and **Cases to review** open the
+[alignment page](/en/guides/identifiants/aligner-les-identifiants/), limited to the records of your labs. You can
+launch an IdRef, ORCID, HAL, OpenAlex or Scopus search there on **one of your labs**: it covers the records never
+searched (or in error). The searches over the whole institution stay with the central team.
+
+The corrections made **in IdRef itself** (create an authority record, add an ORCID to a record) also stay with the
+central team.
+
+The quality block shows the **ORCID**, **IdHAL** and **IdRef** coverage among the people with a research duty,
+without a threshold.
+
+## Institution right and central team
+
+- An institution right chooses the lab in a list; it has no badge.
+- The tasks sent by **I don't know** only show to the super admins, marked **sent back by the lab** with the note.
+  **Hand back to the lab** puts the task back in the lab's list.
+
+## Known limitations
+
+- **The cards are computed again at night**: a situation settled outside Druid disappears at the next run. The
+  count of the alignment carries its date (“alignment counted on …”).
+- **A new lab followed** only shows after logging out and in again.
+- **LDAP arrivals** only exist on the instances linked to the university directory. A person who came back with
+  their former account does not show there.
+- **The proposals by group** rely on the employment type and the employment start of the record: a tenured person
+  who is in fact an associate is unticked before confirming, or corrected afterwards on the record.
+
+## See also
+
+- [Follow up “To process” tasks](/en/guides/personnes/taches-a-traiter/)
+- [Confirm a membership or declare a departure](/en/guides/personnes/fiabiliser-statut-rattachement/)
+- [Enter imprecise employment dates](/en/guides/personnes/dates-imprecises/)
+- [Align a lab's identifiers](/en/guides/identifiants/aligner-les-identifiants/)
+- [Align with the LDAP directory](/en/guides/identifiants/aligner-ldap/#arrivals-and-departures-spot-newcomers-and-leavers)

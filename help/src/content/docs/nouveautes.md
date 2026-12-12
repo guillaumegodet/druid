@@ -13,6 +13,13 @@ n'existent que sur les instances qui en disposent (voir
 
 ### Personnes
 
+- **Mon suivi**, en tête de la barre de navigation : les correspondants d'un laboratoire (gestion, identifiants)
+  y trouvent ce qui attend leurs laboratoires, une carte par action (arrivées à rattacher, départs à confirmer,
+  doctorants devenus docteurs, identifiants proposés…). Chaque carte ouvre l'écran filtré sur le labo. Druid
+  propose la réponse quand il le peut (date de départ, type d'appartenance), et **Je ne sais pas** renvoie un cas
+  à l'équipe centrale. Le bloc **Qualité de l'annuaire** se complète par groupe, puis en tableau. Les
+  correspondants se désignent dans **Administration › Gestion des droits › Suivi des laboratoires**. Voir
+  [Mon suivi](/guides/personnes/mon-suivi/).
 - **Présence déduite des dates et de l'annuaire, appartenances confirmées** : la validation de fiche
   disparaît. La présence (Présent, Départ, Parti) se calcule à partir des fins d'appartenance et d'emploi et du
   compte LDAP, sans statut saisi qui l'emporte. Sur la fiche, **Confirmer l'appartenance** dit qu'une source sûre

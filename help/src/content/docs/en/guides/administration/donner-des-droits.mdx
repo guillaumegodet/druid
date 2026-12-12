@@ -26,6 +26,7 @@ groups and their members; rights are **granted** in the Keycloak administration 
 | See the whole institution (central services) | **Dashboard viewer** | At the institution level |
 | Administer Druid (groups, duplicates, tasks) | **Administrator** | At the institution level |
 | Manage media sources | Communication officer (media group) | At the institution level |
+| Handle the arrivals, departures and identifiers of a laboratory | **“My follow-up” correspondent** | In Druid, **Lab follow-up** tab (see below) |
 
 The same account can combine several rights. See
 [Instances and features](/en/donnees/instances-fonctionnalites/#profiles-and-rights) for what
@@ -50,6 +51,20 @@ The page is **read only**.
 
 If you do not have access to the Keycloak console, pass the request on to the technical
 team with the person's username, the laboratory and the right needed.
+
+## Name the correspondents of My follow-up
+
+The [My follow-up](/en/guides/personnes/mon-suivi/) page gathers what waits for the labs of a correspondent. This
+right does not go through Keycloak: a super admin grants it in Druid.
+
+1. Open **Administration › Access rights › Lab follow-up**.
+2. Enter their **Login** (the directory uid), choose the **Lab** and the **Role**: **Management** (arrivals,
+   departures and records of the lab, for the administrative manager) or **Identifiers** (researcher identifiers
+   and alignment, for the library's HAL correspondent). A person can hold both roles and follow several labs.
+3. Click **Add**. The person sees the lab at their next login.
+
+The **By lab** and **By person** views show everyone's portfolio; **Only labs without a correspondent** spots the
+labs that have none yet. The cross of a correspondent (**Withdraw**) removes them.
 
 ## What happens next
 

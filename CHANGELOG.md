@@ -13,6 +13,9 @@ données à exécuter au déploiement).
 ## [Non publié]
 
 ### Ajouté
+- **Aide « Mon suivi »** (FR / EN) : une page par profil (gestion du labo, identifiants, droit établissement),
+  ouverte par le bouton d'aide de la page. La désignation des correspondants est décrite dans « Donner des droits »,
+  « Rattacher » dans « Aligner avec l'annuaire LDAP », la liste allégée dans « Suivre les tâches ».
 - **« Mon suivi » : « Compléter » sur les indicateurs de qualité** (type d'appartenance, date d'arrivée, équipe). Le
   gestionnaire du labo confirme d'abord les propositions de Druid par groupe (« Confirmer les 312 »), en décochant les
   exceptions, puis remplit le reste en tableau : une colonne, les arrivées les plus récentes d'abord, « Inconnu » par
