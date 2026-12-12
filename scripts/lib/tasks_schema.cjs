@@ -110,6 +110,7 @@ const TASK_TYPES = {
 const EVENT_ACTIONS = [
   'creation', 'prise_en_charge', 'email_prepare', 'en_attente', 'fait', 'abandon',
   'reouverture', 'reassignation', 'modification', 'commentaire', 'resolution_auto',
+  'renvoi_central', 'retour_labo',
 ];
 
 /** French default titles (stored in Grist, read by the documentation team there): `{nom}` is replaced. The
@@ -255,6 +256,21 @@ function applyTransition(fields, to, { author, nowIso = new Date().toISOString()
   return { patch, event: { date: nowIso, auteur: author, action, detail } };
 }
 
+/** The task was sent back to the central team by a correspondent of « Mon suivi » (`renvoye_le`, `extra` column). */
+const isHandedOver = (fields) => !!str(fields && fields.renvoye_le, 64);
+
+/**
+ * « I don't know » of a correspondent (« Mon suivi », decision D13): the open task goes to the central team and leaves
+ * the lab's list and counts, with the note as event detail; `back` (central team) hands it back to the lab. The status
+ * does not change. Throws TaskInputError on a closed task or a needless move.
+ */
+function handOverPatch(fields, { back = false, note = '', author, nowIso = new Date().toISOString() }) {
+  if (!['a_faire', 'en_cours', 'en_attente'].includes(statusOf(fields))) throw new TaskInputError('Task closed');
+  if (isHandedOver(fields) !== back) throw new TaskInputError(back ? 'Task not handed over' : 'Task already handed over');
+  const patch = back ? { renvoye_le: '', renvoye_par: '' } : { renvoye_le: nowIso, renvoye_par: author };
+  return { patch, event: { date: nowIso, auteur: author, action: back ? 'retour_labo' : 'renvoi_central', detail: str(note, 1000) } };
+}
+
 /**
  * ABES export (docs/domaines/taches-doublons.md): open `lot_abes` tasks covered by the rows
  * just marked as sent are closed as done. `items` = [{ rowId, uid, types }] where `types` lists
@@ -287,5 +303,5 @@ function abesSentPatches(tasks, items, { author, date, nowIso = new Date().toISO
 module.exports = {
   TASKS_TABLE, EVENTS_TABLE, BASES, CANALS, STATUSES, TRANSITIONS, PRIORITIES, TASK_TYPES,
   EVENT_ACTIONS, TITLES_FR, TaskInputError, normalizeCreate, normalizePatch, statusOf, applyTransition,
-  abesSentPatches,
+  abesSentPatches, isHandedOver, handOverPatch,
 };

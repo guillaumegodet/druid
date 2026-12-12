@@ -76,20 +76,21 @@ export const followedLabsOf = (access, audience, normalize) =>
 /**
  * Which tasks a session may see and handle: a super admin every task; an institution right the tasks of the
  * correspondents (not the central team's) in every lab; a correspondent those of its audiences in the labs it follows;
- * anyone else none (null).
+ * anyone else none (null). A task sent back to the central team (« I don't know », `renvoye_le`) is the super
+ * admins' only.
  * @param {{ isSuperAdmin?: boolean, allSlugs?: boolean, follows?: { lab: string, roles: string[] }[] } | null | undefined} access
  * @param {(lab: string) => string} normalize lab key (normalizeAcronym)
- * @returns {null | ((task: { type?: string, labo?: string }) => boolean)}
+ * @returns {null | ((task: { type?: string, labo?: string, renvoye_le?: string }) => boolean)}
  */
 export const taskAccessOf = (access, normalize) => {
   if (!access) return null;
   if (access.isSuperAdmin) return () => true;
-  if (access.allSlugs) return (task) => audienceOfTaskType(String(task.type || '')) !== 'central';
+  if (access.allSlugs) return (task) => !task.renvoye_le && audienceOfTaskType(String(task.type || '')) !== 'central';
   const labs = { management: followedLabsOf(access, 'management', normalize), identifiers: followedLabsOf(access, 'identifiers', normalize) };
   if (!labs.management.size && !labs.identifiers.size) return null;
   return (task) => {
     const audience = audienceOfTaskType(String(task.type || ''));
-    return audience !== 'central' && labs[audience].has(normalize(String(task.labo || '')));
+    return !task.renvoye_le && audience !== 'central' && labs[audience].has(normalize(String(task.labo || '')));
   };
 };
 

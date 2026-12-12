@@ -151,6 +151,14 @@ const STEPS: [string, Step][] = [
     await s.tasks.abesSent({ date: '2026-10-09', items: [{ rowId: 104, uid: 'ext_durand-c', types: ['idref_ajouter_orcid'] }] }, 'alice'),
     await s.tasks.abesSent({ items: [{ rowId: 104, types: ['idref_ajouter_orcid'] }] }, 'alice'),
   ]],
+  ['tasks: « I don\'t know » to the central team (extra), back to the lab, refusals', async (s) => [
+    await s.tasks.handOver(3, { note: '  Personne ne sait  ' }, 'lab-user'),
+    await s.tasks.get(3),
+    await attempt(s.tasks.handOver(3, {}, 'lab-user')),
+    await s.tasks.handOver(3, { back: true }, 'alice'),
+    await s.tasks.get(3),
+    await attempt(s.tasks.handOver(2, {}, 'lab-user')),
+  ]],
   ['tasks: suggestion of a record (created, dismissed), tasks of a uid', async (s) => [
     await s.tasks.insert({ cle: 'suggestion:orcid_ajouter_poste:Petit-D', type: 'orcid_ajouter_poste', base: 'ORCID', canal: 'email_chercheur', titre: 'Poste',
       chercheur: 105, uid_dyna: 'Petit-D', nom: 'PETIT', statut: 'abandonnee', priorite: 'normale', origine: 'suggestion:orcid_ajouter_poste',

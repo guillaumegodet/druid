@@ -90,6 +90,10 @@ describe('access of a correspondent (scripts/lib/follow_up.mjs)', () => {
     expect(can(task('orcid_deux_ids', 'LS2N'))).toBe(true);
     expect(can(task('idref_creer', 'GeM'))).toBe(false);
     expect(can(task('orcid_deux_ids', 'CRINI'))).toBe(false);
+    expect(can({ ...task('annuaire_depart_a_dater', 'GeM'), renvoye_le: '2026-12-12T09:00:00Z' })).toBe(false);
+    const inst = followUpCjs.taskAccessOf({ allSlugs: true }, norm);
+    expect(inst({ ...task('orcid_deux_ids', 'GeM'), renvoye_le: '2026-12-12T09:00:00Z' })).toBe(false);
+    expect(followUpCjs.taskAccessOf({ isSuperAdmin: true }, norm)({ ...task('orcid_deux_ids', 'GeM'), renvoye_le: '2026-12-12T09:00:00Z' })).toBe(true);
   });
 
   it('taskAccessOf: super admin all, institution right all but central, nobody else', () => {

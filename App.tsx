@@ -170,7 +170,7 @@ function App() {
   const tasksEnabled = isSuperAdmin() && hasCapability('HAS_TASKS');
   // The task list itself is also read by the correspondents of « Mon suivi » (the tasks of their labs, /api/tasks).
   const tasksListEnabled = hasCapability('HAS_TASKS') && (isSuperAdmin() || canSeeFollowUp());
-  const tasksState = useTasks(tasksListEnabled);
+  const tasksState = useTasks(tasksListEnabled, isSuperAdmin());
   const conflictsState = useImportConflicts(tasksEnabled);
   const fieldConflictsState = useFieldConflicts(tasksEnabled);
   // Conflicts settled one by one: the researchers are reloaded once the admin pauses.
@@ -1039,7 +1039,7 @@ function App() {
                 <h1 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-ink dark:text-[#f5f2ea] leading-none"><Trans>Tasks of my labs</Trans></h1>
               </header>
               <TasksPage light state={tasksState} researchers={researchers} me={getUserInfo().preferred_username}
-                onNewTask={() => {}} onOpenResearcher={openTaskResearcher}
+                onNewTask={() => {}} onOpenResearcher={openTaskResearcher} onResearchersChanged={writable ? afterMergeChange : undefined}
                 onQualify={writable ? async ({ rowIds, principalRowId, mode, endDate }) => {
                   const user = getUserInfo();
                   await GristService.qualifyDoublon({ rowIds, principalRowId, mode, endDate, author: user.preferred_username || user.name || 'druid' });
