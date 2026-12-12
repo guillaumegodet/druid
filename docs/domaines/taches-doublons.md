@@ -54,6 +54,10 @@ seule).
 3. Une tâche nomme sa fiche par son appartenance ; si l'appartenance disparaît (fusion), elle la retrouve par la
    personne. Une fiche supprimée laisse ses tâches sans personne.
 4. Marquer un export ABES comme envoyé ferme les tâches `lot_abes` des fiches exportées.
+   Un **correspondant** de « Mon suivi » voit, commente et fait avancer les tâches des familles de ses rôles, dans les
+   laboratoires de son portefeuille ; un droit établissement, celles de tous les laboratoires ; les familles de
+   l'équipe centrale restent aux super admins, qui seuls créent, modifient, assignent et lancent la détection. Une
+   tâche hors de ce périmètre répond « introuvable » (`taskAccessOf`, `scripts/lib/follow_up.mjs`).
 
 ### Les règles de détection
 

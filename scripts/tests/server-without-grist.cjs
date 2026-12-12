@@ -31,9 +31,17 @@ const TABLES = {
   ],
   Structures: [{ id: 1, fields: { acronym: 'LS2N' } }],
 };
-// Work ports whose every method answers an empty list, and remembers it was called.
+// Work ports whose every method answers an empty list (or the given rows), and remembers it was called.
 const calls = [];
-const port = (name) => new Proxy({}, { get: (_, m) => async () => { calls.push(`${name}.${String(m)}`); return []; } });
+const port = (name, rows = {}) => new Proxy({}, { get: (_, m) => async () => { calls.push(`${name}.${String(m)}`); return rows[m] || []; } });
+// Tasks of « Mon suivi » (scripts/lib/follow_up.mjs): a management and an identifiers task in the labs the
+// correspondent follows, a central one, and a management one in a lab it follows for the identifiers only.
+const TASK_ROWS = [
+  { id: 1, fields: { type: 'annuaire_depart_a_dater', labo: 'GeM', statut: 'a_faire' } },
+  { id: 2, fields: { type: 'orcid_deux_ids', labo: 'LS2N', statut: 'a_faire' } },
+  { id: 3, fields: { type: 'idref_creer', labo: 'GeM', statut: 'a_faire' } },
+  { id: 4, fields: { type: 'annuaire_depart_a_dater', labo: 'LS2N', statut: 'a_faire' } },
+];
 // Follow-up portfolio (lib/labFollowers.ts): one login follows two labs; the store refuses an unknown role as the real
 // one does (LabFollowerError, carried across the bundle by its name).
 const followerError = (message, status) => Object.assign(new Error(message), { name: 'LabFollowerError', status });
@@ -54,10 +62,27 @@ useServerStorage({
   kind: 'postgres',
   grist: null,
   tables: { records: async (table, filter) => (TABLES[table] || []).filter((r) => !filter || Object.entries(filter).every(([k, v]) => v.includes(r.fields[k]))) },
-  workPorts: () => ({ tasks: port('tasks'), conflicts: port('conflicts'), peerGroups: port('peerGroups'), reports: port('reports') }),
+  workPorts: () => ({ tasks: port('tasks', { tasks: TASK_ROWS }), conflicts: port('conflicts'), peerGroups: port('peerGroups'), reports: port('reports') }),
   labFollowers,
   // Summary of « Mon suivi »: echoes the labs and roles it is asked for.
   followUpSummary: { summary: async (labs) => ({ labs }) },
+});
+
+/** Every handler of a route (guards first), run in order as Express would, for the given access. */
+const routeAs = (access, method, routePath, { params = {}, body, query = {} } = {}) => new Promise((resolve, reject) => {
+  const stack = app._router ? app._router.stack : app.router.stack;
+  const layer = stack.find((l) => l.route && l.route.methods[method] && [].concat(l.route.path).includes(routePath));
+  if (!layer) return reject(new Error(`route not found: ${method.toUpperCase()} ${routePath}`));
+  const req = { method: method.toUpperCase(), params, body, query, path: routePath, session: { user: { preferred_username: 'lab-user', access } }, get: () => undefined };
+  const res = {
+    statusCode: 200,
+    status(c) { this.statusCode = c; return this; },
+    json(b) { resolve({ status: this.statusCode, body: b }); return this; },
+    set() { return this; },
+  };
+  const handlers = layer.route.stack.map((l) => l.handle);
+  const next = (i) => (err) => (err ? reject(err) : Promise.resolve(handlers[i](req, res, next(i + 1))).catch(reject));
+  next(0)();
 });
 
 /** Last handler of a route (after its guards: requireSuperAdmin, requireEstablishmentScope…), called directly. */
@@ -93,7 +118,7 @@ const call = (method, routePath, { params = {}, body } = {}) => new Promise((res
   check('author mentions: read without a Grist variable', (await resolveAuthorMentions(['Alice Martin'])).map((m) => m.name), ['Alice Martin']);
 
   const answers = {
-    tasks: await call('get', '/api/tasks'),
+    tasks: await routeAs({ isSuperAdmin: true, allSlugs: true, labAnchors: [] }, 'get', '/api/tasks'),
     conflicts: await call('get', '/api/import-conflicts'),
     peerGroups: await call('get', '/api/benchmark/peer-groups'),
     reports: await call('get', '/api/reports'),
@@ -102,7 +127,7 @@ const call = (method, routePath, { params = {}, body } = {}) => new Promise((res
   for (const [name, r] of Object.entries(answers)) {
     check(`${name}: answered without a Grist variable`, [r.status, /GRIST/.test(JSON.stringify(r.body))], [r.status < 500 ? r.status : 'not 5xx', false]);
   }
-  check('tasks: list read from the work ports', answers.tasks.body, { tasks: [] });
+  check('tasks: list read from the work ports', answers.tasks.body.tasks.map((t) => t.id), [1, 2, 3, 4]);
   check('import conflicts: tables read from the work ports', answers.conflicts.body, { tables: [] });
   check('peer lists: read from the work ports', answers.peerGroups.body, { groups: [] });
   check('structures.csv: written from the directory tables', [answers.structuresCsv.body, fs.existsSync(process.env.CDB_STRUCT_PATH)], [{ success: true, count: 1 }, true]);
@@ -134,6 +159,27 @@ const call = (method, routePath, { params = {}, body } = {}) => new Promise((res
   check('summary: portfolio of the session', (await summaryAs({ allSlugs: false, labAnchors: ['ls2n'], follows: [{ structureId: 1, lab: 'LS2N', name: 'Lab', roles: ['identifiers'] }] })).body.labs,
     [{ structureId: 1, lab: 'LS2N', name: 'Lab', roles: ['identifiers'] }]);
   check('summary: no portfolio ⇒ no lab', (await summaryAs({ allSlugs: false, labAnchors: ['ls2n'] })).body.labs, []);
+
+  // Tasks within the portfolio: the families of the roles held, in the labs followed; never the central team's; an
+  // unseen task answers 404; creating stays with the super admins.
+  const correspondent = { allSlugs: false, labAnchors: ['ls2n', 'gem'], follows: [
+    { structureId: 1, lab: 'LS2N', name: 'Lab', roles: ['identifiers'] },
+    { structureId: 2, lab: 'GeM', name: null, roles: ['management', 'identifiers'] },
+  ] };
+  const ids = (r) => (r.body.tasks || []).map((t) => t.id);
+  check('tasks: a correspondent sees its families in its labs', ids(await routeAs(correspondent, 'get', '/api/tasks')), [1, 2]);
+  check('tasks: an institution right sees every lab, not the central tasks', ids(await routeAs({ allSlugs: true, labAnchors: [] }, 'get', '/api/tasks')), [1, 2, 4]);
+  check('tasks: a lab right without portfolio is refused', (await routeAs({ allSlugs: false, labAnchors: ['ls2n'] }, 'get', '/api/tasks')).status, 403);
+  check('tasks: events of a central task ⇒ 404', (await routeAs(correspondent, 'get', '/api/tasks/:id/events', { params: { id: '3' } })).status, 404);
+  check('tasks: transition outside the roles held ⇒ 404', (await routeAs(correspondent, 'post', '/api/tasks/:id/transition', { params: { id: '4' }, body: { statut: 'en_cours' } })).status, 404);
+  const moved = await routeAs(correspondent, 'post', '/api/tasks/:id/transition', { params: { id: '1' }, body: { statut: 'en_cours' } });
+  check('tasks: transition of its own task', [moved.status, moved.body.task?.statut], [200, 'en_cours']);
+  check('tasks: comment on its own task', (await routeAs(correspondent, 'post', '/api/tasks/:id/events', { params: { id: '2' }, body: { action: 'commentaire', detail: 'Vu' } })).status, 200);
+  check('tasks: creation stays with the super admins', (await routeAs(correspondent, 'post', '/api/tasks', { body: { type: 'autre' } })).status, 403);
+
+  // LDAP arrivals: the institution tools, or a correspondent for the lab management (the accounts of its labs only).
+  check('LDAP moves: identifiers role only ⇒ refused', (await routeAs({ allSlugs: false, labAnchors: ['ls2n'], follows: [correspondent.follows[0]] }, 'get', '/api/ldap/moves', { query: { since: '2026-01-01' } })).status, 403);
+  check('LDAP moves: management correspondent admitted (no LDAP here ⇒ 404)', (await routeAs(correspondent, 'get', '/api/ldap/moves', { query: { since: '2026-01-01' } })).status, 404);
 
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(ko ? `\n${ko} failure(s)` : '\nAll checks passed');

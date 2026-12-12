@@ -12,6 +12,12 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Ajouté
+- **Tâches et arrivées LDAP ouvertes aux correspondants de « Mon suivi »** : un correspondant voit, commente et fait
+  avancer les tâches de ses familles (gestion du laboratoire, identifiants) dans les labos de son portefeuille ; un
+  droit établissement, celles de tous les labos hors équipe centrale. Le rôle gestion lit les arrivées et départs LDAP
+  des comptes affectés à ses labos. Création, modification, assignation et détection restent aux super admins.
+
 ## [3.9.0] — 2026-12-12
 
 ### Ajouté

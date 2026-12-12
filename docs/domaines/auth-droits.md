@@ -71,6 +71,9 @@ qui se donne dans Druid.
 8. À la connexion, les labos du portefeuille rejoignent le périmètre (comme un droit labo) et `/api/me` les renvoie dans
    `access.follows`, avec les rôles. Le droit labo implicite ne donne **jamais** de portefeuille : il faut une
    désignation. Un échec de lecture ne bloque pas la connexion : le portefeuille reste vide.
+   Le portefeuille ouvre aussi, sur ses labos seulement : les tâches des familles de chaque rôle (voir
+   [Tâches et doublons](taches-doublons.md#les-tâches)) et, pour le rôle `management`, les arrivées et départs LDAP
+   des comptes affectés à ces labos (`/api/ldap/moves`, réservé sinon au droit établissement).
 
 ### Gardes
 

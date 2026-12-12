@@ -2604,13 +2604,33 @@ app.post('/api/import-conflicts/:table/resolve', requireSuperAdmin, withConflict
   res.json(await conflicts.resolve(req.params.table, req.body?.decisions, taskAuthor(req)));
 }));
 
-// List (all statuses: the client filters, the table stays small).
-app.get('/api/tasks', requireSuperAdmin, withTasks(async (req, res, tasks) => {
-  res.json({ tasks: await tasks.list() });
+// Tasks a session may see and handle (scripts/lib/follow_up.mjs taskAccessOf): every task for a super admin; for a
+// correspondent of « Mon suivi », the tasks of its audiences in the labs it follows (an institution right: every lab);
+// never the central team's. Creating, editing, assigning and the detection stay with the super admins.
+const { taskAccessOf } = require('./scripts/lib/follow_up.mjs');
+const requireTaskAccess = (req, res, next) => {
+  const access = req.session.user?.access;
+  const can = access?.isSuperAdmin ? () => true : CAPABILITIES.HAS_FOLLOW_UP ? taskAccessOf(access, normalizeAcronym) : null;
+  if (!can) return res.status(403).json({ error: 'Forbidden' });
+  req.taskAccess = can;
+  next();
+};
+/** The task of the route, when the session may handle it; otherwise answers 404 (an unseen task does not exist). */
+const taskInAccess = async (req, res, tasks) => {
+  const id = parseTaskId(req, res);
+  if (id === null) return null;
+  const task = await tasks.get(id);
+  if (!req.taskAccess(task)) { res.status(404).json({ error: 'Task not found' }); return null; }
+  return id;
+};
+
+// List (all statuses: the client filters, the table stays small), within the session's access.
+app.get('/api/tasks', requireTaskAccess, withTasks(async (req, res, tasks) => {
+  res.json({ tasks: (await tasks.list()).filter(req.taskAccess) });
 }));
 
-app.get('/api/tasks/:id/events', requireSuperAdmin, withTasks(async (req, res, tasks) => {
-  const id = parseTaskId(req, res);
+app.get('/api/tasks/:id/events', requireTaskAccess, withTasks(async (req, res, tasks) => {
+  const id = await taskInAccess(req, res, tasks);
   if (id === null) return;
   res.json({ events: await tasks.events(id) });
 }));
@@ -2634,15 +2654,15 @@ app.patch('/api/tasks/:id', requireSuperAdmin, withTasks(async (req, res, tasks)
 }));
 
 // Workflow: { statut, motif?, resolution? } — transitions checked server-side.
-app.post('/api/tasks/:id/transition', requireSuperAdmin, withTasks(async (req, res, tasks) => {
-  const id = parseTaskId(req, res);
+app.post('/api/tasks/:id/transition', requireTaskAccess, withTasks(async (req, res, tasks) => {
+  const id = await taskInAccess(req, res, tasks);
   if (id === null) return;
   res.json({ task: await tasks.transition(id, req.body, taskAuthor(req)) });
 }));
 
 // Free events: comment, or « email prepared » (lot 3: copied / opened in the mail client).
-app.post('/api/tasks/:id/events', requireSuperAdmin, withTasks(async (req, res, tasks) => {
-  const id = parseTaskId(req, res);
+app.post('/api/tasks/:id/events', requireTaskAccess, withTasks(async (req, res, tasks) => {
+  const id = await taskInAccess(req, res, tasks);
   if (id === null) return;
   res.json({ event: await tasks.addEvent(id, req.body, taskAuthor(req)) });
 }));
@@ -3389,8 +3409,22 @@ app.get('/api/ldap/person/:uid', requireEstablishmentScope, async (req, res) => 
 });
 
 // « Arrivals and departures » tab of the LDAP alignment page: staff accounts created / left since
-// ?since=AAAA-MM-JJ (scripts/lib/ldap_moves.cjs). Live search, institution tools only.
-app.get('/api/ldap/moves', requireEstablishmentScope, async (req, res) => {
+// ?since=AAAA-MM-JJ (scripts/lib/ldap_moves.cjs). Live search. Institution tools; a « Mon suivi » correspondent for
+// the lab management gets the accounts assigned to the labs it follows only.
+const { accountInLabs, followedLabsOf } = require('./scripts/lib/follow_up.mjs');
+/** Supann code of each lab (structures of level « entité ») → normalized lab key. */
+const labOfStructureCode = async () => {
+  const out = new Map();
+  for (const s of (await storage().repository.structures()).items) {
+    const name = s.acronym || s.officialName;
+    if (String(s.level) === '2' && s.localId && name) out.set(String(s.localId), normalizeAcronym(name));
+  }
+  return out;
+};
+app.get('/api/ldap/moves', async (req, res) => {
+  const access = req.session.user?.access;
+  const labs = access?.allSlugs ? null : CAPABILITIES.HAS_FOLLOW_UP ? followedLabsOf(access, 'management', normalizeAcronym) : new Set();
+  if (labs && !labs.size) return res.status(403).json({ error: 'Forbidden' });
   if (!process.env.LDAP_URL || !process.env.LDAP_BIND_DN || !process.env.LDAP_BIND_PASSWORD) {
     return res.status(404).json({ error: 'LDAP not configured on this instance' });
   }
@@ -3398,7 +3432,11 @@ app.get('/api/ldap/moves', requireEstablishmentScope, async (req, res) => {
   const since = String(req.query.since || '').trim();
   if (!toLdapDay(since)) return res.status(400).json({ error: 'Invalid date' });
   try {
-    res.json(await findLdapMoves(since));
+    const moves = await findLdapMoves(since);
+    if (!labs) return res.json(moves);
+    const labOfCode = await labOfStructureCode();
+    const mine = (p) => accountInLabs(p, labs, labOfCode);
+    res.json({ ...moves, arrivals: moves.arrivals.filter(mine), departures: moves.departures.filter(mine) });
   } catch (err) {
     console.error('[LDAP moves]', err.message);
     res.status(502).json({ error: 'LDAP directory unreachable' });

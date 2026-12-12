@@ -50,6 +50,12 @@ function createTasksService(port, { now = () => new Date() } = {}) {
       return (await port.tasks()).map(taskOut);
     },
 
+    /** One task (404 when unknown). */
+    async get(id) {
+      await ensure();
+      return taskOut(await loadTask(id));
+    },
+
     /** Tasks of a record key (uid or g<row>): id, key, type, status — the « suggestions » of the record. */
     async ofUid(uid) {
       return (await port.tasksOfUid(uid)).map((t) => ({ ...t, statut: tasksSchema.statusOf(t) }));
