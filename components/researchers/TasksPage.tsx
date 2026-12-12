@@ -183,7 +183,10 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
   const selectCls = 'input-soft !h-9 !py-1 text-[13px] w-auto';
   return (
     <div className="flex-1 min-h-0 flex flex-col">
-      <div className="px-4 md:px-7 pt-2 pb-3 flex flex-wrap items-center gap-2">
+      {/* The filters scroll with the list: kept above the scrolling area, they left the tasks only the lower half of
+          a laptop screen. The page banner shrinks as soon as the list scrolls (useCompactHeader in TodoPage). */}
+      <div className="flex-1 overflow-auto px-4 md:px-7 pb-6 space-y-4" data-page-scroll>
+      <div className="pt-2 flex flex-wrap items-center gap-2">
         <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as StatusFilter)} className={selectCls}>
           <option value="open">{t`Open`}</option>
           <option value="all">{t`All statuses`}</option>
@@ -249,12 +252,11 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
         )}
       </div>
       {(detectError || (detect && !detect.running && !detect.error)) && (
-        <p className={`px-4 md:px-7 pb-2 text-[12px] font-semibold ${detectError ? 'text-[#b23b3b] dark:text-[#f08c8c]' : 'text-muted dark:text-[#8f897c]'}`}>
+        <p className={`text-[12px] font-semibold ${detectError ? 'text-[#b23b3b] dark:text-[#f08c8c]' : 'text-muted dark:text-[#8f897c]'}`}>
           {detectError || t`Detection done: ${detect?.created ?? 0} created, ${detect?.verified ?? 0} verified, ${detect?.resolved ?? 0} resolved automatically, ${detect?.reopened ?? 0} reopened`}
         </p>
       )}
 
-      <div className="flex-1 overflow-auto px-4 md:px-7 pb-6 space-y-4" data-page-scroll>
         {error && <p className="text-[13px] font-semibold text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
         {!tasks ? (
           <div className="flex flex-col items-center justify-center py-24 text-muted-faint gap-3">
@@ -315,7 +317,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
                           </td>
                           {!light && <td className="px-3 py-2">{x.base}</td>}
                           {!light && <td className="px-3 py-2 text-muted dark:text-[#8f897c]">{x.canal in CANAL_LABELS ? i18n._(CANAL_LABELS[x.canal as TaskCanal]) : x.canal}</td>}
-                          <td className="px-3 py-2"><span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${STATUS_TONE[x.statut]}`}>{i18n._(STATUS_LABELS[x.statut])}</span></td>
+                          <td className="px-3 py-2"><span className={`px-2 py-0.5 rounded-full text-[11px] font-bold whitespace-nowrap ${STATUS_TONE[x.statut]}`}>{i18n._(STATUS_LABELS[x.statut])}</span></td>
                           {!light && <td className="px-3 py-2 text-muted dark:text-[#8f897c]">{x.assignee || x.pris_par || '—'}</td>}
                           <td className="px-3 py-2 text-muted dark:text-[#8f897c] whitespace-nowrap">{fmtDateTime(x.cree_le, SHORT_DATE_TIME)}</td>
                         </tr>

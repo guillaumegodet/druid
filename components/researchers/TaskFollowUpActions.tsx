@@ -115,7 +115,7 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
     <label className="flex flex-col gap-1 text-[12px] text-muted dark:text-[#8f897c]">
       <span className="font-semibold text-ink dark:text-[#f5f2ea]">{label}</span>
       <input type="text" value={date} onChange={(e) => setDate(e.target.value)} disabled={busy} placeholder={t`YYYY, YYYY-MM or YYYY-MM-DD`}
-        className="input-soft !h-9 w-48" aria-invalid={!!date && !value} />
+        className="input-soft !h-9 w-64" aria-invalid={!!date && !value} />
       <span>
         {proposedBy === 'career' && <Trans>Proposed from the career path; the year or the month is enough.</Trans>}
         {proposedBy === 'defence' && <Trans>Proposed: the defence date; the year or the month is enough.</Trans>}

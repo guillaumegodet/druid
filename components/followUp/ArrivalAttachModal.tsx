@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { UserCheck, X } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { Structure } from '../../types';
@@ -72,9 +73,10 @@ export const ArrivalAttachModal: React.FC<Props> = ({ arrival, labs, structures,
   };
 
   const name = `${arrival.lastName.toUpperCase()} ${arrival.firstName}`.trim();
-  return (
+  // Portal: opened from the LDAP panel, inside glass cards whose backdrop-filter would contain a `fixed` overlay.
+  return createPortal(
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={busy ? undefined : onClose}>
-      <div className="w-full max-w-lg rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden" onClick={(e) => e.stopPropagation()}>
+      <div className="w-full max-w-lg max-h-[90vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden" onClick={(e) => e.stopPropagation()}>
         <header className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
           <div>
             <h3 className="font-disp text-lg font-bold text-ink dark:text-[#f5f2ea] flex items-center gap-2">
@@ -85,7 +87,7 @@ export const ArrivalAttachModal: React.FC<Props> = ({ arrival, labs, structures,
           <button onClick={onClose} disabled={busy} aria-label={t`Close`}
             className="w-9 h-9 rounded-full flex items-center justify-center text-muted hover:bg-ink/5 dark:text-[#8f897c] dark:hover:bg-white/10 transition-colors"><X className="w-5 h-5" /></button>
         </header>
-        <div className="px-6 py-5 space-y-4">
+        <div className="flex-1 min-h-0 overflow-auto px-6 py-5 space-y-4">
           <p className="text-[12.5px] text-muted-light dark:text-[#8f897c]">
             <Trans>The record is created from LDAP and its membership is confirmed by the lab. Arrival date proposed: the creation of the account (none for a pre-created account); membership type proposed by the LDAP category.</Trans>
           </p>
@@ -106,6 +108,7 @@ export const ArrivalAttachModal: React.FC<Props> = ({ arrival, labs, structures,
           </PixelBtn>
         </footer>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 };

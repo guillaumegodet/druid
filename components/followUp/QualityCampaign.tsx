@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Check, ChevronLeft, ChevronRight, ListChecks, X } from 'lucide-react';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { msg } from '@lingui/core/macro';
@@ -101,7 +102,9 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
 
   const fieldLabel = i18n._(FIELD_LABELS[field]);
   const withProposals = field !== 'team' && proposals.length > 0;
-  return (
+  // Portal: the modal is opened from inside a glass card, whose backdrop-filter makes it the containing block of
+  // `fixed` descendants — rendered in place, the overlay only covered the card and the dialog was clipped.
+  return createPortal(
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
       <div className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden">
         <header className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
@@ -140,13 +143,14 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
                   <Plural value={rows.length} one="# membership, the latest arrivals first. A row left blank is skipped." other="# memberships, the latest arrivals first. A row left blank is skipped." />
                   {field === 'arrival_date' && <> <Trans>The month is enough; the year alone before 2020.</Trans></>}
                 </p>
-                <table className="w-full text-[13px]">
+                <table className="w-full text-[13px] table-fixed">
+                  <colgroup><col className="w-[24%]" /><col /><col className="w-[15rem]" /><col className="w-[5.5rem]" /></colgroup>
                   <thead className="text-[11px] uppercase tracking-wide text-muted-lighter dark:text-[#8f897c]">
                     <tr>
                       <th className="text-left px-2 py-1.5"><Trans>Name</Trans></th>
                       <th className="text-left px-2 py-1.5"><Trans>Known</Trans></th>
                       <th className="text-left px-2 py-1.5">{fieldLabel}</th>
-                      <th className="text-left px-2 py-1.5"><Trans>Unknown</Trans></th>
+                      <th className="text-center px-2 py-1.5"><Trans>Unknown</Trans></th>
                     </tr>
                   </thead>
                   <tbody>
@@ -155,8 +159,8 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
                       const known = [x.employmentType, x.startDate && t`arrived ${formatFuzzyDate(x.startDate)}`, field !== 'team' && x.team].filter(Boolean).join(' · ');
                       return (
                         <tr key={x.membershipId} className="border-t border-ink/5 dark:border-white/5 align-top">
-                          <td className="px-2 py-1.5 font-semibold text-ink dark:text-[#f5f2ea]">{x.name}</td>
-                          <td className="px-2 py-1.5 text-muted dark:text-[#8f897c]">{known || '—'}</td>
+                          <td className="px-2 py-2.5 font-semibold text-ink dark:text-[#f5f2ea] break-words">{x.name}</td>
+                          <td className="px-2 py-2.5 text-[12px] text-muted dark:text-[#8f897c] break-words">{known || '—'}</td>
                           <td className="px-2 py-1.5">
                             <EntryInput field={field} value={d.value} disabled={busy || d.unknown} invalid={entry === 'invalid'} teams={teams}
                               onChange={(value) => setDraft(x.membershipId, { value })} />
@@ -167,8 +171,8 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
                               </button>
                             )}
                           </td>
-                          <td className="px-2 py-1.5">
-                            <input type="checkbox" checked={d.unknown} disabled={busy} aria-label={t`Unknown`}
+                          <td className="px-2 py-1.5 text-center">
+                            <input type="checkbox" className="mt-2.5 w-4 h-4" checked={d.unknown} disabled={busy} aria-label={t`Unknown`}
                               onChange={(e) => setDraft(x.membershipId, { unknown: e.target.checked })} />
                           </td>
                         </tr>
@@ -197,7 +201,8 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
           </footer>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 };
 
