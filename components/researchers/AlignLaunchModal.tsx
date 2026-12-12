@@ -28,6 +28,9 @@ interface Props {
   sourceLabel: Record<UnifiedAlignSource, string>;
   onClose: () => void;
   onLaunch: (choice: AlignLaunchChoice) => void;
+  /** Correspondent of « Mon suivi » (decision D5): one lab, the records never searched, no cap — the server refuses
+   * the rest (server.cjs alignRunScope). */
+  restricted?: boolean;
 }
 
 type Scope = 'never' | 'all';
@@ -38,13 +41,13 @@ type Scope = 'never' | 'all';
  * still available this week. A source whose run exceeds that budget is unchecked (decision D4:
  * warn, never block); Scopus is capped at 500 records by default (D3).
  */
-export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, sourceLabel, onClose, onLaunch }) => {
+export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, sourceLabel, onClose, onLaunch, restricted = false }) => {
   const { t } = useLingui();
   const [estimate, setEstimate] = useState<AlignEstimate | null>(null);
   const [error, setError] = useState('');
   const [scope, setScope] = useState<Scope>('never');
   const [checked, setChecked] = useState<Set<UnifiedAlignSource>>(new Set());
-  const [limits, setLimits] = useState<Partial<Record<UnifiedAlignSource, string>>>({ scopus: String(SCOPUS_DEFAULT_LIMIT) });
+  const [limits, setLimits] = useState<Partial<Record<UnifiedAlignSource, string>>>(restricted ? {} : { scopus: String(SCOPUS_DEFAULT_LIMIT) });
 
   useEffect(() => {
     let alive = true;
@@ -57,7 +60,7 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
     const e = estimate?.sources[s];
     return e ? (scope === 'all' ? e.eligible : e.pending) : 0;
   };
-  const limitOf = (s: UnifiedAlignSource): number => Math.max(0, parseInt(limits[s] || '', 10) || 0);
+  const limitOf = (s: UnifiedAlignSource): number => (restricted ? 0 : Math.max(0, parseInt(limits[s] || '', 10) || 0));
   const runSize = (s: UnifiedAlignSource): number => (limitOf(s) > 0 ? Math.min(countOf(s), limitOf(s)) : countOf(s));
   const overBudget = (s: UnifiedAlignSource): boolean =>
     s === 'scopus' && !!estimate && exceedsBudget(estimate.sources.scopus?.unit || {}, runSize(s), estimate.scopus.pools);
@@ -110,6 +113,9 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
           )}
           {estimate && (
             <>
+              {restricted ? (
+                <p className="text-muted dark:text-[#8f897c]"><Trans>The search covers the records of this lab never searched (or in error).</Trans></p>
+              ) : (
               <div className="flex flex-wrap gap-4">
                 <label className="inline-flex items-center gap-2 cursor-pointer">
                   <input type="radio" checked={scope === 'never'} onChange={() => setScope('never')} />
@@ -120,13 +126,14 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
                   <span><Trans>All records of the scope (full rerun)</Trans></span>
                 </label>
               </div>
+              )}
               <div className="overflow-x-auto -mx-1 px-1">
               <table className="w-full min-w-[480px]">
                 <thead className="text-[11px] uppercase tracking-wide text-muted-light dark:text-[#8f897c]">
                   <tr>
                     <th className="text-left py-1.5"><Trans>Source</Trans></th>
                     <th className="text-right py-1.5"><Trans>To process</Trans></th>
-                    <th className="text-right py-1.5"><Trans>Cap</Trans></th>
+                    {!restricted && <th className="text-right py-1.5"><Trans>Cap</Trans></th>}
                     <th className="text-left py-1.5 pl-4"><Trans>Estimated cost</Trans></th>
                   </tr>
                 </thead>
@@ -148,16 +155,18 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
                             <div className="text-[11px] text-muted-light dark:text-[#8f897c]">{t`${fmtNumber(e.eligible - e.pending)} already searched`}</div>
                           )}
                         </td>
-                        <td className="py-2 text-right">
-                          <input type="number" min={0} step={50} value={limits[s] ?? ''} placeholder={t`none`}
-                            onChange={(ev) => setLimits((prev) => ({ ...prev, [s]: ev.target.value }))}
-                            className="input-soft !h-8 !py-0 w-24 text-right" aria-label={t`Maximum number of records for ${sourceLabel[s]}`} />
-                        </td>
+                        {!restricted && (
+                          <td className="py-2 text-right">
+                            <input type="number" min={0} step={50} value={limits[s] ?? ''} placeholder={t`none`}
+                              onChange={(ev) => setLimits((prev) => ({ ...prev, [s]: ev.target.value }))}
+                              className="input-soft !h-8 !py-0 w-24 text-right" aria-label={t`Maximum number of records for ${sourceLabel[s]}`} />
+                          </td>
+                        )}
                         <td className="py-2 pl-4">
                           {n > 0 ? costText(s) : '—'}
                           {overBudget(s) && (
                             <div className="flex items-center gap-1 text-[11.5px] font-semibold text-[#b3441f] dark:text-[#e08a6a]">
-                              <AlertTriangle className="w-3.5 h-3.5" /> <Trans>Beyond the Elsevier calls available this week — lower the cap</Trans>
+                              <AlertTriangle className="w-3.5 h-3.5" /> {restricted ? <Trans>Beyond the Elsevier calls available this week</Trans> : <Trans>Beyond the Elsevier calls available this week — lower the cap</Trans>}
                             </div>
                           )}
                         </td>

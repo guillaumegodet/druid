@@ -191,7 +191,13 @@ const call = (method, routePath, { params = {}, body } = {}) => new Promise((res
   check('align runs: --limit, --record, push refused', [(await run(correspondent, { labo: 'LS2N', limit: '5' })).status,
     (await run(correspondent, { labo: 'LS2N', record: '12' })).status, (await run(correspondent, { labo: 'LS2N', mode: 'push' })).status], [403, 403, 403]);
   check('align runs: estimate of a lab not followed ⇒ refused', (await routeAs(correspondent, 'get', '/api/align/estimate', { query: { labo: 'CRINI' } })).status, 403);
-  check('align runs: IdRef stays with the institution', (await routeAs(correspondent, 'get', '/api/sync-idref-trigger', { query: { labo: 'LS2N' } })).status, 403);
+  // IdRef: the same rules (what is done in IdRef itself stays with the central team, as idref_* tasks).
+  const idref = (access, query) => routeAs(access, 'get', '/api/sync-idref-trigger', { query });
+  check('align runs: IdRef of a lab not followed, --force, --limit, --record refused', [(await idref(correspondent, { labo: 'CRINI', mode: 'align' })).status,
+    (await idref(correspondent, { labo: 'LS2N', mode: 'align', force: '1' })).status, (await idref(correspondent, { labo: 'LS2N', mode: 'align', limit: '5' })).status,
+    (await idref(correspondent, { labo: 'LS2N', mode: 'align', record: '12' })).status, (await idref(management, { labo: 'GeM', mode: 'align' })).status], [403, 403, 403, 403, 403]);
+  check('align runs: IdRef stop outside its labs ⇒ 404', (await routeAs(correspondent, 'post', '/api/sync-idref-stop')).status, 404);
+  check('align runs: IdRef progress readable by a correspondent', (await routeAs(correspondent, 'get', '/api/sync-idref-progress')).status, 200);
   check('align runs: stop of a run outside its labs ⇒ 404', (await routeAs(correspondent, 'post', '/api/align/:source/stop', { params: { source: 'hal' } })).status, 404);
 
   fs.rmSync(tmp, { recursive: true, force: true });

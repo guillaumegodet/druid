@@ -127,9 +127,9 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 | `SAAS_TERMS_URL` | Functions |  |  | `functions/start/[[path]].js:164` |
 | `SAAS_WORKER_NAME` | scripts |  |  | `scripts/saas/runner.ts:44` |
 | `SAAS_WORK_DIR` | scripts |  |  | `scripts/saas/runner.ts:55` |
-| `SCOPUS_API_KEY` | scripts, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/sync_scopus.cjs:59`, `server.cjs:3956` |
-| `SCOPUS_API_KEY_2` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:3956` |
-| `SCOPUS_KEY1_RESERVE` | scripts, serveur | `0.3` | [oui](../exploitation/configuration.md) | `scripts/sync_scopus.cjs:90`, `server.cjs:3958` |
+| `SCOPUS_API_KEY` | scripts, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/sync_scopus.cjs:59`, `server.cjs:3970` |
+| `SCOPUS_API_KEY_2` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:3970` |
+| `SCOPUS_KEY1_RESERVE` | scripts, serveur | `0.3` | [oui](../exploitation/configuration.md) | `scripts/sync_scopus.cjs:90`, `server.cjs:3972` |
 | `SESSION_SECRET` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:283` |
 | `SHOW_PRESENCE` | Functions |  |  | `functions/_lib/instance.js:52` |
 | `SHOW_STATUS_VALIDATION` | Functions |  |  | `functions/_lib/instance.js:52` |

@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import type { FollowUpLabSummary, FollowUpSummary } from '../followUpSummary';
-import { FAMILIES_BY_AUDIENCE, TABLE_COLUMNS, isTaskFamily, openTasksOf, audiencesOf, badgeCount, columnTotal, columnsOf, familyTotal, labTotal, labsByTotal, membershipsOf, settledTotal } from '../followUpView';
+import { FAMILIES_BY_AUDIENCE, TABLE_COLUMNS, alignLabOf, cellInFamily, isAlignFamily, isTaskFamily, openTasksOf, audiencesOf, badgeCount, columnTotal, columnsOf, familyTotal, labTotal, labsByTotal, membershipsOf, settledTotal } from '../followUpView';
 import { FOLLOW_UP_CARDS } from '../followUp';
+import type { PersonAlignCell } from '../directory/alignments';
 
 const lab = (name: string, roles: FollowUpLabSummary['roles'], actions: FollowUpLabSummary['actions'], extra: Partial<FollowUpLabSummary> = {}): FollowUpLabSummary => ({
   lab: name, structureId: 1, name: null, roles, actions, settled: { tasks: 1, tasksAuto: 2, alignment: 3, confirmations: 4 }, ...extra,
@@ -56,5 +57,26 @@ describe('« Mon suivi » page (lib/followUpView.ts)', () => {
 
   it('only the task families are valid in the URL', () => {
     expect([isTaskFamily('departures'), isTaskFamily('central'), isTaskFamily('proposed'), isTaskFamily('toString')]).toEqual([true, true, false, false]);
+  });
+
+  it('the alignment page finds the lab of a card among the labels of the diff', () => {
+    const options = ['GeM', 'LS2N', 'IETR'];
+    expect(alignLabOf(options, 'gem', false)).toBe('GeM');
+    expect(alignLabOf(options, ' LS2N ', true)).toBe('LS2N');
+    expect(alignLabOf(options, 'LPPL', true)).toBe('');
+    expect(alignLabOf(options, '', false)).toBe('');
+    expect(alignLabOf(['LS2N'], '', true)).toBe('LS2N');
+    expect(alignLabOf(['LS2N'], '', false)).toBe('');
+    expect([isAlignFamily('proposed'), isAlignFamily('review'), isAlignFamily('departures')]).toEqual([true, true, false]);
+  });
+
+  it('a cell counts in the family of its card, except for the staff without research duty', () => {
+    const strong = { status: 'strong' } as PersonAlignCell;
+    const conflict = { status: 'conflict' } as PersonAlignCell;
+    expect(cellInFamily({ group: 'personnel' }, strong, 'proposed')).toBe(true);
+    expect(cellInFamily({ group: 'personnel' }, strong, 'review')).toBe(false);
+    expect(cellInFamily({ group: 'doctorants' }, conflict, 'review')).toBe(true);
+    expect(cellInFamily({ group: 'hors_recherche' }, strong, 'proposed')).toBe(false);
+    expect(cellInFamily({ group: 'personnel' }, undefined, 'proposed')).toBe(false);
   });
 });

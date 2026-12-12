@@ -345,40 +345,40 @@ qui précède la route, quand il y en a un.
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/sync-idref-trigger` |  | `server.cjs:3813` |
-| POST | `/api/sync-idref-stop` |  | `server.cjs:3855` |
-| GET | `/api/sync-idref-progress` |  | `server.cjs:3860` |
+| GET | `/api/sync-idref-trigger` | The IdRef search and check open to a correspondent with the identifiers role like the other sources (alignRunScope below: one lab it follows, incremental onl… | `server.cjs:3816` |
+| POST | `/api/sync-idref-stop` |  | `server.cjs:3864` |
+| GET | `/api/sync-idref-progress` |  | `server.cjs:3872` |
 
 ### ORCID / HAL / OpenAlex / Scopus alignments (scripts/sync_orcid.cjs, sync_hal.cjs, sync_openalex.cjs, sync_scopus.cjs — base scripts/lib/align_common.cjs)
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/align/:source/trigger` |  | `server.cjs:3897` |
-| GET | `/api/align/estimate` |  | `server.cjs:3938` |
-| POST | `/api/align/:source/stop` | « Stop » button of the unified alignment page. | `server.cjs:3972` |
-| GET | `/api/align/:source/progress` |  | `server.cjs:3983` |
+| GET | `/api/align/:source/trigger` |  | `server.cjs:3911` |
+| GET | `/api/align/estimate` |  | `server.cjs:3952` |
+| POST | `/api/align/:source/stop` | « Stop » button of the unified alignment page. | `server.cjs:3986` |
+| GET | `/api/align/:source/progress` |  | `server.cjs:3997` |
 
 ### Structure identifiers alignment (scripts/align_structures.ts → scripts/.build/align_structures.cjs)
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/structures-align/trigger` |  | `server.cjs:4001` |
-| POST | `/api/structures-align/stop` |  | `server.cjs:4023` |
-| GET | `/api/structures-align/progress` |  | `server.cjs:4027` |
+| GET | `/api/structures-align/trigger` |  | `server.cjs:4015` |
+| POST | `/api/structures-align/stop` |  | `server.cjs:4037` |
+| GET | `/api/structures-align/progress` |  | `server.cjs:4041` |
 
 ### LDAP candidate search (affiliation of records without uid)
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/sync-ldap-candidates-trigger` |  | `server.cjs:4042` |
-| GET | `/api/sync-ldap-candidates-progress` |  | `server.cjs:4056` |
+| GET | `/api/sync-ldap-candidates-trigger` |  | `server.cjs:4056` |
+| GET | `/api/sync-ldap-candidates-progress` |  | `server.cjs:4070` |
 
 ### Static + SPA fallback
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/${cacheFile}` |  | `server.cjs:4087` |
-| GET | `/{*splat}` |  | `server.cjs:4108` |
+| GET | `/${cacheFile}` |  | `server.cjs:4101` |
+| GET | `/{*splat}` |  | `server.cjs:4122` |
 
 ## Pages Functions (cible Cloudflare)
 

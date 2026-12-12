@@ -188,9 +188,13 @@ seule).
       assignation, ni détection, ni création ; chaque tâche dit « Pourquoi » et « Que faire » ;
     - « Arrivées à rattacher » ouvre l'onglet « Arrivées et départs » de l'alignement LDAP. Un correspondant de la
       gestion n'y voit que cet onglet, et seulement les comptes de ses laboratoires ;
-    - les cartes de l'alignement ne s'ouvrent encore que pour l'établissement.
+    - « Identifiants proposés » et « Cas à examiner » ouvrent la page d'alignement des identifiants, filtrée par les
+      clés d'URL `alignLab` et `alignKind` ; la page garde aussi son groupe et sa source dans `alignGroup` et
+      `alignSource`. Un correspondant des identifiants n'y voit que les fiches de ses laboratoires, avec un lancement
+      restreint (voir [Alignements](alignements.md), règle 3).
 
-    Le bandeau disparaît dès qu'on passe par la barre de navigation.
+    Le bandeau disparaît dès qu'on passe par la barre de navigation, qui retire aussi ces clés d'URL (sauf `taskLab`,
+    que la liste des tâches pose d'elle-même).
 
 ### Les indicateurs de qualité de « Mon suivi »
 

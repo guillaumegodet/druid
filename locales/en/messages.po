@@ -18909,3 +18909,15 @@ msgstr "What to do"
 #: lib/followUp.ts:83
 msgid "Central team"
 msgstr "Central team"
+
+#: components/researchers/AlignLaunchModal.tsx:169
+msgid "Beyond the Elsevier calls available this week"
+msgstr "Beyond the Elsevier calls available this week"
+
+#: components/researchers/UnifiedAlignPage.tsx:678
+msgid "Choose one of your labs to start a search"
+msgstr "Choose one of your labs to start a search"
+
+#: components/researchers/AlignLaunchModal.tsx:117
+msgid "The search covers the records of this lab never searched (or in error)."
+msgstr "The search covers the records of this lab never searched (or in error)."

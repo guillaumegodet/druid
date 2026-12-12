@@ -70,9 +70,6 @@ export const writeRecordPatches = async (trx: Transaction<DB>, patches: { id: nu
 
 export const createPgAlignCommands = ({ db, repository, caches, texts, hasQualinka, today }: PgAlignCommandsOptions): AlignCommands => {
   const todayIso = today ?? (() => new Date().toISOString().slice(0, 10));
-  const institutionOnly = (ctx: CommandContext) => {
-    if (!ctx.scope.all) throw new ApiError(403, 'Forbidden');
-  };
   /** Lab filter of the caller: null = every record (institution right); refused without a lab to align. */
   const alignFilter = (ctx: CommandContext): ((labo: string | null | undefined) => boolean) | null => {
     if (ctx.scope.all) return null;
@@ -129,11 +126,12 @@ export const createPgAlignCommands = ({ db, repository, caches, texts, hasQualin
       });
     },
 
+    // Writes the new PPN in Druid (nothing is written in IdRef): a correspondent updates the records of its labs only.
     applyRedirection: async (rowId, ppn, ctx) => {
-      institutionOnly(ctx);
+      const inLabs = alignFilter(ctx);
       return writing(ctx, async (trx) => {
         const { diff, records } = await unifiedDiff(trx, ['idref'], 'verify');
-        const row = diff.rows.find((r) => r.id === rowId);
+        const row = withinLabs(diff, inLabs).rows.find((r) => r.id === rowId);
         const r = row?.sources.idref?.redirection;
         if (!row || !r || r.ppn !== ppn) throw new ApiError(404, `Replaced IdRef record not found: ${ppn}`);
         // Same cells as the page: the new PPN, and the name-mismatch validation carried over when it concerned the
