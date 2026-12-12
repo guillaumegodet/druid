@@ -18910,10 +18910,6 @@ msgstr "Que faire"
 msgid "Central team"
 msgstr "Équipe centrale"
 
-#: components/researchers/AlignLaunchModal.tsx:117
-msgid "The search covers the records of this lab never searched (or in error). IdRef is searched by the central team."
-msgstr "La recherche porte sur les fiches de ce labo jamais cherchées (ou en erreur). IdRef est cherché par l'équipe centrale."
-
 #: components/researchers/AlignLaunchModal.tsx:169
 msgid "Beyond the Elsevier calls available this week"
 msgstr "Au-delà des appels Elsevier disponibles cette semaine"
@@ -18921,3 +18917,7 @@ msgstr "Au-delà des appels Elsevier disponibles cette semaine"
 #: components/researchers/UnifiedAlignPage.tsx:678
 msgid "Choose one of your labs to start a search"
 msgstr "Choisissez l'un de vos labos pour lancer une recherche"
+
+#: components/researchers/AlignLaunchModal.tsx:117
+msgid "The search covers the records of this lab never searched (or in error)."
+msgstr "La recherche porte sur les fiches de ce labo jamais cherchées (ou en erreur)."

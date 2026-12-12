@@ -28,8 +28,8 @@ interface Props {
   sourceLabel: Record<UnifiedAlignSource, string>;
   onClose: () => void;
   onLaunch: (choice: AlignLaunchChoice) => void;
-  /** Correspondent of « Mon suivi » (decision D5): one lab, the records never searched, no cap, no IdRef — the server
-   * refuses the rest (server.cjs alignRunScope). */
+  /** Correspondent of « Mon suivi » (decision D5): one lab, the records never searched, no cap — the server refuses
+   * the rest (server.cjs alignRunScope). */
   restricted?: boolean;
 }
 
@@ -55,7 +55,7 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
     return () => { alive = false; };
   }, [mode, labo, group]);
 
-  const shown = useMemo(() => sources.filter((s) => estimate?.sources[s] && !(restricted && s === 'idref')), [sources, estimate, restricted]);
+  const shown = useMemo(() => sources.filter((s) => estimate?.sources[s]), [sources, estimate]);
   const countOf = (s: UnifiedAlignSource): number => {
     const e = estimate?.sources[s];
     return e ? (scope === 'all' ? e.eligible : e.pending) : 0;
@@ -114,7 +114,7 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
           {estimate && (
             <>
               {restricted ? (
-                <p className="text-muted dark:text-[#8f897c]"><Trans>The search covers the records of this lab never searched (or in error). IdRef is searched by the central team.</Trans></p>
+                <p className="text-muted dark:text-[#8f897c]"><Trans>The search covers the records of this lab never searched (or in error).</Trans></p>
               ) : (
               <div className="flex flex-wrap gap-4">
                 <label className="inline-flex items-center gap-2 cursor-pointer">

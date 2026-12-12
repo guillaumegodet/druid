@@ -1931,7 +1931,7 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
       },
       "404 Not found",
       "404 Not found",
-      "403 Forbidden",
+      "404 Replaced IdRef record not found: 999999999",
     ],
     "state": "201dc4b01a0f7372",
     "step": "alignment of a correspondent: its records only, forged rows refused",
@@ -2766,7 +2766,9 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
       [
         "G-122::idref",
       ],
+      "404 Replaced IdRef record not found: 000000035",
       {
+        "generatedAt": "",
         "updated": 1,
       },
       {

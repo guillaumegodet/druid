@@ -958,8 +958,8 @@ function App() {
           />
         );
       case ViewState.UNIFIED_ALIGN: {
-        // A correspondent for the identifiers: the people of its labs, restricted runs, no structure tab nor IdRef
-        // redirection (both institution-wide).
+        // A correspondent for the identifiers: the people of its labs, restricted runs, no structure tab
+        // (institution-wide).
         const restricted = !canUseEstablishmentTools();
         return (
           <div className="flex flex-col h-full">
@@ -974,7 +974,7 @@ function App() {
             onRerunAll={rerunUnifiedAlign}
             onStop={stopUnifiedRun}
             onApply={writable ? handleApplyUnified : undefined}
-            onApplyRedirection={writable && !restricted ? handleApplyIdrefRedirection : undefined}
+            onApplyRedirection={writable ? handleApplyIdrefRedirection : undefined}
             onRejectCandidate={writable ? handleRejectUnifiedCandidate : undefined}
             onMixedCandidate={writable ? handleMixedUnifiedCandidate : undefined}
             structuresWritable={hasCapability('HAS_STRUCTURE_IDS') && !restricted ? writable : null}

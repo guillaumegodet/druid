@@ -195,7 +195,8 @@ const STEPS: [string, Step][] = [
     const redirections = diff.rows.filter((r) => r.sources.idref?.redirection).map((r) => [r.id, r.sources.idref!.redirection!.ppn] as const);
     const decisions = Object.fromEntries(diff.rows.filter((r) => r.sources.idref?.arbitrate).map((r) => [unifiedAmbigKey(r.id, 'idref'), 'confirm' as const]));
     const out: unknown[] = [redirections, Object.keys(decisions)];
-    for (const [id, ppn] of redirections) out.push(await s.align.applyRedirection(id, ppn, ctxOf()));
+    // The correspondent of LAB2 updates the records of its labs (nothing is written in IdRef); the institution the rest.
+    for (const [id, ppn] of redirections) out.push(await attempt(s.align.applyRedirection(id, ppn, follower)), await attempt(s.align.applyRedirection(id, ppn, ctxOf())));
     out.push(await s.align.applySelection({ mode: 'verify', selected: [], chosen: {}, decisions }, ctxOf()));
     out.push(withoutDate(await s.align.unifiedDiff(UNIFIED_ALIGN_SOURCES, 'verify', ctxOf())));
     return out;

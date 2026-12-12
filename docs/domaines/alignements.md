@@ -53,14 +53,15 @@ recherche) et l'onglet **Structures**. L'alignement demande le droit établissem
    restent à faire.
    Un **correspondant** de « Mon suivi » au rôle identifiants (voir
    [Authentification et droits](auth-droits.md#portefeuille-de-suivi)) lance une recherche ou une vérification
-   ORCID, HAL, OpenAlex ou Scopus sur **un** laboratoire qu'il suit, incrémentale seulement : ni `--force`, ni
-   limite, ni relance d'une fiche, ni renvoi en revue. Il suit et arrête les passages de ses laboratoires. Sur la
+   IdRef, ORCID, HAL, OpenAlex ou Scopus sur **un** laboratoire qu'il suit, incrémentale seulement : ni `--force`,
+   ni limite, ni relance d'une fiche, ni renvoi en revue. Il suit et arrête les passages de ses laboratoires. Sur la
    page, il ne voit, n'applique et ne rejette que les fiches de ses laboratoires : le serveur coupe le diff avant
-   toute écriture et relit le laboratoire et l'uid d'une fiche rejetée. IdRef (lancement et notice remplacée)
-   reste à l'établissement.
-   À l'écran, la page lui retire ce que le serveur refuserait : la fenêtre de lancement ne propose ni IdRef, ni
-   « tout retraiter », ni plafond, et le bouton attend qu'un laboratoire soit choisi (choisi d'office s'il n'en suit
-   qu'un) ; ni l'onglet **Structures**, ni « Chercher cette fiche », ni « Mettre à jour » d'une notice remplacée.
+   toute écriture et relit le laboratoire et l'uid d'une fiche rejetée. Il met aussi à jour, dans Druid, le PPN
+   d'une notice IdRef remplacée d'une fiche de ses laboratoires. Ce qui se fait dans IdRef même (créer une notice,
+   y ajouter un ORCID ou un IdHAL, corriger ses dates…) reste à l'équipe centrale : ce sont les tâches `idref_*`.
+   À l'écran, la page lui retire ce que le serveur refuserait : la fenêtre de lancement ne propose ni « tout
+   retraiter », ni plafond, et le bouton attend qu'un laboratoire soit choisi (choisi d'office s'il n'en suit
+   qu'un) ; ni l'onglet **Structures**, ni « Chercher cette fiche ».
 4. Les fiches se rangent en trois groupes, qui sont les onglets de la page : **Doctorants** (`TYPE_EMPLOI`
    doctorant), **Sans obligation de recherche** (case `no_research_duty` cochée, voir [l'annuaire](annuaire.md#sans-obligation-de-recherche)), **Personnel de recherche** pour les autres. Les deux
    premiers sont moins prioritaires et ne noient pas le personnel de recherche.

@@ -388,7 +388,7 @@ interface UnifiedAlignPageProps {
    * write: a user allowed to write. Absent = tab hidden (instance without the structure identifiers). */
   structuresWritable?: boolean | null;
   /** Correspondent of « Mon suivi » for the identifiers (docs/domaines/alignements.md rule 3): the diff holds its labs
-   * only; a run needs one lab and never reruns everything, caps nor searches IdRef or one record alone. */
+   * only; a run needs one lab and never reruns everything, caps nor searches one record alone. */
   restricted?: boolean;
 }
 
