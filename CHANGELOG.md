@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.9.0] — 2026-12-12
+
 ### Ajouté
 - **Indicateurs de qualité de « Mon suivi »** (API `/api/v1/follow-up/quality`, `/proposals`, `/unknown`, pas encore
   d'écran) : par laboratoire, part des appartenances en cours dont le type, la date d'arrivée et l'équipe sont
