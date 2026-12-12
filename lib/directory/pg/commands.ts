@@ -29,8 +29,9 @@ import { SOURCE_PROFILES, SourceOrderError, applySourceOrder, previewSourceOrder
 import { correctFieldValue, dropFieldCorrection as dropCorrection, moveFieldValues, observeFieldValue, observeGradeRule, readFieldSources, writeMergedField } from './fieldValues';
 import { FieldValueError, MERGED_FIELDS } from '../fieldMerge';
 import { resolveGrade } from '../../emeritus';
-import { OPENALEX_AUTHOR_SOURCE, linkTeamLabels, loadPersonParts, readRecordFields, resolveStructures, writeHalIdNumSecondaries, writeRecordFields } from './recordFields';
+import { OPENALEX_AUTHOR_SOURCE, OPENALEX_LIST_SOURCE, linkTeamLabels, loadPersonParts, readRecordFields, resolveStructures, writeHalIdNumSecondaries, writeRecordFields } from './recordFields';
 import { HAL_ID_NUM_SECONDARY_COLUMN, secondaryHalIdNums } from '../../halIds';
+import { parseOpenalexIds } from '../alignments';
 import { insertStructure, writeStructure } from './structures';
 import { commandTransaction } from './transaction';
 import { followUpQualityCommands } from './followUpQuality';
@@ -422,6 +423,35 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
       // A secondary promoted to primary is not a removal.
       await removed('idhal_i', before.filter((v) => !ids.includes(v) && v !== primaryNow));
       delete extra[HAL_ID_NUM_SECONDARY_COLUMN];
+    }
+    // OpenAlex A-ids: written only by the record form (it sends r.baseIdentifiers) and only when the person changed
+    // them, so that a list sync_openalex rewrote in the meantime is kept, and an import that does not carry the field
+    // never empties it. A removed A-id is « Rejeté » for the OpenAlex alignment (it does not come back).
+    if (base) {
+      const want = parseOpenalexIds(r.identifiers?.openalexIds);
+      const wantAuthor = parseOpenalexIds(r.identifiers?.openalexId)[0] ?? '';
+      const listChanged = want.join('|') !== parseOpenalexIds(r.baseIdentifiers!.openalexIds).join('|');
+      const authorChanged = wantAuthor !== (parseOpenalexIds(r.baseIdentifiers!.openalexId)[0] ?? '');
+      if (listChanged || authorChanged) {
+        const rows = await trx.selectFrom('person_identifier').select(['value', 'source']).where('person_id', '=', personId)
+          .where('scheme', '=', 'openalex').execute();
+        const isAuthor = (s: string | null) => s === OPENALEX_AUTHOR_SOURCE;
+        const before = new Set(rows.map((x) => x.value));
+        const listNow = listChanged ? want : rows.filter((x) => !isAuthor(x.source)).map((x) => x.value);
+        const authorNow = authorChanged ? wantAuthor : rows.find((x) => isAuthor(x.source))?.value ?? '';
+        await trx.deleteFrom('person_identifier').where('person_id', '=', personId).where('scheme', '=', 'openalex').execute();
+        for (const [i, v] of listNow.entries()) {
+          await trx.insertInto('person_identifier').values({ person_id: personId, scheme: 'openalex', value: v, is_primary: i === 0, source: OPENALEX_LIST_SOURCE })
+            .execute();
+        }
+        if (authorNow && !listNow.includes(authorNow)) {
+          await trx.insertInto('person_identifier').values({ person_id: personId, scheme: 'openalex', value: authorNow, is_primary: false, source: OPENALEX_AUTHOR_SOURCE })
+            .execute();
+        }
+        const after = new Set([...listNow, ...(authorNow ? [authorNow] : [])]);
+        await record('openalex', [...after]);
+        await removed('openalex', [...before].filter((v) => !after.has(v)));
+      }
     }
   };
   const writeLinks = async (trx: Transaction<DB>, personId: string, r: Researcher, extra: Record<string, any>) => {

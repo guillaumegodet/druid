@@ -12794,15 +12794,11 @@ msgstr "Make it the primary IdHAL_i (the one harvested by CRISalid)"
 msgid "make primary"
 msgstr "make primary"
 
-#: components/researchers/GeneralTab.tsx:409
-msgid "Read-only: maintained by the OpenAlex alignment"
-msgstr "Read-only: maintained by the OpenAlex alignment"
-
-#: components/researchers/GeneralTab.tsx:424
+#: components/researchers/OpenalexIdsField.tsx
 msgid "Author ID confirmed by hand (group dashboards)"
 msgstr "Author ID confirmed by hand (group dashboards)"
 
-#: components/researchers/GeneralTab.tsx:432
+#: components/researchers/OpenalexIdsField.tsx
 msgid "No OpenAlex author ID"
 msgstr "No OpenAlex author ID"
 
