@@ -27,6 +27,7 @@ d'administration de Keycloak.
 | Voir tout l'établissement (services centraux) | **Lecteur de tableaux de bord** | Au niveau de l'établissement |
 | Administrer Druid (groupes, doublons, tâches) | **Administrateur** | Au niveau de l'établissement |
 | Gérer les sources médias | Chargé·e de communication (groupe média) | Au niveau de l'établissement |
+| Traiter les arrivées, départs et identifiants d'un laboratoire | **Correspondant de « Mon suivi »** | Dans Druid, onglet **Suivi des laboratoires** (voir ci-dessous) |
 
 Un même compte peut cumuler plusieurs droits. Voir
 [Instances et fonctionnalités](/donnees/instances-fonctionnalites/#profils-et-droits) pour ce
@@ -54,6 +55,22 @@ La page est en **lecture seule**.
 
 Si vous n'avez pas accès à la console Keycloak, transmettez la demande à l'équipe technique
 avec l'identifiant de la personne, le laboratoire et le droit voulu.
+
+## Désigner les correspondants de Mon suivi
+
+La page [Mon suivi](/guides/personnes/mon-suivi/) rassemble ce qui attend les laboratoires d'un correspondant.
+Ce droit ne passe pas par Keycloak : un super admin le donne dans Druid.
+
+1. Ouvrez **Administration › Gestion des droits › Suivi des laboratoires**.
+2. Saisissez son **Identifiant** (l'uid de l'annuaire), choisissez le **laboratoire** et le **rôle** :
+   **Gestion** (arrivées, départs et fiches du laboratoire, pour le gestionnaire administratif) ou
+   **Identifiants** (identifiants des chercheurs et alignement, pour le correspondant HAL de la bibliothèque).
+   Une personne peut avoir les deux rôles et suivre plusieurs laboratoires.
+3. Cliquez sur **Ajouter**. La personne voit le laboratoire à sa connexion suivante.
+
+Les vues **Par laboratoire** et **Par personne** montrent le portefeuille de chacun ;
+**Seulement les laboratoires sans correspondant** repère ceux qui n'en ont pas encore. La croix d'un correspondant
+(**Retirer**) l'enlève.
 
 ## Ce qui se passe ensuite
 

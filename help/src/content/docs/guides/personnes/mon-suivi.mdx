@@ -1,0 +1,162 @@
+---
+title: "Mon suivi : ce qui attend vos laboratoires"
+description: "La page des correspondants de laboratoire : arrivées, départs, doctorants, identifiants et qualité de l'annuaire, et comment traiter chaque cas."
+sidebar:
+  order: 8
+---
+
+import QuiOu from '../../../../components/QuiOu.astro';
+
+<QuiOu
+	profils="Correspondants de laboratoire (gestion, identifiants) ; droit établissement"
+	menu="Mon suivi, en tête de la barre de navigation"
+	disponibilite="instances où « Mon suivi » est activé"
+/>
+
+**Mon suivi** rassemble ce qui attend les laboratoires dont vous êtes correspondant : une personne arrivée
+sans fiche, un départ à dater, un doctorant devenu docteur, un identifiant à confirmer. Chaque carte ouvre
+l'écran où l'on traite le cas, déjà filtré sur le laboratoire. Druid prépare la réponse quand il le peut (une
+date, un type d'appartenance) : vous confirmez ou vous corrigez.
+
+## À qui s'adresse la page
+
+Un correspondant suit un ou plusieurs laboratoires, pour un rôle ou pour les deux :
+
+| Rôle | Pour qui | Ce qu'il voit |
+|---|---|---|
+| **Gestion** | Le gestionnaire administratif du laboratoire | Arrivées, départs, doctorants devenus docteurs, fiches à compléter, qualité de l'annuaire |
+| **Identifiants** | Le correspondant HAL de la bibliothèque | Identifiants proposés, cas à examiner, chercheurs à contacter, identifiants douteux, couverture ORCID, IdHAL et IdRef |
+
+Un administrateur désigne les correspondants dans **Administration › Gestion des droits › Suivi des
+laboratoires** (voir [Donner des droits](/guides/administration/donner-des-droits/#désigner-les-correspondants-de-mon-suivi)).
+Les laboratoires suivis s'ajoutent à vos droits à la connexion suivante.
+
+Un **droit établissement** voit la même page pour tous les laboratoires, choisis dans une liste. Chacun ne voit
+que ses laboratoires : la page ne compare pas les laboratoires entre eux.
+
+## Lire la page
+
+- **En tête** : ce qui attend vos laboratoires, et le nombre de cas réglés ces 30 derniers jours.
+- **Puces de laboratoire** (**Tous mes labos**, puis un labo) : elles filtrent les cartes.
+- **Les cartes**, en deux blocs selon vos rôles : **Qui est dans le laboratoire** (gestion) et **Les
+  identifiants des chercheurs** (identifiants). Chaque carte donne un nombre, la raison en une ligne et un
+  bouton **Commencer**. Une carte à zéro affiche **Rien à faire**.
+- **Par laboratoire** : le tableau des cas par labo et par colonne, quand vous en suivez plusieurs ; un clic
+  sur un labo le sélectionne.
+- **Appartenances confirmées** : la part des appartenances en cours qu'une liste fiable a confirmées, et
+  celles à reconfirmer après 18 mois (voir
+  [Confirmer une appartenance](/guides/personnes/fiabiliser-statut-rattachement/)).
+- **Qualité de l'annuaire**, quand un seul laboratoire est choisi : voir plus bas.
+
+La **pastille** de la barre de navigation compte les cas des cartes, jamais les manques de la qualité de
+l'annuaire. Un droit établissement n'a pas de pastille.
+
+L'écran ouvert par **Commencer** porte un bandeau **← Mon suivi**, avec le laboratoire et ce qui reste de la carte
+(par exemple « 4 départs à confirmer ») ; il ramène à la page. Quand tout est traité, il affiche « plus rien à
+faire : bravo ».
+
+## Vous gérez un laboratoire
+
+### Les cartes de la gestion
+
+| Carte | Ce qu'elle signale | Ce que vous faites |
+|---|---|---|
+| **Arrivées à rattacher** | Un compte de l'université créé dans votre labo, sans fiche Druid | **Rattacher** (voir ci-dessous) |
+| **Nouveaux arrivants à compléter** | Une arrivée de moins d'un an sans type d'appartenance, date d'arrivée ou équipe | Remplir les valeurs qui manquent, puis **Enregistrer l'arrivée** |
+| **Départs à confirmer** | Une source (ORCID, publications, compte de l'université, RH) dit que la personne est partie | **Confirmer le départ** avec sa date, ou **Toujours dans le labo** |
+| **Départs sans date** | La personne est partie, mais la fin d'appartenance manque | Saisir la date, puis **Confirmer le départ** |
+| **Personnes toujours dans le laboratoire ?** | Une fiche close, alors que la personne publie encore avec le labo | **Parti : la date de fin est juste**, ou **Toujours là ou revenu : corriger la fiche** |
+| **Doctorants devenus docteurs** | Une thèse soutenue (theses.fr) | **Quitte le labo** (date proposée : la soutenance), ou **Reste : changer le statut sur la fiche** |
+| **Fiches à compléter** | Un employeur, un labo principal ou une fin d'emploi manquant | Corriger la fiche |
+
+Les cartes autres que les arrivées ouvrent la liste **Tâches de mes laboratoires** ; chaque tâche dit pourquoi
+elle est là et quoi faire. La date proposée vient du parcours de la personne ou de la soutenance ; **l'année ou le mois
+suffisent**. Un départ confirmé s'écrit comme la **fin de l'appartenance** au laboratoire, puis la tâche se ferme.
+
+### Rattacher une arrivée
+
+**Arrivées à rattacher** ouvre les arrivées LDAP du laboratoire : les comptes créés depuis une date, sans fiche.
+**Rattacher** crée la fiche depuis l'annuaire de l'université et demande :
+
+- le **laboratoire**, parmi ceux de l'affectation du compte ;
+- la **date d'arrivée**, proposée d'après la création du compte (aucune pour un compte créé à l'avance, dont
+  l'arrivée est à venir) ;
+- le **type d'appartenance**, proposé d'après la catégorie du compte ;
+- l'**équipe**, si le laboratoire en a.
+
+L'appartenance est **confirmée** du même geste. Chaque valeur peut être répondue **Inconnu**.
+
+### Compléter un nouvel arrivant
+
+La tâche demande les valeurs qui manquent à l'appartenance : le **type d'appartenance**, la **date d'arrivée** et
+l'**équipe**. Pour une arrivée depuis 2020, la date demande au moins le **mois** ; avant, l'année suffit. Les champs
+sont préremplis d'après la fiche ou d'après ce que Druid propose. **Enregistrer l'arrivée** écrit les valeurs et
+ferme la tâche.
+
+### « Je ne sais pas »
+
+Sur chacune de vos tâches, **Je ne sais pas** l'envoie à l'équipe centrale, avec une note facultative (ce que vous
+savez). La tâche quitte votre liste et vos compteurs.
+
+### La qualité de l'annuaire
+
+Quand un seul laboratoire est choisi, le bloc **Qualité de l'annuaire** donne, pour ses membres actuels, la part
+renseignée du **type d'appartenance**, de la **date d'arrivée**, de l'**équipe** (dans un labo qui utilise les
+équipes) et de l'**employeur**. Une jauge à 95 % ou plus est **suffisante**. Ces manques sont à compléter à votre
+rythme : ils ne comptent pas dans « Mon suivi ».
+
+**Compléter**, sur le type, la date d'arrivée ou l'équipe, ouvre une fenêtre en deux temps :
+
+1. **Propositions de Druid, par groupe** : par exemple « 312 titulaires de l'université, du CNRS ou de l'Inserm →
+   membre statutaire ». **Voir la liste** montre les personnes du groupe ; décochez les exceptions, puis
+   **Confirmer les N**.
+2. **À renseigner** : ce qui reste, les arrivées les plus récentes d'abord. Chaque ligne montre ce qui est connu
+   (type d'emploi, arrivée, équipe) et un champ à remplir. Quand Druid propose une valeur, **Druid propose : …** la
+   reprend d'un clic. Cochez **Inconnu** si le labo ne sait pas. **Enregistrer cette page** écrit les lignes
+   remplies, 8 par page ; une ligne laissée vide est ignorée.
+
+**Inconnu** est une réponse : la valeur n'est plus demandée, et la jauge se calcule sur les autres membres.
+
+## Vous êtes correspondant des identifiants
+
+| Carte | Ce qu'elle signale | Ce que vous faites |
+|---|---|---|
+| **Identifiants proposés** | Des correspondances sûres | Les accepter d'un clic sur la page d'alignement |
+| **Cas à examiner** | Plusieurs candidats, des noms ou des identifiants qui divergent | Accepter, rejeter ou laisser en attente |
+| **Chercheurs à contacter** | Deux ORCID, deux IdHAL, un profil à corriger | Envoyer l'e-mail prêt à copier de la tâche |
+| **Identifiants douteux** | Un identifiant qui pourrait appartenir à un homonyme | Vérifier, puis corriger la fiche ou fermer la tâche |
+
+**Identifiants proposés** et **Cas à examiner** ouvrent la
+[page d'alignement](/guides/identifiants/aligner-les-identifiants/), limitée aux fiches de vos laboratoires. Vous
+pouvez y lancer une recherche IdRef, ORCID, HAL, OpenAlex ou Scopus sur **un de vos laboratoires** : elle porte sur
+les fiches jamais cherchées (ou en erreur). Les recherches sur tout l'établissement restent à l'équipe centrale.
+
+Les corrections qui se font **dans IdRef même** (créer une notice, ajouter un ORCID à une notice) restent aussi à
+l'équipe centrale.
+
+Le bloc qualité montre la couverture **ORCID**, **IdHAL** et **IdRef** parmi les personnes qui ont une obligation
+de recherche, sans seuil.
+
+## Droit établissement et équipe centrale
+
+- Un droit établissement choisit le laboratoire dans une liste ; il n'a pas de pastille.
+- Les tâches envoyées par **Je ne sais pas** n'apparaissent qu'aux super admins, marquées **renvoyée par le
+  labo** avec la note. **Rendre au labo** la remet dans la liste du laboratoire.
+
+## Limites connues
+
+- **Les cartes se recalculent la nuit** : une situation réglée hors de Druid disparaît au passage suivant. Le
+  décompte de l'alignement porte sa date (« alignement compté le … »).
+- **Un nouveau labo suivi** n'apparaît qu'après une déconnexion et une reconnexion.
+- **Les arrivées LDAP** n'existent que sur les instances reliées à l'annuaire de l'université. Une personne revenue
+  avec son ancien compte n'y apparaît pas.
+- **Les propositions par groupe** se fondent sur le type d'emploi et le début d'emploi de la fiche : un titulaire
+  qui est en réalité associé se décoche avant de confirmer, ou se corrige ensuite sur la fiche.
+
+## Voir aussi
+
+- [Suivre les tâches « À traiter »](/guides/personnes/taches-a-traiter/)
+- [Confirmer une appartenance ou déclarer un départ](/guides/personnes/fiabiliser-statut-rattachement/)
+- [Saisir des dates d'emploi imprécises](/guides/personnes/dates-imprecises/)
+- [Aligner les identifiants d'un labo](/guides/identifiants/aligner-les-identifiants/)
+- [Aligner avec l'annuaire LDAP](/guides/identifiants/aligner-ldap/#arrivées-et-départs--repérer-les-nouveaux-et-les-partants)
