@@ -18764,3 +18764,124 @@ msgstr "Annuaire — nouvel arrivant à compléter : type d’appartenance, date
 #: lib/tasks.ts:79
 msgid "Directory — departure without a date: enter the end of the membership"
 msgstr "Annuaire — départ sans date : saisir la fin d’appartenance"
+
+#: components/Sidebar.tsx:170
+#: components/followUp/FollowUpPage.tsx:84
+msgid "My follow-up"
+msgstr "Mon suivi"
+
+#: components/followUp/FollowUpPage.tsx:32
+msgid "Arrivals"
+msgstr "Arrivées"
+
+#: components/followUp/FollowUpPage.tsx:33
+msgid "Departures"
+msgstr "Départs"
+
+#: components/followUp/FollowUpPage.tsx:41
+msgid "Arrival date"
+msgstr "Date d’arrivée"
+
+#: components/followUp/FollowUpPage.tsx:87
+msgid "What waits for the labs, for the lab management and for the identifiers"
+msgstr "Ce qui attend les laboratoires, pour leur gestion et pour les identifiants"
+
+#: components/followUp/FollowUpPage.tsx:88
+msgid "What waits for your lab"
+msgstr "Ce qui attend votre laboratoire"
+
+#: components/followUp/FollowUpPage.tsx:88
+msgid "What waits for your {labCount} labs"
+msgstr "Ce qui attend vos {labCount} laboratoires"
+
+#: components/followUp/FollowUpPage.tsx:93
+msgid "Count again"
+msgstr "Recompter"
+
+#: components/followUp/FollowUpPage.tsx:99
+msgid "{settled} cases settled over the last 30 days"
+msgstr "{settled} cas réglés ces 30 derniers jours"
+
+#: components/followUp/FollowUpPage.tsx:100
+msgid "alignment counted on {alignedAt}"
+msgstr "alignement compté le {alignedAt}"
+
+#: components/followUp/FollowUpPage.tsx:101
+msgid "university accounts created since {arrivalsSince}"
+msgstr "comptes de l’université créés depuis le {arrivalsSince}"
+
+#: components/followUp/FollowUpPage.tsx:109
+msgid "Counting what waits for your labs…"
+msgstr "Décompte de ce qui attend vos laboratoires…"
+
+#: components/followUp/FollowUpPage.tsx:112
+msgid "No lab is entrusted to you yet. An administrator names the correspondents of each lab in Administration › Access rights."
+msgstr "Aucun laboratoire ne vous est encore confié. Un administrateur désigne les correspondants de chaque laboratoire dans Administration › Gestion des droits."
+
+#: components/followUp/FollowUpPage.tsx:118
+msgid "Everything is up to date for {lab}."
+msgstr "Tout est à jour pour {lab}."
+
+#: components/followUp/FollowUpPage.tsx:118
+msgid "Everything is up to date for your labs."
+msgstr "Tout est à jour pour vos laboratoires."
+
+#: components/followUp/FollowUpPage.tsx:122
+msgid "The alignment cases could not be counted: the identifier cards are not shown."
+msgstr "Les cas d’alignement n’ont pas pu être comptés : les cartes des identifiants ne sont pas affichées."
+
+#: components/followUp/FollowUpPage.tsx:131
+msgid "Who is in the lab"
+msgstr "Qui est dans le laboratoire"
+
+#: components/followUp/FollowUpPage.tsx:131
+msgid "The researchers' identifiers"
+msgstr "Les identifiants des chercheurs"
+
+#: components/followUp/FollowUpPage.tsx:157
+msgid "All the labs"
+msgstr "Tous les laboratoires"
+
+#: components/followUp/FollowUpPage.tsx:168
+msgid "All my labs"
+msgstr "Tous mes labos"
+
+#: components/followUp/FollowUpPage.tsx:192
+msgid "Nothing to do"
+msgstr "Rien à faire"
+
+#: components/followUp/FollowUpPage.tsx:195
+msgid "Get started"
+msgstr "Commencer"
+
+#: components/followUp/FollowUpPage.tsx:211
+msgid "Memberships confirmed"
+msgstr "Appartenances confirmées"
+
+#: components/followUp/FollowUpPage.tsx:214
+msgid "{current} current memberships: {notConfirmed} not confirmed by a reliable list, of which {recent} began less than a year ago; {toReconfirm} to confirm again (more than 18 months)."
+msgstr "{current} appartenances en cours : {notConfirmed} non confirmées par une liste fiable, dont {recent} commencées depuis moins d’un an ; {toReconfirm} à reconfirmer (plus de 18 mois)."
+
+#: components/followUp/FollowUpPage.tsx:248
+msgid "Quality of the directory — {labName}"
+msgstr "Qualité de l’annuaire — {labName}"
+
+#: components/followUp/FollowUpPage.tsx:249
+msgid "To complete at your own pace: these gaps are not counted in « My follow-up »."
+msgstr "À compléter à votre rythme : ces manques ne comptent pas dans « Mon suivi »."
+
+#: components/followUp/FollowUpPage.tsx:277
+msgid "enough"
+msgstr "suffisant"
+
+#: components/followUp/FollowUpPage.tsx:277
+msgid "{missingText} missing"
+msgstr "{missingText} manquants"
+
+#: components/followUp/FollowUpPage.tsx:278
+msgid "Druid proposes {proposedText}"
+msgstr "Druid en propose {proposedText}"
+
+#: components/followUp/FollowUpPage.tsx:296
+msgid "Total"
+msgstr "Total"

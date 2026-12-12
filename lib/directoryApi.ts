@@ -17,6 +17,7 @@ import type { SiteImportPlan, SiteImportResult, SiteImportSelection } from './di
 import type { PeopleImportInput, PeopleImportPlan, PeopleImportResult, PeopleImportSelection } from './directory/peopleImport';
 import type { StructureIdType, StructureIdentifier } from './structures/identifiers';
 import type { StructureAlignOverview } from './structures/alignView';
+import type { LabQuality } from './followUpQuality';
 
 const DIRECTORY_API_BASE = '/api/v1';
 
@@ -58,6 +59,9 @@ export const DirectoryApi = {
   people: (): Promise<Researcher[]> => fetchItems<Researcher>('people'),
   structures: (): Promise<Structure[]> => fetchItems<Structure>('structures'),
   institutions: (): Promise<Institution[]> => fetchItems<Institution>('institutions'),
+  /** Quality indicators of the « Mon suivi » page for the labs given (lib/followUpQuality.ts). */
+  followUpQuality: (labs: string[]): Promise<LabQuality[]> =>
+    fetchItems<LabQuality>(`follow-up/quality?labs=${encodeURIComponent(labs.join(','))}`),
   abesExports: (): Promise<AbesExportMark[]> => fetchItems<AbesExportMark>('abes-exports'),
   merges: (limit: number): Promise<MergeLogEntry[]> => fetchItems<MergeLogEntry>(`merges?limit=${limit}`),
   newsletter: (slug: string): Promise<NewsletterItem[]> =>

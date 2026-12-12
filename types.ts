@@ -20,6 +20,8 @@ export enum ViewState {
   DASHBOARD = 'DASHBOARD',
   /** « Mes rapports » (docs/domaines/rapports.md); ?id=<n> opens a report in the editor. */
   REPORTS = 'REPORTS',
+  /** « Mon suivi » (docs/domaines/taches-doublons.md): what waits for the labs a correspondent follows. */
+  FOLLOW_UP = 'FOLLOW_UP',
   ADMIN = 'ADMIN',
 }
 

@@ -24,6 +24,7 @@ rubrique est réservée aux administrateurs.
 | `scripts/lib/follow_up.mjs`, `lib/followUpFamilies.ts`, `lib/followUp.ts` | « Mon suivi » : famille et public de chaque type de tâche (gestion du laboratoire, identifiants, équipe centrale), familles d'alignement, cartes, textes « pourquoi » et « que faire » (seul `followUp.ts` porte des textes Lingui : le serveur lit les deux autres) |
 | `lib/followUpSummary.ts`, `server.cjs` (`/api/follow-up/summary`) | synthèse de « Mon suivi » : actions par laboratoire et par famille, confirmation des appartenances, cas réglés sur 30 jours |
 | `lib/followUpQuality.ts`, `lib/directory/pg/followUpQuality.ts` (`/api/v1/follow-up/*`) | indicateurs de qualité de « Mon suivi » : valeurs renseignées par laboratoire et seuils, propositions par groupe, confirmation en lot, réponses « inconnu » |
+| `components/followUp/FollowUpPage.tsx`, `lib/followUpView.ts`, `hooks/useFollowUp.ts` | page « Mon suivi » : cartes, puces de laboratoire, jauges, tableau par laboratoire, pastille de la barre de navigation |
 | `scripts/lib/work_services.cjs` | ce que font les routes « À traiter » de `server.cjs` |
 | `lib/work/pg/workPorts.ts` | tâches, arbitrages et journaux sur PostgreSQL |
 | `lib/directory/duplicates.ts` | groupes de lignes qui partagent un uid |
@@ -166,6 +167,20 @@ seule).
     l'annuaire le fait recalculer, au plus une fois toutes les cinq minutes. Les arrivées LDAP sont gardées six
     heures. Un seul calcul tourne à la fois ; si l'alignement ou le LDAP échouent, la synthèse répond sans eux
     (`alignmentAt` ou `arrivalsAt` à `null`).
+
+    **La page « Mon suivi »** (`components/followUp/FollowUpPage.tsx`, `lib/followUpView.ts`) est visible d'un
+    correspondant et d'un droit établissement. Elle montre :
+    - une carte par famille, regroupées en deux blocs (« Qui est dans le laboratoire », « Les identifiants des
+      chercheurs ») selon les rôles tenus ;
+    - des puces de laboratoire pour un correspondant, une liste pour un droit établissement ;
+    - la jauge de confirmation des appartenances ;
+    - pour un seul laboratoire, les indicateurs de qualité ;
+    - un tableau par laboratoire dès qu'il y en a plusieurs.
+
+    La **pastille** de la barre de navigation compte les actions des laboratoires d'un correspondant. Elle ne compte
+    ni les jauges ni les indicateurs, et n'apparaît pas pour un droit établissement. Une carte à zéro affiche « Rien à
+    faire ». Le bouton « Commencer » ouvre l'écran existant de la famille (tâches, alignement, arrivées LDAP), mais
+    seulement si la session y a accès.
 
 ### Les indicateurs de qualité de « Mon suivi »
 

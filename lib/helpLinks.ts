@@ -32,6 +32,8 @@ export const VIEW_HELP: Record<ViewState, string> = {
   [ViewState.TASKS]: '/guides/personnes/taches-a-traiter/',
   [ViewState.DASHBOARD]: '/guides/tableau-de-bord/structure-periode-perimetre/',
   [ViewState.REPORTS]: '/guides/rapports/creer-un-rapport/',
+  // Until the help page of « Mon suivi »: the tasks, which most of its cards lead to.
+  [ViewState.FOLLOW_UP]: '/guides/personnes/taches-a-traiter/',
   [ViewState.ADMIN]: '/guides/administration/console-etl/',
 };
 

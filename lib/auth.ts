@@ -282,6 +282,10 @@ export const hasFullAccess = (): boolean => _userInfo?.access.allowedSlugs === '
  */
 export const canUseEstablishmentTools = (): boolean => hasFullAccess();
 
+/** « Mon suivi » page: a correspondent of a lab (follow-up portfolio) or an institution right (every lab). */
+export const canSeeFollowUp = (): boolean =>
+  hasCapability('HAS_FOLLOW_UP') && (hasFullAccess() || (_userInfo?.access.follows?.length ?? 0) > 0);
+
 /**
  * Effective scope: is the given acronym/slug visible to the user?
  * `allowedSlugs` holds the Keycloak group anchors (already lowercase, see

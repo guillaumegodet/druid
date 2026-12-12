@@ -26,7 +26,7 @@ import { ViewState, Researcher, Structure, ResearcherStatus, StructureLevel, typ
 import { GristService, NEW_STRUCTURE_ID, LdapDiff, StructuresLdapDiff, IdrefCandidate, AlignMode, AlignCandidate, DECISION_MIXED, ReviewDecision, AlignGroup, UnifiedAlignDiff, UnifiedAlignSource, UNIFIED_ALIGN_SOURCES, unifiedCandidateId } from './lib/gristService';
 import { runUnifiedAlign, stopUnifiedRun, UnifiedRunProgress } from './lib/unifiedAlignRuns';
 import { useDruidData } from './hooks/useDruidData';
-import { isSuperAdmin, hasFullAccess, canUseEstablishmentTools, isLabViewer, hasCapability, canWrite, isLockedByPlan } from './lib/auth';
+import { isSuperAdmin, hasFullAccess, canUseEstablishmentTools, canSeeFollowUp, isLabViewer, hasCapability, canWrite, isLockedByPlan } from './lib/auth';
 import { useUrlState } from './hooks/useUrlState';
 import { MainLayout } from './components/layout/MainLayout';
 import { ChatWidget } from './components/ChatWidget';
@@ -37,6 +37,10 @@ import { useImportConflicts } from './hooks/useImportConflicts';
 import { useFieldConflicts } from './hooks/useFieldConflicts';
 import { TaskForm } from './components/researchers/TaskForm';
 import { useTasks } from './hooks/useTasks';
+import { useFollowUp } from './hooks/useFollowUp';
+import { FollowUpPage } from './components/followUp/FollowUpPage';
+import { badgeCount } from './lib/followUpView';
+import type { FollowUpFamily } from './lib/followUpFamilies';
 import type { Task } from './lib/tasks';
 import { MergeResearchersModal } from './components/researchers/MergeResearchersModal';
 import type { AlignLaunchChoice } from './components/researchers/AlignLaunchModal';
@@ -182,6 +186,20 @@ function App() {
     handleResearcherSelect(r, ViewState.ADMIN);
   };
   const [todoTab, setTodoTab] = useState<TodoTab>('taches');
+  // « Mon suivi »: a correspondent's summary is read at load (the badge of the bar counts its actions); the
+  // institution-wide one (every lab, no badge) only once the page is opened.
+  const followUpAllowed = canSeeFollowUp();
+  const institutionWideFollowUp = hasFullAccess();
+  const followUpState = useFollowUp(followUpAllowed && (!institutionWideFollowUp || currentView === ViewState.FOLLOW_UP));
+  const followUpBadge = badgeCount(followUpState.summary, institutionWideFollowUp);
+  /** Screen of a card of « Mon suivi », for the viewers who can open it (filtered direct links: next lot). */
+  const followUpOpener = (family: FollowUpFamily): ((lab: string | null) => void) | undefined => {
+    if (family === 'proposed' || family === 'review') return canUseEstablishmentTools() ? () => setViewAndUrl(ViewState.UNIFIED_ALIGN) : undefined;
+    if (family === 'arrivals') {
+      return canUseEstablishmentTools() && hasCapability('HAS_LDAP') ? () => { setLdapMode('moves'); setViewAndUrl(ViewState.LDAP_ALIGN); } : undefined;
+    }
+    return tasksEnabled ? () => openTodo('taches') : undefined;
+  };
   // « Off-reference values » tab of « To process » (lib/offReference.ts): computed once the list and structures load.
   const offReference = useMemo(
     () => (loading ? null : offReferenceSummary(researchers, teamReferenceOf(structures))),
@@ -376,6 +394,7 @@ function App() {
     const establishmentOnly: ViewState[] = [ViewState.STRUCTURES_LIST, ViewState.UNIFIED_ALIGN, ViewState.LDAP_ALIGN];
     if ((superAdminOnly.includes(currentView) && !isSuperAdmin()) ||
         (establishmentOnly.includes(currentView) && !canUseEstablishmentTools()) ||
+        (currentView === ViewState.FOLLOW_UP && !canSeeFollowUp()) ||
         (currentView === ViewState.LDAP_ALIGN && !hasCapability('HAS_LDAP'))) {
       setViewAndUrl(ViewState.RESEARCHERS_LIST, false);
     }
@@ -931,6 +950,8 @@ function App() {
             onMarkDeparted={writable ? handleMarkDeparted : undefined}
           />
         );
+      case ViewState.FOLLOW_UP:
+        return <FollowUpPage state={followUpState} institutionWide={institutionWideFollowUp} openerOf={followUpOpener} />;
       case ViewState.TASKS:
         return (
           <TodoPage
@@ -1029,6 +1050,7 @@ function App() {
         <Sidebar 
           currentView={currentView} 
           onChangeView={setViewAndUrl} 
+          followUpBadge={followUpBadge}
           isOpen={isSidebarOpen}
           onClose={() => setIsSidebarOpen(false)}
           isDarkMode={darkMode}

@@ -13,6 +13,11 @@ données à exécuter au déploiement).
 ## [Non publié]
 
 ### Ajouté
+- **Page « Mon suivi »** (rubrique en tête de la barre, avec une pastille) : ce qui attend les laboratoires d'un
+  correspondant, une carte par action (arrivées, départs, doctorants devenus docteurs, identifiants proposés, cas à
+  examiner…), les cas réglés sur 30 jours, la confirmation des appartenances, la qualité de l'annuaire d'un
+  laboratoire et un tableau par laboratoire. Un droit établissement y choisit un laboratoire dans une liste. La
+  pastille compte les actions des laboratoires suivis, jamais les jauges.
 - **Tâches et arrivées LDAP ouvertes aux correspondants de « Mon suivi »** : un correspondant voit, commente et fait
   avancer les tâches de ses familles (gestion du laboratoire, identifiants) dans les labos de son portefeuille ; un
   droit établissement, celles de tous les labos hors équipe centrale. Le rôle gestion lit les arrivées et départs LDAP
