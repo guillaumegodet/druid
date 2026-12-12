@@ -113,6 +113,12 @@ export const membershipIdOf = (r: Researcher, a: Membership): number | null => {
 };
 const nameOf = (r: Researcher) => r.displayName || [r.lastName, r.firstName].filter(Boolean).join(' ');
 
+/** Is a field of a membership filled (the arrival date precise enough, the month since 2020)? */
+export const isMembershipFieldFilled = (a: Membership, field: UnknownField): boolean =>
+  (field === 'membership_type' ? !!a.membershipType
+    : field === 'arrival_date' ? isArrivalDateSufficient(a.startDate)
+      : !!String(a.team || '').trim());
+
 /** Current memberships of the wanted labs (key: normalized acronym), with their record. */
 const currentMembersByLab = (people: Researcher[], labs: Iterable<string>, today: string) => {
   const wanted = new Set([...labs].map(labKey));
@@ -159,8 +165,7 @@ export const computeQuality = (people: Researcher[], unknown: UnknownAnswers, la
       let filled = 0; let unknownCount = 0;
       const proposals: { proposal: Proposal; r: Researcher; a: Membership }[] = [];
       for (const { r, a } of rows) {
-        const ok = field === 'membership_type' ? !!a.membershipType : isArrivalDateSufficient(a.startDate);
-        if (ok) { filled++; continue; }
+        if (isMembershipFieldFilled(a, field)) { filled++; continue; }
         if (isUnknown(r, a, field)) { unknownCount++; continue; }
         const proposal = proposalFor(field, r, a, today);
         if (proposal && membershipIdOf(r, a)) proposals.push({ proposal, r, a });
@@ -168,9 +173,9 @@ export const computeQuality = (people: Researcher[], unknown: UnknownAnswers, la
       indicators[field] = { ...indicator(field, rows.length, filled, unknownCount), proposals: groupProposals(proposals, field === 'membership_type') };
     }
     // The team: only in a lab where teams are used.
-    if (rows.some(({ a }) => String(a.team || '').trim())) {
-      const filled = rows.filter(({ a }) => String(a.team || '').trim()).length;
-      const unknownCount = rows.filter(({ r, a }) => !String(a.team || '').trim() && isUnknown(r, a, 'team')).length;
+    if (rows.some(({ a }) => isMembershipFieldFilled(a, 'team'))) {
+      const filled = rows.filter(({ a }) => isMembershipFieldFilled(a, 'team')).length;
+      const unknownCount = rows.filter(({ r, a }) => !isMembershipFieldFilled(a, 'team') && isUnknown(r, a, 'team')).length;
       indicators.team = indicator('team', rows.length, filled, unknownCount);
     }
     // Person fields, once per person.
@@ -185,4 +190,38 @@ export const computeQuality = (people: Researcher[], unknown: UnknownAnswers, la
     }
     return { lab, members: rows.length, indicators };
   });
+};
+
+/** A current membership of a lab missing one field: a row of the table entry of « Mon suivi ». */
+export interface MissingItem {
+  membershipId: number;
+  personId: string;
+  name: string;
+  /** What the membership holds already (context of the row). */
+  startDate: string;
+  membershipType: string;
+  team: string;
+  /** Employment type of the record (context of the membership type). */
+  employmentType: string;
+  /** Value Druid proposes for the field, null when none (the team: never). */
+  proposal: string | null;
+}
+
+/** Current memberships of a lab missing one field, neither filled nor answered « unknown », the latest arrivals first
+ * (an unknown date last): the table entry opened by « Complete » on an indicator (pure). */
+export const missingMemberships = (people: Researcher[], unknown: UnknownAnswers, lab: string, field: UnknownField,
+  today: string = todayIso()): MissingItem[] => {
+  const rows = currentMembersByLab(people, [lab], today).get(labKey(lab)) ?? [];
+  const out: MissingItem[] = [];
+  for (const { r, a } of rows) {
+    const id = membershipIdOf(r, a);
+    if (!id || isMembershipFieldFilled(a, field) || unknown.get(id)?.has(field)) continue;
+    out.push({
+      membershipId: id, personId: r.id, name: nameOf(r), startDate: a.startDate || '', membershipType: a.membershipType || '',
+      team: a.team || '', employmentType: r.employment?.contractType || '',
+      proposal: field === 'team' ? null : proposalFor(field, r, a, today)?.value ?? null,
+    });
+  }
+  const since = (x: MissingItem) => (x.startDate ? fuzzyDateLowerBound(x.startDate) : '');
+  return out.sort((x, y) => since(y).localeCompare(since(x)) || x.name.localeCompare(y.name, 'fr'));
 };

@@ -13,6 +13,10 @@ données à exécuter au déploiement).
 ## [Non publié]
 
 ### Ajouté
+- **« Mon suivi » : « Compléter » sur les indicateurs de qualité** (type d'appartenance, date d'arrivée, équipe). Le
+  gestionnaire du labo confirme d'abord les propositions de Druid par groupe (« Confirmer les 312 »), en décochant les
+  exceptions, puis remplit le reste en tableau : une colonne, les arrivées les plus récentes d'abord, « Inconnu » par
+  ligne, enregistrement par page de 8. Le nombre de dates d'arrivée proposées s'affiche désormais sur l'indicateur.
 - **« Mon suivi » : formulaire d'arrivée.** La tâche « Nouvel arrivant à compléter » demande le type d'appartenance,
   la date d'arrivée (le mois depuis 2020) et l'équipe qui manquent, préremplis d'après la fiche ou les propositions de
   Druid ; chaque valeur peut se répondre « Inconnu », et la tâche se ferme à l'enregistrement. Dans les arrivées LDAP,

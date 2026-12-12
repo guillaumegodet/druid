@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { StructureLevel, type Researcher, type Structure } from '../../types';
 import {
-  arrivalDraftOf, arrivalGapsOf, completionOf, defenceDateOf, isAnswered, membershipOf, membershipTypeOfCategory, membershipsToEnd,
+  arrivalDraftOf, arrivalGapsOf, completionOf, defenceDateOf, entryOf, isAnswered, proposedTotal, membershipOf, membershipTypeOfCategory, membershipsToEnd,
   taskActionOf, teamsOfLab, typedDate, type ArrivalDraft,
 } from '../followUpActions';
 
@@ -77,5 +77,24 @@ describe('« Mon suivi » — value asked by each task (lib/followUpActions.ts)'
       .toEqual({ membershipType: 'assoc_mmb', unknown: ['arrival_date', 'team'] });
     // A field not asked is not sent.
     expect(completionOf(draft, ['membership_type'], teams)).toEqual({ membershipType: 'assoc_mmb' });
+  });
+
+  it('the table entry: a blank row is skipped, a wrong value refused, « unknown » sent alone', () => {
+    const teams = ['E2'];
+    expect(entryOf('team', undefined, teams)).toBeNull();
+    expect(entryOf('team', { value: ' ', unknown: false }, teams)).toBeNull();
+    expect(entryOf('team', { value: 'E2', unknown: false }, teams)).toEqual({ team: 'E2' });
+    expect(entryOf('team', { value: 'MO2P', unknown: false }, teams)).toBe('invalid');
+    expect(entryOf('team', { value: 'MO2P', unknown: true }, teams)).toEqual({ unknown: ['team'] });
+    expect(entryOf('membership_type', { value: 'visit_mmb', unknown: false }, teams)).toEqual({ membershipType: 'visit_mmb' });
+    expect(entryOf('membership_type', { value: 'chief', unknown: false }, teams)).toBe('invalid');
+    expect(entryOf('arrival_date', { value: '2015', unknown: false }, teams)).toEqual({ arrivalDate: '2015' });
+    expect(entryOf('arrival_date', { value: '2024', unknown: false }, teams)).toBe('invalid');
+    expect(entryOf('arrival_date', { value: '09/2024', unknown: false }, teams)).toEqual({ arrivalDate: '2024-09' });
+  });
+
+  it('counts every proposal, the arrival dates (grouped without a value) included', () => {
+    expect(proposedTotal([{ count: 3 }, { count: 4 }])).toBe(7);
+    expect(proposedTotal(undefined)).toBe(0);
   });
 });

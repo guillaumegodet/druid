@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { Presence, type Researcher } from '../../types';
 import {
-  computeQuality, isArrivalDateSufficient, proposedArrivalDate, proposedMembershipType, type UnknownAnswers,
+  computeQuality, isArrivalDateSufficient, missingMemberships, proposedArrivalDate, proposedMembershipType, type UnknownAnswers,
 } from '../followUpQuality';
 
 type Membership = Partial<NonNullable<Researcher['affiliations']>[number]>;
@@ -96,5 +96,24 @@ describe('quality of the follow-up', () => {
     const more = [...people, left, person({}, [{}])];
     expect(computeQuality(more, new Map(), ['LabA'], TODAY)[0].indicators.membership_type!.belowThreshold).toBe(true);
     expect(computeQuality(more, new Map([[id, new Set(['membership_type'] as const)]]), ['LabA'], TODAY)[0].indicators.membership_type!.belowThreshold).toBe(false);
+  });
+
+  it('lists the memberships missing a field, latest arrivals first, without the « unknown » answers nor the past', () => {
+    const old = single({ contractType: 'TITULAIRE' }, 501, { startDate: '2015' });
+    const recent = single({ contractType: 'DOCTORANT', startDate: '2025-10-01' }, 502, { startDate: '2025' });
+    const undated = single({}, 503, { team: 'T1' });
+    const answered = single({}, 504);
+    const gone = single({}, 505, { endDate: '2024-06' });
+    const other = single({}, 506, { structureName: 'LabB' });
+    const people = [old, recent, undated, answered, gone, other];
+    const unknown: UnknownAnswers = new Map([[504, new Set(['membership_type', 'team'] as const)]]);
+    const type = missingMemberships(people, unknown, 'laba', 'membership_type', TODAY);
+    expect(type.map((x) => [x.membershipId, x.startDate, x.proposal])).toEqual([[502, '2025', 'stat_mmb'], [501, '2015', 'stat_mmb'], [503, '', null]]);
+    expect(type[0]).toMatchObject({ personId: recent.id, name: recent.displayName, employmentType: 'DOCTORANT', team: '' });
+    // The date: the year is enough before 2020 (501), the employment start is proposed (502).
+    expect(missingMemberships(people, unknown, 'LabA', 'arrival_date', TODAY).map((x) => [x.membershipId, x.proposal]))
+      .toEqual([[502, '2025-10-01'], [503, null], [504, null]]);
+    expect(missingMemberships(people, unknown, 'LabA', 'team', TODAY).map((x) => [x.membershipId, x.proposal])).toEqual([[502, null], [501, null]]);
+    expect(missingMemberships(people, unknown, 'LabC', 'team', TODAY)).toEqual([]);
   });
 });

@@ -113,3 +113,28 @@ export const completionOf = (draft: ArrivalDraft, fields: UnknownField[], teams:
   if (unknown.length) out.unknown = unknown;
   return out;
 };
+
+/** Indicators « Complete » opens (« Mon suivi » table entry): the membership fields a lab knows. */
+export const COMPLETABLE_INDICATORS: readonly UnknownField[] = ['membership_type', 'arrival_date', 'team'];
+
+/** Values Druid proposes for an indicator, every group counted (the arrival dates are grouped without a value). */
+export const proposedTotal = (proposals: { count: number }[] | undefined): number =>
+  (proposals ?? []).reduce((n, p) => n + p.count, 0);
+
+/** One row of the table entry: the value typed and the « unknown » box. */
+export interface EntryDraft { value: string; unknown: boolean }
+
+/**
+ * What one row of the table entry writes: null when left blank (skipped), 'invalid' when the value typed is not one
+ * (not a type, a date too vague for an arrival since 2020, a team of another lab), the completion otherwise.
+ */
+export const entryOf = (field: UnknownField, draft: EntryDraft | undefined, teams: string[]):
+  Omit<MembershipCompletion, 'membershipId'> | null | 'invalid' => {
+  if (!draft) return null;
+  if (draft.unknown) return { unknown: [field] };
+  const value = draft.value.trim();
+  if (!value) return null;
+  if (field === 'membership_type') return MEMBERSHIP_TYPES.includes(value as MembershipType) ? { membershipType: value as MembershipType } : 'invalid';
+  if (field === 'arrival_date') return isArrivalDateSufficient(typedDate(value)) ? { arrivalDate: typedDate(value) } : 'invalid';
+  return teams.includes(value) ? { team: value } : 'invalid';
+};

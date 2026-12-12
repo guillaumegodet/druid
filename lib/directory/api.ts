@@ -24,7 +24,7 @@ import { UNIFIED_ALIGN_SOURCES, UnifiedAlignSource } from './alignments';
 import { ApiError } from './errors';
 import { isRetryableTransactionError } from '../db/retryable.ts';
 import { applySiteImport, planSiteImport, SiteImportDocumentSchema, SiteImportSelectionSchema } from './siteImport';
-import { UNKNOWN_FIELDS } from '../followUpQuality';
+import { UNKNOWN_FIELDS, type UnknownField } from '../followUpQuality';
 import { applyPeopleImport, PeopleImportInputSchema, PeopleImportSelectionSchema, planPeopleImport } from './peopleImport';
 
 interface DirectoryApiBindings {
@@ -371,6 +371,16 @@ export const createDirectoryApi = (): Hono<Env> => {
     if (!c.env.commands) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
     if (!labs.length || labs.length > 200) return c.json({ error: 'Invalid labs' }, 400, NO_STORE);
     return c.json({ items: await c.env.commands!.followUpQuality(labs, ctxOf(c)) }, 200, NO_STORE);
+  });
+  // « Mon suivi » table entry: current memberships of one lab of the user's scope (`?lab=&field=membership_type|arrival_date|team`)
+  // missing that field and not answered « unknown », the latest arrivals first ({ items }).
+  writes.get('/follow-up/missing', async (c) => {
+    const lab = String(c.req.query('lab') || '').trim();
+    const field = String(c.req.query('field') || '');
+    if (!c.env.commands) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
+    if (!lab) return c.json({ error: 'Invalid labs' }, 400, NO_STORE);
+    if (!(UNKNOWN_FIELDS as readonly string[]).includes(field)) return c.json({ error: 'Invalid field' }, 400, NO_STORE);
+    return c.json({ items: await c.env.commands!.followUpMissing({ lab, field: field as UnknownField }, ctxOf(c)) }, 200, NO_STORE);
   });
   // Confirms Druid's proposal of one group on memberships of the user's labs (membership type, arrival date)
   // → { updated, skipped }: a membership whose proposal changed meanwhile is skipped.

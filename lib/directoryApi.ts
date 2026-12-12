@@ -17,7 +17,7 @@ import type { SiteImportPlan, SiteImportResult, SiteImportSelection } from './di
 import type { PeopleImportInput, PeopleImportPlan, PeopleImportResult, PeopleImportSelection } from './directory/peopleImport';
 import type { StructureIdType, StructureIdentifier } from './structures/identifiers';
 import type { StructureAlignOverview } from './structures/alignView';
-import type { LabQuality } from './followUpQuality';
+import type { LabQuality, MissingItem, ProposalField, ProposalGroup, UnknownField } from './followUpQuality';
 
 const DIRECTORY_API_BASE = '/api/v1';
 
@@ -62,6 +62,12 @@ export const DirectoryApi = {
   /** Quality indicators of the « Mon suivi » page for the labs given (lib/followUpQuality.ts). */
   followUpQuality: (labs: string[]): Promise<LabQuality[]> =>
     fetchItems<LabQuality>(`follow-up/quality?labs=${encodeURIComponent(labs.join(','))}`),
+  /** Current memberships of one lab missing a field, not answered « unknown » (« Mon suivi » table entry). */
+  followUpMissing: (lab: string, field: UnknownField): Promise<MissingItem[]> =>
+    fetchItems<MissingItem>(`follow-up/missing?lab=${encodeURIComponent(lab)}&field=${field}`),
+  /** Confirms Druid's proposal of one group on the memberships chosen → { updated, skipped }. */
+  confirmFollowUpProposals: (input: { field: ProposalField; group: ProposalGroup; membershipIds: number[] }): Promise<{ updated: number; skipped: number }> =>
+    send('POST', 'follow-up/proposals', input),
   /** Completes one membership (« Mon suivi »): type, arrival date, team, values answered « unknown ». */
   completeMembership: (input: MembershipCompletion): Promise<{ updated: number }> => send('POST', 'follow-up/membership', input),
   abesExports: (): Promise<AbesExportMark[]> => fetchItems<AbesExportMark>('abes-exports'),
