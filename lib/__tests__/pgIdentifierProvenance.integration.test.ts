@@ -148,4 +148,57 @@ describe.skipIf(!url)('identifier provenance', () => {
       expect(shown).toEqual([{ value: '111', is_primary: false }, { value: '222', is_primary: true }]);
     });
   });
+
+  it('OpenAlex A-ids: removed or added in the record, kept when the person left them alone', async () => {
+    await inRollback(async (trx) => {
+      const id = (await trx.insertInto('person').values({ last_name: 'Noether', first_name: 'Emmy', uid: 'test-noether-e' } as any)
+        .returning('id').executeTakeFirstOrThrow()).id;
+      const recordId = Number((await trx.insertInto('membership').values({ person_id: id, lab_label: 'LABX' } as any)
+        .returning('id').executeTakeFirstOrThrow()).id);
+      const repository = createPgDirectoryRepository({ db: trx });
+      const commands = createPgDirectoryCommands({ db: trx, repository, today: () => '2026-12-12' });
+      const read = async () => { repository.invalidate(); return (await repository.people(ALL)).items.find((p) => p.uid === 'test-noether-e')!; };
+      const shown = async () => (await trx.selectFrom('person_identifier').select(['value', 'is_primary', 'source']).where('person_id', '=', id)
+        .where('scheme', '=', 'openalex').orderBy('value').execute()).map((r) => [r.value, r.is_primary, r.source]);
+      const rejected = async () => (await trx.selectFrom('alignment_candidate').select(['source', 'candidate_id', 'decision'])
+        .where('person_id', '=', id).orderBy('candidate_id').execute()).map((r) => [r.source, r.candidate_id, r.decision]);
+
+      // The alignment wrote two A-ids, a dashboard confirmed a third one.
+      await sql`SELECT set_config('druid.actor', 'job:test', true)`.execute(trx);
+      await writeRecordFields(trx, id, String(recordId), { OpenAlex_ids: 'A5000000001|A5000000002', OpenAlex_derniere_maj: '2026-12-12', openalex_author_id: 'A5000000003' });
+      await sql`SELECT set_config('druid.actor', 'test.user', true)`.execute(trx);
+
+      // A save that leaves them alone (an import, or the form) changes nothing, even with a stale form.
+      const r0 = await read();
+      await commands.updatePerson(recordId, { ...r0, firstName: 'Amalie Emmy', baseIdentifiers: r0.identifiers }, ctx);
+      await commands.updatePerson(recordId, { ...r0, identifiers: { ...r0.identifiers, openalexIds: '' } }, { ...ctx, identifierSource: 'site' });
+      expect(await shown()).toEqual([
+        ['A5000000001', true, 'grist:OpenAlex_ids'], ['A5000000002', false, 'grist:OpenAlex_ids'], ['A5000000003', false, 'grist:openalex_author_id'],
+      ]);
+      expect(await rejected()).toEqual([]);
+
+      // The first A-id and the confirmed one removed, another one added: the removed ones are « Rejeté ».
+      const r1 = await read();
+      await commands.updatePerson(recordId, {
+        ...r1, identifiers: { ...r1.identifiers, openalexIds: 'A5000000002|https://openalex.org/A5000000004', openalexId: '' }, baseIdentifiers: r1.identifiers,
+      }, ctx);
+      expect(await shown()).toEqual([['A5000000002', true, 'grist:OpenAlex_ids'], ['A5000000004', false, 'grist:OpenAlex_ids']]);
+      expect(await rejected()).toEqual([['openalex', 'A5000000001', 'Rejeté'], ['openalex', 'A5000000003', 'Rejeté']]);
+      expect((await read()).identifiers.openalexIds).toBe('A5000000002|A5000000004');
+
+      // The alignment proposes the rejected A-id again: not written back.
+      await sql`SELECT set_config('druid.actor', 'job:test', true)`.execute(trx);
+      await writeRecordFields(trx, id, String(recordId), { OpenAlex_ids: 'A5000000001|A5000000002|A5000000004', OpenAlex_derniere_maj: '2026-12-12' });
+      expect((await shown()).map((r) => r[0])).toEqual(['A5000000002', 'A5000000004']);
+
+      // Typed again in the record: written, rejection lifted.
+      await sql`SELECT set_config('druid.actor', 'test.user', true)`.execute(trx);
+      const r2 = await read();
+      await commands.updatePerson(recordId, {
+        ...r2, identifiers: { ...r2.identifiers, openalexIds: `${r2.identifiers.openalexIds}|A5000000001` }, baseIdentifiers: r2.identifiers,
+      }, ctx);
+      expect((await shown()).map((r) => r[0])).toEqual(['A5000000001', 'A5000000002', 'A5000000004']);
+      expect(await rejected()).toEqual([['openalex', 'A5000000003', 'Rejeté']]);
+    });
+  });
 });

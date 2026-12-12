@@ -12794,15 +12794,11 @@ msgstr "En faire l’IdHAL_i principal (celui que CRISalid moissonne)"
 msgid "make primary"
 msgstr "définir comme principal"
 
-#: components/researchers/GeneralTab.tsx:409
-msgid "Read-only: maintained by the OpenAlex alignment"
-msgstr "Lecture seule : tenu à jour par l’alignement OpenAlex"
-
-#: components/researchers/GeneralTab.tsx:424
+#: components/researchers/OpenalexIdsField.tsx
 msgid "Author ID confirmed by hand (group dashboards)"
 msgstr "Identifiant auteur confirmé à la main (tableaux de bord de groupe)"
 
-#: components/researchers/GeneralTab.tsx:432
+#: components/researchers/OpenalexIdsField.tsx
 msgid "No OpenAlex author ID"
 msgstr "Aucun identifiant auteur OpenAlex"
 
@@ -18909,3 +18905,19 @@ msgstr "Que faire"
 #: lib/followUp.ts:83
 msgid "Central team"
 msgstr "Équipe centrale"
+
+#: components/researchers/OpenalexIdsField.tsx
+msgid "A removed A-id is no longer proposed by the OpenAlex alignment"
+msgstr "Un A-id retiré n’est plus proposé par l’alignement OpenAlex"
+
+#: components/researchers/OpenalexIdsField.tsx
+msgid "Remove this OpenAlex ID (saved with the record)"
+msgstr "Retirer cet identifiant OpenAlex (enregistré avec la fiche)"
+
+#: components/researchers/OpenalexIdsField.tsx
+msgid "Remove {id}"
+msgstr "Retirer {id}"
+
+#: components/researchers/OpenalexIdsField.tsx
+msgid "Add an A-id, e.g. A5012345678"
+msgstr "Ajouter un A-id, ex. A5012345678"

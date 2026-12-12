@@ -11,6 +11,7 @@ import { FteInput } from './FteInput';
 import { useFteColumns } from '../../hooks/useFteColumns';
 import { LdapUidLookup, LdapLookupOutcome } from './LdapUidLookup';
 import { ThesisInfo } from './ThesisInfo';
+import { OpenalexIdsField } from './OpenalexIdsField';
 import { halIdNumSearchUrl, promoteHalIdNum, secondaryHalIdNums } from '../../lib/halIds';
 import { isResearchDutyUnverified, manualResearchDutyProvenance } from '../../lib/researchDutyFilter';
 import { getUserInfo } from '../../lib/auth';
@@ -197,16 +198,6 @@ const LdapFieldLabel: React.FC<{
   </div>
 );
 
-/** OpenAlex A-ids of the record: the reviewed list (`OpenAlex_ids`, order kept: the first one is the primary in
- * PostgreSQL), then the author id confirmed by hand (`openalex_author_id`) when it is not in the list. URLs and
- * separators tolerated, deduplicated. */
-const openalexIdsOf = (list?: string | null, authorId?: string | null): { id: string; confirmed: boolean }[] => {
-  const parse = (v?: string | null) => (String(v || '').match(/A\d{4,}/gi) || []).map((x) => x.toUpperCase());
-  const confirmed = parse(authorId)[0];
-  const ids = [...new Set([...parse(list), ...(confirmed ? [confirmed] : [])])];
-  return ids.map((id) => ({ id, confirmed: id === confirmed }));
-};
-
 /** « Nantes Université » block (`Pôle`/`Composante`/`ED`/`Localisation`) hidden for now. */
 const SHOW_NU_BLOCK = false;
 
@@ -263,7 +254,6 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
 }) => {
   const { t } = useLingui();
   const showFte = useFteColumns();
-  const openalexIds = openalexIdsOf(researcher.identifiers.openalexIds, researcher.identifiers.openalexId);
   const secondaryHalIds = secondaryHalIdNums(researcher.identifiers.halIdNum, researcher.identifiers.halIdNumSecondary);
   /** Swaps a secondary HAL identifier with the primary one (decision D1: the person may change it by hand). */
   const promoteSecondaryHalId = (id: string) => {
@@ -400,37 +390,19 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
                   <input type="text" value={researcher.identifiers.scopusId || ''} onChange={(e) => onUpdateField('scopusId', e.target.value, 'identifiers')} className={idInput} />
                 </div>
              </div>
-             {/* OpenAlex — read-only: the A-id list (OpenAlex_ids) is written by the OpenAlex alignment, the author id
-                 (openalex_author_id) by the group dashboards; the record form does not save them. */}
+             {/* OpenAlex — the A-id list (OpenAlex_ids) is written by the OpenAlex alignment, the author id
+                 (openalex_author_id) by the group dashboards; a person may remove or add one here (saved with the record). */}
              <div className="flex items-center gap-3 p-3 rounded-2xl bg-white dark:bg-white/5 border border-ink/5 dark:border-white/10">
                 <span className="w-9 h-9 rounded-xl bg-primary/15 text-primary dark:bg-primary-light/15 dark:text-primary-light flex items-center justify-center text-[11px] font-extrabold flex-shrink-0">OA</span>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between mb-0.5">
-                    <span className="text-[11px] text-muted-lighter dark:text-[#8f897c]" title={t`Read-only: maintained by the OpenAlex alignment`}>OpenAlex</span>
-                    {openalexIds.length > 0 && (
-                      <a href={`https://openalex.org/authors/${openalexIds[0].id}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[11px] font-semibold text-primary dark:text-primary-light hover:underline">
-                        <ExternalLink className="w-3 h-3" /> openalex.org
-                      </a>
-                    )}
-                  </div>
-                  {openalexIds.length > 0 ? (
-                    <div className="flex flex-wrap gap-1.5">
-                      {openalexIds.map(({ id, confirmed }) => (
-                        <a
-                          key={id}
-                          href={`https://openalex.org/authors/${id}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title={confirmed ? t`Author ID confirmed by hand (group dashboards)` : undefined}
-                          className="inline-flex items-center gap-0.5 rounded-lg bg-cream-100 dark:bg-white/10 px-1.5 py-0.5 text-[12px] font-semibold text-ink dark:text-[#e7e2d6] hover:underline"
-                        >
-                          {id}{confirmed && <span aria-hidden="true">&nbsp;✓</span>}
-                        </a>
-                      ))}
-                    </div>
-                  ) : (
-                    <span className="text-[12px] text-muted-faint dark:text-[#8f897c]"><Trans>No OpenAlex author ID</Trans></span>
-                  )}
+                  <OpenalexIdsField
+                    list={researcher.identifiers.openalexIds}
+                    authorId={researcher.identifiers.openalexId}
+                    onChange={researcher.id.startsWith('NEW-') ? undefined : (list, authorId) => {
+                      onUpdateField('openalexIds', list, 'identifiers');
+                      onUpdateField('openalexId', authorId, 'identifiers');
+                    }}
+                  />
                 </div>
              </div>
           </div>

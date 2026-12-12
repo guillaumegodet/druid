@@ -20,7 +20,7 @@ import { actorOf, identifierSourceOf, recordIdentifierValues, rejectedValues } f
 
 /** Source of an OpenAlex author id typed in the record (the import uses the same tag). */
 export const OPENALEX_AUTHOR_SOURCE = 'grist:openalex_author_id';
-const OPENALEX_LIST_SOURCE = 'grist:OpenAlex_ids';
+export const OPENALEX_LIST_SOURCE = 'grist:OpenAlex_ids';
 
 /** Person text columns, by record field. */
 const PERSON_TEXT: Record<string, string> = {
