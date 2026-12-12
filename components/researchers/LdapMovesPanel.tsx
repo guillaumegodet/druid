@@ -12,6 +12,7 @@ import { formatFuzzyDate } from '../../lib/dates';
 import { usePersistedState } from '../../lib/usePersistedState';
 import { PresenceBadge } from './PresenceBadge';
 import { PixelBtn } from './alignAtoms';
+import { normalizeAcronym } from '../../lib/normalize';
 
 /**
  * « Arrivals and departures » tab of the LDAP alignment page: staff accounts created since a date
@@ -30,6 +31,8 @@ interface Props {
   onOpenResearcher: (researcher: Researcher) => void;
   /** Writes the departure on the uid's rows (absent = read-only right). */
   onMarkDeparted?: (departure: LdapDeparture, accountLabel: string) => Promise<void>;
+  /** One lab only (a card of « Mon suivi »): the arrivals assigned to it, the departures of its records. */
+  lab?: string | null;
 }
 
 /** Last search of the session (survives the unmount while the creation form is open). */
@@ -48,7 +51,7 @@ const Chip: React.FC<{ children: React.ReactNode; title?: string }> = ({ childre
 const th = 'px-3 py-2 text-left text-[10.5px] font-bold uppercase tracking-[.06em] text-muted-lighter dark:text-[#8f897c] whitespace-nowrap';
 const td = 'px-3 py-2 align-top text-[12.5px] text-ink dark:text-[#e7e2d6]';
 
-export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCreate, onOpenResearcher, onMarkDeparted }) => {
+export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCreate, onOpenResearcher, onMarkDeparted, lab = null }) => {
   const { t } = useLingui();
   const [since, setSince] = usePersistedState<string>('druid.ldapMoves.since', defaultSince());
   const [view, setView] = usePersistedState<MovesView>('druid.ldapMoves.view', 'arrivals');
@@ -81,8 +84,11 @@ export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCre
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [since]);
 
-  const arrivals = useMemo(() => buildArrivals(moves?.arrivals ?? [], researchers, structures), [moves, researchers, structures]);
-  const departures = useMemo(() => buildDepartures(moves?.departures ?? [], researchers), [moves, researchers]);
+  const labKey = lab ? normalizeAcronym(lab) : '';
+  const arrivals = useMemo(() => buildArrivals(moves?.arrivals ?? [], researchers, structures)
+    .filter((a) => !labKey || a.labs.some((l) => normalizeAcronym(l) === labKey)), [moves, researchers, structures, labKey]);
+  const departures = useMemo(() => buildDepartures(moves?.departures ?? [], researchers)
+    .filter((d) => !labKey || (d.researcher.affiliations ?? []).some((a) => normalizeAcronym(a.structureName || '') === labKey)), [moves, researchers, labKey]);
   const categories = useMemo(() => {
     const counts = new Map<string, number>();
     for (const a of arrivals) if (!labOnly || a.labs.length) counts.set(a.categorie || '', (counts.get(a.categorie || '') || 0) + 1);

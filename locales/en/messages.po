@@ -18885,3 +18885,27 @@ msgstr "Druid proposes {proposedText}"
 #: components/followUp/FollowUpPage.tsx:296
 msgid "Total"
 msgstr "Total"
+
+#: App.tsx:1019
+msgid "Tasks of my labs"
+msgstr "Tasks of my labs"
+
+#: components/followUp/FollowUpBanner.tsx:22
+msgid "nothing left: well done"
+msgstr "nothing left: well done"
+
+#: components/researchers/TasksPage.tsx:194
+msgid "Family"
+msgstr "Family"
+
+#: components/researchers/TasksPage.tsx:195
+msgid "All families"
+msgstr "All families"
+
+#: components/researchers/TasksPage.tsx:443
+msgid "What to do"
+msgstr "What to do"
+
+#: lib/followUp.ts:83
+msgid "Central team"
+msgstr "Central team"

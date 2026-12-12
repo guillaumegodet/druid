@@ -6,10 +6,10 @@
  * The families and audiences are in lib/followUpFamilies.ts (no Lingui macro: the server bundle reads them too); this
  * module adds the texts (Lingui) of the cards and of the task types a correspondent handles.
  */
-import { msg, plural } from '@lingui/core/macro';
+import { msg, plural, t } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import type { TaskType } from './tasks';
-import type { FollowUpAudience, FollowUpFamily } from './followUpFamilies';
+import type { FollowUpAudience, FollowUpFamily, TaskFamily } from './followUpFamilies';
 
 interface FollowUpCard {
   audience: Exclude<FollowUpAudience, 'central'>;
@@ -76,6 +76,13 @@ export const FOLLOW_UP_CARDS: Record<FollowUpFamily, FollowUpCard> = {
     title: (n) => plural(n, { one: 'doubtful identifier', other: 'doubtful identifiers' }),
     hint: msg`An identifier that may belong to a namesake`,
   },
+};
+
+/** Name of a family of tasks, without a number (filter of the task list, banner of « Mon suivi »). */
+export const familyLabel = (family: TaskFamily): string => {
+  if (family === 'central') return t`Central team`;
+  const title = FOLLOW_UP_CARDS[family].title(2);
+  return title.charAt(0).toUpperCase() + title.slice(1);
 };
 
 /** « Why » and « what to do » of each task type a correspondent handles (the central types keep their label only). */

@@ -26,7 +26,7 @@ import { ViewState, Researcher, Structure, ResearcherStatus, StructureLevel, typ
 import { GristService, NEW_STRUCTURE_ID, LdapDiff, StructuresLdapDiff, IdrefCandidate, AlignMode, AlignCandidate, DECISION_MIXED, ReviewDecision, AlignGroup, UnifiedAlignDiff, UnifiedAlignSource, UNIFIED_ALIGN_SOURCES, unifiedCandidateId } from './lib/gristService';
 import { runUnifiedAlign, stopUnifiedRun, UnifiedRunProgress } from './lib/unifiedAlignRuns';
 import { useDruidData } from './hooks/useDruidData';
-import { isSuperAdmin, hasFullAccess, canUseEstablishmentTools, canSeeFollowUp, isLabViewer, hasCapability, canWrite, isLockedByPlan } from './lib/auth';
+import { isSuperAdmin, hasFullAccess, canUseEstablishmentTools, canSeeFollowUp, followsRole, isLabViewer, hasCapability, canWrite, isLockedByPlan } from './lib/auth';
 import { useUrlState } from './hooks/useUrlState';
 import { MainLayout } from './components/layout/MainLayout';
 import { ChatWidget } from './components/ChatWidget';
@@ -39,7 +39,11 @@ import { TaskForm } from './components/researchers/TaskForm';
 import { useTasks } from './hooks/useTasks';
 import { useFollowUp } from './hooks/useFollowUp';
 import { FollowUpPage } from './components/followUp/FollowUpPage';
-import { badgeCount } from './lib/followUpView';
+import { TASK_FAMILY_URL_KEY, TASK_LAB_URL_KEY, badgeCount, familyTotal, openTasksOf, writeUrlKey } from './lib/followUpView';
+import { FollowUpBanner } from './components/followUp/FollowUpBanner';
+import { LdapMovesPanel } from './components/researchers/LdapMovesPanel';
+import { TasksPage } from './components/researchers/TasksPage';
+import { isOpenStatus, taskLabKey } from './lib/tasks';
 import type { FollowUpFamily } from './lib/followUpFamilies';
 import type { Task } from './lib/tasks';
 import { MergeResearchersModal } from './components/researchers/MergeResearchersModal';
@@ -164,7 +168,9 @@ function App() {
   // « À traiter » section (docs/domaines/taches-doublons.md): tasks, conflicts and merges tabs, admin-only.
   // The task list is loaded once for admins (the pill counts the open ones); `?tab=` in the URL.
   const tasksEnabled = isSuperAdmin() && hasCapability('HAS_TASKS');
-  const tasksState = useTasks(tasksEnabled);
+  // The task list itself is also read by the correspondents of « Mon suivi » (the tasks of their labs, /api/tasks).
+  const tasksListEnabled = hasCapability('HAS_TASKS') && (isSuperAdmin() || canSeeFollowUp());
+  const tasksState = useTasks(tasksListEnabled);
   const conflictsState = useImportConflicts(tasksEnabled);
   const fieldConflictsState = useFieldConflicts(tasksEnabled);
   // Conflicts settled one by one: the researchers are reloaded once the admin pauses.
@@ -192,14 +198,42 @@ function App() {
   const institutionWideFollowUp = hasFullAccess();
   const followUpState = useFollowUp(followUpAllowed && (!institutionWideFollowUp || currentView === ViewState.FOLLOW_UP));
   const followUpBadge = badgeCount(followUpState.summary, institutionWideFollowUp);
-  /** Screen of a card of « Mon suivi », for the viewers who can open it (filtered direct links: next lot). */
+  // Card of « Mon suivi » a screen was opened from: the banner « ← Mon suivi · LAB · n left » above it, until the
+  // bar is used to go elsewhere.
+  const [followUpOrigin, setFollowUpOrigin] = useState<{ family: FollowUpFamily; lab: string | null } | null>(null);
+  /** Screen of a card of « Mon suivi », already filtered, for the viewers who can open it. */
   const followUpOpener = (family: FollowUpFamily): ((lab: string | null) => void) | undefined => {
-    if (family === 'proposed' || family === 'review') return canUseEstablishmentTools() ? () => setViewAndUrl(ViewState.UNIFIED_ALIGN) : undefined;
-    if (family === 'arrivals') {
-      return canUseEstablishmentTools() && hasCapability('HAS_LDAP') ? () => { setLdapMode('moves'); setViewAndUrl(ViewState.LDAP_ALIGN); } : undefined;
+    if (family === 'proposed' || family === 'review') {
+      return canUseEstablishmentTools() ? (lab) => { setFollowUpOrigin({ family, lab }); setViewAndUrl(ViewState.UNIFIED_ALIGN); } : undefined;
     }
-    return tasksEnabled ? () => openTodo('taches') : undefined;
+    if (family === 'arrivals') {
+      return hasCapability('HAS_LDAP') && (canUseEstablishmentTools() || followsRole('management'))
+        ? (lab) => { setFollowUpOrigin({ family, lab }); setLdapMode('moves'); setViewAndUrl(ViewState.LDAP_ALIGN); }
+        : undefined;
+    }
+    if (!tasksListEnabled) return undefined;
+    return (lab) => {
+      setFollowUpOrigin({ family, lab });
+      if (isSuperAdmin()) openTodo('taches'); else setViewAndUrl(ViewState.TASKS);
+      // Read by the task list when it mounts (after this handler).
+      writeUrlKey(TASK_LAB_URL_KEY, lab ?? '');
+      writeUrlKey(TASK_FAMILY_URL_KEY, family);
+    };
   };
+  /** What is left of the card the screen was opened from: the open tasks of the family, otherwise the summary. */
+  const followUpRemaining = (): number | null => {
+    if (!followUpOrigin) return null;
+    const { family, lab } = followUpOrigin;
+    if (family !== 'arrivals' && family !== 'proposed' && family !== 'review') {
+      return tasksState.tasks ? openTasksOf(tasksState.tasks, family, lab, taskLabKey, isOpenStatus).length : null;
+    }
+    const labs = (followUpState.summary?.labs ?? []).filter((l) => !lab || l.lab === lab);
+    return followUpState.summary ? familyTotal(labs, family) : null;
+  };
+  const followUpBanner = followUpOrigin && (
+    <FollowUpBanner family={followUpOrigin.family} lab={followUpOrigin.lab} remaining={followUpRemaining()}
+      onBack={() => { setFollowUpOrigin(null); setViewAndUrl(ViewState.FOLLOW_UP); followUpState.reload(); }} />
+  );
   // « Off-reference values » tab of « To process » (lib/offReference.ts): computed once the list and structures load.
   const offReference = useMemo(
     () => (loading ? null : offReferenceSummary(researchers, teamReferenceOf(structures))),
@@ -390,10 +424,13 @@ function App() {
   // (STRUCTURE_DETAIL) remains accessible with lab-level rights.
   useEffect(() => {
     // « À traiter » (duplicates + tasks): admins only (decision of 2026-09-23), like /api/tasks.
-    const superAdminOnly: ViewState[] = [ViewState.GROUPS_LIST, ViewState.TASKS];
-    const establishmentOnly: ViewState[] = [ViewState.STRUCTURES_LIST, ViewState.UNIFIED_ALIGN, ViewState.LDAP_ALIGN];
+    // The task list and the LDAP arrivals also open to the correspondents of « Mon suivi » (their labs only).
+    const superAdminOnly: ViewState[] = [ViewState.GROUPS_LIST];
+    const establishmentOnly: ViewState[] = [ViewState.STRUCTURES_LIST, ViewState.UNIFIED_ALIGN];
     if ((superAdminOnly.includes(currentView) && !isSuperAdmin()) ||
         (establishmentOnly.includes(currentView) && !canUseEstablishmentTools()) ||
+        (currentView === ViewState.TASKS && !isSuperAdmin() && !tasksListEnabled) ||
+        (currentView === ViewState.LDAP_ALIGN && !canUseEstablishmentTools() && !followsRole('management')) ||
         (currentView === ViewState.FOLLOW_UP && !canSeeFollowUp()) ||
         (currentView === ViewState.LDAP_ALIGN && !hasCapability('HAS_LDAP'))) {
       setViewAndUrl(ViewState.RESEARCHERS_LIST, false);
@@ -928,7 +965,24 @@ function App() {
           />
         );
       case ViewState.LDAP_ALIGN:
+        // A correspondent for the lab management: the arrivals and departures of its labs, nothing else of the page.
+        if (!canUseEstablishmentTools()) {
+          return (
+            <div className="flex flex-col h-full">
+              {followUpBanner}
+              <div className="flex-1 min-h-0">
+                <LdapMovesPanel researchers={researchers} structures={structures} lab={followUpOrigin?.lab ?? null}
+                  onCreate={writable ? (uid) => handleNewResearcher(uid) : undefined}
+                  onOpenResearcher={(r) => handleResearcherSelect(r, ViewState.LDAP_ALIGN)}
+                  onMarkDeparted={writable ? handleMarkDeparted : undefined} />
+              </div>
+            </div>
+          );
+        }
         return (
+          <div className="flex flex-col h-full">
+          {followUpBanner}
+          <div className="flex-1 min-h-0">
           <LdapAlignPage
             mode={ldapMode}
             onModeChange={setLdapMode}
@@ -948,12 +1002,36 @@ function App() {
             onCreateFromLdap={writable ? (uid) => handleNewResearcher(uid) : undefined}
             onOpenResearcher={(r) => handleResearcherSelect(r, ViewState.LDAP_ALIGN)}
             onMarkDeparted={writable ? handleMarkDeparted : undefined}
+            movesLab={followUpOrigin?.family === 'arrivals' ? followUpOrigin.lab : null}
           />
+          </div>
+          </div>
         );
       case ViewState.FOLLOW_UP:
         return <FollowUpPage state={followUpState} institutionWide={institutionWideFollowUp} openerOf={followUpOpener} />;
       case ViewState.TASKS:
+        // A correspondent of « Mon suivi »: the tasks of its labs, in the light list (no tab of the central team).
+        if (!isSuperAdmin()) {
+          return (
+            <div className="flex flex-col h-full">
+              {followUpBanner}
+              <header className="px-4 md:px-7 pt-6 pb-2">
+                <h1 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-ink dark:text-[#f5f2ea] leading-none"><Trans>Tasks of my labs</Trans></h1>
+              </header>
+              <TasksPage light state={tasksState} researchers={researchers} me={getUserInfo().preferred_username}
+                onNewTask={() => {}} onOpenResearcher={openTaskResearcher}
+                onQualify={writable ? async ({ rowIds, principalRowId, mode, endDate }) => {
+                  const user = getUserInfo();
+                  await GristService.qualifyDoublon({ rowIds, principalRowId, mode, endDate, author: user.preferred_username || user.name || 'druid' });
+                  await afterMergeChange();
+                } : undefined} />
+            </div>
+          );
+        }
         return (
+          <div className="flex flex-col h-full">
+          {followUpBanner}
+          <div className="flex-1 min-h-0">
           <TodoPage
             tab={todoTab}
             onTabChange={(tab) => { setTodoTab(tab); setUrlState({ tab }); }}
@@ -986,6 +1064,8 @@ function App() {
               } : undefined,
             }}
           />
+          </div>
+          </div>
         );
       case ViewState.DASHBOARD:
         return (
@@ -1049,7 +1129,7 @@ function App() {
       sidebar={
         <Sidebar 
           currentView={currentView} 
-          onChangeView={setViewAndUrl} 
+          onChangeView={(view) => { setFollowUpOrigin(null); writeUrlKey(TASK_FAMILY_URL_KEY, ''); setViewAndUrl(view); }} 
           followUpBadge={followUpBadge}
           isOpen={isSidebarOpen}
           onClose={() => setIsSidebarOpen(false)}

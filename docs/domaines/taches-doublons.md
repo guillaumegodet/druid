@@ -179,8 +179,18 @@ seule).
 
     La **pastille** de la barre de navigation compte les actions des laboratoires d'un correspondant. Elle ne compte
     ni les jauges ni les indicateurs, et n'apparaît pas pour un droit établissement. Une carte à zéro affiche « Rien à
-    faire ». Le bouton « Commencer » ouvre l'écran existant de la famille (tâches, alignement, arrivées LDAP), mais
-    seulement si la session y a accès.
+    faire ».
+
+    Le bouton **« Commencer »** ouvre l'écran existant de la famille, déjà filtré sur le laboratoire choisi, sous un
+    bandeau « ← Mon suivi · LABO · n restants » :
+    - une famille de tâches ouvre la liste des tâches, filtrée par les clés d'URL `taskLab` et `taskFamily`. Un super
+      admin la trouve dans « À traiter ». Un correspondant a une **liste allégée** : ni base, ni canal, ni
+      assignation, ni détection, ni création ; chaque tâche dit « Pourquoi » et « Que faire » ;
+    - « Arrivées à rattacher » ouvre l'onglet « Arrivées et départs » de l'alignement LDAP. Un correspondant de la
+      gestion n'y voit que cet onglet, et seulement les comptes de ses laboratoires ;
+    - les cartes de l'alignement ne s'ouvrent encore que pour l'établissement.
+
+    Le bandeau disparaît dès qu'on passe par la barre de navigation.
 
 ### Les indicateurs de qualité de « Mon suivi »
 

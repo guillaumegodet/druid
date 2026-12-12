@@ -19,6 +19,9 @@ import { BulkDepartureModal } from './BulkDepartureModal';
 import { DuplicateQualifyPanel, type QualifyMode } from './DuplicateQualifyPanel';
 import { AssigneeSelect } from './AssigneeSelect';
 import { SHORT_DATE_TIME, fmtDateTime } from '../../lib/format';
+import { TASK_GUIDANCE, familyLabel } from '../../lib/followUp';
+import { familyOfTaskType, type TaskFamily } from '../../lib/followUpFamilies';
+import { TASK_FAMILY_URL_KEY, TASK_LAB_URL_KEY, isTaskFamily, readUrlKey, writeUrlKey } from '../../lib/followUpView';
 
 interface Props {
   state: TasksState;
@@ -38,6 +41,9 @@ interface Props {
   onResearchersChanged?: () => void;
   /** Qualifies the rows of a person (« affiliations to qualify » task): main row, concurrent or successive. */
   onQualify?: QualifyHandler;
+  /** View of a correspondent of « Mon suivi » (docs/domaines/taches-doublons.md): the tasks of its labs only, without
+   * the columns and tools of the central team (base, channel, assignment, detection, creation, batches). */
+  light?: boolean;
 }
 
 type QualifyHandler = (args: { rowIds: number[]; principalRowId?: number; mode: QualifyMode; endDate?: string }) => Promise<void>;
@@ -45,7 +51,6 @@ type QualifyHandler = (args: { rowIds: number[]; principalRowId?: number; mode: 
 type QualifyRow = { gristRowId: number; name: string; labo: string; confirmedOn: string };
 
 type StatusFilter = 'open' | 'all' | TaskStatus;
-const TASK_LAB_URL_KEY = 'taskLab';
 
 const STATUS_TONE: Record<TaskStatus, string> = {
   a_faire: 'bg-[rgba(231,111,154,.2)] text-[#b23b3b] dark:text-[#f08c8c]',
@@ -60,7 +65,7 @@ const STATUS_TONE: Record<TaskStatus, string> = {
 /** « À traiter › Tâches » tab (docs/domaines/taches-doublons.md): filters, table, inline detail
  * with the event log and the workflow actions. Statuses come from lib/tasks (same table as the
  * server: a forbidden transition is refused there too). */
-export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, onOpenResearcher, onMerge, onUidSwitched, onMergeSeries, onResearchersChanged, onQualify }) => {
+export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, onOpenResearcher, onMerge, onUidSwitched, onMergeSeries, onResearchersChanged, onQualify, light = false }) => {
   const { t, i18n } = useLingui();
   const { tasks, loading, error, reload, transition, patch, create } = state;
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('open');
@@ -69,13 +74,14 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
   const [typeFilter, setTypeFilter] = useState('');
   // Lab filter, kept in the URL (?taskLab=) so that a link to one lab's tasks can be shared. Not the `lab`
   // key of the People filters: URL keys survive navigation, the People lab would filter the tasks too.
-  const [labFilter, setLabFilterState] = useState(() => new URLSearchParams(window.location.search).get(TASK_LAB_URL_KEY) ?? '');
-  const setLabFilter = (lab: string) => {
-    setLabFilterState(lab);
-    const p = new URLSearchParams(window.location.search);
-    if (lab) p.set(TASK_LAB_URL_KEY, lab); else p.delete(TASK_LAB_URL_KEY);
-    window.history.replaceState(window.history.state, '', `${window.location.pathname}?${p.toString()}`);
-  };
+  const [labFilter, setLabFilterState] = useState(() => readUrlKey(TASK_LAB_URL_KEY));
+  const setLabFilter = (lab: string) => { setLabFilterState(lab); writeUrlKey(TASK_LAB_URL_KEY, lab); };
+  // Family of « Mon suivi » (?taskFamily=, set by the cards of the page): the tasks one card counts.
+  const [familyFilter, setFamilyFilterState] = useState<TaskFamily | ''>(() => {
+    const f = readUrlKey(TASK_FAMILY_URL_KEY);
+    return isTaskFamily(f) ? f : '';
+  });
+  const setFamilyFilter = (family: TaskFamily | '') => { setFamilyFilterState(family); writeUrlKey(TASK_FAMILY_URL_KEY, family); };
   const [bulkDepartures, setBulkDepartures] = useState<Task[] | null>(null);
   const [mine, setMine] = useState(false);
   const [query, setQuery] = useState('');
@@ -108,7 +114,19 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
   };
 
   /** Tasks of the selected lab: the base of the list, of the counters and of the batch actions. */
-  const labTasks = useMemo(() => (tasks ?? []).filter((x) => !labFilter || taskLabKey(x.labo) === labFilter), [tasks, labFilter]);
+  const labTasks = useMemo(() => (tasks ?? []).filter((x) => (!labFilter || taskLabKey(x.labo) === labFilter)
+    && (!familyFilter || familyOfTaskType(x.type) === familyFilter)), [tasks, labFilter, familyFilter]);
+  /** Families with open tasks in the lab chosen, for the family filter. */
+  const familyOptions = useMemo(() => {
+    const c = new Map<TaskFamily, number>();
+    for (const x of tasks ?? []) {
+      if (!isOpenStatus(x.statut) || (labFilter && taskLabKey(x.labo) !== labFilter)) continue;
+      const f = familyOfTaskType(x.type);
+      c.set(f, (c.get(f) || 0) + 1);
+    }
+    if (familyFilter && !c.has(familyFilter)) c.set(familyFilter, 0);
+    return [...c.entries()].sort((a, b) => b[1] - a[1]);
+  }, [tasks, labFilter, familyFilter]);
   const labOptions = useMemo(() => {
     const opts = taskLabOptions(tasks ?? []);
     return labFilter && !opts.some((o) => o.lab === labFilter) ? [...opts, { lab: labFilter, open: 0 }] : opts;
@@ -173,14 +191,22 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
             <option key={lab} value={lab}>{lab === NO_TASK_LAB ? t`No lab` : lab} ({open})</option>
           ))}
         </select>
-        <select value={baseFilter} onChange={(e) => setBaseFilter(e.target.value as '' | TaskBase)} className={selectCls}>
-          <option value="">{t`All bases`}</option>
-          {TASK_BASES.map((b) => <option key={b} value={b}>{b}</option>)}
+        <select value={familyFilter} onChange={(e) => setFamilyFilter(e.target.value as TaskFamily | '')} className={`${selectCls} max-w-[16rem]`} aria-label={t`Family`}>
+          <option value="">{t`All families`}</option>
+          {familyOptions.map(([f, n]) => <option key={f} value={f}>{familyLabel(f)} ({n})</option>)}
         </select>
-        <select value={canalFilter} onChange={(e) => setCanalFilter(e.target.value as '' | TaskCanal)} className={selectCls}>
-          <option value="">{t`All channels`}</option>
-          {(Object.keys(CANAL_LABELS) as TaskCanal[]).map((c) => <option key={c} value={c}>{i18n._(CANAL_LABELS[c])}</option>)}
-        </select>
+        {!light && (
+          <>
+            <select value={baseFilter} onChange={(e) => setBaseFilter(e.target.value as '' | TaskBase)} className={selectCls}>
+              <option value="">{t`All bases`}</option>
+              {TASK_BASES.map((b) => <option key={b} value={b}>{b}</option>)}
+            </select>
+            <select value={canalFilter} onChange={(e) => setCanalFilter(e.target.value as '' | TaskCanal)} className={selectCls}>
+              <option value="">{t`All channels`}</option>
+              {(Object.keys(CANAL_LABELS) as TaskCanal[]).map((c) => <option key={c} value={c}>{i18n._(CANAL_LABELS[c])}</option>)}
+            </select>
+          </>
+        )}
         <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className={`${selectCls} max-w-[18rem]`} aria-label={t`Task type`}>
           <option value="">{t`All types`}</option>
           {[...new Set([...TASK_TYPE_IDS, typeFilter].filter(Boolean))]
@@ -188,31 +214,35 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
             .sort((a, b) => (openByType[b] || 0) - (openByType[a] || 0))
             .map((type) => <option key={type} value={type}>{typeLabel(type)} ({openByType[type] || 0})</option>)}
         </select>
-        <label className="inline-flex items-center gap-1.5 text-[13px] text-ink dark:text-[#f5f2ea] cursor-pointer">
-          <input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} /> <Trans>Mine</Trans>
-        </label>
+        {!light && (
+          <label className="inline-flex items-center gap-1.5 text-[13px] text-ink dark:text-[#f5f2ea] cursor-pointer">
+            <input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} /> <Trans>Mine</Trans>
+          </label>
+        )}
         <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t`Search (title, name, lab…)`} className="input-soft !h-9 !py-1 text-[13px] w-56" />
         <div className="flex-1" />
         <PixelBtn onClick={reload} disabled={loading} title={t`Re-reads the task list`}>
           {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <RotateCw className="w-4 h-4" />} <Trans>Refresh</Trans>
         </PixelBtn>
-        <PixelBtn onClick={runDetection} disabled={!!detect?.running} title={t`Runs the detection rules (two ORCID / IdHAL / Scopus profiles, LDAP departures with an open IdRef affiliation) from the alignment caches; situations gone since the last run are closed automatically`}>
+        {!light && <PixelBtn onClick={runDetection} disabled={!!detect?.running} title={t`Runs the detection rules (two ORCID / IdHAL / Scopus profiles, LDAP departures with an open IdRef affiliation) from the alignment caches; situations gone since the last run are closed automatically`}>
           {detect?.running ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Radar className="w-4 h-4" />}
           {detect?.running ? t`Detecting…` : t`Run detection`}
-        </PixelBtn>
-        {onResearchersChanged && batchDepartures.length > 0 && (
+        </PixelBtn>}
+        {!light && onResearchersChanged && batchDepartures.length > 0 && (
           <PixelBtn onClick={() => setBulkDepartures(batchDepartures)} title={t`Reports the end of employment proposed by the career path on the confirmed or declared departures, after review`}>
             <CalendarCheck className="w-4 h-4" /> <Trans>Departures in batch ({batchDepartures.length})</Trans>
           </PixelBtn>
         )}
-        {onMergeSeries && mergeSeries.length > 0 && (
+        {!light && onMergeSeries && mergeSeries.length > 0 && (
           <PixelBtn onClick={() => onMergeSeries(mergeSeries)} title={t`Opens the merge assistant on each « same person » duplicate in turn: every merge is still reviewed and confirmed`}>
             <GitMerge className="w-4 h-4" /> <Trans>Merge in series ({mergeSeries.length})</Trans>
           </PixelBtn>
         )}
-        <PixelBtn onClick={onNewTask} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong">
-          <Plus className="w-4 h-4" /> <Trans>New task</Trans>
-        </PixelBtn>
+        {!light && (
+          <PixelBtn onClick={onNewTask} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong">
+            <Plus className="w-4 h-4" /> <Trans>New task</Trans>
+          </PixelBtn>
+        )}
       </div>
       {(detectError || (detect && !detect.running && !detect.error)) && (
         <p className={`px-4 md:px-7 pb-2 text-[12px] font-semibold ${detectError ? 'text-[#b23b3b] dark:text-[#f08c8c]' : 'text-muted dark:text-[#8f897c]'}`}>
@@ -246,10 +276,10 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
                       <th className="text-left px-3 py-2 w-6" />
                       <th className="text-left px-3 py-2"><Trans>Task</Trans></th>
                       <th className="text-left px-3 py-2"><Trans>Researcher</Trans></th>
-                      <th className="text-left px-3 py-2"><Trans>Base</Trans></th>
-                      <th className="text-left px-3 py-2"><Trans>Channel</Trans></th>
+                      {!light && <th className="text-left px-3 py-2"><Trans>Base</Trans></th>}
+                      {!light && <th className="text-left px-3 py-2"><Trans>Channel</Trans></th>}
                       <th className="text-left px-3 py-2"><Trans>Status</Trans></th>
-                      <th className="text-left px-3 py-2"><Trans>Assigned</Trans></th>
+                      {!light && <th className="text-left px-3 py-2"><Trans>Assigned</Trans></th>}
                       <th className="text-left px-3 py-2"><Trans>Created</Trans></th>
                     </tr>
                   </thead>
@@ -261,8 +291,8 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
                           <td className="px-3 py-2">
                             <div className="font-semibold text-ink dark:text-[#f5f2ea]">{x.titre}</div>
                             <div className="text-[11px] text-muted-light dark:text-[#8f897c]">
-                              {isTaskType(x.type) ? i18n._(TASK_TYPES[x.type].label) : x.type}
-                              {x.priorite === 'haute' && <span className="ml-2 font-bold text-[#b23b3b] dark:text-[#f08c8c]">{i18n._(PRIORITY_LABELS.haute)}</span>}
+                              {light && isTaskType(x.type) && TASK_GUIDANCE[x.type] ? i18n._(TASK_GUIDANCE[x.type]!.why) : isTaskType(x.type) ? i18n._(TASK_TYPES[x.type].label) : x.type}
+                              {!light && x.priorite === 'haute' && <span className="ml-2 font-bold text-[#b23b3b] dark:text-[#f08c8c]">{i18n._(PRIORITY_LABELS.haute)}</span>}
                               {x.origine.startsWith('regle:') && <span className="ml-2 px-1.5 py-0.5 rounded-full bg-accent/20 text-ink dark:text-[#f5f2ea] font-bold" title={t`Generated by a detection rule — closed automatically when the situation disappears`}><Trans>auto</Trans></span>}
                             </div>
                           </td>
@@ -278,16 +308,16 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
                             )}
                             {x.labo && <div className="text-[11px] text-muted-light dark:text-[#8f897c]">{x.labo}</div>}
                           </td>
-                          <td className="px-3 py-2">{x.base}</td>
-                          <td className="px-3 py-2 text-muted dark:text-[#8f897c]">{x.canal in CANAL_LABELS ? i18n._(CANAL_LABELS[x.canal as TaskCanal]) : x.canal}</td>
+                          {!light && <td className="px-3 py-2">{x.base}</td>}
+                          {!light && <td className="px-3 py-2 text-muted dark:text-[#8f897c]">{x.canal in CANAL_LABELS ? i18n._(CANAL_LABELS[x.canal as TaskCanal]) : x.canal}</td>}
                           <td className="px-3 py-2"><span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${STATUS_TONE[x.statut]}`}>{i18n._(STATUS_LABELS[x.statut])}</span></td>
-                          <td className="px-3 py-2 text-muted dark:text-[#8f897c]">{x.assignee || x.pris_par || '—'}</td>
+                          {!light && <td className="px-3 py-2 text-muted dark:text-[#8f897c]">{x.assignee || x.pris_par || '—'}</td>}
                           <td className="px-3 py-2 text-muted dark:text-[#8f897c] whitespace-nowrap">{fmtDateTime(x.cree_le, SHORT_DATE_TIME)}</td>
                         </tr>
                         {openId === x.id && (
                           <tr className="border-t border-ink/5 dark:border-white/5 bg-white/50 dark:bg-white/[.03]">
-                            <td colSpan={8} className="px-4 py-4">
-                              <TaskDetail task={x} me={me} researcher={resolveResearcher(x)} onTransition={transition} onPatch={patch}
+                            <td colSpan={light ? 5 : 8} className="px-4 py-4">
+                              <TaskDetail task={x} me={me} light={light} researcher={resolveResearcher(x)} onTransition={transition} onPatch={patch}
                                 mergePairs={onMerge ? mergePairsOf(x, rowIdOfUid) : []} onMerge={onMerge}
                                 onCreate={create} onUidSwitched={onUidSwitched}
                                 qualifyRows={qualifyRowsOf(x)} onQualify={onQualify} />
@@ -329,7 +359,9 @@ const TaskDetail: React.FC<{
   /** « Affiliations to qualify » task: the person's rows, and the qualification. */
   qualifyRows: QualifyRow[];
   onQualify?: QualifyHandler;
-}> = ({ task, me, researcher, onTransition, onPatch, mergePairs, onMerge, onCreate, onUidSwitched, qualifyRows, onQualify }) => {
+  /** Correspondent view: no assignment, no uid switch (a central team task). */
+  light: boolean;
+}> = ({ task, me, researcher, onTransition, onPatch, mergePairs, onMerge, onCreate, onUidSwitched, qualifyRows, onQualify, light }) => {
   const { t, i18n } = useLingui();
   const [events, setEvents] = useState<TaskEvent[] | null>(null);
   const [pending, setPending] = useState<PendingAction>(null);
@@ -361,7 +393,8 @@ const TaskDetail: React.FC<{
   // « Switch to the LDAP uid » (annuaire_uid_ldap, docs/decisions/0008-statut-en-trois-axes.md): rewrites
   // uid_dyna on every row of the record, opens the SoVisu+ follow-up when the record had a former uid (ext_…
   // or student account E…U, both exported to SoVisu+), then closes the task.
-  const uidSwitch = isOpenStatus(task.statut) ? uidSwitchOf(task) : null;
+  const uidSwitch = !light && isOpenStatus(task.statut) ? uidSwitchOf(task) : null;
+  const guidance = isTaskType(task.type) ? TASK_GUIDANCE[task.type] : undefined;
   const switchFrom = task.uid_dyna || '—';
   const switchTo = uidSwitch?.to ?? '';
   const [confirmSwitch, setConfirmSwitch] = useState(false);
@@ -404,6 +437,12 @@ const TaskDetail: React.FC<{
           {task.origine && task.origine !== 'manuel' && <span className="italic">{task.origine}</span>}
           {task.verifie_le && <span><Trans>Verified</Trans> {fmtDateTime(task.verifie_le, SHORT_DATE_TIME)}</span>}
         </div>
+        {guidance && (
+          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-2xl bg-accent/10 px-3 py-2">
+            <dt className="font-semibold text-ink dark:text-[#f5f2ea]"><Trans>Why</Trans></dt><dd className="text-ink dark:text-[#f5f2ea]">{i18n._(guidance.why)}</dd>
+            <dt className="font-semibold text-ink dark:text-[#f5f2ea]"><Trans>What to do</Trans></dt><dd className="text-ink dark:text-[#f5f2ea]">{i18n._(guidance.todo)}</dd>
+          </dl>
+        )}
         {task.description && <p className="whitespace-pre-wrap text-ink dark:text-[#f5f2ea]">{task.description}</p>}
         {task.statut === 'en_attente' && task.attente_motif && <p><Trans>Waiting for:</Trans> <i>{task.attente_motif}</i></p>}
         {task.resolution && <p><Trans>Resolution:</Trans> <i>{task.resolution}</i></p>}
@@ -465,11 +504,11 @@ const TaskDetail: React.FC<{
             </div>
           </div>
         )}
-        <div className="flex flex-wrap items-center gap-2">
+        {!light && <div className="flex flex-wrap items-center gap-2">
           <AssigneeSelect value={assignee} onChange={setAssignee} className="input-soft !h-8 !py-1 text-[12px] w-56" />
           <button className="btn-pill h-8 text-[12px]" disabled={busy || assignee.trim() === (task.assignee || '')} onClick={() => run(() => onPatch(task.id, { assignee: assignee.trim() }))}><Trans>Reassign</Trans></button>
           {me && assignee.trim() !== me && <button className="btn-pill h-8 text-[12px]" disabled={busy} onClick={() => { setAssignee(me); run(() => onPatch(task.id, { assignee: me })); }}><Trans>Assign to me</Trans></button>}
-        </div>
+        </div>}
         {hasTaskEmail(task.type) && (
           <TaskEmailPanel task={task} researcher={researcher} busy={busy} onSent={(subject) => run(async () => {
             await TasksApi.addEvent(task.id, 'email_prepare', subject);
