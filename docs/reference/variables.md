@@ -47,7 +47,7 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 | `DRUID_GRAPH_ACCEPTED_TYPES` | bibliothèque | *(vide)* | [oui](../exploitation/configuration.md) | `lib/graph/publisher.ts:33` |
 | `DRUID_GRAPH_ACTIONS` | bibliothèque | `off` | [oui](../exploitation/configuration.md) | `lib/graph/publisher.ts:25` |
 | `DRUID_GRAPH_EXCHANGE` | scripts, serveur | `graph` | [oui](../exploitation/configuration.md) | `scripts/graph_publish.ts:31`, `server.cjs:3322` |
-| `DRUID_GRAPH_INBOUND` | bibliothèque | `off` | [oui](../exploitation/configuration.md) | `lib/graph/inboundPg.ts:24` |
+| `DRUID_GRAPH_INBOUND` | bibliothèque | `off` | [oui](../exploitation/configuration.md) | `lib/graph/inboundPg.ts:25` |
 | `DRUID_GRAPH_INBOUND_QUEUE` | scripts | `druid-person-actions` | [oui](../exploitation/configuration.md) | `scripts/graph_consume.ts:29` |
 | `DRUID_INSTANCE` | scripts, serveur | *(vide)*, `centrale`, `nantes` | [oui](../exploitation/configuration.md) | `scripts/prepare-cloudflare-assets.cjs:59`, `scripts/seed_demo_on_pages.cjs:22`, `server.cjs:143` |
 | `DRUID_INSTANCES` | scripts | *(vide)* |  | `scripts/prepare-cloudflare-assets.cjs:56` |
