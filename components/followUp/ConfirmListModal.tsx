@@ -108,7 +108,7 @@ export const ConfirmListModal: React.FC<Props> = ({ lab, onClose, onWritten }) =
   const tab = (on: boolean) => `inline-flex items-center gap-2 h-9 px-3.5 rounded-full font-disp text-[13px] font-semibold transition-colors ${on
     ? 'bg-accent border border-accent-strong text-ink' : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted dark:text-[#8f897c] hover:bg-white dark:hover:bg-white/15'}`;
   const pickedCount = rows.filter((x) => picked.has(x.membershipId)).length;
-  const [neverCount, staleCount, pickedText] = [fmtNumber(never.length), fmtNumber(stale.length), fmtNumber(pickedCount)];
+  const [neverCount, staleCount] = [fmtNumber(never.length), fmtNumber(stale.length)];
 
   return createPortal(
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
@@ -145,7 +145,7 @@ export const ConfirmListModal: React.FC<Props> = ({ lab, onClose, onWritten }) =
                 <p className="text-[13px] text-muted"><Trans>Nothing in this list.</Trans></p>
               ) : (
                 <table className="w-full text-[13px] table-fixed">
-                  <colgroup><col className="w-10" /><col className="w-[26%]" /><col /><col className="w-[16rem]" /></colgroup>
+                  <colgroup><col className="w-10" /><col className="w-[26%]" /><col /><col className="w-[18rem]" /></colgroup>
                   <thead className="text-[11px] uppercase tracking-wide text-muted-lighter dark:text-[#8f897c]">
                     <tr>
                       <th className="px-2 py-1.5 text-left">
@@ -211,7 +211,7 @@ export const ConfirmListModal: React.FC<Props> = ({ lab, onClose, onWritten }) =
               <span><Plural value={rows.length} one="# membership" other="# memberships" /></span>
             </div>
             <PixelBtn disabled={busy || pickedCount === 0} onClick={confirmPicked} tone="bg-[#1f7a4d] text-white hover:bg-[#186540]">
-              <ShieldCheck className="w-4 h-4" /> <Trans>Confirm the {pickedText} ticked</Trans>
+              <ShieldCheck className="w-4 h-4" /> <Plural value={pickedCount} _0="Confirm the ticked rows" one="Confirm the ticked row" other="Confirm the # ticked rows" />
             </PixelBtn>
           </footer>
         )}

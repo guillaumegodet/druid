@@ -19306,10 +19306,6 @@ msgstr "Record"
 msgid "{0, plural, one {# membership} other {# memberships}}"
 msgstr "{0, plural, one {# membership} other {# memberships}}"
 
-#: components/followUp/ConfirmListModal.tsx:214
-msgid "Confirm the {pickedText} ticked"
-msgstr "Confirm the {pickedText} ticked"
-
 #: components/followUp/FollowUpPage.tsx:233
 msgid "Confirm my list"
 msgstr "Confirm my list"
@@ -19317,3 +19313,7 @@ msgstr "Confirm my list"
 #: components/followUp/FollowUpPage.tsx:236
 msgid "Choose a lab to confirm its list."
 msgstr "Choose a lab to confirm its list."
+
+#: components/followUp/ConfirmListModal.tsx:214
+msgid "{pickedCount, plural, =0 {Confirm the ticked rows} one {Confirm the ticked row} other {Confirm the # ticked rows}}"
+msgstr "{pickedCount, plural, =0 {Confirm the ticked rows} one {Confirm the ticked row} other {Confirm the # ticked rows}}"
