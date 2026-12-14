@@ -12,6 +12,12 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Ajouté
+- **« Mon suivi » : « Confirmer ma liste ».** Sous la jauge « Appartenances confirmées », la gestion d'un laboratoire
+  ouvre les appartenances en cours jamais confirmées ou à reconfirmer (plus de 18 mois), coche les personnes toujours
+  membres et les confirme en une fois ; une personne partie se déclare avec sa date de fin d'appartenance. La
+  présence n'est jamais saisie.
+
 ### Corrigé
 - **« Ouvrir le lien » des tâches d'une fiche sans uid** : le lien (`?id=g<n>`) renvoyait à la liste des chercheurs
   au lieu d'ouvrir la fiche (arrivées à compléter, doctorants docteurs, signaux de parcours). Druid ouvre désormais

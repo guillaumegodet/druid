@@ -382,6 +382,14 @@ export const createDirectoryApi = (): Hono<Env> => {
     if (!(UNKNOWN_FIELDS as readonly string[]).includes(field)) return c.json({ error: 'Invalid field' }, 400, NO_STORE);
     return c.json({ items: await c.env.commands!.followUpMissing({ lab, field: field as UnknownField }, ctxOf(c)) }, 200, NO_STORE);
   });
+  // « Confirm my list »: current memberships of one lab of the user's scope (`?lab=`) never confirmed or confirmed more
+  // than 18 months ago, never confirmed first ({ items }). The confirmation itself goes through POST people/confirmations.
+  writes.get('/follow-up/unconfirmed', async (c) => {
+    const lab = String(c.req.query('lab') || '').trim();
+    if (!c.env.commands) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
+    if (!lab) return c.json({ error: 'Invalid labs' }, 400, NO_STORE);
+    return c.json({ items: await c.env.commands!.followUpUnconfirmed({ lab }, ctxOf(c)) }, 200, NO_STORE);
+  });
   // Confirms Druid's proposal of one group on memberships of the user's labs (membership type, arrival date)
   // → { updated, skipped }: a membership whose proposal changed meanwhile is skipped.
   writes.post('/follow-up/proposals', async (c) => {

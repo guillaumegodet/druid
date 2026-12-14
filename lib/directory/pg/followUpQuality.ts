@@ -11,7 +11,7 @@ import { normalizeAcronym } from '../../normalize';
 import { normalizeFuzzyDate } from '../../dates';
 import { resolveStructures } from './recordFields';
 import { observeGradeRule } from './fieldValues';
-import { computeQuality, isCurrentMembership, membershipIdOf, missingMemberships, proposalFor, UNKNOWN_FIELDS, type UnknownAnswers, type UnknownField } from '../../followUpQuality';
+import { computeQuality, isCurrentMembership, membershipIdOf, missingMemberships, proposalFor, unconfirmedMemberships, UNKNOWN_FIELDS, type UnknownAnswers, type UnknownField } from '../../followUpQuality';
 import type { CommandContext, DirectoryCommands, DirectoryRepository, DirectoryScope } from '../ports';
 
 interface FollowUpQualityDeps {
@@ -22,7 +22,7 @@ interface FollowUpQualityDeps {
   membershipsInScope: (trx: Transaction<DB>, scope: DirectoryScope, ids: number[]) => Promise<{ id: string; type: string | null; start_date: string | null; lab_label: string | null; person_id: string }[]>;
 }
 
-type QualityCommands = Pick<DirectoryCommands, 'followUpQuality' | 'followUpMissing' | 'confirmFollowUpProposals' | 'setMembershipUnknown' | 'completeMembership'>;
+type QualityCommands = Pick<DirectoryCommands, 'followUpQuality' | 'followUpMissing' | 'followUpUnconfirmed' | 'confirmFollowUpProposals' | 'setMembershipUnknown' | 'completeMembership'>;
 
 /** Audited field of the record for each written membership field. */
 const AUDIT_FIELD = { membership_type: 'membership_type', arrival_date: 'affiliation_start_date', team: 'team' } as const;
@@ -60,6 +60,12 @@ export const followUpQualityCommands = ({ db, repository, today, writing, member
     if (!wanted) throw new ApiError(400, 'Invalid labs');
     const [people, unknown] = await Promise.all([repository.people(ctx.scope), readUnknown(db)]);
     return missingMemberships(people.items, unknown, wanted, field, today());
+  },
+
+  followUpUnconfirmed: async ({ lab }, ctx) => {
+    const [wanted] = labsInScope([lab], ctx.scope);
+    if (!wanted) throw new ApiError(400, 'Invalid labs');
+    return unconfirmedMemberships((await repository.people(ctx.scope)).items, wanted, today());
   },
 
   // The proposals are computed again from the records: an id whose proposal changed or vanished (written meanwhile,

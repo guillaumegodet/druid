@@ -269,6 +269,19 @@ seule).
     pour une arrivée depuis 2020, équipe d'un autre laboratoire) bloque l'enregistrement de la page. Chaque ligne
     passe par `completeMembership` (règle 30). La liste et les jauges se rechargent après chaque écriture.
 
+### Confirmer la liste du labo
+
+33. Sous la jauge « Appartenances confirmées », **« Confirmer ma liste »** (gestion d'un seul laboratoire choisi,
+    instance en écriture) ouvre `components/followUp/ConfirmListModal.tsx` : les appartenances en cours du labo jamais
+    confirmées ou confirmées depuis plus de 18 mois, mêmes critères que la jauge (`GET /api/v1/follow-up/unconfirmed?lab=`,
+    `unconfirmedMemberships`, 403 hors périmètre). Deux onglets, « Jamais confirmées » (arrivées les plus récentes
+    d'abord) et « À reconfirmer » (date de la dernière confirmation affichée), 25 lignes par page.
+34. Les lignes cochées se confirment en une écriture (`POST /api/v1/people/confirmations`, `confirmMemberships`) avec
+    la date du jour et la source « Confirmée par le labo (Druid) » ; l'auteur est le compte connecté.
+    « Déclarer un départ » écrit la fin d'appartenance (`endDate`, obligatoire, date imprécise admise) par le même
+    port. La présence n'est jamais saisie : elle reste déduite des sources et des dates. Chaque écriture recompte
+    la page.
+
 ## Tâches planifiées liées
 
 `sync_tasks.cjs --apply` chaque nuit, après les alignements dont il lit les caches. Relancé, il ne crée aucun doublon

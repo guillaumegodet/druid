@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, CircleCheck, Compass, RefreshCw } from 'lucide-react';
+import { ArrowRight, CircleCheck, Compass, RefreshCw, ShieldCheck } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
@@ -14,6 +14,7 @@ import type { FollowUpLabSummary } from '../../lib/followUpSummary';
 import type { IndicatorSummary, LabQuality, QualityIndicator, UnknownField } from '../../lib/followUpQuality';
 import { COMPLETABLE_INDICATORS, proposedTotal, teamsOfLab } from '../../lib/followUpActions';
 import { QualityCampaign } from './QualityCampaign';
+import { ConfirmListModal } from './ConfirmListModal';
 import { DirectoryApi } from '../../lib/directoryApi';
 import { fmtDate, fmtDateTime, fmtNumber, ratioPct, SHORT_DATE_TIME } from '../../lib/format';
 import {
@@ -144,7 +145,11 @@ export const FollowUpPage: React.FC<Props> = ({ state, institutionWide, openerOf
             </section>
           );
         })}
-        {summary && audiences.includes('management') && <MembershipsGauge labs={selected.filter((l) => l.roles.includes('management'))} />}
+        {summary && audiences.includes('management') && (
+          <MembershipsGauge labs={selected.filter((l) => l.roles.includes('management'))}
+            confirmLab={onDirectoryChanged && qualityLab?.roles.includes('management') ? qualityLab.lab : null}
+            onWritten={() => { reload(); onDirectoryChanged?.(); }} />
+        )}
         {summary && qualityLab && <QualityBlock lab={qualityLab} structures={structures} onDirectoryChanged={onDirectoryChanged} />}
         {summary && selected.length > 1 && <LabTable labs={selected} onPick={setLab} />}
       </div>
@@ -207,9 +212,13 @@ const ActionCard: React.FC<{ family: FollowUpFamily; count: number; lab: string 
 };
 
 /** Confirmation of the current memberships by a reliable list: a gauge, never counted in the badge (D7). */
-const MembershipsGauge: React.FC<{ labs: FollowUpLabSummary[] }> = ({ labs }) => {
+/** Confirmation of the current memberships; « Confirm my list » (ConfirmListModal) for one lab managed, when writable. */
+const MembershipsGauge: React.FC<{ labs: FollowUpLabSummary[]; confirmLab: string | null; onWritten: () => void }> = ({ labs, confirmLab, onWritten }) => {
   const m = membershipsOf(labs);
+  const [open, setOpen] = useState(false);
+  useEffect(() => { setOpen(false); }, [confirmLab]);
   if (!m.current) return null;
+  const toConfirm = m.notConfirmed + m.toReconfirm;
   const confirmed = m.current - m.notConfirmed;
   const [current, notConfirmed, recent, toReconfirm] = [m.current, m.notConfirmed, m.recentNotConfirmed, m.toReconfirm].map((n) => fmtNumber(n));
   return (
@@ -219,6 +228,14 @@ const MembershipsGauge: React.FC<{ labs: FollowUpLabSummary[] }> = ({ labs }) =>
       <p className="text-[13px] text-muted dark:text-[#8f897c]">
         <Trans>{current} current memberships: {notConfirmed} not confirmed by a reliable list, of which {recent} began less than a year ago; {toReconfirm} to confirm again (more than 18 months).</Trans>
       </p>
+      {toConfirm > 0 && (confirmLab ? (
+        <div>
+          <button onClick={() => setOpen(true)} className="btn-pill"><ShieldCheck className="w-4 h-4" /> <Trans>Confirm my list</Trans></button>
+        </div>
+      ) : labs.length > 1 && (
+        <p className="text-[12px] text-muted-light dark:text-[#8f897c]"><Trans>Choose a lab to confirm its list.</Trans></p>
+      ))}
+      {open && confirmLab && <ConfirmListModal lab={confirmLab} onClose={() => setOpen(false)} onWritten={onWritten} />}
     </section>
   );
 };

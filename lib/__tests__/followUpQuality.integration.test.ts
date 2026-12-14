@@ -169,4 +169,43 @@ describe.skipIf(!url)('« Mon suivi » quality commands', () => {
       audit: [{ rows: [got.id], fields: ['membership_type', 'team', 'affiliation_start_date_unknown'] }],
     });
   });
+
+  it('« Confirm my list »: lists the memberships to confirm of one lab, until confirmed or ended', async () => {
+    const directory = transformDirectory(gristDirectoryFixture());
+    const got: Record<string, unknown> = {};
+    await expect(db!.transaction().execute(async (trx) => {
+      await sql`SELECT pg_advisory_xact_lock(726104)`.execute(trx);
+      await loadDirectory(trx, directory.rows, directory.report);
+      const repo = createPgDirectoryRepository({ db: trx });
+      const commands = createPgDirectoryCommands({ db: trx, repository: repo, today: () => '2026-12-12' });
+      const create = async (uid: string) => (await commands.createPerson({
+        uid, lastName: uid, firstName: 'Test', affiliations: [{ structureName: 'LAB2', isPrimary: true, startDate: '2024' }],
+        employment: {}, identifiers: {}, socials: {}, profiles: {}, validation: { validated: false, validationScope: [] },
+      } as any, ctxOf())).recordId;
+      const [a, b] = [await create('q-confirm-a'), await create('q-confirm-b')];
+      const listed = async (ctx = lab('lab2')) => attempt(commands.followUpUnconfirmed({ lab: 'LAB2' }, ctx)
+        .then((items) => items.filter((x) => x.membershipId === a || x.membershipId === b).map((x) => [x.membershipId === a ? 'a' : 'b', x.confirmedOn])));
+      got.before = await listed();
+      got.otherLab = await listed(lab('lab1'));
+      // A confirmation of today takes `a` out; one older than 18 months puts `b` in « to confirm again ».
+      got.confirmed = await commands.confirmMemberships([
+        { recordId: a, confirmation: { date: '2026-12-12', source: 'Confirmed by the lab (Druid)' } },
+        { recordId: b, confirmation: { date: '2025-01-10' } },
+      ], lab('lab2'));
+      got.afterConfirm = await listed();
+      // A departure in the past ends the membership: no longer current, no longer to confirm.
+      got.departed = await commands.confirmMemberships([{ recordId: b, endDate: '2026-11' }], lab('lab2'));
+      got.afterDeparture = await listed();
+      throw new Rollback();
+    })).rejects.toBeInstanceOf(Rollback);
+
+    expect(got).toEqual({
+      before: [['a', null], ['b', null]],
+      otherLab: '403 Forbidden',
+      confirmed: 2,
+      afterConfirm: [['b', '2025-01-10']],
+      departed: 1,
+      afterDeparture: [],
+    });
+  });
 });
