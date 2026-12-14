@@ -86,8 +86,12 @@ describe.skipIf(!url)('DirectoryRepository reads', () => {
 
     const people = got.people as any[];
     expect(people.map((p) => [p.id, p.gristRowId, p.affiliations.length])).toEqual([
-      ['dupont-a', 101, 2], [expect.stringMatching(/^ext_martin-b/), 103, 1], ['ext_durand-c', 104, 1], ['Petit-D', 105, 1],
+      ['dupont-a', 101, 2], [expect.stringMatching(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/), 103, 1],
+      ['ext_durand-c', 104, 1], ['Petit-D', 105, 1],
     ]);
+    // A record without uid is designated by the UUID of its person (docs plan-uid-externes, lot 1), never by its name.
+    const withoutUid = people.find((p) => p.gristRowId === 103);
+    expect(withoutUid?.id).toBe(withoutUid?.personId);
     // The record says where its merged values come from: the parse of mapDirectoryRows must keep the field
     // (v2.19.0 shipped without it: no provenance label in the record).
     expect(people.find((p) => p.id === 'dupont-a')?.fieldProvenance?.birthDate).toMatchObject({ source: 'ldap', conflicts: 0 });

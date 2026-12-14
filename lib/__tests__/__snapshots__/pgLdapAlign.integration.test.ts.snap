@@ -56,6 +56,7 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
         "hdrYear": "N/A",
         "pole": null,
       },
+      "personId": "4cdd1528-ee8e-5105-a026-661e7b57ed69",
       "photoUrl": "",
       "presence": "PRESENT",
       "profiles": {
@@ -132,6 +133,7 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
         "hdrYear": "",
         "pole": null,
       },
+      "personId": "cad840a0-5609-50d5-a22f-8a5e726a5ad8",
       "photoUrl": "",
       "presence": "PRESENT",
       "profiles": {
@@ -208,6 +210,7 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
         "hdrYear": "",
         "pole": null,
       },
+      "personId": "bda3cfb0-8d68-5f2f-b62c-ed63a8f2340e",
       "photoUrl": "",
       "presence": "PARTI",
       "profiles": {
@@ -284,6 +287,7 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
         "hdrYear": "",
         "pole": null,
       },
+      "personId": "1891a855-c6e4-5656-8b9b-96640373a4bd",
       "photoUrl": "",
       "presence": "PRESENT",
       "profiles": {
@@ -360,6 +364,7 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
         "hdrYear": "",
         "pole": null,
       },
+      "personId": "881a6515-aa0d-530f-b5d0-4bba3fc706a9",
       "photoUrl": "",
       "presence": "DEPART",
       "profiles": {
@@ -436,6 +441,7 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
         "hdrYear": "",
         "pole": null,
       },
+      "personId": "a885ebed-c8ae-5194-9b1c-280a3bbe7765",
       "photoUrl": "",
       "presence": "PARTI",
       "profiles": {
@@ -512,6 +518,7 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
         "hdrYear": "",
         "pole": null,
       },
+      "personId": "f0ee03ed-252d-5560-b039-65fe6e78f334",
       "photoUrl": "",
       "presence": "PARTI",
       "profiles": {
@@ -970,7 +977,7 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
         },
       },
     ],
-    "state": "4b68b3f1d44fdbad",
+    "state": "5015f438069b260a",
     "step": "LDAP diff, then apply every proposed update",
   },
   {
@@ -1048,7 +1055,7 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
       },
       "403 Forbidden",
     ],
-    "state": "b84315c88a1a6683",
+    "state": "e8114b3dd80010e2",
     "step": "LDAP candidates: diff, apply (a forged uid and an ambiguous choice), refusals",
   },
   {
@@ -1061,7 +1068,7 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
       },
       "403 Forbidden",
     ],
-    "state": "81349802313ec06d",
+    "state": "cabd2a7d2458f7d0",
     "step": "mark departed: a single-row record, an unknown uid",
   },
   {
@@ -1192,7 +1199,7 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
         },
       },
     ],
-    "state": "201dc4b01a0f7372",
+    "state": "75dafc49e2e36033",
     "step": "structures: diff, apply updates and creations, diff after",
   },
   {
@@ -1904,7 +1911,7 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
       "403 Forbidden",
       "404 Replaced IdRef record not found: 999999999",
     ],
-    "state": "201dc4b01a0f7372",
+    "state": "75dafc49e2e36033",
     "step": "alignment diffs (search, verify) and refusals",
   },
   {
@@ -1933,7 +1940,7 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
       "404 Not found",
       "404 Replaced IdRef record not found: 999999999",
     ],
-    "state": "201dc4b01a0f7372",
+    "state": "75dafc49e2e36033",
     "step": "alignment of a correspondent: its records only, forged rows refused",
   },
   {
@@ -2399,7 +2406,7 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
         ],
       },
     ],
-    "state": "2bec4a33a13bbfa9",
+    "state": "8617641b7b17946f",
     "step": "reject candidates (ambiguous ones, the strong IdRef one), then change the decision",
   },
   {
@@ -2752,7 +2759,7 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
         ],
       },
     ],
-    "state": "c684263b7833b782",
+    "state": "c08f9de6ad661b3e",
     "step": "apply the selection: every strong candidate, the first ambiguous one",
   },
   {
@@ -3054,7 +3061,7 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
         ],
       },
     ],
-    "state": "ba804a051b96a1a5",
+    "state": "51da418d9d48704b",
     "step": "verify: the replaced IdRef record, the name mismatch confirmed",
   },
 ]

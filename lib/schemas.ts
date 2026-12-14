@@ -84,6 +84,8 @@ const FieldProvenanceSchema = z.object({
 
 export const ResearcherSchema = z.object({
   id: z.string(),
+  personId: z.string().optional(),
+  formerUid: z.string().optional(),
   uid: z.string().optional().nullable(),
   hrId: z.string().optional().nullable(),
   gristRowId: z.number().optional(),

@@ -24,6 +24,9 @@ export interface DirectoryRow {
   /** Person the row belongs to when the store knows it (PostgreSQL person id): groups the rows of a person without
    *  uid_dyna (an establishment without LDAP). Grist rows have none: the uid alone groups them. */
   personKey?: string;
+  /** Former uid of the person (`person.extra.former_uid`): an `ext_` uid withdrawn when the record lost it
+   *  (docs plan-uid-externes D2), still served by old URLs. '' when none. */
+  formerUid?: string;
   lastName: string;
   firstName: string;
   /** Civility as stored (« Mme », « M. », F, M…): normalized here. */
@@ -106,54 +109,37 @@ export function groupQualifiedRows(researchers: any[], rowRole: Record<number, R
   return drop.size ? researchers.filter((r) => !drop.has(r.gristRowId)) : researchers;
 }
 
-/** Lowercase ASCII slug used to build an ext_ identifier (accents removed, non-alphanumerics -> '-'). */
-const slugForExtId = (s: string): string =>
-  (s || '')
-    .normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .toLowerCase().trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-
 /**
- * Assigns the public/central identifier of each researcher (in-place mutation).
- * - real uid_dyna present: id = uid (1st record). Duplicate uids (≈17): the 1st keeps the bare uid
- * (served by the URL), the next ones take `uid-<rowId>` to stay navigable/unique → counted in the log.
- * - No uid (records outside the LDAP directory): synthetic id `ext_<name>-<first-name initial>`,
- * suffixed with the rowId on collision. NB: for harvestable externals, this same `ext_`
- * is now PERSISTED in uid_dyna (+ people.csv) → they go through the « real uid » branch
- * above; the synthetic computation is only a fallback for externals without uid_dyna.
+ * Assigns the public identifier of each researcher, the key of its URL (in-place mutation).
+ * - uid (LDAP account) present: id = uid on the 1st record. Duplicate uids (rows of a person not grouped by
+ *   groupQualifiedRows): the next ones take `uid-<rowId>` to stay navigable/unique → counted in the log.
+ * - No uid: id = UUID of the person (`personId`), the same key everywhere (docs plan-uid-externes). Rows of the same
+ *   person not grouped: the next ones take `g<rowId>`, which the URL also opens (lib/researcherUrlId.ts). Without a
+ *   person id (a row built outside the store, tests): `g<rowId>`.
  */
-function assignPublicIds(researchers: any[]): void {
-  const used = new Set<string>();
+export function assignPublicIds(researchers: any[]): void {
   const uidSeen = new Set<string>();
   const dupUids = new Set<string>();
+  const personSeen = new Set<string>();
 
-  // 1) Records with a real uid
   for (const r of researchers) {
-    if (!r.uid) continue;
-    if (!uidSeen.has(r.uid)) {
-      r.id = r.uid;
-      uidSeen.add(r.uid);
+    if (r.uid) {
+      if (!uidSeen.has(r.uid)) {
+        r.id = r.uid;
+        uidSeen.add(r.uid);
+      } else {
+        r.id = `${r.uid}-${r.gristRowId}`;
+        dupUids.add(r.uid);
+      }
+    } else if (r.personId && !personSeen.has(r.personId)) {
+      r.id = r.personId;
+      personSeen.add(r.personId);
     } else {
-      r.id = `${r.uid}-${r.gristRowId}`;
-      dupUids.add(r.uid);
+      r.id = `g${r.gristRowId}`;
     }
-    used.add(r.id);
   }
 
-  // 2) Records without uid -> synthetic identifier ext_<name>-<initial>
-  for (const r of researchers) {
-    if (r.id) continue;
-    const nom = slugForExtId(r.lastName);
-    const initiale = slugForExtId(r.firstName).charAt(0) || 'x';
-    const base = `ext_${nom || 'inconnu'}-${initiale}`;
-    let candidate = base;
-    if (used.has(candidate)) candidate = `${base}-${r.gristRowId}`;
-    r.id = candidate;
-    used.add(candidate);
-  }
-
-  // Count only: this now runs on the server, whose logs must not list people (the uids are listed by the
+  // Count only: this runs on the server, whose logs must not list people (the uids are listed by the
   // « affiliations to qualify » tasks).
   if (dupUids.size > 0) {
     console.warn(`[directory] ${dupUids.size} duplicated uid_dyna in the Annuaire: the URL opens the first record, the next ones get a suffixed id.`);
@@ -252,10 +238,11 @@ export function mapDirectoryRows(rows: DirectoryRow[], employers: EmployerIndex,
     const presence = derivePresence(presenceInput);
 
     return {
-      id: '',                 // filled after the map (real uid, otherwise ext_<name>-<initial>) — see assignPublicIds
+      id: '',                 // filled after the map (uid, otherwise the person's UUID) — see assignPublicIds
       gristRowId: row.rowId,  // record id, technical key of the writes
       uid: uid || '',
-      ...(row.personKey ? { personKey: row.personKey } : {}),
+      ...(row.personKey ? { personKey: row.personKey, personId: row.personKey } : {}),
+      ...(row.formerUid ? { formerUid: row.formerUid } : {}),
       civility: researcherCivility,
       lastName: row.lastName,
       firstName: row.firstName,
@@ -340,7 +327,7 @@ export function mapDirectoryRows(rows: DirectoryRow[], employers: EmployerIndex,
   const researchersGrouped = groupQualifiedRows(researchersMapped, rowRole, rowEnd);
   for (const r of researchersGrouped as any[]) delete r.personKey;
 
-  // Public/central identifier: real uid when present, otherwise ext_<name>-<initial>.
+  // Public identifier: uid when present, otherwise the person's UUID.
   // The record id (gristRowId) stays internal for writes. See useUrlState / updateResearcher.
   assignPublicIds(researchersGrouped);
 

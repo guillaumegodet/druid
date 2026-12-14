@@ -134,6 +134,7 @@ exports[`DirectoryRepository reads > people, structures, institutions, merges, A
         "hdrYear": "2012",
         "pole": null,
       },
+      "personId": "f0ea53ee-b286-5d93-8b38-d8adfe01d731",
       "photoUrl": "",
       "presence": "PRESENT",
       "profiles": {
@@ -189,7 +190,7 @@ exports[`DirectoryRepository reads > people, structures, institutions, merges, A
       "gristRowId": 103,
       "groups": [],
       "hrId": "",
-      "id": "ext_martin-b",
+      "id": "4cdd1528-ee8e-5105-a026-661e7b57ed69",
       "identifiers": {
         "halId": "",
         "halIdNum": "",
@@ -210,6 +211,7 @@ exports[`DirectoryRepository reads > people, structures, institutions, merges, A
         "hdrYear": "N/A",
         "pole": null,
       },
+      "personId": "4cdd1528-ee8e-5105-a026-661e7b57ed69",
       "photoUrl": "",
       "presence": "PRESENT",
       "profiles": {
@@ -286,6 +288,7 @@ exports[`DirectoryRepository reads > people, structures, institutions, merges, A
         "hdrYear": "",
         "pole": null,
       },
+      "personId": "cad840a0-5609-50d5-a22f-8a5e726a5ad8",
       "photoUrl": "",
       "presence": "PRESENT",
       "profiles": {
@@ -362,6 +365,7 @@ exports[`DirectoryRepository reads > people, structures, institutions, merges, A
         "hdrYear": "",
         "pole": null,
       },
+      "personId": "bda3cfb0-8d68-5f2f-b62c-ed63a8f2340e",
       "photoUrl": "",
       "presence": "DEPART",
       "profiles": {
@@ -443,6 +447,7 @@ exports[`DirectoryRepository reads > people, structures, institutions, merges, A
         "hdrYear": "2012",
         "pole": null,
       },
+      "personId": "f0ea53ee-b286-5d93-8b38-d8adfe01d731",
       "photoUrl": "",
       "presence": "PRESENT",
       "profiles": {
@@ -521,6 +526,7 @@ exports[`DirectoryRepository reads > people, structures, institutions, merges, A
         "hdrYear": "",
         "pole": null,
       },
+      "personId": "bda3cfb0-8d68-5f2f-b62c-ed63a8f2340e",
       "photoUrl": "",
       "presence": "DEPART",
       "profiles": {

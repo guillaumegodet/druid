@@ -18,6 +18,14 @@ données à exécuter au déploiement).
   membres et les confirme en une fois ; une personne partie se déclare avec sa date de fin d'appartenance. La
   présence n'est jamais saisie.
 
+### Modifié
+- **Adresse d'une fiche sans uid : l'identifiant de la personne.** Une fiche sans compte LDAP (et sans uid `ext_…`
+  enregistré) ne prend plus un identifiant tiré du nom (`ext_<nom>-<initiale>`), qui changeait avec le nom ou à
+  l'arrivée d'un homonyme : son adresse porte l'identifiant (UUID) de la personne, stable. L'adresse ouvre aussi une
+  fiche par cet identifiant quand elle a un uid, et par son ancien uid quand il lui a été retiré. Le réseau de
+  cosignatures reprend la nouvelle clé à son prochain calcul : d'ici là, la section « Binômes » de ces fiches reste
+  vide.
+
 ### Corrigé
 - **« Ouvrir le lien » des tâches d'une fiche sans uid** : le lien (`?id=g<n>`) renvoyait à la liste des chercheurs
   au lieu d'ouvrir la fiche (arrivées à compléter, doctorants docteurs, signaux de parcours). Druid ouvre désormais
