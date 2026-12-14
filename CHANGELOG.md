@@ -19,6 +19,13 @@ données à exécuter au déploiement).
   présence n'est jamais saisie.
 
 ### Modifié
+- **Écran des tâches allégé (filtres).** Dans « À traiter › Tâches » et « Tâches de mes labos », une bascule « À faire /
+  En attente / Closes » remplace la liste des statuts et les quatre compteurs (« En cours » compte avec « À faire ») ;
+  les familles s'affichent en pastilles avec leur nombre. Côté équipe centrale, base, canal, type (une fois une
+  famille choisie) et « Les miennes » passent dans « Plus de filtres », affichés en pastilles qu'on retire d'un clic ;
+  détection, départs en lot et fusion en série passent dans le menu « Outils », et le traitement en lot revient en
+  bandeau dans la famille « Départs à confirmer » ou « Équipe centrale ». La liste s'ouvre sur « À faire »
+  (auparavant : toutes les tâches ouvertes).
 - **Adresse d'une fiche sans uid : l'identifiant de la personne.** Une fiche sans compte LDAP (et sans uid `ext_…`
   enregistré) ne prend plus un identifiant tiré du nom (`ext_<nom>-<initiale>`), qui changeait avec le nom ou à
   l'arrivée d'un homonyme : son adresse porte l'identifiant (UUID) de la personne, stable. L'adresse ouvre aussi une

@@ -1,6 +1,7 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { useLingui } from '@lingui/react/macro';
+import { useDismiss } from '../../hooks/useDismiss';
 
 interface MultiSelectFilterProps {
   label: string;
@@ -20,19 +21,7 @@ export const MultiSelectFilter: React.FC<MultiSelectFilterProps> = ({ label, opt
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!open) return;
-    const handler = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
-    document.addEventListener('mousedown', handler);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mousedown', handler);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [open]);
+  useDismiss(ref, open, () => setOpen(false));
 
   const toggle = (val: string) => {
     if (selected.includes(val)) onChange(selected.filter(v => v !== val));

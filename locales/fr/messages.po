@@ -19321,3 +19321,33 @@ msgstr "Choisissez un laboratoire pour confirmer sa liste."
 #: components/followUp/ConfirmListModal.tsx:214
 msgid "{pickedCount, plural, =0 {Confirm the ticked rows} one {Confirm the ticked row} other {Confirm the # ticked rows}}"
 msgstr "{pickedCount, plural, =0 {Confirmer les lignes cochées} one {Confirmer la ligne cochée} other {Confirmer les # lignes cochées}}"
+
+#: components/researchers/TasksPage.tsx:173
+msgid "Open (to do and waiting)"
+msgstr "Ouvertes (à faire et en attente)"
+
+#: components/researchers/TasksPage.tsx:176
+msgid "Base: {baseFilter}"
+msgstr "Base : {baseFilter}"
+
+#: components/researchers/TasksPage.tsx:211
+msgid "Tools"
+msgstr "Outils"
+
+#: components/researchers/TasksPage.tsx:277
+msgid "Choose a family first."
+msgstr "Choisissez d'abord une famille."
+
+#: components/researchers/TasksPage.tsx:296
+msgid "Clear the filters"
+msgstr "Effacer les filtres"
+
+#. placeholder {0}: batchDepartures.length
+#: components/researchers/TasksPage.tsx:301
+msgid "Departures confirmed by several sources or declared in ORCID: {0}. The date is proposed from the career path."
+msgstr "Départs confirmés par plusieurs sources ou déclarés dans ORCID : {0}. La date est proposée d'après le parcours."
+
+#. placeholder {0}: mergeSeries.length
+#: components/researchers/TasksPage.tsx:310
+msgid "Duplicates of the same person: {0}. The merge assistant opens on each pair in turn, every merge is reviewed and confirmed."
+msgstr "Doublons d'une même personne : {0}. L'assistant de fusion s'ouvre sur chaque paire tour à tour ; chaque fusion est vérifiée puis confirmée."
