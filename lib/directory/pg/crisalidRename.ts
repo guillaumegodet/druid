@@ -8,7 +8,7 @@ import { isPersonUuid } from '../../../scripts/lib/person_key.mjs';
 import { crisalidPersonUid } from '../../../scripts/lib/crisalid_key.mjs';
 
 /** Task type (scripts/lib/tasks_schema.cjs, lib/tasks.ts). */
-export const CRISALID_RENAME_TASK = 'crisalid_renommer';
+const CRISALID_RENAME_TASK = 'crisalid_renommer';
 
 export interface CrisalidRename {
   /** Person that carries the record now. */
