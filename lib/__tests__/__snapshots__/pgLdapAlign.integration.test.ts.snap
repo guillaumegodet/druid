@@ -977,7 +977,7 @@ exports[`LdapCommands and AlignCommands scenario > the commands compute the expe
         },
       },
     ],
-    "state": "5015f438069b260a",
+    "state": "5bf8317136d98ce5",
     "step": "LDAP diff, then apply every proposed update",
   },
   {

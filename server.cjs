@@ -3498,11 +3498,17 @@ const refreshAffiliationHistory = (key) => new Promise((resolve, reject) => {
   });
 });
 
-app.get('/api/researchers/:key/affiliation-history', (req, res) => {
+app.get('/api/researchers/:key/affiliation-history', async (req, res) => {
   if (!hasAnyRight(req.session.user?.access)) return res.status(403).json({ error: 'Forbidden' });
   const key = String(req.params.key || '');
   if (!AH_STORE.isValidKey(key)) return res.status(400).json({ error: 'Invalid record key' });
-  const entry = AH_STORE.readEntry(AFFILIATION_HISTORY_DIR, key);
+  let entry = AH_STORE.readEntry(AFFILIATION_HISTORY_DIR, key);
+  // A record without uid is keyed by the UUID of its person since lot 2 of the plan on records without an LDAP
+  // account; an entry computed before is still filed under one of its rows (g<row id>) until the next run.
+  if (!entry && require('./scripts/lib/person_key.mjs').isPersonUuid(key)) {
+    const rows = await annuaireRowsForKey(key).catch(() => []);
+    for (const row of rows) { entry = AH_STORE.readEntry(AFFILIATION_HISTORY_DIR, `g${row.id}`); if (entry) break; }
+  }
   if (!entry) return res.status(404).json({ error: 'Career path not computed yet for this record', run: ahRunInfo() });
   res.json({ entry, run: ahRunInfo() });
 });
@@ -3633,11 +3639,14 @@ const institutionForSuggestions = () => {
   return suggestionInstitution;
 };
 const gristSqlRows = (sql, args) => tables().sql(sql, args);
+const isPersonUuidKey = (key) => require('./scripts/lib/person_key.mjs').isPersonUuid(key);
+/** Annuaire rows of a person key (scripts/lib/person_key.mjs): uid, UUID of the person, or a former g<row id>. */
 const annuaireRowsForKey = (key) => {
-  const byRow = /^g(\d+)$/.exec(key);
-  return byRow
-    ? gristSqlRows('SELECT * FROM "Annuaire" WHERE id = ?', [Number(byRow[1])])
-    : gristSqlRows('SELECT * FROM "Annuaire" WHERE "uid_dyna" = ?', [key]);
+  const { isPersonUuid, LEGACY_ROW_KEY_RE } = require('./scripts/lib/person_key.mjs');
+  const byRow = LEGACY_ROW_KEY_RE.exec(key);
+  if (byRow) return gristSqlRows('SELECT * FROM "Annuaire" WHERE id = ?', [Number(byRow[1])]);
+  if (isPersonUuid(key)) return gristSqlRows('SELECT * FROM "Annuaire" WHERE "person_key" = ?', [key]);
+  return gristSqlRows('SELECT * FROM "Annuaire" WHERE "uid_dyna" = ?', [key]);
 };
 const splitIdList = (v) => String(v || '').split(/[|,;\s]+/).map((x) => x.trim()).filter(Boolean);
 let institutionRowIds = null;   // Etablissements rows of the institution itself (Employeur reference)
@@ -3684,14 +3693,19 @@ app.get('/api/researchers/:key/suggestions', async (req, res) => {
     const own = await institutionEmployerIds();
     record.employedHere = rows.some((f) => own.has(f.Employeur) || (!f.Employeur && !!f.uid_dyna && !String(f.uid_dyna).startsWith('ext_')));
   } catch { record.employedHere = false; }
-  const orcidEntry = readAlignCache('orcid_align_cache.json')[key];
+  // Caches and career path still filed under g<row> for a record without uid (computed before its key became the UUID
+  // of its person, scripts/lib/person_key.mjs): read under the current key until their next run.
+  const { entryOf } = require('./scripts/lib/person_key.mjs');
+  const entryFor = (map) => rows.map((f) => entryOf(map, key, f.id)).find((e) => e !== undefined);
+  const cacheFor = (file) => { const e = entryFor(readAlignCache(file)); return e === undefined ? {} : { [key]: e }; };
+  const orcidEntry = cacheFor('orcid_align_cache.json')[key];
   const orcidEmpty = !!(orcid && orcidEntry && orcidEntry.mode === 'verify' && orcidEntry.candidate?.emptyRecord
     && String(orcidEntry.candidate.orcid || orcidEntry.orcid || '').toUpperCase().includes(orcid));
   // Detection rules of « À traiter » applied to this person only (same code as the 5 a.m. job).
   const ctx = {
     annuaire: rows.map((f) => ({ id: f.id, key, fields: f })),
-    hal: readAlignCache('hal_align_cache.json'), idref: readAlignCache('idref_align_cache.json'),
-    scopus: readAlignCache('scopus_align_cache.json'), orcid: readAlignCache('orcid_align_cache.json'),
+    hal: cacheFor('hal_align_cache.json'), idref: cacheFor('idref_align_cache.json'),
+    scopus: cacheFor('scopus_align_cache.json'), orcid: cacheFor('orcid_align_cache.json'),
   };
   const ruleHit = (name) => { try { return RULES[name].detect(ctx)[0]?.description || null; } catch { return null; } };
   let tasks = [];
@@ -3699,7 +3713,9 @@ app.get('/api/researchers/:key/suggestions', async (req, res) => {
     tasks = await workServices.createTasksService(workPorts(req).tasks).ofUid(key);
   } catch { /* no task table yet: nothing hidden */ }
   const { suggestions, hidden } = SUGG.computeSuggestions({
-    record, entry: AH_STORE.readEntry(AFFILIATION_HISTORY_DIR, key), orcidEmpty,
+    record, orcidEmpty,
+    entry: AH_STORE.readEntry(AFFILIATION_HISTORY_DIR, key)
+      || rows.map((f) => (isPersonUuidKey(key) ? AH_STORE.readEntry(AFFILIATION_HISTORY_DIR, `g${f.id}`) : null)).find(Boolean) || null,
     ruleHits: { hal_deux_idhal: ruleHit('hal_deux_idhal'), scopus_deux_ids: ruleHit('scopus_deux_ids') },
     tasks, institution: institutionForSuggestions(),
   });

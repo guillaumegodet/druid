@@ -36,7 +36,8 @@ const ALL: DirectoryScope = { all: true, labAnchors: [] };
 const normalizedRows = (rows: { rowId: number; fields: Record<string, any> }[]) => rows.map((r) => ({
   rowId: r.rowId,
   fields: Object.fromEntries(Object.entries(r.fields)
-    .filter(([k]) => !['institution_identifier', 'Alignement_annuaire'].includes(k))
+    // person_key: the UUID of the person, drawn at random for the records the scenario creates.
+    .filter(([k]) => !['institution_identifier', 'Alignement_annuaire', 'person_key'].includes(k))
     .map(([k, v]) => [k, k === 'Civilite' ? ({ MME: 'F', 'M.': 'M' } as Record<string, string>)[String(v).toUpperCase()] ?? v
       : typeof v === 'string' ? v.trim() : v ?? ''])
     .filter(([, v]) => v !== '' && v !== null && v !== 0 && v !== false)

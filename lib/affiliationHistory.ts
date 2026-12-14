@@ -82,9 +82,10 @@ export class AhError extends Error {
   constructor(message: string, public status: number, public run: AhRun | null = null) { super(message); }
 }
 
-/** Key of a record for the API: uid_dyna, or g<rowId> for records without uid (same key as the job). */
-export const affiliationHistoryKey = (r: { uid?: string; gristRowId?: number }): string | null =>
-  (r.uid ? r.uid : r.gristRowId ? `g${r.gristRowId}` : null);
+/** Key of a record for the API: uid, else UUID of the person (same key as the job, scripts/lib/person_key.mjs);
+ * g<rowId> for a record built without person id. */
+export const affiliationHistoryKey = (r: { uid?: string; personId?: string; gristRowId?: number }): string | null =>
+  (r.uid ? r.uid : r.personId ? r.personId : r.gristRowId ? `g${r.gristRowId}` : null);
 
 async function request(url: string, init?: RequestInit): Promise<AhResponse> {
   const resp = await fetch(url, init);
@@ -208,8 +209,29 @@ export const publicationsOf = (entry: AhEntry, estIndexes: number | number[]): A
 };
 
 // ── Researcher list (lot 4) ──────────────────────────────────────────────────
-/** Signal types of each record key (uid_dyna or g<rowId>), served by /api/affiliation-history/signals. */
+/** Signal types of each record key (uid or UUID of the person; g<rowId> before lot 2 of the plan on records without
+ * an LDAP account), served by /api/affiliation-history/signals. */
 export type AhSignalsByKey = Record<string, AhSignalType[]>;
+
+/**
+ * Signals under the current key of each record: an index computed before the keys moved from g<rowId> to the UUID
+ * of the person names a record without uid by one of its rows; its signals are copied under the UUID until the job
+ * runs again.
+ */
+export const withCurrentKeys = (
+  signals: AhSignalsByKey,
+  researchers: readonly { uid?: string; personId?: string; gristRowId?: number; affiliations?: { gristRowId?: number }[] }[],
+): AhSignalsByKey => {
+  const out: AhSignalsByKey = { ...signals };
+  for (const r of researchers) {
+    const key = affiliationHistoryKey(r);
+    if (!key || r.uid || out[key]) continue;
+    const rows = [r.gristRowId, ...(r.affiliations || []).map((a) => a.gristRowId)].filter((x): x is number => !!x);
+    const legacy = rows.map((row) => signals[`g${row}`]).find(Boolean);
+    if (legacy) out[key] = legacy;
+  }
+  return out;
+};
 export const fetchAffiliationSignals = async (): Promise<AhSignalsByKey> => {
   const resp = await fetch('/api/affiliation-history/signals');
   if (!resp.ok) throw new AhError(`HTTP ${resp.status}`, resp.status);

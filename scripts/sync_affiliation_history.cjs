@@ -46,6 +46,7 @@ const { getArg, hasFlag, gristRecords, runPool, extractOrcid, today } = common;
 const AH = require('./lib/affiliation_history.cjs');
 const SRC = require('./lib/affiliation_sources.cjs');
 const STORE = require('./lib/affiliation_history_store.cjs');
+const { recordKeyOf, isPersonUuid } = require('./lib/person_key.mjs');
 const { createElsevierClient } = require('./lib/elsevier_client.cjs');
 const { affiliationHistorySchema } = require('./instances/instanceConfig.cjs');
 
@@ -98,9 +99,10 @@ async function loadPeople() {
   const byKey = new Map();
   for (const rec of records || []) {
     const f = rec.fields;
-    const key = f.uid_dyna || `g${rec.id}`;
+    const key = recordKeyOf(rec);
     let p = byKey.get(key);
-    if (!p) { p = { key, uid: f.uid_dyna || '', orcid: '', openalex: [], scopus: [], labos: [], employmentStart: '', employmentEnd: '', membershipEnds: [], isDoctorant: false }; byKey.set(key, p); }
+    if (!p) { p = { key, rows: [], uid: f.uid_dyna || '', orcid: '', openalex: [], scopus: [], labos: [], employmentStart: '', employmentEnd: '', membershipEnds: [], isDoctorant: false }; byKey.set(key, p); }
+    p.rows.push(rec.id);
     p.orcid = p.orcid || extractOrcid(f.ORCID);
     p.openalex = [...new Set([...p.openalex, ...splitIds(f.OpenAlex_ids).filter((a) => /^A\d+$/i.test(a)).map((a) => a.toUpperCase())])];
     p.scopus = [...new Set([...p.scopus, ...splitIds(f.ID_SCOPUS).filter((s) => /^\d+$/.test(s))])];
@@ -200,6 +202,27 @@ async function resignal(people) {
   console.log(`[parcours] resignal: ${JSON.stringify(counts)}${DRY_RUN ? ' (dry-run, nothing written)' : ''}`);
 }
 
+/**
+ * Entries of the records without uid computed before their key moved from g<row id> to the UUID of the person
+ * (migration 20261215090000_task_keys_person_key): copied under the new key, entry file and index line, without
+ * any call to the sources. The g<row id> files stay (read by nothing once copied).
+ */
+function adoptLegacyKeys(people) {
+  if (DRY_RUN) return 0;
+  const index = STORE.readJson(INDEX_PATH, {});
+  const adopted = {};
+  for (const p of people) {
+    if (!isPersonUuid(p.key) || index[p.key]) continue;
+    const legacy = p.rows.map((row) => `g${row}`).find((k) => index[k]);
+    const entry = legacy ? STORE.readEntry(ENTRIES_DIR, legacy) : null;
+    if (!entry) continue;
+    STORE.writeJsonAtomic(STORE.entryFile(ENTRIES_DIR, p.key), entry);
+    adopted[p.key] = index[legacy];
+  }
+  if (Object.keys(adopted).length) STORE.mergeIndex(ENTRIES_DIR, adopted);
+  return Object.keys(adopted).length;
+}
+
 // ── Run ──────────────────────────────────────────────────────────────────────
 let CONFIG;
 async function main() {
@@ -208,6 +231,8 @@ async function main() {
   const structures = await loadStructures();
   const matcher = AH.createMatcher(CONFIG, structures);
   const people = await loadPeople();
+  const adopted = adoptLegacyKeys(people);
+  if (adopted) console.log(`[parcours] ${adopted} entries moved from g<row> to the UUID of their person`);
   if (RESIGNAL) { await resignal(people); return; }
   const cache = (() => { try { return JSON.parse(fs.readFileSync(INDEX_PATH, 'utf8')); } catch (e) { return {}; } })();
   const dryEntries = {};

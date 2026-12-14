@@ -32,6 +32,7 @@ import { normalizeFuzzyDate, isFuzzyDatePast } from '../lib/dates';
 import type { Researcher, Structure } from '../types';
 import type { Institution } from '../lib/gristService';
 import { jobContext, jobStorageFromEnv, JobStorage } from '../lib/directory/jobStorage';
+import { recordKeyOf } from './lib/person_key.mjs';
 
 // Storage of the jobs (lib/directory/jobStorage.ts): reads, then « sent » flags through the markAbesSent command.
 let storage: JobStorage;
@@ -87,7 +88,7 @@ async function main() {
   const researchers = rows.map((r): Researcher => {
     const f = r.fields;
     const uid = String(f.uid_dyna || '');
-    const id = uid || `g${r.id}`;
+    const id = recordKeyOf(r);   // uid, else UUID of the person — the key of idref_align_cache.json
     rowIdByUid.set(id, r.id);
     if (f.ABES_export_hash) alreadySent[id] = String(f.ABES_export_hash);
     // A past Grist employment end counts as a departure even if statut_dyna (LDAP) is still ACTIF (LDAP

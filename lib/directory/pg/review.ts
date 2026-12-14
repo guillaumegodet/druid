@@ -6,6 +6,7 @@ import { sql, Transaction } from 'kysely';
 import type { DB } from '../../db/schema.gen';
 import type { GristRecord } from '../gristMapping';
 import type { UnifiedAlignSource } from '../alignments';
+import { isPersonUuid } from '../../../scripts/lib/person_key.mjs';
 
 /** Candidate column of each review table. */
 export const REVIEW_ID_COLUMN: Record<UnifiedAlignSource, string> = {
@@ -20,8 +21,8 @@ const day = (v: unknown): string | null => {
 };
 
 /**
- * Review records of a source. The person is named as the review tables name it: its uid, or `g<record id>` for a
- * person without uid (its first membership), the record id going into Annuaire_id.
+ * Review records of a source. The person is named by its key (scripts/lib/person_key.mjs): its uid, or the UUID of
+ * a person without uid; its first membership goes into Annuaire_id.
  */
 export const readReviewRecords = async (db: any, source: UnifiedAlignSource): Promise<GristRecord[]> => {
   // Query builder, not a raw statement: only the builder is qualified by the schema of a tenant (withSchema), a raw
@@ -38,7 +39,8 @@ export const readReviewRecords = async (db: any, source: UnifiedAlignSource): Pr
       id: Number(r.id),
       fields: {
         ...payload,
-        uid_dyna: r.uid || (recordId ? `g${recordId}` : ''),
+        // Key of the person (scripts/lib/person_key.mjs): uid, else its UUID — the key the alignment scripts give it.
+        uid_dyna: r.uid || r.person_id,
         Annuaire_id: recordId,
         [idColumn]: r.candidate_id,
         Decision: r.decision,
@@ -51,12 +53,16 @@ export const readReviewRecords = async (db: any, source: UnifiedAlignSource): Pr
   });
 };
 
-/** Person named by a review record: its uid, `g<record id>`, else Annuaire_id. */
+/** Person named by a review record: its uid, the UUID of the person, a former `g<record id>`, else Annuaire_id. */
 const personOf = async (trx: Transaction<DB>, fields: Record<string, any>): Promise<string | null> => {
   const uid = String(fields.uid_dyna ?? '').trim();
+  if (isPersonUuid(uid)) {
+    const p = await trx.selectFrom('person').select('id').where('id', '=', uid).executeTakeFirst();
+    if (p) return p.id;
+  }
   const g = /^g(\d+)$/.exec(uid);
   const recordId = g ? Number(g[1]) : uid ? null : Number(fields.Annuaire_id) || null;
-  if (uid && !g) {
+  if (uid && !g && !isPersonUuid(uid)) {
     const p = await trx.selectFrom('person').select('id').where(sql`lower(uid)`, '=', uid.toLowerCase()).executeTakeFirst();
     if (p) return p.id;
   }

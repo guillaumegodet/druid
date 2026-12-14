@@ -152,7 +152,8 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
   const resolveResearcher = (x: Task): Researcher | undefined =>
     (x.chercheur ? researchers.find((r) => r.gristRowId === x.chercheur) : undefined)
     || (x.uid_dyna ? researchers.find((r) => r.uid === x.uid_dyna) : undefined);
-  const rowIdOfUid = (uid: string): number | undefined => researchers.find((r) => r.uid === uid)?.gristRowId;
+  // A task key names a record by its key (scripts/lib/person_key.mjs): uid, else UUID of the person.
+  const rowIdOfUid = (key: string): number | undefined => researchers.find((r) => r.uid === key || (!r.uid && r.personId === key))?.gristRowId;
   const qualifyRowsOf = (x: Task): QualifyRow[] => {
     if (x.type !== 'annuaire_appartenance_a_qualifier' || !x.uid_dyna) return [];
     const uid = x.uid_dyna.toLowerCase();

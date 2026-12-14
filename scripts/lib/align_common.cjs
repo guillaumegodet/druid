@@ -309,6 +309,29 @@ async function runPool(items, worker, concurrency, onTick, { stoppable = false }
 // view of the domain API, in the record shape of the former Grist document). The `grist*` names are those of that
 // time.
 const storage = require('./storage.cjs');
+const { recordKeyOf, personKeyOf, isPersonUuid } = require('./person_key.mjs');
+
+/**
+ * Caches handed out by makeStore().loadCache(), and the last Annuaire read: a record without uid was keyed g<row id>
+ * until migration 20261215090000_task_keys_person_key, it is now keyed by the UUID of its person. Its cache
+ * entry moves to the new key (in place, saved with the cache) as soon as both the cache and the Annuaire are read —
+ * no candidate is searched again, no pending review row is dropped for want of a cache entry.
+ */
+const liveCaches = new Set();
+let lastAnnuaire = null;
+function adoptLegacyKeys(cache, records) {
+  let moved = 0;
+  for (const rec of records || []) {
+    const key = personKeyOf(rec.fields);
+    const legacy = `g${rec.id}`;
+    if (!isPersonUuid(key) || !Object.prototype.hasOwnProperty.call(cache, legacy)) continue;
+    if (!Object.prototype.hasOwnProperty.call(cache, key)) cache[key] = cache[legacy];
+    delete cache[legacy];
+    moved++;
+  }
+  if (moved) console.log(`[align] ${moved} cache entries moved from g<row> to the UUID of their person`);
+  return moved;
+}
 
 /** The storage client (configuration checked on each use: DRUID_DATABASE_URL). */
 const grist = () => storage.grist();
@@ -371,17 +394,19 @@ async function gristDeleteRecords(table, ids) {
 /**
  * Reads the Annuaire table and projects it into a shape common to all alignments.
  * Each script then applies its own filters (uid required or not, empty target…).
- *  - `key`: cache key (uid_dyna, otherwise `g<rowId>` for records without LDAP identity —
- *    same convention as sync_idref_qualinka.cjs / GristService.computeIdrefAlignDiff).
+ *  - `key`: cache key = key of the person (scripts/lib/person_key.mjs): uid_dyna, otherwise the UUID of the person
+ *    for records without LDAP identity; the rows of a person share it.
  */
 async function fetchAnnuaire() {
   const records = await gristRecords('Annuaire');
+  lastAnnuaire = records || [];
+  for (const cache of liveCaches) adoptLegacyKeys(cache, lastAnnuaire);
   return (records || []).map((rec) => {
     const f = rec.fields;
     return {
       recId: rec.id,
       uid: f.uid_dyna || '',
-      key: f.uid_dyna || `g${rec.id}`,
+      key: recordKeyOf(rec),
       first: f.Prenom || '',
       last: f.Nom || '',
       email: f.Email || '',
@@ -529,7 +554,9 @@ async function pushReview({ table, columns, desired, keyOf, targetField }) {
     const u = rec.fields.uid_dyna;
     const v = targetField ? String(rec.fields[targetField] || '').trim() : '';
     if (u && !(u in targetByUid)) targetByUid[u] = v;
-    targetByUid[`g${rec.id}`] = v;   // records without uid_dyna: cache key g<rowId>
+    const person = rec.fields.person_key;   // records without uid_dyna: key = UUID of the person
+    if (!u && person && !(person in targetByUid)) targetByUid[person] = v;
+    targetByUid[`g${rec.id}`] = v;   // former key of a record without uid (review rows written before lot 2)
   }
 
   const existing = new Map();
@@ -586,6 +613,8 @@ function makeStore({ cachePath, progressPath }) {
     progressPath: progress,
     loadCache() {
       try { live = JSON.parse(fs.readFileSync(cachePath, 'utf8')); } catch (e) { live = {}; }
+      liveCaches.add(live);
+      if (lastAnnuaire) adoptLegacyKeys(live, lastAnnuaire);
       return live;
     },
     writeCache,
@@ -605,7 +634,7 @@ module.exports = {
   getUrl, runPool, proxyFor, isStopRequested, requestStop,
   grist, gristRecords, gristTableIds, gristColumns, gristAddColumns, gristUpdateColumns,
   gristCreateRecords, gristPatchRecords, gristPatchGrouped, gristDeleteRecords, withTrace,
-  fetchAnnuaire, isDoctorantEmployment, isHorsRechercheEmployment, alignGroupOf, ALIGN_GROUPS, applyTargetFilters, loadRejected, loadReviewDecisions, ensureReviewTable, pushReview,
+  fetchAnnuaire, adoptLegacyKeys, isDoctorantEmployment, isHorsRechercheEmployment, alignGroupOf, ALIGN_GROUPS, applyTargetFilters, loadRejected, loadReviewDecisions, ensureReviewTable, pushReview,
   DECISION_TODO, DECISION_MIXED, DECISIONS, DECISION_CHOICE_OPTIONS, isDecided, reviewDecisionColumns, melerFormula,
   makeStore,
 };

@@ -15,7 +15,7 @@ import { apiErrorText } from '../lib/apiErrors';
 import { canWrite, getUserInfo, hasCapability } from '../lib/auth';
 import { DirectoryApi } from '../lib/directoryApi';
 import { manualResearchDutyProvenance } from '../lib/researchDutyFilter';
-import { fetchAffiliationSignals, isProbableDeparture, type AhSignalsByKey } from '../lib/affiliationHistory';
+import { fetchAffiliationSignals, isProbableDeparture, withCurrentKeys, type AhSignalsByKey } from '../lib/affiliationHistory';
 
 /**
  * Props of the ResearcherList component
@@ -73,7 +73,11 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
   const { t } = useLingui();
   // Career-path signals (docs/domaines/binomes-reseau.md): server job only; a failure just
   // hides the « Career path » filter.
-  const [parcoursSignals, setParcoursSignals] = useState<AhSignalsByKey | null>(null);
+  const [rawParcoursSignals, setParcoursSignals] = useState<AhSignalsByKey | null>(null);
+  const parcoursSignals = useMemo(
+    () => (rawParcoursSignals ? withCurrentKeys(rawParcoursSignals, researchers) : null),
+    [rawParcoursSignals, researchers],
+  );
   useEffect(() => {
     if (!hasCapability('HAS_SERVER_JOBS')) return;
     let alive = true;

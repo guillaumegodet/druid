@@ -63,6 +63,8 @@ export const readRecordFields = (p: Record<string, any>, m: Record<string, any>,
   for (const [k, v] of Object.entries(e)) if (!k.includes('@G-')) out[k] = v;
   for (const [field, col] of Object.entries(PERSON_TEXT)) out[field] = p[col] ?? '';
   out.uid_dyna = p.uid ?? '';
+  // UUID of the person: the key of a record without uid (scripts/lib/person_key.mjs). Read only.
+  out.person_key = String(p.id);
   out.Civilite = has(e, 'Civilite') ? e.Civilite : (p.civility ?? '');
   out.DATE_DE_NAISSANCE_JJ_MM_AAAA = has(e, 'DATE_DE_NAISSANCE_JJ_MM_AAAA') ? e.DATE_DE_NAISSANCE_JJ_MM_AAAA : (p.birth_date ?? '');
   out.ANNEE_HDR = has(e, 'ANNEE_HDR') ? e.ANNEE_HDR : (p.hdr_year !== null && p.hdr_year !== undefined ? String(p.hdr_year) : '');
@@ -224,6 +226,7 @@ export const writeRecordFields = async (trx: Transaction<DB>, personId: string, 
     if (PERSON_TEXT[field]) { set[PERSON_TEXT[field]] = field === 'Nom' ? String(value ?? '') : (blank(value) ? null : String(value)); continue; }
     switch (field) {
       case 'uid_dyna': set.uid = blank(value) ? null : String(value).trim(); continue;
+      case 'person_key': continue;   // read only: the id of the person (a restored snapshot carries it)
       case 'ANNEE_HDR':
         if (blank(value)) { set.hdr_year = null; done(field); } else if (/^\s*\d{4}\s*$/.test(String(value))) { set.hdr_year = Number(String(value).trim()); done(field); }
         else { set.hdr_year = null; keep(field, value); }

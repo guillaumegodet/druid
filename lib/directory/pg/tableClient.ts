@@ -23,6 +23,7 @@ import { createPgWorkPorts } from '../../work/pg/workPorts';
 import { RECORD_FIELDS } from './commands';
 import { pgWriting, writeRecordPatches } from './alignCommands';
 import { readRecords } from './recordFields';
+import { PERSON_UUID_RE } from '../../../scripts/lib/person_key.mjs';
 import { readReviewRecords, writeReview } from './review';
 import { insertStructure, patchStructure, readStructureRecords } from './structures';
 
@@ -73,6 +74,12 @@ export const createPgTableClient = ({ db, actor = '' }: PgTableClientOptions): T
   const annuaire = async (filter?: Record<string, unknown[]>) => {
     let q = db.selectFrom('membership as m').innerJoin('person as p', 'p.id', 'm.person_id').selectAll('m').orderBy('m.id');
     if (filter?.id) q = q.where('m.id', 'in', filter.id.map((v) => String(Number(v) || 0)));
+    if (filter?.person_key) {
+      // UUID of the person (scripts/lib/person_key.mjs); anything else matches nothing (and never reaches a uuid cast).
+      const ids = filter.person_key.map((v) => String(v ?? '')).filter((v) => PERSON_UUID_RE.test(v));
+      if (!ids.length) return [];
+      q = q.where('p.id', 'in', ids);
+    }
     if (filter?.uid_dyna) {
       const uids = filter.uid_dyna.map((v) => String(v ?? ''));
       q = uids.includes('') ? q.where((eb) => eb.or([eb('p.uid', 'in', uids), eb('p.uid', 'is', null)])) : q.where('p.uid', 'in', uids);

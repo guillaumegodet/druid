@@ -85,8 +85,9 @@ seule).
 ### Les règles de détection
 
 5. `sync_tasks.cjs` tourne chaque nuit et à la demande. Il ne fait aucun appel extérieur : il lit l'annuaire et les
-   caches déjà produits par les alignements et le LDAP. Chaque situation a une **clé** (`<type>:<uid>`, ou les uid
-   d'un groupe) :
+   caches déjà produits par les alignements et le LDAP. Chaque situation a une **clé** (`<type>:<clé de la
+   personne>`, ou les clés d'un groupe). La clé d'une personne est son uid, sinon l'UUID de la personne
+   (`scripts/lib/person_key.mjs`) ; elle ne dépend pas du numéro de ligne :
    - une situation nouvelle crée une tâche, jamais deux pour la même clé ;
    - une situation toujours présente met à jour la date de vérification et la description ;
    - une situation disparue ferme la tâche en `resolue_auto`, sans intervention ;

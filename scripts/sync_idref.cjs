@@ -243,7 +243,7 @@ function buildCandidate(fields, { query = null, scientificFilter = false } = {})
 }
 
 // ── Grist ─────────────────────────────────────────────────────────────────────
-/** Annuaire records — idref_align_cache.json key = uid_dyna, or g<rowId> without LDAP identity (p.key). */
+/** Annuaire records — idref_align_cache.json key = key of the person (p.key): uid_dyna, else its UUID. */
 async function fetchAnnuaire() {
   return common.fetchAnnuaire();
 }

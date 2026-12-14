@@ -54,7 +54,10 @@ script. Les tables et leurs liens sont décrits dans le [modèle de données](..
    de la personne (`personId`) ; si les lignes de la personne ne sont pas regroupées, les suivantes prennent
    `g<n° de ligne>`. L'adresse ouvre aussi une fiche par l'UUID de sa personne, par son ancien uid
    (`person.extra.former_uid`) et par `g<n° de ligne>` / `G-<n° de ligne>` (`lib/researcherUrlId.ts`). Le numéro de
-   ligne (`gristRowId`) reste la clé technique des écritures.
+   ligne (`gristRowId`) reste la clé technique des écritures. Les scripts, les tâches et les caches d'alignement et
+   de parcours rangent une personne sous la même clé : son uid, sinon son UUID (`scripts/lib/person_key.mjs`,
+   champ `person_key` de la table virtuelle « Annuaire »). Une entrée de cache encore rangée sous `g<n° de ligne>`
+   est reprise sous l'UUID à la lecture.
 3. Le **statut** se calcule à la lecture sur trois axes (employeur, présence, compte LDAP) ; voir
    [le statut en trois axes](../modele-donnees.md#le-statut-en-trois-axes). Un grade d'émérite (`PREM`, `MCFEM`,
    `DREM`, `CREM`) se déduit des traces d'éméritat même quand le grade stocké ne l'est pas encore (`lib/emeritus.ts`) ;
