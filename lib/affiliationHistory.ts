@@ -214,20 +214,20 @@ export const publicationsOf = (entry: AhEntry, estIndexes: number | number[]): A
 export type AhSignalsByKey = Record<string, AhSignalType[]>;
 
 /**
- * Signals under the current key of each record: an index computed before the keys moved from g<rowId> to the UUID
- * of the person names a record without uid by one of its rows; its signals are copied under the UUID until the job
- * runs again.
+ * Signals under the current key of each record: an index computed before the keys moved to the UUID of the person
+ * names a record without uid by the ext_ uid it lost (`formerUid`) or by one of its rows (g<rowId>); its signals are
+ * copied under the UUID until the job runs again.
  */
 export const withCurrentKeys = (
   signals: AhSignalsByKey,
-  researchers: readonly { uid?: string; personId?: string; gristRowId?: number; affiliations?: { gristRowId?: number }[] }[],
+  researchers: readonly { uid?: string; personId?: string; formerUid?: string; gristRowId?: number; affiliations?: { gristRowId?: number }[] }[],
 ): AhSignalsByKey => {
   const out: AhSignalsByKey = { ...signals };
   for (const r of researchers) {
     const key = affiliationHistoryKey(r);
     if (!key || r.uid || out[key]) continue;
     const rows = [r.gristRowId, ...(r.affiliations || []).map((a) => a.gristRowId)].filter((x): x is number => !!x);
-    const legacy = rows.map((row) => signals[`g${row}`]).find(Boolean);
+    const legacy = [...(r.formerUid ? [r.formerUid] : []), ...rows.map((row) => `g${row}`)].map((k) => signals[k]).find(Boolean);
     if (legacy) out[key] = legacy;
   }
   return out;

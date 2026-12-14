@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import {
-  crisalidPersonUid, entersCrisalid, exportNoUidEnabled, identifiersOfRecord, personKeyOfCrisalidUid,
+  crisalidPersonUid, entersCrisalid, exportNoUidMode, identifiersOfRecord, personKeyOfCrisalidUid,
 } from '../../scripts/lib/crisalid_key.mjs';
 
 const UUID = '3f2b8c1e-5d4a-4b6f-9e21-7a0c5d9e8f10';
@@ -23,9 +23,14 @@ describe('key of a person in CRISalid', () => {
   });
 
   it('exports a record with a uid, a record without one only with the option and a harvestable identifier', () => {
-    const on = { exportNoUid: true };
+    const on = { exportNoUid: 'on' as const };
     expect(entersCrisalid({ uid: 'dupont-j', identifiers: {} })).toBe(true);
     expect(entersCrisalid({ uid: '', identifiers: { orcid: '0000-0002-1825-0097' } })).toBe(false);
+    // `former`: only a record CRISalid knows under a uid it lost (the ext_ uids switched to the UUID).
+    const former = { exportNoUid: 'former' as const };
+    expect(entersCrisalid({ uid: '', identifiers: { orcid: '0000-0002-1825-0097' } }, former)).toBe(false);
+    expect(entersCrisalid({ uid: '', formerUid: 'ext_dupont-j', identifiers: { orcid: '0000-0002-1825-0097' } }, former)).toBe(true);
+    expect(entersCrisalid({ uid: '', formerUid: 'ext_dupont-j', identifiers: { openalexIds: 'A1' } }, former)).toBe(false);
     expect(entersCrisalid({ uid: '', identifiers: { orcid: '0000-0002-1825-0097' } }, on)).toBe(true);
     for (const field of ['idref', 'halId', 'halIdNum', 'scopusId']) expect(entersCrisalid({ identifiers: { [field]: '12' } }, on)).toBe(true);
     // OpenAlex is not harvested by the IKG; blank values do not count.
@@ -37,9 +42,10 @@ describe('key of a person in CRISalid', () => {
   it('reads the identifiers of an Annuaire record and the option', () => {
     expect(identifiersOfRecord({ ORCID: ' 0000-0002-1825-0097 ', IdRef: null, IdHAL: 'jean-dupont', IdHAL_i: 0, ID_SCOPUS: 57190000000 }))
       .toEqual({ orcid: '0000-0002-1825-0097', idref: '', halId: 'jean-dupont', halIdNum: '', scopusId: '57190000000' });
-    expect(exportNoUidEnabled('on')).toBe(true);
-    expect(exportNoUidEnabled(' ON ')).toBe(true);
-    for (const v of [undefined, '', 'off', 'true', '1']) expect(exportNoUidEnabled(v)).toBe(false);
+    expect(exportNoUidMode(' ON ')).toBe('on');
+    expect(exportNoUidMode('off')).toBe('off');
+    for (const v of [undefined, '', 'former']) expect(exportNoUidMode(v)).toBe('former');
+    for (const v of ['true', '1', 'yes']) expect(() => exportNoUidMode(v)).toThrow(/CRISALID_EXPORT_NO_UID/);
   });
 });
 

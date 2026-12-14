@@ -3005,8 +3005,9 @@ app.post('/api/media-mentions/manual', requireMediaAdmin, (req, res) => {
 const CSV_PATH = process.env.CDB_DATA_PATH || '/cdb-data/people.csv';
 const crisalidKey = require('./scripts/lib/crisalid_key.mjs');
 // Records without uid in people.csv (keyed by the UUID of their person) when they carry a harvestable identifier:
-// `on`, or `off` (default) until their duplicates are settled (docs/domaines/graphe-crisalid.md).
-const CRISALID_EXPORT_NO_UID = crisalidKey.exportNoUidEnabled(process.env.CRISALID_EXPORT_NO_UID);
+// `former` (default) those that lost a uid CRISalid knows, `on` all of them once their duplicates are settled, `off`
+// none (docs/domaines/graphe-crisalid.md). An unknown value stops the server.
+const CRISALID_EXPORT_NO_UID = crisalidKey.exportNoUidMode(process.env.CRISALID_EXPORT_NO_UID);
 const CSV_HEADERS = [
   'first_names', 'last_name', 'main_research_structure', 'tracking_id', 'local',
   'eppn', 'idhals', 'idhali', 'orcid', 'idref', 'scopus', 'openalex',
@@ -3038,12 +3039,13 @@ const isoDate = (v, edge = 'start') => fuzzyDateBound(v, edge);
  * multi-affiliations already arrive grouped (record carried by the PRINCIPAL
  * row); unqualified duplicates are deduplicated on the key (1st occurrence). A person is keyed by its uid, else by the
  * UUID of its person (`personId`), and exported when entersCrisalid says so (scripts/lib/crisalid_key.mjs): always with
- * a uid, without one only with `exportNoUid` and a harvestable identifier. `skipped` counts the others.
+ * a uid, without one with a harvestable identifier according to `exportNoUid` (`off`, `former`, `on`). `skipped`
+ * counts the others.
  * `keep` (graph publisher, docs/decisions/0001-postgresql-seul-stockage.md): identifiers {uid, type, value}
  * written instead of the directory value — those whose removal from the graph the IKG refuses yet. Returns also the
  * exported uids and identifiers (graph types), which become the state of the graph once cdb has loaded the file.
  */
-function buildPeopleCsv(researchers, structures, { keep = [], exportNoUid = false } = {}) {
+function buildPeopleCsv(researchers, structures, { keep = [], exportNoUid = 'off' } = {}) {
   const kept = new Map(keep.map((k) => [`${k.uid}\u0000${k.type}`, k.value]));
   const identifier = (uid, type, value) => (kept.has(`${uid}\u0000${type}`) ? kept.get(`${uid}\u0000${type}`) : value || '');
   const exportedUids = [];
@@ -3146,7 +3148,7 @@ app.post('/api/sync-sovisuplus', requireEstablishmentScope, async (req, res) => 
     { keep, exportNoUid: CRISALID_EXPORT_NO_UID });
   try {
     fs.writeFileSync(CSV_PATH, csv, 'utf8');
-    console.log(`[SoVisu+] people.csv written: ${count} rows, ${skipped} skipped (no uid${CRISALID_EXPORT_NO_UID ? ' and no harvestable identifier' : ''}), ${dedup} duplicate rows dropped`
+    console.log(`[SoVisu+] people.csv written: ${count} rows, ${skipped} skipped (no uid, CRISALID_EXPORT_NO_UID=${CRISALID_EXPORT_NO_UID}), ${dedup} duplicate rows dropped`
       + (keep.length ? `, ${keep.length} identifiers kept for the graph (removal refused by the IKG yet)` : ''));
   } catch (err) {
     console.error('[SoVisu+] Write error:', err);
@@ -3514,10 +3516,15 @@ app.get('/api/researchers/:key/affiliation-history', async (req, res) => {
   if (!AH_STORE.isValidKey(key)) return res.status(400).json({ error: 'Invalid record key' });
   let entry = AH_STORE.readEntry(AFFILIATION_HISTORY_DIR, key);
   // A record without uid is keyed by the UUID of its person since lot 2 of the plan on records without an LDAP
-  // account; an entry computed before is still filed under one of its rows (g<row id>) until the next run.
+  // account; an entry computed before is still filed under the ext_ uid it lost or one of its rows (g<row id>) until
+  // the next run.
   if (!entry && require('./scripts/lib/person_key.mjs').isPersonUuid(key)) {
+    const { legacyKeysOf } = require('./scripts/lib/person_key.mjs');
     const rows = await annuaireRowsForKey(key).catch(() => []);
-    for (const row of rows) { entry = AH_STORE.readEntry(AFFILIATION_HISTORY_DIR, `g${row.id}`); if (entry) break; }
+    for (const legacy of rows.flatMap((row) => legacyKeysOf({ id: row.id, fields: row }))) {
+      entry = AH_STORE.readEntry(AFFILIATION_HISTORY_DIR, legacy);
+      if (entry) break;
+    }
   }
   if (!entry) return res.status(404).json({ error: 'Career path not computed yet for this record', run: ahRunInfo() });
   res.json({ entry, run: ahRunInfo() });
@@ -3703,10 +3710,11 @@ app.get('/api/researchers/:key/suggestions', async (req, res) => {
     const own = await institutionEmployerIds();
     record.employedHere = rows.some((f) => own.has(f.Employeur) || (!f.Employeur && !!f.uid_dyna && !String(f.uid_dyna).startsWith('ext_')));
   } catch { record.employedHere = false; }
-  // Caches and career path still filed under g<row> for a record without uid (computed before its key became the UUID
-  // of its person, scripts/lib/person_key.mjs): read under the current key until their next run.
+  // Caches and career path still filed under a former key for a record without uid (g<row>, ext_ uid it lost: computed
+  // before its key became the UUID of its person, scripts/lib/person_key.mjs): read under the current key until their
+  // next run.
   const { entryOf } = require('./scripts/lib/person_key.mjs');
-  const entryFor = (map) => rows.map((f) => entryOf(map, key, f.id)).find((e) => e !== undefined);
+  const entryFor = (map) => rows.map((f) => entryOf(map, key, f.id, f.former_uid)).find((e) => e !== undefined);
   const cacheFor = (file) => { const e = entryFor(readAlignCache(file)); return e === undefined ? {} : { [key]: e }; };
   const orcidEntry = cacheFor('orcid_align_cache.json')[key];
   const orcidEmpty = !!(orcid && orcidEntry && orcidEntry.mode === 'verify' && orcidEntry.candidate?.emptyRecord

@@ -32,8 +32,9 @@ données à exécuter au déploiement).
   les marques « déjà dans l'export ABES » d'une fiche sans uid, jusque-là jamais retrouvées, le sont désormais.
 - **Fiches sans uid et CRISalid : une seule clé.** Dans le graphe et SoVisu+, une personne de l'annuaire est
   `local-<clé>`, la clé étant son uid, sinon l'UUID de sa personne. Nouvelle option d'instance
-  `CRISALID_EXPORT_NO_UID` (`off` par défaut) : à `on`, `people.csv` exporte aussi les fiches sans uid qui ont un
-  identifiant moissonnable (ORCID, IdRef, IdHAL, IdHAL_i ou Scopus). Le publieur, la réception des actions de SoVisu+,
+  `CRISALID_EXPORT_NO_UID` pour les fiches sans uid qui ont un identifiant moissonnable (ORCID, IdRef, IdHAL, IdHAL_i
+  ou Scopus) : `former` (par défaut) exporte celles qui ont perdu un uid (les anciens `ext_…`, déjà connus de
+  CRISalid), `on` toutes, `off` aucune. Le publieur, la réception des actions de SoVisu+,
   le parcours, les alignements OpenAlex et IdRef (Qualinka) et les appels à projets suivent cette clé. Une action de
   SoVisu+ adressée à un uid que la fiche a perdu (`former_uid`) atteint encore la fiche. La détection des
   identifiants partagés compte désormais les fiches sans uid qui ont un identifiant moissonnable : leurs doublons
@@ -51,6 +52,13 @@ données à exécuter au déploiement).
   la fiche, y compris par la ligne d'une appartenance secondaire.
 
 ### Migration
+- **Bascule des uid `ext_…`** (`scripts/switch_ext_uids.ts`, à lancer une fois, coordonnée avec CRISalid) : les
+  personnes qui portent encore un uid `ext_…` le perdent (gardé dans `former_uid`) et prennent l'UUID de leur
+  personne comme clé, dans l'état connu du graphe, les actions du graphe et de SoVisu+, les appels à projets, les
+  avis sur les binômes et les tâches (clé, lien, uid ; anciennes valeurs dans `extra.ext_switch`). À blanc par
+  défaut, `--only=` pour un essai, `--apply` pour écrire. À faire dans l'ordre : gel de l'export et des passages du
+  graphe, paires (`--pairs-out`), renommage dans CRISalid, `--apply`, export. Les caches d'alignement et de parcours
+  retrouvent leurs entrées sous l'ancien uid à la lecture.
 - **Clés et liens des tâches des fiches sans uid** (`20261215090000_task_keys_person_key.sql`, appliquée par
   `dbmate up`) : les tâches `…:g<n>` prennent la clé de la personne (son uid si elle en a reçu un depuis, sinon son
   UUID), et leurs liens `?id=g<n>` aussi ; l'ancienne clé et l'ancien lien sont gardés dans `extra` (`former_key`,

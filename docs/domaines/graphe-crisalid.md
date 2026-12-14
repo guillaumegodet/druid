@@ -39,6 +39,7 @@ Les tables sont décrites dans le [modèle de données](../modele-donnees.md#les
 | `lib/graph/snapshot.ts`, `scripts/import_graph_snapshot.ts`, `scripts/graph/export_graph_identifiers.sh` | instantané de ce que l'IKG contient |
 | `scripts/lib/crisalid_key.mjs`, `lib/directory/pg/personKey.ts` | clé d'une personne dans CRISalid, règle d'entrée dans `people.csv`, fiche retrouvée par sa clé ou son ancien uid |
 | `lib/directory/pg/crisalidRename.ts` | tâche « Renommer dans CRISalid » quand un changement d'uid ou une fusion change la clé d'une personne |
+| `lib/directory/pg/extUidSwitch.ts`, `scripts/switch_ext_uids.ts` | bascule des uid `ext_…` vers l'UUID de la personne (opération unique, voir « Pièges connus ») |
 
 À l'écran : le bouton **Synchroniser avec SoVisu+** de l'Administration écrit les deux fichiers et affiche leur
 date.
@@ -62,9 +63,10 @@ date.
 1. `structures.csv` s'écrit d'abord, puis `people.csv`, dont la structure principale pointe vers le `local_id` d'une
    structure : un échec de la première étape arrête la seconde.
 2. `people.csv` a une ligne par personne, sous sa clé (`tracking_id` et `local`). Une fiche avec un uid sort toujours.
-   Une fiche sans uid sort sous l'UUID de sa personne si l'option d'instance `CRISALID_EXPORT_NO_UID` vaut `on` et
-   si elle a un identifiant que l'IKG sait moissonner : ORCID, IdRef, IdHAL, IdHAL_i ou Scopus (OpenAlex ne compte
-   pas). Par défaut (`off`), les fiches sans uid restent dehors. Les fiches non exportées sont comptées ; une clé en
+   Une fiche sans uid sort sous l'UUID de sa personne si elle a un identifiant que l'IKG sait moissonner (ORCID,
+   IdRef, IdHAL, IdHAL_i ou Scopus ; OpenAlex ne compte pas), selon l'option d'instance `CRISALID_EXPORT_NO_UID` :
+   `former` (par défaut), seulement si elle a perdu un uid (`person.extra.former_uid` : les anciens `ext_…`, que
+   CRISalid connaît déjà) ; `on`, toutes ; `off`, aucune. Les fiches non exportées sont comptées ; une clé en
    double ne sort qu'une fois. Les appartenances qualifiées arrivent déjà regroupées sur la ligne `PRINCIPAL`.
    La règle est évaluée à chaque export et doit changer rarement : une personne qui sort de `people.csv` reste figée
    dans le graphe, l'IKG ignorant les suppressions. La détection des identifiants partagés (`sync_tasks.cjs`) suit
@@ -126,8 +128,9 @@ SoVisu+), `graph_publish`. Le consommateur `graph_consume` est un service perman
 ## Tests
 
 `scripts/tests/cdb-export.cjs` (les deux fichiers), `graphIdentifierActions.test.ts`, `graphInboundActions.test.ts`,
-`graphInboundReconcile.test.ts`, `graphSnapshot.test.ts`, et sur PostgreSQL `graphActions.integration.test.ts`,
-`graphInbound.integration.test.ts`, `graphInboundReconcile.integration.test.ts`.
+`graphInboundReconcile.test.ts`, `graphSnapshot.test.ts`, `extUidSwitch.test.ts`, et sur PostgreSQL
+`graphActions.integration.test.ts`, `graphInbound.integration.test.ts`, `graphInboundReconcile.integration.test.ts`,
+`extUidSwitch.integration.test.ts`.
 
 ## Pièges connus
 
@@ -136,6 +139,12 @@ SoVisu+), `graph_publish`. Le consommateur `graph_consume` est un service perman
   graphe, que l'IKG refuse si elle arrive avec les identifiants de l'ancienne. La personne doit d'abord être renommée
   dans CRISalid : le changement d'uid et la fusion ouvrent pour cela une tâche « Renommer dans CRISalid »
   ([Tâches et doublons](taches-doublons.md#fusion)).
+- La **bascule des uid `ext_…`** (`scripts/switch_ext_uids.ts`) change la clé de toutes ces personnes d'un coup. Ordre
+  imposé : geler l'export de `people.csv`, le DAG cdb, les passages du graphe et le consommateur ; écrire les paires
+  (`--pairs-out`, à blanc) ; renommer les personnes dans CRISalid (Neo4j et SoVisu+) ; appliquer (`--apply`) ;
+  exporter, puis tout reprendre. Un export entre l'application et le renommage enverrait les personnes sous leur UUID
+  avec les identifiants des anciennes, que l'IKG refuserait. Les caches (alignements, parcours) retrouvent leurs
+  entrées sous l'ancien uid à la lecture et les reclassent à leur passage suivant.
 - La table `Action` est interne à SoVisu+ : une montée de version peut la changer, d'où la vérification de forme.
 - SoVisu+ garde en mémoire les messages qu'il n'a pas pu publier et les perd au-delà de 100 : c'est la raison du
   rapprochement nocturne.

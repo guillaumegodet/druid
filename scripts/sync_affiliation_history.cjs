@@ -101,7 +101,7 @@ async function loadPeople() {
     const f = rec.fields;
     const key = recordKeyOf(rec);
     let p = byKey.get(key);
-    if (!p) { p = { key, rows: [], uid: f.uid_dyna || '', orcid: '', openalex: [], scopus: [], labos: [], employmentStart: '', employmentEnd: '', membershipEnds: [], isDoctorant: false }; byKey.set(key, p); }
+    if (!p) { p = { key, rows: [], uid: f.uid_dyna || '', formerUid: String(f.former_uid || '').trim(), orcid: '', openalex: [], scopus: [], labos: [], employmentStart: '', employmentEnd: '', membershipEnds: [], isDoctorant: false }; byKey.set(key, p); }
     p.rows.push(rec.id);
     p.orcid = p.orcid || extractOrcid(f.ORCID);
     p.openalex = [...new Set([...p.openalex, ...splitIds(f.OpenAlex_ids).filter((a) => /^A\d+$/i.test(a)).map((a) => a.toUpperCase())])];
@@ -203,9 +203,10 @@ async function resignal(people) {
 }
 
 /**
- * Entries of the records without uid computed before their key moved from g<row id> to the UUID of the person
- * (migration 20261215090000_task_keys_person_key): copied under the new key, entry file and index line, without
- * any call to the sources. The g<row id> files stay (read by nothing once copied).
+ * Entries of the records without uid computed before their key moved to the UUID of the person — from g<row id>
+ * (migration 20261215090000_task_keys_person_key) or from the `ext_` uid the record lost (`former_uid`): copied under
+ * the new key, entry file and index line, without any call to the sources. The former files stay (read by nothing
+ * once copied). The entry is computed again at the next run when its identifiers changed (the uid is part of them).
  */
 function adoptLegacyKeys(people) {
   if (DRY_RUN) return 0;
@@ -213,7 +214,7 @@ function adoptLegacyKeys(people) {
   const adopted = {};
   for (const p of people) {
     if (!isPersonUuid(p.key) || index[p.key]) continue;
-    const legacy = p.rows.map((row) => `g${row}`).find((k) => index[k]);
+    const legacy = [p.formerUid, ...p.rows.map((row) => `g${row}`)].find((k) => k && index[k]);
     const entry = legacy ? STORE.readEntry(ENTRIES_DIR, legacy) : null;
     if (!entry) continue;
     STORE.writeJsonAtomic(STORE.entryFile(ENTRIES_DIR, p.key), entry);
@@ -232,7 +233,7 @@ async function main() {
   const matcher = AH.createMatcher(CONFIG, structures);
   const people = await loadPeople();
   const adopted = adoptLegacyKeys(people);
-  if (adopted) console.log(`[parcours] ${adopted} entries moved from g<row> to the UUID of their person`);
+  if (adopted) console.log(`[parcours] ${adopted} entries moved from a former key (g<row>, ext_…) to the UUID of their person`);
   if (RESIGNAL) { await resignal(people); return; }
   const cache = (() => { try { return JSON.parse(fs.readFileSync(INDEX_PATH, 'utf8')); } catch (e) { return {}; } })();
   const dryEntries = {};

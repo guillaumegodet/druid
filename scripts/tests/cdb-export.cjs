@@ -51,14 +51,18 @@ const baseResearcher = (over = {}) => ({
   const uuid = '3f2b8c1e-5d4a-4b6f-9e21-7a0c5d9e8f10';
   const noUid = (identifiers) => baseResearcher({ uid: '', personId: uuid, eppn: '', identifiers });
   const withOrcid = noUid({ orcid: '0000-0002-1825-0097' });
-  check('people.csv: no uid, option off → skipped', buildPeopleCsv([withOrcid], STRUCTURES).skipped, 1);
-  const on = buildPeopleCsv([withOrcid, withOrcid], STRUCTURES, { exportNoUid: true });
+  check('people.csv: no uid, option off → skipped', buildPeopleCsv([withOrcid], STRUCTURES, { exportNoUid: 'off' }).skipped, 1);
+  const on = buildPeopleCsv([withOrcid, withOrcid], STRUCTURES, { exportNoUid: 'on' });
   const cols = on.csv.trim().split('\n')[1].split(',');
   check('people.csv: no uid, option on → 1 row keyed by the UUID, dedup=1',
     { count: on.count, dedup: on.dedup, tracking: cols[CSV_INDEX('tracking_id')], local: cols[CSV_INDEX('local')], uids: on.exportedUids },
     { count: 1, dedup: 1, tracking: uuid, local: uuid, uids: [uuid] });
   check('people.csv: exported identifiers keyed by the UUID', on.exported, [{ uid: uuid, type: 'orcid', value: '0000-0002-1825-0097' }]);
-  const openalexOnly = buildPeopleCsv([noUid({ openalexIds: 'A5023888391' })], STRUCTURES, { exportNoUid: true });
+  const openalexOnly = buildPeopleCsv([noUid({ openalexIds: 'A5023888391' })], STRUCTURES, { exportNoUid: 'on' });
+  // `former` (the default of the instance option): only a record CRISalid knows under a uid it lost (ext_ switched).
+  const former = buildPeopleCsv([withOrcid, { ...noUid({ idref: '123456789' }), personId: 'b1f2c3d4-0000-4000-8000-000000000001', formerUid: 'ext_zz-a' }],
+    STRUCTURES, { exportNoUid: 'former' });
+  check('people.csv: former → only the record with a former uid', former.exportedUids, ['b1f2c3d4-0000-4000-8000-000000000001']);
   check('people.csv: no uid, OpenAlex only → skipped', { count: openalexOnly.count, skipped: openalexOnly.skipped }, { count: 0, skipped: 1 });
 }
 {

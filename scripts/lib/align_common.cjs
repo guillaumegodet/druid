@@ -309,27 +309,30 @@ async function runPool(items, worker, concurrency, onTick, { stoppable = false }
 // view of the domain API, in the record shape of the former Grist document). The `grist*` names are those of that
 // time.
 const storage = require('./storage.cjs');
-const { recordKeyOf, personKeyOf, isPersonUuid } = require('./person_key.mjs');
+const { recordKeyOf, personKeyOf, legacyKeysOf } = require('./person_key.mjs');
 
 /**
  * Caches handed out by makeStore().loadCache(), and the last Annuaire read: a record without uid was keyed g<row id>
- * until migration 20261215090000_task_keys_person_key, it is now keyed by the UUID of its person. Its cache
- * entry moves to the new key (in place, saved with the cache) as soon as both the cache and the Annuaire are read —
- * no candidate is searched again, no pending review row is dropped for want of a cache entry.
+ * until migration 20261215090000_task_keys_person_key, it is now keyed by the UUID of its person; a record that lost
+ * its `ext_` uid (field `former_uid`) was keyed by that uid. Its cache entry moves to the new key (in place, saved with
+ * the cache) as soon as both the cache and the Annuaire are read — no candidate is searched again, no pending review
+ * row is dropped for want of a cache entry. A former key that is the current key of a record stays where it is.
  */
 const liveCaches = new Set();
 let lastAnnuaire = null;
 function adoptLegacyKeys(cache, records) {
   let moved = 0;
+  const current = new Set((records || []).map((rec) => personKeyOf(rec.fields)));
   for (const rec of records || []) {
     const key = personKeyOf(rec.fields);
-    const legacy = `g${rec.id}`;
-    if (!isPersonUuid(key) || !Object.prototype.hasOwnProperty.call(cache, legacy)) continue;
-    if (!Object.prototype.hasOwnProperty.call(cache, key)) cache[key] = cache[legacy];
-    delete cache[legacy];
-    moved++;
+    for (const legacy of legacyKeysOf(rec)) {
+      if (current.has(legacy) || !Object.prototype.hasOwnProperty.call(cache, legacy)) continue;
+      if (!Object.prototype.hasOwnProperty.call(cache, key)) cache[key] = cache[legacy];
+      delete cache[legacy];
+      moved++;
+    }
   }
-  if (moved) console.log(`[align] ${moved} cache entries moved from g<row> to the UUID of their person`);
+  if (moved) console.log(`[align] ${moved} cache entries moved from a former key (g<row>, ext_…) to the UUID of their person`);
   return moved;
 }
 
