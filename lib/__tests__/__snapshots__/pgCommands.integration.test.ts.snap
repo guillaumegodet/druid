@@ -1143,7 +1143,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       },
       "404 Record not found in the directory: uid nobody",
     ],
-    "state": "38f4954ed5d54b76",
+    "state": "c6a946a1915d82be",
     "step": "uid switch: refused onto a uid in use, then done",
   },
   {
@@ -1161,7 +1161,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         "restoredRowId": 115,
       },
     },
-    "state": "e25107cdc04bc438",
+    "state": "38219cfde5d045b2",
     "step": "merge the duplicate row as the assistant does (proposal → patch), then restore it",
   },
   {
@@ -1173,7 +1173,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       "404 Merge: one of the records no longer exists in the directory",
       "404 Merge not found: 9999",
     ],
-    "state": "3034806d42568396",
+    "state": "e03bc9b3f4bd2133",
     "step": "merge two different people (the absorbed person goes), refusals",
   },
   {

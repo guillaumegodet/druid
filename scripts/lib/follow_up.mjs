@@ -28,7 +28,7 @@ export const TASK_FAMILIES = Object.freeze({
   contact: { audience: 'identifiers', types: ['orcid_deux_ids', 'orcid_absent', 'orcid_profil_vide', 'orcid_ajouter_poste', 'orcid_relier_scopus', 'hal_deux_idhal', 'hal_idhal_absent', 'hal_affiliation_obsolete', 'openalex_deux_auteurs', 'scopus_deux_ids', 'scopus_profil_errone'] },
   doubtful: { audience: 'identifiers', types: ['parcours_identifiant_suspect', 'annuaire_doctorant_these_ancienne', 'annuaire_identifiant_partage'] },
   // IdRef records stay with the central team: their corrections are made by a qualified cataloguer.
-  central: { audience: 'central', types: ['idref_ajouter_orcid', 'idref_ajouter_idhal', 'idref_corriger_dates', 'idref_deces', 'idref_corriger_affiliation', 'idref_fusionner', 'idref_creer', 'idref_corriger_nom', 'annuaire_doublon', 'annuaire_doublon_a_verifier', 'annuaire_uid_ldap', 'sovisu_ancienne_personne', 'sovisuplus_retrait_identifiant', 'sovisuplus_identifiant_remplace', 'sovisuplus_identifiant_different', 'openalex_affiliation', 'autre'] },
+  central: { audience: 'central', types: ['idref_ajouter_orcid', 'idref_ajouter_idhal', 'idref_corriger_dates', 'idref_deces', 'idref_corriger_affiliation', 'idref_fusionner', 'idref_creer', 'idref_corriger_nom', 'annuaire_doublon', 'annuaire_doublon_a_verifier', 'annuaire_uid_ldap', 'sovisu_ancienne_personne', 'crisalid_renommer', 'sovisuplus_retrait_identifiant', 'sovisuplus_identifiant_remplace', 'sovisuplus_identifiant_different', 'openalex_affiliation', 'autre'] },
 });
 
 /** @type {Map<string, string>} task type → family */

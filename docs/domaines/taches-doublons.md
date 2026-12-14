@@ -130,7 +130,9 @@ seule).
 
    Retirer la qualification remet le groupe à traiter. Les lignes hors du périmètre de l'auteur sont laissées de côté.
 10. **Changer l'uid** d'une fiche (tâche `uid_ldap_disponible`) refuse un uid `ext_` et un uid déjà porté par une
-    autre personne : c'est alors une fusion. L'ancien uid est gardé dans une note datée de la fiche.
+    autre personne : c'est alors une fusion. L'ancien uid est gardé dans une note datée de la fiche et dans
+    `person.extra.former_uid`, qui ouvre encore la fiche (adresse, actions de SoVisu+). La clé de la personne change :
+    si CRISalid connaît l'ancienne, une tâche « Renommer dans CRISalid » est ouverte (règle 12).
 
 ### Fusion
 
@@ -146,6 +148,14 @@ seule).
     la ligne gardée), puis supprime l'appartenance absorbée, et sa personne si elle n'a plus d'autre appartenance — ses
     valeurs par source, corrections comprises, passent alors à la personne gardée. Le correctif s'écrit en dernier :
     la ligne gardée prend souvent l'uid ou un identifiant de l'autre, que deux personnes ne peuvent pas porter à la fois.
+    L'uid d'une personne absorbée va dans `person.extra.former_uid` de la personne gardée.
+
+    **Renommer dans CRISalid** (`crisalid_renommer`, `lib/directory/pg/crisalidRename.ts`) : quand un changement d'uid
+    ou une fusion change la clé d'une personne (uid, sinon UUID), ou fait disparaître la personne absorbée, CRISalid
+    garde la personne de l'ancienne clé avec ses identifiants, et l'IKG refuse la nouvelle (« Conflicting
+    identifiers »). Druid ouvre une tâche par paire (clé `crisalid_renommer:<ancienne>><nouvelle>`, paire dans
+    `extra.crisalid_from` / `crisalid_to`) si CRISalid connaît l'ancienne clé : toujours pour un uid, pour un UUID
+    seulement si l'état connu du graphe le nomme. Le renommage se fait dans CRISalid, avant l'export suivant.
 13. **Restaurer** une fusion recrée l'appartenance absorbée (chez la personne de son uid si elle existe, sinon chez une
     nouvelle personne) et remet les valeurs d'avant sur la ligne gardée. Une personne existante garde ses propres
     champs ; une personne recréée reçoit la date de naissance et le grade de l'instantané comme valeurs `legacy`, pas

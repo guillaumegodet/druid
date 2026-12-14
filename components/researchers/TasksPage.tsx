@@ -71,7 +71,7 @@ const STATUS_TONE: Record<TaskStatus, string> = {
  * server: a forbidden transition is refused there too). */
 export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, onOpenResearcher, onMerge, onUidSwitched, onMergeSeries, onResearchersChanged, onQualify, light = false, structures = [] }) => {
   const { t, i18n } = useLingui();
-  const { tasks, loading, error, reload, transition, patch, create, handOver } = state;
+  const { tasks, loading, error, reload, transition, patch, handOver } = state;
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('open');
   const [baseFilter, setBaseFilter] = useState<'' | TaskBase>('');
   const [canalFilter, setCanalFilter] = useState<'' | TaskCanal>('');
@@ -328,7 +328,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
                               <TaskDetail task={x} me={me} light={light} researcher={resolveResearcher(x)} onTransition={transition} onPatch={patch}
                                 onHandOver={handOver} onOpenResearcher={() => onOpenResearcher(x)} onWritten={onResearchersChanged} structures={structures}
                                 mergePairs={onMerge ? mergePairsOf(x, rowIdOfUid) : []} onMerge={onMerge}
-                                onCreate={create} onUidSwitched={onUidSwitched}
+                                onUidSwitched={onUidSwitched}
                                 qualifyRows={qualifyRowsOf(x)} onQualify={onQualify} />
                             </td>
                           </tr>
@@ -368,14 +368,13 @@ const TaskDetail: React.FC<{
   /** Record pairs of a « shared identifiers » task the merge assistant can open. */
   mergePairs: { uids: [string, string]; rowIds: [number, number] }[];
   onMerge?: (rowIds: [number, number]) => void;
-  onCreate: TasksState['create'];
   onUidSwitched?: () => void;
   /** « Affiliations to qualify » task: the person's rows, and the qualification. */
   qualifyRows: QualifyRow[];
   onQualify?: QualifyHandler;
   /** Correspondent view: no assignment, no uid switch (a central team task). */
   light: boolean;
-}> = ({ task, me, researcher, onTransition, onPatch, onHandOver, onOpenResearcher, onWritten, structures, mergePairs, onMerge, onCreate, onUidSwitched, qualifyRows, onQualify, light }) => {
+}> = ({ task, me, researcher, onTransition, onPatch, onHandOver, onOpenResearcher, onWritten, structures, mergePairs, onMerge, onUidSwitched, qualifyRows, onQualify, light }) => {
   const { t, i18n } = useLingui();
   const [events, setEvents] = useState<TaskEvent[] | null>(null);
   const [pending, setPending] = useState<PendingAction>(null);
@@ -408,8 +407,8 @@ const TaskDetail: React.FC<{
   // bare « done » / « drop ».
   const shownStatuses = nextStatuses(task.statut).filter((s) => !(light && taskActionOf(String(task.type)) && (s === 'fait' || s === 'abandonnee')));
   // « Switch to the LDAP uid » (annuaire_uid_ldap, docs/decisions/0008-statut-en-trois-axes.md): rewrites
-  // uid_dyna on every row of the record, opens the SoVisu+ follow-up when the record had a former uid (ext_…
-  // or student account E…U, both exported to SoVisu+), then closes the task.
+  // uid_dyna on every row of the record, then closes the task. The command opens « Rename in CRISalid » when CRISalid
+  // knows the former key (lib/directory/pg/crisalidRename.ts).
   const uidSwitch = !light && isOpenStatus(task.statut) ? uidSwitchOf(task) : null;
   const guidance = isTaskType(task.type) ? TASK_GUIDANCE[task.type] : undefined;
   const switchFrom = task.uid_dyna || '—';
@@ -418,13 +417,6 @@ const TaskDetail: React.FC<{
   const switchUid = (to: string) => run(async () => {
     const from = task.uid_dyna;
     await GristService.switchAnnuaireUid({ fromUid: from, rowId: task.chercheur || undefined, toUid: to, author: me });
-    if (from) {
-      await onCreate({
-        type: 'sovisu_ancienne_personne', chercheurRowId: task.chercheur || undefined, uid_dyna: to, nom: task.nom, labo: task.labo,
-        description: `La fiche est passée de ${from} à ${to} (tâche #${task.id}). SoVisu+ connaît encore la personne ${from} avec ses identifiants (ORCID, IdRef, IdHAL, Scopus) : `
-          + `les lui retirer dans SoVisu+ (comme après une fusion), sinon ${to} est refusée (« Conflicting identifiers »). SoVisu+ ne supprime jamais une personne.`,
-      });
-    }
     await onTransition(task.id, 'fait', { resolution: `uid ${from || '(vide)'} → ${to}` });
     setConfirmSwitch(false);
     onUidSwitched?.();
@@ -494,7 +486,7 @@ const TaskDetail: React.FC<{
           <div className="flex flex-col gap-2 rounded-2xl border border-ink/10 dark:border-white/10 p-3 bg-white/60 dark:bg-white/5">
             <p className="text-[12px] text-ink dark:text-[#f5f2ea]">
               <Trans>Every row of the record moves from <b className="font-mono">{switchFrom}</b> to <b className="font-mono">{switchTo}</b>. Check the warnings above first.</Trans>
-              {task.uid_dyna && <> <Trans>A follow-up task is created to remove the identifiers of the former person in SoVisu+.</Trans></>}
+              {' '}<Trans>If CRISalid knows the record under its former key, a task « Rename in CRISalid » is opened.</Trans>
             </p>
             <div className="flex gap-2 justify-end">
               <button className="btn-pill h-8 text-[12px]" onClick={() => setConfirmSwitch(false)} disabled={busy}><Trans>Cancel</Trans></button>

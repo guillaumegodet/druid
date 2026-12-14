@@ -66,6 +66,7 @@ export const TASK_TYPES = {
   parcours_identifiant_suspect: { base: 'Annuaire', canal: 'interne', email: false, label: msg`Career path — identifiers never affiliated to the institution` },
   annuaire_uid_ldap: { base: 'Annuaire', canal: 'interne', email: false, label: msg`Directory — LDAP account found by the staff number: switch to the LDAP uid` },
   sovisu_ancienne_personne: { base: 'Annuaire', canal: 'interne', email: false, label: msg`SoVisu+ — remove the identifiers of the former person (uid changed)` },
+  crisalid_renommer: { base: 'Annuaire', canal: 'interne', email: false, label: msg`CRISalid — rename the person (key changed)` },
   sovisuplus_retrait_identifiant: { base: 'Annuaire', canal: 'interne', email: false, label: msg`SoVisu+ — identifier removed by the researcher: check` },
   sovisuplus_identifiant_remplace: { base: 'Annuaire', canal: 'interne', email: false, label: msg`SoVisu+ — identifier replaced by the researcher: check` },
   sovisuplus_identifiant_different: { base: 'Annuaire', canal: 'interne', email: false, label: msg`SoVisu+ — identifier different from the record: choose` },
