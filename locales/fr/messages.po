@@ -19229,3 +19229,91 @@ msgstr "Ajouter un A-id, par ex. A5012345678"
 msgctxt "action"
 msgid "Complete"
 msgstr "Compléter"
+
+#: components/followUp/ConfirmListModal.tsx:93
+msgid "Confirmed by the lab (Druid)"
+msgstr "Confirmée par le labo (Druid)"
+
+#. placeholder {0}: fmtNumber(updated)
+#: components/followUp/ConfirmListModal.tsx:96
+msgid "{0} confirmed."
+msgstr "Confirmées : {0}."
+
+#: components/followUp/ConfirmListModal.tsx:101
+msgid "Enter the departure date: YYYY, YYYY-MM or YYYY-MM-DD."
+msgstr "Saisissez la date de départ : AAAA, AAAA-MM ou AAAA-MM-JJ."
+
+#. placeholder {0}: x.name
+#: components/followUp/ConfirmListModal.tsx:105
+msgid "Departure of {0} recorded."
+msgstr "Départ de {0} enregistré."
+
+#: components/followUp/ConfirmListModal.tsx:120
+msgid "{lab} · Memberships to confirm"
+msgstr "{lab} · Appartenances à confirmer"
+
+#: components/followUp/ConfirmListModal.tsx:122
+msgid "Tick the people who still belong to the lab and confirm them. The confirmation bounds the headcount of the bibliometric reports; it never changes the presence. Someone has left: declare the departure, with its date."
+msgstr "Cochez les personnes toujours membres du labo et confirmez-les. La confirmation délimite les effectifs des bilans bibliométriques ; elle ne change jamais la présence. Quelqu'un est parti : déclarez le départ, avec sa date."
+
+#: components/followUp/ConfirmListModal.tsx:133
+msgid "Every current membership of the lab is confirmed."
+msgstr "Toutes les appartenances en cours du labo sont confirmées."
+
+#: components/followUp/ConfirmListModal.tsx:136
+msgid "Memberships to confirm"
+msgstr "Appartenances à confirmer"
+
+#: components/followUp/ConfirmListModal.tsx:138
+msgid "Never confirmed · {neverCount}"
+msgstr "Jamais confirmées · {neverCount}"
+
+#: components/followUp/ConfirmListModal.tsx:141
+msgid "To confirm again · {staleCount}"
+msgstr "À reconfirmer · {staleCount}"
+
+#: components/followUp/ConfirmListModal.tsx:145
+msgid "Nothing in this list."
+msgstr "Rien dans cette liste."
+
+#: components/followUp/ConfirmListModal.tsx:152
+msgid "Tick the whole page"
+msgstr "Cocher toute la page"
+
+#: components/followUp/ConfirmListModal.tsx:157
+msgid "Departure"
+msgstr "Départ"
+
+#: components/followUp/ConfirmListModal.tsx:165
+msgid "confirmed on {confirmedOn}"
+msgstr "confirmée le {confirmedOn}"
+
+#. placeholder {0}: x.name
+#: components/followUp/ConfirmListModal.tsx:169
+msgid "Confirm {0}"
+msgstr "Confirmer {0}"
+
+#: components/followUp/ConfirmListModal.tsx:178
+msgid "End of membership"
+msgstr "Fin d'appartenance"
+
+#: components/followUp/ConfirmListModal.tsx:182
+msgid "Record"
+msgstr "Enregistrer"
+
+#. placeholder {0}: rows.length
+#: components/followUp/ConfirmListModal.tsx:211
+msgid "{0, plural, one {# membership} other {# memberships}}"
+msgstr "{0, plural, one {# appartenance} other {# appartenances}}"
+
+#: components/followUp/FollowUpPage.tsx:233
+msgid "Confirm my list"
+msgstr "Confirmer ma liste"
+
+#: components/followUp/FollowUpPage.tsx:236
+msgid "Choose a lab to confirm its list."
+msgstr "Choisissez un laboratoire pour confirmer sa liste."
+
+#: components/followUp/ConfirmListModal.tsx:214
+msgid "{pickedCount, plural, =0 {Confirm the ticked rows} one {Confirm the ticked row} other {Confirm the # ticked rows}}"
+msgstr "{pickedCount, plural, =0 {Confirmer les lignes cochées} one {Confirmer la ligne cochée} other {Confirmer les # lignes cochées}}"

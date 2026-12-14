@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { Presence, type Researcher } from '../../types';
 import {
-  computeQuality, isArrivalDateSufficient, missingMemberships, proposedArrivalDate, proposedMembershipType, type UnknownAnswers,
+  computeQuality, isArrivalDateSufficient, missingMemberships, proposedArrivalDate, proposedMembershipType, unconfirmedMemberships, type UnknownAnswers,
 } from '../followUpQuality';
 
 type Membership = Partial<NonNullable<Researcher['affiliations']>[number]>;
@@ -115,5 +115,22 @@ describe('quality of the follow-up', () => {
       .toEqual([[502, '2025-10-01'], [503, null], [504, null]]);
     expect(missingMemberships(people, unknown, 'LabA', 'team', TODAY).map((x) => [x.membershipId, x.proposal])).toEqual([[502, null], [501, null]]);
     expect(missingMemberships(people, unknown, 'LabC', 'team', TODAY)).toEqual([]);
+  });
+
+  it('lists the memberships to confirm: never confirmed first (latest arrivals first), then those confirmed over 18 months ago', () => {
+    const people = [
+      single({ contractType: 'TITULAIRE' }, 601, { startDate: '2015' }),
+      single({ contractType: 'DOCTORANT' }, 602, { startDate: '2025-10', membershipType: 'stat_mmb' }),
+      single({}, 603, { confirmation: { date: '2025-01-15', source: 'DRPI' } }),
+      single({}, 604, { confirmation: { date: '2025-09-01' } }),
+      single({}, 605, { startDate: '2010', endDate: '2020' }),
+      single({}, 606, { structureName: 'LabB' }),
+    ];
+    const list = unconfirmedMemberships(people, 'laba', TODAY);
+    // 604 is confirmed less than 18 months ago, 605 is over, 606 belongs to another lab.
+    expect(list.map((x) => [x.membershipId, x.confirmedOn])).toEqual([[602, null], [601, null], [603, '2025-01-15']]);
+    expect(list[0]).toMatchObject({ employmentType: 'DOCTORANT', membershipType: 'stat_mmb', startDate: '2025-10' });
+    expect(list[2].confirmedSource).toBe('DRPI');
+    expect(unconfirmedMemberships(people, 'LabC', TODAY)).toEqual([]);
   });
 });
