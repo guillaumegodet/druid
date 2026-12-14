@@ -62,6 +62,7 @@ import { SiteImportReview } from './components/researchers/SiteImportReview';
 import { PeopleFileImport } from './components/researchers/PeopleFileImport';
 import { toMembershipEntries, type ReliableListDiff } from './lib/reliableList';
 import { fetchDashboardStructures } from './lib/dashboardSource';
+import { findResearcherByUrlId } from './lib/researcherUrlId';
 
 /**
  * @component App
@@ -382,9 +383,8 @@ function App() {
     }
 
     if (id && page === ViewState.RESEARCHER_DETAIL && researchers.length > 0) {
-      // public id = uid (uid_dyna) or ext_<name>-<initial>; backward compat for old ?id=G-<rowId> URLs
-      const r = researchers.find(res => res.id === id)
-        || (id.startsWith('G-') ? researchers.find(res => String(res.gristRowId) === id.slice(2)) : undefined);
+      // public id (uid or ext_<name>-<initial>), g<rowId> of the task links, old G-<rowId> URLs
+      const r = findResearcherByUrlId(researchers, id);
       // `researchers` is already filtered by rights (see useDruidData): an id
       // outside the scope (or nonexistent) matches nothing → fall back to the list
       // rather than leaving an empty record displayed.

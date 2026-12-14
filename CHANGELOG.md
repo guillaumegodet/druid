@@ -12,6 +12,11 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Corrigé
+- **« Ouvrir le lien » des tâches d'une fiche sans uid** : le lien (`?id=g<n>`) renvoyait à la liste des chercheurs
+  au lieu d'ouvrir la fiche (arrivées à compléter, doctorants docteurs, signaux de parcours). Druid ouvre désormais
+  la fiche, y compris par la ligne d'une appartenance secondaire.
+
 ## [3.10.0] — 2026-12-12
 
 ### Ajouté
