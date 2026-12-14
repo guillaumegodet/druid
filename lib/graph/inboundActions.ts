@@ -8,6 +8,7 @@
 // (person_identifier_source), the values set aside (« Rejeté ») and the other records carrying the value. The consumer
 // (lot 3) loads that state and applies the effects through lib/directory/pg/identifierProvenance.ts.
 import { comparableValue, isReadableValue, type GraphIdentifierType } from './identifierActions';
+import { personKeyOfCrisalidUid } from '../../scripts/lib/crisalid_key.mjs';
 
 /** Identifier type of a SoVisu+ action → directory scheme (person_identifier.scheme). */
 export const SCHEME_OF_SOVISUPLUS_TYPE = {
@@ -35,9 +36,10 @@ export interface InboundAction {
   /** Action id from SoVisu+: key of idempotence (inbound_graph_action, lot 3). */
   id: string;
   actionType: 'ADD' | 'REMOVE';
-  /** Directory uid (`local-<uid>` in the graph). */
+  /** Key of the directory person the graph names (scripts/lib/crisalid_key.mjs): a uid, a UUID, or a former uid
+   * (`person.extra.former_uid`) for a message sent before the person was renamed. */
   uid: string;
-  /** Person the action is about, as the message names it (`local-<uid>`): author of the decision in the journal. */
+  /** Person the action is about, as the message names it (graph uid): author of the decision in the journal. */
   personUid: string;
   sovisuplusType: SovisuplusIdentifierType;
   scheme: InboundScheme;
@@ -98,7 +100,7 @@ export const parseInboundMessage = (raw: unknown): ParseResult => {
   const actionType = msg.actionType;
   if (actionType !== 'ADD' && actionType !== 'REMOVE') return { ok: false, reason: 'unsupported_action', detail: String(actionType) };
   const target = typeof msg.targetUid === 'string' ? msg.targetUid : '';
-  const uid = target.startsWith('local-') ? target.slice('local-'.length).trim() : '';
+  const uid = personKeyOfCrisalidUid(target);
   if (!uid) return { ok: false, reason: 'not_a_directory_person', detail: target };
   // ADD: parameters.identifier = {type, value, authenticated}; REMOVE: parameters = {type, value}.
   const params = asRecord(msg.parameters) ?? {};

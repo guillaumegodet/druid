@@ -46,6 +46,22 @@ const baseResearcher = (over = {}) => ({
   check('people.csv: missing uid → skipped, 0 row', { count, skipped }, { count: 0, skipped: 1 });
 }
 {
+  // A record without uid (D3, scripts/lib/crisalid_key.mjs): keyed by the UUID of its person, exported only with the
+  // option CRISALID_EXPORT_NO_UID and a harvestable identifier; two rows of one person give one line.
+  const uuid = '3f2b8c1e-5d4a-4b6f-9e21-7a0c5d9e8f10';
+  const noUid = (identifiers) => baseResearcher({ uid: '', personId: uuid, eppn: '', identifiers });
+  const withOrcid = noUid({ orcid: '0000-0002-1825-0097' });
+  check('people.csv: no uid, option off → skipped', buildPeopleCsv([withOrcid], STRUCTURES).skipped, 1);
+  const on = buildPeopleCsv([withOrcid, withOrcid], STRUCTURES, { exportNoUid: true });
+  const cols = on.csv.trim().split('\n')[1].split(',');
+  check('people.csv: no uid, option on → 1 row keyed by the UUID, dedup=1',
+    { count: on.count, dedup: on.dedup, tracking: cols[CSV_INDEX('tracking_id')], local: cols[CSV_INDEX('local')], uids: on.exportedUids },
+    { count: 1, dedup: 1, tracking: uuid, local: uuid, uids: [uuid] });
+  check('people.csv: exported identifiers keyed by the UUID', on.exported, [{ uid: uuid, type: 'orcid', value: '0000-0002-1825-0097' }]);
+  const openalexOnly = buildPeopleCsv([noUid({ openalexIds: 'A5023888391' })], STRUCTURES, { exportNoUid: true });
+  check('people.csv: no uid, OpenAlex only → skipped', { count: openalexOnly.count, skipped: openalexOnly.skipped }, { count: 0, skipped: 1 });
+}
+{
   // Duplicated uid → only the 1st occurrence is kept (dedup counts the 2nd).
   const { count, dedup } = buildPeopleCsv([baseResearcher(), baseResearcher({ firstName: 'Autre' })], STRUCTURES);
   check('people.csv: duplicated uid → 1 row, dedup=1', { count, dedup }, { count: 1, dedup: 1 });

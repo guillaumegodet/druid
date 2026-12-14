@@ -283,7 +283,8 @@ async function main() {
         catch (e) { noteFailure(src, e); return false; }
       };
       const ok = [
-        await run('graph', !!p.uid, () => graph.publications(p.uid)),
+        // The person of the graph is named by the key (uid, else UUID): a record without uid is there once exported.
+        await run('graph', !!p.key, () => graph.publications(p.key)),
         await run('openalex', p.openalex.length > 0, () => SRC.openalexPublications(p.openalex, { apiKey: OPENALEX_KEY, hierarchy })),
         await run('scopus', p.scopus.length > 0, () => SRC.scopusPublications(elsevier, p.scopus, { hierarchy })),
         await run('orcid', !!p.orcid, async () => {

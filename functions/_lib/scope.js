@@ -16,7 +16,8 @@ export const readerScope = async (context, instance, store) => {
   if (scope.all) return { viewer: identity, all: true, uids: undefined };
   if (!scope.labAnchors.length) return { viewer: identity, all: false, uids: [] };
   const { items } = await store.repository.people({ all: false, labAnchors: scope.labAnchors });
-  return { viewer: identity, all: false, uids: items.map((r) => r.uid).filter(Boolean) };
+  // Matches name a person by its key in CRISalid: uid, else UUID (scripts/lib/crisalid_key.mjs).
+  return { viewer: identity, all: false, uids: items.map((r) => r.uid || r.personId).filter(Boolean) };
 };
 
 /** Answer with a UTF-8 CSV file (semicolon separated, BOM for the spreadsheets). */

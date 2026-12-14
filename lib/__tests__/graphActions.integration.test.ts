@@ -72,6 +72,22 @@ describe.skipIf(!url)('graph actions (PostgreSQL)', () => {
     });
   });
 
+  it('a record without uid is followed under the UUID of its person', async () => {
+    await inRollback(async (trx) => {
+      // Exported under its UUID (CRISALID_EXPORT_NO_UID, scripts/lib/crisalid_key.mjs): not an orphan of the graph.
+      const noUid = await trx.insertInto('person').values({ uid: null, last_name: 'zz-nouid' }).returning('id').executeTakeFirstOrThrow();
+      await trx.insertInto('person_identifier').values({ person_id: noUid.id, scheme: 'idref', value: '012345678' }).execute();
+      await state(trx, [[noUid.id, 'idref', '012345678'], [noUid.id, 'idhals', 'zz-nouid']]);
+      await sql`SELECT set_config('druid.actor', 'manager-b', true)`.execute(trx);
+      await trx.deleteFrom('person_identifier').where('person_id', '=', noUid.id).execute();
+      await trx.insertInto('person_identifier').values({ person_id: noUid.id, scheme: 'idref', value: '012345678' }).execute();
+      await sql`SELECT set_config('druid.actor', 'test:graph', true)`.execute(trx);
+
+      expect(await planAndRecordGraphActions(trx)).toMatchObject({ queued: 1, orphans: [], queuedActions: [{ uid: noUid.id, type: 'idhals' }] });
+      expect((await actions(trx)).map((x) => [x.uid, x.type, x.status])).toEqual([[noUid.id, 'idhals', 'pending']]);
+    });
+  });
+
   it('a mass removal is refused unless forced', async () => {
     await inRollback(async (trx) => {
       await person(trx, 'zz-ada-l', {});

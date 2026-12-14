@@ -13,6 +13,7 @@ import { identityOf } from '../../_lib/identity.js';
 import { json } from '../../_lib/saas.js';
 import { csv, readerScope } from '../../_lib/scope.js';
 import { storageOf } from '../../_lib/storage.js';
+import { personKeyOfCrisalidUid } from '../../../scripts/lib/crisalid_key.mjs';
 
 const CALL_ID = /^[A-Za-z0-9._-]{1,120}$/;
 const VERDICTS = new Set(['relevant', 'not_relevant', 'already_applying']);
@@ -75,7 +76,8 @@ export async function onRequest(context) {
       if (typeof pairId !== 'string' || !/^[A-Za-z0-9._-]{1,120}\|[^|]{1,200}$/.test(pairId)) return json(400, { error: 'Invalid pair id' });
       if (!VERDICTS.has(verdict)) return json(400, { error: 'Invalid verdict' });
       // The pair must be visible to its author (same rule as the reads).
-      const uid = pairId.split('|')[1].replace(/^local-/, '');
+      const graphUid = pairId.split('|')[1];
+      const uid = personKeyOfCrisalidUid(graphUid) || graphUid;
       if (reader.uids && !reader.uids.includes(uid)) return json(403, { error: 'Forbidden' });
       const saved = await calls.saveFeedback({ pairId, author: identity || 'anonymous', verdict, comment });
       return saved ? json(200, { ok: true }) : json(404, { error: 'Unknown pair' });

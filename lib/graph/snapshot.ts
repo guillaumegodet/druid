@@ -4,15 +4,15 @@
 // (cypher-shell, plain format), compares it with the state Druid kept (graph_identifier_state) and finds the removals
 // sent that the graph still holds: the IKG acknowledges no identifier action, the next snapshot is the only check.
 import { GRAPH_TYPE_OF_SCHEME, comparableValue, type GraphIdentifier, type GraphIdentifierType } from './identifierActions';
+import { personKeyOfCrisalidUid } from '../../scripts/lib/crisalid_key.mjs';
 
 const GRAPH_TYPES = new Set<string>(Object.values(GRAPH_TYPE_OF_SCHEME));
-const LOCAL_PREFIX = 'local-';
 
 interface ParsedSnapshot {
   identifiers: GraphIdentifier[];
   /** Lines that are not three quoted fields (header aside). */
   unreadableLines: number;
-  /** Persons of the graph that do not come from the directory (uid without `local-`). */
+  /** Persons of the graph that do not come from the directory (personKeyOfCrisalidUid gives no key). */
   notLocal: number;
   /** Identifier types Druid does not follow (eppn, local…). */
   otherTypes: number;
@@ -33,10 +33,11 @@ export const parseGraphSnapshot = (text: string): ParsedSnapshot => {
     const m = /^"((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"$/.exec(line.trim());
     if (!m) { out.unreadableLines++; continue; }
     const [uid, type, value] = m.slice(1).map((f) => f.replace(/\\"/g, '"'));
-    if (!uid.startsWith(LOCAL_PREFIX) || uid.length === LOCAL_PREFIX.length) { out.notLocal++; continue; }
+    const key = personKeyOfCrisalidUid(uid);
+    if (!key) { out.notLocal++; continue; }
     if (!GRAPH_TYPES.has(type)) { out.otherTypes++; continue; }
     if (!value.trim()) { out.unreadableLines++; continue; }
-    const id: GraphIdentifier = { uid: uid.slice(LOCAL_PREFIX.length), type: type as GraphIdentifierType, value };
+    const id: GraphIdentifier = { uid: key, type: type as GraphIdentifierType, value };
     const k = `${id.uid}\u0000${id.type}`;
     if (!byKey.has(k)) byKey.set(k, []);
     byKey.get(k)!.push(id);

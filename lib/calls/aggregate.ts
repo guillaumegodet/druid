@@ -146,9 +146,9 @@ export function matchesByResearcher(calls: Call[], matches: CallMatch[], filters
     .sort((a, b) => b.matches.length - a.matches.length || a.personName.localeCompare(b.personName));
 }
 
-/** Directory uids of the researchers shown (records without uid are outside the graph, hence never matched). */
-export const uidsOf = (researchers: { uid?: string }[]): Set<string> =>
-  new Set(researchers.map((r) => r.uid).filter((u): u is string => !!u));
+/** Keys of the researchers shown, as matches name them: uid, else UUID of the person (scripts/lib/crisalid_key.mjs). */
+export const uidsOf = (researchers: { uid?: string; personId?: string }[]): Set<string> =>
+  new Set(researchers.map((r) => r.uid || r.personId).filter((u): u is string => !!u));
 
 /** Subsets (clusters, axes…) of the calls of the given programmes, sorted. */
 export const subsetsOf = (calls: Call[], programmeIds?: Set<string> | null): string[] =>

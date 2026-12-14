@@ -16,6 +16,7 @@ import {
   type InboundAction, type InboundConflictKind, type InboundEffect, type InboundPersonState, type InboundPlan,
 } from './inboundActions';
 import { lockGraphActions } from './pg';
+import { findPersonByKey, personKeySql } from '../directory/pg/personKey';
 import { dropThesesOfFormerIdref } from '../thesisStore';
 
 export type InboundMode = 'off' | 'dry-run' | 'on';
@@ -74,14 +75,17 @@ const taskText = (e: Extract<InboundEffect, { kind: 'conflict' | 'task' }>, a: I
 
 interface LoadedPerson {
   personId: string;
+  /** uid of the record (null without one) and its key (uid, else UUID). */
+  uid: string | null;
+  key: string;
   name: string;
   state: InboundPersonState;
 }
 
-/** The record of the action's uid with its identifiers of that scheme, their sources, the values set aside and the
- * other records carrying the value; null when no record has that uid. */
+/** The record the action names (by its key, or by a uid it lost: findPersonByKey) with its identifiers of that scheme,
+ * their sources, the values set aside and the other records carrying the value; null when no record has that key. */
 const loadInboundState = async (trx: Transaction<DB> | Kysely<DB>, a: InboundAction): Promise<LoadedPerson | null> => {
-  const person = await trx.selectFrom('person').select(['id', 'first_name', 'last_name']).where('uid', '=', a.uid).executeTakeFirst();
+  const person = await findPersonByKey(trx, a.uid);
   if (!person) return null;
   const [ids, sources, rejected, holders] = await Promise.all([
     trx.selectFrom('person_identifier').select(['value', 'is_primary']).where('person_id', '=', person.id).where('scheme', '=', a.scheme).execute(),
@@ -90,20 +94,22 @@ const loadInboundState = async (trx: Transaction<DB> | Kysely<DB>, a: InboundAct
       ? trx.selectFrom('alignment_candidate').select('candidate_id').where('person_id', '=', person.id)
         .where('source', '=', ALIGN_SOURCE_OF_SCHEME[a.scheme]).where('decision', '=', 'Rejeté').execute()
       : Promise.resolve([] as { candidate_id: string }[]),
-    trx.selectFrom('person_identifier as pi').innerJoin('person as p', 'p.id', 'pi.person_id').select('p.uid')
+    trx.selectFrom('person_identifier as pi').innerJoin('person as p', 'p.id', 'pi.person_id').select(personKeySql('p').as('key'))
       .where('pi.scheme', '=', a.scheme).where(sql<string>`lower(pi.value)`, '=', comparableValue(a.value))
       .where('pi.person_id', '<>', person.id).execute(),
   ]);
   const same = (x: string, y: string) => comparableValue(x) === comparableValue(y);
   return {
     personId: person.id,
+    uid: person.uid,
+    key: person.key,
     name: `${String(person.last_name ?? '').toUpperCase()} ${person.first_name ?? ''}`.trim(),
     state: {
       identifiers: ids.map((i) => ({
         value: i.value, isPrimary: !!i.is_primary, sources: sources.filter((s) => same(s.value, i.value)).map((s) => s.source),
       })),
       rejected: rejected.map((r) => r.candidate_id),
-      otherHolders: [...new Set(holders.map((h) => h.uid).filter((u): u is string => !!u))],
+      otherHolders: [...new Set(holders.map((h) => h.key))],
     },
   };
 };
@@ -147,7 +153,7 @@ const applyInboundEffects = async (trx: Transaction<DB>, p: LoadedPerson, a: Inb
         const { title, description } = taskText(e, a);
         await trx.insertInto('task').values({
           key: `sovisuplus:${a.id}:${n++}`, type: e.kind === 'task' ? e.taskType : TASK_OF_CONFLICT[e.conflict],
-          base: 'Annuaire', channel: 'interne', title, description, person_id: p.personId, uid: a.uid, person_name: p.name,
+          base: 'Annuaire', channel: 'interne', title, description, person_id: p.personId, uid: p.uid, person_name: p.name,
           origin: 'sovisuplus', created_by: 'job:graph_consume',
         }).onConflict((oc) => oc.column('key').doNothing()).execute();
         break;
@@ -158,15 +164,15 @@ const applyInboundEffects = async (trx: Transaction<DB>, p: LoadedPerson, a: Inb
 };
 
 /** The graph applied the same message: the known state follows (one value per type, as in the graph). */
-const updateGraphStateForAction = async (trx: Transaction<DB>, a: InboundAction): Promise<void> => {
+const updateGraphStateForAction = async (trx: Transaction<DB>, a: InboundAction, key: string): Promise<void> => {
   const type = GRAPH_TYPE_OF_SCHEME[a.scheme];
   await lockGraphActions(trx);
   if (a.actionType === 'ADD') {
-    await trx.insertInto('graph_identifier_state').values({ uid: a.uid, type, value: a.value, origin: 'sovisuplus' })
+    await trx.insertInto('graph_identifier_state').values({ uid: key, type, value: a.value, origin: 'sovisuplus' })
       .onConflict((oc) => oc.columns(['uid', 'type']).doUpdateSet({ value: a.value, origin: 'sovisuplus', updated_at: new Date().toISOString() } as any))
       .execute();
   } else {
-    await trx.deleteFrom('graph_identifier_state').where('uid', '=', a.uid).where('type', '=', type)
+    await trx.deleteFrom('graph_identifier_state').where('uid', '=', key).where('type', '=', type)
       .where(sql<string>`lower(value)`, '=', comparableValue(a.value)).execute();
   }
 };
@@ -228,7 +234,8 @@ export const processInboundMessage = async (db: Kysely<DB>, raw: string, mode: E
     const status = mode === 'dry-run' && a ? 'planned' : plan.outcome;
     if (mode === 'on' && a) {
       if (person) await applyInboundEffects(trx, person, a, plan.effects);
-      await updateGraphStateForAction(trx, a);
+      // The state follows the person's current key (a message may name it by a uid it lost).
+      await updateGraphStateForAction(trx, a, person?.key ?? a.uid);
     }
     const row = {
       application: a?.application ?? ((payload as any)?.application ?? null), action_type: a?.actionType ?? null, uid: a?.uid ?? null,
