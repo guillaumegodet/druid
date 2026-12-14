@@ -194,7 +194,11 @@ describe.skipIf(!url)('DirectoryCommands scenario', () => {
     const read = async (s: Store) => ({
       // fieldProvenance: PostgreSQL only (fields merged by source, docs/decisions/0010-provenance-par-champ.md) —
       // documented difference, as in the repository and LDAP contracts.
-      people: (await s.repo.people(ALL)).items.map(({ fieldProvenance: _p, ...p }) => ({ ...p, lastSync: '' })),
+      // personId: UUID of the person, drawn at random for the records the scenario creates — read as « set », and
+      // as the id of a record without uid (lib/directory/people.ts, assignPublicIds).
+      people: (await s.repo.people(ALL)).items.map(({ fieldProvenance: _p, personId, ...p }) => ({
+        ...p, id: personId && p.id === personId ? '<personId>' : p.id, personId: personId ? 'set' : '', lastSync: '',
+      })),
       structures: (await s.repo.structures()).items.filter((x) => !['S-13', 'S-14'].includes(x.id)), // rows the import leaves out
       merges: (await s.repo.merges(50)).items.map((m) => ({ ...m, date: m.date ? 'set' : '' })),
       abes: (await s.repo.abesExports(ALL)).items,

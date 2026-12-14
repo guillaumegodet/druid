@@ -383,7 +383,7 @@ function App() {
     }
 
     if (id && page === ViewState.RESEARCHER_DETAIL && researchers.length > 0) {
-      // public id (uid or ext_<name>-<initial>), g<rowId> of the task links, old G-<rowId> URLs
+      // public id (uid or the person's UUID), former ext_ uid, g<rowId> of the task links, old G-<rowId> URLs
       const r = findResearcherByUrlId(researchers, id);
       // `researchers` is already filtered by rights (see useDruidData): an id
       // outside the scope (or nonexistent) matches nothing → fall back to the list

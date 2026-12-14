@@ -154,7 +154,9 @@ export interface NURelated {
 
 /** Main object representing a researcher or support staff member */
 export interface Researcher {
-  id: string;              // Public/central identifier = uid (uid_dyna) when present, else ext_<name>-<initial>. URL key.
+  id: string;              // Public identifier = uid (LDAP account) when present, else the person's UUID (personId). URL key.
+  personId?: string;       // UUID of the person (PostgreSQL person.id): the key of a record without uid.
+  formerUid?: string;      // Former uid withdrawn from the record (an ext_…), still opened by old URLs.
   uid?: string;            // Institution staff number / LDAP uid_dyna (empty outside the directory). people.csv pivot.
   hrId?: string;           // HR staff number (Mangue n° agent, LDAP supannEmpId) — read-only, see lib/hrId.ts.
   gristRowId?: number;     // Grist row number (technical) — required to write (PATCH by rowId). Never in the URL.

@@ -202,6 +202,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         "location": undefined,
         "pole": null,
       },
+      "personId": "set",
       "photoUrl": "",
       "presence": "PRESENT",
       "profiles": {
@@ -287,6 +288,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         "location": undefined,
         "pole": null,
       },
+      "personId": "set",
       "photoUrl": "",
       "presence": "PRESENT",
       "profiles": {
@@ -367,6 +369,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         "location": undefined,
         "pole": null,
       },
+      "personId": "set",
       "photoUrl": "",
       "presence": "PRESENT",
       "profiles": {
@@ -447,6 +450,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         "location": undefined,
         "pole": null,
       },
+      "personId": "set",
       "photoUrl": "https://photo.example.org/x.png",
       "presence": "PRESENT",
       "profiles": {
@@ -503,7 +507,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       "gristRowId": 113,
       "groups": [],
       "hrId": "",
-      "id": "ext_importe-i",
+      "id": "<personId>",
       "identifiers": {
         "halId": "",
         "halIdNum": "",
@@ -527,6 +531,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         "location": undefined,
         "pole": null,
       },
+      "personId": "set",
       "photoUrl": "https://lab.example.org/ines.jpg",
       "presence": "PRESENT",
       "profiles": {
@@ -607,6 +612,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         "location": undefined,
         "pole": null,
       },
+      "personId": "set",
       "photoUrl": "",
       "presence": "PARTI",
       "profiles": {
@@ -1005,44 +1011,44 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
     "result": {
       "recordId": 112,
     },
-    "state": "704d06bfb922b25f",
+    "state": "6116b7ef6e2ef4d4",
     "step": "create a record (LDAP prefill, employer, identifiers, several LinkedIn URLs)",
   },
   {
     "result": {
       "recordId": 113,
     },
-    "state": "0f034c609000964f",
+    "state": "a4d692c79f3d845c",
     "step": "create a record from a lab website import (directory URL, source; lot 8 d)",
   },
   {
     "result": undefined,
-    "state": "b48761c17e8e838c",
+    "state": "f46f320d789bac57",
     "step": "write a directory URL on an existing record (site import)",
   },
   {
     "result": undefined,
-    "state": "c99a889e6e84d1c7",
+    "state": "c9a1e51955d1e3a4",
     "step": "update a single-row record (identity, identifiers, links, employment)",
   },
   {
     "result": undefined,
-    "state": "bf8f69529b1b5355",
+    "state": "179b99d97779644d",
     "step": "secondary HAL identifiers: the primary one typed among them is dropped (IdHAL_i plan, lot 1)",
   },
   {
     "result": undefined,
-    "state": "a4d69aea03b3855a",
+    "state": "d626a7c32ec2bbc2",
     "step": "secondary HAL identifiers: one made primary, the former primary becomes a secondary",
   },
   {
     "result": undefined,
-    "state": "3ea774b44be9ee1c",
+    "state": "eb086e28ffe5269e",
     "step": "add a secondary membership to the qualified record (reuses its SECONDAIRE row, creates another)",
   },
   {
     "result": undefined,
-    "state": "8e9983263e06d50f",
+    "state": "51e8f6651fb58ee1",
     "step": "remove a membership (deleted, snapshot in the merge log)",
   },
   {
@@ -1051,7 +1057,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       undefined,
       1,
     ],
-    "state": "648fb07239c9bec5",
+    "state": "ec90e42f4f7d189d",
     "step": "groups, OpenAlex author id, ABES marks",
   },
   {
@@ -1085,12 +1091,12 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         ],
       ],
     ],
-    "state": "f2f83bc7bdcd8f9a",
+    "state": "58bb62b902a797c1",
     "step": "confirm memberships (author = the account by default), unconfirm one, refuse a bad date or a lab out of scope",
   },
   {
     "result": "S-17",
-    "state": "c1856103bb0ef0ba",
+    "state": "a7e515a6b5b3e968",
     "step": "create a structure, then update it",
   },
   {
@@ -1107,7 +1113,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       "403 Institutions require the institution right",
       8,
     ],
-    "state": "c1856103bb0ef0ba",
+    "state": "a7e515a6b5b3e968",
     "step": "create an employing institution, update it, refuse a duplicate (row ids differ: fields compared)",
   },
   {
@@ -1126,7 +1132,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       },
       "400 Qualification: primary row required",
     ],
-    "state": "b8f82813405ae9e9",
+    "state": "496c4cf57657f811",
     "step": "qualify concomitant, unqualify, qualify successive with an end, then « à revoir »",
   },
   {
@@ -1137,7 +1143,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       },
       "404 Record not found in the directory: uid nobody",
     ],
-    "state": "54efaf503fa775a7",
+    "state": "38f4954ed5d54b76",
     "step": "uid switch: refused onto a uid in use, then done",
   },
   {
@@ -1155,7 +1161,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         "restoredRowId": 115,
       },
     },
-    "state": "f6c5d893f3289289",
+    "state": "e25107cdc04bc438",
     "step": "merge the duplicate row as the assistant does (proposal → patch), then restore it",
   },
   {
@@ -1167,7 +1173,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       "404 Merge: one of the records no longer exists in the directory",
       "404 Merge not found: 9999",
     ],
-    "state": "f81368b26f29b4a6",
+    "state": "3034806d42568396",
     "step": "merge two different people (the absorbed person goes), refusals",
   },
   {
@@ -1176,7 +1182,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
         "logId": 25,
       },
     ],
-    "state": "6ee92d8b66240beb",
+    "state": "8664949b0f638ef8",
     "step": "merge where the kept row takes the uid and the ORCID of the absorbed person",
   },
   {
@@ -1186,7 +1192,7 @@ exports[`DirectoryCommands scenario > the commands leave the expected directory 
       "403 Write outside scope: LABO",
       "403 Rows outside scope or unknown: Annuaire",
     ],
-    "state": "a9ffedbaf32eabbd",
+    "state": "22442e53fbb434c0",
     "step": "lab right: write inside its lab, refused outside",
   },
 ]

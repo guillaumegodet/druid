@@ -50,8 +50,11 @@ script. Les tables et leurs liens sont décrits dans le [modèle de données](..
    appartenance en cours, `HISTORIQUE` pour une appartenance terminée). Sinon la personne apparaît comme plusieurs
    fiches, à qualifier (voir [Tâches et doublons](taches-doublons.md#doublons-et-qualification)).
 2. L'**identifiant public** d'une fiche, celui de son adresse, est son uid. Pour un uid porté par plusieurs fiches, la
-   première garde l'uid nu et les suivantes prennent `uid-<n° de ligne>`. Une fiche sans uid reçoit
-   `ext_<nom>-<initiale>`. Le numéro de ligne (`gristRowId`) reste la clé technique des écritures.
+   première garde l'uid nu et les suivantes prennent `uid-<n° de ligne>`. Une fiche sans uid est désignée par l'UUID
+   de la personne (`personId`) ; si les lignes de la personne ne sont pas regroupées, les suivantes prennent
+   `g<n° de ligne>`. L'adresse ouvre aussi une fiche par l'UUID de sa personne, par son ancien uid
+   (`person.extra.former_uid`) et par `g<n° de ligne>` / `G-<n° de ligne>` (`lib/researcherUrlId.ts`). Le numéro de
+   ligne (`gristRowId`) reste la clé technique des écritures.
 3. Le **statut** se calcule à la lecture sur trois axes (employeur, présence, compte LDAP) ; voir
    [le statut en trois axes](../modele-donnees.md#le-statut-en-trois-axes). Un grade d'émérite (`PREM`, `MCFEM`,
    `DREM`, `CREM`) se déduit des traces d'éméritat même quand le grade stocké ne l'est pas encore (`lib/emeritus.ts`) ;
