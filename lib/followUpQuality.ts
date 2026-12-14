@@ -10,6 +10,7 @@ import { normalizeAcronym } from './normalize';
 import { fuzzyDateLowerBound, fuzzyDateUpperBound, fuzzyDateYear, todayIso } from './dates';
 import { isArrivalDateSufficient } from '../scripts/lib/follow_up.mjs';
 import { hasEmeritusTrace } from './emeritus';
+import { isConfirmationStale } from './confirmation';
 
 type Membership = NonNullable<Researcher['affiliations']>[number];
 
@@ -224,4 +225,40 @@ export const missingMemberships = (people: Researcher[], unknown: UnknownAnswers
   }
   const since = (x: MissingItem) => (x.startDate ? fuzzyDateLowerBound(x.startDate) : '');
   return out.sort((x, y) => since(y).localeCompare(since(x)) || x.name.localeCompare(y.name, 'fr'));
+};
+
+/** A current membership of the lab without a confirmation, or with one older than 18 months (« to confirm again »). */
+export interface UnconfirmedItem {
+  membershipId: number;
+  personId: string;
+  name: string;
+  startDate: string;
+  membershipType: string;
+  team: string;
+  employmentType: string;
+  /** Day of the last confirmation (YYYY-MM-DD), null when never confirmed. */
+  confirmedOn: string | null;
+  confirmedSource: string;
+}
+
+/**
+ * The memberships a lab confirms in series (« Confirm my list »): current, never confirmed or confirmed more than
+ * 18 months ago — the criteria of the « Memberships confirmed » gauge (followUpSummary countMemberships). Never
+ * confirmed first, then the latest arrivals, then by name.
+ */
+export const unconfirmedMemberships = (people: Researcher[], lab: string, today: string = todayIso()): UnconfirmedItem[] => {
+  const now = new Date(`${today}T12:00:00Z`);
+  const out: UnconfirmedItem[] = [];
+  for (const { r, a } of currentMembersByLab(people, [lab], today).get(labKey(lab)) ?? []) {
+    const id = membershipIdOf(r, a);
+    if (!id || (a.confirmation?.date && !isConfirmationStale(a.confirmation, now))) continue;
+    out.push({
+      membershipId: id, personId: r.id, name: nameOf(r), startDate: a.startDate || '', membershipType: a.membershipType || '',
+      team: a.team || '', employmentType: r.employment?.contractType || '',
+      confirmedOn: a.confirmation?.date || null, confirmedSource: a.confirmation?.source || '',
+    });
+  }
+  const since = (x: UnconfirmedItem) => (x.startDate ? fuzzyDateLowerBound(x.startDate) : '');
+  return out.sort((x, y) => Number(!!x.confirmedOn) - Number(!!y.confirmedOn) || since(y).localeCompare(since(x))
+    || x.name.localeCompare(y.name, 'fr'));
 };
