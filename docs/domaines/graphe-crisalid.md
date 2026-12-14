@@ -38,6 +38,7 @@ Les tables sont décrites dans le [modèle de données](../modele-donnees.md#les
 | `lib/graph/inboundReconcile.ts`, `scripts/graph_reconcile_sovisuplus.ts` | rapprochement nocturne avec la table `Action` de SoVisu+ |
 | `lib/graph/snapshot.ts`, `scripts/import_graph_snapshot.ts`, `scripts/graph/export_graph_identifiers.sh` | instantané de ce que l'IKG contient |
 | `scripts/lib/crisalid_key.mjs`, `lib/directory/pg/personKey.ts` | clé d'une personne dans CRISalid, règle d'entrée dans `people.csv`, fiche retrouvée par sa clé ou son ancien uid |
+| `lib/directory/pg/crisalidRename.ts` | tâche « Renommer dans CRISalid » quand un changement d'uid ou une fusion change la clé d'une personne |
 
 À l'écran : le bouton **Synchroniser avec SoVisu+** de l'Administration écrit les deux fichiers et affiche leur
 date.
@@ -133,7 +134,8 @@ SoVisu+), `graph_publish`. Le consommateur `graph_consume` est un service perman
 - Les **clés** sont la clé de la personne (uid, sinon UUID) et le `local_id` : changer l'uid d'une fiche (compte LDAP
   obtenu plus tard, fusion) ou le `local_id` d'une structure crée une autre personne ou une autre structure dans le
   graphe, que l'IKG refuse si elle arrive avec les identifiants de l'ancienne. La personne doit d'abord être renommée
-  dans CRISalid.
+  dans CRISalid : le changement d'uid et la fusion ouvrent pour cela une tâche « Renommer dans CRISalid »
+  ([Tâches et doublons](taches-doublons.md#fusion)).
 - La table `Action` est interne à SoVisu+ : une montée de version peut la changer, d'où la vérification de forme.
 - SoVisu+ garde en mémoire les messages qu'il n'a pas pu publier et les perd au-delà de 100 : c'est la raison du
   rapprochement nocturne.

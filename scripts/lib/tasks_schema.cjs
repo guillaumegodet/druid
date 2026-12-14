@@ -78,6 +78,8 @@ const TASK_TYPES = {
   // SoVisu+ follow-up once the record has switched to the LDAP uid.
   annuaire_uid_ldap: { base: 'Annuaire', canal: 'interne', email: false },
   sovisu_ancienne_personne: { base: 'Annuaire', canal: 'interne', email: false },
+  // Key of a person changed (uid given, merge) while CRISalid knows the former one (lib/directory/pg/crisalidRename.ts).
+  crisalid_renommer: { base: 'Annuaire', canal: 'interne', email: false },
   // Identifier actions coming back from SoVisu+ (lib/graph/inboundPg.ts, docs/domaines/graphe-crisalid.md).
   sovisuplus_retrait_identifiant: { base: 'Annuaire', canal: 'interne', email: false },
   sovisuplus_identifiant_remplace: { base: 'Annuaire', canal: 'interne', email: false },
@@ -151,6 +153,7 @@ const TITLES_FR = {
   parcours_identifiant_suspect: 'Identifiants jamais affiliés à l’établissement : homonyme ?',
   annuaire_uid_ldap: 'Compte LDAP trouvé par le n° agent : passer la fiche sur l’uid LDAP',
   sovisu_ancienne_personne: 'SoVisu+ : retirer les identifiants de l’ancienne personne (uid changé)',
+  crisalid_renommer: 'CRISalid : renommer la personne (clé changée)',
   sovisuplus_retrait_identifiant: 'Identifiant retiré dans SoVisu+ : vérifier',
   sovisuplus_identifiant_remplace: 'Identifiant remplacé par le chercheur : vérifier',
   sovisuplus_identifiant_different: 'Identifiant différent dans SoVisu+ : choisir',

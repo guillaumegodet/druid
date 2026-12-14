@@ -36,6 +36,8 @@ import { parseOpenalexIds } from '../alignments';
 import { insertStructure, writeStructure } from './structures';
 import { commandTransaction } from './transaction';
 import { followUpQualityCommands } from './followUpQuality';
+import { openCrisalidRenameTasks, type CrisalidRename } from './crisalidRename';
+import { isPersonUuid } from '../../../scripts/lib/person_key.mjs';
 import type { CommandContext, DirectoryCommands } from '../ports';
 import type { DirectoryRepository, DirectoryScope } from '../ports';
 
@@ -798,8 +800,9 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
 
     /**
      * Moves a record to its LDAP uid (`annuaire_uid_ldap` task): the person of `fromUid` (or of the row `rowId` of a
-     * record without uid) gets `toUid`, with a dated line in its notes keeping the former uid. Refused when a person
-     * already carries `toUid`: that case is a merge.
+     * record without uid) gets `toUid`, with a dated line in its notes keeping the former uid, also kept in
+     * `extra.former_uid` (URL, actions of SoVisu+). Refused when a person already carries `toUid`: that case is a merge.
+     * The key of the person changes: when CRISalid knows the former one, a task « Rename in CRISalid » is opened.
      */
     switchUid: ({ fromUid, rowId, toUid, author }, ctx) => writing(ctx, async (trx) => {
       if (!toUid || toUid.startsWith('ext_')) throw new ApiError(400, `Invalid LDAP uid: ${toUid}`);
@@ -812,11 +815,16 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
         : rowId ? await rowsInScope(trx, ctx.scope, [rowId]) : [];
       if (!rows.length) throw new ApiError(404, `Record not found in the directory: uid ${fromUid || '—'}`);
       const note = `[${todayIso()}] uid ${fromUid || '(vide)'} → ${toUid} (n° agent = compte LDAP), par ${author}`;
+      const renames: CrisalidRename[] = [];
       for (const personId of [...new Set(rows.map((m) => m.person_id))]) {
-        const p = await trx.selectFrom('person').select('note').where('id', '=', personId).executeTakeFirstOrThrow();
+        const p = await trx.selectFrom('person').select(['uid', 'note', 'extra']).where('id', '=', personId).executeTakeFirstOrThrow();
         const com = String(p.note || '').trimEnd();
-        await trx.updateTable('person').set({ uid: toUid, note: com ? `${com}\n${note}` : note }).where('id', '=', personId).execute();
+        const extra = { ...((p.extra as Record<string, unknown>) || {}), ...(p.uid ? { former_uid: p.uid } : {}) };
+        await trx.updateTable('person').set({ uid: toUid, note: com ? `${com}\n${note}` : note, extra: JSON.stringify(extra) as never })
+          .where('id', '=', personId).execute();
+        renames.push({ personId, from: p.uid || personId, to: toUid, reason: 'switch_uid' });
       }
+      await openCrisalidRenameTasks(trx, renames, ctx.actor || author);
       ctx.audit({ table: 'Annuaire', kind: 'update', rows: rows.map((m) => Number(m.id)), fields: ['uid_dyna', 'Commentaires'], count: rows.length });
       return { updated: rows.length };
     }),
@@ -824,7 +832,10 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
     /**
      * Merges two directory rows: logs (record fields of the absorbed row + previous values of the fields written on
      * the kept row), writes the patch on the kept row, then deletes the absorbed membership — and its person when it
-     * has no other membership. The log exists before any destructive write.
+     * has no other membership. The log exists before any destructive write. When the key of the kept person changes
+     * (it takes the uid of the absorbed one) or the absorbed person disappears, CRISalid may know a person under a key
+     * that no longer exists: a task « Rename in CRISalid » is opened (crisalidRename.ts), and the uid of an absorbed
+     * person is kept in `extra.former_uid` of the kept one (URL, actions of SoVisu+).
      */
     mergeRows: ({ keepRowId, dropRowId, fields, author, note = '' }, ctx) => writing(ctx, async (trx) => {
       if (keepRowId === dropRowId) throw new ApiError(400, 'Merge: both rows are identical');
@@ -839,6 +850,12 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
       if (patch['LABO'] !== undefined) assertLabsInScope(ctx.scope, [patch['LABO']]);
       const [keep, drop] = await recordsOf(trx, [keepM, dropM]);
       const logId = await insertMergeLog(trx, buildMergeLogRow({ keep, drop, patch, author, note }), keepM.person_id);
+      const keyOf = async (personId: string) => {
+        const p = await trx.selectFrom('person').select('uid').where('id', '=', personId).executeTakeFirst();
+        return p ? (p.uid || personId) : '';
+      };
+      const [keepKeyBefore, dropKey] = [await keyOf(keepM.person_id), await keyOf(dropM.person_id)];
+      let dropGone = false;
       // The absorbed row goes first (with its person when it has no other membership): the kept row often takes its
       // uid or its identifiers, which two people cannot hold at once (Grist allowed it between two requests).
       await trx.deleteFrom('membership').where('id', '=', dropM.id).execute();
@@ -848,9 +865,19 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
           // Its values by source (corrections included) move to the kept person before the cascade deletes them.
           await moveFieldValues(trx, dropM.person_id, keepM.person_id);
           await trx.deleteFrom('person').where('id', '=', dropM.person_id).execute();
+          dropGone = true;
         }
       }
       if (Object.keys(patch).length > 0) await writeRecordFields(trx, keepM.person_id, String(keepM.id), patch);
+      const keepKey = await keyOf(keepM.person_id);
+      if (dropGone && dropKey !== keepKey && !isPersonUuid(dropKey)) {
+        await trx.updateTable('person').set({ extra: sql`extra || jsonb_build_object('former_uid', ${dropKey}::text)` })
+          .where('id', '=', keepM.person_id).execute();
+      }
+      await openCrisalidRenameTasks(trx, [
+        { personId: keepM.person_id, from: keepKeyBefore, to: keepKey, reason: 'merge' },
+        ...(dropGone ? [{ personId: keepM.person_id, from: dropKey, to: keepKey, reason: 'merge' as const }] : []),
+      ], ctx.actor || author);
       ctx.audit({ table: 'Annuaire', kind: 'delete', rows: [dropRowId], count: 1 });
       return { logId };
     }),

@@ -771,7 +771,7 @@ const RULES = {
           ...(s.student ? [`${s.student.uid} est un compte étudiant (${s.student.etat ? `état ${s.student.etat}` : 'absent du LDAP personnel'}${s.student.dateFin ? `, fin ${s.student.dateFin}` : ''}) : l’étudiant ou le doctorant est devenu personnel, et la fiche suit encore son compte étudiant (statut, fin d’emploi).`] : []),
           ...s.warnings.map((w) => `Attention : ${w}.`),
           'À faire : bouton « Passer à l’uid LDAP » (toutes les lignes de la fiche). La synchronisation LDAP s’applique ensuite à la fiche.',
-          ...(s.rec.fields.uid_dyna ? [`SoVisu+ connaît cette personne sous ${s.rec.fields.uid_dyna} : une tâche de suivi est créée pour retirer ses identifiants de l’ancienne personne, sinon SoVisu+ refuse ${s.to} (« Conflicting identifiers »).`] : []),
+          ...(s.rec.fields.uid_dyna ? [`SoVisu+ connaît cette personne sous ${s.rec.fields.uid_dyna} : une tâche « Renommer dans CRISalid » est créée, sinon SoVisu+ refuse ${s.to} (« Conflicting identifiers »).`] : []),
         ].join('\n'),
         lien: '',
       }));

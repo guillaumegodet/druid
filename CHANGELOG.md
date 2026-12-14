@@ -38,6 +38,12 @@ données à exécuter au déploiement).
   SoVisu+ adressée à un uid que la fiche a perdu (`former_uid`) atteint encore la fiche. La détection des
   identifiants partagés compte désormais les fiches sans uid qui ont un identifiant moissonnable : leurs doublons
   ouvrent une tâche avant leur entrée dans CRISalid.
+- **Tâche « Renommer dans CRISalid ».** Quand « Passer à l'uid LDAP » ou une fusion change la clé d'une personne
+  (uid, sinon UUID) que CRISalid connaît, Druid ouvre une tâche avec la paire ancienne → nouvelle clé : sans ce
+  renommage, l'IKG refuse la nouvelle personne (« Conflicting identifiers »). Elle remplace la tâche « SoVisu+ :
+  retirer les identifiants de l'ancienne personne », que l'écran des tâches créait après un changement d'uid. L'uid
+  quitté (changement d'uid, personne absorbée par une fusion) est gardé dans `former_uid` : l'adresse et les actions
+  de SoVisu+ retrouvent encore la fiche.
 
 ### Corrigé
 - **« Ouvrir le lien » des tâches d'une fiche sans uid** : le lien (`?id=g<n>`) renvoyait à la liste des chercheurs

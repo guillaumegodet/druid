@@ -15091,8 +15091,8 @@ msgid "Every row of the record moves from <0>{switchFrom}</0> to <1>{switchTo}</
 msgstr "Every row of the record moves from <0>{switchFrom}</0> to <1>{switchTo}</1>. Check the warnings above first."
 
 #: components/researchers/TasksPage.tsx:439
-msgid "A follow-up task is created to remove the identifiers of the former person in SoVisu+."
-msgstr "A follow-up task is created to remove the identifiers of the former person in SoVisu+."
+msgid "If CRISalid knows the record under its former key, a task « Rename in CRISalid » is opened."
+msgstr "If CRISalid knows the record under its former key, a task « Rename in CRISalid » is opened."
 
 #: components/researchers/TasksPage.tsx:443
 msgid "Switch to {switchTo}"
@@ -18589,6 +18589,10 @@ msgstr "Directory — LDAP account found by the staff number: switch to the LDAP
 #: lib/tasks.ts:67
 msgid "SoVisu+ — remove the identifiers of the former person (uid changed)"
 msgstr "SoVisu+ — remove the identifiers of the former person (uid changed)"
+
+#: lib/tasks.ts:69
+msgid "CRISalid — rename the person (key changed)"
+msgstr "CRISalid — rename the person (key changed)"
 
 #: lib/tasks.ts:68
 msgid "SoVisu+ — identifier removed by the researcher: check"
