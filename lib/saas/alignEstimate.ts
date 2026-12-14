@@ -8,6 +8,7 @@
  * tenant holds a key, its budget is unknown.
  */
 import type { PeopleAlignSource } from './jobs';
+import { recordKeyOf } from '../../scripts/lib/person_key.mjs';
 
 interface AlignTarget {
   recId: number;
@@ -32,7 +33,7 @@ export const alignTargetOf = (rec: { id: number; fields: Record<string, any> }):
   const f = rec.fields || {};
   const s = (v: unknown) => (v === null || v === undefined ? '' : String(v));
   return {
-    recId: rec.id, key: s(f.uid_dyna) || `g${rec.id}`, first: s(f.Prenom), last: s(f.Nom), idref: s(f.IdRef), orcid: s(f.ORCID),
+    recId: rec.id, key: recordKeyOf(rec), first: s(f.Prenom), last: s(f.Nom), idref: s(f.IdRef), orcid: s(f.ORCID),
     idhal: s(f.IdHAL), idhalI: s(f.IdHAL_i), openalexIds: s(f.OpenAlex_ids), scopus: s(f.ID_SCOPUS), labo: s(f.LABO),
     typeEmploi: s(f.TYPE_EMPLOI), noResearchDuty: f.no_research_duty === true, statut: s(f.statut_dyna),
   };

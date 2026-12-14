@@ -9,6 +9,7 @@ import type { GristRecord } from './gristMapping';
 import type { AnnuaireColumnMeta } from './annuaireWrite';
 import { toGristEpoch } from './annuaireWrite';
 import { HAL_ID_NUM_SECONDARY_COLUMN, halIdNumSearchUrl, normalizeHalIdNum, parseHalIdNums, secondaryHalIdNums, sortHalIdNums } from '../halIds';
+import { recordResolver } from '../../scripts/lib/person_key.mjs';
 
 // --- IdRef alignment (idref_align_cache.json cache produced by scripts/sync_idref.cjs) ---
 
@@ -591,10 +592,11 @@ const isExcluded = (d: string) => d === 'Rejeté' || d === DECISION_MIXED;
 
 /** « Identité mêlée » row of the Alignement_IdRef table → ReviewMixedItem. The record id is found
  * by uid_dyna in the Annuaire index: the IdRef table has no Annuaire_id column (unlike the
- * ORCID/HAL/OpenAlex tables of the scripts), `G-${Annuaire_id}` always gave « G- » (review lot 2, finding 9). */
-const idrefMelee = (r: any, byUid: Record<string, any>): ReviewMixedItem => {
+ * ORCID/HAL/OpenAlex tables of the scripts), `G-${Annuaire_id}` always gave « G- » (review lot 2, finding 9). Its
+ * uid_dyna holds the key of the person: the uid, or the UUID of a person without one (recordResolver). */
+const idrefMelee = (r: any, recOf: (key: string) => any): ReviewMixedItem => {
   const uid = String(r.fields['uid_dyna'] || '');
-  const rowId = byUid[uid]?.id ?? r.fields['Annuaire_id'] ?? '';
+  const rowId = (uid ? recOf(uid)?.id : undefined) ?? r.fields['Annuaire_id'] ?? '';
   const ppn = String(r.fields['PPN_candidat'] || '').match(/([0-9]{6,}[0-9X])/i)?.[1]?.toUpperCase() || '';
   return {
     id: `G-${rowId}`, uid, displayName: r.fields['Nom_annuaire'] || '', labo: r.fields['LABO'] || '',
@@ -625,11 +627,9 @@ function computeIdrefDiffFrom(mode: 'search' | 'verify', inputs: AlignInputs, te
   const records = inputs.records;
 
   const nameOf = (f: any) => `${(f['Nom'] || '').toUpperCase()} ${f['Prenom'] || ''}`.trim();
-  const byUid: Record<string, any> = {};
-  const byRecId: Record<string, any> = {};
-  for (const rec of records) { const u = rec.fields['uid_dyna']; if (u && !byUid[u]) byUid[u] = rec; byRecId[String(rec.id)] = rec; }
-  // Cache key = uid_dyna, or g<rowId> for a record without LDAP identity (instances without LDAP), as computeAlignDiff.
-  const recFor = (key: string) => byUid[key] || (/^g\d+$/.test(key) ? byRecId[key.slice(1)] : undefined);
+  // Cache key = key of the person (scripts/lib/person_key.mjs): uid_dyna, or the UUID of a person without LDAP
+  // identity; a former g<rowId> still names a row until the cache is recomputed.
+  const recFor = recordResolver(records);
 
   // Tolerant comparisons (PPN on digits+X, ORCID/IdHAL on trim/lower)
   const ppnDigits = (v: any) => String(v || '').match(/([0-9]{6,}[0-9X])/i)?.[1]?.toUpperCase() || '';
@@ -645,7 +645,7 @@ function computeIdrefDiffFrom(mode: 'search' | 'verify', inputs: AlignInputs, te
       for (const r of revRecs) {
         const dec = String(r.fields['Decision'] || '');
         if (isExcluded(dec)) rejected.add(`${r.fields['uid_dyna'] || ''}::${ppnDigits(r.fields['PPN_candidat'])}`);
-        if (dec === DECISION_MIXED) melees.push(idrefMelee(r, byUid));
+        if (dec === DECISION_MIXED) melees.push(idrefMelee(r, recFor));
       }
     }
   } catch { /* review table missing: no blacklist */ }
@@ -796,10 +796,10 @@ export function computeIdrefQualinkaDiffFrom(inputs: AlignInputs, texts: AlignTe
 
   const nameOf = (f: any) => `${(f['Nom'] || '').toUpperCase()} ${f['Prenom'] || ''}`.trim();
   // Cache → Grist record remapping: by row id (gristId, reliable for ALL, externals included)
-  // with fallback to uid_dyna for old cache entries.
-  const byUid: Record<string, any> = {};
+  // with fallback to the key of the person (uid, or UUID) for old cache entries.
   const byRecId: Record<string, any> = {};
-  for (const rec of records) { const u = rec.fields['uid_dyna']; if (u && !byUid[u]) byUid[u] = rec; byRecId[rec.id] = rec; }
+  for (const rec of records) byRecId[rec.id] = rec;
+  const recOfKey = recordResolver(records);   // uid, UUID of the person, former g<rowId> (scripts/lib/person_key.mjs)
   const ppnDigits = (v: any) => String(v || '').match(/([0-9]{6,}[0-9X])/i)?.[1]?.toUpperCase() || '';
   const norm = (v: any) => String(v || '').trim().toLowerCase();
 
@@ -814,7 +814,7 @@ export function computeIdrefQualinkaDiffFrom(inputs: AlignInputs, texts: AlignTe
       for (const r of revRecs) {
         const dec = String(r.fields['Decision'] || '');
         if (isExcluded(dec)) rejected.add(`${r.fields['uid_dyna'] || ''}::${ppnDigits(r.fields['PPN_candidat'])}`);
-        if (dec === DECISION_MIXED) melees.push(idrefMelee(r, byUid));
+        if (dec === DECISION_MIXED) melees.push(idrefMelee(r, recOfKey));
       }
     }
   } catch { /* review table missing */ }
@@ -863,7 +863,7 @@ export function computeIdrefQualinkaDiffFrom(inputs: AlignInputs, texts: AlignTe
   for (const [key, raw] of Object.entries(cache)) {
     const entry: any = raw;
     if (entry.mode !== 'align') continue;
-    const rec = (entry.gristId != null ? byRecId[entry.gristId] : null) || byUid[key];
+    const rec = (entry.gristId != null ? byRecId[entry.gristId] : null) || recOfKey(key);
     if (!rec) continue;
     const prev = latestByRec.get(rec.id);
     const prevAt = prev ? String((cache[prev] as any).checkedAt || '') : '';
@@ -876,7 +876,7 @@ export function computeIdrefQualinkaDiffFrom(inputs: AlignInputs, texts: AlignTe
     const entry: any = raw;
     if (entry.mode !== 'align') continue;
     cacheTotal++;
-    const rec = (entry.gristId != null ? byRecId[entry.gristId] : null) || byUid[uid];
+    const rec = (entry.gristId != null ? byRecId[entry.gristId] : null) || recOfKey(uid);
     if (!rec) continue;
     if (!keptKeys.has(uid)) continue;
     const f = rec.fields;
@@ -941,10 +941,7 @@ export function computeAlignDiffFrom(source: AlignSource, mode: AlignMode, input
   const cache: Record<string, any> = inputs.cache || {};
 
   const records = inputs.records;
-  const byUid: Record<string, any> = {};
-  const byRecId: Record<string, any> = {};
-  for (const rec of records) { const u = rec.fields['uid_dyna']; if (u && !byUid[u]) byUid[u] = rec; byRecId[String(rec.id)] = rec; }
-  const recFor = (key: string) => byUid[key] || (/^g\d+$/.test(key) ? byRecId[key.slice(1)] : undefined);
+  const recFor = recordResolver(records);   // uid, UUID of the person, former g<rowId> (scripts/lib/person_key.mjs)
 
   const nameOf = (f: any) => `${(f['Nom'] || '').toUpperCase()} ${f['Prenom'] || ''}`.trim();
   const normOrcid = (v: any) => String(v || '').match(/(\d{4}-\d{4}-\d{4}-\d{3}[\dX])/i)?.[1]?.toUpperCase() || '';

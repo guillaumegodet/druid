@@ -238,6 +238,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
         "Nom": "Martin",
         "Prenom": "Bob",
         "employment_end_date": "2026-02-30",
+        "person_key": "4cdd1528-ee8e-5105-a026-661e7b57ed69",
       },
       "rowId": 103,
     },
@@ -247,6 +248,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
         "Employeur": 999,
         "Nom": "Durand",
         "Prenom": "Chloé",
+        "person_key": "cad840a0-5609-50d5-a22f-8a5e726a5ad8",
         "uid_dyna": "ext_durand-c",
       },
       "rowId": 104,
@@ -257,6 +259,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
         "DATE_DE_NAISSANCE_JJ_MM_AAAA": "31/02/1970",
         "LABO": "LAB2",
         "Nom": "Petit",
+        "person_key": "bda3cfb0-8d68-5f2f-b62c-ed63a8f2340e",
         "team": "TEAMA",
         "uid_dyna": "Petit-D",
       },
@@ -700,7 +703,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
 [
   {
     "result": [],
-    "state": "7548a9e64596cb41",
+    "state": "79d63a082d9fe245",
     "step": "import",
   },
   {
@@ -758,7 +761,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
       "404 Task not found",
       " Nothing to update",
     ],
-    "state": "4d907d6a75de4485",
+    "state": "5b9261d79015bf85",
     "step": "tasks: create, edit, reassign, refusals",
   },
   {
@@ -836,7 +839,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
       " Transition not allowed: fait → en_cours",
       " Unknown status: nowhere",
     ],
-    "state": "437d3107097facd3",
+    "state": "c7d103f6989a5b26",
     "step": "tasks: workflow (take, wait, done, reopen) and refusals",
   },
   {
@@ -866,7 +869,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
         "closed": 0,
       },
     ],
-    "state": "d65cc1aa9474e18b",
+    "state": "565b6734b1e6ba4f",
     "step": "tasks: events (comment, email), refusals, ABES export sent",
   },
   {
@@ -930,7 +933,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
       },
       " Task closed",
     ],
-    "state": "9c5d8a8001870a2d",
+    "state": "99cb826f4cfb1651",
     "step": "tasks: « I don't know » to the central team (extra), back to the lab, refusals",
   },
   {
@@ -969,12 +972,12 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
       ],
       [],
     ],
-    "state": "f280f0934b617be6",
+    "state": "b1613b06efafb198",
     "step": "tasks: suggestion of a record (created, dismissed), tasks of a uid",
   },
   {
     "result": " Conflict 3 not found or already resolved",
-    "state": "7f64de85447f30c6",
+    "state": "08ba6ba56d77c547",
     "step": "import conflicts: list, resolve (import, current, other: employer, date, link), refusals",
   },
   {
@@ -986,7 +989,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
       true,
       false,
     ],
-    "state": "d18cdc9af850a16c",
+    "state": "b77b0094f47046e0",
     "step": "peer lists: save, save again under the same name, remove (another owner refused)",
   },
   {
@@ -1246,7 +1249,7 @@ exports[`Work tables scenario > the services leave the expected tasks, arbitrati
         },
       ],
     ],
-    "state": "d49fa64c7c6ea7e5",
+    "state": "d1bf9f3a97037ff3",
     "step": "reports: create, update (and a stale one), share, generations, duplicate, delete, refusals",
   },
 ]

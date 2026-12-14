@@ -93,6 +93,7 @@ const schema = require('./lib/tasks_schema.cjs');
 const { normEmployer, isExternalEmployer } = require('./lib/home_employer.mjs');
 const { presenceFromFacts, isRetireeWithoutEmeritus } = require('./lib/presence.mjs');
 const { isArrivalDateSufficient } = require('./lib/follow_up.mjs');
+const { recordKeyOf, withCurrentKeys } = require('./lib/person_key.mjs');
 
 const APPLY = common.hasFlag('apply');
 const AUTHOR = 'druid:regles';
@@ -1037,19 +1038,22 @@ async function main() {
   writeProgress({ running: true, total: rules.length, done: 0, created: 0, verified: 0, resolved: 0, reopened: 0, startedAt: nowIso });
 
   const records = await common.gristRecords('Annuaire');
-  const annuaire = (records || []).map((r) => ({ id: r.id, key: r.fields.uid_dyna || `g${r.id}`, fields: r.fields }));
+  // Key of a record: uid, else UUID of the person (scripts/lib/person_key.mjs). The caches computed while a record
+  // without uid was keyed g<row> are read under the new key until their next run (withCurrentKeys).
+  const annuaire = (records || []).map((r) => ({ id: r.id, key: recordKeyOf(r), fields: r.fields }));
+  const keyed = (map) => withCurrentKeys(map, records);
   const ctx = {
     annuaire,
-    orcid: loadJson('orcid_align_cache.json'),
-    hal: loadJson('hal_align_cache.json'),
-    scopus: loadJson('scopus_align_cache.json'),
-    idref: loadJson('idref_align_cache.json'),
+    orcid: keyed(loadJson('orcid_align_cache.json')),
+    hal: keyed(loadJson('hal_align_cache.json')),
+    scopus: keyed(loadJson('scopus_align_cache.json')),
+    idref: keyed(loadJson('idref_align_cache.json')),
     ldap: loadJson('ldap_status_cache.json'),
     // Employer table (hebergement_fin): unreadable ⇒ empty ⇒ the rule is skipped, its tasks left untouched.
     etablissements: await common.gristRecords('Etablissements')
       .then((records) => Object.fromEntries((records || []).map((r) => [r.id, r.fields])))
       .catch((e) => { console.warn(`[tasks] Etablissements unreadable (${e.message})`); return {}; }),
-    parcours: loadJson(PARCOURS_INDEX),
+    parcours: keyed(loadJson(PARCOURS_INDEX)),
     // Creation day and « unknown » answers of each membership (arrivee_a_completer): empty ⇒ the rule is skipped.
     appartenances: await common.gristRecords('Appartenances_suivi')
       .then((records) => Object.fromEntries((records || []).map((r) => [r.id, r.fields])))
@@ -1109,7 +1113,7 @@ async function main() {
         type, description: d.description, lien: d.lien,
         chercheurRowId: d.rec.id, uid_dyna: f.uid_dyna || '', nom: nameOf(f), labo: f.LABO || '',
       }, { author: AUTHOR, nowIso, origine: `regle:${name}` });
-      fields.cle = `${type}:${d.key}`;   // records without uid_dyna keep a stable g<row> key
+      fields.cle = `${type}:${d.key}`;   // records without uid: the UUID of the person (stable)
       fields.verifie_le = nowIso;
       if (seen.has(fields.cle)) continue;   // two Annuaire rows sharing a uid (pending duplicate)
       seen.add(fields.cle);

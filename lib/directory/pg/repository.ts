@@ -152,7 +152,8 @@ export const createPgDirectoryRepository = ({ db, loadLdapCache }: PgDirectoryRe
         const e = r.person.extra || {};
         if (!keep(r.lab) || !e.ABES_export_hash || seen.has(r.person.id)) continue;
         seen.add(r.person.id);
-        out.push({ key: r.person.uid || `g${r.person.legacy_grist_id}`, hash: String(e.ABES_export_hash), date: String(e.ABES_export_date || '') });
+        // Key of the person (scripts/lib/person_key.mjs): the public id of its record, which the ABES export reads.
+        out.push({ key: r.person.uid || r.person.id, hash: String(e.ABES_export_hash), date: String(e.ABES_export_date || '') });
       }
       return { items: out, updatedAt: v.updatedAt };
     },

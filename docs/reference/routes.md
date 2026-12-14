@@ -315,74 +315,74 @@ qui précède la route, quand il y en a un.
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
 | GET | `/api/researchers/:key/affiliation-history` |  | `server.cjs:3501` |
-| GET | `/api/affiliation-history/signals` |  | `server.cjs:3514` |
-| POST | `/api/researchers/:key/affiliation-history/refresh` |  | `server.cjs:3531` |
+| GET | `/api/affiliation-history/signals` |  | `server.cjs:3520` |
+| POST | `/api/researchers/:key/affiliation-history/refresh` |  | `server.cjs:3537` |
 
 ### Doctoral theses of a researcher
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/researchers/:key/theses` |  | `server.cjs:3571` |
-| GET | `/api/researchers/by-row/:rowId/theses` |  | `server.cjs:3576` |
+| GET | `/api/researchers/:key/theses` |  | `server.cjs:3577` |
+| GET | `/api/researchers/by-row/:rowId/theses` |  | `server.cjs:3582` |
 
 ### Calls for proposals of a researcher
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/researchers/:key/calls` | Block of the record: the calls where the engines retained the person (same rule as the tab: a lab scope sees the matches of its labs' records, the researcher… | `server.cjs:3587` |
+| GET | `/api/researchers/:key/calls` | Block of the record: the calls where the engines retained the person (same rule as the tab: a lab scope sees the matches of its labs' records, the researcher… | `server.cjs:3593` |
 
 ### « Suggestions de l'établissement » of a record
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/researchers/:key/suggestions` |  | `server.cjs:3656` |
-| POST | `/api/researchers/:key/suggestions/:id/task` | « Create a task » (action: task) or « Hide » (action: dismiss, with a reason) — decision S2: both are tasks keyed `suggestion:&lt;id&gt;:&lt;key&gt;`; a hidden suggestio… | `server.cjs:3716` |
+| GET | `/api/researchers/:key/suggestions` |  | `server.cjs:3665` |
+| POST | `/api/researchers/:key/suggestions/:id/task` | « Create a task » (action: task) or « Hide » (action: dismiss, with a reason) — decision S2: both are tasks keyed `suggestion:&lt;id&gt;:&lt;key&gt;`; a hidden suggestio… | `server.cjs:3732` |
 
 ### LDAP Structures sync
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/sync-structures-ldap-trigger` |  | `server.cjs:3742` |
-| GET | `/api/sync-structures-ldap-progress` |  | `server.cjs:3754` |
+| GET | `/api/sync-structures-ldap-trigger` |  | `server.cjs:3758` |
+| GET | `/api/sync-structures-ldap-progress` |  | `server.cjs:3770` |
 
 ### IdRef alignment
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/sync-idref-trigger` | The IdRef search and check open to a correspondent with the identifiers role like the other sources (alignRunScope below: one lab it follows, incremental onl… | `server.cjs:3831` |
-| POST | `/api/sync-idref-stop` |  | `server.cjs:3879` |
-| GET | `/api/sync-idref-progress` |  | `server.cjs:3887` |
+| GET | `/api/sync-idref-trigger` | The IdRef search and check open to a correspondent with the identifiers role like the other sources (alignRunScope below: one lab it follows, incremental onl… | `server.cjs:3847` |
+| POST | `/api/sync-idref-stop` |  | `server.cjs:3895` |
+| GET | `/api/sync-idref-progress` |  | `server.cjs:3903` |
 
 ### ORCID / HAL / OpenAlex / Scopus alignments (scripts/sync_orcid.cjs, sync_hal.cjs, sync_openalex.cjs, sync_scopus.cjs — base scripts/lib/align_common.cjs)
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/align/:source/trigger` |  | `server.cjs:3926` |
-| GET | `/api/align/estimate` |  | `server.cjs:3967` |
-| POST | `/api/align/:source/stop` | « Stop » button of the unified alignment page. | `server.cjs:4001` |
-| GET | `/api/align/:source/progress` |  | `server.cjs:4012` |
+| GET | `/api/align/:source/trigger` |  | `server.cjs:3942` |
+| GET | `/api/align/estimate` |  | `server.cjs:3983` |
+| POST | `/api/align/:source/stop` | « Stop » button of the unified alignment page. | `server.cjs:4017` |
+| GET | `/api/align/:source/progress` |  | `server.cjs:4028` |
 
 ### Structure identifiers alignment (scripts/align_structures.ts → scripts/.build/align_structures.cjs)
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/structures-align/trigger` |  | `server.cjs:4030` |
-| POST | `/api/structures-align/stop` |  | `server.cjs:4052` |
-| GET | `/api/structures-align/progress` |  | `server.cjs:4056` |
+| GET | `/api/structures-align/trigger` |  | `server.cjs:4046` |
+| POST | `/api/structures-align/stop` |  | `server.cjs:4068` |
+| GET | `/api/structures-align/progress` |  | `server.cjs:4072` |
 
 ### LDAP candidate search (affiliation of records without uid)
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/api/sync-ldap-candidates-trigger` |  | `server.cjs:4071` |
-| GET | `/api/sync-ldap-candidates-progress` |  | `server.cjs:4085` |
+| GET | `/api/sync-ldap-candidates-trigger` |  | `server.cjs:4087` |
+| GET | `/api/sync-ldap-candidates-progress` |  | `server.cjs:4101` |
 
 ### Static + SPA fallback
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
-| GET | `/${cacheFile}` |  | `server.cjs:4116` |
-| GET | `/{*splat}` |  | `server.cjs:4137` |
+| GET | `/${cacheFile}` |  | `server.cjs:4132` |
+| GET | `/{*splat}` |  | `server.cjs:4153` |
 
 ## Pages Functions (cible Cloudflare)
 

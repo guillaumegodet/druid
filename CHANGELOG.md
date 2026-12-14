@@ -25,11 +25,24 @@ données à exécuter au déploiement).
   fiche par cet identifiant quand elle a un uid, et par son ancien uid quand il lui a été retiré. Le réseau de
   cosignatures reprend la nouvelle clé à son prochain calcul : d'ici là, la section « Binômes » de ces fiches reste
   vide.
+- **Clé d'une fiche sans uid dans les tâches et les caches : l'identifiant de la personne.** Les scripts
+  (alignements, parcours, détection des tâches, export ABES) désignaient une fiche sans uid par son numéro de ligne
+  (`g<n>`), qui change quand on qualifie ou réordonne ses appartenances. Ils la désignent désormais par l'UUID de la
+  personne, comme son adresse. Les caches d'alignement et de parcours reprennent leurs entrées `g<n>` à la lecture ;
+  les marques « déjà dans l'export ABES » d'une fiche sans uid, jusque-là jamais retrouvées, le sont désormais.
 
 ### Corrigé
 - **« Ouvrir le lien » des tâches d'une fiche sans uid** : le lien (`?id=g<n>`) renvoyait à la liste des chercheurs
   au lieu d'ouvrir la fiche (arrivées à compléter, doctorants docteurs, signaux de parcours). Druid ouvre désormais
   la fiche, y compris par la ligne d'une appartenance secondaire.
+
+### Migration
+- **Clés et liens des tâches des fiches sans uid** (`20261215090000_task_keys_person_key.sql`, appliquée par
+  `dbmate up`) : les tâches `…:g<n>` prennent la clé de la personne (son uid si elle en a reçu un depuis, sinon son
+  UUID), et leurs liens `?id=g<n>` aussi ; l'ancienne clé et l'ancien lien sont gardés dans `extra` (`former_key`,
+  `former_link`) pour le retour arrière. Sans elle, la détection de la nuit fermerait ces tâches et les rouvrirait
+  sous la nouvelle clé, sans leur historique. Deux tâches d'une même personne qui prendraient la même clé : la plus
+  récente ouverte la prend, l'autre garde la sienne.
 
 ## [3.10.0] — 2026-12-12
 
