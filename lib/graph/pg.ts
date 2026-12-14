@@ -4,6 +4,7 @@
 // pass in one transaction (plan recorded), then publishes the pending actions one by one.
 import { sql, type Kysely, type Transaction } from 'kysely';
 import type { DB } from '../db/schema.gen';
+import { personKeySql } from '../directory/pg/personKey';
 import {
   GRAPH_TYPE_OF_SCHEME, comparableValue, planGraphActions,
   type GraphActionPlan, type GraphIdentifier, type GraphIdentifierType, type OpenAction,
@@ -33,13 +34,14 @@ export class GraphPlanRefused extends Error {
   }
 }
 
-/** Primary identifiers of the directory, state, open actions: what planGraphActions compares. */
+/** Primary identifiers of the directory, state, open actions: what planGraphActions compares. A person is named by its
+ * key in CRISalid (uid, else UUID: scripts/lib/crisalid_key.mjs). */
 export const loadGraphPlanInput = async (db: Queryable) => {
   const [identifiers, persons, state, open] = await Promise.all([
     db.selectFrom('person_identifier as pi').innerJoin('person as p', 'p.id', 'pi.person_id')
-      .select(['p.uid', 'pi.scheme', 'pi.value'])
-      .where('pi.is_primary', '=', true).where('pi.scheme', 'in', SCHEMES).where('p.uid', 'is not', null).execute(),
-    db.selectFrom('person').select('uid').where('uid', 'is not', null).execute(),
+      .select([personKeySql('p').as('key'), 'pi.scheme', 'pi.value'])
+      .where('pi.is_primary', '=', true).where('pi.scheme', 'in', SCHEMES).execute(),
+    db.selectFrom('person as p').select(personKeySql('p').as('key')).execute(),
     // A value SoVisu+ added (origin `sovisuplus`, lib/graph/inboundPg.ts) is a researcher's or a librarian's choice:
     // never planned for removal, even when the directory holds another value (lot 4 of
     // docs/domaines/graphe-crisalid.md). The next people.csv export replaces it once the record is settled.
@@ -49,9 +51,9 @@ export const loadGraphPlanInput = async (db: Queryable) => {
   ]);
   return {
     directory: identifiers.map((i): GraphIdentifier => ({
-      uid: i.uid!, type: GRAPH_TYPE_OF_SCHEME[i.scheme as keyof typeof GRAPH_TYPE_OF_SCHEME], value: i.value,
+      uid: i.key, type: GRAPH_TYPE_OF_SCHEME[i.scheme as keyof typeof GRAPH_TYPE_OF_SCHEME], value: i.value,
     })),
-    uids: persons.map((p) => p.uid!),
+    uids: persons.map((p) => p.key),
     state: state as GraphIdentifier[],
     open: open as OpenAction[],
   };
@@ -66,7 +68,7 @@ const correctionActor = async (trx: Transaction<DB>, id: GraphIdentifier): Promi
     .innerJoin('person as p', (j) => j.on(sql<boolean>`p.id = (a.before ->> 'person_id')::uuid`))
     .select('a.actor')
     .where('a.table_name', '=', 'person_identifier').where('a.action', 'in', ['delete', 'update'])
-    .where('p.uid', '=', id.uid)
+    .where(personKeySql('p'), '=', id.uid)
     .where(sql`a.before ->> 'scheme'`, '=', SCHEME_OF_TYPE[id.type])
     .where(sql`lower(a.before ->> 'value')`, '=', comparableValue(id.value))
     .where('a.actor', 'is not', null)

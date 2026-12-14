@@ -5,7 +5,8 @@ import { createRequire } from 'node:module';
 // defines them (main() runs under require.main === module).
 const { RULES, DEFAULT_RULES, followUpContext, presenceOf, thesesByRow, openNantesAffiliations, nameMatch, sharedIdentifierGroups, endsByKey } = createRequire(import.meta.url)('../../scripts/sync_tasks.cjs');
 
-const rec = (id: number, fields: Record<string, unknown>) => ({ id, key: (fields.uid_dyna as string) || `g${id}`, fields });
+// key: uid, else UUID of the person, else the former g<row> (scripts/lib/person_key.mjs, recordKeyOf).
+const rec = (id: number, fields: Record<string, unknown>) => ({ id, key: (fields.uid_dyna as string) || (fields.person_key as string) || `g${id}`, fields });
 const cand = (extra: Record<string, unknown>) => ({ nameMatch: 'exact', score: 'moyen', evidence: ['site (Nantes Université)'], ...extra });
 const ctx = (over: Partial<Record<'annuaire' | 'orcid' | 'hal' | 'scopus' | 'idref' | 'ldap' | 'parcours' | 'etablissements' | 'theses' | 'tasks' | 'appartenances', unknown>>) =>
   ({ annuaire: [], orcid: {}, hal: {}, scopus: {}, idref: {}, ldap: {}, parcours: {}, etablissements: {}, theses: {}, appartenances: {}, ...over });
@@ -123,6 +124,8 @@ describe('rule sources', () => {
 });
 
 describe('annuaire_ids_partages — records with different uid sharing an exported identifier', () => {
+  const UUID_NO_UID = 'a1b2c3d4-0000-4000-8000-000000000007';
+  const UUID_NO_IDS = 'a1b2c3d4-0000-4000-8000-000000000010';
   const p = (id: number, uid: string, Nom: string, Prenom: string, extra: Record<string, unknown> = {}) => rec(id, { uid_dyna: uid, Nom, Prenom, LABO: 'LS2N', ...extra });
   const detect = (annuaire: unknown[]) => RULES.annuaire_ids_partages.detect(ctx({ annuaire }));
 
@@ -134,7 +137,7 @@ describe('annuaire_ids_partages — records with different uid sharing an export
     expect(nameMatch({ Nom: 'PETIT', Prenom: 'Jean' }, { Nom: 'Moreau', Prenom: 'Paul' })).toBe('distinct');
   });
 
-  it('one task per group, typed by the names; same-uid rows, rows without uid and invalid values ignored', () => {
+  it('one task per group, typed by the names; same-uid rows, records CRISalid would not get and invalid values ignored', () => {
     const out = detect([
       p(1, 'martin-p-1', 'MARTIN', 'Pierre', { ORCID: 'https://orcid.org/0000-0001-0000-0001', IdRef: '123456789' }),
       p(2, 'E000001A', 'Martin', 'Pierre', { ORCID: '0000-0001-0000-0001', LABO: 'zzz' }),
@@ -142,13 +145,19 @@ describe('annuaire_ids_partages — records with different uid sharing an export
       p(4, 'ext_moreau-p', 'Moreau', 'Paul', { IdHAL: 'Jean-Petit ' }),
       p(5, 'dup-a', 'Dup', 'Anne', { ORCID: '0000-0001-1111-1111' }),
       p(6, 'dup-a', 'Dup', 'Anne', { ORCID: '0000-0001-1111-1111', LABO: 'CEISAM' }),   // same uid: one person
-      p(7, '', 'Sans', 'Uid', { ORCID: '0000-0001-1111-1111' }),                        // not exported
+      // Without uid but with a harvestable identifier: exported under its UUID once CRISALID_EXPORT_NO_UID is on,
+      // so its duplicate is reported before.
+      p(7, '', 'Dup', 'Anne', { person_key: UUID_NO_UID, ORCID: '0000-0001-1111-1111' }),
       p(8, 'x-1', 'X', 'Un', { ID_SCOPUS: 0, IdRef: 'n/a' }),
       p(9, 'x-2', 'X', 'Deux', { ID_SCOPUS: 0, IdRef: 'n/a' }),
+      // Without uid nor harvestable identifier: never exported, its HR number shared with x-1 is not reported.
+      p(10, '', 'X', 'Un', { person_key: UUID_NO_IDS, N_ID_UNIV_NANTES_revu_SI_RH_MANGUE_: '12345', OpenAlex_ids: 'A5023888391' }),
+      p(11, 'x-3', 'X', 'Un', { N_ID_UNIV_NANTES_revu_SI_RH_MANGUE_: '12345' }),
     ]);
     expect(out.map((d: { type: string; key: string }) => `${d.type}:${d.key}`)).toEqual([
       'annuaire_doublon:E000001A+martin-p-1',
       'annuaire_identifiant_partage:ext_moreau-p+petit-j',
+      `annuaire_doublon:${UUID_NO_UID}+dup-a`,
     ]);
     expect(out[0].rec.key).toBe('martin-p-1');   // lab before the parking lab
     expect(out[0].description).toContain('ORCID 0000-0001-0000-0001');

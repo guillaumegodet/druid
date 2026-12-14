@@ -11,6 +11,7 @@ import { sql, type Kysely } from 'kysely';
 import type { DB } from '../db/schema.gen';
 import { parseInboundMessage } from './inboundActions';
 import { processInboundMessage, recordInboundFailure, type InboundMode } from './inboundPg';
+import { personKeyOfCrisalidUid } from '../../scripts/lib/crisalid_key.mjs';
 
 /** Columns of `Action` the reconciliation reads, with the type families it accepts (format_type of PostgreSQL). */
 const EXPECTED_COLUMNS: Record<string, RegExp> = {
@@ -153,7 +154,7 @@ export const runReconcile = async ({ db, svp, mode, since, now = new Date() }: {
   if (!missing.length) return report;
 
   // Latest handled action per identifier of the persons concerned (from the journal of Druid).
-  const uids = [...new Set(missing.map((m) => (m.targetUid.startsWith('local-') ? m.targetUid.slice(6) : '')).filter(Boolean))];
+  const uids = [...new Set(missing.map((m) => personKeyOfCrisalidUid(m.targetUid)).filter(Boolean))];
   const latestHandled = new Map<string, string>();
   if (uids.length) {
     const handled = await db.selectFrom('inbound_graph_action').select(['payload']).where('uid', 'in', uids)

@@ -551,7 +551,7 @@ function App() {
       });
       const pData = await pRes.json();
       if (!pRes.ok) throw new Error(pData.error || t`Server error`);
-      alert(t`SoVisu+ files updated: ${sData.count} structures (structures.csv), ${pData.count} people (people.csv)${pData.skipped ? t`, ${pData.skipped} skipped (no uid)` : ''}.`);
+      alert(t`SoVisu+ files updated: ${sData.count} structures (structures.csv), ${pData.count} people (people.csv)${pData.skipped ? t`, ${pData.skipped} not exported (no uid, or no harvestable identifier)` : ''}.`);
     } catch (err: any) {
       setError(apiErrorText(err) || t`Error synchronizing with SoVisu+`);
     } finally {

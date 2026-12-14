@@ -94,6 +94,7 @@ const { normEmployer, isExternalEmployer } = require('./lib/home_employer.mjs');
 const { presenceFromFacts, isRetireeWithoutEmeritus } = require('./lib/presence.mjs');
 const { isArrivalDateSufficient } = require('./lib/follow_up.mjs');
 const { recordKeyOf, withCurrentKeys } = require('./lib/person_key.mjs');
+const { entersCrisalid, identifiersOfRecord } = require('./lib/crisalid_key.mjs');
 
 const APPLY = common.hasFlag('apply');
 const AUTHOR = 'druid:regles';
@@ -180,8 +181,8 @@ const taskRecordOf = (recs) => [...recs].sort((x, y) =>
   || (filled(y.fields) - filled(x.fields)) || (x.id - y.id))[0];
 
 /**
- * Groups of Annuaire records with DIFFERENT uid_dyna that share at least one exported identifier
- * (rows of one uid_dyna — pending duplicates, qualified multi-affiliations — count as one person:
+ * Groups of Annuaire records of DIFFERENT persons (key: uid, else UUID) that share at least one exported identifier
+ * (rows of one person — pending duplicates, qualified multi-affiliations — count as one:
  * the « Doublons » tab handles them). Connected groups: A–B by ORCID and B–C by IdRef give A+B+C.
  * Returns [{ recs, shared: [{ label, value, url, uids }], match, contradictions }], `match` being the least
  * similar pair of the group — same names but two different values of one identifier type (two
@@ -190,7 +191,9 @@ const taskRecordOf = (recs) => [...recs].sort((x, y) =>
 function sharedIdentifierGroups(annuaire) {
   const byUid = new Map();
   for (const rec of annuaire) {
-    if (!rec.fields.uid_dyna) continue;   // not exported to SoVisu+ (people.csv skips rows without uid)
+    // The persons people.csv exports once CRISALID_EXPORT_NO_UID is on (scripts/lib/crisalid_key.mjs): a record without
+    // uid with a harvestable identifier is checked before it enters CRISalid, so that its duplicates are settled first.
+    if (!entersCrisalid({ uid: rec.fields.uid_dyna, identifiers: identifiersOfRecord(rec.fields) }, { exportNoUid: true })) continue;
     if (!byUid.has(rec.key)) byUid.set(rec.key, []);
     byUid.get(rec.key).push(rec);
   }

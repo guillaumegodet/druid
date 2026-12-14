@@ -5,6 +5,7 @@
 // SoVisu+ sends them (exchange `graph`). Only removals for now: additions still go through people.csv. A removal is
 // what makes the IKG clean up the publications harvested with a wrong identifier; people.csv only drops the
 // identifier from the person.
+import { crisalidPersonUid } from '../../scripts/lib/crisalid_key.mjs';
 
 /** Directory scheme (person_identifier.scheme) → identifier type of a person in the graph. */
 export const GRAPH_TYPE_OF_SCHEME = {
@@ -22,7 +23,7 @@ export type GraphIdentifierType = (typeof GRAPH_TYPE_OF_SCHEME)[keyof typeof GRA
 export const IKG_ACCEPTED_TYPES: readonly GraphIdentifierType[] = ['orcid', 'idref', 'idhals', 'idhali'];
 
 export interface GraphIdentifier {
-  /** Directory uid; the person of the graph is `local-<uid>`. */
+  /** Key of the directory person (uid, else UUID); the person of the graph is crisalidPersonUid(key). */
   uid: string;
   type: GraphIdentifierType;
   value: string;
@@ -122,8 +123,6 @@ export const planGraphActions = ({ directory, uids, state, open, accepted = IKG_
   return plan;
 };
 
-/** Graph uid of a directory person (people.csv: `local_identifier` = uid, the IKG prefixes it). */
-const graphPersonUid = (uid: string) => `local-${uid}`;
 
 interface UserActionMessage {
   id: string;
@@ -142,7 +141,7 @@ export const removalMessage = (action: GraphIdentifier & { id: string; actor?: s
   id: action.id,
   actionType: 'REMOVE',
   targetType: 'PERSON',
-  targetUid: graphPersonUid(action.uid),
+  targetUid: crisalidPersonUid(action.uid),
   path: 'identifiers',
   parameters: { type: action.type, value: action.value },
   timestamp,

@@ -105,6 +105,30 @@ describe.skipIf(!url)('identifier actions from SoVisu+ (PostgreSQL)', () => {
     });
   });
 
+  it('a record without uid is named by its UUID, a renamed one by its former uid: the state follows the current key', async () => {
+    await inRollback(async (trx) => {
+      // Exported under the UUID of its person (CRISALID_EXPORT_NO_UID, scripts/lib/crisalid_key.mjs).
+      const noUid = await trx.insertInto('person').values({ uid: null, last_name: 'zz-nouid', first_name: 'Test' }).returning('id').executeTakeFirstOrThrow();
+      await trx.insertInto('person_identifier').values({ person_id: noUid.id, scheme: 'orcid', value: ORCID, is_primary: true }).execute();
+      await trx.insertInto('graph_identifier_state').values({ uid: noUid.id, type: 'orcid', value: ORCID, origin: 'people_csv' }).execute();
+      expect((await processInboundMessage(trx, message('a-uuid', 'REMOVE', noUid.id, 'orcid', ORCID), 'on')).status).toBe('applied');
+      expect(await identifiers(trx, noUid.id)).toEqual([]);
+      expect(await graphState(trx, noUid.id)).toEqual([]);
+
+      // Renamed in Druid (ext_ uid withdrawn, kept in extra.former_uid, decision D2): a message still addressed to the
+      // former uid reaches the record, and the known state of the graph is the one of its current key.
+      const renamed = await trx.insertInto('person').values({ uid: 'zz-new-l', last_name: 'zz-new', first_name: 'Test', extra: JSON.stringify({ former_uid: 'ext_zz-old-l' }) as never })
+        .returning('id').executeTakeFirstOrThrow();
+      const r = await processInboundMessage(trx, message('a-former', 'ADD', 'ext_zz-old-l', 'orcid', ORCID_2, true), 'on');
+      expect(r.status).not.toBe('ignored');
+      expect((await identifiers(trx, renamed.id)).map((i) => i.value)).toEqual([ORCID_2]);
+      expect(await graphState(trx, 'zz-new-l')).toEqual([{ type: 'orcid', value: ORCID_2, origin: 'sovisuplus' }]);
+      expect(await graphState(trx, 'ext_zz-old-l')).toEqual([]);
+      // An unknown key is still journaled as ignored.
+      expect((await processInboundMessage(trx, message('a-unknown', 'REMOVE', 'ext_zz-nobody', 'orcid', ORCID), 'on')).status).toBe('ignored');
+    });
+  });
+
   it('a librarian\'s value different from the record is not written, and the publisher never removes it from the graph', async () => {
     await inRollback(async (trx) => {
       const ada = await person(trx, 'zz-ada-l', { idref: '87654321X' });

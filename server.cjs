@@ -2721,7 +2721,8 @@ const callsUidsOf = async (req) => {
   if (access.allSlugs) return undefined;
   if (!Array.isArray(access.labAnchors) || !access.labAnchors.length) return [];
   const { items } = await storage().repository.people({ all: false, labAnchors: access.labAnchors });
-  return items.map((r) => r.uid).filter(Boolean);
+  // Matches name a person by its key in CRISalid: uid, else UUID (scripts/lib/crisalid_key.mjs).
+  return items.map((r) => r.uid || r.personId).filter(Boolean);
 };
 app.get('/api/calls/overview', withCalls(async (req, res, store) => res.json(await store.overview())));
 app.get('/api/calls/programmes', withCalls(async (req, res, store) => res.json({ items: await store.programmes() })));
@@ -2739,7 +2740,8 @@ app.post('/api/calls/feedback', withCalls(async (req, res, store) => {
   if (!CALL_FEEDBACK_VERDICTS.includes(verdict)) return res.status(400).json({ error: 'Invalid verdict' });
   // The pair must be visible to its author (same rule as the reads).
   const uids = await callsUidsOf(req);
-  const uid = pairId.split('|')[1].replace(/^local-/, '');
+  const graphUid = pairId.split('|')[1];
+  const uid = crisalidKey.personKeyOfCrisalidUid(graphUid) || graphUid;
   if (uids && !uids.includes(uid)) return res.status(403).json({ error: 'Forbidden' });
   const saved = await store.saveFeedback({ pairId, author: req.session.user.preferred_username, verdict, comment });
   if (!saved) return res.status(404).json({ error: 'Unknown pair' });
@@ -3001,6 +3003,10 @@ app.post('/api/media-mentions/manual', requireMediaAdmin, (req, res) => {
 
 // ── SoVisu+ sync (people.csv write) ────────────────────────────────────────
 const CSV_PATH = process.env.CDB_DATA_PATH || '/cdb-data/people.csv';
+const crisalidKey = require('./scripts/lib/crisalid_key.mjs');
+// Records without uid in people.csv (keyed by the UUID of their person) when they carry a harvestable identifier:
+// `on`, or `off` (default) until their duplicates are settled (docs/domaines/graphe-crisalid.md).
+const CRISALID_EXPORT_NO_UID = crisalidKey.exportNoUidEnabled(process.env.CRISALID_EXPORT_NO_UID);
 const CSV_HEADERS = [
   'first_names', 'last_name', 'main_research_structure', 'tracking_id', 'local',
   'eppn', 'idhals', 'idhali', 'orcid', 'idref', 'scopus', 'openalex',
@@ -3030,12 +3036,14 @@ const isoDate = (v, edge = 'start') => fuzzyDateBound(v, edge);
  * frontend — pure (no I/O), extracted from the Express handler to be testable without req/res mocks
  * (docs/decisions/0013-configuration-par-instance-json.md). One row per person: qualified
  * multi-affiliations already arrive grouped (record carried by the PRINCIPAL
- * row); unqualified duplicates are deduplicated on the uid (1st occurrence).
+ * row); unqualified duplicates are deduplicated on the key (1st occurrence). A person is keyed by its uid, else by the
+ * UUID of its person (`personId`), and exported when entersCrisalid says so (scripts/lib/crisalid_key.mjs): always with
+ * a uid, without one only with `exportNoUid` and a harvestable identifier. `skipped` counts the others.
  * `keep` (graph publisher, docs/decisions/0001-postgresql-seul-stockage.md): identifiers {uid, type, value}
  * written instead of the directory value — those whose removal from the graph the IKG refuses yet. Returns also the
  * exported uids and identifiers (graph types), which become the state of the graph once cdb has loaded the file.
  */
-function buildPeopleCsv(researchers, structures, { keep = [] } = {}) {
+function buildPeopleCsv(researchers, structures, { keep = [], exportNoUid = false } = {}) {
   const kept = new Map(keep.map((k) => [`${k.uid}\u0000${k.type}`, k.value]));
   const identifier = (uid, type, value) => (kept.has(`${uid}\u0000${type}`) ? kept.get(`${uid}\u0000${type}`) : value || '');
   const exportedUids = [];
@@ -3047,12 +3055,13 @@ function buildPeopleCsv(researchers, structures, { keep = [] } = {}) {
 
   const rows = [CSV_HEADERS.join(',')];
   let skipped = 0;
-  const seenUids = new Set();
+  const seenKeys = new Set();
   let dedup = 0;
   for (const r of researchers) {
-    if (!r.uid) { skipped++; continue; }
-    if (seenUids.has(r.uid)) { dedup++; continue; }
-    seenUids.add(r.uid);
+    const key = String(r.uid || r.personId || '').trim();
+    if (!key || !crisalidKey.entersCrisalid(r, { exportNoUid })) { skipped++; continue; }
+    if (seenKeys.has(key)) { dedup++; continue; }
+    seenKeys.add(key);
     const primary = (r.affiliations || []).find((a) => a && a.isPrimary) || r.affiliations?.[0];
     const labName = primary?.structureName || '';
     const struct = structureByAcronym[labName.toUpperCase().trim()];
@@ -3061,21 +3070,21 @@ function buildPeopleCsv(researchers, structures, { keep = [] } = {}) {
     const mainResearchStructure = struct?.localId || '';
     const uai = r.employment?.institutionId || '';
     const ids = {
-      idhals: identifier(r.uid, 'idhals', r.identifiers?.halId),
-      idhali: identifier(r.uid, 'idhali', r.identifiers?.halIdNum),
-      orcid: identifier(r.uid, 'orcid', r.identifiers?.orcid),
-      idref: identifier(r.uid, 'idref', r.identifiers?.idref),
-      scopus: identifier(r.uid, 'scopus', r.identifiers?.scopusId),
+      idhals: identifier(key, 'idhals', r.identifiers?.halId),
+      idhali: identifier(key, 'idhali', r.identifiers?.halIdNum),
+      orcid: identifier(key, 'orcid', r.identifiers?.orcid),
+      idref: identifier(key, 'idref', r.identifiers?.idref),
+      scopus: identifier(key, 'scopus', r.identifiers?.scopusId),
     };
-    exportedUids.push(r.uid);
-    for (const [type, value] of Object.entries(ids)) if (String(value).trim()) exported.push({ uid: r.uid, type, value: String(value) });
+    exportedUids.push(key);
+    for (const [type, value] of Object.entries(ids)) if (String(value).trim()) exported.push({ uid: key, type, value: String(value) });
 
     const row = [
       r.firstName || '',
       r.lastName || '',
       mainResearchStructure,
-      r.uid,
-      r.uid,
+      key,                                          // tracking_id, local: the IKG names the person local-<key>
+      key,
       r.eppn || '',
       ids.idhals,
       ids.idhali,                                   // idhali = Annuaire column IdHAL_i (HAL alignment)
@@ -3133,10 +3142,11 @@ app.post('/api/sync-sovisuplus', requireEstablishmentScope, async (req, res) => 
     }
     keep = prepared.keep;
   }
-  const { csv, count, skipped, dedup, exportedUids, exported } = buildPeopleCsv(body.researchers, body.structures, { keep });
+  const { csv, count, skipped, dedup, exportedUids, exported } = buildPeopleCsv(body.researchers, body.structures,
+    { keep, exportNoUid: CRISALID_EXPORT_NO_UID });
   try {
     fs.writeFileSync(CSV_PATH, csv, 'utf8');
-    console.log(`[SoVisu+] people.csv written: ${count} rows, ${skipped} skipped (no uid), ${dedup} duplicate uid rows dropped`
+    console.log(`[SoVisu+] people.csv written: ${count} rows, ${skipped} skipped (no uid${CRISALID_EXPORT_NO_UID ? ' and no harvestable identifier' : ''}), ${dedup} duplicate rows dropped`
       + (keep.length ? `, ${keep.length} identifiers kept for the graph (removal refused by the IKG yet)` : ''));
   } catch (err) {
     console.error('[SoVisu+] Write error:', err);

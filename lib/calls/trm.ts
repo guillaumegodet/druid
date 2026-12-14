@@ -4,6 +4,7 @@
 // to one programme (Horizon Europe unless told otherwise) and its `cluster` is the subset of the run. Pure: shared by
 // the import script and its tests.
 import { HORIZON_EUROPE } from './programmes';
+import { personKeyOfCrisalidUid } from '../../scripts/lib/crisalid_key.mjs';
 
 export type MatchOverall = 'strong' | 'plausible' | 'weak' | 'none';
 
@@ -33,9 +34,9 @@ export interface TrmTopic {
 export interface TrmMatch {
   pairId: string;
   topicId: string;
-  /** Person of the CRISalid graph (`local-<uid>` for a person of the directory). */
+  /** Person of the CRISalid graph (scripts/lib/crisalid_key.mjs for a person of the directory). */
   personUid: string;
-  /** Directory uid (Researcher.uid): the graph uid without its `local-` prefix. */
+  /** Key of the directory person (uid, else UUID) named by the graph uid. */
   uid: string;
   personName: string;
   units: string[];
@@ -60,12 +61,10 @@ export interface TrmRun {
   matches: TrmMatch[];
 }
 
-const GRAPH_LOCAL_PREFIX = 'local-';
 const OVERALLS: readonly MatchOverall[] = ['strong', 'plausible', 'weak', 'none'];
 
-/** Directory uid of a graph person uid: `local-dupont-j` → `dupont-j`; another scheme is kept as is. */
-export const directoryUidOf = (personUid: string): string =>
-  personUid.startsWith(GRAPH_LOCAL_PREFIX) ? personUid.slice(GRAPH_LOCAL_PREFIX.length) : personUid;
+/** Directory key of a graph person uid (`local-dupont-j` → `dupont-j`); another scheme is kept as is. */
+export const directoryUidOf = (personUid: string): string => personKeyOfCrisalidUid(personUid) || personUid;
 
 const str = (v: unknown, fallback = ''): string => (typeof v === 'string' ? v : v == null ? fallback : String(v));
 const num = (v: unknown, fallback = 0): number => (typeof v === 'number' && Number.isFinite(v) ? v : fallback);

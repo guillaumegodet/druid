@@ -46,6 +46,7 @@ const fs = require('fs');
 const common = require('./lib/align_common.cjs');   // shared foundation: HTTP/retry, pool, Grist, cache/progress, review
 const { getArg, hasFlag, getUrl, runPool, gristRecords, normalize, extractPpn, makeStore } = common;
 const { selectTargets } = require('./lib/align_targets.cjs');
+const { crisalidPersonUid } = require('./lib/crisalid_key.mjs');
 
 // fast-xml-parser is only required for the identifier enrichment (XML authority record).
 // Lazily loaded so that the --name demo works without node_modules.
@@ -193,24 +194,26 @@ if (!process.env.NEO4J_PASSWORD) console.warn('[neo4j] NEO4J_PASSWORD is not set
 const NEO4J_AUTH = 'Basic ' + Buffer.from(`${process.env.NEO4J_USER || 'neo4j'}:${process.env.NEO4J_PASSWORD || ''}`).toString('base64');
 const PUB_TITLES_K = parseInt(getArg('pubk', '8'), 10) || 8;   // max number of titles injected as context
 
-// Preloads in ONE query the publication titles by uid_dyna (Person.uid = 'local-'+uid).
-async function fetchPubTitles(uids) {
+// Preloads in ONE query the publication titles by person key (uid, else UUID; the graph names the person
+// crisalidPersonUid(key)).
+async function fetchPubTitles(keys) {
   const map = {};
-  if (!uids.length) return map;
+  if (!keys.length) return map;
+  const graphUid = new Map(keys.map((k) => [crisalidPersonUid(k), k]));
   const cypher =
     'UNWIND $uids AS uid ' +
-    "MATCH (p:Person {uid: 'local-' + uid}) " +
+    'MATCH (p:Person {uid: uid}) ' +
     'OPTIONAL MATCH (p)-[:HAS_CONTRIBUTION]->(:Contribution)<-[:HAS_CONTRIBUTION]-(d:Document)-[:HAS_TITLE]->(t) ' +
     'WITH uid, collect(DISTINCT t.value)[0..$k] AS titles RETURN uid, titles';
   try {
     const r = await fetch(`${NEO4J_URL}/db/neo4j/tx/commit`, {
       method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: NEO4J_AUTH },
-      body: JSON.stringify({ statements: [{ statement: cypher, parameters: { uids, k: PUB_TITLES_K } }] }),
+      body: JSON.stringify({ statements: [{ statement: cypher, parameters: { uids: [...graphUid.keys()], k: PUB_TITLES_K } }] }),
     });
     const j = await r.json();
     for (const row of j?.results?.[0]?.data || []) {
       const [uid, titles] = row.row;
-      map[uid] = (titles || []).filter(Boolean);
+      if (graphUid.has(uid)) map[graphUid.get(uid)] = (titles || []).filter(Boolean);
     }
   } catch (e) { console.error('[neo4j] indisponible:', e.message); }
   return map;
@@ -586,8 +589,8 @@ async function main() {
   }
   let pubTitles = {};
   if (USE_NEO4J) {
-    // Externals have no Person 'local-<uid>' in Neo4j → only those with a uid are queried.
-    pubTitles = await fetchPubTitles(targets.filter((p) => p.uid).map((p) => p.uid));
+    // A record without uid is in the graph once exported (CRISALID_EXPORT_NO_UID), under the UUID of its person.
+    pubTitles = await fetchPubTitles(targets.map((p) => p.key).filter(Boolean));
     const withPubs = Object.values(pubTitles).filter((t) => t.length).length;
     console.log(`[qualinka] publication titles loaded: ${withPubs} records`);
   }
@@ -597,7 +600,7 @@ async function main() {
   await runPool(targets, async (p) => {
     // context = lab description (readable) + publication titles; fallback to the raw LABO acronym
     const labTxt = (USE_LABOS && laboDesc[String(p.labo).toUpperCase()]) || p.labo || '';
-    const ctxParts = [labTxt, ...((USE_NEO4J && pubTitles[p.uid]) || [])];
+    const ctxParts = [labTxt, ...((USE_NEO4J && pubTitles[p.key]) || [])];
     const res = await alignPerson({ first: p.first, last: p.last, contextText: ctxParts.join(' ') });
     if (res.status === 'accepted') {
       accepted++;
@@ -608,7 +611,7 @@ async function main() {
     // A row attached to LDAP since the last run changes key (« g<id> » → uid):
     // the old entry is removed so as not to show the same person twice in the UI.
     for (const k of Object.keys(cache)) if (k !== p.key && cache[k] && cache[k].gristId === p.recId) delete cache[k];
-    cache[p.key] = { mode: 'align', gristId: p.recId, uid: p.uid, labo: p.labo, nbPubCtx: ((USE_NEO4J && pubTitles[p.uid]) || []).length, ...res, checkedAt: today };
+    cache[p.key] = { mode: 'align', gristId: p.recId, uid: p.uid, labo: p.labo, nbPubCtx: ((USE_NEO4J && pubTitles[p.key]) || []).length, ...res, checkedAt: today };
   }, CONCURRENCY, (done) => {
     if (done % 10 === 0 || done === targets.length) {
       store.writeProgress({ running: true, total: targets.length, done, accepted, ambiguous });

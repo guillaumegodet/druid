@@ -3,9 +3,9 @@
  * Each reader returns the normalized shapes of scripts/lib/affiliation_history.cjs, or throws (the job
  * then leaves the person's previous entry untouched: an entry is only rewritten from a complete fetch).
  *
- *   graph    — CRISalid graph (Neo4j HTTP, same access as sync_openalex.cjs): publications of the Person
- *              `local-<uid>`, affiliations resolved by the IKG (HAS_AFFILIATION_STATEMENT), DOIs carried by
- *              the SourceRecords. One query per person; the caller checks the free memory first
+ *   graph    — CRISalid graph (Neo4j HTTP, same access as sync_openalex.cjs): publications of the Person of the
+ *              directory person (crisalid_key.mjs), affiliations resolved by the IKG (HAS_AFFILIATION_STATEMENT),
+ *              DOIs carried by the SourceRecords. One query per person; the caller checks the free memory first
  *              (incident of 2026-09-29: an extraction of the whole graph put the server out of memory).
  *   openalex — works of the author's A-ids, institutions of HIS authorship only.
  *   scopus   — Scopus Search by author id (affiliation ids of that author on every paper) and Author Retrieval ENHANCED
@@ -17,6 +17,7 @@
 const fs = require('fs');
 const { getUrl } = require('./align_common.cjs');
 const { makeOrg, emptyHierarchy } = require('./affiliation_history.cjs');
+const { crisalidPersonUid } = require('./crisalid_key.mjs');
 
 const lastSegment = (v) => String(v || '').trim().replace(/\/+$/, '').split('/').pop();
 const yearOf = (v) => { const m = String(v || '').match(/^(\d{4})/); return m ? parseInt(m[1], 10) : null; };
@@ -73,9 +74,9 @@ function createGraphReader({ url = process.env.NEO4J_HTTP_URL || 'http://localho
     } finally { clearTimeout(t); }
   }
   const orgCache = new Map();
-  /** Publications of the Person `local-<uid>` (normalized), [] when the person is not in the graph. */
-  async function publications(uid) {
-    const rows = await cypher(GRAPH_PUBS, { uid: `local-${uid}` });
+  /** Publications of the directory person of that key (normalized), [] when the person is not in the graph. */
+  async function publications(key) {
+    const rows = await cypher(GRAPH_PUBS, { uid: crisalidPersonUid(key) });
     const missing = [...new Set(rows.flatMap((r) => r.orgs || []))].filter((u) => !orgCache.has(u));
     for (let i = 0; i < missing.length; i += 200) {
       for (const o of await cypher(GRAPH_ORGS, { uids: missing.slice(i, i + 200) })) {

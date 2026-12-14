@@ -37,6 +37,7 @@ Les tables sont décrites dans le [modèle de données](../modele-donnees.md#les
 | `scripts/graph_consume.ts` | consommateur permanent de la file `druid-person-actions` |
 | `lib/graph/inboundReconcile.ts`, `scripts/graph_reconcile_sovisuplus.ts` | rapprochement nocturne avec la table `Action` de SoVisu+ |
 | `lib/graph/snapshot.ts`, `scripts/import_graph_snapshot.ts`, `scripts/graph/export_graph_identifiers.sh` | instantané de ce que l'IKG contient |
+| `scripts/lib/crisalid_key.mjs`, `lib/directory/pg/personKey.ts` | clé d'une personne dans CRISalid, règle d'entrée dans `people.csv`, fiche retrouvée par sa clé ou son ancien uid |
 
 À l'écran : le bouton **Synchroniser avec SoVisu+** de l'Administration écrit les deux fichiers et affiche leur
 date.
@@ -49,8 +50,9 @@ date.
   retraits, une ligne par message), `inbound_graph_action` (journal des actions reçues, clé d'idempotence), et les
   identifiants des fiches (`person_identifier`, `person_identifier_source`, rejets dans `alignment_candidate`).
 - **Lu** : la table `Action` de SoVisu+, en lecture seule (`SOVISUPLUS_DATABASE_URL`).
-- Le liant est l'**uid** : la personne `local-<uid>` du graphe est la fiche de même uid ; une structure est
-  `local-<local_id>`.
+- Le liant est la **clé de la personne** : son uid, sinon l'UUID de la personne (`person.id`). La personne
+  `local-<clé>` du graphe est la fiche de même clé ; une structure est `local-<local_id>`. Seul
+  `scripts/lib/crisalid_key.mjs` écrit ou lit ce préfixe pour une personne (un test l'impose).
 
 ## Règles
 
@@ -58,8 +60,15 @@ date.
 
 1. `structures.csv` s'écrit d'abord, puis `people.csv`, dont la structure principale pointe vers le `local_id` d'une
    structure : un échec de la première étape arrête la seconde.
-2. `people.csv` a une ligne par personne qui a un uid : les fiches sans uid sont comptées et laissées de côté, et un uid
-   en double ne sort qu'une fois. Les appartenances qualifiées arrivent déjà regroupées sur la ligne `PRINCIPAL`.
+2. `people.csv` a une ligne par personne, sous sa clé (`tracking_id` et `local`). Une fiche avec un uid sort toujours.
+   Une fiche sans uid sort sous l'UUID de sa personne si l'option d'instance `CRISALID_EXPORT_NO_UID` vaut `on` et
+   si elle a un identifiant que l'IKG sait moissonner : ORCID, IdRef, IdHAL, IdHAL_i ou Scopus (OpenAlex ne compte
+   pas). Par défaut (`off`), les fiches sans uid restent dehors. Les fiches non exportées sont comptées ; une clé en
+   double ne sort qu'une fois. Les appartenances qualifiées arrivent déjà regroupées sur la ligne `PRINCIPAL`.
+   La règle est évaluée à chaque export et doit changer rarement : une personne qui sort de `people.csv` reste figée
+   dans le graphe, l'IKG ignorant les suppressions. La détection des identifiants partagés (`sync_tasks.cjs`) suit
+   la règle avec l'option à `on`, pour que les doublons d'une fiche sans uid soient réglés avant son entrée : l'IKG
+   refuse une personne qui arrive avec l'identifiant d'une autre.
 3. Les dates imprécises sont étendues pour cdb : un début au premier jour de sa période, une fin au dernier.
 4. Quand le publieur est actif, l'export lance d'abord un passage du publieur : `people.csv` retire l'identifiant de
    la personne, mais seul un retrait publié fait nettoyer ses publications. L'export est refusé s'il reste des
@@ -90,18 +99,21 @@ date.
     - une valeur portée par une autre fiche n'est **jamais** écrite ;
     - dans tous les cas la source est enregistrée (`sovisuplus`, ou `sovisuplus:auth` pour un ajout authentifié),
       visible dans le panneau des sources de la fiche.
-12. Chaque message s'applique en une transaction, journalisée sous l'auteur `sovisuplus:<personne>`, avec sa ligne dans
+12. Un message nomme la personne par sa clé dans le graphe. Druid retrouve la fiche par son uid, par l'UUID de sa
+    personne, puis par un uid qu'elle a perdu (`person.extra.former_uid`) : un message parti avant un renommage
+    atteint encore la fiche, et l'état connu du graphe suit sa clé actuelle.
+13. Chaque message s'applique en une transaction, journalisée sous l'auteur `sovisuplus:<personne>`, avec sa ligne dans
     `inbound_graph_action` : un message déjà vu n'a pas d'effet. Un message qui échoue trois fois part dans la file
     des lettres mortes.
-13. `DRUID_GRAPH_INBOUND` règle le consommateur et le rapprochement : `off` (par défaut), `dry-run` (le message est
+14. `DRUID_GRAPH_INBOUND` règle le consommateur et le rapprochement : `off` (par défaut), `dry-run` (le message est
     journalisé avec ses effets prévus, rien d'autre ; il est rejoué au passage à `on`), `on`.
-14. Le rapprochement nocturne relit la table `Action` de SoVisu+ sur 30 jours et rejoue, avec le code du
+15. Le rapprochement nocturne relit la table `Action` de SoVisu+ sur 30 jours et rejoue, avec le code du
     consommateur, les actions jamais reçues. Il vérifie d'abord la forme de la table et s'arrête en erreur si elle a
     changé, plutôt que de la lire de travers.
 
 ### Discrétion
 
-15. Les journaux du publieur, du consommateur et du rapprochement nomment des personnes et des types d'identifiant,
+16. Les journaux du publieur, du consommateur et du rapprochement nomment des personnes et des types d'identifiant,
     jamais une valeur.
 
 ## Tâches planifiées liées
@@ -118,8 +130,10 @@ SoVisu+), `graph_publish`. Le consommateur `graph_consume` est un service perman
 
 ## Pièges connus
 
-- Les **clés** sont l'uid et le `local_id` : changer l'uid d'une fiche ou le `local_id` d'une structure crée une autre
-  personne ou une autre structure dans le graphe.
+- Les **clés** sont la clé de la personne (uid, sinon UUID) et le `local_id` : changer l'uid d'une fiche (compte LDAP
+  obtenu plus tard, fusion) ou le `local_id` d'une structure crée une autre personne ou une autre structure dans le
+  graphe, que l'IKG refuse si elle arrive avec les identifiants de l'ancienne. La personne doit d'abord être renommée
+  dans CRISalid.
 - La table `Action` est interne à SoVisu+ : une montée de version peut la changer, d'où la vérification de forme.
 - SoVisu+ garde en mémoire les messages qu'il n'a pas pu publier et les perd au-delà de 100 : c'est la raison du
   rapprochement nocturne.

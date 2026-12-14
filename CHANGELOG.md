@@ -30,6 +30,14 @@ données à exécuter au déploiement).
   (`g<n>`), qui change quand on qualifie ou réordonne ses appartenances. Ils la désignent désormais par l'UUID de la
   personne, comme son adresse. Les caches d'alignement et de parcours reprennent leurs entrées `g<n>` à la lecture ;
   les marques « déjà dans l'export ABES » d'une fiche sans uid, jusque-là jamais retrouvées, le sont désormais.
+- **Fiches sans uid et CRISalid : une seule clé.** Dans le graphe et SoVisu+, une personne de l'annuaire est
+  `local-<clé>`, la clé étant son uid, sinon l'UUID de sa personne. Nouvelle option d'instance
+  `CRISALID_EXPORT_NO_UID` (`off` par défaut) : à `on`, `people.csv` exporte aussi les fiches sans uid qui ont un
+  identifiant moissonnable (ORCID, IdRef, IdHAL, IdHAL_i ou Scopus). Le publieur, la réception des actions de SoVisu+,
+  le parcours, les alignements OpenAlex et IdRef (Qualinka) et les appels à projets suivent cette clé. Une action de
+  SoVisu+ adressée à un uid que la fiche a perdu (`former_uid`) atteint encore la fiche. La détection des
+  identifiants partagés compte désormais les fiches sans uid qui ont un identifiant moissonnable : leurs doublons
+  ouvrent une tâche avant leur entrée dans CRISalid.
 
 ### Corrigé
 - **« Ouvrir le lien » des tâches d'une fiche sans uid** : le lien (`?id=g<n>`) renvoyait à la liste des chercheurs

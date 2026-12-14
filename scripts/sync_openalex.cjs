@@ -46,6 +46,7 @@ const {
   heterogeneousFirstNames, DECISION_MIXED, DECISION_TODO,
 } = common;
 const { selectTargets, extractAId, parseIds } = require('./lib/align_targets.cjs');
+const { crisalidPersonUid } = require('./lib/crisalid_key.mjs');
 
 // ── Parameters ───────────────────────────────────────────────────────────────
 const OPTS = common.commonOptions({ modes: ['search', 'verify', 'push'], concurrency: 3 });
@@ -259,9 +260,9 @@ async function cypher(statement, parameters) {
  * contextual equivalence, weighted by the number of paths = references) and DOIs of their corpus
  * harvested outside OpenAlex (reference corpus for the overlap).
  */
-async function ikgSignals(uid) {
-  if (!uid) return { available: false, ids: [], dois: [] };
-  const key = `local-${uid}`;
+async function ikgSignals(personKey) {
+  if (!personKey) return { available: false, ids: [], dois: [] };
+  const key = crisalidPersonUid(personKey);
   const ids = await cypher(
     'MATCH (p:Person {uid:$uid})-[:RECORDED_BY]-(sp:SourcePerson) ' +
     'MATCH (sp)-[:CONTEXTUAL_EQUIVALENT*0..1]-(sp2:SourcePerson)-[:HAS_IDENTIFIER]->(i:SourcePersonIdentifier {type:\'openalex\'}) ' +
@@ -414,7 +415,7 @@ async function alignPerson(p, labs, existing = parseIds(p.openalexIds), orcidAut
     else { if (r.length) derivedFrom.push('ORCID'); for (const a of r) add(a, 'ORCID'); }
   }
   // A-ids already seen in the IKG (+ reference DOI corpus).
-  const ikg = await ikgSignals(p.uid);
+  const ikg = await ikgSignals(p.key);   // the person of the graph: uid, else UUID (scripts/lib/crisalid_key.mjs)
   const ikgIds = new Map(ikg.ids.map((x) => [x.id, x.n]));
   const toFetch = [...ikgIds.keys()].filter((id) => !byId.has(id) && !existing.includes(id));
   if (manualId && !byId.has(manualId) && !existing.includes(manualId) && !toFetch.includes(manualId)) toFetch.push(manualId);

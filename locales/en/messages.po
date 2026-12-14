@@ -71,15 +71,15 @@ msgstr "Server error"
 
 #. placeholder {0}: sData.count
 #. placeholder {1}: pData.count
-#. placeholder {2}: pData.skipped ? t`, ${pData.skipped} skipped (no uid)` : ''
+#. placeholder {2}: pData.skipped ? t`, ${pData.skipped} not exported (no uid, or no harvestable identifier)` : ''
 #: App.tsx:517
 msgid "SoVisu+ files updated: {0} structures (structures.csv), {1} people (people.csv){2}."
 msgstr "SoVisu+ files updated: {0} structures (structures.csv), {1} people (people.csv){2}."
 
 #. placeholder {0}: pData.skipped
 #: App.tsx:517
-msgid ", {0} skipped (no uid)"
-msgstr ", {0} skipped (no uid)"
+msgid ", {0} not exported (no uid, or no harvestable identifier)"
+msgstr ", {0} not exported (no uid, or no harvestable identifier)"
 
 #: App.tsx:519
 msgid "Error synchronizing with SoVisu+"

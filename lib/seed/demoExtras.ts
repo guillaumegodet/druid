@@ -11,6 +11,7 @@ import { evaluate, rulesFromCallText, type EligibilityRule, type EligibilityVerd
 import { ANR_AAPG, ANR_FUNDER, EU_FUNDER, HORIZON_EUROPE, PORTAL_PROGRAMMES_BUILT_IN, type Funder, type Programme, type CallStatus } from '../calls/programmes';
 import type { MatchOverall } from '../calls/trm';
 import { demoStructureAlignment, type DemoStructureAlignment } from './demoStructureIds';
+import { crisalidPersonUid } from '../../scripts/lib/crisalid_key.mjs';
 
 /** A researcher of demo-data.mjs, as the builders read it (Annuaire row before the Employeur is resolved). */
 export interface DemoResearcherRow {
@@ -380,7 +381,7 @@ const demoMatches = (calls: DemoCall[], rows: DemoResearcherRow[], network: Demo
         const uid = r.uid_dyna;
         const pubs = publicationsOf(network, uid).slice(0, overall === 'strong' ? 3 : 2);
         matches.push({
-          pairId: `${call.callId}|local-${uid}`, runId: run.runId, callId: call.callId, personUid: `local-${uid}`, uid, personName: fullName(r),
+          pairId: `${call.callId}|${crisalidPersonUid(uid)}`, runId: run.runId, callId: call.callId, personUid: crisalidPersonUid(uid), uid, personName: fullName(r),
           units: [r.LABO], score: Math.max(0.3, score), rawScore: Math.max(0.3, score) * 12, overall,
           justification: JUSTIFICATION[overall](fullName(r), TOPIC_EN[r.LABO] ?? 'their field'),
           justificationFr: JUSTIFICATION_FR[overall](fullName(r), TOPIC[r.LABO] ?? 'leur domaine'),
