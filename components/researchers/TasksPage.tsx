@@ -87,6 +87,17 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
   // What the last action of the panel did, once its task left the list and the next one opened (decision D5).
   const [notice, setNotice] = useState('');
   const panelRef = useRef<HTMLDivElement>(null);
+  // Height of the scrolling area (it grows when the page banner shrinks): the sticky panel fits in it, so that its
+  // bottom stays on screen whatever the window and banner heights.
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [scrollHeight, setScrollHeight] = useState(0);
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(() => setScrollHeight(el.clientHeight));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   // Popover open in the toolbar: « More filters » or « Tools ».
   const [popover, setPopover] = useState<'filters' | 'tools' | null>(null);
   const togglePopover = (which: 'filters' | 'tools') => setPopover((p) => (p === which ? null : which));
@@ -218,7 +229,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
     <div className="flex-1 min-h-0 flex flex-col">
       {/* The filters scroll with the list: kept above the scrolling area, they left the tasks only the lower half of
           a laptop screen. The page banner shrinks as soon as the list scrolls (useCompactHeader in TodoPage). */}
-      <div className="flex-1 overflow-auto px-4 md:px-7 pb-6 space-y-4" data-page-scroll>
+      <div ref={scrollRef} className="flex-1 overflow-auto px-4 md:px-7 pb-6 space-y-4" data-page-scroll>
       <div className="pt-2 flex flex-wrap items-center gap-2">
         <div role="group" aria-label={t`Status`} className="inline-flex p-1 rounded-full bg-ink/5 dark:bg-white/10">
           {SEGMENTED_STATUS_VIEWS.map((v) => (
@@ -426,7 +437,8 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
             )}
             {openTask && (
               // Beside the list on a wide screen, kept in sight while the list scrolls; above it on a narrow one.
-              <div ref={panelRef} className="order-first xl:order-none xl:sticky xl:top-2 xl:max-h-[calc(100dvh-8rem)] xl:overflow-auto rounded-2xl border border-ink/10 dark:border-white/10 bg-white/70 dark:bg-white/[.05] shadow-soft p-4">
+              <div ref={panelRef} style={{ '--task-panel-max-h': scrollHeight ? `${scrollHeight - 16}px` : '70vh' } as React.CSSProperties}
+                className="order-first xl:order-none xl:sticky xl:top-2 xl:max-h-[var(--task-panel-max-h)] xl:overflow-auto rounded-2xl border border-ink/10 dark:border-white/10 bg-white/70 dark:bg-white/[.05] shadow-soft p-4">
                 <TaskPanel key={openTask.id} task={openTask} position={openIndex >= 0 ? { index: openIndex, total: rows.length } : null}
                   onStep={step} onClose={() => setOpenId(null)} me={me} light={light} researcher={resolveResearcher(openTask)}
                   onTransition={panelTransition} onPatch={patch} onHandOver={panelHandOver} onOpenResearcher={() => onOpenResearcher(openTask)}

@@ -12,6 +12,9 @@ import { taskActionOf } from './followUpActions';
  * - `email`: the email to the researcher, prepared on demand;
  * - `mark_done`: « Mark as done » with an optional resolution (external link, IdRef, SoVisu+…);
  * - `none`: a closed task (only « Reopen » is left). */
+/** Marks the element Enter presses in the panel (hooks/useTaskShortcuts.ts): the main action of the open task. */
+export const PRIMARY_ACTION = { 'data-task-primary': '' } as const;
+
 export type PrimaryAction = 'follow_up' | 'qualify' | 'merge' | 'uid_switch' | 'email' | 'mark_done' | 'none';
 
 export interface PrimaryActionContext {

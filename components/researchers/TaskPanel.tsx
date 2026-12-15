@@ -14,7 +14,7 @@ import { SHORT_DATE_TIME, fmtDateTime } from '../../lib/format';
 import { TASK_GUIDANCE, familyLabel } from '../../lib/followUp';
 import { familyOfTaskType } from '../../lib/followUpFamilies';
 import { taskHeadline } from '../../lib/taskFilters';
-import { primaryActionOf, secondaryStatusesOf } from '../../lib/taskPanel';
+import { PRIMARY_ACTION as PRIMARY, primaryActionOf, secondaryStatusesOf } from '../../lib/taskPanel';
 import { PixelBtn } from './alignAtoms';
 import { AssigneeSelect } from './AssigneeSelect';
 import { DuplicateQualifyPanel, type QualifyMode } from './DuplicateQualifyPanel';
@@ -33,9 +33,6 @@ export const STATUS_TONE: Record<TaskStatus, string> = {
   abandonnee: 'bg-ink/5 dark:bg-white/5 text-muted dark:text-[#8f897c]',
   resolue_auto: 'bg-[rgba(31,122,77,.15)] text-[#1f7a4d] dark:text-[#5fd39a]',
 };
-
-/** Marks the button Enter presses (TasksPage shortcuts): the main action of the task. */
-const PRIMARY = { 'data-task-primary': '' };
 
 type PendingAction = { statut: TaskStatus } | null;
 

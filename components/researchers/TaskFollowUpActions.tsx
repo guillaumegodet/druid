@@ -15,6 +15,7 @@ import { GristService } from '../../lib/gristService';
 import { apiErrorText } from '../../lib/apiErrors';
 import { SHORT_DATE_TIME, fmtDateTime } from '../../lib/format';
 import { PixelBtn } from './alignAtoms';
+import { PRIMARY_ACTION } from '../../lib/taskPanel';
 
 interface Props {
   task: Task;
@@ -110,11 +111,15 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
     await onTransition(task.id, 'fait', { resolution });
     onWritten?.();
   });
+  const confirmDeparture = () => endMemberships(t`Departure confirmed, end of membership ${value}`);
+  const doctorLeaves = () => endMemberships(t`New doctor left the lab, end of membership ${value}`);
 
-  const dateField = (label: React.ReactNode) => (
+  // Enter in the date field confirms, as Enter elsewhere in the panel presses the main action.
+  const dateField = (label: React.ReactNode, onConfirm: () => void) => (
     <label className="flex flex-col gap-1 text-[12px] text-muted dark:text-[#8f897c]">
       <span className="font-semibold text-ink dark:text-[#f5f2ea]">{label}</span>
-      <input type="text" value={date} onChange={(e) => setDate(e.target.value)} disabled={busy} placeholder={t`YYYY, YYYY-MM or YYYY-MM-DD`}
+      <input type="text" value={date} onChange={(e) => setDate(e.target.value)} disabled={busy}
+        onKeyDown={(e) => { if (e.key === 'Enter' && value && canWriteEnd && !busy) { e.preventDefault(); onConfirm(); } }} placeholder={t`YYYY, YYYY-MM or YYYY-MM-DD`}
         className="input-soft !h-9 w-64" aria-invalid={!!date && !value} />
       <span>
         {proposedBy === 'career' && <Trans>Proposed from the career path; the year or the month is enough.</Trans>}
@@ -132,10 +137,10 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
     <div className="flex flex-col gap-3 rounded-2xl border border-ink/10 dark:border-white/10 p-3 bg-white/60 dark:bg-white/5">
       {action === 'departure' && onWritten && (
         <>
-          {dateField(<Trans>Departure date</Trans>)}
+          {dateField(<Trans>Departure date</Trans>, confirmDeparture)}
           {noRow}
           <div className="flex flex-wrap gap-2">
-            <PixelBtn disabled={busy || !value || !canWriteEnd} onClick={() => endMemberships(t`Departure confirmed, end of membership ${value}`)}
+            <PixelBtn disabled={busy || !value || !canWriteEnd} onClick={confirmDeparture} {...PRIMARY_ACTION}
               tone="bg-[#1f7a4d] text-white hover:bg-[#186540]">
               <CalendarCheck className="w-4 h-4" /> <Trans>Confirm the departure</Trans>
             </PixelBtn>
@@ -147,10 +152,10 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
       )}
       {action === 'doctor' && onWritten && (
         <>
-          {dateField(<Trans>Leaves the lab on</Trans>)}
+          {dateField(<Trans>Leaves the lab on</Trans>, doctorLeaves)}
           {noRow}
           <div className="flex flex-wrap gap-2">
-            <PixelBtn disabled={busy || !value || !canWriteEnd} onClick={() => endMemberships(t`New doctor left the lab, end of membership ${value}`)}
+            <PixelBtn disabled={busy || !value || !canWriteEnd} onClick={doctorLeaves} {...PRIMARY_ACTION}
               tone="bg-[#1f7a4d] text-white hover:bg-[#186540]">
               <CalendarCheck className="w-4 h-4" /> <Trans>Leaves the lab</Trans>
             </PixelBtn>
@@ -163,7 +168,7 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
       )}
       {action === 'still_here' && onWritten && (
         <div className="flex flex-wrap gap-2">
-          <PixelBtn disabled={busy} onClick={() => run(() => onTransition(task.id, 'fait', { resolution: t`Gone: the end date is right` }))}
+          <PixelBtn disabled={busy} onClick={() => run(() => onTransition(task.id, 'fait', { resolution: t`Gone: the end date is right` }))} {...PRIMARY_ACTION}
             tone="bg-[#1f7a4d] text-white hover:bg-[#186540]">
             <Trans>Gone: the end date is right</Trans>
           </PixelBtn>
@@ -182,7 +187,7 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
         <>
           <ArrivalFields draft={draft} onChange={setDraft} fields={gaps} teams={teams} disabled={busy} />
           <div>
-            <PixelBtn disabled={busy || !completionOf(draft, gaps, teams)} tone="bg-[#1f7a4d] text-white hover:bg-[#186540]"
+            <PixelBtn disabled={busy || !completionOf(draft, gaps, teams)} {...PRIMARY_ACTION} tone="bg-[#1f7a4d] text-white hover:bg-[#186540]"
               onClick={() => run(async () => {
                 await DirectoryApi.completeMembership({ membershipId, ...completionOf(draft, gaps, teams)! });
                 await onTransition(task.id, 'fait', { resolution: t`Arrival completed` });
@@ -195,7 +200,7 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
       ) : (
         <div className="flex flex-wrap items-center gap-2">
           <p className="text-[12px] text-muted dark:text-[#8f897c]"><Trans>Nothing left to complete on this membership.</Trans></p>
-          <PixelBtn disabled={busy} onClick={() => run(() => onTransition(task.id, 'fait', { resolution: t`Arrival completed` }))}><Trans>Close the task</Trans></PixelBtn>
+          <PixelBtn disabled={busy} onClick={() => run(() => onTransition(task.id, 'fait', { resolution: t`Arrival completed` }))} {...PRIMARY_ACTION}><Trans>Close the task</Trans></PixelBtn>
         </div>
       ))}
       {correspondent && (unknown === null ? (
