@@ -7,13 +7,15 @@ labs LIRA / BIOS / LMD, teams IA-Démo / Net-Démo / Gen-Démo. The directory li
 `docs/decisions/0001-postgresql-seul-stockage.md`). The demo shows every feature of a
 PostgreSQL instance: directory and structures, alignment of the identifiers (people and structures), the dashboards
 with their « Réseau » and « Binômes » views (`features.network`), the « Appels à projets » tab with the candidates by
-career stage, and on the records the theses, the calls and the research pairs.
+career stage, on the records the theses, the calls and the research pairs, and « Mon suivi » as a lab correspondent sees
+it (`features.followUp`: the summary, the tasks of the labs followed, the quality of the directory; read only).
 
 | File | Role |
 | --- | --- |
 | `demo-data.mjs` | Fictitious researchers (54), structures (13), institutions (3). ORCID and IdRef ids have a deliberately wrong check character, IdHAL are prefixed `demo-`, OpenAlex ids are `A00000…`, e-mails under `example.org`: nothing can point to a real person. Deterministic. |
 | `gen_demo_dashboards.py` + `country_names.json` | (`--instance demo-2`: same for `../demo-2/`.) Writes `dashboard-data/`: fictitious dashboards (udemo, lira, bios, lmd) whose members are the researchers above, `news.json` per structure (« Veille » tab), `mentions.json` (« Médias » panel), `index.json` (Benchmark hidden), and `network.json`: the university-wide co-authorship network (druid-biblio `network_export.py` version 5 — poles, labs, authors with their Druid uid, publications with OpenAlex topics and cited works, cross-lab pairs drawn among the members) read by `functions/_lib/network.js`. |
 | `../../lib/seed/demoExtras.ts` | Fictitious calls for proposals (Horizon Europe clusters, ERC Starting / Consolidator with their PhD window, MSCA, ANR AAPG axes, a regional call added by hand), one matching run per programme with the researchers retained and their own publications as evidence, the candidates by career stage, the doctoral theses of every researcher (theses.fr-like records), a few opinions. Seeded with the directory (`scripts/seed_demo_pg.ts`); the deadlines are set relative to the day of the seed, so the calls stay open. |
+| `../../lib/seed/demoFollowUp.ts` | « Mon suivi » of the anonymous visitor (`features.followUp`): its portfolio (account `demo`: LIRA for both roles, the lab management of BIOS, the identifiers of LMD), the tasks of the labs (open, waiting, settled over the last 30 days, and some of other audiences the visitor does not see), three recent arrivals, the gaps the quality indicators count (membership type, arrival date, team, employer), « unknown » answers, confirmations by a reliable list (recent and older than 18 months) and alignment candidates decided. Seeded with the directory; the dates are set relative to the day of the seed. |
 | `gen_demo_align_caches.mjs` | (`--instance demo-2`: same for `../demo-2/`.) Writes `demo-*_cache.json`: fictitious candidates for the researchers missing an identifier (unified alignment view, search mode). |
 
 `dashboard-data/` and `demo-*_cache.json` are copied into `public/` on a Cloudflare build

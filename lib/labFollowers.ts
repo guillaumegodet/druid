@@ -41,10 +41,14 @@ export interface FollowableLab {
   followers: Record<FollowerRole, string[]>;
 }
 
+// No parameter property: functions/api/me.js reaches this module, and the guards of the Functions run it with the type
+// stripping of Node (scripts/tests/functions-guards.mjs).
 class LabFollowerError extends Error {
-  constructor(message: string, readonly status: number) {
+  readonly status: number;
+  constructor(message: string, status: number) {
     super(message);
     this.name = 'LabFollowerError';
+    this.status = status;
   }
 }
 

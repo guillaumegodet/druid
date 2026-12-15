@@ -59,7 +59,7 @@ const postgresDemo = publicDemo;
   const r = parseInstanceConfig(publicDemo(), { folder: 'demo' });
   check('public demo is valid', r.ok, true);
   check('public demo: storage, no grist block', [r.config.storage, r.config.grist], ['postgres', null]);
-  check('defaults: features off', r.config.features, { news: false, newsletter: false, network: false });
+  check('defaults: features off', r.config.features, { news: false, newsletter: false, network: false, followUp: false });
   check('defaults: no admins, no secrets, no mailto, no deployment', [r.config.admins, r.config.secrets, r.config.openalexMailto, r.config.deployment], [[], [], null, null]);
   check('public demo passes the public rules', publicRepoErrors(publicDemo()), []);
 }
@@ -70,6 +70,8 @@ check('Cloudflare: publicRead no longer exists', rejects({ ...publicDemo(), gris
 check('Cloudflare excludes the grist block', rejects({ ...publicDemo(), grist: { docId: 'AAAAAAAAAAAAAAAAAAAAAA' } }, 'only exists on target "docker"'), true);
 check('no Grist key', rejects({ ...postgresDemo(), secrets: ['GRIST_API_KEY'] }, 'GRIST_API_KEY secret is no longer used'), true);
 check('storage postgres: private writable instance with news and newsletter is valid (lot 10 d)', parseInstanceConfig(privateCloudflare()).ok, true);
+check('followUp on the read-only public demo is valid', parseInstanceConfig({ ...publicDemo(), features: { followUp: true } }).config.features.followUp, true);
+check('followUp needs a read-only instance (its anonymous visitor)', rejects({ ...privateCloudflare(), features: { followUp: true } }, 'feature followUp'), true);
 check('unknown storage is rejected', rejects({ ...publicDemo(), storage: 'sqlite' }, 'storage'), true);
 check('postgres.schema in the shared database (lot 10 e)', parseInstanceConfig({ ...postgresDemo(), postgres: { schema: 'i_demo_2' } }).config.postgres, { schema: 'i_demo_2' });
 check('postgres block absent by default', parseInstanceConfig(postgresDemo()).config.postgres, null);
@@ -120,7 +122,7 @@ check('deployment must be a Pages project name', rejects({ ...publicDemo(), depl
 check('deployment only on Cloudflare', rejects({ ...docker(), deployment: 'druid-saas' }, 'deployment only exists'), true);
 check('news only on Cloudflare', rejects({ ...docker(), features: { news: true, newsletter: false } }, 'news/newsletter'), true);
 check('network feature only on Cloudflare', rejects({ ...docker(), features: { network: true } }, 'news/newsletter/network'), true);
-check('network feature accepted on a public demo', parseInstanceConfig({ ...publicDemo(), features: { network: true } }).config.features, { news: false, newsletter: false, network: true });
+check('network feature accepted on a public demo', parseInstanceConfig({ ...publicDemo(), features: { network: true } }).config.features, { news: false, newsletter: false, network: true, followUp: false });
 
 // ── public repository rules ──────────────────────────────────────────────────
 check('public repo: writable instance refused', publicRepoErrors(privateCloudflare()).length > 0, true);

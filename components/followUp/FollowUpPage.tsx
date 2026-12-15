@@ -31,7 +31,8 @@ interface Props {
   openerOf: (family: FollowUpFamily) => ((lab: string | null) => void) | undefined;
   /** Structures: the teams of a lab (« Complete » the team). */
   structures?: Structure[];
-  /** After a write from « Complete »: reload of the directory. Absent = read-only instance (no « Complete »). */
+  /** After a write from « Complete » or « Confirm my list »: reload of the directory. Absent: neither is offered. A
+   * read-only instance offers both, to show them (their writes are refused, lib/readOnly.ts). */
   onDirectoryChanged?: () => void;
 }
 

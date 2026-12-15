@@ -18,7 +18,8 @@
   "features": {
     "news": false,
     "newsletter": false,
-    "network": true
+    "network": true,
+    "followUp": true
   },
   "admins": [],
   "openalexMailto": null,

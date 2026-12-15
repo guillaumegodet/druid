@@ -27,6 +27,7 @@ import { accessForMember, capabilitiesForTenant, countMembers, publicTenantInfo 
 import { identityOf, memberOf } from '../_lib/identity.js';
 import { instanceOf, parseAdminEmails, publicInstanceInfo, resolveInstance } from '../_lib/instance.js';
 import { json, withSaasDb } from '../_lib/saas.js';
+import { followUpEnabled, readVisitorFollows } from '../_lib/followUp.js';
 
 export { parseAdminEmails };
 
@@ -52,7 +53,8 @@ export const CAPABILITIES = {
   // Presence column, filters and membership confirmation: irrelevant for an instance that only records its own
   // internal researchers (Centrale). Tunable per instance (capabilities of instance.json).
   HAS_PRESENCE: false,
-  // « À traiter › Tâches »: needs the /api/tasks routes of server.cjs (no Functions port).
+  // « À traiter › Tâches »: the /api/tasks routes of server.cjs. On Cloudflare, only the tasks of the labs the anonymous
+  // visitor of a read-only instance follows, read only (`features.followUp`, set per instance below).
   HAS_TASKS: false,
   // Identifiers of the structures and their alignment: PostgreSQL storage (set per instance below).
   HAS_STRUCTURE_IDS: false,
@@ -60,7 +62,8 @@ export const CAPABILITIES = {
   HAS_FIELD_SOURCES: false,
   // Deletion of a record, restorable from the merge log: PostgreSQL storage (set per instance below).
   HAS_RECORD_DELETE: false,
-  // Follow-up portfolio of the « Mon suivi » page: lab_follower and the login of server.cjs (no Functions port).
+  // Follow-up portfolio of the « Mon suivi » page: lab_follower and the login of server.cjs. On Cloudflare, the portfolio
+  // of the anonymous visitor of a read-only instance (`features.followUp`, functions/_lib/followUp.js; set below).
   HAS_FOLLOW_UP: false,
   // Calls for proposals, theses of the records (functions/api/calls, functions/api/researchers/*): PostgreSQL storage
   // (set per instance below). The « My project » assistant needs the LLM and embedding services of the Node server.
@@ -81,10 +84,17 @@ export const capabilitiesFor = (instance) => ({
   HAS_RECORD_DELETE: instance.storage === 'postgres',
   HAS_CALLS: instance.storage === 'postgres',
   HAS_NETWORK_API: !!instance.features?.network,
+  HAS_FOLLOW_UP: followUpEnabled(instance),
+  HAS_TASKS: followUpEnabled(instance),
   READ_ONLY: instance.readOnly,
 });
 
-export const buildUser = (email, adminEmails, capabilities = CAPABILITIES, instance = resolveInstance()) => {
+/**
+ * `follows`: portfolio of the anonymous visitor (functions/_lib/followUp.js), [] otherwise. The visitor keeps reading every
+ * lab (`allowedSlugs: 'all'`), and `followUpPortfolio` makes « Mon suivi » show the labs it follows, as a correspondent
+ * sees them (badge, chips, « Tasks of my labs ») rather than the institution-wide view.
+ */
+export const buildUser = (email, adminEmails, capabilities = CAPABILITIES, instance = resolveInstance(), follows = []) => {
   const isAdmin = !!email && adminEmails.includes(String(email).toLowerCase());
   const roles = isAdmin ? ['user', 'admin'] : ['user'];
   const access = {
@@ -98,7 +108,10 @@ export const buildUser = (email, adminEmails, capabilities = CAPABILITIES, insta
   const info = publicInstanceInfo(instance);
   return email
     ? { name: email, email, preferred_username: email, roles, access, capabilities, instance: info }
-    : { name: instance.label, email: '', preferred_username: instance.slug, roles, access, capabilities, instance: info, anonymous: true };
+    : {
+      name: instance.label, email: '', preferred_username: instance.slug, roles, capabilities, instance: info, anonymous: true,
+      access: follows.length ? { ...access, follows, followUpPortfolio: true } : access,
+    };
 };
 
 /**
@@ -133,7 +146,8 @@ export async function onRequest(context) {
   const email = request.headers.get('Cf-Access-Authenticated-User-Email');
   // Read-only instance: nobody is admin (the Administration section only holds write tools).
   const adminEmails = instance.readOnly ? [] : instance.admins;
-  const user = buildUser(email, adminEmails, capabilitiesFor(instance), instance);
+  const follows = email ? [] : await readVisitorFollows(context, instance);
+  const user = buildUser(email, adminEmails, capabilitiesFor(instance), instance, follows);
   return new Response(JSON.stringify(user), {
     status: 200,
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },

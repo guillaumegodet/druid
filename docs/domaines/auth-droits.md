@@ -25,7 +25,8 @@ l'interface (`/api/me`) et un **périmètre** pour l'API de l'annuaire.
 À l'écran : **Administration › Gestion des droits** liste les groupes et leurs membres, en lecture, quand le serveur a un
 compte d'administration Keycloak (capacité `HAS_KEYCLOAK_ADMIN`). Les droits se donnent dans Keycloak. Le sous-onglet
 **Suivi des laboratoires** (capacité `HAS_FOLLOW_UP`, cible Docker) désigne les correspondants : c'est le seul droit
-qui se donne dans Druid.
+qui se donne dans Druid. Sur la démo publique, le visiteur anonyme reçoit en lecture seule un portefeuille fictif
+(règle 18).
 
 ## Les droits
 
@@ -109,6 +110,11 @@ qui se donne dans Druid.
 17. Sur une instance hébergée par le plan de contrôle, l'en-tête Access n'est pas cru : il faut une session de membre,
     et le rôle du membre donne les droits — `owner` (administrateur), `admin` et `viewer` (établissement, `viewer` en
     lecture seule), `lab` (ses labos).
+18. Sur une instance publique en lecture seule dont `instance.json` active `features.followUp` (la démo), le visiteur
+    anonyme a pour identifiant le slug de l'instance et, pour portefeuille, les désignations de ce compte dans
+    `lab_follower` (`functions/_lib/followUp.js`). Il lit toujours tout l'annuaire ; `access.followUpPortfolio` fait
+    seulement montrer « Mon suivi » comme à un correspondant. Les Functions lui servent la synthèse et la lecture des
+    tâches de ses labos (`/api/follow-up/summary`, `/api/tasks`), jamais une écriture.
 
 ## Tâches planifiées liées
 
