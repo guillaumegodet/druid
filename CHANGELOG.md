@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.12.0] — 2026-12-15
+
 ### Ajouté
 - **Démo publique : « Mon suivi ».** Le visiteur de la démo suit trois laboratoires fictifs comme un correspondant
   (gestion et identifiants du LIRA, gestion de BIOS, identifiants du LMD) : cartes, pastille, tâches de ses
