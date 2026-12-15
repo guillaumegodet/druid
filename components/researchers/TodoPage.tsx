@@ -1,5 +1,5 @@
 import React from 'react';
-import { ClipboardList, GitCompareArrows, GitMerge, History, ListChecks } from 'lucide-react';
+import { ClipboardList, GitCompareArrows, History, ListChecks } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useCompactHeader } from '../../hooks/useCompactHeader';
 import { MergeLogPanel } from './MergeLogPanel';
@@ -21,15 +21,15 @@ interface Props {
   onTabChange: (tab: TodoTab) => void;
   tasksOpenCount: number;
   tasks: TasksProps;
-  /** « Fusions » tab: the merge log, with restore (MergeLogPanel). */
+  /** Merge log, with restore (MergeLogPanel), opened by the « Merge log » link. */
   merges: { onRestored: () => void; refreshKey: number };
   /** « Tâches » tab available (capability HAS_TASKS: server routes). */
   withTasks: boolean;
-  /** Directory-import arbitration tables (`Arbitrage_*`); the tab shows when there is one. */
+  /** Directory-import arbitration tables (`Arbitrage_*`): a section of the « Conflicts » tab when there is one. */
   conflictTables: ConflictTable[];
   onOpenConflictRecord: (record: number, uid: string) => void;
   onConflictsResolved: () => void;
-  /** Source conflicts (fields merged by source, PostgreSQL): the tab shows when the storage has them. */
+  /** Source conflicts (fields merged by source, PostgreSQL): a section of the « Conflicts » tab when the storage has them. */
   fieldConflicts: { available: boolean; items: FieldConflict[]; identifiers: IdentifierConflict[]; reload: () => Promise<void> };
   /** Off-reference grades and team labels of the list (lib/offReference.ts); null while the structures load. */
   offReference: OffReferenceSummary | null;
@@ -37,27 +37,30 @@ interface Props {
 
 /**
  * « À traiter » section of the Personnel tab (docs/domaines/taches-doublons.md): what is
- * left to do: the tasks to carry out (TasksPage), the directory-import conflicts (ImportConflictsPage, when an
- * `Arbitrage_*` table exists), the source conflicts, and the merge log (« Fusions », with restore). The former
- * « Doublons » tab (records sharing a uid_dyna) was dropped on 2026-11-28: a uid is unique on PostgreSQL, a
- * membership added to a person is qualified at once, and what remains to qualify is a task of the rule
- * `appartenance_a_qualifier`. URL ?page=TASKS&tab=taches|conflits|sources|fusions (the former `doublons` and any
- * unknown value ⇒ the first tab available). Admin-only (decision of 2026-09-23).
+ * left to do: the tasks to carry out (TasksPage); the conflicts, in one tab: those of a directory import
+ * (ImportConflictsPage, when an `Arbitrage_*` table exists) then the source conflicts (FieldConflictsPage); the
+ * off-reference values; and, through a link, the merge log (with restore). The former « Doublons » tab (records
+ * sharing a uid_dyna) was dropped on 2026-11-28: a uid is unique on PostgreSQL, a membership added to a person is
+ * qualified at once, and what remains to qualify is a task of the rule `appartenance_a_qualifier`. URL
+ * `?page=TASKS&tab=<view>`, views and former values in lib/navTabs.ts (todoTabOf); a view not available here opens the
+ * first tab available. Admin-only (decision of 2026-09-23).
  */
 export const TodoPage: React.FC<Props> = ({ tab: requestedTab, onTabChange, tasksOpenCount, tasks, merges, withTasks, conflictTables, onOpenConflictRecord, onConflictsResolved, fieldConflicts, offReference }) => {
   const withConflicts = withTasks && conflictTables.length > 0;
   const withSources = withTasks && fieldConflicts.available;
   const available = (x: string): boolean => (TODO_TABS as readonly string[]).includes(x)
     && (x === 'fusions' || (x === 'valeurs' && !!offReference)
-      || (withTasks && (x === 'taches' || (x === 'conflits' && withConflicts) || (x === 'sources' && withSources))));
+      || (withTasks && (x === 'taches' || (x === 'conflits' && (withConflicts || withSources)))));
   const tab: TodoTab = available(requestedTab) ? requestedTab : withTasks ? 'taches' : 'fusions';
-  // One import source ⇒ named in the tab (« Directory conflicts Centrale »); several ⇒ chosen in the tab.
+  // One import source ⇒ named in its section (« Directory conflicts Centrale »); several ⇒ chosen in the section.
   const conflictSource = conflictTables.length === 1 ? conflictTables[0].source : '';
-  const conflictsOpen = conflictTables.reduce((n, x) => n + x.open, 0);
+  const conflictsOpen = conflictTables.reduce((n, x) => n + x.open, 0)
+    + (withSources ? fieldConflicts.items.length + fieldConflicts.identifiers.length : 0);
   const { t } = useLingui();
   const { compact, onScrollCapture } = useCompactHeader();
   const tabCls = (active: boolean) =>
     `inline-flex items-center gap-2 h-10 px-4 rounded-full font-disp text-[13px] font-semibold transition-colors ${active ? 'bg-accent border border-accent-strong text-ink' : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted dark:text-[#8f897c] hover:bg-white dark:hover:bg-white/15'}`;
+  const sectionTitleCls = 'px-4 md:px-7 pt-2 font-disp text-[19px] font-bold text-ink dark:text-[#f5f2ea]';
   const counter = (n: number) => n > 0 && <span className="px-1.5 py-0.5 rounded-full bg-[rgba(231,111,154,.2)] text-[#b23b3b] dark:text-[#f08c8c] text-[11px] font-bold">{n}</span>;
   return (
     <div className="flex flex-col h-full" onScrollCapture={onScrollCapture}>
@@ -72,15 +75,18 @@ export const TodoPage: React.FC<Props> = ({ tab: requestedTab, onTabChange, task
                   ? <Trans>Merges and deletions of records carried out in Druid — each one can be restored</Trans>
                   : tab === 'taches'
                     ? <Trans>Corrections to carry out outside Druid (IdRef, ORCID, HAL, OpenAlex, Scopus, HR) — who does what, and where it stands</Trans>
-                    : tab === 'sources'
-                      ? <Trans>Manual corrections that a source contradicts since they were made — keep them or go back to the sources</Trans>
-                      : tab === 'valeurs'
-                        ? <Trans>Grades outside the typology and team labels naming no declared team — they are shown in italics in the filters</Trans>
-                      : <Trans>Values of an imported directory that differ from Druid — choose which one to keep</Trans>}
+                    : tab === 'valeurs'
+                      ? <Trans>Grades outside the typology and team labels naming no declared team — they are shown in italics in the filters</Trans>
+                      : <Trans>Values of an imported directory or of a source that differ from Druid — choose which one to keep</Trans>}
               </p>
             </div>
             <HelpButton path={TODO_TAB_HELP[tab]} />
           </div>
+          <button type="button" onClick={() => onTabChange('fusions')} aria-pressed={tab === 'fusions'}
+            className={`inline-flex items-center gap-1.5 text-[13px] font-semibold underline-offset-2 hover:underline ${tab === 'fusions' ? 'text-ink dark:text-[#f5f2ea] underline' : 'text-muted dark:text-[#8f897c]'}`}
+            title={t`Merges and deletions carried out, to restore if needed`}>
+            <History className="w-4 h-4" /> <Trans>Merge log</Trans>
+          </button>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {withTasks && (
@@ -88,14 +94,9 @@ export const TodoPage: React.FC<Props> = ({ tab: requestedTab, onTabChange, task
               <button onClick={() => onTabChange('taches')} className={tabCls(tab === 'taches')} title={t`Tasks to carry out outside Druid`}>
                 <ClipboardList className="w-4 h-4" /> <Trans>Tasks</Trans> {counter(tasksOpenCount)}
               </button>
-              {withConflicts && (
-                <button onClick={() => onTabChange('conflits')} className={tabCls(tab === 'conflits')} title={t`Conflicts left by a directory import`}>
-                  <GitCompareArrows className="w-4 h-4" /> {conflictSource ? t`Directory conflicts ${conflictSource}` : t`Directory conflicts`} {counter(conflictsOpen)}
-                </button>
-              )}
-              {withSources && (
-                <button onClick={() => onTabChange('sources')} className={tabCls(tab === 'sources')} title={t`Manual corrections contradicted by a source since`}>
-                  <GitMerge className="w-4 h-4" /> <Trans>Source conflicts</Trans> {counter(fieldConflicts.items.length + fieldConflicts.identifiers.length)}
+              {(withConflicts || withSources) && (
+                <button onClick={() => onTabChange('conflits')} className={tabCls(tab === 'conflits')} title={t`Conflicts left by a directory import, and manual corrections contradicted by a source since`}>
+                  <GitCompareArrows className="w-4 h-4" /> <Trans>Conflicts</Trans> {counter(conflictsOpen)}
                 </button>
               )}
             </>
@@ -105,17 +106,28 @@ export const TodoPage: React.FC<Props> = ({ tab: requestedTab, onTabChange, task
               <ListChecks className="w-4 h-4" /> <Trans>Off-reference values</Trans> {counter(offReference.records)}
             </button>
           )}
-          <button onClick={() => onTabChange('fusions')} className={tabCls(tab === 'fusions')} title={t`Merge log: merges carried out, to restore if needed`}>
-            <History className="w-4 h-4" /> <Trans>Merges</Trans>
-          </button>
         </div>
       </header>
       {tab === 'fusions'
         ? <div className="flex-1 overflow-auto px-4 md:px-7 pb-6" data-page-scroll><MergeLogPanel defaultOpen onRestored={merges.onRestored} refreshKey={merges.refreshKey} /></div>
         : tab === 'taches' ? <TasksPage {...tasks} />
           : tab === 'valeurs' && offReference ? <OffReferencePage summary={offReference} />
-          : tab === 'sources' ? <FieldConflictsPage items={fieldConflicts.items} identifiers={fieldConflicts.identifiers} onReload={fieldConflicts.reload} onOpenResearcher={onOpenConflictRecord} onResolved={onConflictsResolved} />
-          : <ImportConflictsPage tables={conflictTables} onResolved={onConflictsResolved} />}
+          : (
+            <div className="flex-1 overflow-auto pb-6 space-y-8" data-page-scroll>
+              {withConflicts && (
+                <section>
+                  <h2 className={sectionTitleCls}>{conflictSource ? t`Directory conflicts ${conflictSource}` : t`Directory conflicts`}</h2>
+                  <ImportConflictsPage tables={conflictTables} onResolved={onConflictsResolved} />
+                </section>
+              )}
+              {withSources && (
+                <section>
+                  <h2 className={sectionTitleCls}><Trans>Source conflicts</Trans></h2>
+                  <FieldConflictsPage items={fieldConflicts.items} identifiers={fieldConflicts.identifiers} onReload={fieldConflicts.reload} onOpenResearcher={onOpenConflictRecord} onResolved={onConflictsResolved} />
+                </section>
+              )}
+            </div>
+          )}
     </div>
   );
 };

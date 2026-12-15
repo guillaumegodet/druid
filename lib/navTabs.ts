@@ -25,6 +25,14 @@ export type DashboardTab =
   | 'sources'
   | 'calls';
 
-/** Tabs of « À traiter » (components/researchers/TodoPage.tsx). */
-export type TodoTab = 'taches' | 'conflits' | 'sources' | 'valeurs' | 'fusions';
-export const TODO_TABS: readonly TodoTab[] = ['taches', 'conflits', 'sources', 'valeurs', 'fusions'];
+/** Views of « À traiter » (components/researchers/TodoPage.tsx): three tabs, and the merge log opened by a link. */
+export type TodoTab = 'taches' | 'conflits' | 'valeurs' | 'fusions';
+export const TODO_TABS: readonly TodoTab[] = ['taches', 'conflits', 'valeurs', 'fusions'];
+
+/** View of a `tab` value of the URL, former values included: `doublons` (tab dropped on 2026-11-28) opens the tasks,
+ * `sources` (source conflicts, now in the « Conflicts » tab) the conflicts; null for an unknown value. */
+export const todoTabOf = (value: string | null | undefined): TodoTab | null => {
+  if (value === 'doublons') return 'taches';
+  if (value === 'sources') return 'conflits';
+  return (TODO_TABS as readonly string[]).includes(String(value)) ? value as TodoTab : null;
+};
