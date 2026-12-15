@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.11.1] — 2026-12-15
+
 ### Corrigé
 - **Écran des tâches : recette du panneau.** Le bas du panneau de la tâche sortait de l'écran sur une fenêtre peu haute :
   sa hauteur suit maintenant la zone de la liste. Entrée confirme aussi les tâches de suivi (départ, nouveau docteur,
