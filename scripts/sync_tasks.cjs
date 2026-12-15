@@ -171,12 +171,13 @@ function nameMatch(a, b) {
 }
 const SHARED_ID_TYPES = { same: 'annuaire_doublon', partial: 'annuaire_doublon_a_verifier', distinct: 'annuaire_identifiant_partage' };
 const MATCH_RANK = { same: 0, partial: 1, distinct: 2 };
-/** Record carrying the task of a group: an internal record before an `ext_` one, a lab before
+/** Record carrying the task of a group: a record with an LDAP uid before one without (no uid, or `ext_`), a lab before
  * the parking lab, then the fullest record, then the oldest row — stable from one run to the next. */
 const filled = (f) => Object.values(f).filter((v) => v !== null && v !== '' && v !== 0 && v !== false).length;
 const PARKING = new Set(['', 'ZZZ']);
+const withoutLdapUid = (rec) => { const uid = String(rec.fields.uid_dyna || ''); return !uid || uid.startsWith('ext_'); };
 const taskRecordOf = (recs) => [...recs].sort((x, y) =>
-  (x.key.startsWith('ext_') - y.key.startsWith('ext_'))
+  (withoutLdapUid(x) - withoutLdapUid(y))
   || (PARKING.has(String(x.fields.LABO || '').trim().toUpperCase()) - PARKING.has(String(y.fields.LABO || '').trim().toUpperCase()))
   || (filled(y.fields) - filled(x.fields)) || (x.id - y.id))[0];
 
@@ -191,9 +192,9 @@ const taskRecordOf = (recs) => [...recs].sort((x, y) =>
 function sharedIdentifierGroups(annuaire) {
   const byUid = new Map();
   for (const rec of annuaire) {
-    // The persons people.csv exports once CRISALID_EXPORT_NO_UID is on (scripts/lib/crisalid_key.mjs): a record without
+    // The persons people.csv exports once CRISALID_EXPORT_NO_UID is `on` (scripts/lib/crisalid_key.mjs): a record without
     // uid with a harvestable identifier is checked before it enters CRISalid, so that its duplicates are settled first.
-    if (!entersCrisalid({ uid: rec.fields.uid_dyna, identifiers: identifiersOfRecord(rec.fields) }, { exportNoUid: true })) continue;
+    if (!entersCrisalid({ uid: rec.fields.uid_dyna, identifiers: identifiersOfRecord(rec.fields) }, { exportNoUid: 'on' })) continue;
     if (!byUid.has(rec.key)) byUid.set(rec.key, []);
     byUid.get(rec.key).push(rec);
   }
