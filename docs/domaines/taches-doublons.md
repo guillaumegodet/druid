@@ -29,6 +29,8 @@ rubrique est réservée aux administrateurs.
 | `lib/followUpSummary.ts`, `server.cjs` (`/api/follow-up/summary`) | synthèse de « Mon suivi » : actions par laboratoire et par famille, confirmation des appartenances, cas réglés sur 30 jours |
 | `lib/followUpQuality.ts`, `lib/directory/pg/followUpQuality.ts` (`/api/v1/follow-up/*`) | indicateurs de qualité de « Mon suivi » : valeurs renseignées par laboratoire et seuils, propositions par groupe, confirmation en lot, réponses « inconnu » |
 | `components/followUp/FollowUpPage.tsx`, `lib/followUpView.ts`, `hooks/useFollowUp.ts` | page « Mon suivi » : cartes, puces de laboratoire, jauges, tableau par laboratoire, pastille de la barre de navigation |
+| `functions/_lib/followUp.js`, `functions/api/follow-up/summary.js`, `functions/api/tasks/[[path]].js` | « Mon suivi » sur la démo publique (Cloudflare) : le portefeuille du visiteur anonyme, sa synthèse et les tâches de ses laboratoires, en lecture seule |
+| `lib/seed/demoFollowUp.ts`, `lib/seed/loadDemoFollowUp.ts` | données fictives de « Mon suivi » de la démo : portefeuille, tâches, lacunes de l'annuaire, confirmations |
 | `components/researchers/TaskFollowUpActions.tsx`, `components/followUp/ArrivalFields.tsx`, `components/followUp/ArrivalAttachModal.tsx`, `components/followUp/QualityCampaign.tsx`, `lib/followUpActions.ts` | « Mon suivi » : la valeur qui conclut chaque tâche, formulaire d'arrivée, « Rattacher » une arrivée LDAP, « Compléter » un indicateur |
 | `scripts/lib/work_services.cjs` | ce que font les routes « À traiter » de `server.cjs` |
 | `lib/work/pg/workPorts.ts` | tâches, arbitrages et journaux sur PostgreSQL |
@@ -253,6 +255,14 @@ Le même écran sert l'équipe centrale et, allégé, les correspondants (« Tâ
     Le bandeau disparaît dès qu'on passe par la barre de navigation, qui retire aussi ces clés d'URL (sauf `taskLab`,
     que la liste des tâches pose d'elle-même).
 
+    **Sur la démo publique** (instance en lecture seule, fonctionnalité `followUp` de son `instance.json`), le visiteur
+    anonyme a le portefeuille du compte nommé comme l'instance (`demo`) : il lit tout l'annuaire, mais « Mon suivi » lui
+    montre ses laboratoires comme à un correspondant (`access.followUpPortfolio`), avec la pastille, les puces et
+    « Tâches de mes labos ». Les Functions servent la synthèse (sans LDAP, donc sans carte « Arrivées à rattacher »)
+    et la lecture des tâches de ses laboratoires ; toute écriture est refusée, mais « Compléter » et « Confirmer ma
+    liste » s'ouvrent pour être montrés. Les données sont fictives et rejouées à chaque déploiement
+    (`lib/seed/demoFollowUp.ts`).
+
 ### Les indicateurs de qualité de « Mon suivi »
 
 24. Sur les **appartenances en cours** d'un laboratoire (fiche non partie, ligne non historique, fin non passée) :
@@ -330,7 +340,8 @@ Le même écran sert l'équipe centrale et, allégé, les correspondants (« Tâ
 `followUpQuality.integration.test.ts` (indicateurs, propositions, « inconnu », appartenance complétée),
 `followUpActions.test.ts` (valeur de chaque tâche, formulaire d'arrivée, saisie en tableau), `taskFilters.test.ts`
 (filtres et liste), `taskPanel.test.ts` (action principale, liens de statut, tâche suivante), `navTabs.test.ts`
-(adresses des onglets), `pgCommands.integration.test.ts` (qualification,
+(adresses des onglets), `demoFollowUp.test.ts`, `demoFollowUp.integration.test.ts`, `functionsFollowUp.test.ts`
+(« Mon suivi » de la démo publique), `pgCommands.integration.test.ts` (qualification,
 fusion, restauration, suppression), `pgImportUndo.integration.test.ts`.
 
 ## Pièges connus

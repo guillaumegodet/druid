@@ -59,6 +59,8 @@ export const resolveInstance = (env = {}, reg = null, { shared = false } = {}) =
       newsletter: reg ? !!reg.features?.newsletter : slug === DEFAULT_SLUG,
       // The dashboards of the instance ship a network.json (functions/_lib/network.js).
       network: !!reg?.features?.network,
+      // « Mon suivi » of the anonymous visitor, read only (functions/_lib/followUp.js).
+      followUp: !!reg?.features?.followUp,
     },
     admins: isSet(e.ADMIN_EMAILS) ? parseAdminEmails(e.ADMIN_EMAILS) : (reg?.admins || []).map((a) => a.toLowerCase()),
     openalexMailto: [e.OPENALEX_MAILTO, reg?.openalexMailto].find(isSet) || null,

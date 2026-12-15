@@ -37,7 +37,7 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 | `CRISALID_CHAT_API_URL` | serveur | *(vide)* | [oui](../exploitation/configuration.md) | `server.cjs:101` |
 | `CRISALID_EXPORT_NO_UID` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:3010` |
 | `DASHBOARD_SHARED_SECRET` | serveur | *(vide)* | [oui](../exploitation/configuration.md) | `server.cjs:2214` |
-| `DATABASE_URL` | scripts |  |  | `scripts/saas/control_plane_migrate.cjs:12`, `scripts/saas/runner.ts:40`, `scripts/saas/tenant_db.ts:29`, `scripts/seed_demo_pg.ts:61` |
+| `DATABASE_URL` | scripts |  |  | `scripts/saas/control_plane_migrate.cjs:12`, `scripts/saas/runner.ts:40`, `scripts/saas/tenant_db.ts:29`, `scripts/seed_demo_pg.ts:63` |
 | `DATABASE_URL_APP` | scripts |  |  | `scripts/saas/runner.ts:49` |
 | `DEMO_DATABASE_URL` | scripts |  |  | `scripts/seed_demo_on_pages.cjs:23` |
 | `DRUID_AMQP_URL` | scripts, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/graph_consume.ts:27`, `scripts/graph_publish.ts:29`, `server.cjs:3333` |

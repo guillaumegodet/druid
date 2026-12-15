@@ -26,7 +26,7 @@ import { ViewState, Researcher, Structure, StructureLevel, type MembershipListEn
 import { GristService, NEW_STRUCTURE_ID, LdapDiff, StructuresLdapDiff, IdrefCandidate, AlignMode, AlignCandidate, DECISION_MIXED, ReviewDecision, AlignGroup, UnifiedAlignDiff, UnifiedAlignSource, UNIFIED_ALIGN_SOURCES, unifiedCandidateId } from './lib/gristService';
 import { runUnifiedAlign, stopUnifiedRun, UnifiedRunProgress } from './lib/unifiedAlignRuns';
 import { useDruidData } from './hooks/useDruidData';
-import { isSuperAdmin, hasFullAccess, canUseEstablishmentTools, canSeeFollowUp, followsRole, isLabViewer, hasCapability, canWrite, isLockedByPlan } from './lib/auth';
+import { isSuperAdmin, hasFullAccess, canUseEstablishmentTools, canSeeFollowUp, followsEveryLab, followsRole, isLabViewer, hasCapability, canWrite, isLockedByPlan } from './lib/auth';
 import { useUrlState } from './hooks/useUrlState';
 import { MainLayout } from './components/layout/MainLayout';
 import { ChatWidget } from './components/ChatWidget';
@@ -197,7 +197,7 @@ function App() {
   // « Mon suivi »: a correspondent's summary is read at load (the badge of the bar counts its actions); the
   // institution-wide one (every lab, no badge) only once the page is opened.
   const followUpAllowed = canSeeFollowUp();
-  const institutionWideFollowUp = hasFullAccess();
+  const institutionWideFollowUp = followsEveryLab();
   const followUpState = useFollowUp(followUpAllowed && (!institutionWideFollowUp || currentView === ViewState.FOLLOW_UP));
   const followUpBadge = badgeCount(followUpState.summary, institutionWideFollowUp);
   // Card of « Mon suivi » a screen was opened from: the banner « ← Mon suivi · LAB · n left » above it, until the
@@ -1000,8 +1000,10 @@ function App() {
           </div>
         );
       case ViewState.FOLLOW_UP:
+        // A read-only instance (the public demo) opens « Complete » and « Confirm my list » too, to show them: their writes
+        // are refused there (lib/readOnly.ts) with the message of the API.
         return <FollowUpPage state={followUpState} institutionWide={institutionWideFollowUp} openerOf={followUpOpener} structures={structures}
-          onDirectoryChanged={writable ? () => { void refreshData(); } : undefined} />;
+          onDirectoryChanged={() => { void refreshData(); }} />;
       case ViewState.TASKS:
         // A correspondent of « Mon suivi »: the tasks of its labs, in the light list (no tab of the central team).
         if (!isSuperAdmin()) {

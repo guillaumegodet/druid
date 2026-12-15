@@ -53,11 +53,11 @@ check('anonymous, default instance label', w.name, 'Centrale Nantes');
 const pick = (i) => ({ slug: i.slug, label: i.label, readOnly: i.readOnly });
 check('no registry: defaults', resolveInstance({}), {
   slug: 'centrale', label: 'Centrale Nantes', readOnly: false, presence: false, storage: 'postgres', postgres: { schema: null },
-  features: { news: true, newsletter: true, network: false }, admins: [], openalexMailto: null, fromRegistry: false, shared: false,
+  features: { news: true, newsletter: true, network: false, followUp: false }, admins: [], openalexMailto: null, fromRegistry: false, shared: false,
 });
 check('no registry: demo variables', pick(resolveInstance({ DRUID_INSTANCE: 'demo', INSTANCE_LABEL: 'Université de Démonstration', READ_ONLY: 'TRUE' })),
   { slug: 'demo', label: 'Université de Démonstration', readOnly: true });
-check('no registry: news/newsletter only on centrale', resolveInstance({ DRUID_INSTANCE: 'demo' }).features, { news: false, newsletter: false, network: false });
+check('no registry: news/newsletter only on centrale', resolveInstance({ DRUID_INSTANCE: 'demo' }).features, { news: false, newsletter: false, network: false, followUp: false });
 check('no registry: ADMIN_EMAILS', resolveInstance({ ADMIN_EMAILS: ' A@example.org,b@example.org ' }).admins, ['a@example.org', 'b@example.org']);
 check('capabilities default', [capabilitiesFor(resolveInstance({})).READ_ONLY, capabilitiesFor(resolveInstance({})).HAS_PRESENCE], [false, false]);
 check('capabilities from variables', [capabilitiesFor(resolveInstance({ READ_ONLY: 'true' })).READ_ONLY, capabilitiesFor(resolveInstance({ SHOW_PRESENCE: 'true' })).HAS_PRESENCE], [true, true]);
@@ -68,17 +68,17 @@ const demoFile = JSON.parse(fs.readFileSync(new URL('../../instances/demo/instan
 const demoReg = parseInstanceConfig(demoFile).config;
 const demo = resolveInstance({}, demoReg);
 check('registry only: demo', [pick(demo), demo.storage, demo.postgres, demo.features, demo.admins, demo.fromRegistry],
-  [{ slug: 'demo', label: demoReg.label, readOnly: true }, 'postgres', { schema: 'i_demo' }, { news: false, newsletter: false, network: true }, [], true]);
+  [{ slug: 'demo', label: demoReg.label, readOnly: true }, 'postgres', { schema: 'i_demo' }, { news: false, newsletter: false, network: true, followUp: true }, [], true]);
 const ecoleRaw = {
   slug: 'ecole', label: 'École fictive', target: 'cloudflare', domains: ['ecole.example.org'], access: 'cloudflare-access',
   readOnly: false, storage: 'postgres',
-  capabilities: { HAS_PRESENCE: true }, features: { news: true, newsletter: false, network: false },
+  capabilities: { HAS_PRESENCE: true }, features: { news: true, newsletter: false, network: false, followUp: false },
   admins: ['Admin@Example.org'], openalexMailto: 'veille@example.org', secrets: ['ILAAS_API_KEY'],
 };
 const privReg = parseInstanceConfig(ecoleRaw).config;
 const ecole = resolveInstance({}, privReg);
 check('registry only: private instance', [ecole.slug, ecole.readOnly, ecole.presence, ecole.storage, ecole.postgres, ecole.features, ecole.admins, ecole.openalexMailto],
-  ['ecole', false, true, 'postgres', { schema: null }, { news: true, newsletter: false, network: false }, ['admin@example.org'], 'veille@example.org']);
+  ['ecole', false, true, 'postgres', { schema: null }, { news: true, newsletter: false, network: false, followUp: false }, ['admin@example.org'], 'veille@example.org']);
 check('registry only: capabilities', [capabilitiesFor(ecole).HAS_PRESENCE, capabilitiesFor(ecole).READ_ONLY, capabilitiesFor(ecole).HAS_LDAP], [true, false, false]);
 // Calls for proposals and theses come with the PostgreSQL storage; the network, with a network.json shipped with the
 // dashboards (`features.network`); the « My project » assistant stays on the Node server.
@@ -114,7 +114,7 @@ check('buildUser carries the instance block (user and anonymous)',
 check('registry + variables: READ_ONLY=false overrides readOnly true', resolveInstance({ READ_ONLY: 'false' }, demoReg).readOnly, false);
 const blank = resolveInstance({ INSTANCE_LABEL: '', READ_ONLY: ' ', ADMIN_EMAILS: '' }, privReg);
 check('registry + empty variables: registry kept', [blank.label, blank.readOnly, blank.admins], ['École fictive', false, ['admin@example.org']]);
-check('registry: features not overridable by the slug', resolveInstance({ DRUID_INSTANCE: 'centrale' }, demoReg).features, { news: false, newsletter: false, network: true });
+check('registry: features not overridable by the slug', resolveInstance({ DRUID_INSTANCE: 'centrale' }, demoReg).features, { news: false, newsletter: false, network: true, followUp: true });
 
 // Host resolution: single and shared deployments (lot 6 b)
 const demo2Reg = parseInstanceConfig({ ...demoFile, slug: 'demo-2', label: 'Démo 2', domains: ['demo-2.example.org'], postgres: { schema: 'i_demo_2' } }).config;

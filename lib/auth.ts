@@ -21,6 +21,9 @@ interface DruidAccess {
   /** Follow-up portfolio (« Mon suivi »): labs a super admin named the person on, with their roles there. Their labs
    * are in allowedSlugs. Absent where the instance has no portfolio (HAS_FOLLOW_UP). */
   follows?: { structureId: number; lab: string; name: string | null; roles: ('management' | 'identifiers')[] }[];
+  /** « Mon suivi » shows the labs of `follows` even with an institution right: the anonymous visitor of the public demo
+   * (functions/api/me.js), who reads every lab but follows a few, as a correspondent. Absent elsewhere. */
+  followUpPortfolio?: boolean;
 }
 
 /** Capabilities derived from the config present on the instance (see
@@ -285,6 +288,9 @@ export const canUseEstablishmentTools = (): boolean => hasFullAccess();
 /** « Mon suivi » page: a correspondent of a lab (follow-up portfolio) or an institution right (every lab). */
 export const canSeeFollowUp = (): boolean =>
   hasCapability('HAS_FOLLOW_UP') && (hasFullAccess() || (_userInfo?.access.follows?.length ?? 0) > 0);
+
+/** « Mon suivi » for every lab (an institution right), unless the session is shown its portfolio (`followUpPortfolio`). */
+export const followsEveryLab = (): boolean => hasFullAccess() && !_userInfo?.access.followUpPortfolio;
 
 /** The session follows at least one lab for this role of « Mon suivi » (lab management, identifiers). */
 export const followsRole = (role: 'management' | 'identifiers'): boolean =>

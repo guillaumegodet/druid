@@ -5,7 +5,7 @@
  * emptied first, which is the point — the demo is reloaded at each deployment (scripts/seed_demo_on_pages.cjs).
  * The public demo also gets the fictitious calls for proposals, theses, eligibility and lab identifiers (with the candidates of
  * their alignment) of lib/seed/demoExtras.ts (its co-authorship network, instances/demo/dashboard-data/network.json,
- * names the publications the matching cites).
+ * names the publications the matching cites), and the « Mon suivi » of its anonymous visitor (lib/seed/demoFollowUp.ts).
  *
  * DRY-RUN by default (loaded, checked by PostgreSQL, rolled back); `--apply` commits.
  *
@@ -24,6 +24,8 @@ import { createDb } from '../lib/db/client';
 import { demoExtras, type DemoNetwork, type DemoResearcherRow } from '../lib/seed/demoExtras';
 import { demoDirectoryInput, emptyWorkInput, type DemoData } from '../lib/seed/demoSeed';
 import { loadDemoExtras } from '../lib/seed/loadDemoExtras';
+import { demoFollowUp, type DemoFollowUpRow } from '../lib/seed/demoFollowUp';
+import { loadDemoFollowUp } from '../lib/seed/loadDemoFollowUp';
 import { mergeReport, transformDirectory } from '../lib/seed/directory';
 import { transformWork } from '../lib/seed/work';
 import { loadDirectory, loadWork } from '../lib/seed/load';
@@ -66,6 +68,10 @@ async function main() {
   const extras = WITH_EXTRAS.has(INSTANCE)
     ? demoExtras(data.buildResearchers() as unknown as DemoResearcherRow[], readNetwork(INSTANCE), new Date().toISOString().slice(0, 10))
     : null;
+  // « Mon suivi » of the visitor (lib/seed/demoFollowUp.ts): with the extras, after them (the theses).
+  const followUp = WITH_EXTRAS.has(INSTANCE)
+    ? demoFollowUp(data.buildResearchers() as unknown as DemoFollowUpRow[], new Date().toISOString().slice(0, 10))
+    : null;
   const work = transformWork(emptyWorkInput(), directory.rows);
   const report = mergeReport(directory.report, {
     issues: work.issues, source: work.source,
@@ -94,6 +100,7 @@ async function main() {
         ...await loadDirectory(trx, directory.rows, report),
         ...await loadWork(trx, work.rows),
         ...(extras ? await loadDemoExtras(trx, extras) : {}),
+        ...(followUp ? await loadDemoFollowUp(trx, followUp) : {}),
       };
       console.log(`[seed_demo] loaded${SCHEMA ? ` in schema ${SCHEMA}` : ''} ${JSON.stringify(loaded)}`);
       if (!APPLY) throw new DryRun();

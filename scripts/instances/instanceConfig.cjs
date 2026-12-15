@@ -95,7 +95,11 @@ const instanceSchema = z.strictObject({
     // dashboard-data/network.json of the instance (university-wide co-authorship network): « Réseau » tab in inter-lab
     // mode, researcher pairs, suggested connections (functions/api/network/[[path]].js, capability HAS_NETWORK_API).
     network: z.boolean().default(false),
-  }).default({ news: false, newsletter: false, network: false }),
+    // « Mon suivi » of the anonymous visitor of a read-only public instance: the labs the portfolio of the account named
+    // like the slug follows (lab_follower), read only — the summary and the tasks of those labs
+    // (functions/api/follow-up/summary.js, functions/api/tasks/[[path]].js, capabilities HAS_FOLLOW_UP and HAS_TASKS).
+    followUp: z.boolean().default(false),
+  }).default({ news: false, newsletter: false, network: false, followUp: false }),
   // Administrators by e-mail (Cloudflare Access identity). Keycloak instances manage them in Keycloak.
   admins: z.array(z.email()).default([]),
   // OpenAlex polite-pool contact; null = the default address of the code.
@@ -129,6 +133,7 @@ const crossFieldErrors = (c) => {
     if (fixed.length) errors.push(`capabilities not settable on target "cloudflare": ${fixed.join(', ')}`);
   }
   if ((c.features.news || c.features.newsletter || c.features.network) && c.target !== 'cloudflare') errors.push('features news/newsletter/network only exist on target "cloudflare"');
+  if (c.features.followUp && (c.target !== 'cloudflare' || !c.readOnly)) errors.push('feature followUp only exists on a read-only instance of target "cloudflare" (the portfolio of its anonymous visitor)');
   if (c.deployment && c.target !== 'cloudflare') errors.push('deployment only exists on target "cloudflare"');
   return errors;
 };

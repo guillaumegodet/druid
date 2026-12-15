@@ -12,6 +12,13 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Ajouté
+- **Démo publique : « Mon suivi ».** Le visiteur de la démo suit trois laboratoires fictifs comme un correspondant
+  (gestion et identifiants du LIRA, gestion de BIOS, identifiants du LMD) : cartes, pastille, tâches de ses
+  laboratoires (ouvertes, en attente, réglées), jauge des appartenances confirmées, indicateurs de qualité.
+  « Compléter » et « Confirmer ma liste » s'ouvrent pour être montrés ; toute écriture reste refusée. Données fictives
+  rejouées à chaque déploiement, dates relatives au jour du déploiement.
+
 ### Corrigé
 - **Écran des tâches : recette du panneau.** Le bas du panneau de la tâche sortait de l'écran sur une fenêtre peu haute :
   sa hauteur suit maintenant la zone de la liste. Entrée confirme aussi les tâches de suivi (départ, nouveau docteur,
