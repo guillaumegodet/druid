@@ -82,6 +82,32 @@ export const sourceName = (i18n: { _: (d: MessageDescriptor) => string }, code: 
   return d ? i18n._(d) : code;
 };
 
+type Translate = { _: (d: MessageDescriptor) => string };
+
+/** Day of a decision (YYYY-MM-DD), or '' when unknown. */
+const dayOf = (at: string | null | undefined): string => (at ? at.slice(0, 10) : '');
+
+/**
+ * « set aside by X on D », without the author or the date when the decision lacks them: decisions carried over from
+ * the former directory have neither.
+ */
+export const setAsideLabel = (i18n: Translate, by: string | null | undefined, at: string | null | undefined): string => {
+  const on = dayOf(at);
+  if (by && on) return i18n._(msg`set aside by ${by} on ${on}`);
+  if (by) return i18n._(msg`set aside by ${by}`);
+  if (on) return i18n._(msg`set aside on ${on}`);
+  return i18n._(msg`set aside`);
+};
+
+/** « mixed identity, reported by X on D », same rule as setAsideLabel. */
+export const mixedIdentityLabel = (i18n: Translate, by: string | null | undefined, at: string | null | undefined): string => {
+  const on = dayOf(at);
+  if (by && on) return i18n._(msg`mixed identity, reported by ${by} on ${on}`);
+  if (by) return i18n._(msg`mixed identity, reported by ${by}`);
+  if (on) return i18n._(msg`mixed identity, reported on ${on}`);
+  return i18n._(msg`mixed identity`);
+};
+
 export const MERGED_FIELD_LABELS: Record<string, MessageDescriptor> = {
   birth_date: msg`Date of birth`,
   corps_grade: msg`Grade`,

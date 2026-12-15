@@ -12406,12 +12406,12 @@ msgid "Identifiers set aside"
 msgstr "Identifiers set aside"
 
 #: components/researchers/FieldConflictsPage.tsx:132
-msgid "<0>{value}</0> was set aside by {by} on {on}, and brought again by {sources}: not written."
-msgstr "<0>{value}</0> was set aside by {by} on {on}, and brought again by {sources}: not written."
+msgid "<0>{value}</0> was {setAside}, and brought again by {sources}: not written."
+msgstr "<0>{value}</0> was {setAside}, and brought again by {sources}: not written."
 
 #: components/researchers/FieldConflictsPage.tsx:133
-msgid "<0>{value}</0> was set aside by {by} on {on}, but the record still shows it."
-msgstr "<0>{value}</0> was set aside by {by} on {on}, but the record still shows it."
+msgid "<0>{value}</0> was {setAside}, but the record still shows it."
+msgstr "<0>{value}</0> was {setAside}, but the record still shows it."
 
 #: components/researchers/FieldConflictsPage.tsx:137
 msgid "The value stays set aside (and leaves the record if it still shows it)."
@@ -12986,8 +12986,8 @@ msgid "primary"
 msgstr "primary"
 
 #: components/researchers/IdentifierSourcesPanel.tsx:92
-msgid "set aside by {by} on {on}: no longer proposed nor written back"
-msgstr "set aside by {by} on {on}: no longer proposed nor written back"
+msgid "{setAside}: no longer proposed nor written back"
+msgstr "{setAside}: no longer proposed nor written back"
 
 #: components/researchers/IdentifierSourcesPanel.tsx:93
 msgid "mixed identity, reported by {by} on {on}"
@@ -19418,3 +19418,31 @@ msgstr "Merges and deletions carried out, to restore if needed"
 #: components/researchers/TodoPage.tsx
 msgid "Conflicts left by a directory import, and manual corrections contradicted by a source since"
 msgstr "Conflicts left by a directory import, and manual corrections contradicted by a source since"
+
+#: lib/fieldConflicts.ts
+msgid "set aside by {by}"
+msgstr "set aside by {by}"
+
+#: lib/fieldConflicts.ts
+msgid "set aside on {on}"
+msgstr "set aside on {on}"
+
+#: lib/fieldConflicts.ts
+msgid "set aside by {by} on {on}"
+msgstr "set aside by {by} on {on}"
+
+#: lib/fieldConflicts.ts
+msgid "set aside"
+msgstr "set aside"
+
+#: lib/fieldConflicts.ts
+msgid "mixed identity, reported by {by}"
+msgstr "mixed identity, reported by {by}"
+
+#: lib/fieldConflicts.ts
+msgid "mixed identity, reported on {on}"
+msgstr "mixed identity, reported on {on}"
+
+#: lib/fieldConflicts.ts
+msgid "mixed identity"
+msgstr "mixed identity"

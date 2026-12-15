@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { MessageDescriptor } from '@lingui/core';
-import { SOURCE_LABELS, sourceDescriptor, sourceName } from '../fieldConflicts';
+import { SOURCE_LABELS, mixedIdentityLabel, setAsideLabel, sourceDescriptor, sourceName } from '../fieldConflicts';
 
 // Stand-in for the Lingui instance: the message with its values filled in.
 const i18n = {
@@ -24,5 +24,20 @@ describe('source labels', () => {
     expect(sourceDescriptor('grist_2026')).toBeNull();
     expect(sourceDescriptor('toString')).toBeNull();
     expect(sourceName(i18n, 'some_feed')).toBe('some_feed');
+  });
+});
+
+describe('set aside and mixed identity labels', () => {
+  it('says who and when when both are known', () => {
+    expect(setAsideLabel(i18n, 'ada-l', '2026-11-28T09:00:00Z')).toBe('set aside by ada-l on 2026-11-28');
+    expect(mixedIdentityLabel(i18n, 'ada-l', '2026-11-28T09:00:00Z')).toBe('mixed identity, reported by ada-l on 2026-11-28');
+  });
+
+  it('leaves out an unknown author or date instead of an empty gap', () => {
+    expect(setAsideLabel(i18n, 'ada-l', null)).toBe('set aside by ada-l');
+    expect(setAsideLabel(i18n, null, '2026-11-28T09:00:00Z')).toBe('set aside on 2026-11-28');
+    expect(setAsideLabel(i18n, '', '')).toBe('set aside');
+    expect(mixedIdentityLabel(i18n, undefined, '2026-11-28')).toBe('mixed identity, reported on 2026-11-28');
+    expect(mixedIdentityLabel(i18n, null, null)).toBe('mixed identity');
   });
 });
