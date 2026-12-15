@@ -1,10 +1,10 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { RefreshCw, RotateCw, Plus, ExternalLink, User, ChevronDown, ChevronRight, MessageSquare, AlertTriangle, Mail, Copy, Check, Radar, GitMerge, ArrowRightLeft, CalendarCheck } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { RefreshCw, RotateCw, Plus, ExternalLink, User, ChevronDown, ChevronRight, MessageSquare, AlertTriangle, Mail, Copy, Check, Radar, GitMerge, ArrowRightLeft, CalendarCheck, SlidersHorizontal, Wrench, X } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { Researcher, Structure } from '../../types';
 import {
-  TASK_TYPES, TASK_BASES, CANAL_LABELS, STATUS_LABELS, PRIORITY_LABELS, EVENT_ACTION_LABELS, TASK_STATUSES,
-  isTaskType, isOpenStatus, isHandedOver, nextStatuses, mergePairsOf, mergeSeriesOf, uidSwitchOf, TasksApi, BATCH_DEPARTURE_TYPES, TASK_TYPE_IDS, NO_TASK_LAB, taskLabKey, taskLabOptions,
+  TASK_TYPES, TASK_BASES, CANAL_LABELS, STATUS_LABELS, PRIORITY_LABELS, EVENT_ACTION_LABELS,
+  isTaskType, isOpenStatus, isHandedOver, nextStatuses, mergePairsOf, mergeSeriesOf, uidSwitchOf, TasksApi, BATCH_DEPARTURE_TYPES, NO_TASK_LAB, taskLabKey, taskLabOptions,
   type Task, type TaskEvent, type TaskStatus, type TaskCanal, type TaskBase, type TaskEventAction,
 } from '../../lib/tasks';
 import type { TasksState } from '../../hooks/useTasks';
@@ -13,17 +13,22 @@ import { translateApiError } from '../../lib/apiErrors';
 import { buildTaskEmail, hasTaskEmail, mailtoUrl } from '../../lib/taskEmailTemplates';
 import { copyToClipboard } from '../../lib/clipboard';
 import { getUserInfo } from '../../lib/auth';
-import { StatCard, PixelBtn } from './alignAtoms';
+import { PixelBtn } from './alignAtoms';
 import { GristService } from '../../lib/gristService';
 import { BulkDepartureModal } from './BulkDepartureModal';
 import { DuplicateQualifyPanel, type QualifyMode } from './DuplicateQualifyPanel';
 import { TaskFollowUpActions } from './TaskFollowUpActions';
 import { taskActionOf } from '../../lib/followUpActions';
 import { AssigneeSelect } from './AssigneeSelect';
+import { useDismiss } from '../../hooks/useDismiss';
 import { SHORT_DATE_TIME, fmtDateTime } from '../../lib/format';
 import { TASK_GUIDANCE, familyLabel } from '../../lib/followUp';
 import { familyOfTaskType, type TaskFamily } from '../../lib/followUpFamilies';
 import { TASK_FAMILY_URL_KEY, TASK_LAB_URL_KEY, isTaskFamily, readUrlKey, writeUrlKey } from '../../lib/followUpView';
+import {
+  DEFAULT_TASK_FILTERS, SEGMENTED_STATUS_VIEWS, STATUS_VIEWS, activeMoreFilters, familyCounts, filterTasks, statusViewCounts, typeCounts, withoutMoreFilter,
+  type MoreFilterKey, type TaskListFilters, type TaskStatusView,
+} from '../../lib/taskFilters';
 
 interface Props {
   state: TasksState;
@@ -54,8 +59,6 @@ type QualifyHandler = (args: { rowIds: number[]; principalRowId?: number; mode: 
 /** Rows of a person to qualify: one loaded record per unqualified directory row (lib/directory/people.ts groupQualifiedRows). */
 type QualifyRow = { gristRowId: number; name: string; labo: string; confirmedOn: string };
 
-type StatusFilter = 'open' | 'all' | TaskStatus;
-
 const STATUS_TONE: Record<TaskStatus, string> = {
   a_faire: 'bg-[rgba(231,111,154,.2)] text-[#b23b3b] dark:text-[#f08c8c]',
   en_cours: 'bg-[rgba(224,158,42,.25)] text-[#9a6a12] dark:text-[#f0c266]',
@@ -72,7 +75,8 @@ const STATUS_TONE: Record<TaskStatus, string> = {
 export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, onOpenResearcher, onMerge, onUidSwitched, onMergeSeries, onResearchersChanged, onQualify, light = false, structures = [] }) => {
   const { t, i18n } = useLingui();
   const { tasks, loading, error, reload, transition, patch, handOver } = state;
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('open');
+  // Status view: the segmented control (to do, on hold, closed), or « open » / « all » under « More filters ».
+  const [statusView, setStatusView] = useState<TaskStatusView>('todo');
   const [baseFilter, setBaseFilter] = useState<'' | TaskBase>('');
   const [canalFilter, setCanalFilter] = useState<'' | TaskCanal>('');
   const [typeFilter, setTypeFilter] = useState('');
@@ -85,11 +89,15 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
     const f = readUrlKey(TASK_FAMILY_URL_KEY);
     return isTaskFamily(f) ? f : '';
   });
-  const setFamilyFilter = (family: TaskFamily | '') => { setFamilyFilterState(family); writeUrlKey(TASK_FAMILY_URL_KEY, family); };
+  // The type filter lives within a family: changing the family clears it.
+  const setFamilyFilter = (family: TaskFamily | '') => { setFamilyFilterState(family); writeUrlKey(TASK_FAMILY_URL_KEY, family); setTypeFilter(''); };
   const [bulkDepartures, setBulkDepartures] = useState<Task[] | null>(null);
   const [mine, setMine] = useState(false);
   const [query, setQuery] = useState('');
   const [openId, setOpenId] = useState<number | null>(null);
+  // Popover open in the toolbar: « More filters » or « Tools ».
+  const [popover, setPopover] = useState<'filters' | 'tools' | null>(null);
+  const togglePopover = (which: 'filters' | 'tools') => setPopover((p) => (p === which ? null : which));
   // Detection rules run (lot 5): trigger + polling, then reload of the list.
   const [detect, setDetect] = useState<{ running: boolean; created?: number; resolved?: number; reopened?: number; verified?: number; error?: string } | null>(null);
   const [detectError, setDetectError] = useState('');
@@ -117,43 +125,32 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
     }
   };
 
-  /** Tasks of the selected lab: the base of the list, of the counters and of the batch actions. */
-  const labTasks = useMemo(() => (tasks ?? []).filter((x) => (!labFilter || taskLabKey(x.labo) === labFilter)
-    && (!familyFilter || familyOfTaskType(x.type) === familyFilter)), [tasks, labFilter, familyFilter]);
-  /** Families with open tasks in the lab chosen, for the family filter. */
-  const familyOptions = useMemo(() => {
-    const c = new Map<TaskFamily, number>();
-    for (const x of tasks ?? []) {
-      if (!isOpenStatus(x.statut) || (labFilter && taskLabKey(x.labo) !== labFilter)) continue;
-      const f = familyOfTaskType(x.type);
-      c.set(f, (c.get(f) || 0) + 1);
-    }
-    if (familyFilter && !c.has(familyFilter)) c.set(familyFilter, 0);
-    return [...c.entries()].sort((a, b) => b[1] - a[1]);
-  }, [tasks, labFilter, familyFilter]);
+  const filters: TaskListFilters = useMemo(() => ({
+    status: statusView, lab: labFilter, family: familyFilter, base: baseFilter, canal: canalFilter, type: typeFilter, mine, query,
+  }), [statusView, labFilter, familyFilter, baseFilter, canalFilter, typeFilter, mine, query]);
+  /** Puts back a criterion of « More filters » (the cross of its pill, or « Clear »). */
+  const applyMoreFilters = (next: TaskListFilters) => {
+    setStatusView(next.status); setBaseFilter(next.base); setCanalFilter(next.canal); setTypeFilter(next.type); setMine(next.mine);
+  };
+  /** Open tasks of the selected lab and family: the base of the batch actions. */
+  const labTasks = useMemo(() => (tasks ?? []).filter((x) => isOpenStatus(x.statut)
+    && (!labFilter || taskLabKey(x.labo) === labFilter) && (!familyFilter || familyOfTaskType(x.type) === familyFilter)), [tasks, labFilter, familyFilter]);
+  const families = useMemo(() => familyCounts(tasks ?? [], filters), [tasks, filters]);
+  const typeOptions = useMemo(() => typeCounts(tasks ?? [], filters), [tasks, filters]);
+  const viewCounts = useMemo(() => statusViewCounts(tasks ?? [], filters), [tasks, filters]);
   const labOptions = useMemo(() => {
     const opts = taskLabOptions(tasks ?? []);
     return labFilter && !opts.some((o) => o.lab === labFilter) ? [...opts, { lab: labFilter, open: 0 }] : opts;
   }, [tasks, labFilter]);
-
-  const rows = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return labTasks
-      .filter((x) => (statusFilter === 'all' ? true : statusFilter === 'open' ? isOpenStatus(x.statut) : x.statut === statusFilter))
-      .filter((x) => !baseFilter || x.base === baseFilter)
-      .filter((x) => !canalFilter || x.canal === canalFilter)
-      .filter((x) => !typeFilter || x.type === typeFilter)
-      .filter((x) => !mine || x.assignee === me || x.pris_par === me)
-      .filter((x) => !q || `${x.titre} ${x.nom} ${x.labo} ${x.description} ${x.uid_dyna}`.toLowerCase().includes(q))
-      .sort((a, b) => (isOpenStatus(a.statut) === isOpenStatus(b.statut) ? String(b.cree_le).localeCompare(String(a.cree_le)) : isOpenStatus(a.statut) ? -1 : 1));
-  }, [labTasks, statusFilter, baseFilter, canalFilter, typeFilter, mine, me, query]);
+  const rows = useMemo(() => filterTasks(tasks ?? [], filters, me), [tasks, filters, me]);
+  // « More filters » is for the central team: a correspondent has the lab, the families and the search.
+  const moreFilters = light ? [] : activeMoreFilters(filters);
 
   /** Directory record of a task (Grist row id first, uid_dyna fallback) — email, identifiers. */
   const resolveResearcher = (x: Task): Researcher | undefined =>
     (x.chercheur ? researchers.find((r) => r.gristRowId === x.chercheur) : undefined)
     || (x.uid_dyna ? researchers.find((r) => r.uid === x.uid_dyna) : undefined);
-  // A task key names a record by its key (scripts/lib/person_key.mjs): uid, else UUID of the person.
-  const rowIdOfUid = (key: string): number | undefined => researchers.find((r) => r.uid === key || (!r.uid && r.personId === key))?.gristRowId;
+  const rowIdOfUid = (uid: string): number | undefined => researchers.find((r) => r.uid === uid)?.gristRowId;
   const qualifyRowsOf = (x: Task): QualifyRow[] => {
     if (x.type !== 'annuaire_appartenance_a_qualifier' || !x.uid_dyna) return [];
     const uid = x.uid_dyna.toLowerCase();
@@ -163,95 +160,160 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
     }));
   };
 
-  /** Open tasks per type, for the type filter (types without an open task are left out). */
-  const openByType = useMemo(() => {
-    const c: Record<string, number> = {};
-    for (const x of labTasks) if (isOpenStatus(x.statut)) c[x.type] = (c[x.type] || 0) + 1;
-    return c;
-  }, [labTasks]);
   const typeLabel = (type: string) => (isTaskType(type) ? i18n._(TASK_TYPES[type].label) : type);
-  const batchDepartures = useMemo(() => labTasks.filter((x) => BATCH_DEPARTURE_TYPES.has(x.type) && isOpenStatus(x.statut)), [labTasks]);
+  const batchDepartures = useMemo(() => labTasks.filter((x) => BATCH_DEPARTURE_TYPES.has(x.type)), [labTasks]);
   const mergeSeries = useMemo(() => (onMergeSeries ? mergeSeriesOf(labTasks, rowIdOfUid) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- rowIdOfUid only reads researchers
     [labTasks, researchers, onMergeSeries]);
-
-  const counts = useMemo(() => {
-    const c: Record<TaskStatus, number> = { a_faire: 0, en_cours: 0, en_attente: 0, fait: 0, abandonnee: 0, resolue_auto: 0 };
-    for (const x of labTasks) c[x.statut] = (c[x.statut] || 0) + 1;
-    return c;
-  }, [labTasks]);
+  const canBatchDepartures = !light && !!onResearchersChanged && batchDepartures.length > 0;
+  const canMergeSeries = !light && !!onMergeSeries && mergeSeries.length > 0;
 
   const selectCls = 'input-soft !h-9 !py-1 text-[13px] w-auto';
+  const statusViewLabel = (v: TaskStatusView): string => (v === 'todo' ? i18n._(STATUS_LABELS.a_faire)
+    : v === 'waiting' ? i18n._(STATUS_LABELS.en_attente) : v === 'closed' ? t`Closed` : v === 'open' ? t`Open (to do and waiting)` : t`All statuses`);
+  const moreFilterLabel = (key: MoreFilterKey): string => {
+    if (key === 'status') return statusViewLabel(statusView);
+    if (key === 'base') return t`Base: ${baseFilter}`;
+    if (key === 'canal') return canalFilter in CANAL_LABELS ? i18n._(CANAL_LABELS[canalFilter as TaskCanal]) : canalFilter;
+    if (key === 'type') return typeLabel(typeFilter);
+    return t`Mine`;
+  };
   return (
     <div className="flex-1 min-h-0 flex flex-col">
       {/* The filters scroll with the list: kept above the scrolling area, they left the tasks only the lower half of
           a laptop screen. The page banner shrinks as soon as the list scrolls (useCompactHeader in TodoPage). */}
       <div className="flex-1 overflow-auto px-4 md:px-7 pb-6 space-y-4" data-page-scroll>
       <div className="pt-2 flex flex-wrap items-center gap-2">
-        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as StatusFilter)} className={selectCls}>
-          <option value="open">{t`Open`}</option>
-          <option value="all">{t`All statuses`}</option>
-          {TASK_STATUSES.map((s) => <option key={s} value={s}>{i18n._(STATUS_LABELS[s])}</option>)}
-        </select>
+        <div role="group" aria-label={t`Status`} className="inline-flex p-1 rounded-full bg-ink/5 dark:bg-white/10">
+          {SEGMENTED_STATUS_VIEWS.map((v) => (
+            <button key={v} type="button" aria-pressed={statusView === v} onClick={() => setStatusView(v)}
+              className={`inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full font-disp text-[13px] font-semibold transition-colors ${statusView === v ? 'bg-white dark:bg-white/15 shadow-soft text-ink dark:text-[#f5f2ea]' : 'text-muted dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea]'}`}>
+              {statusViewLabel(v)}
+              {v !== 'closed' && <span className={`font-bold ${v === 'todo' && viewCounts.todo > 0 ? 'text-[#b23b3b] dark:text-[#f08c8c]' : 'text-muted dark:text-[#8f897c]'}`}>{viewCounts[v]}</span>}
+            </button>
+          ))}
+        </div>
         <select value={labFilter} onChange={(e) => setLabFilter(e.target.value)} className={`${selectCls} max-w-[14rem]`} aria-label={t`Lab`}>
           <option value="">{t`All labs`}</option>
           {labOptions.map(({ lab, open }) => (
             <option key={lab} value={lab}>{lab === NO_TASK_LAB ? t`No lab` : lab} ({open})</option>
           ))}
         </select>
-        <select value={familyFilter} onChange={(e) => setFamilyFilter(e.target.value as TaskFamily | '')} className={`${selectCls} max-w-[16rem]`} aria-label={t`Family`}>
-          <option value="">{t`All families`}</option>
-          {familyOptions.map(([f, n]) => <option key={f} value={f}>{familyLabel(f)} ({n})</option>)}
-        </select>
-        {!light && (
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t`Search (title, name, lab…)`} aria-label={t`Search`} className="input-soft !h-9 !py-1 text-[13px] w-56" />
+        <div className="flex-1" />
+        {light ? (
+          <PixelBtn onClick={reload} disabled={loading} title={t`Re-reads the task list`}>
+            {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <RotateCw className="w-4 h-4" />} <Trans>Refresh</Trans>
+          </PixelBtn>
+        ) : (
           <>
-            <select value={baseFilter} onChange={(e) => setBaseFilter(e.target.value as '' | TaskBase)} className={selectCls}>
-              <option value="">{t`All bases`}</option>
-              {TASK_BASES.map((b) => <option key={b} value={b}>{b}</option>)}
-            </select>
-            <select value={canalFilter} onChange={(e) => setCanalFilter(e.target.value as '' | TaskCanal)} className={selectCls}>
-              <option value="">{t`All channels`}</option>
-              {(Object.keys(CANAL_LABELS) as TaskCanal[]).map((c) => <option key={c} value={c}>{i18n._(CANAL_LABELS[c])}</option>)}
-            </select>
+            <ToolbarPopover open={popover === 'tools'} onToggle={() => togglePopover('tools')} onClose={() => setPopover(null)} align="right"
+              buttonClass={toolbarBtnCls} label={<>{detect?.running ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Wrench className="w-4 h-4" />} <Trans>Tools</Trans> <ChevronDown className="w-4 h-4" /></>}>
+              <div className="w-80">
+                <button type="button" className={menuItemCls} disabled={loading} onClick={() => { setPopover(null); void reload(); }}>
+                  {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <RotateCw className="w-4 h-4" />} <Trans>Refresh</Trans>
+                </button>
+                <button type="button" className={menuItemCls} disabled={!!detect?.running} onClick={() => { setPopover(null); void runDetection(); }}
+                  title={t`Runs the detection rules (two ORCID / IdHAL / Scopus profiles, LDAP departures with an open IdRef affiliation) from the alignment caches; situations gone since the last run are closed automatically`}>
+                  {detect?.running ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Radar className="w-4 h-4" />}
+                  {detect?.running ? t`Detecting…` : t`Run detection`}
+                </button>
+                {canBatchDepartures && (
+                  <button type="button" className={menuItemCls} onClick={() => { setPopover(null); setBulkDepartures(batchDepartures); }}
+                    title={t`Reports the end of employment proposed by the career path on the confirmed or declared departures, after review`}>
+                    <CalendarCheck className="w-4 h-4" /> <Trans>Departures in batch ({batchDepartures.length})</Trans>
+                  </button>
+                )}
+                {canMergeSeries && (
+                  <button type="button" className={menuItemCls} onClick={() => { setPopover(null); onMergeSeries!(mergeSeries); }}
+                    title={t`Opens the merge assistant on each « same person » duplicate in turn: every merge is still reviewed and confirmed`}>
+                    <GitMerge className="w-4 h-4" /> <Trans>Merge in series ({mergeSeries.length})</Trans>
+                  </button>
+                )}
+              </div>
+            </ToolbarPopover>
+            <PixelBtn onClick={onNewTask} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong">
+              <Plus className="w-4 h-4" /> <Trans>New task</Trans>
+            </PixelBtn>
           </>
         )}
-        <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className={`${selectCls} max-w-[18rem]`} aria-label={t`Task type`}>
-          <option value="">{t`All types`}</option>
-          {[...new Set([...TASK_TYPE_IDS, typeFilter].filter(Boolean))]
-            .filter((type) => openByType[type] || type === typeFilter)
-            .sort((a, b) => (openByType[b] || 0) - (openByType[a] || 0))
-            .map((type) => <option key={type} value={type}>{typeLabel(type)} ({openByType[type] || 0})</option>)}
-        </select>
+      </div>
+      <div role="group" aria-label={t`Family`} className="flex flex-wrap items-center gap-1.5">
+        <button type="button" aria-pressed={!familyFilter} onClick={() => setFamilyFilter('')} className={familyPillCls(!familyFilter)}>
+          <Trans>All families</Trans> <span className="font-bold opacity-70">{families.reduce((n, [, c]) => n + c, 0)}</span>
+        </button>
+        {families.map(([family, n]) => (
+          <button key={family} type="button" aria-pressed={familyFilter === family} onClick={() => setFamilyFilter(familyFilter === family ? '' : family)} className={familyPillCls(familyFilter === family)}>
+            {familyLabel(family)} <span className="font-bold opacity-70">{n}</span>
+          </button>
+        ))}
         {!light && (
-          <label className="inline-flex items-center gap-1.5 text-[13px] text-ink dark:text-[#f5f2ea] cursor-pointer">
-            <input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} /> <Trans>Mine</Trans>
-          </label>
-        )}
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t`Search (title, name, lab…)`} className="input-soft !h-9 !py-1 text-[13px] w-56" />
-        <div className="flex-1" />
-        <PixelBtn onClick={reload} disabled={loading} title={t`Re-reads the task list`}>
-          {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <RotateCw className="w-4 h-4" />} <Trans>Refresh</Trans>
-        </PixelBtn>
-        {!light && <PixelBtn onClick={runDetection} disabled={!!detect?.running} title={t`Runs the detection rules (two ORCID / IdHAL / Scopus profiles, LDAP departures with an open IdRef affiliation) from the alignment caches; situations gone since the last run are closed automatically`}>
-          {detect?.running ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Radar className="w-4 h-4" />}
-          {detect?.running ? t`Detecting…` : t`Run detection`}
-        </PixelBtn>}
-        {!light && onResearchersChanged && batchDepartures.length > 0 && (
-          <PixelBtn onClick={() => setBulkDepartures(batchDepartures)} title={t`Reports the end of employment proposed by the career path on the confirmed or declared departures, after review`}>
-            <CalendarCheck className="w-4 h-4" /> <Trans>Departures in batch ({batchDepartures.length})</Trans>
-          </PixelBtn>
-        )}
-        {!light && onMergeSeries && mergeSeries.length > 0 && (
-          <PixelBtn onClick={() => onMergeSeries(mergeSeries)} title={t`Opens the merge assistant on each « same person » duplicate in turn: every merge is still reviewed and confirmed`}>
-            <GitMerge className="w-4 h-4" /> <Trans>Merge in series ({mergeSeries.length})</Trans>
-          </PixelBtn>
-        )}
-        {!light && (
-          <PixelBtn onClick={onNewTask} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong">
-            <Plus className="w-4 h-4" /> <Trans>New task</Trans>
-          </PixelBtn>
+          <ToolbarPopover open={popover === 'filters'} onToggle={() => togglePopover('filters')} onClose={() => setPopover(null)} align="left"
+            buttonClass={familyPillCls(false)} label={<><SlidersHorizontal className="w-3.5 h-3.5" /> <Trans>More filters</Trans>{moreFilters.length > 0 && <span className="font-bold">· {moreFilters.length}</span>}</>}>
+            <div className="w-72 p-1.5 space-y-2.5 text-[13px]">
+              <label className="flex flex-col gap-1 font-semibold text-ink dark:text-[#f5f2ea]"><Trans>Status</Trans>
+                <select value={statusView} onChange={(e) => setStatusView(e.target.value as TaskStatusView)} className={selectCls}>
+                  {STATUS_VIEWS.map((v) => <option key={v} value={v}>{statusViewLabel(v)}</option>)}
+                </select>
+              </label>
+              <label className="flex flex-col gap-1 font-semibold text-ink dark:text-[#f5f2ea]"><Trans>Base</Trans>
+                <select value={baseFilter} onChange={(e) => setBaseFilter(e.target.value as '' | TaskBase)} className={selectCls}>
+                  <option value="">{t`All bases`}</option>
+                  {TASK_BASES.map((b) => <option key={b} value={b}>{b}</option>)}
+                </select>
+              </label>
+              <label className="flex flex-col gap-1 font-semibold text-ink dark:text-[#f5f2ea]"><Trans>Channel</Trans>
+                <select value={canalFilter} onChange={(e) => setCanalFilter(e.target.value as '' | TaskCanal)} className={selectCls}>
+                  <option value="">{t`All channels`}</option>
+                  {(Object.keys(CANAL_LABELS) as TaskCanal[]).map((c) => <option key={c} value={c}>{i18n._(CANAL_LABELS[c])}</option>)}
+                </select>
+              </label>
+              <label className="flex flex-col gap-1 font-semibold text-ink dark:text-[#f5f2ea]"><Trans>Task type</Trans>
+                {familyFilter ? (
+                  <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className={selectCls}>
+                    <option value="">{t`All types`}</option>
+                    {typeOptions.map(([type, n]) => <option key={type} value={type}>{typeLabel(type)} ({n})</option>)}
+                  </select>
+                ) : <span className="text-[12px] font-normal text-muted dark:text-[#8f897c]"><Trans>Choose a family first.</Trans></span>}
+              </label>
+              <label className="inline-flex items-center gap-1.5 font-semibold text-ink dark:text-[#f5f2ea] cursor-pointer">
+                <input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} /> <Trans>Mine</Trans>
+              </label>
+            </div>
+          </ToolbarPopover>
         )}
       </div>
+      {moreFilters.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
+          {moreFilters.map((key) => (
+            <span key={key} className="inline-flex items-center gap-1 h-7 pl-2.5 pr-1 rounded-full bg-ink/10 dark:bg-white/10 font-semibold text-ink dark:text-[#f5f2ea]">
+              {moreFilterLabel(key)}
+              <button type="button" onClick={() => applyMoreFilters(withoutMoreFilter(filters, key))} aria-label={t`Remove the filter ${moreFilterLabel(key)}`}
+                className="inline-flex items-center justify-center w-5 h-5 rounded-full hover:bg-ink/10 dark:hover:bg-white/15"><X className="w-3 h-3" /></button>
+            </span>
+          ))}
+          <button type="button" onClick={() => applyMoreFilters({ ...DEFAULT_TASK_FILTERS, lab: labFilter, family: familyFilter, query })}
+            className="px-1.5 font-semibold text-muted dark:text-[#8f897c] underline underline-offset-2 hover:text-ink dark:hover:text-[#f5f2ea]"><Trans>Clear the filters</Trans></button>
+        </div>
+      )}
+      {familyFilter === 'departures' && canBatchDepartures && (
+        <div className={batchBannerCls}>
+          <span>{t`Departures confirmed by several sources or declared in ORCID: ${batchDepartures.length}. The date is proposed from the career path.`}</span>
+          <span className="flex-1" />
+          <PixelBtn onClick={() => setBulkDepartures(batchDepartures)} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong">
+            <CalendarCheck className="w-4 h-4" /> <Trans>Departures in batch ({batchDepartures.length})</Trans>
+          </PixelBtn>
+        </div>
+      )}
+      {familyFilter === 'central' && canMergeSeries && (
+        <div className={batchBannerCls}>
+          <span>{t`Duplicates of the same person: ${mergeSeries.length}. The merge assistant opens on each pair in turn, every merge is reviewed and confirmed.`}</span>
+          <span className="flex-1" />
+          <PixelBtn onClick={() => onMergeSeries!(mergeSeries)} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong">
+            <GitMerge className="w-4 h-4" /> <Trans>Merge in series ({mergeSeries.length})</Trans>
+          </PixelBtn>
+        </div>
+      )}
       {(detectError || (detect && !detect.running && !detect.error)) && (
         <p className={`text-[12px] font-semibold ${detectError ? 'text-[#b23b3b] dark:text-[#f08c8c]' : 'text-muted dark:text-[#8f897c]'}`}>
           {detectError || t`Detection done: ${detect?.created ?? 0} created, ${detect?.verified ?? 0} verified, ${detect?.resolved ?? 0} resolved automatically, ${detect?.reopened ?? 0} reopened`}
@@ -266,13 +328,6 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <StatCard label={i18n._(STATUS_LABELS.a_faire)} value={counts.a_faire} tone="bg-[rgba(231,111,154,.15)] dark:bg-[rgba(231,111,154,.12)]" />
-              <StatCard label={i18n._(STATUS_LABELS.en_cours)} value={counts.en_cours} tone="bg-[rgba(224,158,42,.18)] dark:bg-[rgba(224,158,42,.12)]" />
-              <StatCard label={i18n._(STATUS_LABELS.en_attente)} value={counts.en_attente} />
-              <StatCard label={t`Closed`} value={counts.fait + counts.abandonnee + counts.resolue_auto} tone="bg-[rgba(31,122,77,.12)] dark:bg-[rgba(31,122,77,.1)]" />
-            </div>
-
             {rows.length === 0 ? (
               <p className="text-[13px] text-muted dark:text-[#8f897c] py-8 text-center"><Trans>No task matches these filters.</Trans></p>
             ) : (
@@ -346,6 +401,37 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
       {bulkDepartures && (
         <BulkDepartureModal tasks={bulkDepartures} resolveResearcher={resolveResearcher} onTransition={transition}
           onClose={() => setBulkDepartures(null)} onWritten={() => onResearchersChanged?.()} />
+      )}
+    </div>
+  );
+};
+
+const toolbarBtnCls = 'inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full font-disp font-semibold text-[13px] shadow-soft transition-colors bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15';
+const menuItemCls = 'w-full text-left px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-ink dark:text-[#f5f2ea] hover:bg-accent/10 disabled:opacity-50 flex items-center gap-2 transition-colors';
+const batchBannerCls = 'flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-accent-strong/60 bg-accent/20 px-4 py-3 text-[13px] text-ink dark:text-[#f5f2ea]';
+const familyPillCls = (active: boolean): string => `inline-flex items-center gap-1.5 h-8 px-3 rounded-full border font-disp text-[13px] font-semibold transition-colors ${active
+  ? 'bg-accent border-accent-strong text-ink'
+  : 'bg-white/70 dark:bg-white/10 border-ink/10 dark:border-white/15 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15'}`;
+
+/** Toolbar button and the panel it opens below it (« More filters », « Tools »): closes on an outside click and on Escape. */
+const ToolbarPopover: React.FC<{
+  label: React.ReactNode;
+  buttonClass: string;
+  open: boolean;
+  onToggle: () => void;
+  onClose: () => void;
+  align: 'left' | 'right';
+  children: React.ReactNode;
+}> = ({ label, buttonClass, open, onToggle, onClose, align, children }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  useDismiss(ref, open, onClose);
+  return (
+    <div ref={ref} className="relative">
+      <button type="button" aria-expanded={open} onClick={onToggle} className={buttonClass}>{label}</button>
+      {open && (
+        <div className={`absolute ${align === 'right' ? 'right-0' : 'left-0'} mt-2 z-20 rounded-2xl bg-cream-100 dark:bg-[#201e1a] border border-white/60 dark:border-white/10 shadow-soft-lg p-1.5`}>
+          {children}
+        </div>
       )}
     </div>
   );
