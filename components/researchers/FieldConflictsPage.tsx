@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Check, FileX2, PencilLine, RefreshCw, RotateCw, Undo2 } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { FieldConflictsApi, MERGED_FIELD_LABELS, sourceName as fieldSourceName, type FieldConflict, type FieldConflictAction, type FieldImport, type IdentifierConflict } from '../../lib/fieldConflicts';
+import { FieldConflictsApi, MERGED_FIELD_LABELS, setAsideLabel, sourceName as fieldSourceName, type FieldConflict, type FieldConflictAction, type FieldImport, type IdentifierConflict } from '../../lib/fieldConflicts';
 
 interface Props {
   items: FieldConflict[];
@@ -113,8 +113,7 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
             <h2 className="font-disp text-[15px] font-semibold text-ink dark:text-[#f5f2ea]"><Trans>Identifiers set aside</Trans></h2>
             {identifiers.map((c) => {
               const k = `id:${c.personId}|${c.scheme}|${c.value}`;
-              const by = c.rejectedBy ?? '';
-              const on = c.rejectedAt ? c.rejectedAt.slice(0, 10) : '';
+              const setAside = setAsideLabel(i18n, c.rejectedBy, c.rejectedAt);
               const scheme = SCHEME_LABELS[c.scheme] ?? c.scheme;
               const value = c.value;
               const sources = c.sources.map((x) => `${sourceName(x.source)} (${x.at.slice(0, 10)})`).join(', ');
@@ -129,8 +128,8 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
                   </div>
                   <div className="mt-2">
                     {c.kind === 'brought_again'
-                      ? <Trans><strong>{value}</strong> was set aside by {by} on {on}, and brought again by {sources}: not written.</Trans>
-                      : <Trans><strong>{value}</strong> was set aside by {by} on {on}, but the record still shows it.</Trans>}
+                      ? <Trans><strong>{value}</strong> was {setAside}, and brought again by {sources}: not written.</Trans>
+                      : <Trans><strong>{value}</strong> was {setAside}, but the record still shows it.</Trans>}
                   </div>
                   <div className="mt-3 flex flex-wrap items-center gap-2">
                     <button type="button" disabled={busy === k} onClick={() => settleIdentifier(c, 'keep')} className="btn-pill h-8 text-[12px]"

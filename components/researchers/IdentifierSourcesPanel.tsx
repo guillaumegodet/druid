@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { BadgeCheck, History, X } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { DirectoryApi } from '../../lib/directoryApi';
-import { sourceName as fieldSourceName } from '../../lib/fieldConflicts';
+import { mixedIdentityLabel, setAsideLabel, sourceName as fieldSourceName } from '../../lib/fieldConflicts';
 import { isSovisuplusAuthor, sovisuplusMarks, type SovisuplusMark } from '../../lib/identifierMarks';
 import type { IdentifierSourceDetail } from '../../types';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
@@ -75,8 +75,9 @@ export const IdentifierSourcesButton: React.FC<{ recordId?: number }> = ({ recor
               <div className="text-[11px] font-bold uppercase tracking-wide text-muted-lighter dark:text-[#8f897c] mb-1">{SCHEME_LABELS[scheme] ?? scheme}</div>
               <ul className="space-y-1.5">
                 {values.map((v) => {
-                  const by = isSovisuplusAuthor(v.setAside?.by) ? t`the researcher in SoVisu+` : v.setAside?.by ?? '';
-                  const on = v.setAside?.at ? v.setAside.at.slice(0, 10) : '';
+                  const by = isSovisuplusAuthor(v.setAside?.by) ? t`the researcher in SoVisu+` : v.setAside?.by;
+                  const setAside = setAsideLabel(i18n, by, v.setAside?.at);
+                  const mixed = mixedIdentityLabel(i18n, by, v.setAside?.at);
                   return (
                     <li key={v.value} className="break-words">
                       <span className={`font-mono ${v.shown ? 'text-ink dark:text-[#f5f2ea]' : 'text-muted dark:text-[#8f897c] line-through'}`}>{v.value}</span>
@@ -89,8 +90,8 @@ export const IdentifierSourcesButton: React.FC<{ recordId?: number }> = ({ recor
                       {v.setAside && (
                         <div className="text-[11px] italic text-amber-800 dark:text-amber-300">
                           {v.setAside.decision === 'Rejeté'
-                            ? <Trans>set aside by {by} on {on}: no longer proposed nor written back</Trans>
-                            : <Trans>mixed identity, reported by {by} on {on}</Trans>}
+                            ? <Trans>{setAside}: no longer proposed nor written back</Trans>
+                            : mixed}
                         </div>
                       )}
                     </li>

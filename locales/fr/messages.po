@@ -12406,12 +12406,12 @@ msgid "Identifiers set aside"
 msgstr "Identifiants écartés"
 
 #: components/researchers/FieldConflictsPage.tsx:132
-msgid "<0>{value}</0> was set aside by {by} on {on}, and brought again by {sources}: not written."
-msgstr "<0>{value}</0> a été écarté par {by} le {on}, puis rapporté par {sources} : non écrit."
+msgid "<0>{value}</0> was {setAside}, and brought again by {sources}: not written."
+msgstr "<0>{value}</0> a été {setAside}, puis rapporté par {sources} : non écrit."
 
 #: components/researchers/FieldConflictsPage.tsx:133
-msgid "<0>{value}</0> was set aside by {by} on {on}, but the record still shows it."
-msgstr "<0>{value}</0> a été écarté par {by} le {on}, mais la fiche l’affiche encore."
+msgid "<0>{value}</0> was {setAside}, but the record still shows it."
+msgstr "<0>{value}</0> a été {setAside}, mais la fiche l’affiche encore."
 
 #: components/researchers/FieldConflictsPage.tsx:137
 msgid "The value stays set aside (and leaves the record if it still shows it)."
@@ -12986,8 +12986,8 @@ msgid "primary"
 msgstr "principal"
 
 #: components/researchers/IdentifierSourcesPanel.tsx:92
-msgid "set aside by {by} on {on}: no longer proposed nor written back"
-msgstr "écarté par {by} le {on} : plus proposé ni réécrit"
+msgid "{setAside}: no longer proposed nor written back"
+msgstr "{setAside} : plus proposé ni réécrit"
 
 #: components/researchers/IdentifierSourcesPanel.tsx:93
 msgid "mixed identity, reported by {by} on {on}"
@@ -19418,3 +19418,31 @@ msgstr "Fusions et suppressions effectuées, à restaurer au besoin"
 #: components/researchers/TodoPage.tsx
 msgid "Conflicts left by a directory import, and manual corrections contradicted by a source since"
 msgstr "Conflits laissés par un import d’annuaire, et corrections manuelles contredites depuis par une source"
+
+#: lib/fieldConflicts.ts
+msgid "set aside by {by}"
+msgstr "écarté par {by}"
+
+#: lib/fieldConflicts.ts
+msgid "set aside on {on}"
+msgstr "écarté le {on}"
+
+#: lib/fieldConflicts.ts
+msgid "set aside by {by} on {on}"
+msgstr "écarté par {by} le {on}"
+
+#: lib/fieldConflicts.ts
+msgid "set aside"
+msgstr "écarté"
+
+#: lib/fieldConflicts.ts
+msgid "mixed identity, reported by {by}"
+msgstr "identité mêlée, signalée par {by}"
+
+#: lib/fieldConflicts.ts
+msgid "mixed identity, reported on {on}"
+msgstr "identité mêlée, signalée le {on}"
+
+#: lib/fieldConflicts.ts
+msgid "mixed identity"
+msgstr "identité mêlée"
