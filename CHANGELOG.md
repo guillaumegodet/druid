@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.11.0] — 2026-12-15
+
 ### Ajouté
 - **« Mon suivi » : « Confirmer ma liste ».** Sous la jauge « Appartenances confirmées », la gestion d'un laboratoire
   ouvre les appartenances en cours jamais confirmées ou à reconfirmer (plus de 18 mois), coche les personnes toujours
