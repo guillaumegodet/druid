@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { RefreshCw, RotateCw, Plus, ExternalLink, User, ChevronDown, ChevronRight, MessageSquare, AlertTriangle, Mail, Copy, Check, Radar, GitMerge, ArrowRightLeft, CalendarCheck, SlidersHorizontal, Wrench, X } from 'lucide-react';
-import { Trans, useLingui } from '@lingui/react/macro';
+import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import type { Researcher, Structure } from '../../types';
 import {
   TASK_TYPES, TASK_BASES, CANAL_LABELS, STATUS_LABELS, PRIORITY_LABELS, EVENT_ACTION_LABELS,
@@ -21,12 +21,12 @@ import { TaskFollowUpActions } from './TaskFollowUpActions';
 import { taskActionOf } from '../../lib/followUpActions';
 import { AssigneeSelect } from './AssigneeSelect';
 import { useDismiss } from '../../hooks/useDismiss';
-import { SHORT_DATE_TIME, fmtDateTime } from '../../lib/format';
+import { SHORT_DATE_TIME, fmtAge, fmtDateTime } from '../../lib/format';
 import { TASK_GUIDANCE, familyLabel } from '../../lib/followUp';
 import { familyOfTaskType, type TaskFamily } from '../../lib/followUpFamilies';
 import { TASK_FAMILY_URL_KEY, TASK_LAB_URL_KEY, isTaskFamily, readUrlKey, writeUrlKey } from '../../lib/followUpView';
 import {
-  DEFAULT_TASK_FILTERS, SEGMENTED_STATUS_VIEWS, STATUS_VIEWS, activeMoreFilters, familyCounts, filterTasks, statusViewCounts, typeCounts, withoutMoreFilter,
+  DEFAULT_TASK_FILTERS, SEGMENTED_STATUS_VIEWS, STATUS_VIEWS, activeMoreFilters, familyCounts, filterTasks, otherOpenTasksOf, statusViewCounts, taskClue, taskHeadline, typeCounts, withoutMoreFilter,
   type MoreFilterKey, type TaskListFilters, type TaskStatusView,
 } from '../../lib/taskFilters';
 
@@ -143,6 +143,9 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
     return labFilter && !opts.some((o) => o.lab === labFilter) ? [...opts, { lab: labFilter, open: 0 }] : opts;
   }, [tasks, labFilter]);
   const rows = useMemo(() => filterTasks(tasks ?? [], filters, me), [tasks, filters, me]);
+  const otherOpen = useMemo(() => otherOpenTasksOf(tasks ?? []), [tasks]);
+  // The status of a row is said only when the view mixes statuses (closed, open, all).
+  const showStatus = statusView !== 'todo' && statusView !== 'waiting';
   // « More filters » is for the central team: a correspondent has the lab, the families and the search.
   const moreFilters = light ? [] : activeMoreFilters(filters);
 
@@ -170,7 +173,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
 
   const selectCls = 'input-soft !h-9 !py-1 text-[13px] w-auto';
   const statusViewLabel = (v: TaskStatusView): string => (v === 'todo' ? i18n._(STATUS_LABELS.a_faire)
-    : v === 'waiting' ? i18n._(STATUS_LABELS.en_attente) : v === 'closed' ? t`Closed` : v === 'open' ? t`Open (to do and waiting)` : t`All statuses`);
+    : v === 'waiting' ? i18n._(STATUS_LABELS.en_attente) : v === 'closed' ? t({ message: 'Closed', context: 'tasks' }) : v === 'open' ? t`Open (to do and waiting)` : t`All statuses`);
   const moreFilterLabel = (key: MoreFilterKey): string => {
     if (key === 'status') return statusViewLabel(statusView);
     if (key === 'base') return t`Base: ${baseFilter}`;
@@ -337,49 +340,48 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
                     <tr>
                       <th className="text-left px-3 py-2 w-6" />
                       <th className="text-left px-3 py-2"><Trans>Task</Trans></th>
-                      <th className="text-left px-3 py-2"><Trans>Researcher</Trans></th>
-                      {!light && <th className="text-left px-3 py-2"><Trans>Base</Trans></th>}
-                      {!light && <th className="text-left px-3 py-2"><Trans>Channel</Trans></th>}
-                      <th className="text-left px-3 py-2"><Trans>Status</Trans></th>
-                      {!light && <th className="text-left px-3 py-2"><Trans>Assigned</Trans></th>}
-                      <th className="text-left px-3 py-2"><Trans>Created</Trans></th>
+                      <th className="text-left px-3 py-2 w-[26%]"><Trans>Person</Trans></th>
+                      <th className="text-left px-3 py-2 w-24"><Trans context="tasks">Since</Trans></th>
                     </tr>
                   </thead>
                   <tbody>
-                    {rows.map((x) => (
+                    {rows.map((x) => {
+                      const others = otherOpen.get(x.id) ?? 0;
+                      const clue = light && isTaskType(x.type) && TASK_GUIDANCE[x.type] ? i18n._(TASK_GUIDANCE[x.type]!.why) : taskClue(x) || typeLabel(x.type);
+                      return (
                       <React.Fragment key={x.id}>
                         <tr onClick={() => setOpenId(openId === x.id ? null : x.id)} className="border-t border-ink/5 dark:border-white/5 cursor-pointer hover:bg-white/60 dark:hover:bg-white/5">
-                          <td className="px-3 py-2 text-muted-light">{openId === x.id ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}</td>
-                          <td className="px-3 py-2">
-                            <div className="font-semibold text-ink dark:text-[#f5f2ea]">{x.titre}</div>
-                            <div className="text-[11px] text-muted-light dark:text-[#8f897c]">
-                              {light && isTaskType(x.type) && TASK_GUIDANCE[x.type] ? i18n._(TASK_GUIDANCE[x.type]!.why) : isTaskType(x.type) ? i18n._(TASK_TYPES[x.type].label) : x.type}
-                              {!light && x.priorite === 'haute' && <span className="ml-2 font-bold text-[#b23b3b] dark:text-[#f08c8c]">{i18n._(PRIORITY_LABELS.haute)}</span>}
-                              {x.origine.startsWith('regle:') && <span className="ml-2 px-1.5 py-0.5 rounded-full bg-accent/20 text-ink dark:text-[#f5f2ea] font-bold" title={t`Generated by a detection rule — closed automatically when the situation disappears`}><Trans>auto</Trans></span>}
-                              {!light && isHandedOver(x) && isOpenStatus(x.statut) && <span className="ml-2 px-1.5 py-0.5 rounded-full bg-ink/10 dark:bg-white/10 text-ink dark:text-[#f5f2ea] font-bold" title={t`The lab did not know: the task waits for the central team`}><Trans>sent back by the lab</Trans></span>}
+                          <td className="px-3 py-2.5 align-top text-muted-light">{openId === x.id ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}</td>
+                          <td className="px-3 py-2.5 align-top min-w-0">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                              <span className="font-semibold text-ink dark:text-[#f5f2ea]">{taskHeadline(x)}</span>
+                              {showStatus && <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold whitespace-nowrap ${STATUS_TONE[x.statut]}`}>{i18n._(STATUS_LABELS[x.statut])}</span>}
+                              {!light && isHandedOver(x) && isOpenStatus(x.statut) && <span className="px-1.5 py-0.5 rounded-full bg-ink/10 dark:bg-white/10 text-[11px] text-ink dark:text-[#f5f2ea] font-bold" title={t`The lab did not know: the task waits for the central team`}><Trans>sent back by the lab</Trans></span>}
                             </div>
+                            <div className="mt-0.5 text-[12px] text-muted dark:text-[#8f897c] line-clamp-1" title={clue}>{clue}</div>
+                            {others > 0 && (
+                              <div className="mt-0.5 text-[11px] font-semibold text-muted dark:text-[#8f897c]">
+                                <Plural value={others} one="+ # other task on this record" other="+ # other tasks on this record" />
+                              </div>
+                            )}
                           </td>
-                          <td className="px-3 py-2">
+                          <td className="px-3 py-2.5 align-top">
                             {x.chercheur || x.uid_dyna ? (
-                              <button type="button" onClick={(e) => { e.stopPropagation(); onOpenResearcher(x); }} className="inline-flex items-center gap-1 font-semibold text-ink dark:text-[#f5f2ea] hover:underline">
-                                <User className="w-3.5 h-3.5" /> {x.nom || x.uid_dyna}
+                              <button type="button" onClick={(e) => { e.stopPropagation(); onOpenResearcher(x); }} className="inline-flex items-center gap-1 text-left font-semibold text-ink dark:text-[#f5f2ea] hover:underline">
+                                <User className="w-3.5 h-3.5 shrink-0" /> {x.nom || x.uid_dyna}
                               </button>
                             ) : (
                               <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#9a6a12] dark:text-[#f0c266]" title={t`No Directory record linked to this task`}>
                                 <AlertTriangle className="w-3.5 h-3.5" /> <Trans>To complete</Trans>
                               </span>
                             )}
-                            {x.labo && <div className="text-[11px] text-muted-light dark:text-[#8f897c]">{x.labo}</div>}
+                            {x.labo && <div className="text-[12px] text-muted dark:text-[#8f897c]">{x.labo}</div>}
                           </td>
-                          {!light && <td className="px-3 py-2">{x.base}</td>}
-                          {!light && <td className="px-3 py-2 text-muted dark:text-[#8f897c]">{x.canal in CANAL_LABELS ? i18n._(CANAL_LABELS[x.canal as TaskCanal]) : x.canal}</td>}
-                          <td className="px-3 py-2"><span className={`px-2 py-0.5 rounded-full text-[11px] font-bold whitespace-nowrap ${STATUS_TONE[x.statut]}`}>{i18n._(STATUS_LABELS[x.statut])}</span></td>
-                          {!light && <td className="px-3 py-2 text-muted dark:text-[#8f897c]">{x.assignee || x.pris_par || '—'}</td>}
-                          <td className="px-3 py-2 text-muted dark:text-[#8f897c] whitespace-nowrap">{fmtDateTime(x.cree_le, SHORT_DATE_TIME)}</td>
+                          <td className="px-3 py-2.5 align-top text-muted dark:text-[#8f897c] whitespace-nowrap" title={fmtDateTime(x.cree_le, SHORT_DATE_TIME)}>{fmtAge(x.cree_le)}</td>
                         </tr>
                         {openId === x.id && (
                           <tr className="border-t border-ink/5 dark:border-white/5 bg-white/50 dark:bg-white/[.03]">
-                            <td colSpan={light ? 5 : 8} className="px-4 py-4">
+                            <td colSpan={4} className="px-4 py-4">
                               <TaskDetail task={x} me={me} light={light} researcher={resolveResearcher(x)} onTransition={transition} onPatch={patch}
                                 onHandOver={handOver} onOpenResearcher={() => onOpenResearcher(x)} onWritten={onResearchersChanged} structures={structures}
                                 mergePairs={onMerge ? mergePairsOf(x, rowIdOfUid) : []} onMerge={onMerge}
@@ -389,7 +391,8 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
                           </tr>
                         )}
                       </React.Fragment>
-                    ))}
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -530,6 +533,8 @@ const TaskDetail: React.FC<{
           {task.pris_par && <span><Trans>Taken over by</Trans> <b className="text-ink dark:text-[#f5f2ea]">{task.pris_par}</b> · {fmtDateTime(task.pris_le, SHORT_DATE_TIME)}</span>}
           {task.fait_par && <span><Trans>Closed by</Trans> <b className="text-ink dark:text-[#f5f2ea]">{task.fait_par}</b> · {fmtDateTime(task.fait_le, SHORT_DATE_TIME)}</span>}
           {task.origine && task.origine !== 'manuel' && <span className="italic">{task.origine}</span>}
+          {task.origine.startsWith('regle:') && <span className="px-1.5 py-0.5 rounded-full bg-accent/20 text-ink dark:text-[#f5f2ea] font-bold" title={t`Generated by a detection rule — closed automatically when the situation disappears`}><Trans>auto</Trans></span>}
+          {!light && task.priorite === 'haute' && <span className="font-bold text-[#b23b3b] dark:text-[#f08c8c]">{i18n._(PRIORITY_LABELS.haute)}</span>}
           {task.verifie_le && <span><Trans>Verified</Trans> {fmtDateTime(task.verifie_le, SHORT_DATE_TIME)}</span>}
         </div>
         {guidance && (

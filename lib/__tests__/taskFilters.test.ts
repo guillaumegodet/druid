@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  DEFAULT_TASK_FILTERS, activeMoreFilters, familyCounts, filterTasks, inStatusView, statusViewCounts, typeCounts, withoutMoreFilter,
+  DEFAULT_TASK_FILTERS, activeMoreFilters, otherOpenTasksOf, taskClue, taskHeadline, familyCounts, filterTasks, inStatusView, statusViewCounts, typeCounts, withoutMoreFilter,
   type TaskListFilters,
 } from '../taskFilters';
 import type { Task, TaskStatus } from '../tasks';
@@ -55,12 +55,14 @@ describe('counts', () => {
 });
 
 describe('filterTasks', () => {
-  it('to do by default, open tasks first, the most recent first', () => {
+  it('to do by default; open tasks first, the oldest first; then the most recently closed', () => {
     expect(filterTasks(tasks, f(), 'me').map((x) => x.type)).toEqual([
-      'orcid_deux_ids', 'annuaire_arrivee_a_completer', 'parcours_depart_declare', 'parcours_depart_confirme',
+      'parcours_depart_confirme', 'parcours_depart_declare', 'annuaire_arrivee_a_completer', 'orcid_deux_ids',
     ]);
     const all = filterTasks(tasks, f({ status: 'all' }), 'me');
     expect(all.slice(-2).map((x) => x.statut)).toEqual(['resolue_auto', 'fait']);
+    const closedLate = task('rh_depart', 'abandonnee', { cree_le: '2026-01-01', fait_le: '2026-12-31' });
+    expect(filterTasks([...tasks, closedLate], f({ status: 'closed' }), 'me')[0]).toBe(closedLate);
   });
   it('lab, family, base, channel, type, mine and search', () => {
     expect(filterTasks(tasks, f({ lab: '-', status: 'all' }), 'me').map((x) => x.type)).toEqual(['annuaire_doublon']);
@@ -80,5 +82,28 @@ describe('« More filters »', () => {
     expect(withoutMoreFilter(set, 'status').status).toBe('todo');
     expect(withoutMoreFilter(set, 'mine').mine).toBe(false);
     expect(withoutMoreFilter(set, 'base')).toEqual({ ...set, base: '' });
+  });
+});
+
+describe('list rows', () => {
+  it('taskHeadline: drops the name the rules append, keeps any other title', () => {
+    expect(taskHeadline({ titre: 'Deux ORCID : demander la fusion — MARTIN Paul', nom: 'MARTIN Paul' })).toBe('Deux ORCID : demander la fusion');
+    expect(taskHeadline({ titre: 'Deux ORCID — Martin paul', nom: 'MARTIN Paul' })).toBe('Deux ORCID');
+    expect(taskHeadline({ titre: 'Double rattachement à vérifier : IICiMed / SPHERE', nom: 'DUPONT Léa' })).toBe('Double rattachement à vérifier : IICiMed / SPHERE');
+    expect(taskHeadline({ titre: 'modifier l’orcid', nom: '' })).toBe('modifier l’orcid');
+  });
+  it('taskClue: the first non-empty line of the description', () => {
+    expect(taskClue({ description: '\n  Thèse soutenue le 12/11/2025.\nÀ faire : …' })).toBe('Thèse soutenue le 12/11/2025.');
+    expect(taskClue({ description: '' })).toBe('');
+  });
+  it('otherOpenTasksOf: open tasks of the same record (uid, else directory row), the task itself left out', () => {
+    const a = task('orcid_deux_ids', 'a_faire', { uid_dyna: 'martin-p' });
+    const b = task('parcours_depart_observe', 'a_faire', { uid_dyna: 'MARTIN-P' });
+    const c = task('rh_depart', 'fait', { uid_dyna: 'martin-p' });
+    const d = task('annuaire_arrivee_a_completer', 'a_faire', { chercheur: 12 });
+    const e = task('annuaire_doublon', 'a_faire', { chercheur: 12 });
+    const lone = task('autre', 'a_faire');
+    const others = otherOpenTasksOf([a, b, c, d, e, lone]);
+    expect([others.get(a.id), others.get(b.id), others.get(c.id), others.get(d.id), others.has(lone.id)]).toEqual([1, 1, 2, 1, false]);
   });
 });

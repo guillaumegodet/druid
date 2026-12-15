@@ -88,7 +88,8 @@ export const typeCounts = (tasks: Task[], f: TaskListFilters): [string, number][
   return [...c.entries()].sort((a, b) => b[1] - a[1]);
 };
 
-/** Rows of the list: every criterion, then the open tasks first and the most recent first. */
+/** Rows of the list: every criterion; the open tasks first, the oldest first (they wait the longest), then the closed
+ * ones, the most recently closed first. */
 export const filterTasks = (tasks: Task[], f: TaskListFilters, me: string): Task[] => {
   const q = f.query.trim().toLowerCase();
   return tasks
@@ -96,7 +97,39 @@ export const filterTasks = (tasks: Task[], f: TaskListFilters, me: string): Task
     .filter((x) => (!f.base || x.base === f.base) && (!f.canal || x.canal === f.canal) && (!f.type || x.type === f.type))
     .filter((x) => !f.mine || x.assignee === me || x.pris_par === me)
     .filter((x) => !q || `${x.titre} ${x.nom} ${x.labo} ${x.description} ${x.uid_dyna}`.toLowerCase().includes(q))
-    .sort((a, b) => (isOpenStatus(a.statut) === isOpenStatus(b.statut)
-      ? String(b.cree_le).localeCompare(String(a.cree_le))
-      : isOpenStatus(a.statut) ? -1 : 1));
+    .sort((a, b) => {
+      const openA = isOpenStatus(a.statut);
+      if (openA !== isOpenStatus(b.statut)) return openA ? -1 : 1;
+      return openA ? String(a.cree_le).localeCompare(String(b.cree_le))
+        : String(b.fait_le || b.cree_le).localeCompare(String(a.fait_le || a.cree_le));
+    });
+};
+
+/** Title of a task without the person's name the detection rules append (« … — MARTIN Paul »): the list shows the
+ * person in a column of its own. */
+export const taskHeadline = (x: Pick<Task, 'titre' | 'nom'>): string => {
+  const name = x.nom.trim();
+  const suffix = ` — ${name}`;
+  return name && x.titre.toLowerCase().endsWith(suffix.toLowerCase()) ? x.titre.slice(0, -suffix.length).trimEnd() : x.titre;
+};
+
+/** First line of the description of a task: the clue the list shows under its title ('' when there is none). */
+export const taskClue = (x: Pick<Task, 'description'>): string => String(x.description ?? '').split('\n').map((l) => l.trim()).find(Boolean) ?? '';
+
+/** Key of the record a task is about (its uid, or its directory row), '' when it names none. */
+const recordKeyOf = (x: Task): string => (x.uid_dyna ? `u:${x.uid_dyna.toLowerCase()}` : x.chercheur ? `r:${x.chercheur}` : '');
+
+/** For each task, how many other open tasks the same record has (« + 1 other task » in the list). */
+export const otherOpenTasksOf = (tasks: Task[]): Map<number, number> => {
+  const byRecord = new Map<string, number>();
+  for (const x of tasks) {
+    const key = recordKeyOf(x);
+    if (key && isOpenStatus(x.statut)) byRecord.set(key, (byRecord.get(key) || 0) + 1);
+  }
+  const others = new Map<number, number>();
+  for (const x of tasks) {
+    const n = (byRecord.get(recordKeyOf(x)) || 0) - (isOpenStatus(x.statut) ? 1 : 0);
+    if (recordKeyOf(x) && n > 0) others.set(x.id, n);
+  }
+  return others;
 };
