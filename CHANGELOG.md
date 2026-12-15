@@ -43,6 +43,11 @@ données à exécuter au déploiement).
   dates, priorité, assignation) sont repliés. Une fois la tâche close, mise en attente ou envoyée à l'équipe centrale,
   la suivante s'ouvre et un message rappelle ce qui vient d'être fait. Raccourcis : J / K pour la tâche suivante /
   précédente, Entrée pour l'action principale. « Prendre en charge » disparaît (le statut « En cours » reste accepté).
+- **Écran des tâches allégé (onglets).** « À traiter » n'a plus que trois onglets : Tâches, Conflits, Valeurs hors
+  référentiel. L'onglet « Conflits » réunit les conflits d'annuaire puis les conflits de sources, chacun sous son
+  titre, avec un seul compteur. Le journal des fusions quitte les onglets : un lien « Journal des fusions » en haut à
+  droite l'ouvre. Les anciennes adresses restent valides (`?tab=sources` ouvre « Conflits », `?tab=fusions` le
+  journal).
 - **Adresse d'une fiche sans uid : l'identifiant de la personne.** Une fiche sans compte LDAP (et sans uid `ext_…`
   enregistré) ne prend plus un identifiant tiré du nom (`ext_<nom>-<initiale>`), qui changeait avec le nom ou à
   l'arrivée d'un homonyme : son adresse porte l'identifiant (UUID) de la personne, stable. L'adresse ouvre aussi une

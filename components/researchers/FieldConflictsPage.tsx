@@ -96,7 +96,7 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
   };
 
   return (
-    <div className="flex-1 min-h-0 flex flex-col">
+    <div>
       <div className="px-4 md:px-7 pt-2 pb-3 flex flex-wrap items-center gap-2">
         <p className="text-[13px] text-muted dark:text-[#8f897c]">
           <Trans>A manual correction wins over the imports and the LDAP. A source that changed its value since is listed here: nothing changes until you choose.</Trans>
@@ -106,7 +106,7 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
           {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <RotateCw className="w-4 h-4" />} <Trans>Refresh</Trans>
         </button>
       </div>
-      <div className="flex-1 overflow-auto px-4 md:px-7 pb-6 space-y-3" data-page-scroll>
+      <div className="px-4 md:px-7 space-y-3">
         {error && <p className="text-[13px] font-semibold text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
         {identifiers.length > 0 && (
           <section className="space-y-3">

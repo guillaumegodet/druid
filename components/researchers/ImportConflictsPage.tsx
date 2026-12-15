@@ -94,7 +94,7 @@ export const ImportConflictsPage: React.FC<Props> = ({ tables, onResolved }) => 
   const changedCount = (items ?? []).filter((c) => c.changedSinceImport).length;
   const cell = 'px-3 py-2 align-top';
   return (
-    <div className="flex-1 min-h-0 flex flex-col">
+    <div>
       <div className="px-4 md:px-7 pt-2 pb-3 flex flex-wrap items-center gap-2">
         {tables.length > 1 && (
           <select value={table} onChange={(e) => setTable(e.target.value)} className="input-soft !h-9 !py-1 text-[13px] w-auto">
@@ -116,7 +116,7 @@ export const ImportConflictsPage: React.FC<Props> = ({ tables, onResolved }) => 
         </PixelBtn>
       </div>
 
-      <div className="flex-1 overflow-auto px-4 md:px-7 pb-6 space-y-4" data-page-scroll>
+      <div className="px-4 md:px-7 space-y-4">
         {error && <p className="text-[13px] font-semibold text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
         {!items ? (
           <div className="flex flex-col items-center justify-center py-24 text-muted-faint gap-3">

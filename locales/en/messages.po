@@ -19406,3 +19406,15 @@ msgstr "sent to the central team"
 msgctxt "tasks"
 msgid "Details"
 msgstr "Details"
+
+#: components/researchers/TodoPage.tsx
+msgid "Values of an imported directory or of a source that differ from Druid — choose which one to keep"
+msgstr "Values of an imported directory or of a source that differ from Druid — choose which one to keep"
+
+#: components/researchers/TodoPage.tsx
+msgid "Merges and deletions carried out, to restore if needed"
+msgstr "Merges and deletions carried out, to restore if needed"
+
+#: components/researchers/TodoPage.tsx
+msgid "Conflicts left by a directory import, and manual corrections contradicted by a source since"
+msgstr "Conflicts left by a directory import, and manual corrections contradicted by a source since"

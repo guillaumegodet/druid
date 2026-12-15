@@ -31,7 +31,7 @@ import { useUrlState } from './hooks/useUrlState';
 import { MainLayout } from './components/layout/MainLayout';
 import { ChatWidget } from './components/ChatWidget';
 import { TodoPage } from './components/researchers/TodoPage';
-import { TODO_TABS, type TodoTab } from './lib/navTabs';
+import { todoTabOf, type TodoTab } from './lib/navTabs';
 import { offReferenceSummary, teamReferenceOf } from './lib/offReference';
 import { useImportConflicts } from './hooks/useImportConflicts';
 import { useFieldConflicts } from './hooks/useFieldConflicts';
@@ -339,8 +339,8 @@ function App() {
       setUrlVersion((v) => v + 1);
       // Legacy « Doublons » page and tab (dropped on 2026-11-28) → « À traiter », first tab available.
       if (String(newState.page) === 'DUPLICATES') { setCurrentView(ViewState.TASKS); setTodoTab('taches'); return; }
-      if (newState.page === ViewState.TASKS && newState.tab === 'doublons') setTodoTab('taches');
-      else if (newState.page === ViewState.TASKS && (TODO_TABS as readonly string[]).includes(String(newState.tab))) setTodoTab(newState.tab as TodoTab);
+      const todoTab = newState.page === ViewState.TASKS ? todoTabOf(newState.tab) : null;
+      if (todoTab) setTodoTab(todoTab);
       if (newState.page === ViewState.REPORTS) {
         const n = Number(newState.id);
         setReportId(Number.isInteger(n) && n > 0 ? n : null);
