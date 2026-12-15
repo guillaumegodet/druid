@@ -386,7 +386,7 @@ qui précède la route, quand il y en a un.
 
 ## Pages Functions (cible Cloudflare)
 
-29 fichiers de `functions/` : le chemin suit le nom du fichier (`[id]` → `:id`, `[[path]]` → `:path*`).
+31 fichiers de `functions/` : le chemin suit le nom du fichier (`[id]` → `:id`, `[[path]]` → `:path*`).
 
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
@@ -395,6 +395,7 @@ qui précède la route, quand il y en a un.
 | GET, POST | `/api/auth/verify` | Magic link of a tenant, safe against the link scanners of the mail providers (a GET must not consume the link): GET /api/auth/verify?token=… → page that submits the token by POST (JavaScript, or a b… | `functions/api/auth/verify.js` |
 | ALL | `/api/calls/:path*` | Cloudflare Pages Function — « Calls for proposals »: the read routes of server.cjs on the PostgreSQL database of the instance (lib/calls/pg.ts, lib/calls/eligibilityStore.ts), 501 on a Grist instance.… | `functions/api/calls/[[path]].js` |
 | POST | `/api/collab-theme/select-topics` | Cloudflare Pages Function — ILAAS relay matching a free-text theme → OpenAlex domains/subfields/topics (POST /api/collab-theme/select-topics). | `functions/api/collab-theme/select-topics.js` |
+| GET | `/api/follow-up/summary` | Cloudflare Pages Function — `GET /api/follow-up/summary`: the summary of « Mon suivi » (lib/followUpSummary.ts), as server.cjs serves it, for the portfolio of the anonymous visitor of a read-only inst… | `functions/api/follow-up/summary.js` |
 | ALL | `/api/grist/:path*` | Cloudflare Pages Function — former Grist proxy of the browser, closed: every read and write goes through the domain API (functions/api/v1). | `functions/api/grist/[[path]].js` |
 | ALL | `/api/jobs/:path*` | Jobs of a tenant: GET /api/jobs?limit=50 the newest jobs of the tenant (every member) POST /api/jobs { type, params } queues a job (owner, admin): 202, or 409 with the live job of the same ke… | `functions/api/jobs/[[path]].js` |
 | ALL | `/api/me` | Cloudflare Pages Function — user identity. Replaces `/api/me` from server.cjs (Keycloak/session): same response shape as lib/auth.ts (`UserInfo` with the `access` object, see Nantes 1febe73 / 25c7809)… | `functions/api/me.js` |
@@ -413,6 +414,7 @@ qui précède la route, quand il y en a un.
 | GET | `/api/sync-idref-progress` | Progress of the newest IdRef run of a tenant (lib/unifiedAlignRuns.ts polls it) — lot 3 a. | `functions/api/sync-idref-progress.js` |
 | POST | `/api/sync-idref-stop` | « Stop » of the IdRef run of a tenant — lot 3 a. | `functions/api/sync-idref-stop.js` |
 | GET | `/api/sync-idref-trigger` | IdRef run of a tenant (the Qualinka engine, `mode=align` of the unified page): queues a `people.align` job of source idref. Same query string as server.cjs. | `functions/api/sync-idref-trigger.js` |
+| ALL | `/api/tasks/:path*` | Cloudflare Pages Function — `/api/tasks/*` of a read-only instance whose anonymous visitor follows labs (`features.followUp`, functions/_lib/followUp.js): the reads of the routes of server.cjs, for th… | `functions/api/tasks/[[path]].js` |
 | ALL | `/api/tenant/:path*` | « My institution » of a tenant, for the owners — the admins read: GET /api/tenant plan, seats, members, pending access requests, mail domains POST /api/tenant/members… | `functions/api/tenant/[[path]].js` |
 | ALL | `/api/v1/:path*` | Cloudflare Pages Function — directory domain API (/api/v1). Same Hono application as server.cjs (lib/directory/api.ts), bundled by Pages with the TypeScript modules it imports. | `functions/api/v1/[[path]].js` |
 | GET | `/auth/login` | GET /auth/login[?next=…&sent=1&reason=…&email=…] — login page of a tenant of the control plane: an e-mail address, a magic link (POST /api/auth/request). Outside /api, so the tenant is resolved here. | `functions/auth/login.js` |
