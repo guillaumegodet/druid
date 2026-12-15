@@ -13,6 +13,13 @@ n'existent que sur les instances qui en disposent (voir
 
 ### Personnes
 
+- **Écran des tâches allégé** (**À traiter › Tâches** et **Tâches de mes laboratoires**) : une bascule
+  **À faire / En attente / Closes**, les familles en pastilles et les autres filtres dans **Plus de filtres** ; une
+  liste à trois colonnes (tâche, personne, ancienneté), les plus anciennes d'abord. Une tâche s'ouvre dans un
+  panneau à côté de la liste, avec une seule action principale selon son type ; une fois la tâche close, la suivante
+  s'ouvre. Raccourcis **J** / **K** et **Entrée**. **Prendre en charge** disparaît. Les conflits d'annuaire et de
+  sources sont réunis dans un onglet **Conflits** ; le journal des fusions s'ouvre par un lien. Voir
+  [Suivre les tâches « À traiter »](/guides/personnes/taches-a-traiter/#traiter-une-tâche).
 - **Mon suivi**, en tête de la barre de navigation : les correspondants d'un laboratoire (gestion, identifiants)
   y trouvent ce qui attend leurs laboratoires, une carte par action (arrivées à rattacher, départs à confirmer,
   doctorants devenus docteurs, identifiants proposés…). Chaque carte ouvre l'écran filtré sur le labo. Druid

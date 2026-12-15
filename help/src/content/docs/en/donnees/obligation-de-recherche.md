@@ -75,7 +75,7 @@ technicians), the **To verify** filter gives a laboratory its work list.
   shows.
 
 A box corrected in Druid is never overwritten by an import: when the file says the opposite, the
-record goes to [To process › Source conflicts](/en/guides/personnes/taches-a-traiter/#source-conflicts).
+record goes to [To process › Conflicts](/en/guides/personnes/taches-a-traiter/#source-conflicts).
 
 ## What it changes
 

@@ -33,7 +33,8 @@ Voir [Rechercher et filtrer les personnels](/guides/personnes/rechercher-filtrer
 ## Étape 2 — Régler les doublons
 
 Une personne présente deux fois fausse tous les comptes. Dans **Personnel › À traiter ›
-Tâches**, filtrez par type et traitez les tâches du laboratoire :
+Tâches**, choisissez le laboratoire et la famille de tâches, puis traitez-les une à une dans le panneau qui
+s'ouvre (la suivante s'ouvre après chaque clôture) :
 
 - **Annuaire — deux fiches pour la même personne** : fusionnez (**Fusionner en série** pour
   les enchaîner) ;

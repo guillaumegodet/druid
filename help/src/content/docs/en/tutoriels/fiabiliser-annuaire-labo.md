@@ -30,8 +30,9 @@ See [Search and filter staff](/en/guides/personnes/rechercher-filtrer/).
 
 ## Step 2 — Sort out duplicates
 
-A person present twice distorts all the counts. In **People › To process › Tasks**, filter
-by type and handle the laboratory's tasks:
+A person present twice distorts all the counts. In **People › To process › Tasks**, choose
+the laboratory and the task family, then handle the tasks one by one in the panel that opens (the next one opens
+after each closing):
 
 - **Directory — two records for the same person**: merge (**Merge in series** to chain them);
 - **Directory — affiliations to qualify**: choose the main row (concurrent or successive).
