@@ -16,7 +16,8 @@ données à exécuter au déploiement).
 - **Écran des tâches : recette du panneau.** Le bas du panneau de la tâche sortait de l'écran sur une fenêtre peu haute :
   sa hauteur suit maintenant la zone de la liste. Entrée confirme aussi les tâches de suivi (départ, nouveau docteur,
   « parti : la date de fin est juste », arrivée), y compris depuis le champ de date. L'ancienneté écrit les mois et les
-  années en toutes lettres (« 2 mois », « 3 ans ») : « 2 m. » se lisait comme des minutes.
+  années en toutes lettres (« 2 mois », « 3 ans ») : « 2 m. » se lisait comme des minutes. « Historique » retrouve son
+  triangle de dépliage.
 
 ## [3.11.0] — 2026-12-15
 

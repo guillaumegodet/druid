@@ -9,7 +9,7 @@ import QuiOu from '../../../../components/QuiOu.astro';
 
 <QuiOu
 	profils="Administrateurs Druid ; correspondants de « Mon suivi » (tâches de leurs laboratoires)"
-	menu="Personnel › À traiter › Tâches ; Personnel › À traiter › Conflits de sources ; Personnel › À traiter › Valeurs hors référentiel ; fiche › Signaler une correction"
+	menu="Personnel › À traiter › Tâches ; Personnel › À traiter › Conflits ; Personnel › À traiter › Valeurs hors référentiel ; Personnel › À traiter › Journal des fusions ; fiche › Signaler une correction"
 	disponibilite="instances où le suivi des tâches est activé"
 />
 
@@ -18,8 +18,9 @@ un chercheur de rattacher son second ORCID, signaler un départ au service RH. L
 permettent de noter ce qu'il faut faire, qui s'en occupe et où on en est.
 
 Un correspondant de laboratoire voit les tâches de ses laboratoires dans une liste allégée, **Tâches de mes
-laboratoires**, ouverte depuis [Mon suivi](/guides/personnes/mon-suivi/) : chaque tâche y dit pourquoi elle est là
-et quoi faire. La création, l'assignation et la détection restent aux administrateurs.
+laboratoires**, ouverte depuis [Mon suivi](/guides/personnes/mon-suivi/) : le même écran, sans le menu **Outils**,
+ni **Nouvelle tâche**, ni **Plus de filtres**. Chaque tâche y dit pourquoi elle est là et quoi faire. La création,
+l'assignation et la détection restent aux administrateurs.
 
 ## Créer une tâche
 
@@ -44,23 +45,68 @@ et quoi faire. La création, l'assignation et la détection restent aux administ
 
 ## Suivre une tâche
 
-Dans **À traiter › Tâches**, filtrez par statut, labo, base, canal ou type de tâche (avec le nombre de
-tâches ouvertes de chaque labo et de chaque type), ou affichez **Les miennes**. Le filtre par labo reste dans
-l'adresse de la page : copiez-la pour envoyer à un labo la liste de ses tâches. **Sans labo** regroupe les tâches
-de fiches qui n'ont pas de labo.
-Sur une tâche :
+### Trouver ses tâches
 
-| Action | Effet |
+En haut de **À traiter › Tâches** :
+
+- la bascule **À faire / En attente / Closes** choisit les tâches affichées, avec leur nombre. La liste s'ouvre sur
+  **À faire** ;
+- le menu des **labos** donne le nombre de tâches ouvertes de chacun ; **Sans labo** regroupe les tâches de fiches
+  qui n'ont pas de labo. Le labo choisi reste dans l'adresse de la page : copiez-la pour envoyer à un labo la liste
+  de ses tâches ;
+- la **recherche** porte sur l'intitulé, le nom et le labo ;
+- les **familles** (Départs à confirmer, Identifiants douteux, Équipe centrale…) s'affichent en pastilles avec leur
+  nombre : un clic filtre la liste, un second clic la rend entière ;
+- **Plus de filtres** ajoute la base, le canal, le type de tâche (une fois une famille choisie), **Les miennes**, et
+  les vues **Ouvertes** (à faire et en attente) ou **Tous statuts**. Les filtres actifs s'affichent en
+  pastilles, qu'une croix retire ; **Effacer les filtres** les retire tous.
+
+La liste a trois colonnes : la **tâche** (son intitulé, puis un indice tiré de sa description), la **personne** et son
+labo, et l'ancienneté (**Depuis** : « 3 j », « 2 sem. », « 5 mois » ; la date exacte au survol). « + 1 autre tâche sur
+cette fiche » signale que la même personne a d'autres tâches ouvertes. Les tâches les plus anciennes viennent en
+premier.
+
+### Traiter une tâche
+
+Un clic sur une tâche l'ouvre dans un **panneau**, à droite de la liste (au-dessus sur un écran étroit). L'adresse de la
+page désigne alors la tâche : un lien copié rouvre le panneau sur elle. Le panneau donne, de haut en bas :
+
+1. la famille et la place de la tâche dans la liste (« 3 / 264 »), avec les flèches **précédente** et **suivante** ;
+2. la personne, son labo et **Ouvrir la fiche** ;
+3. pourquoi la tâche existe et ce qu'il faut faire ;
+4. les indices : la description (sources, dates) et le lien vers la notice ou le profil ;
+5. **l'action qui conclut la tâche**, selon son type :
+
+| Type de tâche | Action principale |
 |---|---|
-| **Prendre en charge** | La tâche passe **En cours** et vous est assignée. |
+| Départs à confirmer, départs sans date, nouveaux docteurs, personnes toujours dans le laboratoire ?, fiches à compléter (arrivées) | La valeur demandée (date de départ, champs de l'arrivée…), puis le bouton qui l'enregistre (**Confirmer le départ**, **Quitte le labo**, **Enregistrer l'arrivée**…) |
+| Appartenances à qualifier | La ligne principale, puis **Concomitant** ou **Successif** |
+| Deux fiches pour la même personne, identifiants communs | **Ouvrir l'assistant de fusion** |
+| Compte LDAP trouvé par le n° agent | **Passer à l'uid LDAP**, après confirmation |
+| Chercheurs à contacter (ORCID, IdHAL…) | L'**email au chercheur** (voir plus bas) |
+| Autres (IdRef, SoVisu+, RH…) | **Marquer fait**, avec une résolution facultative, une fois la correction faite dans la base |
+
+Sous l'action principale, des liens changent le statut :
+
+| Lien | Effet |
+|---|---|
 | **Mettre en attente** | En attente de quelque chose (réponse du chercheur, lot ABES…) : précisez quoi. |
-| **Reprendre** | Revient **En cours**. |
 | **Marquer fait** | La tâche est **Faite** ; une résolution facultative est notée. |
 | **Abandonner** | La tâche est **Abandonnée**. |
+| **Remettre « à faire »** | Une tâche en attente redevient à faire. |
 | **Rouvrir** | Une tâche close redevient à faire. |
 
-Chaque action est inscrite dans l'**Historique** de la tâche ; vous pouvez aussi ajouter
-un commentaire.
+Quand la tâche quitte la liste (close, mise en attente, envoyée à l'équipe centrale), **la suivante s'ouvre** et un
+message rappelle ce qui vient d'être fait. Les anciennes tâches « en cours » s'affichent avec les tâches à faire.
+
+En bas du panneau, repliés :
+
+- **Historique** : chaque action, avec son auteur et sa date, et un champ pour ajouter un commentaire ;
+- **Détails** : type, base, canal, origine (avec la mention **auto** pour une tâche créée par une règle), dates de
+  création, de clôture et de vérification, priorité, et l'**assignation** (champ et **Me l’assigner**).
+
+**Raccourcis clavier** : **J** et **K** ouvrent la tâche suivante et la précédente, **Entrée** déclenche l'action
+principale (aussi depuis le champ de date d'un départ). Ils sont sans effet pendant une saisie dans un champ.
 
 ### Écrire au chercheur
 
@@ -75,7 +121,7 @@ Druid crée aussi des tâches tout seul, par des **règles de détection** : deu
 IdHAL ou Scopus pour une même personne, départ constaté dans l'annuaire LDAP alors que la
 notice IdRef indique toujours l'affiliation… Ces tâches portent la mention **auto** et se
 **ferment d'elles-mêmes** (**Résolue (vérifiée)**) quand la situation disparaît. La
-détection tourne chaque nuit ; **Lancer la détection** la relance à la demande.
+détection tourne chaque nuit ; **Outils › Lancer la détection** la relance à la demande.
 
 Une règle repère aussi les **fiches différentes qui portent le même identifiant** (ORCID,
 IdRef, IdHAL, Scopus, ou le **n° agent**, qui relie une fiche `ext_…` à la fiche de son compte
@@ -84,7 +130,7 @@ pris. Selon les noms, la tâche est de l'un de ces trois types :
 
 | Type | Ce qu'il faut faire |
 |---|---|
-| **Deux fiches pour la même personne** | Fusionner : le bouton **Fusionner** ouvre la paire dans l'assistant ; on y choisit la fiche à garder. **Fusionner en série**, en haut de l'onglet, enchaîne toutes ces paires (voir [Traiter un doublon](/guides/personnes/traiter-un-doublon/)). |
+| **Deux fiches pour la même personne** | Fusionner : le bouton **Fusionner** ouvre la paire dans l'assistant ; on y choisit la fiche à garder. **Outils › Fusionner en série** enchaîne toutes ces paires (voir [Traiter un doublon](/guides/personnes/traiter-un-doublon/)). |
 | **Identifiants communs : même personne ou homonymes ?** | Noms partiellement différents, ou noms identiques mais deux IdRef (ou ORCID…) différents. Vérifier : même personne sous un autre nom (nom d'usage, faute de saisie) ⇒ fusionner ; parents ou homonymes ⇒ retirer l'identifiant de la mauvaise fiche. |
 | **Identifiant porté par deux personnes** | Retirer l'identifiant de la fiche qui ne le porte pas à juste titre. Quand l'IdHAL désigne l'une des deux personnes, la tâche est rattachée à l'autre fiche. |
 
@@ -106,7 +152,9 @@ Les **identifiants modifiés dans SoVisu+** par les chercheurs ou les bibliothé
 
 ### Actions en lot
 
-Deux boutons, en haut de l'onglet, traitent plusieurs tâches d'un coup :
+Le menu **Outils**, en haut de l'onglet, réunit **Actualiser**, **Lancer la détection** et deux actions qui traitent
+plusieurs tâches d'un coup. Elles sont aussi proposées dans un bandeau au-dessus de la liste quand on choisit la
+famille **Départs à confirmer** ou **Équipe centrale** :
 
 - **Départs en lot** : pour les départs confirmés par plusieurs sources ou déclarés dans ORCID,
   la fin d'emploi proposée par le parcours de chaque fiche (la même date que le bouton de la
@@ -116,12 +164,23 @@ Deux boutons, en haut de l'onglet, traitent plusieurs tâches d'un coup :
 - **Fusionner en série** : ouvre l'assistant de fusion sur chaque paire « même personne »,
   l'une après l'autre ; chaque fusion reste relue et confirmée.
 
-## Les conflits de sources
+## Les conflits
+
+L'onglet **Conflits** réunit deux listes, chacune sous son titre :
+
+- les **conflits d'annuaire** : les valeurs d'un annuaire importé (celui d'une autre université, par exemple) qui
+  diffèrent de Druid. Pour chaque ligne, gardez la valeur actuelle, prenez celle de l'annuaire importé ou saisissez-en
+  une autre ; la barre au-dessus de la liste applique un choix à toutes les lignes affichées ;
+- les **conflits de sources**, décrits ci-dessous.
+
+L'ancien onglet **Conflits de sources** ouvre désormais cet onglet.
+
+### Les conflits de sources
 
 Sur les instances sur PostgreSQL, l'état civil et l'emploi d'une fiche (date de naissance, grade, civilité, type d'emploi,
 employeur, dates d'emploi) gardent la valeur de chaque source (voir
 [Lire une fiche](/guides/personnes/lire-une-fiche/#doù-viennent-les-valeurs-détat-civil-et-demploi)).
-Une correction saisie dans Druid l'emporte toujours. L'onglet **Conflits de sources** liste les
+Une correction saisie dans Druid l'emporte toujours. La liste **Conflits de sources** recense les
 corrections qu'une source contredit **depuis** leur saisie : le LDAP a changé la date de
 naissance, un nouveau fichier RH donne un autre grade…
 
@@ -136,7 +195,7 @@ Pour chaque fiche, trois choix :
 Une source qui disait déjà autre chose au moment de la correction n'est pas listée : la
 personne qui a corrigé l'avait sous les yeux.
 
-### Identifiants écartés
+#### Identifiants écartés
 
 Un identifiant **retiré dans la fiche** est écarté : les alignements ne le proposent plus, les imports et les
 traitements automatiques ne le réécrivent plus. S'il revient d'une source (un fichier de labo, par exemple), il n'est
@@ -144,12 +203,17 @@ pas écrit et la fiche est listée ici. Elle l'est aussi quand une valeur écart
 affichée. Deux choix : **La garder écartée** (elle quitte la fiche si elle y était ; le même fichier réimporté ne la
 signale plus) ou **Accepter la valeur** (le rejet est levé, la valeur entre dans la fiche).
 
-### Annuler un import
+#### Annuler un import
 
 Sous la liste, **Imports récents** montre les derniers imports de fichier et de site, avec le nombre de valeurs
 (date de naissance, grade) qu'ils apportent encore. **Annuler les valeurs de cet import** les retire : les fiches
 reprennent la valeur des autres sources (ou de la correction manuelle). Les fiches, appartenances et identifiants créés
 par l'import restent : à corriger à la main si l'import était erroné.
+
+## Le journal des fusions
+
+Le lien **Journal des fusions**, en haut à droite de **À traiter**, liste les fusions et les suppressions de fiches
+faites dans Druid ; chacune peut être restaurée (voir [Traiter un doublon](/guides/personnes/traiter-un-doublon/)).
 
 ## Les valeurs hors référentiel
 

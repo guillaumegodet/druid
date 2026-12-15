@@ -4,13 +4,17 @@ description: La rubrique « À traiter » — tâches et règles de détection, 
 ---
 
 La rubrique **À traiter** rassemble ce qu'une personne doit décider ou faire, que Druid ne peut pas trancher seul. Elle
-a quatre onglets :
+a trois onglets et un lien :
 
 - **Tâches** : ce qui se règle hors de Druid (corriger IdRef, écrire à un chercheur, vérifier un départ…), ouvertes à la
   main ou par les règles de détection ;
-- **Conflits annuaire** : les écarts qu'un import de liste a laissés à arbitrer ;
-- **Conflits de sources** : les corrections manuelles qu'une source contredit depuis ;
-- **Fusions** : le journal des fusions et des suppressions, d'où l'on restaure.
+- **Conflits** : à la suite, les écarts qu'un import de liste a laissés à arbitrer (**Conflits annuaire**), puis les
+  corrections manuelles qu'une source contredit depuis (**Conflits de sources**) ;
+- **Valeurs hors référentiel** : les grades et les libellés d'équipe hors des référentiels ;
+- le lien **Journal des fusions** : les fusions et les suppressions, d'où l'on restaure.
+
+Les anciennes adresses `?tab=sources` et `?tab=doublons` ouvrent les conflits et les tâches (`todoTabOf`,
+`lib/navTabs.ts`).
 
 Les doublons n'ont plus d'onglet : un groupe à qualifier ou deux fiches à fusionner deviennent des tâches. Toute la
 rubrique est réservée aux administrateurs.
@@ -33,7 +37,9 @@ rubrique est réservée aux administrateurs.
 | `lib/directory/pg/commands.ts` | qualification, changement d'uid, fusion, restauration, suppression |
 | `lib/directory/pg/fieldConflicts.ts` | conflits de sources, annulation d'un import |
 | `scripts/lib/import_conflicts.cjs` | arbitrage des conflits d'un import |
-| `components/researchers/TodoPage.tsx` | la rubrique |
+| `components/researchers/TodoPage.tsx`, `lib/navTabs.ts` | la rubrique, ses onglets et leurs adresses |
+| `components/researchers/TasksPage.tsx`, `lib/taskFilters.ts` | l'écran des tâches (vue centrale et vue légère des correspondants) : filtres, liste, panneau |
+| `components/researchers/TaskPanel.tsx`, `components/researchers/TaskEmailPanel.tsx`, `lib/taskPanel.ts`, `hooks/useTaskShortcuts.ts` | le panneau de la tâche ouverte : action principale par type, liens de statut, passage à la suivante, raccourcis |
 
 ## Données lues et écrites
 
@@ -81,6 +87,24 @@ seule).
    facultative (`POST /api/tasks/:id/handover`). La tâche garde son statut ; `renvoye_le` et `renvoye_par` (colonne
    `extra`) la retirent de la liste et des compteurs des correspondants et d'un droit établissement. Les super admins
    la voient marquée « renvoyée par le labo » et peuvent la **rendre au labo** (`{ back: true }`).
+
+### L'écran des tâches
+
+Le même écran sert l'équipe centrale et, allégé, les correspondants (« Tâches de mes laboratoires » : ni menu
+« Outils », ni « Nouvelle tâche », ni « Plus de filtres »).
+
+- **Filtres** (`lib/taskFilters.ts`) : bascule « À faire / En attente / Closes » (la vue « à faire » compte aussi les
+  tâches `en_cours`), labo et famille (gardés dans l'adresse : `taskLab`, `taskFamily`), recherche ; base, canal,
+  type, « Les miennes » et les vues « Ouvertes » / « Tous statuts » sous « Plus de filtres ». Les tâches ouvertes se
+  classent de la plus ancienne à la plus récente.
+- **Panneau** (`TaskPanel.tsx`) : la tâche ouverte, désignée dans l'adresse (`task=<id>`). Une seule **action
+  principale** selon le type (`primaryActionOf`, `lib/taskPanel.ts`) : la valeur qui conclut la tâche
+  (`TaskFollowUpActions`), la qualification, l'assistant de fusion, le passage à l'uid LDAP, l'e-mail au chercheur, ou
+  « Marquer fait ». Les autres transitions sont des liens (`secondaryStatusesOf`) : `en_cours` n'est jamais proposé,
+  le serveur l'accepte toujours. Quand l'action fait sortir la tâche de la liste, la suivante s'ouvre
+  (`taskAfterClose`).
+- **Raccourcis** (`hooks/useTaskShortcuts.ts`) : J / K, tâche suivante / précédente ; Entrée presse l'élément marqué
+  `data-task-primary` (`PRIMARY_ACTION`). Sans effet dans un champ ou sous une fenêtre modale.
 
 ### Les règles de détection
 
@@ -166,7 +190,7 @@ seule).
 14. **Supprimer une fiche** demande le droit établissement ; un droit labo retire seulement l'appartenance de son labo
     depuis la fiche. Chaque appartenance est d'abord inscrite au journal des fusions, sans ligne gardée, puis la
     personne est supprimée avec, en cascade, ses appartenances, identifiants, liens et valeurs par source.
-15. **Restaurer** une suppression depuis l'onglet Fusions recrée la fiche depuis ses champs ; ses appartenances
+15. **Restaurer** une suppression depuis le journal des fusions recrée la fiche depuis ses champs ; ses appartenances
     suivantes reviennent sur la même personne. Les valeurs par source, les candidats d'alignement et les tâches ne
     reviennent pas.
 
@@ -304,7 +328,9 @@ seule).
 `pgWork.integration.test.ts` (tâches et arbitrages sur PostgreSQL), `followUp.test.ts`, `followUpSummary.test.ts`,
 `followUpSummary.integration.test.ts` (synthèse de « Mon suivi »), `followUpQuality.test.ts`,
 `followUpQuality.integration.test.ts` (indicateurs, propositions, « inconnu », appartenance complétée),
-`followUpActions.test.ts` (valeur de chaque tâche, formulaire d'arrivée, saisie en tableau), `pgCommands.integration.test.ts` (qualification,
+`followUpActions.test.ts` (valeur de chaque tâche, formulaire d'arrivée, saisie en tableau), `taskFilters.test.ts`
+(filtres et liste), `taskPanel.test.ts` (action principale, liens de statut, tâche suivante), `navTabs.test.ts`
+(adresses des onglets), `pgCommands.integration.test.ts` (qualification,
 fusion, restauration, suppression), `pgImportUndo.integration.test.ts`.
 
 ## Pièges connus
@@ -320,4 +346,7 @@ fusion, restauration, suppression), `pgImportUndo.integration.test.ts`.
 
 - Une tâche fermée à la main n'est jamais recréée par une règle.
 - Les doublons se traitent comme des tâches, plus dans un onglet à part.
+- L'écran ne propose plus « Prendre en charge » : le statut `en_cours` reste valide côté serveur, mais il n'était
+  presque jamais utilisé (1 tâche sur 1 354 ouvertes en décembre 2026). Une tâche, une action principale ; la suivante
+  s'ouvre après la clôture.
 - Le journal d'une fusion ou d'une suppression existe avant toute écriture destructive.

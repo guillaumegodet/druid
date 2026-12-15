@@ -274,8 +274,9 @@ export const TaskPanel: React.FC<Props> = ({
       {error && <p className="font-semibold text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
 
       <details className="group rounded-2xl border border-ink/10 dark:border-white/10 bg-white/40 dark:bg-white/[.03]">
-        <summary className="cursor-pointer select-none px-3 py-2 font-semibold text-ink dark:text-[#f5f2ea] flex items-center gap-2">
-          <MessageSquare className="w-4 h-4 text-muted-lighter" /> {events ? t`History (${events.length})` : t`History`}
+        {/* No flex on <summary>: it would hide the disclosure triangle that « Details » shows. */}
+        <summary className="cursor-pointer select-none px-3 py-2 font-semibold text-ink dark:text-[#f5f2ea]">
+          <MessageSquare className="inline w-4 h-4 mr-1.5 -mt-0.5 text-muted-lighter" />{events ? t`History (${events.length})` : t`History`}
         </summary>
         <div className="px-3 pb-3 space-y-2">
           {!events ? (
