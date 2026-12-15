@@ -90,11 +90,13 @@ describe('fmtAge', () => {
     expect(fmtAge('2026-12-15T08:00:00', now)).toBe('today');
     expect(fmtAge('2026-12-12', now)).toBe('3 days');
     expect(fmtAge('2026-11-24', now)).toBe('3 wks');
-    expect(fmtAge('2026-07-01', now)).toBe('5 mths');
-    expect(fmtAge('2023-12-01', now)).toBe('3 yrs');
+    expect(fmtAge('2026-07-01', now)).toBe('5 months');
+    expect(fmtAge('2023-12-01', now)).toBe('3 years');
     french();
     expect(fmtAge('2026-12-12', now).replace(/\s/g, ' ')).toBe('3 j');
     expect(fmtAge('2026-11-24', now).replace(/\s/g, ' ')).toBe('3 sem.');
+    expect(fmtAge('2026-10-01', now).replace(/\s/g, ' ')).toBe('2 mois');
+    expect(fmtAge('2023-12-01', now).replace(/\s/g, ' ')).toBe('3 ans');
     expect(fmtAge('2026-12-15', now)).toBe('aujourd’hui');
   });
   it('nothing for no ISO date', () => {

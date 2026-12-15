@@ -44,7 +44,8 @@ export function fmtDateTime(value: string | null | undefined, options?: Intl.Dat
 
 /**
  * How long ago a date was, in its largest whole unit: days under two weeks, weeks under two months, months under two
- * years, then years (« 3 j », « 2 sem. », « 5 mois » in French). « Today » under a day, '' for no ISO date.
+ * years, then years (« 3 j », « 2 sem. », « 5 mois », « 3 ans » in French). Months and years are spelled out: the
+ * short French month (« 5 m. ») reads as minutes. « Today » under a day, '' for no ISO date.
  */
 export function fmtAge(value: string | null | undefined, now: Date = new Date()): string {
   const d = value ? isoDate(value) : null;
@@ -56,5 +57,6 @@ export function fmtAge(value: string | null | undefined, now: Date = new Date())
     : days < 61 ? [Math.floor(days / 7), 'week']
       : days < 730 ? [Math.floor(days / 30.44), 'month']
         : [Math.floor(days / 365.25), 'year'];
-  return new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'short' }).format(n);
+  const unitDisplay = unit === 'month' || unit === 'year' ? 'long' : 'short';
+  return new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay }).format(n);
 }
