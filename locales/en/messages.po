@@ -19365,3 +19365,44 @@ msgstr "Since"
 #: components/researchers/TasksPage.tsx:364
 msgid "{others, plural, one {+ # other task on this record} other {+ # other tasks on this record}}"
 msgstr "{others, plural, one {+ # other task on this record} other {+ # other tasks on this record}}"
+
+#: components/researchers/TaskPanel.tsx
+msgid "Previous task"
+msgstr "Previous task"
+
+#: components/researchers/TaskPanel.tsx
+msgid "Previous task (K)"
+msgstr "Previous task (K)"
+
+#: components/researchers/TaskPanel.tsx
+msgid "Next task"
+msgstr "Next task"
+
+#: components/researchers/TaskPanel.tsx
+msgid "Next task (J)"
+msgstr "Next task (J)"
+
+#: components/researchers/TaskPanel.tsx
+msgid "Close the panel"
+msgstr "Close the panel"
+
+#: components/researchers/TaskPanel.tsx
+msgid "History ({0})"
+msgstr "History ({0})"
+
+#: components/researchers/TaskPanel.tsx
+msgid "Origin"
+msgstr "Origin"
+
+#: components/researchers/TaskPanel.tsx
+msgid "J / K: next / previous task · Enter: main action"
+msgstr "J / K: next / previous task · Enter: main action"
+
+#: components/researchers/TaskPanel.tsx
+msgid "sent to the central team"
+msgstr "sent to the central team"
+
+#: components/researchers/TaskPanel.tsx
+msgctxt "tasks"
+msgid "Details"
+msgstr "Details"

@@ -81,6 +81,8 @@ export const badgeCount = (summary: FollowUpSummary | null, institutionWide: boo
 export const TASK_LAB_URL_KEY = 'taskLab';
 /** Family of « Mon suivi » of the task list (scripts/lib/follow_up.mjs TASK_FAMILIES). */
 export const TASK_FAMILY_URL_KEY = 'taskFamily';
+/** Task open in the panel of the task list (its id): a link to a task opens on it. */
+export const TASK_URL_KEY = 'task';
 
 export const isTaskFamily = (value: string): value is TaskFamily => Object.prototype.hasOwnProperty.call(TASK_FAMILIES, value);
 
