@@ -9,7 +9,7 @@ import QuiOu from '../../../../components/QuiOu.astro';
 
 <QuiOu
 	profils="Administrateurs Druid (le bouton À traiter s'affiche si vous êtes aussi administrateur technique)"
-	menu="Personnel › À traiter › Tâches (et onglet Fusions)"
+	menu="Personnel › À traiter › Tâches (et Journal des fusions)"
 />
 
 Une même personne ne peut porter qu'un seul uid dans Druid. Deux situations demandent
@@ -39,7 +39,7 @@ même nom.
    union des deux valeurs, complète un champ vide…). Modifiez au besoin.
 4. Cliquez sur **Fusionner**.
 
-Pour enchaîner plusieurs fusions, cliquez sur **Fusionner en série** en haut de l'onglet
+Pour enchaîner plusieurs fusions, choisissez **Outils › Fusionner en série** dans l'onglet
 Tâches : l'assistant s'ouvre sur chaque paire l'une après l'autre (« paire 3 sur 37 »).
 Chaque fusion reste relue et confirmée ; **Passer** laisse une paire en l'état et ouvre la
 suivante.
@@ -102,7 +102,7 @@ PostgreSQL. On ne supprime pas :
 
 ## Restaurer une fusion ou une suppression
 
-Chaque fusion est **journalisée**. L'onglet **À traiter › Fusions** liste les fusions faites,
+Chaque fusion est **journalisée**. Le lien **Journal des fusions**, en haut à droite de **À traiter**, liste les fusions faites,
 les plus récentes en premier ; le bouton **Restaurer** recrée la fiche absorbée et remet la
 fiche conservée dans son état d'avant la fusion.
 
@@ -128,7 +128,7 @@ fiche.
 - **Restaurer une suppression ne rend que les champs de la fiche** : l'historique des valeurs
   par source, les candidats d'alignement et le lien avec les tâches ne reviennent pas.
 - **Les tâches sont créées par la détection nocturne** : une situation apparue dans la
-  journée n'est signalée que le lendemain (ou après **Lancer la détection**).
+  journée n'est signalée que le lendemain (ou après **Outils › Lancer la détection**).
 
 ## Voir aussi
 

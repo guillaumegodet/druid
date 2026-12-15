@@ -12,6 +12,12 @@ instances that have them (see [Instances and features](/en/donnees/instances-fon
 
 ### People
 
+- **Lighter task screen** (**To process › Tasks** and **Tasks of my labs**): a **To do / Waiting / Closed**
+  switch, the families as pills and the other filters under **More filters**; a three-column list (task, person,
+  age), oldest first. A task opens in a panel beside the list, with one main action by task type; once the task is
+  closed, the next one opens. **J** / **K** and **Enter** shortcuts. **Take over** is gone. Directory and source
+  conflicts are gathered in one **Conflicts** tab; the merge log opens through a link. See
+  [Follow up “To process” tasks](/en/guides/personnes/taches-a-traiter/#handle-a-task).
 - **My follow-up**, at the top of the navigation bar: the correspondents of a lab (management, identifiers) find
   there what waits for their labs, one card per action (arrivals to add, departures to confirm, PhD students now
   doctors, identifiers proposed…). Each card opens the screen filtered on the lab. Druid proposes the answer when

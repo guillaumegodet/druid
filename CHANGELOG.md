@@ -23,7 +23,11 @@ données à exécuter au déploiement).
 - **Écran des tâches : recette du panneau.** Le bas du panneau de la tâche sortait de l'écran sur une fenêtre peu haute :
   sa hauteur suit maintenant la zone de la liste. Entrée confirme aussi les tâches de suivi (départ, nouveau docteur,
   « parti : la date de fin est juste », arrivée), y compris depuis le champ de date. L'ancienneté écrit les mois et les
-  années en toutes lettres (« 2 mois », « 3 ans ») : « 2 m. » se lisait comme des minutes.
+  années en toutes lettres (« 2 mois », « 3 ans ») : « 2 m. » se lisait comme des minutes. « Historique » retrouve son
+  triangle de dépliage.
+- **Identifiants écartés sans auteur ni date.** « À traiter › Conflits » et le panneau « Sources » des identifiants
+  affichaient « écarté par le , mais… » pour les décisions reprises de l'ancien annuaire, qui n'ont ni auteur ni
+  date. La phrase ne garde que ce qui est connu (« écarté par X », « écarté le … », « écarté »).
 
 ## [3.11.0] — 2026-12-15
 

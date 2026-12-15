@@ -78,7 +78,7 @@ recherche**, **Personnel de recherche** ou **À vérifier**. Combiné au filtre 
   le site le dit explicitement ; elle n'est jamais déduite de la catégorie de personnel affichée par le site.
 
 Une case corrigée dans Druid n'est jamais écrasée par un import : si le fichier dit le contraire, la
-fiche passe dans [À traiter › Conflits de sources](/guides/personnes/taches-a-traiter/#les-conflits-de-sources).
+fiche passe dans [À traiter › Conflits](/guides/personnes/taches-a-traiter/#les-conflits-de-sources).
 
 ## Ce qu'elle change
 

@@ -9,7 +9,7 @@ import QuiOu from '../../../../../components/QuiOu.astro';
 
 <QuiOu
 	profils="Druid administrators; “My follow-up” correspondents (tasks of their labs)"
-	menu="People › To process › Tasks; People › To process › Source conflicts; People › To process › Off-reference values; record › Report a correction"
+	menu="People › To process › Tasks; People › To process › Conflicts; People › To process › Off-reference values; People › To process › Merge log; record › Report a correction"
 	disponibilite="instances where task tracking is enabled"
 />
 
@@ -18,8 +18,9 @@ link their second ORCID, reporting a departure to HR. **Tasks** let you note wha
 be done, who is dealing with it and where things stand.
 
 A lab correspondent sees the tasks of their labs in a lighter list, **Tasks of my labs**, opened from
-[My follow-up](/en/guides/personnes/mon-suivi/): each task says why it is there and what to do. Creating, assigning
-and running the detection stay with the administrators.
+[My follow-up](/en/guides/personnes/mon-suivi/): the same screen, without the **Tools** menu, **New task** or **More
+filters**. Each task says why it is there and what to do. Creating, assigning and running the detection stay with the
+administrators.
 
 ## Create a task
 
@@ -44,21 +45,65 @@ and running the detection stay with the administrators.
 
 ## Follow a task
 
-In **To process › Tasks**, filter by status, lab, database, channel or task type (with the number of
-open tasks of each lab and of each type), or show **Mine**. The lab filter is kept in the page address: copy it to
-send a lab the list of its tasks. **No lab** gathers the tasks of records without a lab. On a
-task:
+### Find your tasks
 
-| Action | Effect |
+At the top of **To process › Tasks**:
+
+- the **To do / Waiting / Closed** switch chooses the tasks shown, with their number. The list opens on **To do**;
+- the **labs** menu gives the number of open tasks of each one; **No lab** gathers the tasks of records without a
+  lab. The chosen lab is kept in the page address: copy it to send a lab the list of its tasks;
+- the **search** looks into the title, the name and the lab;
+- the **families** (departures to confirm, doubtful identifiers, central team…) are shown as pills with their number:
+  a click filters the list, a second click shows it whole again;
+- **More filters** adds the database, the channel, the task type (once a family is chosen), **Mine**, and the
+  **Open (to do and waiting)** or **All statuses** views. The active filters are shown as pills, removed by their
+  cross; **Clear the filters** removes them all.
+
+The list has three columns: the **task** (its title, then a clue taken from its description), the **person** and their
+lab, and the age (**Since**: “3 days”, “2 wks”, “5 months”; the exact date on hover). “+ 1 other task on this record”
+says that the same person has other open tasks. The oldest tasks come first.
+
+### Handle a task
+
+A click on a task opens it in a **panel**, to the right of the list (above it on a narrow screen). The page address
+then names the task: a copied link opens the panel on it again. From top to bottom, the panel gives:
+
+1. the family and the place of the task in the list (“3 / 264”), with the **previous** and **next** arrows;
+2. the person, their lab and **Open the record**;
+3. why the task exists and what to do;
+4. the clues: the description (sources, dates) and the link to the record or profile;
+5. **the action that concludes the task**, by task type:
+
+| Task type | Main action |
 |---|---|
-| **Take over** | The task becomes **In progress** and is assigned to you. |
+| Departures to confirm, undated departures, new doctors, people still in the lab?, records to complete (arrivals) | The value asked for (departure date, arrival fields…), then the button that saves it (**Confirm the departure**, **Leaves the lab**, **Save the arrival**…) |
+| Affiliations to qualify | The main row, then **Concurrent** or **Successive** |
+| Two records for the same person, shared identifiers | **Open the merge assistant** |
+| LDAP account found by the staff number | **Switch to the LDAP uid**, after confirmation |
+| Researchers to contact (ORCID, IdHAL…) | The **email to the researcher** (see below) |
+| Others (IdRef, SoVisu+, HR…) | **Mark as done**, with an optional resolution, once the correction is made in the database |
+
+Below the main action, links change the status:
+
+| Link | Effect |
+|---|---|
 | **Put on hold** | Waiting for something (researcher's reply, ABES batch…): say what. |
-| **Resume** | Goes back to **In progress**. |
 | **Mark as done** | The task is **Done**; an optional resolution is recorded. |
 | **Drop** | The task is **Dropped**. |
+| **Back to “to do”** | A waiting task is to be done again. |
 | **Reopen** | A closed task is to be done again. |
 
-Each action is recorded in the task's **History**; you can also add a comment.
+When the task leaves the list (closed, put on hold, sent to the central team), **the next one opens** and a message
+recalls what was just done. Former “in progress” tasks are shown with the tasks to do.
+
+At the bottom of the panel, folded:
+
+- **History**: each action, with its author and date, and a field to add a comment;
+- **Details**: type, database, channel, origin (with the **auto** label for a task created by a rule), creation,
+  closing and check dates, priority, and the **assignment** (field and **Assign to me**).
+
+**Keyboard shortcuts**: **J** and **K** open the next and the previous task, **Enter** runs the main action (also from
+the date field of a departure). They do nothing while typing in a field.
 
 ### Write to the researcher
 
@@ -71,8 +116,8 @@ mail client**, then **Mark as sent (task on hold)**. Druid does not send any e-m
 Druid also creates tasks on its own, through **detection rules**: two ORCID, IdHAL or Scopus
 profiles for the same person, a departure seen in the LDAP directory while the IdRef record
 still shows the affiliation… These tasks are labelled **auto** and **close by themselves**
-(**Resolved (verified)**) when the situation disappears. Detection runs every night; **Run
-detection** reruns it on demand.
+(**Resolved (verified)**) when the situation disappears. Detection runs every night; **Tools ›
+Run detection** reruns it on demand.
 
 A rule also spots **different records carrying the same identifier** (ORCID, IdRef, IdHAL,
 Scopus, or the **staff number**, which links an `ext_…` record to the record of its LDAP
@@ -81,7 +126,7 @@ Depending on the names, the task has one of three types:
 
 | Type | What to do |
 |---|---|
-| **Two records for the same person** | Merge: the **Merge** button opens the pair in the assistant; you choose there the record to keep. **Merge in series**, at the top of the tab, chains all these pairs (see [Handle a duplicate](/en/guides/personnes/traiter-un-doublon/)). |
+| **Two records for the same person** | Merge: the **Merge** button opens the pair in the assistant; you choose there the record to keep. **Tools › Merge in series** chains all these pairs (see [Handle a duplicate](/en/guides/personnes/traiter-un-doublon/)). |
 | **Shared identifiers: same person or namesakes?** | Partly different names, or the same names but two different IdRef (or ORCID…). Check: the same person under another name (usage name, typo) ⇒ merge; relatives or namesakes ⇒ remove the identifier from the wrong record. |
 | **Identifier carried by two people** | Remove the identifier from the record that should not carry it. When the IdHAL names one of the two people, the task is attached to the other record. |
 
@@ -103,7 +148,9 @@ replaced, different from the record, carried by two people): see
 
 ### Batch actions
 
-Two buttons at the top of the tab handle several tasks at once:
+The **Tools** menu, at the top of the tab, gathers **Refresh**, **Run detection** and two actions that handle several
+tasks at once. They are also offered in a banner above the list when the **departures to confirm** or **central team**
+family is chosen:
 
 - **Departures in batch**: for the departures confirmed by several sources or declared in ORCID,
   the end of employment the career path of each record proposes (the same date as the record's
@@ -113,12 +160,23 @@ Two buttons at the top of the tab handle several tasks at once:
 - **Merge in series**: opens the merge assistant on each “same person” pair in turn; every merge
   is still reviewed and confirmed.
 
-## Source conflicts
+## Conflicts
+
+The **Conflicts** tab gathers two lists, each under its title:
+
+- the **directory conflicts**: the values of an imported directory (another university's, for instance) that differ
+  from Druid. For each line, keep the current value, take the imported one or type another; the bar above the list
+  applies one choice to every line shown;
+- the **source conflicts**, described below.
+
+The former **Source conflicts** tab now opens this tab.
+
+### Source conflicts
 
 On instances on PostgreSQL, the civil status and employment of a record (date of birth, grade, title, employment type,
 employer, employment dates) keep the value of each source (see
 [Read a record](/en/guides/personnes/lire-une-fiche/#where-the-civil-status-and-employment-values-come-from)).
-A correction typed in Druid always wins. The **Source conflicts** tab lists the corrections that a
+A correction typed in Druid always wins. The **Source conflicts** list shows the corrections that a
 source contradicts **since** they were made: the LDAP changed the date of birth, a new HR file gives
 another grade…
 
@@ -133,7 +191,7 @@ For each record, three choices:
 A source that already said something else when the correction was made is not listed: the person
 who corrected the value had it in front of them.
 
-### Identifiers set aside
+#### Identifiers set aside
 
 An identifier **removed from the record** is set aside: the alignments no longer propose it, the imports and the
 automatic jobs no longer write it back. If a source brings it again (a lab file, for example), it is not written and the
@@ -141,12 +199,17 @@ record is listed here. It is also listed when a value set aside during an alignm
 **Keep it set aside** (it leaves the record if it was there; the same file imported again no longer raises it) or
 **Accept the value** (the rejection is lifted, the value enters the record).
 
-### Cancel an import
+#### Cancel an import
 
 Below the list, **Recent imports** shows the latest file and site imports, with the number of values (date of
 birth, grade) they still bring. **Cancel this import's values** removes them: the records take the value of the other
 sources (or of the manual correction) again. The records, memberships and identifiers the import created stay: correct
 them by hand if the import was wrong.
+
+## Merge log
+
+The **Merge log** link, at the top right of **To process**, lists the merges and deletions of records made in Druid;
+each one can be restored (see [Handle a duplicate](/en/guides/personnes/traiter-un-doublon/)).
 
 ## Off-reference values
 
