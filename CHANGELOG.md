@@ -33,6 +33,16 @@ données à exécuter au déploiement).
   statut, assignation et date de création quittent la liste (le statut reste affiché hors « À faire » et
   « En attente ») ; la pastille « auto » et la priorité haute passent dans le détail. L'onglet des tâches fermées
   s'intitule « Closes » (et non plus « Fermé »).
+- **Écran des tâches allégé (panneau).** Une tâche s'ouvre dans un panneau à droite de la liste (au-dessus sur un écran
+  étroit) au lieu de se déplier dans le tableau ; son adresse (`?task=<id>`) ouvre directement le panneau. Le panneau
+  donne la famille et la place dans la file (« 3 / 264 », précédente / suivante), la personne avec « Ouvrir la fiche »,
+  le pourquoi et le que faire, les indices, puis **une seule action principale** selon le type : la valeur qui conclut
+  la tâche (départ, arrivée, nouveau docteur…), la qualification des appartenances, l'assistant de fusion, le passage à
+  l'uid LDAP, l'e-mail au chercheur ou « Marquer fait ». « Mettre en attente », « Abandonner » et « Marquer fait »
+  (quand ce n'est pas l'action principale) deviennent des liens ; l'historique et les détails (base, canal, origine,
+  dates, priorité, assignation) sont repliés. Une fois la tâche close, mise en attente ou envoyée à l'équipe centrale,
+  la suivante s'ouvre et un message rappelle ce qui vient d'être fait. Raccourcis : J / K pour la tâche suivante /
+  précédente, Entrée pour l'action principale. « Prendre en charge » disparaît (le statut « En cours » reste accepté).
 - **Adresse d'une fiche sans uid : l'identifiant de la personne.** Une fiche sans compte LDAP (et sans uid `ext_…`
   enregistré) ne prend plus un identifiant tiré du nom (`ext_<nom>-<initiale>`), qui changeait avec le nom ou à
   l'arrivée d'un homonyme : son adresse porte l'identifiant (UUID) de la personne, stable. L'adresse ouvre aussi une
