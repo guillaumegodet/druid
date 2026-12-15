@@ -41,3 +41,20 @@ export function fmtDateTime(value: string | null | undefined, options?: Intl.Dat
   const d = isoDate(value);
   return d ? d.toLocaleString(numberLocale(), options) : value;
 }
+
+/**
+ * How long ago a date was, in its largest whole unit: days under two weeks, weeks under two months, months under two
+ * years, then years (« 3 j », « 2 sem. », « 5 mois » in French). « Today » under a day, '' for no ISO date.
+ */
+export function fmtAge(value: string | null | undefined, now: Date = new Date()): string {
+  const d = value ? isoDate(value) : null;
+  if (!d) return '';
+  const days = Math.max(0, Math.floor((now.getTime() - d.getTime()) / 86_400_000));
+  const locale = numberLocale();
+  if (days === 0) return new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(0, 'day');
+  const [n, unit]: [number, 'day' | 'week' | 'month' | 'year'] = days < 14 ? [days, 'day']
+    : days < 61 ? [Math.floor(days / 7), 'week']
+      : days < 730 ? [Math.floor(days / 30.44), 'month']
+        : [Math.floor(days / 365.25), 'year'];
+  return new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'short' }).format(n);
+}

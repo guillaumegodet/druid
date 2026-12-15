@@ -1,6 +1,6 @@
 import { i18n } from '@lingui/core';
 import { afterEach, describe, expect, it } from 'vitest';
-import { fmtDate, fmtDateTime, fmtNumber, pctLabel, ratioPct, SHORT_DATE_TIME } from '../format';
+import { fmtAge, fmtDate, fmtDateTime, fmtNumber, pctLabel, ratioPct, SHORT_DATE_TIME } from '../format';
 
 // The test setup activates English (lib/__tests__/setup.ts): numberLocale() is en-GB.
 afterEach(() => {
@@ -81,5 +81,24 @@ describe('fmtDateTime', () => {
   it('gives back a value that is no ISO date, and `empty` for no value', () => {
     expect(fmtDateTime('soon')).toBe('soon');
     expect(fmtDateTime(null, undefined, '—')).toBe('—');
+  });
+});
+
+describe('fmtAge', () => {
+  const now = new Date('2026-12-15T12:00:00');
+  it('days, weeks, months, years, in the interface language', () => {
+    expect(fmtAge('2026-12-15T08:00:00', now)).toBe('today');
+    expect(fmtAge('2026-12-12', now)).toBe('3 days');
+    expect(fmtAge('2026-11-24', now)).toBe('3 wks');
+    expect(fmtAge('2026-07-01', now)).toBe('5 mths');
+    expect(fmtAge('2023-12-01', now)).toBe('3 yrs');
+    french();
+    expect(fmtAge('2026-12-12', now).replace(/\s/g, ' ')).toBe('3 j');
+    expect(fmtAge('2026-11-24', now).replace(/\s/g, ' ')).toBe('3 sem.');
+    expect(fmtAge('2026-12-15', now)).toBe('aujourd’hui');
+  });
+  it('nothing for no ISO date', () => {
+    expect(fmtAge('', now)).toBe('');
+    expect(fmtAge('rolling', now)).toBe('');
   });
 });

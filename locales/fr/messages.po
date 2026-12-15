@@ -19351,3 +19351,17 @@ msgstr "Départs confirmés par plusieurs sources ou déclarés dans ORCID : {0}
 #: components/researchers/TasksPage.tsx:310
 msgid "Duplicates of the same person: {0}. The merge assistant opens on each pair in turn, every merge is reviewed and confirmed."
 msgstr "Doublons d'une même personne : {0}. L'assistant de fusion s'ouvre sur chaque paire tour à tour ; chaque fusion est vérifiée puis confirmée."
+
+#: components/researchers/TasksPage.tsx:176
+msgctxt "tasks"
+msgid "Closed"
+msgstr "Closes"
+
+#: components/researchers/TasksPage.tsx:344
+msgctxt "tasks"
+msgid "Since"
+msgstr "Depuis"
+
+#: components/researchers/TasksPage.tsx:364
+msgid "{others, plural, one {+ # other task on this record} other {+ # other tasks on this record}}"
+msgstr "{others, plural, one {+ # autre tâche sur cette fiche} other {+ # autres tâches sur cette fiche}}"

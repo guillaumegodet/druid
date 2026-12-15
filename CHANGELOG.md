@@ -26,6 +26,13 @@ données à exécuter au déploiement).
   détection, départs en lot et fusion en série passent dans le menu « Outils », et le traitement en lot revient en
   bandeau dans la famille « Départs à confirmer » ou « Équipe centrale ». La liste s'ouvre sur « À faire »
   (auparavant : toutes les tâches ouvertes).
+- **Écran des tâches allégé (liste).** La liste des tâches passe à trois colonnes : la tâche (intitulé sans le nom de
+  la personne, puis un indice tiré de la première ligne de la description), la personne et l'ancienneté (« 3 j »,
+  « 2 sem. », date complète au survol). Une ligne « + n autres tâches sur cette fiche » signale les autres tâches
+  ouvertes de la même personne. Les tâches ouvertes se classent de la plus ancienne à la plus récente. Base, canal,
+  statut, assignation et date de création quittent la liste (le statut reste affiché hors « À faire » et
+  « En attente ») ; la pastille « auto » et la priorité haute passent dans le détail. L'onglet des tâches fermées
+  s'intitule « Closes » (et non plus « Fermé »).
 - **Adresse d'une fiche sans uid : l'identifiant de la personne.** Une fiche sans compte LDAP (et sans uid `ext_…`
   enregistré) ne prend plus un identifiant tiré du nom (`ext_<nom>-<initiale>`), qui changeait avec le nom ou à
   l'arrivée d'un homonyme : son adresse porte l'identifiant (UUID) de la personne, stable. L'adresse ouvre aussi une
