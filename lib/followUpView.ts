@@ -77,6 +77,8 @@ export const badgeCount = (summary: FollowUpSummary | null, institutionWide: boo
 // survives a reload. Not the `lab` key of the People filters: URL keys survive navigation, and the People lab would
 // filter the tasks too.
 
+/** Lab chosen on « Mon suivi » itself: the page opens on it again when « ← Mon suivi » brings the viewer back. */
+export const FOLLOW_UP_LAB_URL_KEY = 'followLab';
 /** Lab of the task list (lib/tasks.ts taskLabKey). */
 export const TASK_LAB_URL_KEY = 'taskLab';
 /** Family of « Mon suivi » of the task list (scripts/lib/follow_up.mjs TASK_FAMILIES). */

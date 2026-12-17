@@ -104,7 +104,8 @@ Le même écran sert l'équipe centrale et, allégé, les correspondants (« Tâ
   (`TaskFollowUpActions`), la qualification, l'assistant de fusion, le passage à l'uid LDAP, l'e-mail au chercheur, ou
   « Marquer fait ». Les autres transitions sont des liens (`secondaryStatusesOf`) : `en_cours` n'est jamais proposé,
   le serveur l'accepte toujours. Quand l'action fait sortir la tâche de la liste, la suivante s'ouvre
-  (`taskAfterClose`).
+  (`taskAfterClose`). Une action qui écrit la fiche (départ, nouveau docteur, arrivée, départs en série) relit aussi
+  la liste : une tâche fermée ou résolue par le serveur au passage en sort aussitôt.
 - **Raccourcis** (`hooks/useTaskShortcuts.ts`) : J / K, tâche suivante / précédente ; Entrée presse l'élément marqué
   `data-task-primary` (`PRIMARY_ACTION`). Sans effet dans un champ ou sous une fenêtre modale.
 
@@ -253,7 +254,8 @@ Le même écran sert l'équipe centrale et, allégé, les correspondants (« Tâ
       restreint (voir [Alignements](alignements.md), règle 3).
 
     Le bandeau disparaît dès qu'on passe par la barre de navigation, qui retire aussi ces clés d'URL (sauf `taskLab`,
-    que la liste des tâches pose d'elle-même).
+    que la liste des tâches pose d'elle-même). Le laboratoire choisi sur « Mon suivi » est gardé dans la clé
+    `followLab` : « ← Mon suivi » ramène la page filtrée sur le laboratoire de la carte.
 
     **Sur la démo publique** (instance en lecture seule, fonctionnalité `followUp` de son `instance.json`), le visiteur
     anonyme a le portefeuille du compte nommé comme l'instance (`demo`) : il lit tout l'annuaire, mais « Mon suivi » lui

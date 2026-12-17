@@ -188,6 +188,13 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
     if (light && !body.back && inList) leaveTask(id, next, t`sent to the central team`);
   };
 
+  /** A record written from a task (departure, new doctor, arrival, departures in batch): the directory is reloaded, and
+   * the task list too, so that a task the server closed or resolved meanwhile leaves the list at once. */
+  const afterRecordWritten = () => {
+    onResearchersChanged?.();
+    void reload();
+  };
+
   // The status of a row is said only when the view mixes statuses (closed, open, all).
   const showStatus = statusView !== 'todo' && statusView !== 'waiting';
   // « More filters » is for the central team: a correspondent has the lab, the families and the search.
@@ -442,7 +449,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
                 <TaskPanel key={openTask.id} task={openTask} position={openIndex >= 0 ? { index: openIndex, total: rows.length } : null}
                   onStep={step} onClose={() => setOpenId(null)} me={me} light={light} researcher={resolveResearcher(openTask)}
                   onTransition={panelTransition} onPatch={patch} onHandOver={panelHandOver} onOpenResearcher={() => onOpenResearcher(openTask)}
-                  onWritten={onResearchersChanged} structures={structures}
+                  onWritten={onResearchersChanged ? afterRecordWritten : undefined} structures={structures}
                   mergePairs={onMerge ? mergePairsOf(openTask, rowIdOfUid) : []} onMerge={onMerge} onUidSwitched={onUidSwitched}
                   qualifyRows={qualifyRowsOf(openTask)} onQualify={onQualify} />
               </div>
@@ -454,7 +461,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
       </div>
       {bulkDepartures && (
         <BulkDepartureModal tasks={bulkDepartures} resolveResearcher={resolveResearcher} onTransition={transition}
-          onClose={() => setBulkDepartures(null)} onWritten={() => onResearchersChanged?.()} />
+          onClose={() => setBulkDepartures(null)} onWritten={afterRecordWritten} />
       )}
     </div>
   );

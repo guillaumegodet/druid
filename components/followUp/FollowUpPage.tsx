@@ -18,8 +18,8 @@ import { ConfirmListModal } from './ConfirmListModal';
 import { DirectoryApi } from '../../lib/directoryApi';
 import { fmtDate, fmtDateTime, fmtNumber, ratioPct, SHORT_DATE_TIME } from '../../lib/format';
 import {
-  FAMILIES_BY_AUDIENCE, audiencesOf, columnTotal, columnsOf, familyTotal, labTotal, labsByTotal, membershipsOf, settledTotal,
-  type FollowUpColumn,
+  FAMILIES_BY_AUDIENCE, FOLLOW_UP_LAB_URL_KEY, audiencesOf, columnTotal, columnsOf, familyTotal, labTotal, labsByTotal, membershipsOf,
+  readUrlKey, settledTotal, writeUrlKey, type FollowUpColumn,
 } from '../../lib/followUpView';
 
 interface Props {
@@ -70,8 +70,12 @@ export const FollowUpPage: React.FC<Props> = ({ state, institutionWide, openerOf
   const { t } = useLingui();
   const { compact, onScrollCapture } = useCompactHeader();
   const { summary, loading, error, reload } = state;
-  const [lab, setLab] = useState<string | null>(null);
+  // The lab chosen lives in the URL: back from a screen a card opened (« ← Mon suivi »), the page shows it again.
+  const [chosen, setChosen] = useState<string | null>(() => readUrlKey(FOLLOW_UP_LAB_URL_KEY) || null);
+  const setLab = (value: string | null) => { setChosen(value); writeUrlKey(FOLLOW_UP_LAB_URL_KEY, value ?? ''); };
   const labs = summary?.labs ?? [];
+  // A lab of the URL the viewer does not follow (shared link, rights changed): every lab.
+  const lab = chosen && labs.some((l) => l.lab === chosen) ? chosen : null;
   const selected = useMemo(() => (lab ? labs.filter((l) => l.lab === lab) : labs), [labs, lab]);
   const total = selected.reduce((n, l) => n + labTotal(l), 0);
   const audiences = audiencesOf(selected);

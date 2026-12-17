@@ -12,6 +12,14 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Corrigé
+- **« Mon suivi » : retour sur le laboratoire choisi.** « ← Mon suivi », en haut d'un écran ouvert par « Commencer »,
+  ramenait la page sur tous les laboratoires : elle revient filtrée sur le laboratoire de la carte. Le laboratoire
+  choisi est gardé dans l'adresse (`followLab`).
+- **Liste des tâches à jour après une décision.** Une décision qui écrit la fiche (« Quitte le labo » d'un nouveau
+  docteur, départ confirmé, arrivée complétée, départs en série) laissait parfois la tâche dans la liste « À faire »
+  jusqu'au rechargement de la page : la liste se relit maintenant après l'écriture.
+
 ## [3.12.0] — 2026-12-15
 
 ### Ajouté
