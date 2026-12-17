@@ -39,7 +39,7 @@ import { TaskForm } from './components/researchers/TaskForm';
 import { useTasks } from './hooks/useTasks';
 import { useFollowUp } from './hooks/useFollowUp';
 import { FollowUpPage } from './components/followUp/FollowUpPage';
-import { ALIGN_KIND_URL_KEY, ALIGN_LAB_URL_KEY, FOLLOW_UP_URL_KEYS, TASK_FAMILY_URL_KEY, TASK_LAB_URL_KEY, badgeCount, familyTotal, openTasksOf, writeUrlKey } from './lib/followUpView';
+import { ALIGN_KIND_URL_KEY, ALIGN_LAB_URL_KEY, FOLLOW_UP_LAB_URL_KEY, FOLLOW_UP_URL_KEYS, TASK_FAMILY_URL_KEY, TASK_LAB_URL_KEY, badgeCount, familyTotal, openTasksOf, writeUrlKey } from './lib/followUpView';
 import { FollowUpBanner } from './components/followUp/FollowUpBanner';
 import { LdapMovesPanel } from './components/researchers/LdapMovesPanel';
 import { blankResearcher } from './lib/ldapPerson';
@@ -242,7 +242,13 @@ function App() {
   };
   const followUpBanner = followUpOrigin && (
     <FollowUpBanner family={followUpOrigin.family} lab={followUpOrigin.lab} remaining={followUpRemaining()}
-      onBack={() => { setFollowUpOrigin(null); setViewAndUrl(ViewState.FOLLOW_UP); followUpState.reload(); }} />
+      onBack={() => {
+        // Back on the page filtered as it was: the lab of the card the screen was opened from.
+        writeUrlKey(FOLLOW_UP_LAB_URL_KEY, followUpOrigin.lab ?? '');
+        setFollowUpOrigin(null);
+        setViewAndUrl(ViewState.FOLLOW_UP);
+        followUpState.reload();
+      }} />
   );
   // « Off-reference values » tab of « To process » (lib/offReference.ts): computed once the list and structures load.
   const offReference = useMemo(
