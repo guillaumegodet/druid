@@ -19662,6 +19662,7 @@ msgstr "L’assistant a donné des paramètres invalides pour cette action."
 #: components/chat/PageActionCard.tsx:51
 msgid "Action not available"
 msgstr "Action indisponible"
+
 #: lib/apiErrors.ts:183
 msgid "Page assistant not configured"
 msgstr "Assistant « Cette page » non configuré"
@@ -19669,3 +19670,75 @@ msgstr "Assistant « Cette page » non configuré"
 #: lib/apiErrors.ts:184
 msgid "Too many requests to the assistant — wait a minute."
 msgstr "Trop de demandes à l’assistant — attendez une minute."
+
+#: components/researchers/researcherDetailAgent.ts:106
+msgid "Prefill identifiers"
+msgstr "Pré-remplir des identifiants"
+
+#: components/researchers/researcherDetailAgent.ts:138
+msgid "identifiers prefilled — not saved"
+msgstr "identifiants pré-remplis — non enregistrés"
+
+#: components/researchers/researcherDetailAgent.ts:145
+msgid "Prefill the employment"
+msgstr "Pré-remplir l’emploi"
+
+#: components/researchers/researcherDetailAgent.ts:167
+msgid "employment prefilled — not saved"
+msgstr "emploi pré-rempli — non enregistré"
+
+#: components/researchers/researcherDetailAgent.ts:174
+msgid "Prefill a membership"
+msgstr "Pré-remplir une appartenance"
+
+#: components/researchers/researcherDetailAgent.ts:204
+msgid "membership {structureName} prefilled — not saved"
+msgstr "appartenance {structureName} pré-remplie — non enregistrée"
+
+#: components/researchers/researcherDetailAgent.ts:213
+msgid "Record — {0}"
+msgstr "Fiche — {0}"
+
+#: components/researchers/researcherDetailAgent.ts:213
+msgid "New record"
+msgstr "Nouvelle fiche"
+
+#: components/researchers/researcherDetailAgent.ts:237
+msgid "Which identifiers are missing?"
+msgstr "Quels identifiants manquent ?"
+
+#: components/researchers/researcherDetailAgent.ts:238
+msgid "Note the departure from the lab at the end of August 2025"
+msgstr "Note le départ du labo fin août 2025"
+
+#: components/researchers/researcherDetailAgent.ts:239
+msgid "Statutory member of the lab since 2021"
+msgstr "Membre statutaire du labo depuis 2021"
+
+#: components/researchers/researcherListAgent.ts:162
+msgid "Filter the list"
+msgstr "Filtrer la liste"
+
+#: components/researchers/researcherListAgent.ts:202
+msgid "list filtered: {0} records"
+msgstr "liste filtrée : {0} fiches"
+
+#: components/researchers/researcherListAgent.ts:209
+msgid "Sort the list"
+msgstr "Trier la liste"
+
+#: components/researchers/researcherListAgent.ts:220
+msgid "list sorted"
+msgstr "liste triée"
+
+#: components/researchers/researcherListAgent.ts:238
+msgid "Internal staff of the LS2N"
+msgstr "Personnels internes du LS2N"
+
+#: components/researchers/researcherListAgent.ts:239
+msgid "Leaving or left, with an ORCID"
+msgstr "En départ ou partis, avec un ORCID"
+
+#: components/researchers/researcherListAgent.ts:240
+msgid "Associate members, sorted by lab"
+msgstr "Membres associés, triés par labo"

@@ -28,6 +28,8 @@ import { Dialog, DialogContent, DialogTitle } from './ui/dialog';
 import { Tooltip } from './ui/tooltip';
 import { Button, buttonVariants } from './ui/button';
 import { Input } from './ui/input';
+import { usePageAgent } from '../hooks/usePageAgent';
+import { buildResearcherDetailAgent } from './researchers/researcherDetailAgent';
 
 
 /** Status badge overlaid on the hero photo (photo background → opaque pills). */
@@ -216,6 +218,27 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
     return { tone, lines };
   };
 
+  // The record as seen by the assistant (« This page » mode): it prefills the form, the person saves. Not connected
+  // on a read-only instance (no onSave).
+  const unsaved = useMemo(
+    () => JSON.stringify([localResearcher.identifiers, localResearcher.employment, affiliations])
+      !== JSON.stringify([researcher.identifiers, researcher.employment, researcher.affiliations || []]),
+    [localResearcher, affiliations, researcher],
+  );
+  usePageAgent(onSave && hasCapability('HAS_PAGE_CHAT') ? buildResearcherDetailAgent({
+    researcher: localResearcher,
+    affiliations,
+    unsaved,
+    isNew: localResearcher.id.startsWith('NEW-'),
+    setIdentifiers: (update) => setLocalResearcher((prev) => ({ ...prev, identifiers: update(prev.identifiers) })),
+    setEmployment: (update) => setLocalResearcher((prev) => ({ ...prev, employment: update(prev.employment) })),
+    setAffiliations: (update) => setAffiliations((prev) => update(prev)),
+    employerOptions,
+    teamsFor: (lab) => teamOptions
+      .filter((o) => (o.parent || '').trim().toUpperCase() === lab.trim().toUpperCase())
+      .map((o) => o.name),
+  }) : null);
+
   /** Summary and save */
   const handleSave = () => {
     const updated: Researcher = {
@@ -291,7 +314,7 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
                <Trans>Cancel</Trans>
             </Button>
             {onSave && (
-              <Button variant="primary" size="lg" onClick={handleSave} disabled={isSaving}>
+              <Button variant="primary" size="lg" onClick={handleSave} disabled={isSaving} data-agent-target="researcher-save">
                 {isSaving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 {researcher.id.startsWith('NEW-') ? t`Create the record` : t`Save`}
               </Button>

@@ -276,7 +276,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
     // memberships, then civil status + employment stacked; other sections full width below).
     <div className="contents">
        {/* Researcher identifiers — left column, stretches under the photo */}
-       <Card className="p-5 flex flex-col lg:col-start-1 lg:row-start-2">
+       <Card className="p-5 flex flex-col lg:col-start-1 lg:row-start-2" data-agent-target="researcher-identifiers">
           <SectionLabel className="mb-4 flex items-center justify-between gap-2">
             <span><Trans>Researcher identifiers</Trans></span>
             <IdentifierSourcesButton recordId={researcher.fieldProvenance ? researcher.gristRowId : undefined} />
@@ -416,7 +416,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
        </Card>
 
        {/* Memberships & history — dark card, right column (top) */}
-       <div className="lg:col-start-2 lg:row-start-1 min-w-0">
+       <div className="lg:col-start-2 lg:row-start-1 min-w-0" data-agent-target="researcher-memberships">
          <AffiliationsTable
             affiliations={affiliations}
             onAdd={onAddAffiliation}
@@ -504,7 +504,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
        </Card>
 
        {/* Employment & contract — under the civil status, secondary style; stretches when the identifiers are taller */}
-       <div className="flex-1 rounded-panel bg-white/40 dark:bg-white/[.03] border border-dashed border-ink/15 dark:border-white/15 p-5 md:p-6 min-w-0">
+       <div className="flex-1 rounded-panel bg-white/40 dark:bg-white/[.03] border border-dashed border-ink/15 dark:border-white/15 p-5 md:p-6 min-w-0" data-agent-target="researcher-employment">
           <div className="text-xs font-bold uppercase tracking-[.09em] text-muted-foreground mb-4"><Trans>Employment & contract</Trans></div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
              <div>

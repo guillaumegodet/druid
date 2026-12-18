@@ -29,6 +29,33 @@ export interface IdFilters {
 
 const PAGE_SIZE = 50;
 
+/** Every filter of the list at once: read and set by the assistant (components/researchers/researcherListAgent.ts),
+ * which replaces the filters in a single step and can put them back (« Undo »). */
+export interface ResearcherFilterState {
+  search: string;
+  presence: string[];
+  ldap: string[];
+  validation: string[];
+  employers: string[];
+  labs: string[];
+  teams: string[];
+  memberships: string[];
+  grades: string[];
+  contractTypes: string[];
+  poles: string[];
+  researchDuty: string[];
+  parcours: string[];
+  dateStart: string;
+  dateEnd: string;
+  idFilters: IdFilters;
+}
+
+export const EMPTY_FILTER_STATE: ResearcherFilterState = {
+  search: '', presence: [], ldap: [], validation: [], employers: [], labs: [], teams: [], memberships: [], grades: [],
+  contractTypes: [], poles: [], researchDuty: [], parcours: [], dateStart: '', dateEnd: '',
+  idFilters: { orcid: false, hal: false, idref: false, scopus: false },
+};
+
 /**
  * Centralizes all the filtering, sorting and pagination logic of the researcher list.
  * Keeps the filters in sync with the URL parameters. Ported from
@@ -255,6 +282,27 @@ export function useResearcherFilters(researchers: Researcher[], parcoursSignals:
   const updatePoles = (vals: string[]) => { setFilterPoles(vals); setUrlState({ pole: vals.join(',') }); };
   const updateParcours = (vals: string[]) => { setFilterParcours(vals); setUrlState({ parcours: vals.join(',') }); };
   const updateResearchDuty = (vals: string[]) => { setFilterResearchDuty(vals); setUrlState({ duty: vals.join(',') }); };
+  const filterState: ResearcherFilterState = {
+    search: searchTerm, presence: filterPresence, ldap: filterLdap, validation: filterValidation, employers: filterEmployers,
+    labs: filterLabs, teams: filterTeams, memberships: filterMemberships, grades: filterGrades, contractTypes: filterContractTypes,
+    poles: filterPoles, researchDuty: filterResearchDuty, parcours: filterParcours, dateStart: filterDateStart,
+    dateEnd: filterDateEnd, idFilters,
+  };
+  /** Sets every filter, the search included, in a single URL update. */
+  const applyFilters = (s: ResearcherFilterState) => {
+    setSearchTerm(s.search); setFilterPresence(s.presence); setFilterLdap(s.ldap); setFilterValidation(s.validation);
+    setFilterEmployers(s.employers); setFilterLabs(s.labs); setFilterTeams(s.teams); setFilterMemberships(s.memberships);
+    setFilterGrades(s.grades); setFilterContractTypes(s.contractTypes); setFilterPoles(s.poles);
+    setFilterResearchDuty(s.researchDuty); setFilterParcours(s.parcours); setFilterDateStart(s.dateStart);
+    setFilterDateEnd(s.dateEnd); setIdFilters(s.idFilters);
+    setUrlState({
+      search: s.search, presence: s.presence.join(','), ldap: s.ldap.join(','), status: '', validation: s.validation.join(','),
+      employer: s.employers.join(','), lab: s.labs.join(','), team: s.teams.join(','), membership: s.memberships.join(','),
+      grade: s.grades.join(','), contractType: s.contractTypes.join(','), pole: s.poles.join(','), parcours: s.parcours.join(','),
+      duty: s.researchDuty.join(','),
+    });
+  };
+
   /** « Clear all » of the filter bar: every filter except the search, in a single URL update. */
   const clearFilters = () => {
     setFilterPresence([]); setFilterLdap([]); setFilterValidation([]); setFilterEmployers([]); setFilterLabs([]); setFilterTeams([]);
@@ -283,9 +331,10 @@ export function useResearcherFilters(researchers: Researcher[], parcoursSignals:
     filterDateEnd, setFilterDateEnd,
     idFilters, setIdFilters,
     clearFilters,
+    filterState, applyFilters,
     employers, labs, teams, offReferenceTeams, grades, contractTypes, poles, allGroups,
     sortedResearchers, paginatedResearchers, totalPages,
-    sortConfig, handleSort,
+    sortConfig, handleSort, setSortConfig,
     currentPage, setCurrentPage,
   };
 }

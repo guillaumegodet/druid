@@ -19,6 +19,12 @@ données à exécuter au déploiement).
   y a plusieurs noms possibles, il demande lequel. Chaque action s'affiche dans la conversation, l'écran souligne ce qui
   a changé et un bandeau permet d'annuler. Le panneau se cale à droite sur grand écran. Aucune écriture en base à ce
   stade.
+- **L'assistant sur la liste et la fiche des chercheurs.** Sur la liste, il filtre (labo, équipe, présence, employeur,
+  type d'appartenance, grade, confirmation, identifiants présents, période) et trie. Sur la fiche, il pré-remplit les
+  identifiants (ORCID, IdRef, IdHAL, IdHAL_i, Scopus, avec la clé de contrôle de l'ORCID), l'emploi (employeur, dates)
+  et une appartenance (équipes, type, arrivée, départ ; dates imprécises acceptées). Rien n'est enregistré : la personne
+  vérifie le formulaire et clique sur « Enregistrer », que l'assistant met en évidence. Les champs venus du LDAP restent
+  intouchables.
 
 ### Modifié
 - **Tableau de bord : boutons, champs, cartes et titres de bloc du design system.** Tous les onglets (vue d'ensemble,
