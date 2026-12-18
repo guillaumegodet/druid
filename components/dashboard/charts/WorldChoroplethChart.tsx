@@ -9,6 +9,7 @@ import {
 } from '../EChartCard';
 import { useLingui } from '@lingui/react/macro';
 import { CountryItem } from '../internationalAggregates';
+import { Card } from '../../ui/card';
 
 /** Choropleth map of partner countries (single-hue sequential ramp). */
 export const WorldChoroplethChart: React.FC<{ data: CountryItem[] }> = ({ data }) => {
@@ -63,9 +64,9 @@ export const WorldChoroplethChart: React.FC<{ data: CountryItem[] }> = ({ data }
 
   if (!ready) {
     return (
-      <div className="glass-card h-[480px] flex items-center justify-center text-sm text-muted-foreground">
+      <Card className="h-[480px] flex items-center justify-center text-sm text-muted-foreground">
         <RefreshCw className="w-4 h-4 animate-spin mr-2" /> Chargement de la carte…
-      </div>
+      </Card>
     );
   }
 

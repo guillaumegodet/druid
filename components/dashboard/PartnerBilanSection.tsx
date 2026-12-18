@@ -19,6 +19,8 @@ import { numberLocale } from '../../lib/i18n';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { ThemeKeyAdder } from './ThemeKeyAdder';
+import { Card } from '../ui/card';
+import { Input } from '../ui/input';
 
 /**
  * Thematic AI analysis — step 1 « cadrage » (phase 3): free input of a
@@ -140,7 +142,7 @@ const ThemeFraming: React.FC<{
   const addCandidates = useMemo(() => [...candidates.subfields, ...candidates.topics], [candidates]);
 
   return (
-    <div className="glass-card p-4 flex flex-col gap-3">
+    <Card className="p-4 flex flex-col gap-3">
       <div>
         <h3 className="font-disp font-semibold text-[15px] text-foreground flex items-center gap-1.5">
           <Sparkles className="w-4 h-4" /> <Trans>Thematic analysis (AI)</Trans>
@@ -152,13 +154,12 @@ const ThemeFraming: React.FC<{
         </p>
       </div>
       <div className="flex flex-wrap gap-2">
-        <input
-          className="input-soft flex-1 min-w-[240px] py-1.5 text-sm"
+        <Input
+          className="flex-1 min-w-[240px] py-1.5 text-sm"
           placeholder={t`e.g. maritime decarbonisation, AI and health…`}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && analyze()}
-        />
+          onKeyDown={(e) => e.key === 'Enter' && analyze()} />
         <button
           type="button"
           onClick={analyze}
@@ -231,7 +232,7 @@ const ThemeFraming: React.FC<{
 
           {synthResult && themeBilan && themeBilan.total > 0 && (
             <div className="flex flex-col gap-4 pt-1">
-              <div className="glass-card-strong p-4 flex flex-col gap-2">
+              <Card variant="strong" className="p-4 flex flex-col gap-2">
                 <p className="text-sm text-foreground whitespace-pre-line">
                   {synthResult.synthesis}
                 </p>
@@ -246,7 +247,7 @@ const ThemeFraming: React.FC<{
                     <Trans>View the {themeBilan.total.toLocaleString(numberLocale())} publications</Trans>
                   </button>
                 )}
-              </div>
+              </Card>
 
               <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
                 <div className="lg:col-span-2">
@@ -293,7 +294,7 @@ const ThemeFraming: React.FC<{
           )}
         </div>
       )}
-    </div>
+    </Card>
   );
 };
 
@@ -349,16 +350,16 @@ export const PartnerBilanSection: React.FC<{
       />
 
       {bilan && bilan.total === 0 && (
-        <div className="glass-card p-6 text-sm text-muted-foreground">
+        <Card className="p-6 text-sm text-muted-foreground">
           {selected.length > 1
             ? t`No joint publication with this group of institutions over the displayed period.`
             : t`No joint publication with this institution over the displayed period.`}
-        </div>
+        </Card>
       )}
 
       {bilan && bilan.total > 0 && (
         <div className="flex flex-col gap-4">
-          <div className="glass-card-strong p-4 flex flex-wrap items-center justify-between gap-3">
+          <Card variant="strong" className="p-4 flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-foreground-secondary">
               <strong className="text-foreground">
                 {bilan.total.toLocaleString(numberLocale())}
@@ -376,7 +377,7 @@ export const PartnerBilanSection: React.FC<{
                 <Trans>View the {bilan.total.toLocaleString(numberLocale())} publications</Trans>
               </button>
             )}
-          </div>
+          </Card>
 
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
             <div className="lg:col-span-2">

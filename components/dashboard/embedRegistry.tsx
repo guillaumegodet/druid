@@ -117,6 +117,7 @@ import {
   CountryRegions, CountryThirdCountries, CountryUnits, type CountryChartProps,
 } from './CountryCharts';
 import type { TeamRadarLevel } from './structureAggregates';
+import { Card } from '../ui/card';
 
 interface EmbedChartProps {
   dataset: DashboardDataset;
@@ -274,9 +275,9 @@ const countryEntry = (label: MessageDescriptor, C: React.FC<CountryChartProps>):
     );
     if (!focus) {
       return (
-        <div className="glass-card p-6 text-sm text-muted-foreground">
+        <Card className="p-6 text-sm text-muted-foreground">
           {i18n._(msg`Choose a partner country in the filters.`)}
-        </div>
+        </Card>
       );
     }
     return <C focus={focus} countryNames={p.dataset.countryNames} groupAffiliates={grouped} />;

@@ -10,6 +10,7 @@ import {
 import { Trans, useLingui } from '@lingui/react/macro';
 import { numberLocale } from '../../../lib/i18n';
 import type { CountryMapPoint, GeoBounds } from '../countryAggregates';
+import { Card } from '../../ui/card';
 
 /** Institutions named on the map (the others in the tooltip only). */
 const LABELLED = 8;
@@ -75,9 +76,9 @@ export const CountryMapChart: React.FC<{
 
   if (!ready) {
     return (
-      <div className="glass-card h-[520px] flex items-center justify-center text-sm text-muted-foreground">
+      <Card className="h-[520px] flex items-center justify-center text-sm text-muted-foreground">
         <RefreshCw className="w-4 h-4 animate-spin mr-2" /> <Trans>Loading the map…</Trans>
-      </div>
+      </Card>
     );
   }
 

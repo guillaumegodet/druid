@@ -18,6 +18,8 @@ import { numberLocale } from '../../lib/i18n';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
+import { Card } from '../ui/card';
+import { NativeSelect } from '../ui/native-select';
 
 const DIMENSIONS: { key: MarketDimension; label: MessageDescriptor }[] = [
   { key: 'country', label: msg`Country` },
@@ -177,7 +179,7 @@ export const MarketShareSection: React.FC<{
   }
 
   return (
-    <div className="glass-card p-5 flex flex-col gap-4">
+    <Card className="p-5 flex flex-col gap-4">
       <div>
         <h3 className="font-disp font-semibold text-[15px] text-foreground">
           <Trans>Market share and evolution</Trans>
@@ -205,21 +207,20 @@ export const MarketShareSection: React.FC<{
             </button>
           ))}
         </div>
-        <select
-          className="input-soft !w-auto py-1.5 pr-7 text-sm cursor-pointer"
+        <NativeSelect
+          className="w-auto py-1.5 pr-7 text-sm cursor-pointer"
           value=""
           onChange={(e) => {
             const v = e.target.value;
             if (v && !effective.includes(v)) setSelection([...effective, v]);
-          }}
-        >
+          }}>
           <option value="">{t`Add to the selection…`}</option>
           {index.ranking.slice(0, 60).map((v) => (
             <option key={v} value={v} disabled={effective.includes(v)}>
               {v}
             </option>
           ))}
-        </select>
+        </NativeSelect>
         <div className="flex flex-wrap items-center gap-1.5">
           {effective.map((v) => (
             <span
@@ -248,6 +249,6 @@ export const MarketShareSection: React.FC<{
           <ShareEvolution data={share.shareByYear} />
         </div>
       </div>
-    </div>
+    </Card>
   );
 };

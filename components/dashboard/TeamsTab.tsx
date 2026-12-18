@@ -24,6 +24,9 @@ import { numberLocale } from '../../lib/i18n';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { ThemeKeyAdder } from './ThemeKeyAdder';
+import { Card } from '../ui/card';
+import { Input } from '../ui/input';
+import { NativeSelect } from '../ui/native-select';
 
 /** Technical value of the « non assigné » filter (the displayed label is translated). */
 const TEAM_UNASSIGNED = '__unassigned__';
@@ -114,7 +117,7 @@ const MembersByTeamSection: React.FC<{
   const matched = rows.filter((r) => r.researcher).length;
 
   return (
-    <div className="glass-card flex flex-col">
+    <Card className="flex flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
         <div>
           <h3 className="font-disp font-semibold text-[15px] text-foreground">
@@ -125,12 +128,11 @@ const MembersByTeamSection: React.FC<{
             {researchers.length > 0 && <> · <Trans>{matched} with a record in People (click to open)</Trans></>}
           </p>
         </div>
-        <select
-          className="input-soft !w-auto py-1.5 pr-7 text-sm font-semibold cursor-pointer"
+        <NativeSelect
+          className="w-auto py-1.5 pr-7 text-sm font-semibold cursor-pointer"
           value={teamFilter}
           onChange={(e) => setTeamFilter(e.target.value)}
-          title={teamLabel}
-        >
+          title={teamLabel}>
           <option value={ALL_TEAMS}>{t`All ${teamLabel}s`}</option>
           {teams.map((tm) => (
             <option key={tm} value={tm}>
@@ -138,12 +140,12 @@ const MembersByTeamSection: React.FC<{
             </option>
           ))}
           <option value={TEAM_UNASSIGNED}>{unassignedLabel}</option>
-        </select>
+        </NativeSelect>
       </div>
 
       <div className="overflow-x-auto px-2 pb-3 max-h-[480px] overflow-y-auto">
         <table className="w-full text-sm">
-          <thead className="sticky top-0 bg-white/90 dark:bg-[#2b2a26]/95 backdrop-blur-sm">
+          <thead className="sticky top-0 bg-white/90 dark:bg-popover/95 backdrop-blur-sm">
             <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
               <th className="px-3 py-2"><Trans>Member</Trans></th>
               <th className="px-3 py-2 w-52"><Trans>Type</Trans></th>
@@ -179,7 +181,7 @@ const MembersByTeamSection: React.FC<{
           </tbody>
         </table>
       </div>
-    </div>
+    </Card>
   );
 };
 
@@ -314,14 +316,13 @@ const TeamRadarSection: React.FC<{ dataset: DashboardDataset; range: YearRange }
       </div>
       <label className="flex items-center gap-1.5 text-xs text-foreground-secondary">
         {t`Level:`}
-        <select
-          className="input-soft !w-auto !py-1 !px-2 text-xs font-semibold cursor-pointer"
+        <NativeSelect
+          className="w-auto py-1 px-2 text-xs font-semibold cursor-pointer"
           value={level}
-          onChange={(e) => setLevel(e.target.value as TeamRadarLevel)}
-        >
+          onChange={(e) => setLevel(e.target.value as TeamRadarLevel)}>
           <option value="subfield">{t`Subfield`}</option>
           <option value="topic">{t({ message: `Topic`, context: "OpenAlex" })}</option>
-        </select>
+        </NativeSelect>
       </label>
     </div>
   );
@@ -330,13 +331,12 @@ const TeamRadarSection: React.FC<{ dataset: DashboardDataset; range: YearRange }
     mode === 'ai' ? (
       <div className="flex flex-col gap-2 pt-1">
         <div className="flex flex-wrap gap-2">
-          <input
-            className="input-soft flex-1 min-w-[240px] py-1.5 text-sm"
+          <Input
+            className="flex-1 min-w-[240px] py-1.5 text-sm"
             placeholder={t`e.g. maritime decarbonisation, AI and health…`}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && analyze()}
-          />
+            onKeyDown={(e) => e.key === 'Enter' && analyze()} />
           <button
             type="button"
             onClick={analyze}
@@ -422,22 +422,22 @@ export const TeamsTab: React.FC<{
 
   if (!hasTeams(publications) && dataset.members.length === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-foreground">
+      <Card className="p-6 text-sm text-muted-foreground">
         <Trans>
           The teams of this structure are not filled in (no staff matched to authors). Add a staff file with teams in druid-biblio to enable this tab.
         </Trans>
-      </div>
+      </Card>
     );
   }
 
   if (!hasTeams(publications)) {
     return (
       <div className="flex flex-col gap-4">
-        <div className="glass-card p-6 text-sm text-muted-foreground">
+        <Card className="p-6 text-sm text-muted-foreground">
           <Trans>
             The publications of this structure are not yet matched to teams — only the member list is available.
           </Trans>
-        </div>
+        </Card>
         <MembersByTeamSection
           dataset={dataset}
           range={range}

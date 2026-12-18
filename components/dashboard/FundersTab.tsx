@@ -27,6 +27,8 @@ import type { MessageDescriptor } from '@lingui/core';
 import { saveCsv } from '../../lib/download';
 import { fmtNumber } from '../../lib/format';
 import { Pager, paginate } from './Pager';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
 
 const PAGE_SIZE = 25;
 
@@ -260,11 +262,11 @@ export const FundersTab: React.FC<{ dataset: DashboardDataset; range: YearRange 
 
   if (agg.fundedPubs === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-foreground">
+      <Card className="p-6 text-sm text-muted-foreground">
         <Trans>
           No funding data in the selection. Funders come from OpenAlex (funders/awards) and ANR/European projects declared in HAL — they may be missing from an old export or a poorly covered corpus.
         </Trans>
-      </div>
+      </Card>
     );
   }
 
@@ -314,7 +316,7 @@ export const FundersTab: React.FC<{ dataset: DashboardDataset; range: YearRange 
       {agg.byYear.length > 0 && <FundersYearChart data={agg.byYear} />}
 
       {/* ── Projects / grants table ── */}
-      <div className="glass-card flex flex-col">
+      <Card className="flex flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
           <div>
             <h3 className="font-disp font-semibold text-[15px] text-foreground">
@@ -324,14 +326,12 @@ export const FundersTab: React.FC<{ dataset: DashboardDataset; range: YearRange 
               <Plural value={agg.distinctProjects} one="# identified project" other="# identified projects" /> — <Trans>top {projects.length} by number of publications</Trans>
             </p>
           </div>
-          <button
-            type="button"
+          <Button size="lg"
             onClick={downloadProjectsCsv}
             title={tr`Export projects (CSV)`}
-            className="btn-pill px-3 py-1.5 text-[13px]"
-          >
+            className="px-3 py-1.5 text-[13px]">
             <Download className="w-4 h-4" /> CSV
-          </button>
+          </Button>
         </div>
         <div className="overflow-x-auto px-2 pb-2">
           <table className="w-full text-sm">
@@ -375,7 +375,7 @@ export const FundersTab: React.FC<{ dataset: DashboardDataset; range: YearRange 
           </table>
         </div>
         <Pager page={currentPage} pageCount={pageCount} onPage={setPage} />
-      </div>
+      </Card>
     </div>
   );
 };

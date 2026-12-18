@@ -32,6 +32,7 @@ import {
   type PeerSdgDistributionResponse,
   type SdgPeerSignature,
 } from './benchmarkAggregates';
+import { Card } from '../ui/card';
 
 /** Colours of the yearly series (top goals, then gray for « Other SDGs »). */
 export const sdgSeriesColors = (agg: SdgAggregates): string[] =>
@@ -229,13 +230,13 @@ const SdgPeerSection: React.FC<{ dataset: DashboardDataset; range: YearRange }> 
         </p>
       </div>
       {selectedPeerRors.length === 0 ? (
-        <div className="glass-card p-4 text-sm text-muted-foreground">
+        <Card className="p-4 text-sm text-muted-foreground">
           <Trans>First select a peer group in the Benchmark view (Impact family).</Trans>
-        </div>
+        </Card>
       ) : selectedPeerRors.length > MAX_PEER_RORS ? (
-        <div className="glass-card p-4 text-sm text-muted-foreground">
+        <Card className="p-4 text-sm text-muted-foreground">
           <Trans>Group of {fmtNumber(selectedPeerRors.length)} institutions too large for this on-demand computation (max {MAX_PEER_RORS}) — reduce the selection in the Benchmark view.</Trans>
-        </div>
+        </Card>
       ) : (
         <>
           <button
@@ -249,9 +250,9 @@ const SdgPeerSection: React.FC<{ dataset: DashboardDataset; range: YearRange }> 
           {error && <div className="text-sm text-red-600 dark:text-red-400">{error}</div>}
           {signature.length > 0 && <SdgPeerSignatureChart data={signature} peerCount={selectedPeerRors.length} />}
           {peerData && signature.length === 0 && !loading && !error && (
-            <div className="glass-card p-4 text-sm text-muted-foreground">
+            <Card className="p-4 text-sm text-muted-foreground">
               <Trans>No goal with enough local publications over the selected period, or no goal known for the peer group.</Trans>
-            </div>
+            </Card>
           )}
         </>
       )}
@@ -262,7 +263,7 @@ const SdgPeerSection: React.FC<{ dataset: DashboardDataset; range: YearRange }> 
 const ImpactTable: React.FC<{ agg: SdgAggregates; onOpenList?: (filters: PubFilters) => void }> = ({ agg, onOpenList }) => {
   const { t: tr } = useLingui();
   return (
-    <div className="glass-card flex flex-col">
+    <Card className="flex flex-col">
       <div className="px-5 pt-4 pb-3">
         <h3 className="font-disp font-semibold text-[15px] text-foreground"><Trans>Open access and impact by goal</Trans></h3>
         <p className="text-xs text-muted-foreground mt-0.5">
@@ -304,7 +305,7 @@ const ImpactTable: React.FC<{ agg: SdgAggregates; onOpenList?: (filters: PubFilt
           </tbody>
         </table>
       </div>
-    </div>
+    </Card>
   );
 };
 
@@ -328,9 +329,9 @@ export const SdgTab: React.FC<{
 
   if (!hasAny) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-foreground">
+      <Card className="p-6 text-sm text-muted-foreground">
         <Trans>No Sustainable Development Goal in this export: regenerate the dashboard of the structure (druid-biblio harvests the OpenAlex field since 2026-10-22).</Trans>
-      </div>
+      </Card>
     );
   }
 
@@ -406,7 +407,7 @@ export const SdgTab: React.FC<{
                 onClick={() => setGroupMode(k)}
                 className={`px-3 py-1 rounded-full text-[12px] font-semibold border transition-colors ${
                   groupMode === k
-                    ? 'bg-ink text-white border-ink dark:bg-[#f5f2ea] dark:text-[#1c1a14] dark:border-[#f5f2ea]'
+                    ? 'bg-foreground text-background border-foreground'
                     : 'bg-white/60 dark:bg-white/10 border-ink/10 dark:border-white/15 text-foreground-secondary hover:text-foreground'
                 }`}
               >

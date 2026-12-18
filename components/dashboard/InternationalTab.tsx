@@ -27,9 +27,10 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { subTabClass } from './subTabClass';
+import { Card } from '../ui/card';
 
 const Empty: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div className="glass-card p-6 text-sm text-muted-foreground">{children}</div>
+  <Card className="p-6 text-sm text-muted-foreground">{children}</Card>
 );
 
 /** Key figures when the tab opens: intl/national evolution, world map,

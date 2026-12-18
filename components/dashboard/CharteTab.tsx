@@ -22,6 +22,10 @@ import { inYear } from './yearRange';
 import { subTabClass } from './subTabClass';
 import { Pager, paginate } from './Pager';
 import { DoiTitle } from './DoiTitle';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
+import { Input } from '../ui/input';
+import { SectionLabel } from '../ui/section-label';
 
 const PAGE_SIZE = 25;
 
@@ -325,7 +329,7 @@ const SignaturesTable: React.FC<{
   ];
 
   return (
-    <div className="glass-card flex flex-col">
+    <Card className="flex flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
         <div>
           <h3 className="font-disp font-semibold text-[15px] text-foreground">
@@ -351,18 +355,17 @@ const SignaturesTable: React.FC<{
               </button>
             ))}
           </div>
-          <input
-            className="input-soft !w-64 py-1.5 text-sm"
+          <Input
+            className="w-64 py-1.5 text-sm"
             placeholder={t`Search in the signature…`}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
               setPage(0);
-            }}
-          />
-          <button type="button" onClick={downloadCsv} title={t`Download the list (CSV)`} className="btn-pill px-3 py-1.5 text-[13px]">
+            }} />
+          <Button size="lg" onClick={downloadCsv} title={t`Download the list (CSV)`} className="px-3 text-[13px]">
             <Download className="w-4 h-4" /> CSV
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -413,7 +416,7 @@ const SignaturesTable: React.FC<{
       </div>
 
       <Pager page={currentPage} pageCount={pageCount} onPage={setPage} />
-    </div>
+    </Card>
   );
 };
 
@@ -435,11 +438,11 @@ export const CharteTab: React.FC<{
 
   if (agg.analysable === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-foreground">
+      <Card className="p-6 text-sm text-muted-foreground">
         <Trans>
           Compliance not computed for this structure: it requires the raw OpenAlex affiliations (column missing from old ETLs — rerun the ETL) and a signature model in the Nantes Université charter (appendix 2).
         </Trans>
-      </div>
+      </Card>
     );
   }
 
@@ -457,18 +460,18 @@ export const CharteTab: React.FC<{
         </Trans>
       </p>
       {dataset.charteModele && (
-        <div className="glass-card-strong px-4 py-3 text-sm">
-          <span className="section-label mr-2"><Trans>Reference model</Trans></span>
+        <Card variant="strong" className="px-4 py-3 text-sm">
+          <SectionLabel as="span" className="mr-2"><Trans>Reference model</Trans></SectionLabel>
           <code className="font-mono text-xs text-foreground">{dataset.charteModele}</code>
-        </div>
+        </Card>
       )}
       {dataset.charteComposite && (
-        <div className="glass-card-strong px-4 py-3 text-sm text-foreground-secondary">
-          <span className="section-label mr-2"><Trans>Aggregated monitoring</Trans></span>
+        <Card variant="strong" className="px-4 py-3 text-sm text-foreground-secondary">
+          <SectionLabel as="span" className="mr-2"><Trans>Aggregated monitoring</Trans></SectionLabel>
           <Trans>
             This structure has no official signature of its own: each publication is assessed against the charter model of <strong>its lab</strong>, and the indicators below are the sum of the member labs' monitoring.
           </Trans>
-        </div>
+        </Card>
       )}
 
       {/* Compliance threshold */}
@@ -559,11 +562,11 @@ export const CharteTab: React.FC<{
             onSelect={onOpenList ? (team) => onOpenList({ team, charterCompliant: true, charteSeuil: seuil }) : undefined}
           />
         ) : (
-          <div className="glass-card p-6 text-sm text-muted-foreground">
+          <Card className="p-6 text-sm text-muted-foreground">
             <Trans>
               Compliance by team unavailable: no team with at least 3 analysable publications (staff not matched?).
             </Trans>
-          </div>
+          </Card>
         )}
       </div>
 

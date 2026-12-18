@@ -16,6 +16,8 @@ import {
 } from './staffAggregates';
 import { saveCsv } from '../../lib/download';
 import { fmtNumber } from '../../lib/format';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
 
 /** Fixed colour slot of each category, the same in every chart of the section. */
 const CATEGORY_SLOT: Record<CategoryKey, number> = { permanent: 3, non_permanent: 1, doctorant: 0, emeritus: 5, none: 7 };
@@ -79,7 +81,7 @@ export const StaffFilterBar: React.FC<{
   ];
   const same = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
   return (
-    <div className="glass-card p-4 flex flex-col gap-3">
+    <Card className="p-4 flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
         <span className={groupLabel}><Trans>Presets</Trans></span>
         {presets.map((p) => {
@@ -122,7 +124,7 @@ export const StaffFilterBar: React.FC<{
         <span className="text-[11px] font-semibold uppercase tracking-[.08em] text-muted-foreground"><Trans>Period</Trans></span>
         <YearRangeSelector bounds={periodBounds} range={period} onChange={onPeriodChange} />
       </div>
-    </div>
+    </Card>
   );
 };
 
@@ -289,10 +291,10 @@ export const StaffSection: React.FC<{
   return (
     <div className="flex flex-col gap-4">
       {period.end >= currentYear && (
-        <div className="glass-card p-3 flex items-start gap-2 text-xs text-foreground-secondary">
+        <Card className="p-3 flex items-start gap-2 text-xs text-foreground-secondary">
           <AlertTriangle className="w-4 h-4 shrink-0 text-status-external" />
           <Trans>The period includes {currentYear}, whose publications are not all harvested yet: the rate of that year is underestimated.</Trans>
-        </div>
+        </Card>
       )}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <KpiCard label={t`Headcount`} value={fmtNumber(kpis.headcount)} icon={<Users className="w-5 h-5" />} color={theme.series[3]}
@@ -353,14 +355,14 @@ export const StaffSection: React.FC<{
         />
       </div>
 
-      <div className="glass-card p-4 flex flex-col gap-3">
+      <Card className="p-4 flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-disp font-semibold text-[15px] text-foreground">
             <Trans>Rate by age bracket — table</Trans>
           </h3>
-          <button type="button" className="btn-pill !h-8 px-3 text-xs inline-flex items-center gap-1.5" onClick={downloadCsv}>
+          <Button size="sm" className="gap-1.5" onClick={downloadCsv}>
             <Download className="w-3.5 h-3.5" /> <Trans>Download CSV</Trans>
-          </button>
+          </Button>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -407,7 +409,7 @@ export const StaffSection: React.FC<{
           <summary className="cursor-pointer font-semibold"><Trans>Method</Trans></summary>
           <p className="mt-1 leading-relaxed">{methodText}</p>
         </details>
-      </div>
+      </Card>
     </div>
   );
 };

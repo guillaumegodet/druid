@@ -13,6 +13,7 @@ import { useAxisReviews } from './axisReviewsHook';
 import { AxisReviewTable } from './AxisReviewTable';
 import { effectiveAxisOf } from '../../lib/publications/axisReviews';
 import { canWrite } from '../../lib/auth';
+import { Card } from '../ui/card';
 
 /**
  * Stable color per axis (config order), gray for « Autre / Non classé » and for an axis that
@@ -59,11 +60,11 @@ export const AxesTab: React.FC<{
 
   if (!hasAxes) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-foreground">
+      <Card className="p-6 text-sm text-muted-foreground">
         <Trans>
           No strategic axis defined for this structure: fill in<code className="font-mono text-xs mx-1">strategic_axes</code>(names + keywords) in its druid-biblio configuration then rerun the ETL.
         </Trans>
-      </div>
+      </Card>
     );
   }
 
@@ -132,7 +133,7 @@ export const AxesTab: React.FC<{
                 onClick={() => setTeamMode(k)}
                 className={`px-3 py-1 rounded-full text-[12px] font-semibold border transition-colors ${
                   teamMode === k
-                    ? 'bg-ink text-white border-ink dark:bg-[#f5f2ea] dark:text-[#1c1a14] dark:border-[#f5f2ea]'
+                    ? 'bg-foreground text-background border-foreground'
                     : 'bg-white/60 dark:bg-white/10 border-ink/10 dark:border-white/15 text-foreground-secondary hover:text-foreground'
                 }`}
               >
@@ -152,7 +153,7 @@ export const AxesTab: React.FC<{
       )}
 
       {/* ── Keywords per axis ── */}
-      <div className="glass-card p-5 flex flex-col gap-2">
+      <Card className="p-5 flex flex-col gap-2">
         <h3 className="font-disp font-semibold text-[15px] text-foreground">
           <Trans>Keywords by strategic axis</Trans>
         </h3>
@@ -186,14 +187,14 @@ export const AxesTab: React.FC<{
             )}
           </details>
         ))}
-      </div>
+      </Card>
 
       {/* ── Curation: axis reviews ── */}
       {reviews.supported ? (
         reviews.error ? (
-          <div className="glass-card p-5 text-sm text-foreground-secondary">
+          <Card className="p-5 text-sm text-foreground-secondary">
             <Trans>Curation unavailable ({reviews.error}) — the classifications shown are those of the ETL.</Trans>
-          </div>
+          </Card>
         ) : (
           <AxisReviewTable
             publications={dataset.publications}
@@ -205,9 +206,9 @@ export const AxesTab: React.FC<{
           />
         )
       ) : reviews.supported === null ? (
-        <div className="glass-card p-5 flex items-center gap-2 text-sm text-muted-foreground">
+        <Card className="p-5 flex items-center gap-2 text-sm text-muted-foreground">
           <RefreshCw className="w-4 h-4 animate-spin" /> <Trans>Loading the curation…</Trans>
-        </div>
+        </Card>
       ) : null}
     </div>
   );

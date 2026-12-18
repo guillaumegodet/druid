@@ -1,6 +1,8 @@
 import React from 'react';
 import { YearRange } from './overviewAggregates';
 import { Trans } from '@lingui/react/macro';
+import { fieldClass } from '../ui/fieldStyles';
+import { cn } from '../../lib/utils';
 
 interface Props {
   bounds: { min: number; max: number };
@@ -14,7 +16,7 @@ export const YearRangeSelector: React.FC<Props> = ({ bounds, range, onChange }) 
   for (let y = bounds.min; y <= bounds.max; y++) years.push(y);
 
   const selectClass =
-    'input-soft !w-auto py-1.5 pr-7 text-sm font-semibold cursor-pointer';
+    cn(fieldClass, 'w-auto py-1.5 pr-7 text-sm font-semibold cursor-pointer');
 
   return (
     <div className="flex items-center gap-2 text-sm text-foreground-secondary">

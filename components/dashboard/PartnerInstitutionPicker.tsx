@@ -3,6 +3,8 @@ import { Search, X, Building2 } from 'lucide-react';
 import { PartnerCatalogEntry } from './collabAggregates';
 import type { PartnerGroup } from './consortia';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
+import { Card } from '../ui/card';
+import { Input } from '../ui/input';
 
 /**
  * Search + manual selection of partner institutions (national or
@@ -61,7 +63,7 @@ export const PartnerInstitutionPicker: React.FC<{
   }, [catalog, query, selected]);
 
   return (
-    <div className="glass-card p-4 flex flex-col gap-3">
+    <Card className="p-4 flex flex-col gap-3">
       <div>
         <h3 className="font-disp font-semibold text-[15px] text-foreground flex items-center gap-1.5">
           <Building2 className="w-4 h-4" /> {label}
@@ -85,14 +87,13 @@ export const PartnerInstitutionPicker: React.FC<{
       )}
       <div className="relative">
         <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
-        <input
-          className="input-soft !w-full !pl-8 py-1.5 text-sm"
+        <Input
+          className="w-full pl-8 py-1.5 text-sm"
           placeholder={placeholder}
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
+          onChange={(e) => setQuery(e.target.value)} />
         {matches.length > 0 && (
-          <div className="absolute z-10 mt-1 w-full glass-card-strong p-1 flex flex-col gap-0.5 max-h-64 overflow-y-auto">
+          <Card variant="strong" className="absolute z-10 mt-1 w-full p-1 flex flex-col gap-0.5 max-h-64 overflow-y-auto">
             {matches.map((c) => (
               <button
                 key={c.key}
@@ -112,7 +113,7 @@ export const PartnerInstitutionPicker: React.FC<{
                 <span className="text-xs text-muted-foreground shrink-0"><Plural value={c.count} one="# pub" other="# pubs" /></span>
               </button>
             ))}
-          </div>
+          </Card>
         )}
       </div>
       {selectedEntries.length > 0 && (
@@ -138,6 +139,6 @@ export const PartnerInstitutionPicker: React.FC<{
           </button>
         </div>
       )}
-    </div>
+    </Card>
   );
 };

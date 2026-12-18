@@ -6,6 +6,7 @@ import { YearRange } from './overviewAggregates';
 import { PubFilters } from './publicationFilters';
 import { PublicationsListTab } from './PublicationsListTab';
 import { Dialog, DialogContent } from '../ui/dialog';
+import { Button } from '../ui/button';
 
 /**
  * Drill-down from a chart (onOpenList): the pre-filtered publication list opens over the
@@ -26,7 +27,7 @@ export const PublicationsListModal: React.FC<{
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent variant="bare" className="glass-card-strong max-w-6xl max-h-[90vh] overflow-y-auto bg-white/95 dark:bg-[#33312c]" aria-label={t`Publication list`}>
+      <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto p-0" aria-label={t`Publication list`}>
         <PublicationsListTab
           dataset={dataset}
           range={range}
@@ -35,14 +36,12 @@ export const PublicationsListModal: React.FC<{
           embedded
           headerActions={
             <>
-              <button
-                type="button"
+              <Button size="lg"
                 onClick={() => onOpenInTab(filters)}
                 title={t`Open in the « Publication list » tab`}
-                className="btn-pill px-3 py-1.5 text-[13px]"
-              >
+                className="px-3 py-1.5 text-[13px]">
                 <ArrowUpRight className="w-4 h-4" /> <Trans>Open in the tab</Trans>
-              </button>
+              </Button>
               <button
                 type="button"
                 onClick={onClose}

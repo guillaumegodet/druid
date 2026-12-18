@@ -8,6 +8,7 @@ import {
   useWorldMap,
 } from '../EChartCard';
 import { Trans, useLingui } from '@lingui/react/macro';
+import { Card } from '../../ui/card';
 
 interface Point {
   name: string;
@@ -67,9 +68,9 @@ export const FranceMapChart: React.FC<{ points: Point[] }> = ({ points }) => {
 
   if (!ready) {
     return (
-      <div className="glass-card h-[520px] flex items-center justify-center text-sm text-muted-foreground">
+      <Card className="h-[520px] flex items-center justify-center text-sm text-muted-foreground">
         <RefreshCw className="w-4 h-4 animate-spin mr-2" /> <Trans>Loading the map…</Trans>
-      </div>
+      </Card>
     );
   }
 

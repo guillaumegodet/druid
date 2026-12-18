@@ -58,6 +58,9 @@ import { DASHBOARD_TAB_HELP } from '../lib/helpLinks';
 import { fmtNumber } from '../lib/format';
 import { subTabClass } from './dashboard/subTabClass';
 import { Tabs, TabsList, TabsTrigger } from './ui/tabs';
+import { Button } from './ui/button';
+import { Card } from './ui/card';
+import { NativeSelect } from './ui/native-select';
 
 interface DashboardPageProps {
   /** druid-biblio slug to preselect (e.g. from a Structure record); null = default. */
@@ -435,12 +438,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         </div>
         <div className="flex flex-wrap items-center gap-3" data-agent-target="dashboard-controls">
           {slugs.length > 1 && (
-            <select
-              className="input-soft !w-auto py-1.5 pr-7 text-sm font-semibold cursor-pointer"
+            <NativeSelect
+              className="w-auto py-1.5 pr-7 text-sm font-semibold cursor-pointer"
               value={slug ?? ''}
               onChange={(e) => setSlug(e.target.value)}
-              title={t`Structure or group`}
-            >
+              title={t`Structure or group`}>
               <optgroup label={t`Structures`}>
                 {slugs.filter((s) => !groupSlugs.includes(s)).map((s) => (
                   <option key={s} value={s}>
@@ -457,12 +459,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   ))}
                 </optgroup>
               )}
-            </select>
+            </NativeSelect>
           )}
           {isAdmin && onOpenAdmin && slug && !groupSlugs.includes(slug) && (
-            <button type="button" className="btn-pill !h-9 px-3 text-xs" onClick={() => onOpenAdmin(slug)} title={t`Open the ETL console on this structure`}>
+            <Button size="sm" onClick={() => onOpenAdmin(slug)} title={t`Open the ETL console on this structure`}>
               <Settings className="w-3.5 h-3.5" /> <Trans>Configure</Trans>
-            </button>
+            </Button>
           )}
           {/* Period and scope do not apply to the live views (media monitoring with its own
               period, directory headcount as of today). */}
@@ -500,26 +502,22 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             <YearRangeSelector bounds={bounds} range={range} onChange={setRange} />
           )}
           {data && (
-            <button
-              type="button"
+            <Button size="lg"
               onClick={copyLink}
               title={t`Copy the link to this view (structure, tab, period, scope)`}
-              className="btn-pill px-3 py-1.5 text-[13px]"
-            >
+              className="px-3 py-1.5 text-[13px]">
               {linkCopied ? <Check className="w-4 h-4 text-pixel-teal" /> : <Link2 className="w-4 h-4" />}
               {linkCopied ? t`Copied!` : t`Copy link`}
-            </button>
+            </Button>
           )}
           {data && (
-            <button
-              type="button"
+            <Button size="lg"
               onClick={() => setReportOpen(true)}
               title={t`Create a report from this dashboard (editable, then exported as PDF)`}
-              className="btn-pill px-3 py-1.5 text-[13px]"
-            >
+              className="px-3 py-1.5 text-[13px]">
               <FileText className="w-4 h-4" />
               <Trans>PDF report</Trans>
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -573,7 +571,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             </div>
           )}
           {!loading && error && (
-            <div className="glass-card p-6 flex items-start gap-3 text-sm text-foreground-secondary">
+            <Card className="p-6 flex items-start gap-3 text-sm text-foreground-secondary">
               <AlertCircle className="w-5 h-5 shrink-0 text-status-external" />
               <div>
                 {error === 'no-data' ? (
@@ -584,7 +582,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   <Trans>Error loading data: {error}</Trans>
                 )}
               </div>
-            </div>
+            </Card>
           )}
           {!loading && scopedData && slug && (
             <AddToReportContext.Provider value={addToReport}>

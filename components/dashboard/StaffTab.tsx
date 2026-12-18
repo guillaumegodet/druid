@@ -14,6 +14,7 @@ import {
   AGE_GROUPS, AgeGroup, CountRow, IDENTIFIER_KEYS, IdentifierKey, PRESENCE_SLICES, PresenceSlice,
   ageGroups, directoryKpis, genderBreakdown, identifierCoverage, presenceBreakdown, primaryLabOf, stillPresentByEmployer, topCounts,
 } from '../../lib/staffDirectoryAggregates';
+import { Button } from '../ui/button';
 
 
 /** Donut of named slices (presence, gender). */
@@ -217,9 +218,9 @@ export const StaffTab: React.FC<{
           </Trans>
         </p>
         {onOpenPeople && (
-          <button type="button" className="btn-pill !h-8 px-3 text-xs" onClick={onOpenPeople}>
+          <Button size="sm" onClick={onOpenPeople}>
             <ArrowUpRight className="w-3.5 h-3.5" /> <Trans>Open the list in People</Trans>
-          </button>
+          </Button>
         )}
       </div>
 

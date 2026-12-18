@@ -4,6 +4,8 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import type { DashboardFamily, DashboardFamilyDef } from './dashboardNav';
 import type { DashboardTab } from '../../lib/navTabs';
 import { FAMILY_ICONS } from './familyIcons';
+import { Card } from '../ui/card';
+import { SectionLabel } from '../ui/section-label';
 
 /**
  * « Explore the analyses » — one card per family at the foot of the overview, with the views
@@ -21,14 +23,14 @@ export const ExploreGrid: React.FC<{
   if (families.length === 0) return null;
   return (
     <section className="flex flex-col gap-2">
-      <h3 className="section-label px-1"><Trans>Explore the analyses</Trans></h3>
+      <SectionLabel as="h3" className="px-1"><Trans>Explore the analyses</Trans></SectionLabel>
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
         {families.map((f) => {
           const Icon = FAMILY_ICONS[f.key];
           const figure = figures[f.key];
           const first = f.tabs[0].key;
           return (
-            <div key={f.key} className="glass-card-strong p-4 flex flex-col gap-3">
+            <Card variant="strong" key={f.key} className="p-4 flex flex-col gap-3">
               <button
                 type="button"
                 onClick={() => onNavigate(first)}
@@ -66,7 +68,7 @@ export const ExploreGrid: React.FC<{
                   ))}
                 </div>
               )}
-            </div>
+            </Card>
           );
         })}
       </div>

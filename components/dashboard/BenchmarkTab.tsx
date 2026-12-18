@@ -44,6 +44,9 @@ import { i18n, type MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { fmtDate, fmtNumber } from '../../lib/format';
+import { Card } from '../ui/card';
+import { Input } from '../ui/input';
+import { NativeSelect } from '../ui/native-select';
 
 
 /** Short HTML ordinal for ECharts tooltips (« 42<sup>e</sup> » / « 42<sup>nd</sup> »). */
@@ -451,7 +454,7 @@ const PeerGroupPicker: React.FC<{
   }, [peers, query, selected, ownRor]);
 
   return (
-    <div className="glass-card p-4 flex flex-col gap-3">
+    <Card className="p-4 flex flex-col gap-3">
       <div>
         <h3 className="font-disp font-semibold text-[15px] text-foreground flex items-center gap-1.5">
           <Users className="w-4 h-4" /> <Trans>Comparable universities</Trans>
@@ -480,14 +483,13 @@ const PeerGroupPicker: React.FC<{
       )}
       <div className="relative">
         <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
-        <input
-          className="input-soft !w-full !pl-8 py-1.5 text-sm"
+        <Input
+          className="w-full pl-8 py-1.5 text-sm"
           placeholder={t`Search for a university or a country…`}
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
+          onChange={(e) => setQuery(e.target.value)} />
         {matches.length > 0 && (
-          <div className="absolute z-10 mt-1 w-full glass-card-strong p-1 flex flex-col gap-0.5 max-h-64 overflow-y-auto">
+          <Card variant="strong" className="absolute z-10 mt-1 w-full p-1 flex flex-col gap-0.5 max-h-64 overflow-y-auto">
             {matches.map((p) => (
               <button
                 key={p.ror}
@@ -502,7 +504,7 @@ const PeerGroupPicker: React.FC<{
                 <span className="text-xs text-muted-foreground ml-1.5">{p.country}</span>
               </button>
             ))}
-          </div>
+          </Card>
         )}
       </div>
       {selectedPeers.length > 0 && (
@@ -537,13 +539,12 @@ const PeerGroupPicker: React.FC<{
             </h4>
           </div>
           <div className="flex items-center gap-2">
-            <input
-              className="input-soft flex-1 py-1.5 text-sm"
+            <Input
+              className="flex-1 py-1.5 text-sm"
               placeholder={t`Name of this list (e.g. “My Euniwell”)…`}
               value={groupName}
               onChange={(e) => setGroupName(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && saveGroup()}
-            />
+              onKeyDown={(e) => e.key === 'Enter' && saveGroup()} />
             <button
               type="button"
               onClick={saveGroup}
@@ -585,7 +586,7 @@ const PeerGroupPicker: React.FC<{
           )}
         </div>
       )}
-    </div>
+    </Card>
   );
 };
 
@@ -600,7 +601,7 @@ const PeerComparisonTable: React.FC<{
   void li.locale;
   const keys = LEIDEN_ORDER.filter((k) => ownIndicators[k] != null);
   return (
-    <div className="glass-card p-4 overflow-x-auto">
+    <Card className="p-4 overflow-x-auto">
       <table className="w-full text-sm border-collapse">
         <thead>
           <tr className="border-b border-line">
@@ -641,7 +642,7 @@ const PeerComparisonTable: React.FC<{
           ))}
         </tbody>
       </table>
-    </div>
+    </Card>
   );
 };
 
@@ -693,7 +694,7 @@ const WeightingPanel: React.FC<{
   };
 
   return (
-    <div className="glass-card p-4 flex flex-col gap-4">
+    <Card className="p-4 flex flex-col gap-4">
       <div>
         <h3 className="font-disp font-semibold text-[15px] text-foreground flex items-center gap-1.5">
           <SlidersHorizontal className="w-4 h-4" /> <Trans>Weighting — composite score</Trans>
@@ -801,13 +802,12 @@ const WeightingPanel: React.FC<{
 
       <div className="flex flex-col gap-2 pt-1 border-t border-line/60">
         <div className="flex items-center gap-2">
-          <input
-            className="input-soft flex-1 py-1.5 text-sm"
+          <Input
+            className="flex-1 py-1.5 text-sm"
             placeholder={t`Name of this view (e.g. “Excellence 2026”)…`}
             value={viewName}
             onChange={(e) => setViewName(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && saveView()}
-          />
+            onKeyDown={(e) => e.key === 'Enter' && saveView()} />
           <button
             type="button"
             onClick={saveView}
@@ -840,7 +840,7 @@ const WeightingPanel: React.FC<{
           </div>
         )}
       </div>
-    </div>
+    </Card>
   );
 };
 
@@ -902,7 +902,7 @@ const SynthesisHeader: React.FC<{
   })();
 
   return (
-    <div className="glass-card-strong p-5 flex flex-col sm:flex-row gap-4 sm:items-center">
+    <Card variant="strong" className="p-5 flex flex-col sm:flex-row gap-4 sm:items-center">
       <div className="shrink-0 w-14 h-14 rounded-2xl grid place-items-center bg-accent/25 text-foreground">
         <Compass className="w-7 h-7" />
       </div>
@@ -914,7 +914,7 @@ const SynthesisHeader: React.FC<{
         )}
         <p className="text-sm text-foreground leading-snug">{sentence}</p>
       </div>
-    </div>
+    </Card>
   );
 };
 
@@ -1161,11 +1161,11 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
 
   if (!dataset.benchmark) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-foreground">
+      <Card className="p-6 text-sm text-muted-foreground">
         <Trans>
           The Benchmark is only available at institution level (positioning built to match the granularity of the Leiden Ranking Open Edition) — this structure is not eligible, or the matching OpenAlex institution could not be resolved.
         </Trans>
-      </div>
+      </Card>
     );
   }
 
@@ -1280,18 +1280,17 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
               <HelpTip text={tr`In “all publications” mode, the headline normalised indicator changes nature: PP_10_cits (share of publications with ≥ 10 citations, absolute threshold) replaces PP_top10/MNCS (field-normalised percentile), unavailable outside the core subset. These are not equivalent indicators — the custom peer group and the composite score below are still computed in core mode.`} />
             </div>
             {leiden.domains.length > 0 && (
-              <select
+              <NativeSelect
                 value={selectedDomain ?? ''}
                 onChange={(e) => setSelectedDomain(e.target.value || null)}
-                className="input-soft text-xs py-1.5"
-              >
+                className="text-xs py-1.5">
                 <option value="">{tr`All fields (whole institution)`}</option>
                 {leiden.domains.map((d) => (
                   <option key={d.name} value={d.name}>
                     {d.name}
                   </option>
                 ))}
-              </select>
+              </NativeSelect>
             )}
           </div>
 
@@ -1369,11 +1368,11 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
           </CollapsibleSection>
         </>
       ) : (
-        <div className="glass-card p-4 text-sm text-muted-foreground">
+        <Card className="p-4 text-sm text-muted-foreground">
           <Trans>
             Leiden Ranking Open Edition reference set not yet imported on the ETL side — only the direct OpenAlex positioning is available for now (see §4.3 of the framing note and <code className="font-mono text-xs">scripts/import_leiden_reference.py</code>).
           </Trans>
-        </div>
+        </Card>
       )}
 
       {/* ── Profil disciplinaire ────────────────────────────────────────── */}
@@ -1393,18 +1392,18 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
         profile.signature.length > 0 ? (
           <SignatureChart data={profile.signature} />
         ) : (
-          <div className="glass-card p-4 text-sm text-muted-foreground">
+          <Card className="p-4 text-sm text-muted-foreground">
             <Trans>
               No subfield reaches the threshold of {MIN_SIGNATURE_COUNT} publications over the selected period to compute a reliable disciplinary signature.
             </Trans>
-          </div>
+          </Card>
         )
       ) : (
-        <div className="glass-card p-4 text-sm text-muted-foreground">
+        <Card className="p-4 text-sm text-muted-foreground">
           <Trans>
             OpenAlex world reference (fields/subfields) not yet imported on the ETL side — the local disciplinary profile remains available above, without world comparison (see <code className="font-mono text-xs">scripts/import_openalex_topics_reference.py</code>).
           </Trans>
-        </div>
+        </Card>
       )}
 
       {leiden && (
@@ -1415,17 +1414,17 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
             </Trans>
           </p>
           {selectedPeerRors.length === 0 ? (
-            <div className="glass-card p-4 text-sm text-muted-foreground">
+            <Card className="p-4 text-sm text-muted-foreground">
               <Trans>
                 First select a peer group in the “Compare with chosen universities” section of the Scientific impact axis, above.
               </Trans>
-            </div>
+            </Card>
           ) : selectedPeerRors.length > MAX_PEER_TOPIC_RORS ? (
-            <div className="glass-card p-4 text-sm text-muted-foreground">
+            <Card className="p-4 text-sm text-muted-foreground">
               <Trans>
                 Group of {fmtNumber(selectedPeerRors.length)} institutions too large for this on-demand computation (max {MAX_PEER_TOPIC_RORS}) — reduce the selection above.
               </Trans>
-            </div>
+            </Card>
           ) : (
             <>
               <button
@@ -1447,11 +1446,11 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
                 <TopicPeerSignatureChart data={topicPeerSignature} peerCount={selectedPeerRors.length} />
               )}
               {peerTopicData && topicPeerSignature.length === 0 && !peerTopicLoading && !peerTopicError && (
-                <div className="glass-card p-4 text-sm text-muted-foreground">
+                <Card className="p-4 text-sm text-muted-foreground">
                   <Trans>
                     No usable common topic between the local corpus and the peer group over the selected period.
                   </Trans>
-                </div>
+                </Card>
               )}
             </>
           )}

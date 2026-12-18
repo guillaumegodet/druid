@@ -22,6 +22,9 @@ import { saveCsv } from '../../lib/download';
 import { subTabClass } from './subTabClass';
 import { Pager, paginate } from './Pager';
 import { DoiTitle } from './DoiTitle';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
+import { SectionLabel } from '../ui/section-label';
 
 const TEAM_UNKNOWN = 'Non identifié';
 // Local name kept: it is the placeholder of a translated message.
@@ -76,7 +79,7 @@ const ImpactGroupingSection: React.FC<{
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-3 px-1">
-        <h3 className="section-label"><Trans>Impact by team or researcher</Trans></h3>
+        <SectionLabel as="h3"><Trans>Impact by team or researcher</Trans></SectionLabel>
         <div className="flex items-center gap-1.5">
           {groupings.map(({ key, label }) => (
             <button key={key} type="button" className={subTabClass(grouping === key)} onClick={() => setGrouping(key)}>
@@ -91,9 +94,9 @@ const ImpactGroupingSection: React.FC<{
         )}
       </div>
       {rows.length === 0 ? (
-        <div className="glass-card p-6 text-sm text-muted-foreground">
+        <Card className="p-6 text-sm text-muted-foreground">
           <Trans>No FWCI data for this grouping over the period.</Trans>
-        </div>
+        </Card>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <FwciMeanByGroupChart rows={rows} exportName={`impact-fwci-${suffix}`} onSelect={onGroup} />
@@ -147,7 +150,7 @@ const TopPublicationsTable: React.FC<{ dataset: DashboardDataset; range: YearRan
   };
 
   return (
-    <div className="glass-card flex flex-col">
+    <Card className="flex flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
         <div>
           <h3 className="font-disp font-semibold text-[15px] text-foreground">
@@ -173,9 +176,9 @@ const TopPublicationsTable: React.FC<{ dataset: DashboardDataset; range: YearRan
               </button>
             ))}
           </div>
-          <button type="button" onClick={downloadCsv} title={t`Export as CSV`} className="btn-pill px-3 py-1.5 text-[13px]">
+          <Button size="lg" onClick={downloadCsv} title={t`Export as CSV`} className="px-3 text-[13px]">
             <Download className="w-4 h-4" /> CSV
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -222,7 +225,7 @@ const TopPublicationsTable: React.FC<{ dataset: DashboardDataset; range: YearRan
           <Pager page={currentPage} pageCount={pageCount} onPage={setPage} />
         </>
       )}
-    </div>
+    </Card>
   );
 };
 
@@ -247,9 +250,9 @@ export const ImpactTab: React.FC<{
             onSelect={onOpenList ? (key) => onOpenList({ quartile: key }) : undefined}
           />
         ) : (
-          <div className="glass-card p-6 text-sm text-muted-foreground">
+          <Card className="p-6 text-sm text-muted-foreground">
             <Trans>No Scimago-ranked journal over the period.</Trans>
-          </div>
+          </Card>
         )}
         <TopByYearChart
           data={agg.topByYear}

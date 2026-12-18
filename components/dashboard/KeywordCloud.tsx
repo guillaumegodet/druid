@@ -5,6 +5,7 @@ import { keywordFrequencies } from './keywordFrequencies';
 import { useVizTheme } from './EChartCard';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { numberLocale } from '../../lib/i18n';
+import { Card } from '../ui/card';
 
 const MAX_WORDS = 70;
 
@@ -43,9 +44,9 @@ export const KeywordCloud: React.FC<{
 
   if (freqs.length === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-foreground">
+      <Card className="p-6 text-sm text-muted-foreground">
         <Trans>No text (titles / topics) to generate the keyword cloud.</Trans>
-      </div>
+      </Card>
     );
   }
 
@@ -66,7 +67,7 @@ export const KeywordCloud: React.FC<{
   );
 
   return (
-    <div className="glass-card p-5 flex flex-col gap-3">
+    <Card className="p-5 flex flex-col gap-3">
       <div>
         <h3 className="font-disp font-semibold text-[15px] text-foreground">
           <Trans>Keyword cloud</Trans>
@@ -120,6 +121,6 @@ export const KeywordCloud: React.FC<{
           </tbody>
         </table>
       </details>
-    </div>
+    </Card>
   );
 };

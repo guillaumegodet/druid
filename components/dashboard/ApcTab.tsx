@@ -23,6 +23,8 @@ import { inYear } from './yearRange';
 import { subTabClass } from './subTabClass';
 import { Pager, paginate } from './Pager';
 import { DoiTitle } from './DoiTitle';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
 
 const PAGE_SIZE = 25;
 
@@ -448,7 +450,7 @@ const OpenApcSubTab: React.FC<{ data: OpenApcData }> = ({ data }) => {
           subtitle={tr`€ paid · label = number of APCs`} exportName="openapc-par-revue" />
       )}
 
-      <div className="glass-card flex flex-col">
+      <Card className="flex flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
           <div>
             <h3 className="font-disp font-semibold text-[15px] text-foreground">
@@ -458,9 +460,9 @@ const OpenApcSubTab: React.FC<{ data: OpenApcData }> = ({ data }) => {
               <Plural value={rows.length} one="# payment" other="# payments" /> — <Trans>source OpenAPC / SIFAC</Trans>
             </p>
           </div>
-          <button type="button" onClick={downloadCsv} title={tr`Export (CSV)`} className="btn-pill px-3 py-1.5 text-[13px]">
+          <Button size="lg" onClick={downloadCsv} title={tr`Export (CSV)`} className="px-3 text-[13px]">
             <Download className="w-4 h-4" /> CSV
-          </button>
+          </Button>
         </div>
         <div className="overflow-x-auto px-2 pb-2">
           <table className="w-full text-sm">
@@ -491,7 +493,7 @@ const OpenApcSubTab: React.FC<{ data: OpenApcData }> = ({ data }) => {
           </table>
         </div>
         <Pager page={currentPage} pageCount={pageCount} onPage={setPage} />
-      </div>
+      </Card>
     </div>
   );
 };
@@ -583,9 +585,9 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
       {/* ─────────────── Sub-tab 1: OpenAlex estimate ────────────────────── */}
       {sub === 'estimation' &&
         (agg.pubs.length === 0 ? (
-          <div className="glass-card p-6 text-sm text-muted-foreground">
+          <Card className="p-6 text-sm text-muted-foreground">
             <Trans>No publication with an estimated APC in the selection.</Trans>
-          </div>
+          </Card>
         ) : (
           <>
             <p className="text-sm text-foreground-secondary px-1">
@@ -631,9 +633,9 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
       {/* ─────────────── Sub-tab 2: publisher agreements (Elsevier) ──────────────── */}
       {sub === 'deal' &&
         (!hasDeal ? (
-          <div className="glass-card p-6 text-sm text-muted-foreground">
+          <Card className="p-6 text-sm text-muted-foreground">
             <Trans>No article under a publisher agreement in the selection. (Elsevier for now; other publishers will follow.)</Trans>
-          </div>
+          </Card>
         ) : (
           <>
             <p className="text-sm text-foreground-secondary px-1">
@@ -642,7 +644,7 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
               </Trans>
             </p>
 
-            <div className="glass-card px-5 pt-4 pb-4">
+            <Card className="px-5 pt-4 pb-4">
               <div className="flex items-center gap-2 mb-3">
                 <BadgeCheck className="w-4 h-4" style={{ color: t.series[1] }} />
                 <h3 className="font-disp font-semibold text-[14px] text-foreground">
@@ -679,12 +681,12 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
                   color={t.series[3]}
                 />
               </div>
-            </div>
+            </Card>
 
             {composite && byLabo.length > 0 && <ApcByLaboChart data={byLabo} />}
 
             {/* ── Detail of the articles under the agreement ── */}
-            <div className="glass-card flex flex-col">
+            <Card className="flex flex-col">
               <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
                 <div>
                   <h3 className="font-disp font-semibold text-[15px] text-foreground">
@@ -694,9 +696,9 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
                     <Plural value={dealRows.length} one="# Elsevier article, sorted by decreasing amount" other="# Elsevier articles, sorted by decreasing amount" />
                   </p>
                 </div>
-          <button type="button" onClick={downloadCsv} title={tr`Export the APC list (CSV)`} className="btn-pill px-3 py-1.5 text-[13px]">
+          <Button size="lg" onClick={downloadCsv} title={tr`Export the APC list (CSV)`} className="px-3 text-[13px]">
             <Download className="w-4 h-4" /> CSV
-          </button>
+          </Button>
         </div>
         <div className="overflow-x-auto px-2 pb-2">
           <table className="w-full text-sm">
@@ -789,7 +791,7 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
           </table>
         </div>
         <Pager page={currentPage} pageCount={pageCount} onPage={setPage} />
-            </div>
+            </Card>
           </>
         ))}
     </div>

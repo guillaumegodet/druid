@@ -36,6 +36,7 @@ import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { subTabClass } from './subTabClass';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
+import { Card } from '../ui/card';
 
 /** Stable color per collaboration category (consistent between donut and evolution). */
 function typologyColors(t: VizTheme): Record<string, string> {
@@ -207,9 +208,9 @@ const InternalCollabSection: React.FC<{
   const { t } = useLingui();
   if (agg.total === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-foreground">
+      <Card className="p-6 text-sm text-muted-foreground">
         <Trans>No publication concerned over the period.</Trans>
-      </div>
+      </Card>
     );
   }
   return (
@@ -364,9 +365,9 @@ export const CollaborationsTab: React.FC<{
       {sub === 'typology' && (
         <>
           {typology.typed === 0 ? (
-            <div className="glass-card p-6 text-sm text-muted-foreground">
+            <Card className="p-6 text-sm text-muted-foreground">
               <Trans>The collaboration typology is not filled in for this corpus (run <code className="font-mono text-xs">scripts/backfill_collaborations.py</code>).</Trans>
-            </div>
+            </Card>
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
               <div className="lg:col-span-2">
@@ -443,9 +444,9 @@ export const CollaborationsTab: React.FC<{
       {sub === 'national' && national && (
         <>
           {national.total === 0 ? (
-            <div className="glass-card p-6 text-sm text-muted-foreground">
+            <Card className="p-6 text-sm text-muted-foreground">
               <Trans>No national partners identified (run <code className="font-mono text-xs">scripts/backfill_collaborations.py</code>).</Trans>
-            </div>
+            </Card>
           ) : (
             <div className="flex flex-col gap-4">
               <p className="text-sm text-foreground-secondary px-1">

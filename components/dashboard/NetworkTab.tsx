@@ -17,6 +17,8 @@ import {
 import { hasCapability } from '../../lib/auth';
 import { doiUrl } from '../../lib/doi';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
+import { Card } from '../ui/card';
+import { Input } from '../ui/input';
 
 // URL parameters of the inter-lab mode (shareable link, docs/domaines/binomes-reseau.md).
 const URL_KEYS = ['labs', 'others', 'cross', 'large'] as const;
@@ -257,14 +259,13 @@ const InterLabToolbar: React.FC<{
         ))}
         <div className="relative">
           <Search className="w-3.5 h-3.5 absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground" />
-          <input
-            className="input-soft !w-40 !pl-7 py-1 text-xs"
+          <Input
+            className="w-40 pl-7 py-1 text-xs"
             placeholder={t`Other lab…`}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
+            onChange={(e) => setQuery(e.target.value)} />
           {matches.length > 0 && (
-            <div className="absolute z-10 mt-1 w-56 glass-card-strong p-1 flex flex-col gap-0.5 max-h-64 overflow-y-auto">
+            <Card variant="strong" className="absolute z-10 mt-1 w-56 p-1 flex flex-col gap-0.5 max-h-64 overflow-y-auto">
               {matches.map(({ lab, copubs }) => (
                 <button
                   key={lab.acronym}
@@ -276,7 +277,7 @@ const InterLabToolbar: React.FC<{
                   <span className="text-muted-foreground"><Plural value={copubs} one="# co-pub." other="# co-pubs" /></span>
                 </button>
               ))}
-            </div>
+            </Card>
           )}
         </div>
         {selected.length > 0 && (
@@ -344,7 +345,7 @@ export const CommonPublicationsPanel: React.FC<{
   const to = names.get(link.b) ?? link.b;
 
   return (
-    <div className="glass-card p-4 flex flex-col gap-2">
+    <Card className="p-4 flex flex-col gap-2">
       <div className="flex items-start justify-between gap-3">
         <h3 className="font-disp font-semibold text-[15px] text-foreground">
           <Trans>Co-publications {from} — {to}</Trans>
@@ -379,6 +380,6 @@ export const CommonPublicationsPanel: React.FC<{
           })}
         </ul>
       )}
-    </div>
+    </Card>
   );
 };

@@ -26,6 +26,10 @@ import { numberLocale } from '../../lib/i18n';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { saveCsv } from '../../lib/download';
 import { Pager, paginate } from './Pager';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
+import { Input } from '../ui/input';
+import { SectionLabel } from '../ui/section-label';
 
 const PAGE_SIZE = 25;
 
@@ -157,7 +161,7 @@ const AllJournalsTable: React.FC<{
   };
 
   return (
-    <div className="glass-card flex flex-col">
+    <Card className="flex flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
         <div>
           <h3 className="font-disp font-semibold text-[15px] text-foreground">
@@ -168,18 +172,17 @@ const AllJournalsTable: React.FC<{
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <input
-            className="input-soft !w-56 py-1.5 text-sm"
+          <Input
+            className="w-56 py-1.5 text-sm"
             placeholder={t`Journal, publisher or ISSN…`}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
               setPage(0);
-            }}
-          />
-          <button type="button" onClick={downloadCsv} title={t`Export the journal list (CSV)`} className="btn-pill px-3 py-1.5 text-[13px]">
+            }} />
+          <Button size="lg" onClick={downloadCsv} title={t`Export the journal list (CSV)`} className="px-3 text-[13px]">
             <Download className="w-4 h-4" /> CSV
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -267,7 +270,7 @@ const AllJournalsTable: React.FC<{
       </div>
 
       <Pager page={currentPage} pageCount={pageCount} onPage={setPage} />
-    </div>
+    </Card>
   );
 };
 
@@ -287,11 +290,11 @@ export const JournalsTab: React.FC<{
 
   if (agg.nbPubs === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-foreground">
+      <Card className="p-6 text-sm text-muted-foreground">
         <Trans>
           No publication in an identified journal over the period (journal articles only, HAL/arXiv-type repositories excluded).
         </Trans>
-      </div>
+      </Card>
     );
   }
 
@@ -343,7 +346,7 @@ export const JournalsTab: React.FC<{
       {slug === 'lemna' && agg.hasFnege && (
         <>
           <div className="flex flex-col gap-1 px-1 mt-2">
-            <h3 className="section-label"><Trans>FNEGE journal ranking</Trans></h3>
+            <SectionLabel as="h3"><Trans>FNEGE journal ranking</Trans></SectionLabel>
             <p className="text-sm text-foreground-secondary">
               <Trans>
                 FNEGE 2025 reference list (management sciences), applied by ISSN then journal title to the period's journal articles. “Unranked” = articles published in a journal absent from the list.
@@ -376,7 +379,7 @@ export const JournalsTab: React.FC<{
       {agg.hasAccessData ? (
         <>
           <div className="flex flex-col gap-1 px-1">
-            <h3 className="section-label"><Trans>Journal access at Nantes Université</Trans></h3>
+            <SectionLabel as="h3"><Trans>Journal access at Nantes Université</Trans></SectionLabel>
             <p className="text-sm text-foreground-secondary">
               <Trans>
                 <strong className="text-foreground">{agg.nbAccessible.toLocaleString(numberLocale())}</strong> publications ({pctAccessible}%) published in a journal accessible to Nantes Université researchers.
@@ -408,11 +411,11 @@ export const JournalsTab: React.FC<{
         </>
       ) : (
         <>
-          <div className="glass-card p-5 text-sm text-foreground-secondary">
+          <Card className="p-5 text-sm text-foreground-secondary">
             <Trans>
               Access enrichment not available for this structure — drop<code className="font-mono text-xs mx-1">journals_access.csv</code>in its druid-biblio folder to enable the breakdown by access. Meanwhile, OpenAlex open access / closed access breakdown:
             </Trans>
-          </div>
+          </Card>
           <div className="max-w-xl">
             <TeamDonutChart
               title={tr`OA status of the journal corpus`}

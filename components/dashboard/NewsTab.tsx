@@ -31,6 +31,11 @@ import { saveCsv } from '../../lib/download';
 import { fmtDate } from '../../lib/format';
 import { Pager, paginate } from './Pager';
 import { Tooltip } from '../ui/tooltip';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
+import { Input } from '../ui/input';
+import { NativeSelect } from '../ui/native-select';
+import { Textarea } from '../ui/textarea';
 
 // « Publications » / « Médias » toggle of the « Veille » tab (live OpenAlex monitoring
 // on one side, media_watch media mentions on the other).
@@ -52,7 +57,7 @@ const NewsModeSwitch: React.FC<{
         onClick={() => onChange(k)}
         className={`px-4 py-1.5 rounded-full text-[13px] font-semibold transition-colors ${
           mode === k
-            ? 'bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14]'
+            ? 'bg-foreground text-background'
             : 'text-foreground-secondary hover:text-foreground'
         }`}
       >
@@ -193,18 +198,17 @@ const FilterSelect: React.FC<{
   return (
     <label className="flex flex-col gap-1 text-xs font-semibold text-foreground-secondary">
       {label}
-      <select
-        className="input-soft py-1.5 text-sm font-normal cursor-pointer"
+      <NativeSelect
+        className="py-1.5 text-sm font-normal cursor-pointer"
         value={value}
-        onChange={(e) => onChange(e.target.value)}
-      >
+        onChange={(e) => onChange(e.target.value)}>
         <option value="">{allLabel ?? t`All`}</option>
         {options.map((o) => (
           <option key={o} value={o}>
             {o}
           </option>
         ))}
-      </select>
+      </NativeSelect>
     </label>
   );
 };
@@ -488,10 +492,10 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
 
   if (error) {
     return (
-      <div className="glass-card p-6 flex items-start gap-3 text-sm text-foreground-secondary">
+      <Card className="p-6 flex items-start gap-3 text-sm text-foreground-secondary">
         <AlertCircle className="w-5 h-5 shrink-0 text-status-external" />
         <div><Trans>The publication watch could not be loaded: {error}</Trans></div>
-      </div>
+      </Card>
     );
   }
 
@@ -512,18 +516,17 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <select
-            className="input-soft !w-auto py-1.5 pr-7 text-sm font-semibold cursor-pointer"
+          <NativeSelect
+            className="w-auto py-1.5 pr-7 text-sm font-semibold cursor-pointer"
             value={days}
             onChange={(e) => setDays(Number(e.target.value))}
-            title={tr`Analysis period`}
-          >
+            title={tr`Analysis period`}>
             {PERIODS.map((d) => (
               <option key={d} value={d}>
                 {tr`last ${d} days`}
               </option>
             ))}
-          </select>
+          </NativeSelect>
           <div className="flex items-center gap-0.5 p-0.5 rounded-full bg-white/60 dark:bg-white/10 border border-white/70 dark:border-white/15">
             {(
               [
@@ -545,23 +548,19 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
               </button>
             ))}
           </div>
-          <button
-            type="button"
+          <Button size="lg"
             onClick={downloadCsv}
             title={tr`Export as CSV (filtered results)`}
-            className="btn-pill px-3 py-1.5 text-[13px]"
-          >
+            className="px-3 py-1.5 text-[13px]">
             <Download className="w-4 h-4" /> CSV
-          </button>
+          </Button>
           {!staticFeed && (
-            <button
-              type="button"
+            <Button size="lg"
               onClick={() => setShowNewsletter(true)}
               title={tr`Compose the public newsletter (generated and validated briefs)`}
-              className="btn-pill px-3 py-1.5 text-[13px]"
-            >
+              className="px-3 py-1.5 text-[13px]">
               <Newspaper className="w-4 h-4" /> <Trans>Newsletter</Trans>
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -591,7 +590,7 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
       </div>
 
       {/* Filtres */}
-      <div className="glass-card p-4">
+      <Card className="p-4">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
           <FilterSelect
             label={tr`Lab`}
@@ -610,23 +609,21 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
             <Trans>Keywords</Trans>
             <div className="relative">
               <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
-              <input
-                className="input-soft !pl-8 py-1.5 text-sm font-normal w-full"
+              <Input
+                className="pl-8 py-1.5 text-sm font-normal w-full"
                 placeholder={tr`robot, energy…`}
                 value={filters.q ?? ''}
-                onChange={(e) => patch({ q: e.target.value || undefined })}
-              />
+                onChange={(e) => patch({ q: e.target.value || undefined })} />
             </div>
           </label>
           <label className="flex flex-col gap-1 text-xs font-semibold text-foreground-secondary">
             <Trans>Author</Trans>
-            <input
-              className="input-soft py-1.5 text-sm font-normal"
+            <Input
+              className="py-1.5 text-sm font-normal"
               list="news-authors"
               placeholder={tr`All`}
               value={filters.author ?? ''}
-              onChange={(e) => patch({ author: e.target.value || undefined })}
-            />
+              onChange={(e) => patch({ author: e.target.value || undefined })} />
             <datalist id="news-authors">
               {options.authors.slice(0, 400).map((a) => (
                 <option key={a} value={a} />
@@ -666,10 +663,10 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
             </button>
           )}
         </div>
-      </div>
+      </Card>
 
       {/* Tableau */}
-      <div className="glass-card flex flex-col">
+      <Card className="flex flex-col">
         <div className="overflow-x-auto px-2 pb-2 pt-2">
           <table className="w-full text-sm min-w-[960px]">
             <thead>
@@ -758,11 +755,11 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
         </div>
 
         <Pager page={currentPage} pageCount={pageCount} onPage={setPage} />
-      </div>
+      </Card>
 
       {/* Social media assistant */}
       {postItem && (
-        <div ref={postRef} className="glass-card p-4 flex flex-col gap-3">
+        <Card ref={postRef} className="p-4 flex flex-col gap-3">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h4 className="font-disp font-semibold text-[15px] text-foreground flex items-center gap-2">
@@ -783,34 +780,29 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
               <X className="w-4 h-4" />
             </button>
           </div>
-          <textarea
-            className="input-soft w-full font-normal text-sm leading-relaxed min-h-[200px] resize-y"
+          <Textarea
+            className="w-full font-normal text-sm leading-relaxed min-h-[200px] resize-y"
             value={postText}
             placeholder={postLoading ? tr`Writing the post from the article's abstract…` : ''}
             disabled={postLoading}
-            onChange={(e) => setPostText(e.target.value)}
-          />
+            onChange={(e) => setPostText(e.target.value)} />
           <div className="flex items-center gap-2">
-            <button
-              type="button"
+            <Button size="lg"
               onClick={copyPost}
               disabled={postLoading || !postText}
-              className="btn-pill px-3 py-1.5 text-[13px] disabled:opacity-50"
-            >
+              className="px-3 py-1.5 text-[13px]">
               {postCopied ? <Check className="w-4 h-4 text-pixel-teal" /> : <Copy className="w-4 h-4" />}
               {postCopied ? tr`Copied!` : tr`Copy the text`}
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button size="lg"
               onClick={() => openPost(postItem)}
               disabled={postLoading}
-              className="btn-pill px-3 py-1.5 text-[13px] disabled:opacity-50"
-              title={tr`Generate another proposal`}
-            >
+              className="px-3 py-1.5 text-[13px]"
+              title={tr`Generate another proposal`}>
               <RefreshCw className={`w-4 h-4 ${postLoading ? 'animate-spin' : ''}`} /> <Trans>Regenerate</Trans>
-            </button>
+            </Button>
           </div>
-        </div>
+        </Card>
       )}
     </div>
   );

@@ -15,6 +15,9 @@ import { i18n } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { Tooltip } from '../ui/tooltip';
+import { Card } from '../ui/card';
+import { fieldClass } from '../ui/fieldStyles';
+import { cn } from '../../lib/utils';
 
 // « Sources » admin page (« Veille > Médias > Sources », media_admin or admin
 // role — cf. lib/auth.canAdminMediaSources). Relayed by server.cjs to
@@ -57,7 +60,7 @@ function healthDot(health?: SourceHealth | null) {
   const status = health.last_status;
   const empty = health.consecutive_empty;
   if (health.last_status === 'erreur' || health.consecutive_empty >= 3) {
-    return { color: 'bg-[#d64545]', title: i18n._(msg`Down — ${status}, ${empty} empty run(s)`) };
+    return { color: 'bg-destructive', title: i18n._(msg`Down — ${status}, ${empty} empty run(s)`) };
   }
   if (health.consecutive_empty >= 1) {
     return { color: 'bg-warning', title: i18n._(msg`Watch — ${empty} empty run(s) in a row`) };
@@ -179,13 +182,13 @@ export const MediaSourcesAdmin: React.FC = () => {
     }
   };
 
-  const inputCls = 'input-soft py-1.5 text-sm font-normal w-full';
+  const inputCls = cn(fieldClass, 'py-1.5 text-sm font-normal w-full');
   const labelCls = 'flex flex-col gap-1 text-xs font-semibold text-foreground-secondary';
 
   return (
     <div className="flex flex-col gap-6">
       {/* ── Source list ───────────────────────────────────────────────── */}
-      <div className="glass-card p-4 flex flex-col gap-3">
+      <Card className="p-4 flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
             <Rss className="w-4 h-4" /> <Trans>Harvested sources ({data?.sources.length ?? '…'})</Trans>
@@ -277,7 +280,7 @@ export const MediaSourcesAdmin: React.FC = () => {
             </table>
           </div>
         )}
-      </div>
+      </Card>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* ── Add an RSS feed ──────────────────────────────────────────── */}
@@ -355,7 +358,7 @@ export const MediaSourcesAdmin: React.FC = () => {
           <button
             type="submit"
             disabled={feedBusy}
-            className="self-start inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-semibold bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14] disabled:opacity-50"
+            className="self-start inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-semibold bg-foreground text-background disabled:opacity-50"
           >
             {feedBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
             <Trans>Test and add</Trans>
@@ -461,7 +464,7 @@ export const MediaSourcesAdmin: React.FC = () => {
           <button
             type="submit"
             disabled={mentionBusy}
-            className="self-start inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-semibold bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14] disabled:opacity-50"
+            className="self-start inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-semibold bg-foreground text-background disabled:opacity-50"
           >
             {mentionBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
             <Trans>Publish</Trans>

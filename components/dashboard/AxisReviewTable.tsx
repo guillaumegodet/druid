@@ -16,6 +16,10 @@ import { inRangePubs } from './yearRange';
 import { Pager, paginate } from './Pager';
 import { DoiTitle } from './DoiTitle';
 import { Tooltip } from '../ui/tooltip';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
+import { Input } from '../ui/input';
+import { NativeSelect } from '../ui/native-select';
 
 const PAGE_SIZE = 25;
 type StatusFilter = 'all' | 'todo' | 'reviewed' | 'sample' | AxisReviewDecision;
@@ -23,7 +27,7 @@ type StatusFilter = 'all' | 'todo' | 'reviewed' | 'sample' | AxisReviewDecision;
 const DECISION_STYLE: Record<AxisReviewDecision, string> = {
   confirmed: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200',
   corrected: 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200',
-  rejected: 'bg-stone-200 text-stone-700 dark:bg-white/10 dark:text-[#c3beb0]',
+  rejected: 'bg-stone-200 text-stone-700 dark:bg-white/10 dark:text-foreground-secondary',
   unsure: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200',
 };
 
@@ -132,7 +136,7 @@ export const AxisReviewTable: React.FC<{
   };
 
   return (
-    <div className="glass-card flex flex-col">
+    <Card className="flex flex-col">
       <div className="flex flex-wrap items-start justify-between gap-3 px-5 pt-4 pb-3">
         <div className="min-w-[260px] flex-1">
           <h3 className="font-disp font-semibold text-[15px] text-foreground flex items-center gap-2">
@@ -149,9 +153,9 @@ export const AxisReviewTable: React.FC<{
           <div className="mt-2 max-w-md"><ProgressBar value={progress.reviewed} total={progress.total} /></div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" className="btn-pill px-3 py-1.5 text-[13px] inline-flex items-center gap-1.5" onClick={drawSample} title={t`40 publications not reviewed yet, spread over the axes, the doubtful ones first`}>
+          <Button size="lg" className="px-3 text-[13px] gap-1.5" onClick={drawSample} title={t`40 publications not reviewed yet, spread over the axes, the doubtful ones first`}>
             <Dices className="w-4 h-4" /> <Trans>Draw a sample</Trans>
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -167,7 +171,7 @@ export const AxisReviewTable: React.FC<{
       </div>
 
       <div className="flex flex-wrap items-center gap-2 px-5 pb-3">
-        <select className="input-soft !w-auto py-1.5 pr-7 text-sm cursor-pointer" value={status} onChange={(e) => { setStatus(e.target.value as StatusFilter); setPage(0); }} title={t`Review status`}>
+        <NativeSelect className="w-auto py-1.5 pr-7 text-sm cursor-pointer" value={status} onChange={(e) => { setStatus(e.target.value as StatusFilter); setPage(0); }} title={t`Review status`}>
           <option value="todo">{t`To review`}</option>
           <option value="reviewed">{t`Reviewed`}</option>
           <option value="confirmed">{decisionLabel.confirmed}</option>
@@ -176,17 +180,17 @@ export const AxisReviewTable: React.FC<{
           <option value="unsure">{decisionLabel.unsure}</option>
           {sample && <option value="sample">{t`Current sample`}</option>}
           <option value="all">{t`All publications`}</option>
-        </select>
-        <select className="input-soft !w-auto py-1.5 pr-7 text-sm cursor-pointer" value={axisFilter} onChange={(e) => { setAxisFilter(e.target.value); setPage(0); }} title={t`Filter by automatic axis`}>
+        </NativeSelect>
+        <NativeSelect className="w-auto py-1.5 pr-7 text-sm cursor-pointer" value={axisFilter} onChange={(e) => { setAxisFilter(e.target.value); setPage(0); }} title={t`Filter by automatic axis`}>
           <option value="__all__">{t`All axes`}</option>
           {[...axes, AXE_OTHER].map((a) => <option key={a} value={a}>{a}</option>)}
-        </select>
+        </NativeSelect>
         <label className="inline-flex items-center gap-1.5 text-[13px] text-foreground-secondary">
           <input type="checkbox" checked={lowConfidence} onChange={(e) => { setLowConfidence(e.target.checked); setPage(0); }} /> <Trans>Low confidence only</Trans>
         </label>
         <div className="relative">
           <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
-          <input className="input-soft !w-56 !pl-8 py-1.5 text-sm" placeholder={t`Title, DOI or journal…`} value={query} onChange={(e) => { setQuery(e.target.value); setPage(0); }} />
+          <Input className="w-56 pl-8 py-1.5 text-sm" placeholder={t`Title, DOI or journal…`} value={query} onChange={(e) => { setQuery(e.target.value); setPage(0); }} />
         </div>
         <span className="text-xs text-muted-foreground tabular-nums"><Plural value={rows.length} one="# publication" other="# publications" /></span>
       </div>
@@ -250,43 +254,43 @@ export const AxisReviewTable: React.FC<{
                         <div className="flex flex-wrap gap-1">
                           {axes.map((a) => (
                             <button key={a} type="button" onClick={() => toggleDraftAxis(a)}
-                              className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border ${draftAxes.includes(a) ? 'bg-ink text-white border-ink dark:bg-[#f5f2ea] dark:text-[#1c1a14]' : 'bg-white/60 dark:bg-white/10 border-ink/10 dark:border-white/15 text-foreground'}`}
+                              className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border ${draftAxes.includes(a) ? 'bg-foreground text-background border-foreground' : 'bg-white/60 dark:bg-white/10 border-ink/10 dark:border-white/15 text-foreground'}`}
                               title={draftAxes[0] === a ? t`Principal axis` : t`Click to add or remove; the first one chosen is the principal axis`}>
                               {draftAxes[0] === a ? '1. ' : draftAxes.includes(a) ? `${draftAxes.indexOf(a) + 1}. ` : ''}{a}
                             </button>
                           ))}
                         </div>
-                        <input className="input-soft !w-full py-1 text-xs" placeholder={t`Note (optional)`} value={draftNote} onChange={(e) => setDraftNote(e.target.value)} />
+                        <Input className="w-full py-1 text-xs" placeholder={t`Note (optional)`} value={draftNote} onChange={(e) => setDraftNote(e.target.value)} />
                         <div className="flex gap-1.5">
-                          <button type="button" className="btn-pill px-3 py-1 text-[12px] disabled:opacity-40" disabled={!draftAxes.length} onClick={commitEdit}><Trans>Save</Trans></button>
-                          <button type="button" className="btn-pill px-3 py-1 text-[12px]" onClick={() => setEditing(null)}><Trans>Cancel</Trans></button>
+                          <Button size="lg" className="px-3 text-[12px]" disabled={!draftAxes.length} onClick={commitEdit}><Trans>Save</Trans></Button>
+                          <Button size="lg" className="px-3 text-[12px]" onClick={() => setEditing(null)}><Trans>Cancel</Trans></Button>
                         </div>
                       </div>
                     ) : (
                       <div className="flex flex-wrap items-center gap-1">
                         {busy ? <RefreshCw className="w-3.5 h-3.5 animate-spin text-muted-foreground" /> : flashKey === key ? <Check className="w-3.5 h-3.5 text-pixel-teal" /> : null}
                         {auto !== AXE_OTHER && r?.decision !== 'confirmed' && (
-                          <button type="button" className="btn-pill px-2.5 py-1 text-[12px] inline-flex items-center gap-1" disabled={busy} onClick={() => decide(p, 'confirmed')} title={t`The automatic axis is right`}>
+                          <Button size="lg" className="px-2.5 text-[12px] gap-1" disabled={busy} onClick={() => decide(p, 'confirmed')} title={t`The automatic axis is right`}>
                             <CheckCircle2 className="w-3.5 h-3.5" /> <Trans>Confirm</Trans>
-                          </button>
+                          </Button>
                         )}
-                        <button type="button" className="btn-pill px-2.5 py-1 text-[12px] inline-flex items-center gap-1" disabled={busy} onClick={() => startEdit(p, r)} title={t`Choose one or several axes`}>
+                        <Button size="lg" className="px-2.5 text-[12px] gap-1" disabled={busy} onClick={() => startEdit(p, r)} title={t`Choose one or several axes`}>
                           <Pencil className="w-3.5 h-3.5" /> <Trans>Correct</Trans>
-                        </button>
+                        </Button>
                         {r?.decision !== 'rejected' && (
-                          <button type="button" className="btn-pill px-2.5 py-1 text-[12px] inline-flex items-center gap-1" disabled={busy} onClick={() => decide(p, 'rejected')} title={t`Theoretical or methodological work: stays unclassified`}>
+                          <Button size="lg" className="px-2.5 text-[12px] gap-1" disabled={busy} onClick={() => decide(p, 'rejected')} title={t`Theoretical or methodological work: stays unclassified`}>
                             <XCircle className="w-3.5 h-3.5" /> <Trans>Outside the axes</Trans>
-                          </button>
+                          </Button>
                         )}
                         {r?.decision !== 'unsure' && (
-                          <button type="button" className="btn-pill px-2.5 py-1 text-[12px] inline-flex items-center gap-1" disabled={busy} onClick={() => decide(p, 'unsure')} title={t`To be decided by someone else`}>
+                          <Button size="lg" className="px-2.5 text-[12px] gap-1" disabled={busy} onClick={() => decide(p, 'unsure')} title={t`To be decided by someone else`}>
                             <CircleHelp className="w-3.5 h-3.5" /> <Trans>Unsure</Trans>
-                          </button>
+                          </Button>
                         )}
                         {r && (
-                          <Tooltip label={t`Remove the decision`}><button type="button" className="btn-pill px-2.5 py-1 text-[12px] inline-flex items-center gap-1" disabled={busy} onClick={() => act(p, () => reviews.remove(p))} aria-label={t`Remove the decision`}>
+                          <Tooltip label={t`Remove the decision`}><Button size="lg" className="px-2.5 text-[12px] gap-1" disabled={busy} onClick={() => act(p, () => reviews.remove(p))} aria-label={t`Remove the decision`}>
                             <Undo2 className="w-3.5 h-3.5" />
-                          </button></Tooltip>
+                          </Button></Tooltip>
                         )}
                       </div>
                     )}
@@ -302,6 +306,6 @@ export const AxisReviewTable: React.FC<{
       </div>
 
       <Pager page={currentPage} pageCount={pageCount} onPage={setPage} />
-    </div>
+    </Card>
   );
 };

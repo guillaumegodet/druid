@@ -9,6 +9,7 @@ import { useVizTheme } from './EChartCard';
 import { TeamDonutChart, StackedAreaChart, RankBarChart } from './charts/TeamCharts';
 import { numberLocale } from '../../lib/i18n';
 import { Trans, useLingui } from '@lingui/react/macro';
+import { Card } from '../ui/card';
 
 /** « Sources » tab — provenance of the corpus: coverage of the CRISalid
  *  harvester (IKG graph, harvesting per researcher) compared with the ETL's
@@ -25,11 +26,11 @@ export const SourcesTab: React.FC<{
 
   if (agg.total === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-foreground">
+      <Card className="p-6 text-sm text-muted-foreground">
         <Trans>
           Provenance data is not yet available for this structure: rerun the harvest (CRISalid source enabled) then the dashboard export from the administration page.
         </Trans>
-      </div>
+      </Card>
     );
   }
 
