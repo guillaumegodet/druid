@@ -4,6 +4,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { numberLocale } from '../../lib/i18n';
 import { SHORT_DATE_TIME, fmtDate, fmtDateTime } from '../../lib/format';
+import { askConfirm } from '../../lib/confirm';
 
 /**
  * « Data of the institution » card of « My institution » on a tenant (docs/domaines/saas.md),
@@ -121,7 +122,7 @@ export const DataLifecycle: React.FC<{ slug: string; deletion: DeletionView | nu
               <span><Trans>Deletion planned on {date(deletion.deleteAfter)} (asked by {deletion.requestedBy ?? '—'} on {date(deletion.requestedAt)}). Until then the Druid is read-only; export its data now if you need them.</Trans></span>
             </p>
             <div>
-              <button type="button" className={btnLight} disabled={busy} onClick={() => { if (window.confirm(t`Cancel the deletion? The Druid becomes writable again.`)) run(() => call('DELETE', '/deletion'), reloadApp); }}>
+              <button type="button" className={btnLight} disabled={busy} onClick={async () => { if (await askConfirm({ title: t`Cancel the deletion? The Druid becomes writable again.`, confirmLabel: t`Cancel the deletion`, cancelLabel: t`Keep` })) run(() => call('DELETE', '/deletion'), reloadApp); }}>
                 <RotateCcw className="w-3.5 h-3.5" /> <Trans>Cancel the deletion</Trans>
               </button>
             </div>

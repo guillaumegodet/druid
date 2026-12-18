@@ -30,6 +30,8 @@ const buttonVariants = cva(
         /** Destructive action: light pill with red text */
         destructive:
           'border border-white/80 bg-white/75 text-destructive hover:bg-white dark:border-white/15 dark:bg-white/10 dark:hover:bg-white/15',
+        /** Confirmation of a destructive action (confirmation window): solid red */
+        'destructive-solid': 'bg-destructive text-background hover:bg-destructive/90',
         link: 'text-link underline-offset-4 hover:underline',
       },
       size: {

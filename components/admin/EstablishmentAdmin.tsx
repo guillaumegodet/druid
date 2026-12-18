@@ -6,6 +6,7 @@ import { DataLifecycle, type DeletionView } from './DataLifecycle';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { fmtDate } from '../../lib/format';
+import { askConfirm } from '../../lib/confirm';
 
 /**
  * « My institution » tab of the Administration page on a tenant (docs/domaines/saas.md):
@@ -204,7 +205,7 @@ export const EstablishmentAdmin: React.FC = () => {
                       )}
                       {owner && !lastOwner && m.email !== data.me.email && (
                         <button type="button" className={`${btnLight} ml-1`} disabled={busy} aria-label={t`Remove ${m.email}`}
-                          onClick={() => { if (window.confirm(t`Remove ${m.email} from this Druid? Their sessions are closed at once.`)) act(() => send('DELETE', `/members/${m.id}`)); }}>
+                          onClick={async () => { if (await askConfirm({ title: t`Remove ${m.email} from this Druid? Their sessions are closed at once.`, confirmLabel: t`Remove`, destructive: true })) act(() => send('DELETE', `/members/${m.id}`)); }}>
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       )}

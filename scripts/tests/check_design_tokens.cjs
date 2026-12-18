@@ -15,7 +15,7 @@
 //   rgbaColor           arbitrary rgba() color such as bg-[rgba(46,160,102,.16)]
 //   pixelFontSize       arbitrary size such as text-[13px]
 //   hardcodedOverlay    `fixed inset-0`: a home-made modal or overlay, to replace by the shared Dialog
-//   nativeDialog        confirm() / alert(): to replace by the shared confirmation dialog
+//   nativeDialog        confirm() / alert(): use askConfirm() / showNotice() (lib/confirm.ts) instead
 //   gluedInterpolation  a class glued to a template interpolation, such as `pr-8${x}` or `bg-${color}`:
 //                       Tailwind's scanner cannot see it, so the class is missing from the CSS
 //
@@ -70,6 +70,14 @@ function gluedInterpolations(src) {
   return hits;
 }
 
+// Same text with its comments blanked out (line breaks kept, so positions still give the right line):
+// a comment saying "confirm (same person)" is not a call. Naive about strings, which is enough here.
+const withoutComments = (src) =>
+  src.replace(/\/\*[\s\S]*?\*\/|(?<![:'"`\\])\/\/[^\n]*/g, (c) => c.replace(/[^\n]/g, ' '));
+
+// Counters about code, not prose: matched on the text without its comments
+const CODE_ONLY = new Set(['nativeDialog']);
+
 const lineOf = (src, index) => src.slice(0, index).split('\n').length;
 
 function scan() {
@@ -77,8 +85,9 @@ function scan() {
   const where = Object.fromEntries(Object.keys(counts).map((k) => [k, []]));
   for (const file of listFiles()) {
     const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    const code = withoutComments(src);
     for (const [name, re] of Object.entries(COUNTERS)) {
-      for (const hit of src.matchAll(re)) {
+      for (const hit of (CODE_ONLY.has(name) ? code : src).matchAll(re)) {
         counts[name]++;
         where[name].push(`${file}:${lineOf(src, hit.index)}`);
       }

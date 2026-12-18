@@ -14,6 +14,7 @@ import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { fetchJsonWithFallback, STATIC_MENTIONS_URL } from '../../lib/dashboardSource';
 import { apiErrorText } from '../../lib/apiErrors';
+import { showNotice } from '../../lib/confirm';
 
 // Contract of /api/mentions (server.cjs → druid-etl-api → media_watch).
 // Phase 1: read only (auto + validated); the validation queue will come in
@@ -155,7 +156,7 @@ const ReviewQueue: React.FC<{ onDecided: () => void; onCountChange?: (n: number)
         .catch((e: Error) => {
           // Network failure: back to the state before the click (not necessarily blank). `error` (further
           // down) would replace the whole queue with a full-screen message — unsuited to the failure of ONE
-          // decision — hence a one-off alert(), the only way the user knew the card
+          // decision — hence a one-off notice, the only way the user knew the card
           // had fallen back to « à décider » rather than validated (review lot 9b).
           setDecided((prev) => {
             const next = { ...prev };
@@ -163,7 +164,7 @@ const ReviewQueue: React.FC<{ onDecided: () => void; onCountChange?: (n: number)
             else next[m.id] = previous;
             return next;
           });
-          window.alert(apiErrorText(e) || t`Error saving the decision.`);
+          void showNotice({ title: t`Error saving the decision.`, description: apiErrorText(e) || undefined });
         });
     },
     [types, decided, onDecided],

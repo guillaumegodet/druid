@@ -11,6 +11,7 @@ import { apiErrorText } from '../lib/apiErrors';
 import { HelpButton } from './HelpButton';
 import { VIEW_HELP } from '../lib/helpLinks';
 import { Dialog, DialogContent, DialogTitle } from './ui/dialog';
+import { askConfirm, showNotice } from '../lib/confirm';
 
 /** Props of the GroupList component */
 interface GroupListProps {
@@ -81,7 +82,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
       );
     } catch (e) {
       setResearchers(prev);
-      window.alert(e instanceof Error ? apiErrorText(e) : t`Error saving groups.`);
+      void showNotice({ title: t`Error saving groups.`, description: e instanceof Error ? apiErrorText(e) : undefined });
     } finally {
       setSaving(false);
     }
@@ -97,9 +98,9 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
   };
 
   /** Deletes a group and removes it from every researcher profile (Grist included) */
-  const handleDeleteGroup = (groupName: string, e: React.MouseEvent) => {
+  const handleDeleteGroup = async (groupName: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!window.confirm(t`Delete the group “${groupName}”?`)) return;
+    if (!(await askConfirm({ title: t`Delete the group “${groupName}”?`, confirmLabel: t`Delete`, destructive: true }))) return;
     const affected = researchers
       .filter(r => r.groups.includes(groupName))
       .map(r => ({ id: r.id, groups: r.groups.filter(g => g !== groupName) }));

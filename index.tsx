@@ -6,6 +6,7 @@ import { initKeycloak } from './lib/auth';
 import { I18nProvider } from '@lingui/react';
 import { i18n } from '@lingui/core';
 import { activateLocale, detectLocale } from './lib/i18n';
+import { ConfirmHost } from './components/ConfirmHost';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -61,6 +62,7 @@ if (window.location.pathname.startsWith('/embed')) {
         <React.StrictMode>
           <I18nProvider i18n={i18n}>
             <App />
+            <ConfirmHost />
           </I18nProvider>
         </React.StrictMode>
       )

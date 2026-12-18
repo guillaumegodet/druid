@@ -13,6 +13,11 @@ données à exécuter au déploiement).
 ## [Non publié]
 
 ### Modifié
+- **Confirmations et messages dans une fenêtre de Druid** au lieu des boîtes du navigateur : suppression d'un groupe,
+  d'un tableau de bord de groupe ou d'un identifiant de structure, retrait de clés ou d'un membre, restauration
+  d'une fusion, relance d'un alignement avec des choix non appliqués, envoi d'une demande de validation (newsletter),
+  annulation de la suppression d'un Druid, comptes rendus des écritures LDAP et de l'export SoVisu+, erreurs
+  d'enregistrement. Le focus démarre sur « Annuler » ; le bouton d'une action destructive est rouge.
 - **Fenêtres (modales) uniformes au clavier.** Les fenêtres de l'application (fusion, suppression, export
   ABES, import, rapports, tâches, « Mon suivi », liste des publications…) se ferment toutes avec Échap, gardent le
   focus en elles tant qu'elles sont ouvertes et le rendent à l'élément d'origine à la fermeture ; les lecteurs

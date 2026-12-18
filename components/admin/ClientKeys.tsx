@@ -3,6 +3,7 @@ import { AlertCircle, CheckCircle2, KeyRound, Loader2, RefreshCw, Trash2 } from 
 import { Trans, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { SHORT_DATE_TIME, fmtDateTime } from '../../lib/format';
+import { askConfirm } from '../../lib/confirm';
 
 /**
  * « API keys » card of « My institution » on a tenant (docs/domaines/saas.md):
@@ -118,7 +119,7 @@ export const ClientKeys: React.FC<{ owner: boolean }> = ({ owner }) => {
         )}
         {main && (
           <button type="button" className={btnLight} disabled={!!busy}
-            onClick={() => { if (window.confirm(t`Remove these keys? The features that use them stop at once.`)) run(group, () => call('DELETE', `/${group}`)); }}>
+            onClick={async () => { if (await askConfirm({ title: t`Remove these keys? The features that use them stop at once.`, confirmLabel: t`Remove`, destructive: true })) run(group, () => call('DELETE', `/${group}`)); }}>
             <Trash2 className="w-3.5 h-3.5" /> <Trans>Remove</Trans>
           </button>
         )}

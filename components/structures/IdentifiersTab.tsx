@@ -7,6 +7,7 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { hasCapability, canWrite } from '../../lib/auth';
 import { numberLocale } from '../../lib/i18n';
 import { STRUCTURE_ID_META, type StructureIdType, type StructureIdentifier } from '../../lib/structures/identifiers';
+import { askConfirm } from '../../lib/confirm';
 
 interface IdentifiersTabProps {
   structure: Structure;
@@ -74,7 +75,7 @@ const IdentifierList: React.FC<{ recordId: number; writable: boolean; types: Str
                     {writable && (
                       <span className="flex items-center gap-2">
                         {meta.multi && !i.isPrimary && <button type="button" disabled={busy} onClick={() => act(() => DirectoryApi.setPrimaryStructureIdentifier(recordId, type, i.value))} className="text-[11.5px] font-semibold underline text-muted-foreground hover:text-foreground disabled:opacity-50"><Trans>make primary</Trans></button>}
-                        <button type="button" disabled={busy} onClick={() => { if (window.confirm(t`Remove ${i.value}? It will not be suggested again by the alignment.`)) act(() => DirectoryApi.removeStructureIdentifier(recordId, type, i.value)); }} className="text-[11.5px] font-semibold underline text-muted-foreground hover:text-[#b23b3b] disabled:opacity-50"><Trans>remove</Trans></button>
+                        <button type="button" disabled={busy} onClick={async () => { if (await askConfirm({ title: t`Remove ${i.value}? It will not be suggested again by the alignment.`, confirmLabel: t`Remove`, destructive: true })) act(() => DirectoryApi.removeStructureIdentifier(recordId, type, i.value)); }} className="text-[11.5px] font-semibold underline text-muted-foreground hover:text-[#b23b3b] disabled:opacity-50"><Trans>remove</Trans></button>
                       </span>
                     )}
                   </div>
