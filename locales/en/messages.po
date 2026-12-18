@@ -19462,3 +19462,11 @@ msgstr "Continue"
 #: components/researchers/LdapCandidatesPage.tsx:203
 msgid "Select"
 msgstr "Select"
+
+#: components/researchers/MultiSelectFilter.tsx:52
+msgid "Search…"
+msgstr "Search…"
+
+#: components/researchers/MultiSelectFilter.tsx:53
+msgid "Search in {label}"
+msgstr "Search in {label}"

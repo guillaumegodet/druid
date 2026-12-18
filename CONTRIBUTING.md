@@ -147,8 +147,8 @@ baisser : une PR qui remplace des couleurs en dur le régénère (`node scripts/
 
 Les composants génériques sont dans `components/ui/` : `Button`, `Badge`, `Card`, `Input`, `Textarea`,
 `NativeSelect`, `Checkbox`, `Separator`, `Spinner`, `SectionLabel`, `Dialog` (fenêtre modale), `AlertDialog`
-(confirmation), `DropdownMenu` (menu ouvert par un bouton), `Popover` (panneau de champs ou d'interrupteurs), `Tabs` (onglets,
-navigation aux flèches) et `Tooltip`. Ils sont adaptés à la main des sources de
+(confirmation), `DropdownMenu` (menu ouvert par un bouton), `Popover` (panneau de champs ou d'interrupteurs), `Combobox` (choix
+dans une longue liste, avec recherche), `Tabs` (onglets, navigation aux flèches) et `Tooltip`. Ils sont adaptés à la main des sources de
 [shadcn/ui](https://ui.shadcn.com) (style `base-vega`, sur [Base UI](https://base-ui.com), jamais Radix) puis remis au
 style de Druid ; le CLI `shadcn` n'est pas utilisé, il réécrirait `index.css`. Un className passé à un composant
 affine le sien (`cn()` de `lib/utils.ts`, le dernier l'emporte). `components/ui/` n'importe aucun module métier (règle

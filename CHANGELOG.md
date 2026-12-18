@@ -13,6 +13,10 @@ données à exécuter au déploiement).
 ## [Non publié]
 
 ### Modifié
+- **Filtres de la liste du personnel et choix du pays : recherche dans la liste.** Les filtres à choix multiple
+  (Labo, Équipe, Appartenance, Employeur, Corps-grade…) proposent un champ de recherche au-delà de huit valeurs
+  (majuscules et accents ignorés), se parcourent aux flèches, cochent avec Entrée et se ferment avec Échap ; le
+  choix du pays partenaire (Collaborations › Pays, nouveau rapport) suit le même modèle.
 - **Infobulles sur les boutons-icônes**, visibles aussi au clavier (le libellé du navigateur ne l'était pas) :
   barre d'outils des graphiques, partage, binômes, assistant, alignements, appartenances… Six boutons n'avaient aucun
   nom pour les lecteurs d'écran (suppression d'un groupe, retrait d'un membre ou d'un lien, retour depuis une fiche

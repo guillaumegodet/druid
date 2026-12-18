@@ -1,7 +1,7 @@
-import React, { useState, useRef } from 'react';
+import React, { useMemo, useRef } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { useLingui } from '@lingui/react/macro';
-import { useDismiss } from '../../hooks/useDismiss';
+import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger } from '../ui/combobox';
 
 interface MultiSelectFilterProps {
   label: string;
@@ -13,34 +13,33 @@ interface MultiSelectFilterProps {
   title?: string;
 }
 
-/** Multiple-choice filter as a compact dropdown pill: the label alone when empty,
- * « Label · value » once something is selected — extracted from ResearcherList.tsx (lot 3 of the
- * multi-instance architecture plan, refactor sub-lot ResearcherList). */
+/** Below this many options the search field is not shown (it stays the keyboard target). */
+const SEARCH_FROM = 8;
+
+/** Multiple-choice filter as a compact dropdown pill: the label alone when empty, « Label · value » once
+ * something is selected. The panel lists the options with a search field (case and accents ignored). */
 export const MultiSelectFilter: React.FC<MultiSelectFilterProps> = ({ label, options, selected, onChange, title }) => {
   const { t } = useLingui();
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useDismiss(ref, open, () => setOpen(false));
-
-  const toggle = (val: string) => {
-    if (selected.includes(val)) onChange(selected.filter(v => v !== val));
-    else onChange([...selected, val]);
-  };
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const byValue = useMemo(() => new Map(options.map((o) => [o.value, o])), [options]);
+  const values = useMemo(() => options.map((o) => o.value), [options]);
+  const labelOf = (v: string) => byValue.get(v)?.label ?? v;
 
   const active = selected.length > 0;
-  const valueLabel = selected.length === 1
-    ? (options.find(o => o.value === selected[0])?.label ?? selected[0])
-    : t`${selected.length} selected`;
+  const valueLabel = selected.length === 1 ? labelOf(selected[0]) : t`${selected.length} selected`;
 
   return (
-    <div className="relative" ref={ref}>
-      <button
-        type="button"
-        onClick={() => setOpen(v => !v)}
+    <Combobox
+      multiple
+      items={values}
+      value={selected}
+      onValueChange={(next: string[]) => onChange(next)}
+      itemToStringLabel={labelOf}
+    >
+      <ComboboxTrigger
+        ref={triggerRef}
         title={title}
-        aria-expanded={open}
-        className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-full font-disp font-semibold text-[12.5px] transition-colors ${
+        className={`group inline-flex items-center gap-1.5 h-8 px-3 rounded-full font-disp font-semibold text-[12.5px] transition-colors ${
           active
             ? 'bg-accent border border-accent-strong text-ink'
             : 'bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15'
@@ -48,27 +47,35 @@ export const MultiSelectFilter: React.FC<MultiSelectFilterProps> = ({ label, opt
       >
         <span className={active ? 'text-ink/60' : ''}>{label}</span>
         {active && <span className="truncate max-w-[140px]">· {valueLabel}</span>}
-        <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition-transform ${open ? 'rotate-180' : ''} ${active ? 'text-ink/60' : 'text-muted-foreground'}`} />
-      </button>
-      {open && (
-        <div className="absolute top-full left-0 mt-1.5 rounded-2xl bg-cream-100 dark:bg-[#201e1a] border border-white/60 dark:border-white/10 shadow-soft-lg z-30 min-w-[220px] max-h-[300px] overflow-y-auto p-1.5">
-          {options.map(opt => (
-            <label key={opt.value} title={opt.hint} className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl cursor-pointer hover:bg-accent/10 transition-colors">
-              <input type="checkbox" checked={selected.includes(opt.value)} onChange={() => toggle(opt.value)} className="w-4 h-4 rounded-sm accent-ink dark:accent-accent" />
-              <span className={`text-[12.5px] truncate ${opt.offReference ? 'italic font-medium text-muted-foreground' : 'font-semibold text-foreground'}`}>{opt.label}</span>
-            </label>
-          ))}
-          {active && (
-            <button
-              type="button"
-              onClick={() => onChange([])}
-              className="w-full mt-1 pt-2 pb-1 px-3 border-t border-ink/5 dark:border-white/5 text-left text-[12px] font-semibold text-muted-foreground hover:text-foreground"
-            >
-              {t`Clear selection`}
-            </button>
-          )}
-        </div>
-      )}
-    </div>
+        <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition-transform group-data-popup-open:rotate-180 ${active ? 'text-ink/60' : 'text-muted-foreground'}`} />
+      </ComboboxTrigger>
+      <ComboboxContent anchor={triggerRef} className="w-auto min-w-[220px] max-w-[340px]">
+        <ComboboxInput
+          placeholder={t`Search…`}
+          aria-label={t`Search in ${label}`}
+          className={options.length < SEARCH_FROM ? 'sr-only' : ''}
+        />
+        <ComboboxEmpty>{t`No result.`}</ComboboxEmpty>
+        <ComboboxList>
+          {(v: string) => {
+            const opt = byValue.get(v);
+            return (
+              <ComboboxItem key={v} value={v} title={opt?.hint}>
+                <span className={`truncate ${opt?.offReference ? 'italic font-medium text-muted-foreground' : ''}`}>{labelOf(v)}</span>
+              </ComboboxItem>
+            );
+          }}
+        </ComboboxList>
+        {active && (
+          <button
+            type="button"
+            onClick={() => onChange([])}
+            className="shrink-0 pt-2 pb-1 px-3 border-t border-ink/5 dark:border-white/5 text-left text-[12px] font-semibold text-muted-foreground hover:text-foreground"
+          >
+            {t`Clear selection`}
+          </button>
+        )}
+      </ComboboxContent>
+    </Combobox>
   );
 };
