@@ -12,6 +12,10 @@ import { VIEW_HELP } from '../lib/helpLinks';
 import { Badge } from './ui/badge';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './ui/dropdown-menu';
 import { Tooltip } from './ui/tooltip';
+import { cn } from '../lib/utils';
+import { Button, buttonVariants } from './ui/button';
+import { Card } from './ui/card';
+import { SectionLabel } from './ui/section-label';
 
 /** Props of the StructureList component */
 interface StructureListProps {
@@ -152,7 +156,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
   };
 
   const levelChip = (label: string, dotColor: string) => (
-    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-[12px] font-semibold text-ink dark:text-[#e7e2d6] whitespace-nowrap">
+    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-[12px] font-semibold text-foreground whitespace-nowrap">
       <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: dotColor }}></span>
       {label}
     </span>
@@ -241,12 +245,12 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
 
         <div className="flex flex-wrap items-center gap-2.5">
           {onCreate && (
-            <button onClick={onCreate} disabled={loading} className="btn-pill disabled:opacity-60" title={t`Create a structure (team, unit, faculty, institution) in the directory`}>
+            <Button size="lg" onClick={onCreate} disabled={loading} title={t`Create a structure (team, unit, faculty, institution) in the directory`}>
               <Plus className="w-4 h-4" /> <Trans>New structure</Trans>
-            </button>
+            </Button>
           )}
           <DropdownMenu>
-            <DropdownMenuTrigger className="btn-pill">
+            <DropdownMenuTrigger className={buttonVariants({ size: 'lg' })}>
               <FileDown className="w-4 h-4" /> <Trans>Export</Trans>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48">
@@ -255,7 +259,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
             </DropdownMenuContent>
           </DropdownMenu>
           <DropdownMenu>
-            <DropdownMenuTrigger disabled={loading} className="btn-pill-dark disabled:opacity-60 disabled:cursor-not-allowed">
+            <DropdownMenuTrigger disabled={loading} className={buttonVariants({ variant: 'primary', size: 'lg' })}>
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} /> <Trans>Synchronise</Trans>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-72">
@@ -267,7 +271,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
                   absent on Cloudflare. The export to SoVisu+ (structures.csv) lives in Administration. */}
               {onLdapImport && (
                 <DropdownMenuItem onClick={onLdapImport}>
-                  <Building className="w-4 h-4 text-[#1f7a4d]" />
+                  <Building className="w-4 h-4 text-success" />
                   <Trans>Import from LDAP</Trans>
                 </DropdownMenuItem>
               )}
@@ -303,16 +307,16 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
         </div>
 
         {viewMode === 'dataviz' ? (
-          <div className="glass-card overflow-hidden">
+          <Card className="overflow-hidden">
             <div className="flex items-center justify-between px-5 py-3 border-b border-ink/5 dark:border-white/5">
-              <span className="section-label">
+              <SectionLabel as="span">
                 <Trans>Structure hierarchy (inclusions / participations)</Trans>
-              </span>
+              </SectionLabel>
               <a
                 href="/api/structures-hierarchy.html?force=1"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-[13px] font-disp font-semibold text-foreground hover:bg-white dark:hover:bg-white/15 transition-colors"
+                className={cn(buttonVariants(), 'h-9 gap-1.5 px-4')}
                 title={t`Open full screen / regenerate from the current structures.csv`}
               >
                 <RefreshCw className="w-3 h-3" /> <Trans>Full screen</Trans>
@@ -324,7 +328,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
               className="w-full bg-white"
               style={{ height: 'calc(100vh - 230px)', minHeight: '480px', border: 'none' }}
             />
-          </div>
+          </Card>
         ) : (
         <>
           {/* Search + filters as pills */}
@@ -381,13 +385,13 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
             {selectedIds.size > 0 && (
               <div className="flex items-center gap-2">
                  {/* Structure merge: not implemented (no click handler) → disabled. */}
-                 <button disabled title={t`Organisation merge: not available`} className="btn-pill-accent h-10 opacity-50 cursor-not-allowed">
+                 <Button variant="accent" disabled title={t`Organisation merge: not available`}>
                     <Merge className="w-3.5 h-3.5" /> <Trans>Merge ({selectedIds.size})</Trans>
-                 </button>
+                 </Button>
                  {/* Structure deletion: not implemented (no click handler) → disabled,
                      same convention as the Fusionner button above (code review lot 7b: the button was
                      rendered active while doing nothing on click, with no indication). */}
-                 <Tooltip label={t`Structure deletion: not available`}><button disabled aria-label={t`Structure deletion: not available`} className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[rgba(214,69,69,.14)] text-[#b23b3b] opacity-50 cursor-not-allowed">
+                 <Tooltip label={t`Structure deletion: not available`}><button disabled aria-label={t`Structure deletion: not available`} className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-destructive/15 text-destructive opacity-50 cursor-not-allowed">
                     <Trash2 className="w-4 h-4" />
                  </button></Tooltip>
               </div>
@@ -395,7 +399,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
           </div>
 
           {/* Table in a large glass card */}
-          <div className="glass-card overflow-hidden">
+          <Card className="overflow-hidden">
           <div className="overflow-x-auto">
             <table className="min-w-full">
               <thead>
@@ -431,7 +435,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
                               <button
                                 onClick={(e) => { e.stopPropagation(); if (lab) onSelectStructure(lab); }}
                                 title={lab ? t`Team of lab ${lab.acronym} — open its record` : t`Parent lab “${s.parentStructure}” not found in the list`}
-                                className={`ml-2 inline-flex items-center gap-1 align-middle px-2 py-0.5 rounded-full text-[11px] font-bold ${lab ? 'bg-[rgba(46,160,102,.14)] text-success hover:bg-[rgba(46,160,102,.26)]' : 'bg-[rgba(224,158,42,.18)] text-[#8a5a00] dark:text-[#f0c266] cursor-default'} transition-colors`}
+                                className={`ml-2 inline-flex items-center gap-1 align-middle px-2 py-0.5 rounded-full text-[11px] font-bold ${lab ? 'bg-success/15 text-success hover:bg-success/25' : 'bg-warning/15 text-warning cursor-default'} transition-colors`}
                               >
                                 <CornerDownRight className="w-3 h-3" /> {s.parentStructure}
                               </button>
@@ -460,7 +464,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
                     <td className="px-6 py-4">
                       <div className="flex flex-col gap-1 items-start">
                         {s.supervisors.map((sup, i) => (
-                          <span key={i} className="px-2.5 py-1 text-[11px] font-semibold rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-ink dark:text-[#e7e2d6]">
+                          <span key={i} className="px-2.5 py-1 text-[11px] font-semibold rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-foreground">
                              {sup}
                           </span>
                         ))}
@@ -487,24 +491,22 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
                  <Trans>Page <span className="font-bold text-foreground">{currentPage}</span> / <span className="font-bold text-foreground">{totalPages}</span></Trans>
                </div>
                <div className="flex gap-2">
-                 <button
+                 <Button
                     onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
-                    className="btn-pill h-9 px-4 text-[13px] disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
+                    className="h-9 px-4">
                     ← <Trans>Previous</Trans>
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                     disabled={currentPage === totalPages}
-                    className="btn-pill h-9 px-4 text-[13px] disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
+                    className="h-9 px-4">
                     <Trans>Next</Trans> →
-                  </button>
+                  </Button>
                </div>
             </div>
           )}
-        </div>
+        </Card>
         </>
         )}
       </div>

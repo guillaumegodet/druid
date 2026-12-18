@@ -31,6 +31,11 @@ données à exécuter au déploiement).
   l'assistant » ; l'assistant n'écrit pas encore en base, cette mention servira à ses prochaines actions.
 
 ### Modifié
+- **Structures : boutons, champs, cartes et couleurs du design system.** Liste des structures, fiche (identification,
+  gouvernance, classification, identifiants, cycle de vie, filiation), revue de l'import LDAP et onglet Structures de
+  l'alignement reprennent les composants partagés. Les messages d'erreur, d'alerte et de succès suivent les couleurs
+  du thème ; les boutons qui ne montraient qu'une icône (retirer une appartenance, fermer, annuler) gagnent un nom
+  lisible par les lecteurs d'écran et une infobulle.
 - **Administration : boutons, champs, cartes et couleurs du design system.** Établissements, institutions, appels
   manuels, priorités des sources, clés clientes, cycle de vie des données, actions du graphe, console ETL, droits et
   correspondants de « Mon suivi » reprennent les composants partagés. Les messages d'erreur, d'alerte et de succès

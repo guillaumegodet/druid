@@ -16,6 +16,8 @@ import { HelpButton } from './HelpButton';
 import { VIEW_HELP } from '../lib/helpLinks';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { Tooltip } from './ui/tooltip';
+import { Button, buttonVariants } from './ui/button';
+import { Card } from './ui/card';
 
 interface StructureDetailProps {
   structure: Structure;
@@ -111,35 +113,31 @@ export const StructureDetail: React.FC<StructureDetailProps> = ({ structure, all
         <div className="flex flex-wrap items-center gap-2.5">
             <HelpButton path={VIEW_HELP[ViewState.STRUCTURE_DETAIL]} pill />
             {!isNew && dashboardSlug && onOpenDashboard && (
-              <button
+              <Button size="lg"
                 onClick={() => onOpenDashboard(dashboardSlug)}
-                title={t`Open this structure's bibliometric dashboard`}
-                className="btn-pill"
-              >
+                title={t`Open this structure's bibliometric dashboard`}>
                 <BarChart3 className="w-4 h-4" />
                 <span className="hidden sm:inline"><Trans>Dashboard</Trans></span>
-              </button>
+              </Button>
             )}
             {localStructure.website && (
               <a
                 href={localStructure.website}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-pill"
+                className={buttonVariants({ size: 'lg' })}
               >
                 <ExternalLink className="w-4 h-4" />
                 <span className="hidden sm:inline"><Trans>Website</Trans></span>
               </a>
             )}
             {onSave && (
-              <button
+              <Button variant="primary" size="lg"
                 onClick={handleSave}
-                disabled={isSaving}
-                className="btn-pill-dark disabled:opacity-50"
-              >
+                disabled={isSaving}>
                  {isSaving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                  {isSaving ? t({ message: `Saving…`, context: "in progress" }) : isNew ? t`Create` : t`Save`}
-              </button>
+              </Button>
             )}
         </div>
       </header>
@@ -162,7 +160,7 @@ export const StructureDetail: React.FC<StructureDetailProps> = ({ structure, all
             ))}
           </TabsList>
 
-          <TabsContent value={activeTab} className="glass-card min-h-[500px] p-6 md:p-9">
+          <TabsContent value={activeTab} render={<Card />} className="min-h-[500px] p-6 md:p-9">
             {renderTabContent()}
           </TabsContent>
         </Tabs>
