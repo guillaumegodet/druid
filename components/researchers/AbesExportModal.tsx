@@ -9,6 +9,7 @@ import { hasRole, isSuperAdmin, hasCapability } from '../../lib/auth';
 import { TasksApi } from '../../lib/tasks';
 import { apiErrorText } from '../../lib/apiErrors';
 import { helpUrl } from '../../lib/helpLinks';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 /**
  * @component AbesExportModal
@@ -155,13 +156,13 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
   const checkbox = 'flex items-center gap-2 text-[13px] text-foreground cursor-pointer select-none';
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-      <div className="w-full max-w-6xl max-h-[92vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden">
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }} dismissible={false}>
+      <DialogContent className="max-w-6xl max-h-[92vh] flex flex-col">
         <header className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
           <div className="flex items-center gap-3">
             <BookMarked className="w-5 h-5 text-ink dark:text-accent" />
             <div>
-              <h2 className="font-disp text-lg font-bold tracking-tight text-foreground"><Trans>ABES export — IdRef enrichment</Trans></h2>
+              <DialogTitle><Trans>ABES export — IdRef enrichment</Trans></DialogTitle>
               <p className="text-[12px] text-muted-foreground">
                 <Trans>Identifiers (035), affiliations (510) and notes (340) known to Druid but missing from IdRef records. Scope = the filtered list ({researchers.length} records).</Trans>
               </p>
@@ -289,7 +290,7 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
             )}
           </div>
         </footer>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

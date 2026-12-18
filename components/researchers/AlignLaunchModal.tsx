@@ -10,6 +10,7 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { Button } from '../ui/button';
 import { fmtNumber } from '../../lib/format';
 import { Spinner } from '../ui/spinner';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 /** What the window launches: runUnifiedAlign options. */
 export interface AlignLaunchChoice {
@@ -93,13 +94,13 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
   const nothing = !!estimate && !shown.some((s) => checked.has(s) && countOf(s) > 0);
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-xs p-4" role="dialog" aria-modal="true">
-      <div className="w-full max-w-3xl max-h-[92vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden">
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }} dismissible={false}>
+      <DialogContent className="max-w-3xl max-h-[92vh] flex flex-col">
         <div className="flex items-start justify-between gap-4 px-4 sm:px-6 pt-5 pb-3 border-b border-ink/5 dark:border-white/5">
           <div>
-            <h2 className="font-disp text-lg font-bold text-foreground">
+            <DialogTitle>
               {mode === 'verify' ? <Trans>Check the existing identifiers</Trans> : <Trans>Search the missing identifiers</Trans>}
-            </h2>
+            </DialogTitle>
             <p className="text-[12.5px] text-muted-foreground">
               {labo ? t`Scope: ${labo}` : t`Scope: all structures`} · {group === 'doctorants' ? t`PhD students` : group === 'hors_recherche' ? t`No research duty` : t`Research staff`}
             </p>
@@ -199,7 +200,7 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
             <RotateCw className="w-4 h-4" /> <Trans>Start</Trans>
           </Button>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

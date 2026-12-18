@@ -13,7 +13,7 @@ import { CHART_META } from '../dashboard/chartMeta';
 import type { ReportDefinition } from '../dashboard/report/definition';
 import type { ReportsBackend, ShareRole, StoredReport } from '../dashboard/report/reportsApi';
 import { selectCls } from './ReportControls';
-import { useEscapeKey } from '../../hooks/useEscapeKey';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 /** A person the report can be shared with (suggestion list). */
 export interface ShareCandidate {
@@ -40,8 +40,6 @@ export const ShareDialog: React.FC<{
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-
-  useEscapeKey(onClose);
 
   const me = getUserInfo().preferred_username.toLowerCase();
   const labelOf = useMemo(() => new Map(candidates.map((c) => [c.id.toLowerCase(), c.label])), [candidates]);
@@ -76,16 +74,11 @@ export const ShareDialog: React.FC<{
   };
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
-      <div
-        className="glass-card-strong w-full max-w-lg max-h-[90vh] overflow-auto p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-      >
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent variant="bare" className="glass-card-strong max-w-lg max-h-[90vh] overflow-auto p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="font-disp font-bold text-xl text-foreground"><Trans>Share the report</Trans></h2>
+            <DialogTitle className="text-xl"><Trans>Share the report</Trans></DialogTitle>
             <p className="text-sm text-foreground-secondary">{report.name}</p>
           </div>
           <button type="button" onClick={onClose} aria-label={t`Close`} className="p-1.5 rounded-lg hover:bg-ink/5 dark:hover:bg-white/10">
@@ -194,7 +187,7 @@ export const ShareDialog: React.FC<{
             <Trans>Save</Trans>
           </button>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

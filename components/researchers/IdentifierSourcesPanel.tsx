@@ -1,12 +1,11 @@
 import React from 'react';
-import { createPortal } from 'react-dom';
 import { BadgeCheck, History, X } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { DirectoryApi } from '../../lib/directoryApi';
 import { mixedIdentityLabel, setAsideLabel, sourceName as fieldSourceName } from '../../lib/fieldConflicts';
 import { isSovisuplusAuthor, sovisuplusMarks, type SovisuplusMark } from '../../lib/identifierMarks';
 import type { IdentifierSourceDetail } from '../../types';
-import { useEscapeKey } from '../../hooks/useEscapeKey';
+import { Dialog, DialogContent } from '../ui/dialog';
 
 const SCHEME_LABELS: Record<string, string> = {
   orcid: 'ORCID', idref: 'IdRef', idhal: 'IdHAL', idhal_i: 'IdHAL_i', scopus: 'Scopus', openalex: 'OpenAlex',
@@ -16,18 +15,16 @@ const ALIGN_LABELS: Record<string, string> = { orcid: 'ORCID', idref: 'IdRef', h
 /** Modal frame of the identifier sources: closes on Escape and on a click outside. */
 const SourcesDialog: React.FC<{ onClose: () => void; children: React.ReactNode }> = ({ onClose, children }) => {
   const { t } = useLingui();
-  useEscapeKey(onClose);
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={t`Sources of the identifiers`} onClick={(e) => e.stopPropagation()}
-        className="glass-card-strong w-full max-w-xl max-h-[80vh] p-5 flex flex-col gap-3 bg-white/95 dark:bg-[#33312c] text-[12px]">
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent variant="bare" className="glass-card-strong max-w-xl max-h-[80vh] p-5 flex flex-col gap-3 bg-white/95 dark:bg-[#33312c] text-[12px]" aria-label={t`Sources of the identifiers`}>
         <div className="flex items-start justify-between gap-3">
           <h4 className="font-disp font-semibold text-[15px] text-foreground"><Trans>Sources of the identifiers</Trans></h4>
           <button type="button" onClick={onClose} title={t`Close`} aria-label={t`Close`} className="p-1.5 rounded-lg text-muted-foreground hover:bg-ink/5 dark:hover:bg-white/10"><X className="w-4 h-4" /></button>
         </div>
         <div className="flex flex-col gap-3 overflow-y-auto">{children}</div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };
 
@@ -65,7 +62,7 @@ export const IdentifierSourcesButton: React.FC<{ recordId?: number }> = ({ recor
       {/* Portal + modal: an absolute pop-up anchored in the 300px identifiers column overflowed it, was clipped by the
           record's scroll container, stacked under the next cards (the glass card's backdrop-filter) and inherited the
           uppercase letter-spacing of the section label. */}
-      {open && createPortal(
+      {open && (
         <SourcesDialog onClose={() => setOpen(false)}>
           {error && <p className="text-destructive">{error}</p>}
           {!data && !error && <p className="text-foreground-secondary"><Trans>Loading…</Trans></p>}
@@ -100,8 +97,7 @@ export const IdentifierSourcesButton: React.FC<{ recordId?: number }> = ({ recor
               </ul>
             </div>
           ))}
-        </SourcesDialog>,
-        document.body,
+        </SourcesDialog>
       )}
     </>
   );

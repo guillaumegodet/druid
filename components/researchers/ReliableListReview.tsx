@@ -11,6 +11,7 @@ import {
 import { formatFuzzyDate, todayIso } from '../../lib/dates';
 import { PRESENCE_LABELS } from '../../lib/researcherLabels';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 interface ReliableListReviewProps {
   researchers: Researcher[];
@@ -87,12 +88,12 @@ export const ReliableListReview: React.FC<ReliableListReviewProps> = ({
     : null);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-      <div className="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden">
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }} dismissible={false}>
+      <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col">
         <div className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
-          <h3 className="flex items-center gap-2 font-disp text-xl font-bold tracking-tight text-foreground">
+          <DialogTitle className="flex items-center gap-2 text-xl">
             <ShieldCheck className="w-5 h-5 text-[#2ea066] dark:text-[#5fd39a]" /> <Trans>Import a reliable list</Trans>
-          </h3>
+          </DialogTitle>
           <button onClick={onClose} className="w-9 h-9 rounded-full bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 flex items-center justify-center text-foreground hover:bg-white dark:hover:bg-white/15 transition-colors">
             <X className="w-4 h-4" />
           </button>
@@ -263,7 +264,7 @@ export const ReliableListReview: React.FC<ReliableListReviewProps> = ({
             </div>
           )}
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

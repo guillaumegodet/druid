@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { Check, ChevronLeft, ChevronRight, ListChecks, X } from 'lucide-react';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { msg } from '@lingui/core/macro';
@@ -13,6 +12,7 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { formatFuzzyDate } from '../../lib/dates';
 import { fmtNumber } from '../../lib/format';
 import { Button } from '../ui/button';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 /** Rows saved at once in the table entry. */
 const PAGE_SIZE = 8;
@@ -104,14 +104,14 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
   const withProposals = field !== 'team' && proposals.length > 0;
   // Portal: the modal is opened from inside a glass card, whose backdrop-filter makes it the containing block of
   // `fixed` descendants — rendered in place, the overlay only covered the card and the dialog was clipped.
-  return createPortal(
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-      <div className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden">
+  return (
+    <Dialog open onOpenChange={(open) => { if (!open && !busy) onClose(); }} dismissible={false}>
+      <DialogContent className="max-w-4xl max-h-[90vh] flex flex-col">
         <header className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
           <div className="flex items-center gap-3">
             <ListChecks className="w-5 h-5 text-ink dark:text-accent" />
             <div>
-              <h2 className="font-disp text-lg font-bold tracking-tight text-foreground">{lab} · {fieldLabel}</h2>
+              <DialogTitle>{lab} · {fieldLabel}</DialogTitle>
               <p className="text-[12px] text-muted-foreground"><Trans>Current members of the lab without this value. « Unknown » is an answer: the value is no longer asked for.</Trans></p>
             </div>
           </div>
@@ -200,9 +200,8 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
             </div>
           </footer>
         )}
-      </div>
-    </div>,
-    document.body,
+      </DialogContent>
+    </Dialog>
   );
 };
 

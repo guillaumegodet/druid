@@ -12,6 +12,7 @@ import { Input } from '../ui/input';
 import { NativeSelect } from '../ui/native-select';
 import { Textarea } from '../ui/textarea';
 import { Spinner } from '../ui/spinner';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 interface Props {
   researchers: Researcher[];
@@ -81,13 +82,13 @@ export const TaskForm: React.FC<Props> = ({ researchers, initialResearcher = nul
 
   const labelCls = 'block text-xs text-muted-foreground mb-1';
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-xs p-4" role="dialog" aria-modal="true">
-      <div className="w-full max-w-2xl max-h-[92vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden">
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }} dismissible={false}>
+      <DialogContent className="max-w-2xl max-h-[92vh] flex flex-col">
         <header className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
           <div className="flex items-center gap-3">
             <ClipboardList className="w-5 h-5 text-ink dark:text-accent" />
             <div>
-              <h2 className="font-disp text-lg font-bold tracking-tight text-foreground"><Trans>New task</Trans></h2>
+              <DialogTitle><Trans>New task</Trans></DialogTitle>
               <p className="text-[12px] text-muted-foreground"><Trans>Something to do outside Druid (IdRef, ORCID, HAL, OpenAlex, Scopus, HR)</Trans></p>
             </div>
           </div>
@@ -170,7 +171,7 @@ export const TaskForm: React.FC<Props> = ({ researchers, initialResearcher = nul
             {busy ? <Spinner /> : null} <Trans>Create the task</Trans>
           </button>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

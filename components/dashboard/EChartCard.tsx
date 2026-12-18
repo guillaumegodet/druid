@@ -40,6 +40,7 @@ import { EXCEL_FR } from '../../lib/csv';
 import { chartTables, type DataTable } from '../../lib/chartExport';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 echarts.use([
   BarChart, PieChart, LineChart, MapChart, LinesChart, ScatterChart, EffectScatterChart,
@@ -247,18 +248,12 @@ const MethodDialog: React.FC<{
 }> = ({ title, doc, onClose }) => {
   const { t } = useLingui();
   return (
-  <div
-    className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs"
-    onClick={onClose}
-  >
-    <div
-      className="glass-card-strong w-full max-w-xl p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c] max-h-[80vh] overflow-y-auto"
-      onClick={(e) => e.stopPropagation()}
-    >
+  <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+    <DialogContent variant="bare" className="glass-card-strong max-w-xl p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c] max-h-[80vh] overflow-y-auto">
       <div className="flex items-start justify-between gap-3">
-        <h4 className="font-disp font-semibold text-[15px] text-foreground">
+        <DialogTitle className="font-semibold text-[15px] tracking-[-0.02em]">
           <Trans>About “{title}”</Trans>
-        </h4>
+        </DialogTitle>
         <button
           type="button"
           onClick={onClose}
@@ -284,8 +279,8 @@ const MethodDialog: React.FC<{
           </div>
         )}
       </div>
-    </div>
-  </div>
+    </DialogContent>
+  </Dialog>
   );
 };
 
@@ -314,16 +309,13 @@ const ShareDialog: React.FC<{ url: string; title: string; onClose: () => void }>
     'shrink-0 p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-ink/5 dark:hover:bg-white/10 transition-colors';
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
-      <div
-        className="glass-card-strong w-full max-w-xl p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent variant="bare" className="glass-card-strong max-w-xl p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h4 className="font-disp font-semibold text-[15px] text-foreground">
+            <DialogTitle className="font-semibold text-[15px] tracking-[-0.02em]">
               <Trans>Share “{title}”</Trans>
-            </h4>
+            </DialogTitle>
             <p className="text-xs text-muted-foreground mt-0.5">
               <Trans>Public link: accessible without authentication, with the current filters (structure and year range).</Trans>
             </p>
@@ -365,8 +357,8 @@ const ShareDialog: React.FC<{ url: string; title: string; onClose: () => void }>
             </button>
           </div>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };
 
@@ -466,7 +458,8 @@ export const EChartCard: React.FC<EChartCardProps> = ({
     return () => window.clearTimeout(id);
   }, [fullscreen]);
 
-  useEscapeKey(() => setFullscreen(false), fullscreen);
+  // A dialog opened over the full-screen view (method sheet, publication list) closes first on Escape
+  useEscapeKey(() => { if (!document.querySelector('[data-slot="dialog-content"]')) setFullscreen(false); }, fullscreen);
 
   const [exportOpen, setExportOpen] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);

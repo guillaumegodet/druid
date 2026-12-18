@@ -10,6 +10,7 @@ import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../lib/apiErrors';
 import { HelpButton } from './HelpButton';
 import { VIEW_HELP } from '../lib/helpLinks';
+import { Dialog, DialogContent, DialogTitle } from './ui/dialog';
 
 /** Props of the GroupList component */
 interface GroupListProps {
@@ -149,9 +150,9 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
 
       {/* Creation modal */}
       {isCreateModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-          <div className="rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 p-7 w-full max-w-md">
-             <h3 className="font-disp text-xl font-bold tracking-tight text-foreground mb-4"><Trans>New group</Trans></h3>
+        <Dialog open onOpenChange={(open) => { if (!open) setIsCreateModalOpen(false); }} dismissible={false}>
+          <DialogContent className="p-7 max-w-md">
+             <DialogTitle className="text-xl mb-4"><Trans>New group</Trans></DialogTitle>
              <input
                type="text"
                autoFocus
@@ -167,8 +168,8 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                <button onClick={() => setIsCreateModalOpen(false)} className="btn-pill"><Trans>Cancel</Trans></button>
                <button onClick={handleCreateGroup} className="btn-pill-dark"><Trans>Create</Trans></button>
              </div>
-          </div>
-        </div>
+          </DialogContent>
+        </Dialog>
       )}
 
       <header className="page-header px-4 md:px-7 pt-5 pb-2 flex flex-col md:flex-row md:items-end justify-between gap-4" data-compact={compact || undefined}>

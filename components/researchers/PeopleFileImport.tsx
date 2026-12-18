@@ -10,6 +10,7 @@ import {
   parseCsv, readSheet, teamKey,
   type PeopleImportField, type PeopleImportInput, type PeopleImportPlan, type PeopleImportResult, type PeopleImportUpdateField, type SheetReading,
 } from '../../lib/directory/peopleImport';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 const FIELD_LABELS: Record<PeopleImportField, MessageDescriptor> = {
   lastName: msg`Last name`, firstName: msg`First name`, lab: msg`Lab`, email: msg`Email`, team: msg`Team`, employer: msg`Employer`,
@@ -153,12 +154,12 @@ export const PeopleFileImport: React.FC<PeopleFileImportProps> = ({ onClose, onA
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-      <div className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden">
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }} dismissible={false}>
+      <DialogContent className="max-w-4xl max-h-[90vh] flex flex-col">
         <div className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
-          <h3 className="flex items-center gap-2 font-disp text-xl font-bold tracking-tight text-foreground">
+          <DialogTitle className="flex items-center gap-2 text-xl">
             <FileSpreadsheet className="w-5 h-5" /> <Trans>Import researchers from a file</Trans>
-          </h3>
+          </DialogTitle>
           <button onClick={onClose} aria-label={t`Close`} className="w-9 h-9 rounded-full bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 flex items-center justify-center text-foreground hover:bg-white dark:hover:bg-white/15 transition-colors">
             <X className="w-4 h-4" />
           </button>
@@ -307,7 +308,7 @@ export const PeopleFileImport: React.FC<PeopleFileImportProps> = ({ onClose, onA
             </button>
           )}
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

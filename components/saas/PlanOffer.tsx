@@ -7,7 +7,7 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { numberLocale } from '../../lib/i18n';
 import { getTenantInfo, getUserInfo } from '../../lib/auth';
 import { planUnlocking, type PlanFeature } from '../../lib/saas/planFeatures';
-import { useEscapeKey } from '../../hooks/useEscapeKey';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 /**
  * Plans of a hosted Druid in the interface (docs/domaines/saas.md): a feature the plan locks
@@ -58,7 +58,6 @@ export const QuoteDialog: React.FC<{ onClose: () => void; feature?: PlanFeature 
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => { loadPlans().then(setPlans); }, []);
-  useEscapeKey(onClose);
   const choices = [...plans.filter((p) => p.code !== 'trial').map((p) => ({ code: p.code, label: p.label })), { code: 'onsite', label: t`On site (installed at the institution)` }];
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,11 +75,10 @@ export const QuoteDialog: React.FC<{ onClose: () => void; feature?: PlanFeature 
   const field = 'flex flex-col gap-1 text-[12px] font-semibold text-foreground-secondary';
   const input = 'input-soft py-1.5 text-sm font-normal';
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
-      <div className="glass-card-strong w-full max-w-lg max-h-[90vh] overflow-auto p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]"
-        onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={t`Request a quote`}>
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent variant="bare" className="glass-card-strong max-w-lg max-h-[90vh] overflow-auto p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]" aria-label={t`Request a quote`}>
         <div className="flex items-center justify-between">
-          <h2 className="font-disp font-bold text-xl text-foreground"><Trans>Request a quote</Trans></h2>
+          <DialogTitle className="text-xl"><Trans>Request a quote</Trans></DialogTitle>
           <button type="button" onClick={onClose} aria-label={t`Close`} className="p-1.5 rounded-lg hover:bg-ink/5 dark:hover:bg-white/10"><X className="w-4 h-4" /></button>
         </div>
         {done ? (
@@ -117,8 +115,8 @@ export const QuoteDialog: React.FC<{ onClose: () => void; feature?: PlanFeature 
             </button>
           </form>
         )}
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };
 
