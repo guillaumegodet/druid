@@ -72,8 +72,8 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 | `HIDE_STATUS_VALIDATION` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:117` |
 | `HTTPS_PROXY` | bibliothèque, scripts |  | [oui](../exploitation/configuration.md) | `lib/calls/callDocument.ts:68`, `scripts/lib/align_common.cjs:149` |
 | `HTTP_PROXY` | bibliothèque, scripts |  | [oui](../exploitation/configuration.md) | `lib/calls/callDocument.ts:68`, `scripts/lib/align_common.cjs:149` |
-| `ILAAS_API_BASE` | Functions, bibliothèque, serveur | `https://llm.ilaas.fr/v1` | [oui](../exploitation/configuration.md) | `functions/api/collab-theme/select-topics.js:31`, `functions/api/newsletter/generate.js:115`, `functions/api/newsletter/post.js:90`, `functions/api/report-ai.js:27` (+2) |
-| `ILAAS_API_KEY` | Functions, bibliothèque, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `functions/api/collab-theme/select-topics.js:49`, `functions/api/newsletter/generate.js:134`, `functions/api/newsletter/post.js:121`, `functions/api/report-ai.js:23` (+2) |
+| `ILAAS_API_BASE` | Functions, bibliothèque, scripts, serveur | `https://llm.ilaas.fr/v1` | [oui](../exploitation/configuration.md) | `functions/api/collab-theme/select-topics.js:31`, `functions/api/newsletter/generate.js:115`, `functions/api/newsletter/post.js:90`, `functions/api/report-ai.js:27` (+3) |
+| `ILAAS_API_KEY` | Functions, bibliothèque, scripts, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `functions/api/collab-theme/select-topics.js:49`, `functions/api/newsletter/generate.js:134`, `functions/api/newsletter/post.js:121`, `functions/api/report-ai.js:23` (+3) |
 | `ILAAS_MODEL` | Functions, bibliothèque, serveur | `mistral-small-4-119b` | [oui](../exploitation/configuration.md) | `functions/api/collab-theme/select-topics.js:32`, `functions/api/newsletter/generate.js:116`, `functions/api/newsletter/post.js:91`, `functions/api/report-ai.js:29` (+2) |
 | `INSTANCES_DIR` | scripts |  |  | `scripts/instances/validate.cjs:20` |
 | `INSTANCES_REPO` | scripts | `guillaumegodet/druid-instances` |  | `scripts/prepare-cloudflare-assets.cjs:66` |
