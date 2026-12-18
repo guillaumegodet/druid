@@ -14,6 +14,8 @@ import type {
 } from './alignments';
 import type { LabQuality, MissingItem, ProposalField, ProposalGroup, UnconfirmedItem, UnknownField } from '../followUpQuality';
 import type { MembershipType } from '../../types';
+import type { AuditOrigin } from '../auditOrigin';
+import type { HistoryEntry } from '../recordHistory';
 
 /** Values of one membership a correspondent completes (« Mon suivi »); a field left out is not touched. */
 export interface MembershipCompletion {
@@ -116,6 +118,8 @@ export interface CommandContext {
   scope: DirectoryScope;
   /** Who writes (Keycloak user, Cloudflare Access e-mail, job name): the PostgreSQL audit log records it. */
   actor?: string;
+  /** Origin of the writes (audit_log.origin): `assistant` when the page assistant makes them; absent otherwise. */
+  origin?: AuditOrigin;
   /** Reported write (called once per written table and kind). */
   audit: (entry: WriteAudit) => void;
   /** Source of the identifiers this write brings (an import: `lab_file`, `site`…), lot 4 b. Absent = the record form
@@ -159,6 +163,8 @@ export interface DirectoryCommands {
   setSourceOrder(field: string, order: unknown, ctx: CommandContext): Promise<SourceOrderEffectView>;
   /** Identifiers of a record's person with the sources that brought them and the values set aside (lot 4 b). */
   identifierSources(recordId: number, ctx: CommandContext): Promise<Record<string, IdentifierSourceDetail[]>>;
+  /** Changes of a record's person, newest first (audit log): who, when, what, and whether the page assistant made them. */
+  history(recordId: number, ctx: CommandContext): Promise<HistoryEntry[]>;
   /** « Back to the sources » — removes the manual correction of a merged field; returns the new provenance. */
   dropFieldCorrection(recordId: number, field: string, ctx: CommandContext): Promise<{ value: string | null; provenance: FieldProvenance }>;
   createPerson(researcher: Researcher, ctx: CommandContext): Promise<{ recordId: number }>;

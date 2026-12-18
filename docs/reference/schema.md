@@ -112,6 +112,7 @@ Every change of the audited tables, written by the trigger audit_row: before and
 | `at` | `timestamp with time zone` |  | `now()` |  |
 | `before` | `jsonb` | ∅ |  | Row before the change (NULL for an insert). |
 | `after` | `jsonb` | ∅ |  | Row after the change (NULL for a delete). |
+| `origin` | `text` | ∅ |  | Origin of the change: assistant (page assistant, after approval); NULL otherwise. Copied from the setting druid.origin of the transaction. |
 
 ## axis_review
 

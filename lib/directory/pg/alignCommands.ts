@@ -8,6 +8,7 @@
 import { sql, Transaction } from 'kysely';
 import type { DB } from '../../db/schema.gen';
 import type { Db } from '../../db/client';
+import { setAuditAuthor } from '../../db/core';
 import { commandTransaction } from './transaction';
 import { ApiError } from '../errors';
 import { normalizeAcronym } from '../../normalize';
@@ -36,7 +37,7 @@ interface PgAlignCommandsOptions {
 /** Runs `fn` in a transaction (a savepoint when given one), audited under the author of the context. */
 export const pgWriting = async <T>(db: Db, ctx: CommandContext, fn: (trx: Transaction<DB>) => Promise<T>, after: () => void): Promise<T> => {
   const run = async (trx: Transaction<DB>) => {
-    await sql`SELECT set_config('druid.actor', ${ctx.actor ?? ''}, true)`.execute(trx);
+    await setAuditAuthor(trx, ctx.actor ?? '', ctx.origin);
     return fn(trx);
   };
   try {

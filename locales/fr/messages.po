@@ -19742,3 +19742,226 @@ msgstr "En départ ou partis, avec un ORCID"
 #: components/researchers/researcherListAgent.ts:240
 msgid "Associate members, sorted by lab"
 msgstr "Membres associés, triés par labo"
+
+#: components/researchers/RecordHistorySection.tsx:20
+msgid "uid"
+msgstr "uid"
+
+#: components/researchers/RecordHistorySection.tsx:20
+msgid "last name"
+msgstr "nom"
+
+#: components/researchers/RecordHistorySection.tsx:20
+msgid "first name"
+msgstr "prénom"
+
+#: components/researchers/RecordHistorySection.tsx:20
+msgid "civility"
+msgstr "civilité"
+
+#: components/researchers/RecordHistorySection.tsx:20
+msgid "e-mail"
+msgstr "courriel"
+
+#: components/researchers/RecordHistorySection.tsx:21
+msgid "nationality"
+msgstr "nationalité"
+
+#: components/researchers/RecordHistorySection.tsx:21
+msgid "grade"
+msgstr "grade"
+
+#: components/researchers/RecordHistorySection.tsx:21
+msgid "employment type"
+msgstr "type d'emploi"
+
+#: components/researchers/RecordHistorySection.tsx:22
+msgid "doctoral school"
+msgstr "école doctorale"
+
+#: components/researchers/RecordHistorySection.tsx:22
+msgid "employer"
+msgstr "employeur"
+
+#: components/researchers/RecordHistorySection.tsx:23
+msgid "employment start"
+msgstr "début d'emploi"
+
+#: components/researchers/RecordHistorySection.tsx:23
+msgid "employment end"
+msgstr "fin d'emploi"
+
+#: components/researchers/RecordHistorySection.tsx:24
+msgid "agent number"
+msgstr "n° d'agent"
+
+#: components/researchers/RecordHistorySection.tsx:24
+msgid "FTE"
+msgstr "ETP"
+
+#: components/researchers/RecordHistorySection.tsx:24
+msgid "research FTE"
+msgstr "ETP recherche"
+
+#: components/researchers/RecordHistorySection.tsx:24
+msgid "photo"
+msgstr "photo"
+
+#: components/researchers/RecordHistorySection.tsx:25
+msgid "directory page"
+msgstr "page de l'annuaire"
+
+#: components/researchers/RecordHistorySection.tsx:25
+msgid "note"
+msgstr "note"
+
+#: components/researchers/RecordHistorySection.tsx:25
+msgid "without research duty"
+msgstr "sans obligation de recherche"
+
+#: components/researchers/RecordHistorySection.tsx:26
+#: components/researchers/RecordHistorySection.tsx:26
+msgid "lab"
+msgstr "labo"
+
+#: components/researchers/RecordHistorySection.tsx:26
+msgid "membership type"
+msgstr "type d'appartenance"
+
+#: components/researchers/RecordHistorySection.tsx:26
+msgid "role"
+msgstr "rôle"
+
+#: components/researchers/RecordHistorySection.tsx:26
+msgid "start date"
+msgstr "date d'arrivée"
+
+#: components/researchers/RecordHistorySection.tsx:27
+msgid "end date"
+msgstr "date de départ"
+
+#: components/researchers/RecordHistorySection.tsx:27
+msgid "teams"
+msgstr "équipes"
+
+#: components/researchers/RecordHistorySection.tsx:27
+#: components/researchers/RecordHistorySection.tsx:27
+#: components/researchers/RecordHistorySection.tsx:28
+msgid "confirmation"
+msgstr "confirmation"
+
+#: components/researchers/RecordHistorySection.tsx:28
+msgid "duplicate decision"
+msgstr "décision de doublon"
+
+#: components/researchers/RecordHistorySection.tsx:28
+msgid "source"
+msgstr "source"
+
+#: components/researchers/RecordHistorySection.tsx:28
+msgid "value"
+msgstr "valeur"
+
+#: components/researchers/RecordHistorySection.tsx:29
+msgid "primary value"
+msgstr "valeur principale"
+
+#: components/researchers/RecordHistorySection.tsx:29
+msgid "address"
+msgstr "adresse"
+
+#: components/researchers/RecordHistorySection.tsx:29
+msgid "kind"
+msgstr "type"
+
+#: components/researchers/RecordHistorySection.tsx:41
+msgid "Record created"
+msgstr "Fiche créée"
+
+#: components/researchers/RecordHistorySection.tsx:43
+msgid "Record: {fields}"
+msgstr "Fiche : {fields}"
+
+#: components/researchers/RecordHistorySection.tsx:45
+msgid "Identifier {subject} added"
+msgstr "Identifiant {subject} ajouté"
+
+#: components/researchers/RecordHistorySection.tsx:46
+msgid "Identifier {subject} removed"
+msgstr "Identifiant {subject} retiré"
+
+#: components/researchers/RecordHistorySection.tsx:47
+msgid "Identifier {subject}: {fields}"
+msgstr "Identifiant {subject} : {fields}"
+
+#: components/researchers/RecordHistorySection.tsx:49
+msgid "Membership {subject} added"
+msgstr "Appartenance {subject} ajoutée"
+
+#: components/researchers/RecordHistorySection.tsx:50
+msgid "Membership {subject} removed"
+msgstr "Appartenance {subject} retirée"
+
+#: components/researchers/RecordHistorySection.tsx:51
+msgid "Membership {subject}: {fields}"
+msgstr "Appartenance {subject} : {fields}"
+
+#: components/researchers/RecordHistorySection.tsx:53
+msgid "Team {subject} added"
+msgstr "Équipe {subject} ajoutée"
+
+#: components/researchers/RecordHistorySection.tsx:54
+msgid "Team {subject} removed"
+msgstr "Équipe {subject} retirée"
+
+#: components/researchers/RecordHistorySection.tsx:55
+msgid "Team {subject} changed"
+msgstr "Équipe {subject} modifiée"
+
+#: components/researchers/RecordHistorySection.tsx:57
+msgid "Link {subject} added"
+msgstr "Lien {subject} ajouté"
+
+#: components/researchers/RecordHistorySection.tsx:58
+msgid "Link {subject} removed"
+msgstr "Lien {subject} retiré"
+
+#: components/researchers/RecordHistorySection.tsx:59
+msgid "Link {subject}: {fields}"
+msgstr "Lien {subject} : {fields}"
+
+#: components/researchers/RecordHistorySection.tsx:62
+msgid "Task {subject} opened"
+msgstr "Tâche {subject} ouverte"
+
+#: components/researchers/RecordHistorySection.tsx:63
+msgid "Task {subject} removed"
+msgstr "Tâche {subject} supprimée"
+
+#: components/researchers/RecordHistorySection.tsx:64
+msgid "Task {subject}: {status}"
+msgstr "Tâche {subject} : {status}"
+
+#: components/researchers/RecordHistorySection.tsx:94
+msgid "Changes"
+msgstr "Modifications"
+
+#: components/researchers/RecordHistorySection.tsx:99
+msgid "The latest changes of the record, its identifiers, memberships and tasks: who made them and when. The values themselves are not shown."
+msgstr "Les derniers changements de la fiche, de ses identifiants, appartenances et tâches : qui les a faits, et quand. Les valeurs elles-mêmes ne sont pas affichées."
+
+#: components/researchers/RecordHistorySection.tsx:103
+msgid "Try again"
+msgstr "Réessayer"
+
+#: components/researchers/RecordHistorySection.tsx:107
+msgid "No change recorded."
+msgstr "Aucun changement enregistré."
+
+#: components/researchers/RecordHistorySection.tsx:114
+msgid "unnamed author"
+msgstr "auteur non nommé"
+
+#: components/researchers/RecordHistorySection.tsx:116
+msgid "by the assistant"
+msgstr "par l'assistant"

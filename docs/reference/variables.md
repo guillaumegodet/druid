@@ -20,34 +20,34 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 
 | Variable | Lue par | Défaut | Guide | Fichiers |
 |---|---|---|---|---|
-| `AFFILIATION_HISTORY_CONFIG` | scripts, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/sync_affiliation_history.cjs:78`, `server.cjs:3740` |
-| `AFFILIATION_HISTORY_DIR` | scripts, serveur | `affiliation_history` | [oui](../exploitation/configuration.md) | `scripts/sync_affiliation_history.cjs:53`, `server.cjs:3567` |
+| `AFFILIATION_HISTORY_CONFIG` | scripts, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/sync_affiliation_history.cjs:78`, `server.cjs:3742` |
+| `AFFILIATION_HISTORY_DIR` | scripts, serveur | `affiliation_history` | [oui](../exploitation/configuration.md) | `scripts/sync_affiliation_history.cjs:53`, `server.cjs:3569` |
 | `ALLOW_ANONYMOUS_WRITES` | Functions |  |  | `functions/api/calls/[[path]].js:71`, `functions/api/network/[[path]].js:141`, `functions/api/report-ai.js:21`, `functions/api/reports/[[path]].js:40` (+1) |
 | `APP_URL` | serveur | `http://localhost:3006` | [oui](../exploitation/configuration.md) | `server.cjs:58` |
 | `ASSETS` | Functions |  |  | `functions/_lib/instanceAssets.js:91`, `functions/_lib/network.js:25`, `functions/_lib/storage.js:32` |
 | `BASE_URL` | bibliothèque |  |  | `lib/dashboardSource.ts:13` |
 | `BIBLIO_DATA_PATH` | serveur | `/biblio-data` | [oui](../exploitation/configuration.md) | `server.cjs:747` |
 | `BUILD_DATE` | scripts |  |  | `scripts/build-info.cjs:43` |
-| `CDB_DATA_PATH` | serveur | `/cdb-data/people.csv` | [oui](../exploitation/configuration.md) | `server.cjs:3093` |
+| `CDB_DATA_PATH` | serveur | `/cdb-data/people.csv` | [oui](../exploitation/configuration.md) | `server.cjs:3095` |
 | `CDB_STRUCT_PATH` | serveur | `/cdb-data/structures.csv` | [oui](../exploitation/configuration.md) | `server.cjs:107` |
 | `CF_PAGES` | scripts |  |  | `scripts/prepare-cloudflare-assets.cjs:43`, `scripts/seed_demo_on_pages.cjs:17` |
 | `CF_PAGES_BRANCH` | scripts | `?` |  | `scripts/seed_demo_on_pages.cjs:17` |
 | `CF_PAGES_COMMIT_SHA` | scripts |  |  | `scripts/build-info.cjs:42` |
 | `CHAT_MODEL` | serveur | `generic_agent` | [oui](../exploitation/configuration.md) | `server.cjs:626` |
 | `CRISALID_CHAT_API_URL` | serveur | *(vide)* | [oui](../exploitation/configuration.md) | `server.cjs:101` |
-| `CRISALID_EXPORT_NO_UID` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:3098` |
+| `CRISALID_EXPORT_NO_UID` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:3100` |
 | `DASHBOARD_SHARED_SECRET` | serveur | *(vide)* | [oui](../exploitation/configuration.md) | `server.cjs:2302` |
 | `DATABASE_URL` | scripts |  |  | `scripts/saas/control_plane_migrate.cjs:12`, `scripts/saas/runner.ts:40`, `scripts/saas/tenant_db.ts:29`, `scripts/seed_demo_pg.ts:63` |
 | `DATABASE_URL_APP` | scripts |  |  | `scripts/saas/runner.ts:49` |
 | `DEMO_DATABASE_URL` | scripts |  |  | `scripts/seed_demo_on_pages.cjs:23` |
-| `DRUID_AMQP_URL` | scripts, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/graph_consume.ts:27`, `scripts/graph_publish.ts:29`, `server.cjs:3421` |
+| `DRUID_AMQP_URL` | scripts, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/graph_consume.ts:27`, `scripts/graph_publish.ts:29`, `server.cjs:3423` |
 | `DRUID_DATABASE_SCHEMA` | bibliothèque | *(vide)* |  | `lib/directory/jobStorage.ts:27` |
-| `DRUID_DATABASE_URL` | bibliothèque, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `lib/directory/jobStorage.ts:19`, `server.cjs:3417` |
+| `DRUID_DATABASE_URL` | bibliothèque, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `lib/directory/jobStorage.ts:19`, `server.cjs:3419` |
 | `DRUID_DEPLOYMENT` | scripts | *(vide)* |  | `scripts/prepare-cloudflare-assets.cjs:55` |
 | `DRUID_ENV` | serveur | `production` | [oui](../exploitation/configuration.md) | `server.cjs:29` |
 | `DRUID_GRAPH_ACCEPTED_TYPES` | bibliothèque | *(vide)* | [oui](../exploitation/configuration.md) | `lib/graph/publisher.ts:33` |
 | `DRUID_GRAPH_ACTIONS` | bibliothèque | `off` | [oui](../exploitation/configuration.md) | `lib/graph/publisher.ts:25` |
-| `DRUID_GRAPH_EXCHANGE` | scripts, serveur | `graph` | [oui](../exploitation/configuration.md) | `scripts/graph_publish.ts:31`, `server.cjs:3422` |
+| `DRUID_GRAPH_EXCHANGE` | scripts, serveur | `graph` | [oui](../exploitation/configuration.md) | `scripts/graph_publish.ts:31`, `server.cjs:3424` |
 | `DRUID_GRAPH_INBOUND` | bibliothèque | `off` | [oui](../exploitation/configuration.md) | `lib/graph/inboundPg.ts:26` |
 | `DRUID_GRAPH_INBOUND_QUEUE` | scripts | `druid-person-actions` | [oui](../exploitation/configuration.md) | `scripts/graph_consume.ts:29` |
 | `DRUID_INSTANCE` | scripts, serveur | *(vide)*, `centrale`, `nantes` | [oui](../exploitation/configuration.md) | `scripts/prepare-cloudflare-assets.cjs:59`, `scripts/seed_demo_on_pages.cjs:22`, `server.cjs:146` |
@@ -87,8 +87,8 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 | `KEYCLOAK_LAB_VIEWER_GROUP` | serveur | `labo_viewer` | [oui](../exploitation/configuration.md) | `server.cjs:81` |
 | `KEYCLOAK_REALM` | serveur | `crisalid-inst` | [oui](../exploitation/configuration.md) | `server.cjs:56` |
 | `KEYCLOAK_URL` | serveur | `http://localhost:8080` | [oui](../exploitation/configuration.md) | `server.cjs:55` |
-| `LDAP_BIND_DN` | scripts, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/lib/ldap_common.cjs:14`, `server.cjs:3427` |
-| `LDAP_BIND_PASSWORD` | scripts, serveur |  | [oui](../exploitation/configuration.md) | `scripts/lib/ldap_common.cjs:21`, `server.cjs:3427` |
+| `LDAP_BIND_DN` | scripts, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/lib/ldap_common.cjs:14`, `server.cjs:3429` |
+| `LDAP_BIND_PASSWORD` | scripts, serveur |  | [oui](../exploitation/configuration.md) | `scripts/lib/ldap_common.cjs:21`, `server.cjs:3429` |
 | `LDAP_URL` | scripts, serveur |  | [oui](../exploitation/configuration.md) | `scripts/lib/ldap_common.cjs:12`, `server.cjs:97` |
 | `MERGE_AUTHOR` | scripts | `merge_doublons (script)` |  | `scripts/merge_doublons.ts:25` |
 | `NEO4J_HTTP_URL` | scripts, serveur | `http://localhost:7474` | [oui](../exploitation/configuration.md) | `scripts/lib/affiliation_sources.cjs:60`, `scripts/sync_idref_qualinka.cjs:190`, `scripts/sync_openalex.cjs:103`, `server.cjs:113` |
@@ -106,7 +106,7 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 | `PUBLIC_DENYLIST` | scripts |  |  | `scripts/publication/check_public_tree.mjs:56` |
 | `READ_ONLY` | Functions |  |  | `functions/_lib/instance.js:50` |
 | `REPORT_PDFS` | Functions |  |  | `functions/api/reports/[[path]].js:64` |
-| `REPORT_PDF_DIR` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:2539` |
+| `REPORT_PDF_DIR` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:2541` |
 | `RESEND_API_KEY` | Functions, bibliothèque, scripts |  |  | `functions/_lib/saas.js:232`, `functions/api/auth/request.js:47`, `functions/api/tenant/[[path]].js:46`, `lib/saas/email.ts:12` (+1) |
 | `SAAS_ADMIN_HOST` | Functions |  |  | `functions/console/[[path]].js:37` |
 | `SAAS_ALERT_EMAIL` | scripts |  |  | `scripts/saas/runner.ts:51` |
@@ -130,9 +130,9 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 | `SAAS_TERMS_URL` | Functions |  |  | `functions/start/[[path]].js:164` |
 | `SAAS_WORKER_NAME` | scripts |  |  | `scripts/saas/runner.ts:44` |
 | `SAAS_WORK_DIR` | scripts |  |  | `scripts/saas/runner.ts:55` |
-| `SCOPUS_API_KEY` | scripts, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/sync_scopus.cjs:59`, `server.cjs:4107` |
-| `SCOPUS_API_KEY_2` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:4107` |
-| `SCOPUS_KEY1_RESERVE` | scripts, serveur | `0.3` | [oui](../exploitation/configuration.md) | `scripts/sync_scopus.cjs:90`, `server.cjs:4109` |
+| `SCOPUS_API_KEY` | scripts, serveur | *(vide)* | [oui](../exploitation/configuration.md) | `scripts/sync_scopus.cjs:59`, `server.cjs:4109` |
+| `SCOPUS_API_KEY_2` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:4109` |
+| `SCOPUS_KEY1_RESERVE` | scripts, serveur | `0.3` | [oui](../exploitation/configuration.md) | `scripts/sync_scopus.cjs:90`, `server.cjs:4111` |
 | `SESSION_SECRET` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:286` |
 | `SHOW_PRESENCE` | Functions |  |  | `functions/_lib/instance.js:52` |
 | `SHOW_STATUS_VALIDATION` | Functions |  |  | `functions/_lib/instance.js:52` |

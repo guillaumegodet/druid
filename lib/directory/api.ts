@@ -26,6 +26,7 @@ import { isRetryableTransactionError } from '../db/retryable.ts';
 import { applySiteImport, planSiteImport, SiteImportDocumentSchema, SiteImportSelectionSchema } from './siteImport';
 import { UNKNOWN_FIELDS, type UnknownField } from '../followUpQuality';
 import { applyPeopleImport, PeopleImportInputSchema, PeopleImportSelectionSchema, planPeopleImport } from './peopleImport';
+import type { AuditOrigin } from '../auditOrigin';
 
 interface DirectoryApiBindings {
   repository: DirectoryRepository;
@@ -43,6 +44,8 @@ interface DirectoryApiBindings {
   scope: DirectoryScope | null;
   /** Authenticated user, recorded as the author of the writes (PostgreSQL audit log). */
   actor?: string;
+  /** Origin of the writes (audit_log.origin), from the request header X-Druid-Origin; absent = a form or a job. */
+  origin?: AuditOrigin;
   /** Why this instance refuses every write (read-only demo, no Cloudflare Access identity), null = allowed. */
   writeRefusal?: { status: 403; error: string } | null;
 }
@@ -304,6 +307,13 @@ export const createDirectoryApi = (): Hono<Env> => {
     if (!c.env.commands) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
     return c.json({ identifiers: await c.env.commands.identifierSources(recordId, ctxOf(c)) }, 200, NO_STORE);
   });
+  // Changes of a record (audit log), newest first.
+  app.get('/people/:recordId/history', async (c) => {
+    const recordId = recordIdOf(c.req.param('recordId'));
+    if (!recordId) return c.json({ error: 'Invalid record' }, 400, NO_STORE);
+    if (!c.env.commands) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
+    return c.json({ entries: await c.env.commands.history(recordId, ctxOf(c)) }, 200, NO_STORE);
+  });
   // Order of the sources of each merged field of the records (institution right).
   app.get('/source-priorities', async (c) => {
     if (!c.env.commands) return c.json({ error: 'Unknown API route' }, 404, NO_STORE);
@@ -331,7 +341,7 @@ export const createDirectoryApi = (): Hono<Env> => {
     if (audit.length) c.res.headers.set(AUDIT_HEADER, JSON.stringify(audit));
   });
   const ctxOf = (c: { env: DirectoryApiBindings; get: (k: 'audit') => WriteAudit[] }): CommandContext =>
-    ({ scope: c.env.scope!, actor: c.env.actor, audit: (entry) => c.get('audit').push(entry) });
+    ({ scope: c.env.scope!, actor: c.env.actor, origin: c.env.origin, audit: (entry) => c.get('audit').push(entry) });
   /** Parsed JSON body, or null when it does not match the schema. */
   const bodyOf = async <T>(c: { req: { json: () => Promise<unknown> } }, schema: z.ZodType<T>): Promise<T | null> => {
     const parsed = schema.safeParse(await c.req.json().catch(() => undefined));

@@ -25,6 +25,10 @@ données à exécuter au déploiement).
   et une appartenance (équipes, type, arrivée, départ ; dates imprécises acceptées). Rien n'est enregistré : la personne
   vérifie le formulaire et clique sur « Enregistrer », que l'assistant met en évidence. Les champs venus du LDAP restent
   intouchables.
+- **Historique des modifications de la fiche.** Un bloc « Modifications », replié en bas de la fiche, liste les
+  derniers changements de la fiche, de ses identifiants, appartenances, équipes, liens et tâches : date, auteur et
+  champs touchés (jamais leurs valeurs). Les changements faits par l'assistant, après accord, portent la mention « par
+  l'assistant » ; l'assistant n'écrit pas encore en base, cette mention servira à ses prochaines actions.
 
 ### Modifié
 - **Administration : boutons, champs, cartes et couleurs du design system.** Établissements, institutions, appels
@@ -115,6 +119,13 @@ données à exécuter au déploiement).
 - **Liste des tâches à jour après une décision.** Une décision qui écrit la fiche (« Quitte le labo » d'un nouveau
   docteur, départ confirmé, arrivée complétée, départs en série) laissait parfois la tâche dans la liste « À faire »
   jusqu'au rechargement de la page : la liste se relit maintenant après l'écriture.
+
+### Migration
+- **Origine des modifications dans le journal d'audit** (`20261218090000_audit_log_origin.sql`, appliquée par
+  `dbmate up`) : colonne `audit_log.origin` (`assistant` ou vide), recopiée par le déclencheur depuis le réglage
+  `druid.origin` de la transaction, que le serveur pose d'après l'en-tête `X-Druid-Origin`. Deux index sur les
+  images du journal (`person_id`, `membership_id` des équipes) servent l'historique de la fiche ; leur création prend
+  quelques secondes sur ~200 000 lignes.
 
 ## [3.12.0] — 2026-12-15
 

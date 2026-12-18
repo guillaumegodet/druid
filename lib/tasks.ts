@@ -10,6 +10,7 @@
 import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { translateApiError } from './apiErrors';
+import { originHeaders, type AuditOrigin } from './auditOrigin';
 
 export type TaskBase = 'IdRef' | 'ORCID' | 'HAL' | 'OpenAlex' | 'Scopus' | 'Annuaire' | 'RH' | 'Autre';
 export type TaskCanal = 'correspondant_idref' | 'lot_abes' | 'email_chercheur' | 'support_externe' | 'interne';
@@ -313,8 +314,9 @@ export const taskLabOptions = (tasks: Task[]): { lab: string; open: number }[] =
 interface AbesSentItem { rowId: number; uid: string; types: string[] }
 
 // ── API client ─────────────────────────────────────────────────────────────
-async function request<T>(url: string, init?: RequestInit): Promise<T> {
-  const resp = await fetch(url, { ...init, headers: { 'Content-Type': 'application/json', ...(init?.headers || {}) } });
+/** `origin`: who makes the write when it is not the person's own click (the page assistant), recorded in the audit log. */
+async function request<T>(url: string, init?: RequestInit, origin?: AuditOrigin): Promise<T> {
+  const resp = await fetch(url, { ...init, headers: { 'Content-Type': 'application/json', ...originHeaders(origin), ...(init?.headers || {}) } });
   const data = await resp.json().catch(() => ({}));
   if (!resp.ok) throw new Error(translateApiError(String((data as { error?: unknown }).error || '')) || `HTTP ${resp.status}`);
   return data as T;

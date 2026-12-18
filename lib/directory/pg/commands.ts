@@ -12,6 +12,8 @@ import { sql, Transaction } from 'kysely';
 import type { Affiliation, MembershipConfirmation, Researcher } from '../../../types';
 import type { DB } from '../../db/schema.gen';
 import type { Db } from '../../db/client';
+import { setAuditAuthor } from '../../db/core';
+import { readRecordHistory } from './recordHistory';
 import { ApiError } from '../errors';
 import { normalizeAcronym } from '../../normalize';
 import { normalizeFuzzyDate } from '../../dates';
@@ -129,7 +131,7 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
   let savepoints = 0;
   const writing = async <T>(ctx: CommandContext, fn: (trx: Transaction<DB>) => Promise<T>): Promise<T> => {
     const run = async (trx: Transaction<DB>) => {
-      await sql`SELECT set_config('druid.actor', ${ctx.actor ?? ''}, true)`.execute(trx);
+      await setAuditAuthor(trx, ctx.actor ?? '', ctx.origin);
       return fn(trx);
     };
     try {
@@ -512,6 +514,11 @@ export const createPgDirectoryCommands = ({ db, repository, today }: PgDirectory
       if (!isRowId(recordId)) throw new ApiError(400, 'Invalid record identifier (row id missing)');
       const person = await personOfRecord(db as any, ctx.scope, recordId);
       return readIdentifierSources(db, person.id);
+    },
+    history: async (recordId, ctx) => {
+      if (!isRowId(recordId)) throw new ApiError(400, 'Invalid record identifier (row id missing)');
+      const person = await personOfRecord(db as any, ctx.scope, recordId);
+      return readRecordHistory(db, person.id);
     },
     dropFieldCorrection: (recordId, field, ctx) => writing(ctx, async (trx) => {
       if (!isRowId(recordId)) throw new ApiError(400, 'Invalid record identifier (row id missing)');
