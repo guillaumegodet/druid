@@ -282,24 +282,12 @@
 }
 
 @layer components {
-  /* Legacy aliases of the pixel theme, remapped to the "soft glass" style */
-  .pixel-border {
-    @apply border border-white/70 dark:border-white/10 rounded-card shadow-soft;
-  }
-
-  .image-pixelated {
-    image-rendering: auto;
-  }
-
   .shadow-pixel-sm {
     box-shadow: 0 8px 24px -16px rgba(50, 42, 15, 0.4);
   }
 
-  .lofi-card {
-    @apply bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/70 dark:border-white/10 rounded-card shadow-soft hover:shadow-soft-lg transition-all cursor-pointer;
-  }
-
-  /* New components of the redesign */
+  /* Classes of the 2026 redesign. New code uses the components of components/ui/ instead (Card, Button,
+     Input, SectionLabel…), which carry the same styles; these classes go away as the screens migrate. */
   .glass-card {
     @apply bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/70 dark:border-white/10 rounded-panel shadow-soft;
   }
@@ -344,31 +332,6 @@
       px-3 py-2 text-sm font-semibold text-foreground outline-hidden
       focus:border-accent-strong focus:ring-2 focus:ring-accent/40 transition-colors;
   }
-
-  /* Status pills */
-  .status-pill-internal {
-    @apply inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-semibold
-      bg-[rgba(46,160,102,.16)] text-success dark:bg-[rgba(46,160,102,.22)];
-  }
-
-  .status-pill-external {
-    @apply inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-semibold
-      bg-[rgba(224,158,42,.18)] text-warning dark:bg-[rgba(224,158,42,.22)];
-  }
-
-  .status-pill-leaving {
-    @apply inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-semibold
-      bg-[rgba(214,69,69,.14)] text-destructive dark:bg-[rgba(214,69,69,.22)];
-  }
-
-  /* External identifier badges */
-  .id-badge {
-    @apply inline-flex items-center h-6 px-2.5 rounded-lg text-[11px] font-bold;
-  }
-  .id-badge-orcid { @apply inline-flex items-center h-6 px-2.5 rounded-lg text-[11px] font-bold bg-orcid text-ink; }
-  .id-badge-hal { @apply inline-flex items-center h-6 px-2.5 rounded-lg text-[11px] font-bold bg-ink text-white dark:bg-[#f5f2ea] dark:text-ink; }
-  .id-badge-idref { @apply inline-flex items-center h-6 px-2.5 rounded-lg text-[11px] font-bold bg-white border border-ink/15 text-ink dark:bg-white/10 dark:border-white/15 dark:text-[#e7e2d6]; }
-  .id-badge-scopus { @apply inline-flex items-center h-6 px-2.5 rounded-lg text-[11px] font-bold bg-scopus text-white; }
 }
 
 /* Collapsible page banner on scroll (hooks/useCompactHeader.ts): same dimensions as before at

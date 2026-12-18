@@ -8,6 +8,7 @@ import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { apiErrorText, translateApiError } from '../../lib/apiErrors';
 import type { FollowableLab, FollowerRole, LabFollowerRow } from '../../lib/labFollowers';
+import { Checkbox } from '../ui/checkbox';
 
 const ROLES: { key: FollowerRole; label: MessageDescriptor; hint: MessageDescriptor }[] = [
   { key: 'management', label: msg`Management`, hint: msg`Arrivals, departures and records of the lab (administrative manager).` },
@@ -156,7 +157,7 @@ export const FollowUpAdmin: React.FC = () => {
             </span>
             {view === 'labs' && (
               <label className="flex items-center gap-1.5 text-sm text-foreground">
-                <input type="checkbox" checked={onlyUnfollowed} onChange={(e) => setOnlyUnfollowed(e.target.checked)} />
+                <Checkbox checked={onlyUnfollowed} onCheckedChange={(checked) => setOnlyUnfollowed(checked)} />
                 <Trans>Only labs without a correspondent</Trans>
               </label>
             )}

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { X, RotateCw, RefreshCw, AlertTriangle } from 'lucide-react';
+import { X, RotateCw, AlertTriangle } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { AlignGroup, AlignMode, UnifiedAlignSource } from '../../lib/gristService';
 import {
@@ -7,8 +7,9 @@ import {
   type AlignEstimate,
 } from '../../lib/unifiedAlignRuns';
 import { apiErrorText } from '../../lib/apiErrors';
-import { PixelBtn } from './alignAtoms';
+import { Button } from '../ui/button';
 import { fmtNumber } from '../../lib/format';
+import { Spinner } from '../ui/spinner';
 
 /** What the window launches: runUnifiedAlign options. */
 export interface AlignLaunchChoice {
@@ -109,7 +110,7 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
         <div className="flex-1 overflow-auto px-4 sm:px-6 py-4 space-y-4 text-[13px]">
           {error && <p className="text-[#b3441f] dark:text-[#e08a6a] font-semibold">{error}</p>}
           {!estimate && !error && (
-            <p className="flex items-center gap-2 text-muted-foreground"><RefreshCw className="w-4 h-4 animate-spin" /> <Trans>Counting the records to process…</Trans></p>
+            <p className="flex items-center gap-2 text-muted-foreground"><Spinner /> <Trans>Counting the records to process…</Trans></p>
           )}
           {estimate && (
             <>
@@ -193,10 +194,10 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
         </div>
 
         <div className="flex items-center justify-end gap-2 px-4 sm:px-6 py-4 border-t border-ink/5 dark:border-white/5">
-          <PixelBtn onClick={onClose}><Trans>Cancel</Trans></PixelBtn>
-          <PixelBtn onClick={launch} disabled={!estimate || nothing} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong">
+          <Button onClick={onClose}><Trans>Cancel</Trans></Button>
+          <Button onClick={launch} disabled={!estimate || nothing} variant="primary">
             <RotateCw className="w-4 h-4" /> <Trans>Start</Trans>
-          </PixelBtn>
+          </Button>
         </div>
       </div>
     </div>

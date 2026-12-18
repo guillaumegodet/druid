@@ -2,6 +2,11 @@ import React from 'react';
 import { ArrowRight, Link2, Check, Unlink, MinusCircle, Shuffle, ShieldCheck, CircleOff } from 'lucide-react';
 import type { IdrefDiff, IdrefCandidate, ReviewMixedItem, AlignCandidate } from '../../lib/gristService';
 import { Trans, useLingui } from '@lingui/react/macro';
+import { cn } from '../../lib/utils';
+import { Badge } from '../ui/badge';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
+import { SectionLabel } from '../ui/section-label';
 
 /**
  * @file alignAtoms.tsx
@@ -13,11 +18,11 @@ import { Trans, useLingui } from '@lingui/react/macro';
 
 type Decision = 'confirm' | 'detach' | 'ignore';
 
-export const StatCard: React.FC<{ label: string; value: number; tone?: string }> = ({ label, value, tone = 'bg-white/60 dark:bg-white/5' }) => (
-  <div className={`rounded-card border border-white/70 dark:border-white/10 backdrop-blur-xl p-3 shadow-soft ${tone}`}>
+export const StatCard: React.FC<{ label: string; value: number; tone?: string }> = ({ label, value, tone }) => (
+  <Card className={cn('rounded-card p-3', tone)}>
     <div className="text-2xl font-disp font-bold text-foreground">{value}</div>
-    <div className="text-[10px] font-bold uppercase tracking-[.09em] text-muted-foreground mt-0.5">{label}</div>
-  </div>
+    <SectionLabel className="text-[10px] mt-0.5">{label}</SectionLabel>
+  </Card>
 );
 
 const SectionTitle: React.FC<{ icon: React.ReactNode; children: React.ReactNode }> = ({ icon, children }) => (
@@ -56,21 +61,15 @@ export const ProposalRow: React.FC<{ label: string; after: string }> = ({ label,
   </div>
 );
 
-export const PixelBtn: React.FC<React.ButtonHTMLAttributes<HTMLButtonElement> & { tone?: string }> = ({ tone = 'bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15', className = '', children, ...rest }) => (
-  <button {...rest} className={`inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full font-disp font-semibold text-[13px] shadow-soft transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${tone} ${className}`}>
-    {children}
-  </button>
-);
-
 /** « identifier already shared by record/candidate » badge (e.g. same ORCID) — strong evidence. */
 export const MatchedBadge: React.FC<{ ids?: string[] }> = ({ ids }) => {
   const { t } = useLingui();
   return (
   <>
     {(ids || []).map((m) => (
-      <span key={m} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[rgba(46,160,102,.16)] text-success dark:bg-[rgba(46,160,102,.22)] text-[11px] font-semibold" title={t`The directory record and the candidate already share the same ${m} — near-certain match`}>
-        <Link2 className="w-3 h-3" /> <Trans>shared {m}</Trans>
-      </span>
+      <Badge key={m} variant="success" className="h-auto gap-1 px-2 py-0.5 text-[11px]" title={t`The directory record and the candidate already share the same ${m} — near-certain match`}>
+        <Link2 /> <Trans>shared {m}</Trans>
+      </Badge>
     ))}
   </>
   );
@@ -80,11 +79,11 @@ export const MatchedBadge: React.FC<{ ids?: string[] }> = ({ ids }) => {
 export const MixedBtn: React.FC<{ onClick: () => void; compact?: boolean }> = ({ onClick, compact }) => {
   const { t } = useLingui();
   return (
-  <button onClick={onClick}
+  <Button variant="ghost" size="xs" onClick={onClick}
     title={t`Mixed identity: this profile merges several people — neither validated nor rejected, a ticket to untangle at the source (review table)`}
-    className={`inline-flex items-center gap-1 rounded-full font-disp font-semibold text-muted-foreground border border-transparent hover:text-[#6b3fbf] dark:hover:text-[#b9a1f0] hover:border-[rgba(112,72,232,.35)] hover:bg-[rgba(112,72,232,.08)] transition-colors ${compact ? 'px-2 py-1 text-[11px]' : 'px-2.5 py-1 text-[12px]'}`}>
-    <Shuffle className={compact ? 'w-3 h-3' : 'w-3.5 h-3.5'} /> <Trans>Mixed identity</Trans>
-  </button>
+    className={`hover:border-[rgba(112,72,232,.35)] hover:bg-[rgba(112,72,232,.08)] hover:text-[#6b3fbf] dark:hover:text-[#b9a1f0] ${compact ? 'px-2 text-[11px] [&_svg]:size-3' : ''}`}>
+    <Shuffle /> <Trans>Mixed identity</Trans>
+  </Button>
   );
 };
 
@@ -124,11 +123,11 @@ export const MixedSection: React.FC<{ items: ReviewMixedItem[] }> = ({ items }) 
 export const RejectBtn: React.FC<{ onClick: () => void; compact?: boolean }> = ({ onClick, compact }) => {
   const { t } = useLingui();
   return (
-  <button onClick={onClick}
+  <Button variant="ghost-destructive" size="xs" onClick={onClick}
     title={t`Wrong candidate: never suggest it again for this person (blacklist)`}
-    className={`inline-flex items-center gap-1 rounded-full font-disp font-semibold text-muted-foreground border border-transparent hover:text-destructive hover:border-[rgba(214,69,69,.35)] hover:bg-[rgba(214,69,69,.08)] transition-colors ${compact ? 'px-2 py-1 text-[11px]' : 'px-2.5 py-1 text-[12px]'}`}>
-    <Unlink className={compact ? 'w-3 h-3' : 'w-3.5 h-3.5'} /> <Trans>Wrong candidate</Trans>
-  </button>
+    className={compact ? 'px-2 text-[11px] [&_svg]:size-3' : undefined}>
+    <Unlink /> <Trans>Wrong candidate</Trans>
+  </Button>
   );
 };
 

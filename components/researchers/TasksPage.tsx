@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { RefreshCw, RotateCw, Plus, User, ChevronDown, AlertTriangle, Radar, GitMerge, CalendarCheck, SlidersHorizontal, Wrench, X } from 'lucide-react';
+import { RotateCw, Plus, User, ChevronDown, AlertTriangle, Radar, GitMerge, CalendarCheck, SlidersHorizontal, Wrench, X } from 'lucide-react';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import type { Researcher, Structure } from '../../types';
 import {
@@ -10,7 +10,9 @@ import {
 import type { TasksState } from '../../hooks/useTasks';
 import { apiErrorText } from '../../lib/apiErrors';
 import { translateApiError } from '../../lib/apiErrors';
-import { PixelBtn } from './alignAtoms';
+import { Button } from '../ui/button';
+import { Input } from '../ui/input';
+import { NativeSelect } from '../ui/native-select';
 import { BulkDepartureModal } from './BulkDepartureModal';
 import { STATUS_TONE, TaskPanel, type QualifyHandler, type QualifyRow } from './TaskPanel';
 import { useDismiss } from '../../hooks/useDismiss';
@@ -24,6 +26,7 @@ import {
   type MoreFilterKey, type TaskListFilters, type TaskStatusView,
 } from '../../lib/taskFilters';
 import { stepTask, taskAfterClose } from '../../lib/taskPanel';
+import { Spinner } from '../ui/spinner';
 
 interface Props {
   state: TasksState;
@@ -222,7 +225,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
   const canBatchDepartures = !light && !!onResearchersChanged && batchDepartures.length > 0;
   const canMergeSeries = !light && !!onMergeSeries && mergeSeries.length > 0;
 
-  const selectCls = 'input-soft !h-9 !py-1 text-[13px] w-auto';
+  const selectCls = 'h-9 py-1 text-[13px] w-auto';
   const statusViewLabel = (v: TaskStatusView): string => (v === 'todo' ? i18n._(STATUS_LABELS.a_faire)
     : v === 'waiting' ? i18n._(STATUS_LABELS.en_attente) : v === 'closed' ? t({ message: 'Closed', context: 'tasks' }) : v === 'open' ? t`Open (to do and waiting)` : t`All statuses`);
   const moreFilterLabel = (key: MoreFilterKey): string => {
@@ -247,29 +250,29 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
             </button>
           ))}
         </div>
-        <select value={labFilter} onChange={(e) => setLabFilter(e.target.value)} className={`${selectCls} max-w-[14rem]`} aria-label={t`Lab`}>
+        <NativeSelect value={labFilter} onChange={(e) => setLabFilter(e.target.value)} className={`${selectCls} max-w-[14rem]`} aria-label={t`Lab`}>
           <option value="">{t`All labs`}</option>
           {labOptions.map(({ lab, open }) => (
             <option key={lab} value={lab}>{lab === NO_TASK_LAB ? t`No lab` : lab} ({open})</option>
           ))}
-        </select>
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t`Search (title, name, lab…)`} aria-label={t`Search`} className="input-soft !h-9 !py-1 text-[13px] w-56" />
+        </NativeSelect>
+        <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t`Search (title, name, lab…)`} aria-label={t`Search`} className="h-9 py-1 text-[13px] w-56" />
         <div className="flex-1" />
         {light ? (
-          <PixelBtn onClick={reload} disabled={loading} title={t`Re-reads the task list`}>
-            {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <RotateCw className="w-4 h-4" />} <Trans>Refresh</Trans>
-          </PixelBtn>
+          <Button onClick={reload} disabled={loading} title={t`Re-reads the task list`}>
+            {loading ? <Spinner /> : <RotateCw className="w-4 h-4" />} <Trans>Refresh</Trans>
+          </Button>
         ) : (
           <>
             <ToolbarPopover open={popover === 'tools'} onToggle={() => togglePopover('tools')} onClose={() => setPopover(null)} align="right"
-              buttonClass={toolbarBtnCls} label={<>{detect?.running ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Wrench className="w-4 h-4" />} <Trans>Tools</Trans> <ChevronDown className="w-4 h-4" /></>}>
+              buttonClass={toolbarBtnCls} label={<>{detect?.running ? <Spinner /> : <Wrench className="w-4 h-4" />} <Trans>Tools</Trans> <ChevronDown className="w-4 h-4" /></>}>
               <div className="w-80">
                 <button type="button" className={menuItemCls} disabled={loading} onClick={() => { setPopover(null); void reload(); }}>
-                  {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <RotateCw className="w-4 h-4" />} <Trans>Refresh</Trans>
+                  {loading ? <Spinner /> : <RotateCw className="w-4 h-4" />} <Trans>Refresh</Trans>
                 </button>
                 <button type="button" className={menuItemCls} disabled={!!detect?.running} onClick={() => { setPopover(null); void runDetection(); }}
                   title={t`Runs the detection rules (two ORCID / IdHAL / Scopus profiles, LDAP departures with an open IdRef affiliation) from the alignment caches; situations gone since the last run are closed automatically`}>
-                  {detect?.running ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Radar className="w-4 h-4" />}
+                  {detect?.running ? <Spinner /> : <Radar className="w-4 h-4" />}
                   {detect?.running ? t`Detecting…` : t`Run detection`}
                 </button>
                 {canBatchDepartures && (
@@ -286,9 +289,9 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
                 )}
               </div>
             </ToolbarPopover>
-            <PixelBtn onClick={onNewTask} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong">
+            <Button onClick={onNewTask} variant="primary">
               <Plus className="w-4 h-4" /> <Trans>New task</Trans>
-            </PixelBtn>
+            </Button>
           </>
         )}
       </div>
@@ -306,28 +309,28 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
             buttonClass={familyPillCls(false)} label={<><SlidersHorizontal className="w-3.5 h-3.5" /> <Trans>More filters</Trans>{moreFilters.length > 0 && <span className="font-bold">· {moreFilters.length}</span>}</>}>
             <div className="w-72 p-1.5 space-y-2.5 text-[13px]">
               <label className="flex flex-col gap-1 font-semibold text-foreground"><Trans>Status</Trans>
-                <select value={statusView} onChange={(e) => setStatusView(e.target.value as TaskStatusView)} className={selectCls}>
+                <NativeSelect value={statusView} onChange={(e) => setStatusView(e.target.value as TaskStatusView)} className={selectCls}>
                   {STATUS_VIEWS.map((v) => <option key={v} value={v}>{statusViewLabel(v)}</option>)}
-                </select>
+                </NativeSelect>
               </label>
               <label className="flex flex-col gap-1 font-semibold text-foreground"><Trans>Base</Trans>
-                <select value={baseFilter} onChange={(e) => setBaseFilter(e.target.value as '' | TaskBase)} className={selectCls}>
+                <NativeSelect value={baseFilter} onChange={(e) => setBaseFilter(e.target.value as '' | TaskBase)} className={selectCls}>
                   <option value="">{t`All bases`}</option>
                   {TASK_BASES.map((b) => <option key={b} value={b}>{b}</option>)}
-                </select>
+                </NativeSelect>
               </label>
               <label className="flex flex-col gap-1 font-semibold text-foreground"><Trans>Channel</Trans>
-                <select value={canalFilter} onChange={(e) => setCanalFilter(e.target.value as '' | TaskCanal)} className={selectCls}>
+                <NativeSelect value={canalFilter} onChange={(e) => setCanalFilter(e.target.value as '' | TaskCanal)} className={selectCls}>
                   <option value="">{t`All channels`}</option>
                   {(Object.keys(CANAL_LABELS) as TaskCanal[]).map((c) => <option key={c} value={c}>{i18n._(CANAL_LABELS[c])}</option>)}
-                </select>
+                </NativeSelect>
               </label>
               <label className="flex flex-col gap-1 font-semibold text-foreground"><Trans>Task type</Trans>
                 {familyFilter ? (
-                  <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className={selectCls}>
+                  <NativeSelect value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className={selectCls}>
                     <option value="">{t`All types`}</option>
                     {typeOptions.map(([type, n]) => <option key={type} value={type}>{typeLabel(type)} ({n})</option>)}
-                  </select>
+                  </NativeSelect>
                 ) : <span className="text-[12px] font-normal text-muted-foreground"><Trans>Choose a family first.</Trans></span>}
               </label>
               <label className="inline-flex items-center gap-1.5 font-semibold text-foreground cursor-pointer">
@@ -354,18 +357,18 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
         <div className={batchBannerCls}>
           <span>{t`Departures confirmed by several sources or declared in ORCID: ${batchDepartures.length}. The date is proposed from the career path.`}</span>
           <span className="flex-1" />
-          <PixelBtn onClick={() => setBulkDepartures(batchDepartures)} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong">
+          <Button onClick={() => setBulkDepartures(batchDepartures)} variant="primary">
             <CalendarCheck className="w-4 h-4" /> <Trans>Departures in batch ({batchDepartures.length})</Trans>
-          </PixelBtn>
+          </Button>
         </div>
       )}
       {familyFilter === 'central' && canMergeSeries && (
         <div className={batchBannerCls}>
           <span>{t`Duplicates of the same person: ${mergeSeries.length}. The merge assistant opens on each pair in turn, every merge is reviewed and confirmed.`}</span>
           <span className="flex-1" />
-          <PixelBtn onClick={() => onMergeSeries!(mergeSeries)} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong">
+          <Button onClick={() => onMergeSeries!(mergeSeries)} variant="primary">
             <GitMerge className="w-4 h-4" /> <Trans>Merge in series ({mergeSeries.length})</Trans>
-          </PixelBtn>
+          </Button>
         </div>
       )}
       {(detectError || (detect && !detect.running && !detect.error)) && (
@@ -377,7 +380,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
         {error && <p className="text-[13px] font-semibold text-destructive">{error}</p>}
         {!tasks ? (
           <div className="flex flex-col items-center justify-center py-24 text-muted-faint gap-3">
-            <RefreshCw className="w-8 h-8 animate-spin" />
+            <Spinner className="size-8" />
             <p className="text-[13px] font-semibold text-muted-foreground">{t`Loading the tasks…`}</p>
           </div>
         ) : (

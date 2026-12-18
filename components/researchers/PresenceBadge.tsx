@@ -6,6 +6,7 @@ import { LDAP_ACCOUNT_LABELS, PRESENCE_LABELS } from '../../lib/researcherLabels
 import { isConfirmationStale, latestConfirmation } from '../../lib/confirmation';
 import type { Affiliation } from '../../types';
 import { hasCapability } from '../../lib/auth';
+import { Badge } from '../ui/badge';
 
 interface PresenceBadgeProps {
   presence?: Presence;
@@ -19,21 +20,13 @@ const PresenceChip: React.FC<{ presence?: Presence }> = ({ presence }) => {
   const { t } = useLingui();
   switch (presence) {
     case Presence.PRESENT:
-      return <span className="status-pill-internal">● {t(PRESENCE_LABELS[presence])}</span>;
+      return <Badge variant="success">● {t(PRESENCE_LABELS[presence])}</Badge>;
     case Presence.DEPART:
-      return <span className="status-pill-leaving">● {t(PRESENCE_LABELS[presence])}</span>;
+      return <Badge variant="destructive">● {t(PRESENCE_LABELS[presence])}</Badge>;
     case Presence.PARTI:
-      return (
-        <span className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-semibold bg-ink/10 text-muted-foreground dark:bg-white/10">
-          ● {t(PRESENCE_LABELS[presence])}
-        </span>
-      );
+      return <Badge variant="neutral">● {t(PRESENCE_LABELS[presence])}</Badge>;
     default:
-      return (
-        <span className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-semibold bg-ink/5 text-muted-faint dark:bg-white/5 dark:text-[#8f897c]">
-          {t`No status`}
-        </span>
-      );
+      return <Badge variant="empty">{t`No status`}</Badge>;
   }
 };
 

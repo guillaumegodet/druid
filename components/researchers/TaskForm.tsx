@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ClipboardList, X, RefreshCw } from 'lucide-react';
+import { ClipboardList, X } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { Researcher } from '../../types';
 import {
@@ -8,6 +8,10 @@ import {
 } from '../../lib/tasks';
 import { apiErrorText } from '../../lib/apiErrors';
 import { AssigneeSelect } from './AssigneeSelect';
+import { Input } from '../ui/input';
+import { NativeSelect } from '../ui/native-select';
+import { Textarea } from '../ui/textarea';
+import { Spinner } from '../ui/spinner';
 
 interface Props {
   researchers: Researcher[];
@@ -94,17 +98,17 @@ export const TaskForm: React.FC<Props> = ({ researchers, initialResearcher = nul
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="md:col-span-2">
               <label className={labelCls}><Trans>Type</Trans></label>
-              <select value={type} onChange={(e) => changeType(e.target.value)} className="input-soft">
+              <NativeSelect value={type} onChange={(e) => changeType(e.target.value)}>
                 {TASK_TYPE_IDS.map((id) => <option key={id} value={id}>{i18n._(TASK_TYPES[id].label)}</option>)}
-              </select>
+              </NativeSelect>
             </div>
             <div className="md:col-span-2 relative">
               <label className={labelCls}><Trans>Researcher</Trans></label>
-              <input
+              <Input
                 type="text"
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); setResearcher(null); }}
-                className="input-soft"
+               
                 placeholder={t`Name or uid in the Directory…`}
                 autoFocus={!initialResearcher}
               />
@@ -130,27 +134,27 @@ export const TaskForm: React.FC<Props> = ({ researchers, initialResearcher = nul
             </div>
             <div>
               <label className={labelCls}><Trans>Channel</Trans></label>
-              <select value={canal} onChange={(e) => setCanal(e.target.value as TaskCanal)} className="input-soft">
+              <NativeSelect value={canal} onChange={(e) => setCanal(e.target.value as TaskCanal)}>
                 {(Object.keys(CANAL_LABELS) as TaskCanal[]).map((c) => <option key={c} value={c}>{i18n._(CANAL_LABELS[c])}</option>)}
-              </select>
+              </NativeSelect>
             </div>
             <div>
               <label className={labelCls}><Trans>Priority</Trans></label>
-              <select value={priorite} onChange={(e) => setPriorite(e.target.value as TaskPriority)} className="input-soft">
+              <NativeSelect value={priorite} onChange={(e) => setPriorite(e.target.value as TaskPriority)}>
                 {(Object.keys(PRIORITY_LABELS) as TaskPriority[]).map((p) => <option key={p} value={p}>{i18n._(PRIORITY_LABELS[p])}</option>)}
-              </select>
+              </NativeSelect>
             </div>
             <div className="md:col-span-2">
               <label className={labelCls}><Trans>Title (optional — generated from the type and the name)</Trans></label>
-              <input type="text" value={titre} onChange={(e) => setTitre(e.target.value)} className="input-soft" />
+              <Input type="text" value={titre} onChange={(e) => setTitre(e.target.value)} />
             </div>
             <div className="md:col-span-2">
               <label className={labelCls}><Trans>Description</Trans></label>
-              <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} className="input-soft" placeholder={t`What has to be done, and any useful detail (second identifier, date…)`} />
+              <Textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} placeholder={t`What has to be done, and any useful detail (second identifier, date…)`} />
             </div>
             <div>
               <label className={labelCls}><Trans>Link (record / profile)</Trans></label>
-              <input type="url" value={lien} onChange={(e) => setLien(e.target.value)} className="input-soft" placeholder="https://" />
+              <Input type="url" value={lien} onChange={(e) => setLien(e.target.value)} placeholder="https://" />
             </div>
             <div>
               <label className={labelCls}><Trans>Assigned to</Trans></label>
@@ -163,7 +167,7 @@ export const TaskForm: React.FC<Props> = ({ researchers, initialResearcher = nul
         <div className="px-6 py-4 border-t border-ink/5 dark:border-white/5 flex justify-end gap-2.5">
           <button onClick={onClose} className="btn-pill h-10" disabled={busy}><Trans>Cancel</Trans></button>
           <button onClick={submit} className="btn-pill-dark h-10 disabled:opacity-50" disabled={busy}>
-            {busy ? <RefreshCw className="w-4 h-4 animate-spin" /> : null} <Trans>Create the task</Trans>
+            {busy ? <Spinner /> : null} <Trans>Create the task</Trans>
           </button>
         </div>
       </div>

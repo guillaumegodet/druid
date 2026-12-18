@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { RefreshCw, RotateCw, UserPlus, UserMinus, UserCheck, AlertTriangle, CheckCircle2, CalendarClock } from 'lucide-react';
+import { RotateCw, UserPlus, UserMinus, UserCheck, AlertTriangle, CheckCircle2, CalendarClock } from 'lucide-react';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
@@ -11,10 +11,11 @@ import { DEFAULT_HIDDEN_CATEGORIES } from '../../lib/ldapCategories';
 import { formatFuzzyDate } from '../../lib/dates';
 import { usePersistedState } from '../../lib/usePersistedState';
 import { PresenceBadge } from './PresenceBadge';
-import { PixelBtn } from './alignAtoms';
+import { Button } from '../ui/button';
 import { normalizeAcronym } from '../../lib/normalize';
 import { canSeeStructure } from '../../lib/auth';
 import { ArrivalAttachModal } from '../followUp/ArrivalAttachModal';
+import { Spinner } from '../ui/spinner';
 
 /**
  * « Arrivals and departures » tab of the LDAP alignment page: staff accounts created since a date
@@ -134,10 +135,10 @@ export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCre
             <span className="text-[11px] font-bold uppercase tracking-[.06em] text-muted-foreground"><Trans>Since</Trans></span>
             <input type="date" value={since} max={new Date().toISOString().slice(0, 10)} onChange={(e) => e.target.value && setSince(e.target.value)} className="input-soft h-10" />
           </label>
-          <PixelBtn onClick={() => void load(since)} disabled={loading} title={t`Search the LDAP directory again`}>
-            {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <RotateCw className="w-4 h-4" />}
+          <Button onClick={() => void load(since)} disabled={loading} title={t`Search the LDAP directory again`}>
+            {loading ? <Spinner /> : <RotateCw className="w-4 h-4" />}
             {loading ? t`Searching LDAP…` : t`Refresh`}
-          </PixelBtn>
+          </Button>
           <div className="flex-1" />
           {tabBtn('arrivals', <UserPlus className="w-4 h-4" />, <Trans>Arrivals ({shownArrivals.length})</Trans>)}
           {tabBtn('departures', <UserMinus className="w-4 h-4" />, <Trans>Departures ({departures.length})</Trans>)}
@@ -150,7 +151,7 @@ export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCre
         )}
         {!moves && loading && (
           <div className="flex flex-col items-center justify-center py-24 text-muted-faint gap-3">
-            <RefreshCw className="w-8 h-8 animate-spin" />
+            <Spinner className="size-8" />
             <p className="text-[13px] font-semibold text-muted-foreground"><Trans>Searching LDAP…</Trans></p>
           </div>
         )}
@@ -275,7 +276,7 @@ export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCre
                                 <>
                                   <button className="btn-pill" disabled={state === 'saving'} onClick={() => void markDeparted(d)}
                                     title={t`statut_dyna = DEPART, employment and membership end on ${formatFuzzyDate(d.since)}`}>
-                                    {state === 'saving' ? <RefreshCw className="w-4 h-4 animate-spin" /> : <UserMinus className="w-4 h-4" />}
+                                    {state === 'saving' ? <Spinner /> : <UserMinus className="w-4 h-4" />}
                                     <Trans>Mark as left</Trans>
                                   </button>
                                   {state && state !== 'saving' && <p className="mt-1 text-[11px] font-semibold text-[#b3261e] dark:text-[#f2b8b5] max-w-[16rem] whitespace-normal">{state}</p>}

@@ -1,12 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { RefreshCw, RotateCw, Check, Undo2, PenLine, User, AlertTriangle, ExternalLink } from 'lucide-react';
+import { RotateCw, Check, Undo2, PenLine, User, AlertTriangle, ExternalLink } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import {
   ImportConflictsApi, FIELD_LABELS, FAMILY_LABELS, RESOLVE_BATCH, isDateField,
   type ConflictTable, type ConflictDecision, type ImportConflict,
 } from '../../lib/importConflicts';
 import { apiErrorText } from '../../lib/apiErrors';
-import { StatCard, PixelBtn } from './alignAtoms';
+import { StatCard } from './alignAtoms';
+import { Button } from '../ui/button';
+import { Spinner } from '../ui/spinner';
 
 interface Props {
   tables: ConflictTable[];
@@ -111,16 +113,16 @@ export const ImportConflictsPage: React.FC<Props> = ({ tables, onResolved }) => 
         </select>
         <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t`Search (name, lab, value…)`} className="input-soft !h-9 !py-1 text-[13px] w-56" />
         <div className="flex-1" />
-        <PixelBtn onClick={load} disabled={loading || busy} title={t`Re-reads the arbitration table and the directory`}>
-          {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <RotateCw className="w-4 h-4" />} <Trans>Refresh</Trans>
-        </PixelBtn>
+        <Button onClick={load} disabled={loading || busy} title={t`Re-reads the arbitration table and the directory`}>
+          {loading ? <Spinner /> : <RotateCw className="w-4 h-4" />} <Trans>Refresh</Trans>
+        </Button>
       </div>
 
       <div className="px-4 md:px-7 space-y-4">
         {error && <p className="text-[13px] font-semibold text-destructive">{error}</p>}
         {!items ? (
           <div className="flex flex-col items-center justify-center py-24 text-muted-faint gap-3">
-            <RefreshCw className="w-8 h-8 animate-spin" />
+            <Spinner className="size-8" />
           </div>
         ) : (
           <>
@@ -144,7 +146,7 @@ export const ImportConflictsPage: React.FC<Props> = ({ tables, onResolved }) => 
                         : t`Keep the current value for the ${rows.length} displayed conflicts?`}
                     </span>
                     <button type="button" disabled={busy} onClick={() => resolve(rows.map((c) => ({ id: c.id, choice: pendingBulk })))} className="btn-pill h-8 text-[12px]">
-                      {busy ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />} <Trans>Confirm</Trans>
+                      {busy ? <Spinner className="size-3.5" /> : <Check className="w-3.5 h-3.5" />} <Trans>Confirm</Trans>
                     </button>
                     <button type="button" disabled={busy} onClick={() => setPendingBulk(null)} className="btn-pill h-8 text-[12px]"><Trans>Cancel</Trans></button>
                   </>

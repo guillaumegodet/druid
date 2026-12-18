@@ -35,6 +35,15 @@ module.exports = {
       to: { path: '^(components|hooks)/|^App\\.tsx$' },
     },
     {
+      name: 'ui-kit-generic',
+      severity: 'error',
+      comment:
+        'components/ui/ holds the generic components of the design system (CONTRIBUTING.md, « Couleurs et composants »): ' +
+        'no business module, only lib/utils.ts and its own files.',
+      from: { path: '^components/ui/' },
+      to: { path: '^(components|hooks|lib)/|^App\\.tsx$', pathNot: '^components/ui/|^lib/utils\\.ts$' },
+    },
+    {
       name: 'grist-copy-isolated',
       severity: 'error',
       comment:

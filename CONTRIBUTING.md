@@ -136,7 +136,7 @@ Un export qui ne sert qu'à son propre fichier perd son `export`. Les cycles dé
 raccourcir, après avoir cassé un cycle. Le seuil de duplication ne fait que baisser : une PR qui factorise des clones
 l'abaisse à la nouvelle mesure.
 
-### Couleurs et mode sombre
+### Couleurs et composants
 
 Les couleurs de l'interface sont des variables d'`index.css`, claires et sombres : `text-foreground`,
 `text-foreground-secondary`, `text-muted-foreground`, `text-destructive`, `text-success`, `text-warning`,
@@ -144,6 +144,14 @@ Les couleurs de l'interface sont des variables d'`index.css`, claires et sombres
 telle classe suit le mode toute seule : pas de jumelle `dark:` à écrire. `muted-faint` ne sert qu'aux marques non
 textuelles (pastilles, séparateurs) : son contraste est trop faible pour du texte. Le relevé de `lint:tokens` ne fait que
 baisser : une PR qui remplace des couleurs en dur le régénère (`node scripts/tests/check_design_tokens.cjs --update`).
+
+Les composants génériques sont dans `components/ui/` : `Button`, `Badge`, `Card`, `Input`, `Textarea`,
+`NativeSelect`, `Checkbox`, `Separator`, `Spinner`, `SectionLabel`. Ils sont adaptés à la main des sources de
+[shadcn/ui](https://ui.shadcn.com) (style `base-vega`, sur [Base UI](https://base-ui.com), jamais Radix) puis remis au
+style de Druid ; le CLI `shadcn` n'est pas utilisé, il réécrirait `index.css`. Un className passé à un composant
+affine le sien (`cn()` de `lib/utils.ts`, le dernier l'emporte). `components/ui/` n'importe aucun module métier (règle
+`ui-kit-generic` de dependency-cruiser) et on n'y ajoute un composant que lorsqu'un écran s'en sert. Les classes
+`btn-pill*`, `glass-card*`, `input-soft` et `section-label` d'`index.css` restent pour les écrans pas encore migrés.
 
 ## Dépendances
 
