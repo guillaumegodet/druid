@@ -19662,3 +19662,10 @@ msgstr "The assistant gave invalid parameters for this action."
 #: components/chat/PageActionCard.tsx:51
 msgid "Action not available"
 msgstr "Action not available"
+#: lib/apiErrors.ts:183
+msgid "Page assistant not configured"
+msgstr "Page assistant not configured"
+
+#: lib/apiErrors.ts:184
+msgid "Too many requests to the assistant — wait a minute."
+msgstr "Too many requests to the assistant — wait a minute."
