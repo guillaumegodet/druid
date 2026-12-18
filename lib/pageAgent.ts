@@ -40,6 +40,9 @@ export interface PageAction<S extends z.ZodType = z.ZodType> {
   kind: PageActionKind;
   /** Parameters: a z.object(). */
   params: S;
+  /** The action opens another screen: the calls that follow it in the same answer are not run (they were chosen
+   * for the screen being left), and the next request waits for the new screen to connect. */
+  navigates?: boolean;
   run: (args: z.infer<S>) => PageActionResult | void | Promise<PageActionResult | void>;
 }
 
@@ -99,6 +102,36 @@ export const getPageAgentState = (): PageAgentState => state;
 export function registerPageAgent(agent: PageAgent): () => void {
   setState({ agent });
   return () => { if (state.agent === agent) setState({ agent: null }); };
+}
+
+/**
+ * Resolves once a screen other than `previous` is connected, after an action that navigates: at once if it is
+ * already there, `settleMs` after the page is left without a screen connected (screen without actions of its own,
+ * or still loading), at the latest after `timeoutMs` (same screen shown with other data).
+ */
+export function waitForScreenChange(
+  previous: PageAgent | null,
+  { timeoutMs = 2000, settleMs = 1000, signal }: { timeoutMs?: number; settleMs?: number; signal?: AbortSignal } = {},
+): Promise<void> {
+  if (state.agent && state.agent !== previous) return Promise.resolve();
+  return new Promise((resolve) => {
+    let settle: ReturnType<typeof setTimeout> | undefined;
+    const finish = () => {
+      clearTimeout(timer);
+      clearTimeout(settle);
+      unsubscribe();
+      signal?.removeEventListener('abort', finish);
+      resolve();
+    };
+    const check = () => {
+      if (state.agent && state.agent !== previous) finish();
+      else if (!state.agent && settle === undefined) settle = setTimeout(finish, settleMs);
+    };
+    const unsubscribe = subscribePageAgent(check);
+    const timer = setTimeout(finish, timeoutMs);
+    signal?.addEventListener('abort', finish);
+    check();
+  });
 }
 
 /** Declares the actions available on every screen; returns the function that removes them. */
@@ -180,9 +213,10 @@ export interface ToolCall {
 /**
  * running: received, being checked or run; done: run; denied: refused by the user in the chat; error: unknown
  * action, invalid arguments or failure; awaiting: waiting for the user's approval; interrupted: the approval was
- * left open (page reloaded, answer stopped) and the action was not run.
+ * left open (page reloaded, answer stopped) and the action was not run; skipped: not run because an earlier call
+ * of the same answer opened another screen (not shown in the thread, the model calls it again if needed).
  */
-export type ActionStatus = 'running' | 'done' | 'denied' | 'error' | 'awaiting' | 'interrupted';
+export type ActionStatus = 'running' | 'done' | 'denied' | 'error' | 'awaiting' | 'interrupted' | 'skipped';
 
 /** One call of an action, as shown on its card and sent back to the model. */
 export interface ActionRecord {
@@ -204,6 +238,11 @@ export function toolResultContent(record: ActionRecord): string {
   switch (record.status) {
     case 'done': return JSON.stringify({ ok: true, ...(record.output === undefined ? {} : { result: record.output }) });
     case 'denied': return JSON.stringify({ ok: false, error: 'refused_by_user' });
+    case 'skipped': return JSON.stringify({
+      ok: false,
+      error: 'not_run_screen_changed',
+      hint: 'An earlier call opened another screen. Use the actions of the new screen, listed with this request.',
+    });
     case 'running':
     case 'interrupted':
     case 'awaiting': return JSON.stringify({ ok: false, error: 'not_run_approval_interrupted' });

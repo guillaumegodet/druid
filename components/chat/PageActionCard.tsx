@@ -30,6 +30,14 @@ export const PageActionCard: React.FC<PageActionCardProps> = ({ record, onAnswer
   const { t } = useLingui();
   const Icon = KIND_ICON[record.kind];
   const params = Object.entries(record.args ?? {});
+  // The model gets the technical error (English); the person gets a sentence. An unknown action has no
+  // readable name: its technical name stays in the tooltip.
+  const unknown = record.status === 'error' && record.error?.startsWith('unknown_action');
+  const errorText = unknown
+    ? t`This screen does not offer this action: the assistant tried something it cannot do here.`
+    : record.error?.startsWith('invalid_arguments')
+      ? t`The assistant gave invalid parameters for this action.`
+      : record.error;
   const kindLabel = record.kind === 'write' ? t`writes to the database` : record.kind === 'prefill' ? t`fills in the form` : t`display`;
 
   return (
@@ -39,7 +47,9 @@ export const PageActionCard: React.FC<PageActionCardProps> = ({ record, onAnswer
     >
       <div className="flex items-center gap-2">
         <Icon size={13} className="shrink-0 text-muted-foreground" aria-hidden />
-        <span className="font-semibold flex-1 min-w-0 truncate" title={record.name}>{record.label}</span>
+        <span className="font-semibold flex-1 min-w-0 truncate" title={record.name}>
+          {unknown ? t`Action not available` : record.label}
+        </span>
         <span className="sr-only">{kindLabel}</span>
         {record.status === 'running' && <LoaderCircle size={13} className="animate-spin text-muted-foreground" aria-label={t`Running`} />}
         {record.status === 'done' && <Badge variant="success" size="sm"><Check /><Trans>Done</Trans></Badge>}
@@ -58,8 +68,8 @@ export const PageActionCard: React.FC<PageActionCardProps> = ({ record, onAnswer
           ))}
         </dl>
       )}
-      {record.status === 'error' && record.error && (
-        <p className="mt-1 text-destructive break-words">{record.error}</p>
+      {record.status === 'error' && errorText && (
+        <p className="mt-1 text-destructive break-words" title={record.error}>{errorText}</p>
       )}
       {record.status === 'awaiting' && onAnswer && (
         <div className="mt-2 flex flex-wrap gap-1.5">

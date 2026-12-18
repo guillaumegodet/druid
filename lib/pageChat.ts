@@ -13,6 +13,7 @@
  */
 import {
   currentActions, currentContext, getPageAgentState, runToolCall, toolDefinitions, toolResultContent,
+  waitForScreenChange,
   type ActionRecord, type PageAction, type ToolCall,
 } from './pageAgent';
 
@@ -210,8 +211,17 @@ export async function runPageTurn(options: PageTurnOptions): Promise<PageChatMes
       return turn;
     }
     message.actions = [];
+    // An action that opens another screen ends the batch: the calls after it were chosen for the screen being
+    // left. They are answered « not run », and the next request carries the actions of the new screen.
+    let navigated = false;
     for (const call of calls) {
       if (signal?.aborted) return turn;
+      if (navigated) {
+        message.actions.push({
+          id: call.id, name: call.name, label: call.name, kind: 'read', rawArgs: call.arguments, status: 'skipped',
+        });
+        continue;
+      }
       const index = message.actions.length;
       message.actions.push({ id: call.id, name: call.name, label: call.name, kind: 'read', rawArgs: call.arguments, status: 'running' });
       emit();
@@ -222,6 +232,11 @@ export async function runPageTurn(options: PageTurnOptions): Promise<PageChatMes
       });
       message.actions[index] = record;
       emit();
+      navigated = record.status === 'done' && !!actions.find((a) => a.name === call.name)?.navigates;
+    }
+    if (navigated) {
+      emit();
+      await waitForScreenChange(snapshot.agent, { signal });
     }
   }
   turn[turn.length - 1].stopped = true;

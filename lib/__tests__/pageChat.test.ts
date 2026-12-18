@@ -175,6 +175,39 @@ describe('runPageTurn', () => {
     ]);
   });
 
+  it('does not run the calls that follow a navigation, and waits for the new screen', async () => {
+    const log: string[] = [];
+    let disconnect = registerPageAgent(screen('researcher', log));
+    const navigate = pageAction({
+      name: 'open_view', label: 'Open a view', description: '-', kind: 'read', navigates: true, params: z.object({}),
+      // Like a lazily loaded screen: the page is left at once, the new screen connects a little later.
+      run: () => {
+        disconnect();
+        setTimeout(() => { disconnect = registerPageAgent(screen('dashboard', log)); }, 30);
+      },
+    });
+    cleanup.push(() => disconnect());
+    cleanup.push(registerGlobalActions([navigate]));
+    const bodies: { context: unknown; messages: { role: string; content?: string }[] }[] = [];
+    const answers = [
+      sse([...toolCall(0, 'n', 'open_view', '{}'), ...toolCall(1, 's', 'set_tab', '{"tab":"impact"}')]),
+      sse(toolCall(0, 't', 'set_tab', '{"tab":"impact"}')),
+      sse([text('Done.')]),
+    ];
+    const turn = await runPageTurn({
+      history: [{ role: 'user', content: 'dashboard, impact tab' }],
+      lang: 'en',
+      approve: async () => false,
+      onMessages: () => undefined,
+      fetchImpl: async (_url, init) => { bodies.push(JSON.parse(String(init?.body))); return answers.shift()!; },
+    });
+    expect(log).toEqual(['dashboard:tab=impact']);
+    expect(turn[0]).toMatchObject({ actions: [{ name: 'open_view', status: 'done' }, { name: 'set_tab', status: 'skipped' }] });
+    expect(bodies[1].context).toMatchObject({ screen: 'dashboard' });
+    const skipped = bodies[1].messages.filter((m) => m.role === 'tool')[1];
+    expect(JSON.parse(skipped.content!)).toMatchObject({ ok: false, error: 'not_run_screen_changed' });
+  });
+
   it(`stops after ${MAX_ROUNDS} rounds of actions`, async () => {
     const log: string[] = [];
     cleanup.push(registerPageAgent(screen('dashboard', log)));

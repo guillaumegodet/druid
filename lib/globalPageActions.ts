@@ -74,6 +74,7 @@ export function buildGlobalActions(deps: GlobalActionDeps): PageAction[] {
   if (views.length) {
     actions.push(pageAction({
       name: 'open_view',
+      navigates: true,
       label: t`Open a section`,
       description: 'Opens a section of Druid: follow_up (my follow-up), people (staff list), tasks (to do), structures, ' +
         'groups, alignment (identifier alignment), dashboard, reports (my reports).',
@@ -87,6 +88,7 @@ export function buildGlobalActions(deps: GlobalActionDeps): PageAction[] {
   }
   actions.push(pageAction({
     name: 'open_person',
+    navigates: true,
     label: t`Open a researcher's record`,
     description: 'Opens the record of a researcher found by name. When several people match, nothing is opened and ' +
       'the matches are returned: ask the user which one.',
@@ -105,6 +107,7 @@ export function buildGlobalActions(deps: GlobalActionDeps): PageAction[] {
   if (deps.structures.length) {
     actions.push(pageAction({
       name: 'open_structure',
+      navigates: true,
       label: t`Open a structure's record`,
       description: 'Opens the record of a structure (lab, team, pole) found by acronym or name. When several match, ' +
         'nothing is opened and the matches are returned.',

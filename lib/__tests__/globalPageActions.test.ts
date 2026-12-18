@@ -43,6 +43,11 @@ describe('global actions of the assistant', () => {
     expect(open.params.safeParse({ view: 'admin' }).success).toBe(false);
   });
 
+  it('marks the actions that open another screen, and only them', () => {
+    const navigating = buildGlobalActions(deps()).filter((a) => a.navigates).map((a) => a.name);
+    expect(navigating).toEqual(['open_view', 'open_person', 'open_structure']);
+  });
+
   it('opens a section and offers to go back', async () => {
     const d = deps();
     const record = await run(d, 'open_view', { view: 'dashboard' });
