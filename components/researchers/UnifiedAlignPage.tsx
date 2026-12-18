@@ -37,6 +37,7 @@ import {
 } from './alignAtoms';
 import { Button } from '../ui/button';
 import { Spinner } from '../ui/spinner';
+import { askConfirm } from '../../lib/confirm';
 
 /**
  * Unified alignment view (docs/domaines/alignements.md): one row per Annuaire record with
@@ -576,8 +577,13 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
     const n = await onApplyRedirection(row.id, r.ppn);
     if (n) setToast(t`IdRef updated in the directory: ${r.ppn} → ${r.newPpn}.`);
   };
-  const confirmRerun = () => {
-    if (hasUnsaved && !window.confirm(t`Some selections or decisions are not applied yet — rerunning will clear them. Continue?`)) return;
+  const confirmUnsavedLoss = () => askConfirm({
+    title: t`Some selections or decisions are not applied yet — rerunning will clear them. Continue?`,
+    confirmLabel: t`Continue`,
+    destructive: true,
+  });
+  const confirmRerun = async () => {
+    if (hasUnsaved && !(await confirmUnsavedLoss())) return;
     setLaunchOpen(true);
   };
   const launch = (choice: AlignLaunchChoice) => {
@@ -585,10 +591,10 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
     onRerunAll(mode, labo || undefined, group, choice);
   };
   // « Search this record » (lot 3): one source, one record (Grist row of `G-<n>`), even if already searched.
-  const searchRecord = (row: PersonAlignRow, src: UnifiedAlignSource) => {
+  const searchRecord = async (row: PersonAlignRow, src: UnifiedAlignSource) => {
     const rec = parseInt(row.id.replace(/^G-/, ''), 10);
     if (!rec) return;
-    if (hasUnsaved && !window.confirm(t`Some selections or decisions are not applied yet — rerunning will clear them. Continue?`)) return;
+    if (hasUnsaved && !(await confirmUnsavedLoss())) return;
     onRerunAll(mode, undefined, undefined, { sources: [src], force: false, limits: {}, record: rec });
   };
   // After a rejection / a mixed identity: the selection of the discarded candidate no longer makes sense.

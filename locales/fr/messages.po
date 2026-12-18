@@ -19450,3 +19450,11 @@ msgstr "identité mêlée"
 #: components/researchers/ResearcherIcons.tsx:14
 msgid "No identifier"
 msgstr "Aucun identifiant"
+
+#: components/ConfirmHost.tsx:61
+msgid "OK"
+msgstr "OK"
+
+#: components/researchers/UnifiedAlignPage.tsx:582
+msgid "Continue"
+msgstr "Continuer"

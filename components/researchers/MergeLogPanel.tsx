@@ -4,6 +4,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { GristService, MergeLogEntry } from '../../lib/gristService';
 import { apiErrorText } from '../../lib/apiErrors';
 import { fmtDateTime } from '../../lib/format';
+import { askConfirm } from '../../lib/confirm';
 
 interface MergeLogPanelProps {
   /** After a successful restore (refresh the data / the review). */
@@ -39,7 +40,7 @@ export const MergeLogPanel: React.FC<MergeLogPanelProps> = ({ onRestored, refres
     const question = entry.deleted
       ? t`Restore the deleted row G-${entry.dropped_rowid} (${entry.Nom})?`
       : t`Restore row G-${entry.dropped_rowid} (${entry.Nom})? The kept row gets its previous values back.`;
-    if (!window.confirm(question)) return;
+    if (!(await askConfirm({ title: question, confirmLabel: t`Restore` }))) return;
     try {
       setBusy(entry.id);
       setError('');

@@ -15,6 +15,7 @@ import { Button } from '../ui/button';
 import { DashboardBuildBar } from './DashboardBuildBar';
 import { fmtDateTime } from '../../lib/format';
 import { Spinner } from '../ui/spinner';
+import { askConfirm } from '../../lib/confirm';
 
 /**
  * « Structures » tab of the alignment page (docs/domaines/saas.md): one row per lab (the only
@@ -317,7 +318,7 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
     try { await DirectoryApi.addStructureIdentifier(row.structureId, type, value); onToast(t`${STRUCTURE_ID_META[type].label} identifier added to ${row.acronym}.`); await load(); } catch (e) { onToast(apiErrorText(e) || String(e)); } finally { setBusy(false); }
   };
   const remove = async (row: StructureAlignRow, type: StructureIdType, value: string) => {
-    if (!window.confirm(t`Remove ${value} from ${row.acronym}? It will not be suggested again.`)) return;
+    if (!(await askConfirm({ title: t`Remove ${value} from ${row.acronym}? It will not be suggested again.`, confirmLabel: t`Remove`, destructive: true }))) return;
     setBusy(true);
     try { await DirectoryApi.removeStructureIdentifier(row.structureId, type, value); await load(); } catch (e) { onToast(apiErrorText(e) || String(e)); } finally { setBusy(false); }
   };

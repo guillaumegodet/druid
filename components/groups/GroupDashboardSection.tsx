@@ -11,6 +11,7 @@ import {
 } from './groupDashboardApi';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { apiErrorText, translateApiError } from '../../lib/apiErrors';
+import { askConfirm } from '../../lib/confirm';
 
 const POLL_MS = 4000;
 const currentYear = new Date().getFullYear();
@@ -109,7 +110,7 @@ export const GroupDashboardSection: React.FC<{
   };
 
   const remove = async () => {
-    if (!window.confirm(t`Delete the dashboard of the group “${groupName}”?`)) return;
+    if (!(await askConfirm({ title: t`Delete the dashboard of the group “${groupName}”?`, confirmLabel: t`Delete`, destructive: true }))) return;
     setError(null);
     try {
       await GroupDashboardApi.remove(slug);

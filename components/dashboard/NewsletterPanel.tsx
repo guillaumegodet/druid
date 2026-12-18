@@ -12,6 +12,7 @@ import { DirectoryApi } from '../../lib/directoryApi';
 import type { NewsletterItem, NewsletterStatus } from '../../lib/publications/newsletter';
 import type { NewsletterEditableField } from '../../lib/publications/store';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { askConfirm } from '../../lib/confirm';
 
 // Editorial workflow of the general-public newsletter: news items are generated
 // by /api/newsletter/generate (ILAAS LLM, OpenAlex articles ≤ 30 days) and
@@ -354,13 +355,13 @@ export const NewsletterPanel: React.FC<{
                 {item.chercheur_email ? (
                   <a
                     href={validationMailto(item)}
-                    onClick={() => {
+                    onClick={async () => {
                       // mailto: has no JS success signal (missing/misconfigured mail client =
                       // silent no-op): « envoyé » is only set if the user confirms
                       // they actually composed/sent the message, rather than presuming it from
                       // the click alone (review lot 9b — no other action allowed fixing a
                       // wrongly set « envoyé » status).
-                      if (window.confirm(t`Open the mail client and mark this item as “sent”?`)) {
+                      if (await askConfirm({ title: t`Open the mail client and mark this item as “sent”?`, confirmLabel: t`Mark as sent` })) {
                         patchItem(item.id, { statut: 'envoye' });
                       }
                     }}

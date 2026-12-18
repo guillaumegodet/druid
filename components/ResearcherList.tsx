@@ -16,6 +16,7 @@ import { canWrite, getUserInfo, hasCapability } from '../lib/auth';
 import { DirectoryApi } from '../lib/directoryApi';
 import { manualResearchDutyProvenance } from '../lib/researchDutyFilter';
 import { fetchAffiliationSignals, isProbableDeparture, withCurrentKeys, type AhSignalsByKey } from '../lib/affiliationHistory';
+import { showNotice } from '../lib/confirm';
 
 /**
  * Props of the ResearcherList component
@@ -151,7 +152,7 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
       );
     } catch (e) {
       setResearchers(prev);
-      window.alert(e instanceof Error ? apiErrorText(e) : t`Error saving groups.`);
+      void showNotice({ title: t`Error saving groups.`, description: e instanceof Error ? apiErrorText(e) : undefined });
     }
   };
 
@@ -171,7 +172,7 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
       await DirectoryApi.setNoResearchDuty(recordIds, value);
     } catch (e) {
       setResearchers(prev);
-      window.alert(e instanceof Error ? apiErrorText(e) : t`Error saving « No research duty ».`);
+      void showNotice({ title: t`Error saving « No research duty ».`, description: e instanceof Error ? apiErrorText(e) : undefined });
     }
   };
 

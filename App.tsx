@@ -63,6 +63,7 @@ import { PeopleFileImport } from './components/researchers/PeopleFileImport';
 import { toMembershipEntries, type ReliableListDiff } from './lib/reliableList';
 import { fetchDashboardStructures } from './lib/dashboardSource';
 import { findResearcherByUrlId } from './lib/researcherUrlId';
+import { showNotice } from './lib/confirm';
 
 /**
  * @component App
@@ -493,7 +494,7 @@ function App() {
       const skippedMsg = skippedDuplicates.length
         ? t`\n${skippedDuplicates.length} skipped: uid already carried by another row of the same lab (${skippedDuplicates.map((s) => `${s.uid} → G-${s.existingRowId}`).join(', ')}) — use “Merge”.`
         : '';
-      alert(t`LDAP attachment: ${updated} record(s) attached (uid_dyna written to the directory).${skippedMsg}`);
+      void showNotice({ title: t`LDAP attachment: ${updated} record(s) attached (uid_dyna written to the directory).${skippedMsg}` });
     } catch (err: any) {
       setError(apiErrorText(err) || t`Error attaching LDAP records`);
       // Batched writes: a partial failure has already written the previous batches to Grist (code
@@ -502,7 +503,7 @@ function App() {
       if (err.updated) {
         await refreshData();
         try { setLdapCandDiff(await GristService.computeLdapCandidatesDiff()); } catch { /* stale diff, will retry on next load */ }
-        alert(t`LDAP attachment interrupted after ${err.updated} record(s) written — ${apiErrorText(err)}`);
+        void showNotice({ title: t`LDAP attachment interrupted after ${err.updated} record(s) written — ${apiErrorText(err)}` });
       }
     } finally {
       setLdapCandApplying(false);
@@ -557,7 +558,7 @@ function App() {
       });
       const pData = await pRes.json();
       if (!pRes.ok) throw new Error(pData.error || t`Server error`);
-      alert(t`SoVisu+ files updated: ${sData.count} structures (structures.csv), ${pData.count} people (people.csv)${pData.skipped ? t`, ${pData.skipped} not exported (no uid, or no harvestable identifier)` : ''}.`);
+      void showNotice({ title: t`SoVisu+ files updated: ${sData.count} structures (structures.csv), ${pData.count} people (people.csv)${pData.skipped ? t`, ${pData.skipped} not exported (no uid, or no harvestable identifier)` : ''}.` });
     } catch (err: any) {
       setError(apiErrorText(err) || t`Error synchronizing with SoVisu+`);
     } finally {
@@ -605,7 +606,7 @@ function App() {
       setError('');
       await refreshData();
       await loadLdapDiff();
-      alert(t`LDAP update applied: ${updated} record(s) written to the directory.`);
+      void showNotice({ title: t`LDAP update applied: ${updated} record(s) written to the directory.` });
     } catch (err: any) {
       setError(apiErrorText(err) || t`Error writing the LDAP updates`);
       // Batched writes: a partial failure has already written the previous batches to Grist (code
@@ -614,7 +615,7 @@ function App() {
       if (err.updated) {
         await refreshData();
         try { setLdapDiff(await GristService.computeLdapDiff()); } catch { /* stale diff, will retry on next load */ }
-        alert(t`LDAP write interrupted after ${err.updated} record(s) written — ${apiErrorText(err)}`);
+        void showNotice({ title: t`LDAP write interrupted after ${err.updated} record(s) written — ${apiErrorText(err)}` });
       }
     } finally {
       setLdapApplying(false);
@@ -629,7 +630,7 @@ function App() {
       setError('');
       setReliableListOpen(false);
       await refreshData();
-      alert(t`List applied: ${written} membership(s) written to the directory.`);
+      void showNotice({ title: t`List applied: ${written} membership(s) written to the directory.` });
     } catch (err: any) {
       setError(apiErrorText(err) || t`Error applying the list`);
     } finally {
@@ -718,7 +719,7 @@ function App() {
       setError('');
       setStructDiff(null);
       await refreshData();
-      alert(t`LDAP structures: ${updated} updated, ${created} created in the directory.`);
+      void showNotice({ title: t`LDAP structures: ${updated} updated, ${created} created in the directory.` });
     } catch (err: any) {
       setError(apiErrorText(err) || t`Error writing the LDAP structures`);
     } finally {
