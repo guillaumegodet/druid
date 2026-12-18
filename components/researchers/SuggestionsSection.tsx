@@ -8,6 +8,10 @@ import { SuggestionsApi, suggestionDetail, suggestionLink, type Suggestion, type
 import { buildTaskEmail, mailtoUrl } from '../../lib/taskEmailTemplates';
 import { copyToClipboard } from '../../lib/clipboard';
 import { getUserInfo } from '../../lib/auth';
+import { Button, buttonVariants } from '../ui/button';
+import { Card } from '../ui/card';
+import { Input } from '../ui/input';
+import { Textarea } from '../ui/textarea';
 
 // « Suggestions de l'établissement » of the researcher record (docs/domaines/binomes-reseau.md):
 // at most five concrete actions on the researcher's identifiers, computed server-side from the record, the
@@ -93,12 +97,12 @@ const SuggestionText: React.FC<{ s: Suggestion; self: boolean }> = ({ s, self })
     <div className="flex flex-col gap-0.5">
       <span className="font-semibold text-[13px] text-foreground">{title}</span>
       <span className="text-[12px] text-foreground-secondary">{why}</span>
-      <span className="text-[12px] text-ink/80 dark:text-[#e8e4d8]">{how}</span>
+      <span className="text-[12px] text-foreground/80">{how}</span>
     </div>
   );
 };
 
-const PRIORITY_DOT: Record<number, string> = { 1: 'bg-[#d64545]', 2: 'bg-[#e09e2a]', 3: 'bg-[#3b5bdb] dark:bg-[#5c7cfa]' };
+const PRIORITY_DOT: Record<number, string> = { 1: 'bg-destructive', 2: 'bg-warning', 3: 'bg-[#3b5bdb] dark:bg-[#5c7cfa]' };
 
 export const SuggestionsSection: React.FC<{ researcher: Researcher }> = ({ researcher }) => {
   const { t } = useLingui();
@@ -132,7 +136,7 @@ export const SuggestionsSection: React.FC<{ researcher: Researcher }> = ({ resea
   const hidden = data?.hidden || 0;
 
   return (
-    <div className="glass-card p-5 flex flex-col gap-3">
+    <Card className="p-5 flex flex-col gap-3">
       <div className="flex flex-col gap-0.5">
         <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
           <Lightbulb className="w-4 h-4" /> {self ? <Trans>Suggestions of the institution for you</Trans> : <Trans>Suggestions of the institution</Trans>}
@@ -143,7 +147,7 @@ export const SuggestionsSection: React.FC<{ researcher: Researcher }> = ({ resea
             : <Trans>Actions to suggest to the researcher on their identifiers, from the career path and the alignments.</Trans>}
         </p>
       </div>
-      {error && <p className="text-[12px] text-[#b23b3b] dark:text-[#e57373]">{error}</p>}
+      {error && <p className="text-[12px] text-destructive">{error}</p>}
       <ul className="flex flex-col divide-y divide-ink/5 dark:divide-white/10">
         {list.map((s) => {
           const link = suggestionLink(s);
@@ -162,30 +166,30 @@ export const SuggestionsSection: React.FC<{ researcher: Researcher }> = ({ resea
               </div>
               <div className="flex flex-wrap items-center gap-2 pl-5">
                 {link && (
-                  <a href={link} target="_blank" rel="noopener noreferrer" className="btn-pill h-8 text-[12px]">
+                  <a href={link} target="_blank" rel="noopener noreferrer" className={buttonVariants({ size: 'sm' })}>
                     <ExternalLink className="w-3.5 h-3.5" /> <Trans>Open the page</Trans>
                   </a>
                 )}
                 {email && (
-                  <button type="button" onClick={() => setEmailFor(emailFor?.id === s.id ? null : s)} className="btn-pill h-8 text-[12px]">
+                  <Button size="lg" onClick={() => setEmailFor(emailFor?.id === s.id ? null : s)} className="h-8 text-[12px]">
                     <Mail className="w-3.5 h-3.5" /> <Trans>Prepare the email</Trans>
-                  </button>
+                  </Button>
                 )}
                 {canAct && !s.task && s.taskType && (
-                  <button type="button" disabled={busy === s.id} onClick={() => act(s, 'task')} className="btn-pill h-8 text-[12px] disabled:opacity-50">
+                  <Button size="lg" disabled={busy === s.id} onClick={() => act(s, 'task')} className="h-8 text-[12px]">
                     <ClipboardPlus className="w-3.5 h-3.5" /> <Trans>Create a task</Trans>
-                  </button>
+                  </Button>
                 )}
                 {canAct && (
-                  <button type="button" disabled={busy === s.id} onClick={() => { setDismissFor(dismissFor?.id === s.id ? null : s); setReason(''); }} className="btn-pill h-8 text-[12px] disabled:opacity-50">
+                  <Button size="lg" disabled={busy === s.id} onClick={() => { setDismissFor(dismissFor?.id === s.id ? null : s); setReason(''); }} className="h-8 text-[12px]">
                     <EyeOff className="w-3.5 h-3.5" /> <Trans>Hide</Trans>
-                  </button>
+                  </Button>
                 )}
               </div>
               {dismissFor?.id === s.id && (
                 <div className="flex flex-wrap items-center gap-2 pl-5">
-                  <input type="text" value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t`Why hide it? (already done, not relevant…)`} className="input-soft !h-8 !py-1 text-[12px] flex-1 min-w-[220px]" />
-                  <button type="button" disabled={busy === s.id} onClick={() => act(s, 'dismiss', { reason })} className="btn-pill-dark h-8 text-[12px] disabled:opacity-50"><Trans>Hide the suggestion</Trans></button>
+                  <Input value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t`Why hide it? (already done, not relevant…)`} className="!h-8 !py-1 text-[12px] flex-1 min-w-[220px]" />
+                  <Button variant="primary" size="lg" disabled={busy === s.id} onClick={() => act(s, 'dismiss', { reason })} className="h-8 text-[12px]"><Trans>Hide the suggestion</Trans></Button>
                   <button type="button" onClick={() => setDismissFor(null)} className="p-1.5 rounded-lg hover:bg-ink/5 dark:hover:bg-white/10" title={t`Cancel`}><X className="w-4 h-4" /></button>
                 </div>
               )}
@@ -195,7 +199,7 @@ export const SuggestionsSection: React.FC<{ researcher: Researcher }> = ({ resea
         })}
       </ul>
       {hidden > 0 && <p className="text-[11px] text-muted-foreground"><Trans>{hidden} more suggestions will show once these are done.</Trans></p>}
-    </div>
+    </Card>
   );
 };
 
@@ -208,14 +212,14 @@ const EmailDraft: React.FC<{ to: string; subject: string; body: string }> = ({ t
   const email = useMemo(() => ({ subject, body }), [subject, body]);
   return (
     <div className="ml-5 rounded-2xl border border-border bg-white/60 dark:bg-white/5 p-3 flex flex-col gap-2">
-      <input type="text" value={subject} onChange={(e) => setSubject(e.target.value)} className="input-soft !h-8 !py-1 text-[12px]" aria-label={t`Subject`} />
-      <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={9} className="input-soft text-[12px] font-mono leading-snug" />
+      <Input value={subject} onChange={(e) => setSubject(e.target.value)} className="!h-8 !py-1 text-[12px]" aria-label={t`Subject`} />
+      <Textarea value={body} onChange={(e) => setBody(e.target.value)} rows={9} className="text-[12px] font-mono leading-snug" />
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" onClick={async () => setCopied(await copyToClipboard(`${t`Subject:`} ${subject}\n\n${body}`))} className="btn-pill h-8 text-[12px]">
+        <Button size="lg" onClick={async () => setCopied(await copyToClipboard(`${t`Subject:`} ${subject}\n\n${body}`))} className="h-8 text-[12px]">
           {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />} <Trans>Copy the email</Trans>
-        </button>
+        </Button>
         {to
-          ? <a href={mailtoUrl(to, email)} className="btn-pill h-8 text-[12px]"><ExternalLink className="w-3.5 h-3.5" /> <Trans>Open in the mail client</Trans></a>
+          ? <a href={mailtoUrl(to, email)} className={buttonVariants({ size: 'sm' })}><ExternalLink className="w-3.5 h-3.5" /> <Trans>Open in the mail client</Trans></a>
           : <span className="text-[11px] font-bold text-warning"><Trans>no email in the Directory</Trans></span>}
       </div>
     </div>

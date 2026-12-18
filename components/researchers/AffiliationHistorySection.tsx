@@ -10,6 +10,8 @@ import {
 import { AffiliationTimelineChart } from './AffiliationTimelineChart';
 import { fmtDate } from '../../lib/format';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
 
 // « Parcours » block of the researcher record (docs/domaines/binomes-reseau.md): affiliations
 // observed in the publications (CRISalid graph, OpenAlex, Scopus), positions declared in ORCID and the
@@ -90,7 +92,7 @@ const PublicationsModal: React.FC<{ entry: AhEntry; row: TimelineRow; onClose: (
   // Portal: the block's glass card has a backdrop-filter, which would make `fixed` relative to the card.
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent variant="bare" className="glass-card-strong max-w-3xl p-5 flex flex-col gap-3 bg-white/95 dark:bg-[#33312c] max-h-[80vh]">
+      <DialogContent className="max-w-3xl p-5 flex flex-col gap-3 max-h-[80vh]">
         <div className="flex items-start justify-between gap-3">
           <DialogTitle className="font-semibold text-[15px] tracking-[-0.02em]"><Trans>Publications affiliated to {name}</Trans></DialogTitle>
           <button type="button" onClick={onClose} title={t`Close`} className="p-1.5 rounded-lg text-muted-foreground hover:bg-ink/5 dark:hover:bg-white/10"><X className="w-4 h-4" /></button>
@@ -181,7 +183,7 @@ export const AffiliationHistorySection: React.FC<Props> = ({ researcher, onUpdat
   };
 
   return (
-    <div className="glass-card p-5 flex flex-col gap-4">
+    <Card className="p-5 flex flex-col gap-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
           <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
@@ -195,13 +197,13 @@ export const AffiliationHistorySection: React.FC<Props> = ({ researcher, onUpdat
           )}
         </div>
         {key && (
-          <button type="button" onClick={refresh} disabled={refreshing} className="btn-pill text-[13px] disabled:opacity-50" title={t`Recompute now from the identifiers of the record (about ten seconds)`}>
+          <Button size="lg" onClick={refresh} disabled={refreshing} className="text-[13px]" title={t`Recompute now from the identifiers of the record (about ten seconds)`}>
             <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} /> {refreshing ? t`Computing…` : t`Refresh`}
-          </button>
+          </Button>
         )}
       </div>
 
-      {error && <p className="text-[12px] text-[#b23b3b] dark:text-[#e57373]">{error}</p>}
+      {error && <p className="text-[12px] text-destructive">{error}</p>}
 
       {state === 'loading' && <p className="text-xs text-foreground-secondary"><Trans>Loading…</Trans></p>}
       {state === 'missing' && (
@@ -215,10 +217,10 @@ export const AffiliationHistorySection: React.FC<Props> = ({ researcher, onUpdat
       {state === 'ready' && entry && (
         <>
           {(signals.length > 0 || endSuggestion || startSuggestion || reported.end || reported.start) && (
-            <div className={`rounded-2xl px-4 py-3 flex flex-col gap-2 text-[13px] ${alert ? 'bg-[rgba(224,158,42,.12)] border border-[rgba(224,158,42,.35)]' : 'bg-ink/[.03] dark:bg-white/5 border border-ink/5 dark:border-white/10'}`}>
+            <div className={`rounded-2xl px-4 py-3 flex flex-col gap-2 text-[13px] ${alert ? 'bg-warning/10 border border-warning/35' : 'bg-ink/[.03] dark:bg-white/5 border border-ink/5 dark:border-white/10'}`}>
               {signals.map((s, i) => (
                 <div key={i} className="flex items-start gap-2 text-foreground">
-                  {alert && i === 0 ? <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-[#ab7f10] dark:text-[#e0b04a]" /> : <Info className="w-4 h-4 mt-0.5 shrink-0 opacity-60" />}
+                  {alert && i === 0 ? <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-warning" /> : <Info className="w-4 h-4 mt-0.5 shrink-0 opacity-60" />}
                   <span><SignalLine s={s} /></span>
                 </div>
               ))}
@@ -227,10 +229,10 @@ export const AffiliationHistorySection: React.FC<Props> = ({ researcher, onUpdat
                   {/* Once reported, the field holds the date and the suggestion disappears: keep the notice. */}
                   {reported.end
                     ? <span className="text-[12px] text-foreground-secondary"><CalendarCheck className="inline w-3.5 h-3.5 mr-1" /><Trans>End of employment set to {reportedEnd} — save the record to keep it.</Trans></span>
-                    : endSuggestion && <button type="button" onClick={() => report('end', endSuggestion)} className="btn-pill text-[12px]"><Trans>Report {endSuggestion} as end of employment</Trans></button>}
+                    : endSuggestion && <Button size="lg" onClick={() => report('end', endSuggestion)} className="text-[12px]"><Trans>Report {endSuggestion} as end of employment</Trans></Button>}
                   {reported.start
                     ? <span className="text-[12px] text-foreground-secondary"><CalendarCheck className="inline w-3.5 h-3.5 mr-1" /><Trans>Start of employment set to {reportedStart} — save the record to keep it.</Trans></span>
-                    : startSuggestion && <button type="button" onClick={() => report('start', startSuggestion)} className="btn-pill text-[12px]"><Trans>Report {startSuggestion} as start of employment</Trans></button>}
+                    : startSuggestion && <Button size="lg" onClick={() => report('start', startSuggestion)} className="text-[12px]"><Trans>Report {startSuggestion} as start of employment</Trans></Button>}
                 </div>
               )}
             </div>
@@ -289,6 +291,6 @@ export const AffiliationHistorySection: React.FC<Props> = ({ researcher, onUpdat
       )}
 
       {openRow && entry && <PublicationsModal entry={entry} row={openRow} onClose={() => setOpenRow(null)} />}
-    </div>
+    </Card>
   );
 };

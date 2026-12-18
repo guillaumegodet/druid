@@ -5,6 +5,9 @@ import { formatFuzzyDate, isFuzzyDatePast, normalizeFuzzyDate, todayIso } from '
 import { apiErrorText } from '../../lib/apiErrors';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { Button } from '../ui/button';
+import { Input } from '../ui/input';
+import { NativeSelect } from '../ui/native-select';
 
 interface MembershipConfirmPanelProps {
   researcher: Researcher;
@@ -74,13 +77,13 @@ export const MembershipConfirmPanel: React.FC<MembershipConfirmPanelProps> = ({ 
           {rows.length > 1 && (
             <label className="block">
               <span className="block text-xs text-muted-foreground mb-1"><Trans>Lab</Trans></span>
-              <select value={recordId} onChange={(e) => setRecordId(Number(e.target.value))} className="input-soft">
+              <NativeSelect value={recordId} onChange={(e) => setRecordId(Number(e.target.value))}>
                 {rows.map((x) => (
                   <option key={x.recordId} value={x.recordId}>
                     {x.a.structureName}{x.a.endDate ? ` — ${t`until ${formatFuzzyDate(x.a.endDate)}`}` : ''}
                   </option>
                 ))}
-              </select>
+              </NativeSelect>
             </label>
           )}
 
@@ -96,7 +99,7 @@ export const MembershipConfirmPanel: React.FC<MembershipConfirmPanelProps> = ({ 
               </p>
               <label className="block">
                 <span className="block text-xs text-muted-foreground mb-1"><Trans>Source</Trans></span>
-                <input type="text" value={source} onChange={(e) => setSource(e.target.value)} placeholder={t`E.g. 2026 lab survey, HR list…`} className="input-soft" />
+                <Input value={source} onChange={(e) => setSource(e.target.value)} placeholder={t`E.g. 2026 lab survey, HR list…`} />
               </label>
               <div className="grid grid-cols-2 gap-3 text-sm">
                 <div className="rounded-xl bg-white/60 dark:bg-white/5 border border-border px-3 py-2">
@@ -123,7 +126,7 @@ export const MembershipConfirmPanel: React.FC<MembershipConfirmPanelProps> = ({ 
               </p>
               <label className="block">
                 <span className="block text-xs text-muted-foreground mb-1"><Trans>End of membership (YYYY, YYYY-MM or YYYY-MM-DD)</Trans></span>
-                <input type="text" value={endDate} onChange={(e) => setEndDate(e.target.value)} placeholder={today} className="input-soft" />
+                <Input value={endDate} onChange={(e) => setEndDate(e.target.value)} placeholder={today} />
               </label>
               {endDate.trim() && !end && <p className="text-xs font-semibold text-destructive"><Trans>This is not a date.</Trans></p>}
               {current?.endDate && <p className="text-xs text-muted-foreground"><Trans>Current end: {formatFuzzyDate(current.endDate)}.</Trans></p>}
@@ -138,27 +141,26 @@ export const MembershipConfirmPanel: React.FC<MembershipConfirmPanelProps> = ({ 
             <button
               onClick={() => write({ confirmation: null })}
               disabled={busy}
-              className="inline-flex items-center justify-center h-10 px-4 rounded-full font-disp font-semibold text-sm bg-[rgba(214,69,69,.14)] text-destructive hover:bg-[rgba(214,69,69,.22)] transition-colors disabled:opacity-50"
+              className="inline-flex items-center justify-center h-10 px-4 rounded-full font-disp font-semibold text-sm bg-destructive/15 text-destructive hover:bg-destructive/25 transition-colors disabled:opacity-50"
             >
               <Trans>Remove the confirmation</Trans>
             </button>
           ) : <span />}
           <div className="flex gap-2.5">
-            <button onClick={onClose} className="btn-pill h-10"><Trans>Cancel</Trans></button>
+            <Button size="lg" onClick={onClose} className="h-10"><Trans>Cancel</Trans></Button>
             {mode === 'confirm' ? (
-              <button
+              <Button variant="primary" size="lg"
                 onClick={() => write({ confirmation: { date: today, source: source.trim() || undefined, by: by || undefined } })}
                 disabled={busy || !recordId}
-                className="btn-pill-dark h-10 disabled:opacity-50"
-              >
+                className="h-10">
                 {busy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4" />}
                 {current?.confirmation ? t`Confirm again` : t`Confirm`}
-              </button>
+              </Button>
             ) : (
-              <button onClick={() => write({ endDate: end! })} disabled={busy || !recordId || !canDepart} className="btn-pill-dark h-10 disabled:opacity-50">
+              <Button variant="primary" size="lg" onClick={() => write({ endDate: end! })} disabled={busy || !recordId || !canDepart} className="h-10">
                 {busy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <LogOut className="w-4 h-4" />}
                 <Trans>Declare the departure</Trans>
-              </button>
+              </Button>
             )}
           </div>
         </div>

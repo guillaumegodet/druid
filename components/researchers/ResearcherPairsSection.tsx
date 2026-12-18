@@ -17,6 +17,7 @@ import {
   type ResearcherPairsResponse,
 } from '../dashboard/pairsApi';
 import { Tooltip } from '../ui/tooltip';
+import { Card } from '../ui/card';
 
 // « Pairs » block of the researcher record (docs/domaines/binomes-reseau.md): the researcher's most
 // frequent co-authors as photo cards, and the suggested connections of the last five years as a deck of cards to
@@ -142,7 +143,7 @@ const SuggestionCard: React.FC<{
   const dragging = start.current != null;
   return (
     <div
-      className={`absolute inset-0 flex flex-col rounded-3xl overflow-hidden bg-cream-50 dark:bg-[#26231e] border border-white/60 dark:border-white/10 shadow-soft-lg select-none ${draggable ? 'cursor-grab active:cursor-grabbing touch-pan-y' : ''}`}
+      className={`absolute inset-0 flex flex-col rounded-3xl overflow-hidden bg-cream-50 dark:bg-popover border border-white/60 dark:border-white/10 shadow-soft-lg select-none ${draggable ? 'cursor-grab active:cursor-grabbing touch-pan-y' : ''}`}
       style={{
         transform: `translateX(${x}px) rotate(${x / 18}deg)`,
         transition: dragging ? 'none' : 'transform 320ms ease, opacity 320ms ease',
@@ -251,7 +252,7 @@ export const ResearcherPairsSection: React.FC<{
   }), [byId, onOpenResearcher]);
 
   if (!enabled || !data?.found) {
-    return error ? <div className="glass-card p-5 text-[12px] text-[#b23b3b] dark:text-[#e57373]">{error}</div> : null;
+    return error ? <Card className="p-5 text-[12px] text-destructive">{error}</Card> : null;
   }
   const me = data.authorId;
   const partnerOf = (p: { a: PairAuthor; b: PairAuthor }) => (p.a.id === me ? p.b : p.a);
@@ -313,7 +314,7 @@ export const ResearcherPairsSection: React.FC<{
     <button
       type="button"
       onClick={() => setFilter(f)}
-      className={`pill px-2.5 py-1 text-[11px] font-semibold cursor-pointer transition-colors ${filter === f ? 'bg-ink text-white dark:bg-[#f5f2ea] dark:text-ink' : 'bg-white/60 dark:bg-white/10 text-foreground-secondary hover:bg-white'}`}
+      className={`pill px-2.5 py-1 text-[11px] font-semibold cursor-pointer transition-colors ${filter === f ? 'bg-foreground text-background' : 'bg-white/60 dark:bg-white/10 text-foreground-secondary hover:bg-white'}`}
     >
       {label}
     </button>
@@ -321,7 +322,7 @@ export const ResearcherPairsSection: React.FC<{
   const roundBtn = 'w-12 h-12 rounded-full flex items-center justify-center shadow-soft border transition-transform hover:scale-110 active:scale-95 disabled:opacity-40 disabled:hover:scale-100 cursor-pointer';
 
   return (
-    <div className="glass-card p-5 flex flex-col gap-5">
+    <Card className="p-5 flex flex-col gap-5">
       <div className="flex flex-col gap-0.5">
         <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
           <HeartHandshake className="w-4 h-4" /> {self ? <Trans>Your research pairs</Trans> : <Trans>Research pairs</Trans>}
@@ -337,7 +338,7 @@ export const ResearcherPairsSection: React.FC<{
         </p>
       </div>
 
-      {error && <p className="text-[12px] text-[#b23b3b] dark:text-[#e57373]">{error}</p>}
+      {error && <p className="text-[12px] text-destructive">{error}</p>}
 
       {data.observed.length > 0 && (
         <div className="flex flex-col gap-2.5">
@@ -405,13 +406,13 @@ export const ResearcherPairsSection: React.FC<{
               <div className="flex items-center gap-4">
                 {canJudge ? (
                   <>
-                    <button type="button" className={`${roundBtn} bg-white dark:bg-[#2b2822] border-rose-200 text-rose-500`} onClick={() => swipe('left')} title={t`Not relevant`} aria-label={t`Not relevant`}>
+                    <button type="button" className={`${roundBtn} bg-popover border-rose-200 text-rose-500`} onClick={() => swipe('left')} title={t`Not relevant`} aria-label={t`Not relevant`}>
                       <X className="w-6 h-6" />
                     </button>
-                    <Tooltip label={t`Already in contact`}><button type="button" className={`${roundBtn} w-10 h-10 bg-white dark:bg-[#2b2822] border-sky-200 text-sky-600`} onClick={() => swipe('right', 'already_in_contact')} aria-label={t`Already in contact`}>
+                    <Tooltip label={t`Already in contact`}><button type="button" className={`${roundBtn} w-10 h-10 bg-popover border-sky-200 text-sky-600`} onClick={() => swipe('right', 'already_in_contact')} aria-label={t`Already in contact`}>
                       <Handshake className="w-5 h-5" />
                     </button></Tooltip>
-                    <Tooltip label={t`Relevant`}><button type="button" className={`${roundBtn} bg-white dark:bg-[#2b2822] border-emerald-200 text-emerald-500`} onClick={() => swipe('right')} aria-label={t`Relevant`}>
+                    <Tooltip label={t`Relevant`}><button type="button" className={`${roundBtn} bg-popover border-emerald-200 text-emerald-500`} onClick={() => swipe('right')} aria-label={t`Relevant`}>
                       <Heart className="w-6 h-6 fill-current" />
                     </button></Tooltip>
                     <Tooltip label={t`Undo the last opinion`}><button type="button" className={`${roundBtn} w-9 h-9 bg-white/70 dark:bg-white/10 border-ink/10 text-muted-foreground`} onClick={undo} disabled={!history.length} aria-label={t`Undo the last opinion`}>
@@ -420,10 +421,10 @@ export const ResearcherPairsSection: React.FC<{
                   </>
                 ) : (
                   <>
-                    <Tooltip label={t`Previous`}><button type="button" className={`${roundBtn} bg-white dark:bg-[#2b2822] border-ink/10 text-muted-foreground`} onClick={() => setPos((p) => Math.max(0, p - 1))} disabled={pos === 0} aria-label={t`Previous`}>
+                    <Tooltip label={t`Previous`}><button type="button" className={`${roundBtn} bg-popover border-ink/10 text-muted-foreground`} onClick={() => setPos((p) => Math.max(0, p - 1))} disabled={pos === 0} aria-label={t`Previous`}>
                       <ChevronLeft className="w-6 h-6" />
                     </button></Tooltip>
-                    <Tooltip label={t`Next`}><button type="button" className={`${roundBtn} bg-white dark:bg-[#2b2822] border-ink/10 text-muted-foreground`} onClick={() => swipe('right')} aria-label={t`Next`}>
+                    <Tooltip label={t`Next`}><button type="button" className={`${roundBtn} bg-popover border-ink/10 text-muted-foreground`} onClick={() => swipe('right')} aria-label={t`Next`}>
                       <ChevronRight className="w-6 h-6" />
                     </button></Tooltip>
                   </>
@@ -485,6 +486,6 @@ export const ResearcherPairsSection: React.FC<{
           </div>
         </div>
       )}
-    </div>
+    </Card>
   );
 };

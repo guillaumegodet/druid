@@ -37,8 +37,8 @@ export const LdapAccountMark: React.FC<{ state?: LdapAccountState; onDark?: bool
   const tone = onDark
     ? 'bg-white/20 text-white border border-white/30'
     : state === 'closing'
-      ? 'bg-[rgba(214,69,69,.12)] text-destructive'
-      : 'bg-white border border-border text-muted-foreground dark:bg-white/5 dark:text-[#c9c3b5]';
+      ? 'bg-destructive/10 text-destructive'
+      : 'bg-white border border-border text-muted-foreground dark:bg-white/5 dark:text-foreground-secondary';
   return (
     <span title={t(LDAP_ACCOUNT_LABELS[state])} className={`inline-flex items-center gap-1 h-7 px-2 rounded-full text-[11px] font-semibold ${tone}`}>
       <KeyRound className="w-3 h-3" />{state === 'closing' ? t`closing` : 'LDAP'}
@@ -63,8 +63,8 @@ export const ConfirmationMark: React.FC<{ affiliations?: Affiliation[]; now?: Da
     stale ? t`⚠ Confirmation more than 18 months old — to confirm again` : null,
   ].filter(Boolean).join('\n');
   const tone = stale
-    ? 'bg-[rgba(224,158,42,.18)] text-warning dark:bg-[rgba(224,158,42,.22)]'
-    : 'bg-white border border-[rgba(46,160,102,.4)] text-success dark:bg-white/5 dark:border-[rgba(95,211,154,.35)]';
+    ? 'bg-warning/15 text-warning dark:bg-warning/20'
+    : 'bg-white border border-success/40 text-success dark:bg-white/5';
   return (
     <span title={tooltip} className={`inline-flex items-center gap-1 h-7 px-2.5 rounded-full text-xs font-semibold ${tone}`}>
       {stale ? <ShieldAlert className="w-3 h-3" /> : <ShieldCheck className="w-3 h-3" />}

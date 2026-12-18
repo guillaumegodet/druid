@@ -13,6 +13,10 @@ données à exécuter au déploiement).
 ## [Non publié]
 
 ### Modifié
+- **Fiche chercheur : boutons, champs et cartes du design system.** Les actions de l'en-tête, les champs de saisie et
+  les blocs de la fiche (identifiants, appartenances, suggestions, binômes, appels, suppression) reprennent les
+  composants partagés ; les rouges, verts et orangés suivent les couleurs sémantiques en clair comme en sombre, et les
+  petits libellés gris gagnent en contraste.
 - **Filtres de la liste du personnel et choix du pays : recherche dans la liste.** Les filtres à choix multiple
   (Labo, Équipe, Appartenance, Employeur, Corps-grade…) proposent un champ de recherche au-delà de huit valeurs
   (majuscules et accents ignorés), se parcourent aux flèches, cochent avec Entrée et se ferment avec Échap ; le

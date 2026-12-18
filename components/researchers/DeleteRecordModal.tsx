@@ -3,6 +3,8 @@ import { RefreshCw, Trash2, X } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { Researcher } from '../../types';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { Button } from '../ui/button';
+import { Input } from '../ui/input';
 
 interface DeleteRecordModalProps {
   researcher: Researcher;
@@ -62,26 +64,24 @@ export const DeleteRecordModal: React.FC<DeleteRecordModalProps> = ({ researcher
           </p>
           <label className="block">
             <span className="block text-xs text-muted-foreground mb-1"><Trans>Reason (kept in the merge log)</Trans></span>
-            <input
-              type="text"
+            <Input
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder={t`E.g. record created by mistake by an import`}
-              className="input-soft"
-              maxLength={2000}
-            />
+              
+              maxLength={2000} />
           </label>
           {error && <p className="text-[12.5px] font-semibold text-destructive">{error}</p>}
         </div>
 
         <div className="flex items-center justify-end gap-2.5 px-6 py-4 border-t border-ink/5 dark:border-white/5">
-          <button onClick={onClose} disabled={busy} className="btn-pill h-10 disabled:opacity-50">
+          <Button size="lg" onClick={onClose} disabled={busy} className="h-10">
             <Trans>Cancel</Trans>
-          </button>
+          </Button>
           <button
             onClick={confirm}
             disabled={busy}
-            className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full font-disp font-semibold text-sm bg-[#b23b3b] text-white hover:bg-[#9a3030] dark:bg-[#c24b4b] dark:hover:bg-[#d25a5a] transition-colors disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full font-disp font-semibold text-sm bg-destructive text-background hover:bg-destructive/90 transition-colors disabled:opacity-50"
           >
             {busy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />} <Trans>Delete</Trans>
           </button>
