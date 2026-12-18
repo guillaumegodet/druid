@@ -25,8 +25,7 @@ const render = (handlers: { onOpenDuplicates?: () => void; onNewResearcher?: () 
   renderToStaticMarkup(
     createElement(I18nProvider, { i18n },
       createElement(ListHeader, {
-        count: 0, loading: false, showSyncMenu: false, sortedResearchers: [],
-        onToggleSyncMenu: noop, onCloseSyncMenu: noop, onOpenAbesExport: noop, ...handlers,
+        count: 0, loading: false, sortedResearchers: [], onOpenAbesExport: noop, ...handlers,
       })),
   );
 

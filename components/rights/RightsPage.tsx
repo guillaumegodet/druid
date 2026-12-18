@@ -21,6 +21,7 @@ import type { MessageDescriptor } from '@lingui/core';
 import { apiErrorText } from '../../lib/apiErrors';
 import { hasCapability } from '../../lib/auth';
 import { FollowUpAdmin } from './FollowUpAdmin';
+import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
 
 type RightsTab = 'users' | 'groups' | 'roles' | 'followUp';
 
@@ -280,18 +281,19 @@ export const RightsPage: React.FC = () => {
         </Trans>
       </p>}
 
-      <div className="flex flex-wrap gap-1.5">
-        {subTabs.map(({ key, label, icon: Icon }) => (
-          <button
-            key={key}
-            type="button"
-            onClick={() => setTab(key)}
-            className={`btn-pill px-3 py-1.5 text-[13px] flex items-center gap-1.5 ${tab === key ? 'bg-ink text-white dark:bg-accent dark:text-ink' : ''}`}
-          >
-            <Icon className="w-4 h-4" /> {label}
-          </button>
-        ))}
-      </div>
+      <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)}>
+        <TabsList className="flex flex-wrap gap-1.5">
+          {subTabs.map(({ key, label, icon: Icon }) => (
+            <TabsTrigger
+              key={key}
+              value={key}
+              className={`btn-pill px-3 py-1.5 text-[13px] flex items-center gap-1.5 ${tab === key ? 'bg-ink text-white dark:bg-accent dark:text-ink' : ''}`}
+            >
+              <Icon className="w-4 h-4" /> {label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </Tabs>
 
       {tab === 'followUp' ? (
         <FollowUpAdmin />

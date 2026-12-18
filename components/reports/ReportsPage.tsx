@@ -16,6 +16,7 @@ import { ReportEditor } from './ReportEditor';
 import { NewReportDialog } from './NewReportDialog';
 import type { ShareCandidate } from './ShareDialog';
 import { fmtDate } from '../../lib/format';
+import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
 
 type ListTab = 'mine' | 'shared' | 'instance';
 
@@ -110,17 +111,19 @@ export const ReportsPage: React.FC<{
           </button>
         </div>
         {backend.kind === 'server' && (
-          <div className="flex flex-wrap items-center gap-2">
-            <button onClick={() => setTab('mine')} className={tabCls(tab === 'mine')}>
-              <FileText className="w-4 h-4" /> <Trans>My reports</Trans> {count(lists?.mine.length)}
-            </button>
-            <button onClick={() => setTab('shared')} className={tabCls(tab === 'shared')}>
-              <Users className="w-4 h-4" /> <Trans>Shared with me</Trans> {count(lists?.shared.length)}
-            </button>
-            <button onClick={() => setTab('instance')} className={tabCls(tab === 'instance')}>
-              <Globe2 className="w-4 h-4" /> <Trans>Visible to everyone</Trans> {count(lists?.instance.length)}
-            </button>
-          </div>
+          <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)}>
+            <TabsList className="flex flex-wrap items-center gap-2">
+              <TabsTrigger value="mine" className={tabCls(tab === 'mine')}>
+                <FileText className="w-4 h-4" /> <Trans>My reports</Trans> {count(lists?.mine.length)}
+              </TabsTrigger>
+              <TabsTrigger value="shared" className={tabCls(tab === 'shared')}>
+                <Users className="w-4 h-4" /> <Trans>Shared with me</Trans> {count(lists?.shared.length)}
+              </TabsTrigger>
+              <TabsTrigger value="instance" className={tabCls(tab === 'instance')}>
+                <Globe2 className="w-4 h-4" /> <Trans>Visible to everyone</Trans> {count(lists?.instance.length)}
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
         )}
       </header>
 

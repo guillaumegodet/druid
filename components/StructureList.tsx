@@ -10,6 +10,7 @@ import { LEVEL_LABELS, LEVEL_LONG_LABELS, STRUCTURE_STATUS_LABELS } from '../lib
 import { HelpButton } from './HelpButton';
 import { VIEW_HELP } from '../lib/helpLinks';
 import { Badge } from './ui/badge';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './ui/dropdown-menu';
 
 /** Props of the StructureList component */
 interface StructureListProps {
@@ -42,7 +43,6 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [sortConfig, setSortConfig] = useState<{ key: SortKey; direction: 'asc' | 'desc' } | null>(null);
-  const [showSyncMenu, setShowSyncMenu] = useState(false);
   const [viewMode, setViewMode] = useState<'list' | 'dataviz'>('list');
 
   // Active filters
@@ -244,52 +244,34 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
               <Plus className="w-4 h-4" /> <Trans>New structure</Trans>
             </button>
           )}
-          <div className="relative group/export">
-            <button className="btn-pill">
+          <DropdownMenu>
+            <DropdownMenuTrigger className="btn-pill">
               <FileDown className="w-4 h-4" /> <Trans>Export</Trans>
-            </button>
-            <div className="absolute right-0 mt-2 w-48 glass-card-strong rounded-card shadow-soft-lg z-20 overflow-hidden opacity-0 invisible group-hover/export:opacity-100 group-hover/export:visible transition-all">
-               <button
-                onClick={() => ExportService.exportToCSV(exportRows(), 'structures_druid')}
-                className="w-full text-left px-4 py-3 text-[13px] font-semibold text-foreground hover:bg-accent/15 transition-colors border-b border-ink/5 dark:border-white/5"
-               >
-                 CSV
-               </button>
-               <button
-                onClick={() => ExportService.exportToExcel(exportRows(), 'structures_druid')}
-                className="w-full text-left px-4 py-3 text-[13px] font-semibold text-foreground hover:bg-accent/15 transition-colors"
-               >
-                 Excel (.xlsx)
-               </button>
-            </div>
-          </div>
-          <div className="relative">
-            <button onClick={() => setShowSyncMenu(!showSyncMenu)} disabled={loading} className="btn-pill-dark disabled:opacity-60 disabled:cursor-not-allowed">
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-48">
+              <DropdownMenuItem onClick={() => ExportService.exportToCSV(exportRows(), 'structures_druid')}>CSV</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => ExportService.exportToExcel(exportRows(), 'structures_druid')}>Excel (.xlsx)</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <DropdownMenu>
+            <DropdownMenuTrigger disabled={loading} className="btn-pill-dark disabled:opacity-60 disabled:cursor-not-allowed">
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} /> <Trans>Synchronise</Trans>
-            </button>
-            {showSyncMenu && (
-              <div className="absolute right-0 mt-2 w-72 glass-card-strong rounded-card shadow-soft-lg z-20 overflow-hidden">
-                <button
-                  onClick={() => { setShowSyncMenu(false); onManualSync?.(); }}
-                  className="w-full text-left px-4 py-3 text-[13px] font-semibold text-foreground hover:bg-accent/15 border-b border-ink/5 dark:border-white/5 flex items-center gap-2.5 transition-colors"
-                >
-                  <RefreshCw className={`w-4 h-4 text-[#3b5bdb] ${loading ? 'animate-spin' : ''}`} />
-                  <Trans>Force directory refresh</Trans>
-                </button>
-                {/* LDAP import: only on instances with the HAS_LDAP capability (decided in App.tsx) —
-                    absent on Cloudflare. The export to SoVisu+ (structures.csv) lives in Administration. */}
-                {onLdapImport && (
-                <button
-                  onClick={() => { setShowSyncMenu(false); onLdapImport(); }}
-                  className="w-full text-left px-4 py-3 text-[13px] font-semibold text-foreground hover:bg-accent/15 flex items-center gap-2.5 transition-colors"
-                >
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-72">
+              <DropdownMenuItem onClick={() => onManualSync?.()}>
+                <RefreshCw className={`w-4 h-4 text-[#3b5bdb] ${loading ? 'animate-spin' : ''}`} />
+                <Trans>Force directory refresh</Trans>
+              </DropdownMenuItem>
+              {/* LDAP import: only on instances with the HAS_LDAP capability (decided in App.tsx) —
+                  absent on Cloudflare. The export to SoVisu+ (structures.csv) lives in Administration. */}
+              {onLdapImport && (
+                <DropdownMenuItem onClick={onLdapImport}>
                   <Building className="w-4 h-4 text-[#1f7a4d]" />
                   <Trans>Import from LDAP</Trans>
-                </button>
-                )}
-              </div>
-            )}
-          </div>
+                </DropdownMenuItem>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </header>
 

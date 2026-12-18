@@ -6,6 +6,7 @@ import { canUseEstablishmentTools, canSeeFollowUp, isSuperAdmin, hasCapability, 
 import { fmtNumber } from '../lib/format';
 import { AccountMenuButton, AccountPanel } from './AccountMenu';
 import { versionDetails, versionLabel } from '../lib/buildInfo';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './ui/dropdown-menu';
 
 // 2026 redesign (variant 1A « barre supérieure soft glass »): this component now
 // renders the horizontal navigation bar. The `Sidebar` name is kept
@@ -74,61 +75,37 @@ interface AlignToolsDropdownProps {
   onNavigate: (view: ViewState) => void;
 }
 
-/** « Outils d'alignement » dropdown menu (merged IdRef + LDAP entries), closed on outside click. */
+/** « Outils d'alignement » dropdown menu (merged IdRef + LDAP entries). */
 const AlignToolsDropdown: React.FC<AlignToolsDropdownProps> = ({ isUnified, isLdapCandidates, onNavigate }) => {
   const isActive = isUnified || isLdapCandidates;
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener('mousedown', close);
-    return () => document.removeEventListener('mousedown', close);
-  }, [open]);
-
+  // The current page's item stays inked; the highlighted one (mouse or arrows) takes the accent
   const itemCls = (active: boolean) =>
-    `w-full text-left px-4 py-3 text-[13px] font-disp font-semibold flex items-center gap-2.5 transition-colors ${
-      active
-        ? 'bg-ink text-white dark:bg-accent dark:text-ink'
-        : 'text-foreground hover:bg-accent/15'
-    }`;
-
-  const navigate = (view: ViewState) => {
-    setOpen(false);
-    onNavigate(view);
-  };
+    `px-4 py-3 font-disp ${active ? 'bg-ink text-white data-highlighted:bg-ink dark:bg-accent dark:text-ink dark:data-highlighted:bg-accent' : ''}`;
 
   return (
-    <div className="relative" ref={rootRef}>
-      <button
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className={`flex items-center gap-2 px-4 py-2 rounded-full font-disp text-sm whitespace-nowrap transition-all ${
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        className={`group flex items-center gap-2 px-4 py-2 rounded-full font-disp text-sm whitespace-nowrap transition-all ${
           isActive
             ? 'bg-ink text-white font-semibold dark:bg-accent dark:text-ink'
             : 'text-[#3d3a33] dark:text-[#c9c4b6] font-medium hover:bg-white/70 dark:hover:bg-white/10'
         }`}
       >
         <span><Trans>Alignment tools</Trans></span>
-        <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
-      </button>
-      {open && (
-        <div className="absolute left-0 top-full mt-2 w-56 glass-card-strong rounded-card shadow-soft-lg overflow-hidden z-50">
-          <button onClick={() => navigate(ViewState.UNIFIED_ALIGN)} className={`${itemCls(isUnified)} border-b border-ink/5 dark:border-white/5`}>
-            <Sparkles className="w-4 h-4" /> <Trans>Identifier alignment</Trans>
-          </button>
-          {/* Instances without a directory (Centrale, Cloudflare): no LDAP alignment. */}
-          {hasCapability('HAS_LDAP') && (
-            <button onClick={() => navigate(ViewState.LDAP_ALIGN)} className={itemCls(isLdapCandidates)}>
-              <UserSearch className="w-4 h-4" /> <Trans>LDAP alignment</Trans>
-            </button>
-          )}
-        </div>
-      )}
-    </div>
+        <ChevronDown className="w-3.5 h-3.5 transition-transform group-data-popup-open:rotate-180" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-56">
+        <DropdownMenuItem onClick={() => onNavigate(ViewState.UNIFIED_ALIGN)} className={itemCls(isUnified)} aria-current={isUnified ? 'page' : undefined}>
+          <Sparkles className="w-4 h-4" /> <Trans>Identifier alignment</Trans>
+        </DropdownMenuItem>
+        {/* Instances without a directory (Centrale, Cloudflare): no LDAP alignment. */}
+        {hasCapability('HAS_LDAP') && (
+          <DropdownMenuItem onClick={() => onNavigate(ViewState.LDAP_ALIGN)} className={itemCls(isLdapCandidates)} aria-current={isLdapCandidates ? 'page' : undefined}>
+            <UserSearch className="w-4 h-4" /> <Trans>LDAP alignment</Trans>
+          </DropdownMenuItem>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 };
 

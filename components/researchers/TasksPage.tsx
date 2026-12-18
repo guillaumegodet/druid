@@ -27,6 +27,7 @@ import {
 } from '../../lib/taskFilters';
 import { stepTask, taskAfterClose } from '../../lib/taskPanel';
 import { Spinner } from '../ui/spinner';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../ui/dropdown-menu';
 
 interface Props {
   state: TasksState;
@@ -102,8 +103,8 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
     return () => observer.disconnect();
   }, []);
   // Popover open in the toolbar: « More filters » or « Tools ».
-  const [popover, setPopover] = useState<'filters' | 'tools' | null>(null);
-  const togglePopover = (which: 'filters' | 'tools') => setPopover((p) => (p === which ? null : which));
+  const [popover, setPopover] = useState<'filters' | null>(null);
+  const togglePopover = (which: 'filters') => setPopover((p) => (p === which ? null : which));
   // Detection rules run (lot 5): trigger + polling, then reload of the list.
   const [detect, setDetect] = useState<{ running: boolean; created?: number; resolved?: number; reopened?: number; verified?: number; error?: string } | null>(null);
   const [detectError, setDetectError] = useState('');
@@ -264,31 +265,33 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
           </Button>
         ) : (
           <>
-            <ToolbarPopover open={popover === 'tools'} onToggle={() => togglePopover('tools')} onClose={() => setPopover(null)} align="right"
-              buttonClass={toolbarBtnCls} label={<>{detect?.running ? <Spinner /> : <Wrench className="w-4 h-4" />} <Trans>Tools</Trans> <ChevronDown className="w-4 h-4" /></>}>
-              <div className="w-80">
-                <button type="button" className={menuItemCls} disabled={loading} onClick={() => { setPopover(null); void reload(); }}>
+            <DropdownMenu>
+              <DropdownMenuTrigger className={toolbarBtnCls}>
+                {detect?.running ? <Spinner /> : <Wrench className="w-4 h-4" />} <Trans>Tools</Trans> <ChevronDown className="w-4 h-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-80">
+                <DropdownMenuItem disabled={loading} onClick={() => { void reload(); }}>
                   {loading ? <Spinner /> : <RotateCw className="w-4 h-4" />} <Trans>Refresh</Trans>
-                </button>
-                <button type="button" className={menuItemCls} disabled={!!detect?.running} onClick={() => { setPopover(null); void runDetection(); }}
+                </DropdownMenuItem>
+                <DropdownMenuItem disabled={!!detect?.running} onClick={() => { void runDetection(); }}
                   title={t`Runs the detection rules (two ORCID / IdHAL / Scopus profiles, LDAP departures with an open IdRef affiliation) from the alignment caches; situations gone since the last run are closed automatically`}>
                   {detect?.running ? <Spinner /> : <Radar className="w-4 h-4" />}
                   {detect?.running ? t`Detecting…` : t`Run detection`}
-                </button>
+                </DropdownMenuItem>
                 {canBatchDepartures && (
-                  <button type="button" className={menuItemCls} onClick={() => { setPopover(null); setBulkDepartures(batchDepartures); }}
+                  <DropdownMenuItem onClick={() => setBulkDepartures(batchDepartures)}
                     title={t`Reports the end of employment proposed by the career path on the confirmed or declared departures, after review`}>
                     <CalendarCheck className="w-4 h-4" /> <Trans>Departures in batch ({batchDepartures.length})</Trans>
-                  </button>
+                  </DropdownMenuItem>
                 )}
                 {canMergeSeries && (
-                  <button type="button" className={menuItemCls} onClick={() => { setPopover(null); onMergeSeries!(mergeSeries); }}
+                  <DropdownMenuItem onClick={() => onMergeSeries!(mergeSeries)}
                     title={t`Opens the merge assistant on each « same person » duplicate in turn: every merge is still reviewed and confirmed`}>
                     <GitMerge className="w-4 h-4" /> <Trans>Merge in series ({mergeSeries.length})</Trans>
-                  </button>
+                  </DropdownMenuItem>
                 )}
-              </div>
-            </ToolbarPopover>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Button onClick={onNewTask} variant="primary">
               <Plus className="w-4 h-4" /> <Trans>New task</Trans>
             </Button>
@@ -471,13 +474,12 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
 };
 
 const toolbarBtnCls = 'inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full font-disp font-semibold text-[13px] shadow-soft transition-colors bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15';
-const menuItemCls = 'w-full text-left px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-foreground hover:bg-accent/10 disabled:opacity-50 flex items-center gap-2 transition-colors';
 const batchBannerCls = 'flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-accent-strong/60 bg-accent/20 px-4 py-3 text-[13px] text-foreground';
 const familyPillCls = (active: boolean): string => `inline-flex items-center gap-1.5 h-8 px-3 rounded-full border font-disp text-[13px] font-semibold transition-colors ${active
   ? 'bg-accent border-accent-strong text-ink'
   : 'bg-white/70 dark:bg-white/10 border-ink/10 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15'}`;
 
-/** Toolbar button and the panel it opens below it (« More filters », « Tools »): closes on an outside click and on Escape. */
+/** Toolbar button and the panel it opens below it (« More filters »): closes on an outside click and on Escape. */
 const ToolbarPopover: React.FC<{
   label: React.ReactNode;
   buttonClass: string;

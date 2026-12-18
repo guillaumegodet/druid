@@ -35,6 +35,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { subTabClass } from './subTabClass';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
 
 /** Stable color per collaboration category (consistent between donut and evolution). */
 function typologyColors(t: VizTheme): Record<string, string> {
@@ -418,23 +419,24 @@ export const CollaborationsTab: React.FC<{
 
       {sub === 'pairs' && canPairs && slug && (
         <>
-          <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={tr`Researcher pairs`}>
-            {([['observed', tr`Observed pairs`], ['suggested', tr`Suggested connections`]] as const).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={pairsView === key}
-                onClick={() => setPairsView(key)}
-                className={`pill px-3 py-1 text-xs cursor-pointer ${pairsView === key ? 'bg-accent/30 text-foreground font-semibold' : 'text-foreground-secondary hover:bg-accent/15'}`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          {pairsView === 'observed'
-            ? <PairsSection slug={slug} range={range} />
-            : <PairSuggestionsSection slug={slug} range={range} />}
+          <Tabs value={pairsView} onValueChange={(v) => setPairsView(v as typeof pairsView)} className="contents">
+            <TabsList className="flex flex-wrap gap-1.5" aria-label={tr`Researcher pairs`}>
+              {([['observed', tr`Observed pairs`], ['suggested', tr`Suggested connections`]] as const).map(([key, label]) => (
+                <TabsTrigger
+                  key={key}
+                  value={key}
+                  className={`pill px-3 py-1 text-xs cursor-pointer ${pairsView === key ? 'bg-accent/30 text-foreground font-semibold' : 'text-foreground-secondary hover:bg-accent/15'}`}
+                >
+                  {label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            <TabsContent value={pairsView} className="contents">
+              {pairsView === 'observed'
+                ? <PairsSection slug={slug} range={range} />
+                : <PairSuggestionsSection slug={slug} range={range} />}
+            </TabsContent>
+          </Tabs>
         </>
       )}
 

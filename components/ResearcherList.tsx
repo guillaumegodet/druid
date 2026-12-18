@@ -94,7 +94,6 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
 
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [isGroupModalOpen, setIsGroupModalOpen] = useState(false);
-  const [showSyncMenu, setShowSyncMenu] = useState(false);
   // ABES export / IdRef enrichment (help/src/content/docs/guides/identifiants/export-abes.mdx) — on the filtered list.
   const [showAbesExport, setShowAbesExport] = useState(false);
 
@@ -211,9 +210,6 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
         onImportSite={onImportSite}
         onImportFile={onImportFile}
         onNewResearcher={onNewResearcher}
-        showSyncMenu={showSyncMenu}
-        onToggleSyncMenu={() => setShowSyncMenu(v => !v)}
-        onCloseSyncMenu={() => setShowSyncMenu(false)}
         sortedResearchers={filters.sortedResearchers}
         onOpenAbesExport={() => setShowAbesExport(true)}
       />
