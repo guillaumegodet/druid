@@ -61,7 +61,8 @@ export const TodoPage: React.FC<Props> = ({ tab: requestedTab, onTabChange, task
   const tabCls = (active: boolean) =>
     `inline-flex items-center gap-2 h-10 px-4 rounded-full font-disp text-[13px] font-semibold transition-colors ${active ? 'bg-accent border border-accent-strong text-ink' : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted-foreground hover:bg-white dark:hover:bg-white/15'}`;
   const sectionTitleCls = 'px-4 md:px-7 pt-2 font-disp text-[19px] font-bold text-foreground';
-  const counter = (n: number) => n > 0 && <span className="px-1.5 py-0.5 rounded-full bg-[rgba(231,111,154,.2)] text-destructive text-[11px] font-bold">{n}</span>;
+  // On the active (yellow) tab the red counter is unreadable in dark mode: ink on a darker yellow instead
+  const counter = (n: number, active: boolean) => n > 0 && <span className={`px-1.5 py-0.5 rounded-full text-[11px] font-bold ${active ? 'bg-ink/10 text-ink' : 'bg-destructive/15 text-destructive'}`}>{n}</span>;
   return (
     <div className="flex flex-col h-full" onScrollCapture={onScrollCapture}>
       <header className="page-header px-4 md:px-7 pt-6 pb-2" data-compact={compact || undefined}>
@@ -91,19 +92,19 @@ export const TodoPage: React.FC<Props> = ({ tab: requestedTab, onTabChange, task
         <div className="flex flex-wrap items-center gap-2">
           {withTasks && (
             <>
-              <button onClick={() => onTabChange('taches')} className={tabCls(tab === 'taches')} title={t`Tasks to carry out outside Druid`}>
-                <ClipboardList className="w-4 h-4" /> <Trans>Tasks</Trans> {counter(tasksOpenCount)}
+              <button onClick={() => onTabChange('taches')} className={tabCls(tab === 'taches')} aria-pressed={tab === 'taches'} title={t`Tasks to carry out outside Druid`}>
+                <ClipboardList className="w-4 h-4" /> <Trans>Tasks</Trans> {counter(tasksOpenCount, tab === 'taches')}
               </button>
               {(withConflicts || withSources) && (
-                <button onClick={() => onTabChange('conflits')} className={tabCls(tab === 'conflits')} title={t`Conflicts left by a directory import, and manual corrections contradicted by a source since`}>
-                  <GitCompareArrows className="w-4 h-4" /> <Trans>Conflicts</Trans> {counter(conflictsOpen)}
+                <button onClick={() => onTabChange('conflits')} className={tabCls(tab === 'conflits')} aria-pressed={tab === 'conflits'} title={t`Conflicts left by a directory import, and manual corrections contradicted by a source since`}>
+                  <GitCompareArrows className="w-4 h-4" /> <Trans>Conflicts</Trans> {counter(conflictsOpen, tab === 'conflits')}
                 </button>
               )}
             </>
           )}
           {offReference && (
-            <button onClick={() => onTabChange('valeurs')} className={tabCls(tab === 'valeurs')} title={t`Records whose grade or team is outside the reference`}>
-              <ListChecks className="w-4 h-4" /> <Trans>Off-reference values</Trans> {counter(offReference.records)}
+            <button onClick={() => onTabChange('valeurs')} className={tabCls(tab === 'valeurs')} aria-pressed={tab === 'valeurs'} title={t`Records whose grade or team is outside the reference`}>
+              <ListChecks className="w-4 h-4" /> <Trans>Off-reference values</Trans> {counter(offReference.records, tab === 'valeurs')}
             </button>
           )}
         </div>

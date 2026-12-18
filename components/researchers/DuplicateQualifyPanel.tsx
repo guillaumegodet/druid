@@ -33,7 +33,7 @@ export const DuplicateQualifyPanel: React.FC<DuplicateQualifyPanelProps> = ({ ro
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px]">
         <span className="font-semibold text-muted-foreground"><Trans>Main row:</Trans></span>
         {rows.map((r) => (
-          <label key={r.gristRowId} className="inline-flex items-center gap-1.5 cursor-pointer text-ink dark:text-[#e7e2d6]">
+          <label key={r.gristRowId} className="inline-flex items-center gap-1.5 cursor-pointer text-foreground">
             <input type="radio" name={`principal-${rows[0].gristRowId}`} checked={principal === r.gristRowId} onChange={() => setPrincipal(r.gristRowId)} disabled={busy} />
             <span>{r.name || '—'}</span>
             <span className="font-mono text-muted-foreground">{r.labo || '∅'}</span>

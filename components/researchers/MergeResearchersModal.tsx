@@ -158,11 +158,11 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
 
         <div className="flex-1 overflow-auto px-6 py-5 space-y-5">
           {error && (
-            <div className="flex items-center gap-3 px-4 py-3 rounded-card bg-[rgba(214,69,69,.12)] border border-[rgba(214,69,69,.35)] text-[13px] font-semibold text-destructive">
+            <div className="flex items-center gap-3 px-4 py-3 rounded-card bg-destructive/10 border border-destructive/35 text-[13px] font-semibold text-destructive">
               <AlertTriangle className="w-4 h-4 shrink-0" /> {error}
             </div>
           )}
-          {loading && <p className="text-[13px] text-muted-faint flex items-center gap-2"><RefreshCw className="w-4 h-4 animate-spin" /> <Trans>Loading both rows…</Trans></p>}
+          {loading && <p className="text-[13px] text-muted-foreground flex items-center gap-2"><RefreshCw className="w-4 h-4 animate-spin" /> <Trans>Loading both rows…</Trans></p>}
 
           {effective && rows && (
             <>
@@ -196,13 +196,13 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
                   );
                 })}
               </div>
-              <p className="text-[12px] text-muted-faint flex items-center gap-1.5">
+              <p className="text-[12px] text-muted-foreground flex items-center gap-1.5">
                 <ArrowLeftRight className="w-3.5 h-3.5" />
                 <Trans>Click a record to make it the kept row (suggested: outside the holding area, then validated, then the most complete).</Trans>
               </p>
 
               {!effective.sameUid && (
-                <label className="flex items-start gap-3 px-4 py-3 rounded-card bg-[rgba(224,158,42,.18)] dark:bg-[rgba(224,158,42,.14)] border border-[rgba(224,158,42,.45)] text-[13px] text-warning cursor-pointer">
+                <label className="flex items-start gap-3 px-4 py-3 rounded-card bg-warning/15 border border-warning/40 text-[13px] text-warning cursor-pointer">
                   <input type="checkbox" className="mt-0.5 w-4 h-4" checked={confirmDifferentPerson} onChange={(e) => setConfirmDifferentPerson(e.target.checked)} />
                   <span><AlertTriangle className="w-4 h-4 inline mr-1" /><Trans>The two rows do not share the same uid_dyna. I confirm they are the same person.</Trans></span>
                 </label>
@@ -212,10 +212,10 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
               <section>
                 <div className="flex items-center justify-between pb-2 mb-2 border-b border-ink/5 dark:border-white/5">
                   <h3 className="font-disp text-base font-bold tracking-tight text-foreground"><Trans>Fields to decide ({decisions.length})</Trans></h3>
-                  <span className="text-[12px] text-muted-faint"><Trans>Suggested value pre-selected — change it if needed.</Trans></span>
+                  <span className="text-[12px] text-muted-foreground"><Trans>Suggested value pre-selected — change it if needed.</Trans></span>
                 </div>
                 {decisions.length === 0 ? (
-                  <p className="text-[13px] text-muted-faint"><Trans>No difference: the absorbed row adds nothing and will simply be deleted.</Trans></p>
+                  <p className="text-[13px] text-muted-foreground"><Trans>No difference: the absorbed row adds nothing and will simply be deleted.</Trans></p>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-[12.5px]">
@@ -238,7 +238,7 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
                                   {editable && (
                                     <input type="radio" name={`f-${f.col}`} className="mt-0.5" checked={f.choice === side} onChange={() => setChoices((c) => ({ ...c, [f.col]: side }))} />
                                   )}
-                                  <span className={`break-words ${active ? 'text-foreground font-semibold' : 'text-muted-foreground'}`}>{label || <span className="italic text-muted-faint">{t`empty`}</span>}</span>
+                                  <span className={`break-words ${active ? 'text-foreground font-semibold' : 'text-muted-foreground'}`}>{label || <span className="italic text-muted-foreground">{t`empty`}</span>}</span>
                                 </label>
                               </td>
                             );
@@ -247,7 +247,7 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
                             <tr key={f.col} className="border-t border-ink/5 dark:border-white/5">
                               <td className="py-1.5 pr-3 align-top">
                                 <div className="font-semibold text-foreground">{f.label}</div>
-                                <div className="text-[11px] text-muted-faint" title={f.col}>
+                                <div className="text-[11px] text-muted-foreground" title={f.col}>
                                   {f.kind === 'fill' && <Trans>fill-in</Trans>}
                                   {f.kind === 'concat' && <Trans>union</Trans>}
                                   {f.kind === 'conflict' && <span>{t`conflict`} · {reasonLabel(f.reason)}</span>}
@@ -285,7 +285,7 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
         </div>
 
         <footer className="px-6 py-4 border-t border-ink/5 dark:border-white/5 bg-white/50 dark:bg-white/[.03] flex items-center justify-between gap-3">
-          <span className="text-[12px] text-muted-faint">
+          <span className="text-[12px] text-muted-foreground">
             {effective && <Trans>Will be deleted: G-{effective.drop.rowId}. A trace is added to Data_source and Commentaires of G-{effective.keep.rowId}.</Trans>}
           </span>
           <div className="flex items-center gap-3">

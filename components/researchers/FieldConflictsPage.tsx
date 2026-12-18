@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Check, FileX2, PencilLine, RefreshCw, RotateCw, Undo2 } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { FieldConflictsApi, MERGED_FIELD_LABELS, setAsideLabel, sourceName as fieldSourceName, type FieldConflict, type FieldConflictAction, type FieldImport, type IdentifierConflict } from '../../lib/fieldConflicts';
+import { Button } from '../ui/button';
+import { Input } from '../ui/input';
 
 interface Props {
   items: FieldConflict[];
@@ -102,9 +104,9 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
           <Trans>A manual correction wins over the imports and the LDAP. A source that changed its value since is listed here: nothing changes until you choose.</Trans>
         </p>
         <div className="flex-1" />
-        <button type="button" onClick={refresh} className="btn-pill h-9 text-[13px]">
+        <Button onClick={refresh} className="h-9">
           {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <RotateCw className="w-4 h-4" />} <Trans>Refresh</Trans>
-        </button>
+        </Button>
       </div>
       <div className="px-4 md:px-7 space-y-3">
         {error && <p className="text-[13px] font-semibold text-destructive">{error}</p>}
@@ -132,14 +134,14 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
                       : <Trans><strong>{value}</strong> was {setAside}, but the record still shows it.</Trans>}
                   </div>
                   <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <button type="button" disabled={busy === k} onClick={() => settleIdentifier(c, 'keep')} className="btn-pill h-8 text-[12px]"
+                    <Button size="sm" disabled={busy === k} onClick={() => settleIdentifier(c, 'keep')}
                       title={t`The value stays set aside (and leaves the record if it still shows it).`}>
                       <Check className="w-3.5 h-3.5" /> <Trans>Keep it set aside</Trans>
-                    </button>
-                    <button type="button" disabled={busy === k} onClick={() => settleIdentifier(c, 'accept')} className="btn-pill h-8 text-[12px]"
+                    </Button>
+                    <Button size="sm" disabled={busy === k} onClick={() => settleIdentifier(c, 'accept')}
                       title={t`The rejection is lifted and the value kept in the record.`}>
                       <Undo2 className="w-3.5 h-3.5" /> <Trans>Accept the value</Trans>
-                    </button>
+                    </Button>
                   </div>
                 </div>
               );
@@ -180,27 +182,27 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
                 })}
               </div>
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                <button type="button" disabled={busy === k} onClick={() => act(c, 'keep')} className="btn-pill h-8 text-[12px]"
+                <Button size="sm" disabled={busy === k} onClick={() => act(c, 'keep')}
                   title={t`The correction stays; the sources as they are now are acknowledged.`}>
                   <Check className="w-3.5 h-3.5" /> <Trans>Keep the correction</Trans>
-                </button>
-                <button type="button" disabled={busy === k} onClick={() => act(c, 'drop')} className="btn-pill h-8 text-[12px]"
+                </Button>
+                <Button size="sm" disabled={busy === k} onClick={() => act(c, 'drop')}
                   title={t`The correction is removed: the most trusted source gives the value.`}>
                   <Undo2 className="w-3.5 h-3.5" /> <Trans>Back to the sources</Trans>
-                </button>
+                </Button>
                 {editing === k ? (
                   <>
-                    <input value={typed} onChange={(e) => setTyped(e.target.value)} className="input-soft !h-8 !py-1 text-[12px] w-44"
+                    <Input value={typed} onChange={(e) => setTyped(e.target.value)} className="h-8 py-1 text-[12px] w-44"
                       placeholder={c.field === 'birth_date' ? t`YYYY-MM-DD, YYYY-MM or YYYY` : t`Grade code`} autoFocus />
-                    <button type="button" disabled={busy === k} onClick={() => act(c, 'correct', typed)} className="btn-pill h-8 text-[12px]">
+                    <Button size="sm" disabled={busy === k} onClick={() => act(c, 'correct', typed)}>
                       {busy === k ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />} <Trans>Save</Trans>
-                    </button>
-                    <button type="button" onClick={() => setEditing(null)} className="btn-pill h-8 text-[12px]"><Trans>Cancel</Trans></button>
+                    </Button>
+                    <Button size="sm" onClick={() => setEditing(null)}><Trans>Cancel</Trans></Button>
                   </>
                 ) : (
-                  <button type="button" disabled={busy === k} onClick={() => { setEditing(k); setTyped(c.value ?? ''); }} className="btn-pill h-8 text-[12px]">
+                  <Button size="sm" disabled={busy === k} onClick={() => { setEditing(k); setTyped(c.value ?? ''); }}>
                     <PencilLine className="w-3.5 h-3.5" /> <Trans>Another value</Trans>
-                  </button>
+                  </Button>
                 )}
               </div>
             </div>
@@ -233,15 +235,15 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
                     {!imp.undoneAt && imp.values > 0 && (confirming === imp.id ? (
                       <>
                         <span className="font-semibold text-foreground"><Trans>Remove these {n} values?</Trans></span>
-                        <button type="button" disabled={busy === `import:${imp.id}`} onClick={() => undo(imp)} className="btn-pill h-8 text-[12px]">
+                        <Button size="sm" disabled={busy === `import:${imp.id}`} onClick={() => undo(imp)}>
                           {busy === `import:${imp.id}` ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />} <Trans>Confirm</Trans>
-                        </button>
-                        <button type="button" onClick={() => setConfirming(null)} className="btn-pill h-8 text-[12px]"><Trans>Cancel</Trans></button>
+                        </Button>
+                        <Button size="sm" onClick={() => setConfirming(null)}><Trans>Cancel</Trans></Button>
                       </>
                     ) : (
-                      <button type="button" onClick={() => { setConfirming(imp.id); setUndoneNote(''); }} className="btn-pill h-8 text-[12px]">
+                      <Button size="sm" onClick={() => { setConfirming(imp.id); setUndoneNote(''); }}>
                         <FileX2 className="w-3.5 h-3.5" /> <Trans>Cancel this import's values</Trans>
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 );

@@ -6,6 +6,9 @@ import type { Task } from '../../lib/tasks';
 import { buildTaskEmail, mailtoUrl } from '../../lib/taskEmailTemplates';
 import { copyToClipboard } from '../../lib/clipboard';
 import { getUserInfo } from '../../lib/auth';
+import { Button, buttonVariants } from '../ui/button';
+import { Input } from '../ui/input';
+import { Textarea } from '../ui/textarea';
 
 /** Draft generated from the type + the Directory record, editable before copy / mailto:. Druid
  * sends nothing: once copied or opened in the mail client, « Mark as sent » records the
@@ -52,21 +55,21 @@ export const TaskEmailPanel: React.FC<{
       </button>
       {open && (
         <div className="px-3 pb-3 space-y-2">
-          <input type="text" value={subject} onChange={(e) => setSubject(e.target.value)} className="input-soft !h-8 !py-1 text-[12px]" aria-label={t`Subject`} />
-          <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={10} className="input-soft text-[12px] font-mono leading-snug" />
+          <Input value={subject} onChange={(e) => setSubject(e.target.value)} className="h-8 py-1 text-[12px]" aria-label={t`Subject`} />
+          <Textarea value={body} onChange={(e) => setBody(e.target.value)} rows={10} className="text-[12px] font-mono leading-snug" />
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button" onClick={copy} className="btn-pill h-8 text-[12px]" disabled={busy}>
+            <Button size="sm" onClick={copy} disabled={busy}>
               {prepared === 'copied' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />} <Trans>Copy the email</Trans>
-            </button>
+            </Button>
             {to && (
-              <a href={mailtoUrl(to, email)} onClick={() => setPrepared('opened')} className="btn-pill h-8 text-[12px]">
+              <a href={mailtoUrl(to, email)} onClick={() => setPrepared('opened')} className={buttonVariants({ size: 'sm' })}>
                 <ExternalLink className="w-3.5 h-3.5" /> <Trans>Open in the mail client</Trans>
               </a>
             )}
             {prepared && (
-              <button type="button" onClick={() => { onSent(subject); setPrepared(null); }} className="btn-pill-dark h-8 text-[12px]" disabled={busy}>
+              <Button variant="primary" size="sm" onClick={() => { onSent(subject); setPrepared(null); }} disabled={busy}>
                 <Trans>Mark as sent (task on hold)</Trans>
-              </button>
+              </Button>
             )}
           </div>
         </div>

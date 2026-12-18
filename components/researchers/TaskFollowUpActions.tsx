@@ -16,6 +16,7 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { SHORT_DATE_TIME, fmtDateTime } from '../../lib/format';
 import { Button } from '../ui/button';
 import { PRIMARY_ACTION } from '../../lib/taskPanel';
+import { Input } from '../ui/input';
 
 interface Props {
   task: Task;
@@ -93,9 +94,9 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
         <HelpCircle className="w-4 h-4 shrink-0" />
         <span><Trans>Sent to the central team by {task.renvoye_par} on {fmtDateTime(task.renvoye_le, SHORT_DATE_TIME)}: the lab did not know.</Trans></span>
         {centralTeam && (
-          <button type="button" className="btn-pill h-8 text-[12px] ml-auto" disabled={busy} onClick={() => run(() => onHandOver(task.id, { back: true }))}>
+          <Button size="sm" className="ml-auto" disabled={busy} onClick={() => run(() => onHandOver(task.id, { back: true }))}>
             <Undo2 className="w-3.5 h-3.5" /> <Trans>Hand back to the lab</Trans>
-          </button>
+          </Button>
         )}
         {error && <p className="w-full text-destructive">{error}</p>}
       </div>
@@ -118,9 +119,9 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
   const dateField = (label: React.ReactNode, onConfirm: () => void) => (
     <label className="flex flex-col gap-1 text-[12px] text-muted-foreground">
       <span className="font-semibold text-foreground">{label}</span>
-      <input type="text" value={date} onChange={(e) => setDate(e.target.value)} disabled={busy}
+      <Input value={date} onChange={(e) => setDate(e.target.value)} disabled={busy}
         onKeyDown={(e) => { if (e.key === 'Enter' && value && canWriteEnd && !busy) { e.preventDefault(); onConfirm(); } }} placeholder={t`YYYY, YYYY-MM or YYYY-MM-DD`}
-        className="input-soft !h-9 w-64" aria-invalid={!!date && !value} />
+        className="h-9 w-64" aria-invalid={!!date && !value} />
       <span>
         {proposedBy === 'career' && <Trans>Proposed from the career path; the year or the month is enough.</Trans>}
         {proposedBy === 'defence' && <Trans>Proposed: the defence date; the year or the month is enough.</Trans>}
@@ -204,20 +205,20 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
       ))}
       {correspondent && (unknown === null ? (
         <div>
-          <button type="button" className="btn-pill h-8 text-[12px]" disabled={busy} onClick={() => setUnknown('')}
+          <Button size="sm" disabled={busy} onClick={() => setUnknown('')}
             title={t`The task goes to the central team and leaves your list`}>
             <HelpCircle className="w-3.5 h-3.5" /> <Trans>I don't know</Trans>
-          </button>
+          </Button>
         </div>
       ) : (
         <div className="flex flex-col gap-2">
           <label className="text-[12px] text-muted-foreground"><Trans>The task goes to the central team. What do you know? (optional)</Trans></label>
-          <input type="text" value={unknown} onChange={(e) => setUnknown(e.target.value)} className="input-soft" autoFocus disabled={busy} />
+          <Input value={unknown} onChange={(e) => setUnknown(e.target.value)} autoFocus disabled={busy} />
           <div className="flex gap-2 justify-end">
-            <button className="btn-pill h-8 text-[12px]" onClick={() => setUnknown(null)} disabled={busy}><Trans>Cancel</Trans></button>
-            <button className="btn-pill-dark h-8 text-[12px]" disabled={busy} onClick={() => run(() => onHandOver(task.id, { note: unknown.trim() }))}>
+            <Button size="sm" onClick={() => setUnknown(null)} disabled={busy}><Trans>Cancel</Trans></Button>
+            <Button variant="primary" size="sm" disabled={busy} onClick={() => run(() => onHandOver(task.id, { note: unknown.trim() }))}>
               <Trans>Send to the central team</Trans>
-            </button>
+            </Button>
           </div>
         </div>
       ))}

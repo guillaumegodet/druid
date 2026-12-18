@@ -380,14 +380,14 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
 
         {error && <p className="text-[13px] font-semibold text-destructive">{error}</p>}
         {!tasks ? (
-          <div className="flex flex-col items-center justify-center py-24 text-muted-faint gap-3">
+          <div className="flex flex-col items-center justify-center py-24 text-muted-foreground gap-3">
             <Spinner className="size-8" />
             <p className="text-[13px] font-semibold text-muted-foreground">{t`Loading the tasks…`}</p>
           </div>
         ) : (
           <>
             {notice && (
-              <p role="status" className="flex items-center gap-2 rounded-2xl bg-[rgba(31,122,77,.12)] px-3 py-2 text-[12px] font-semibold text-success">
+              <p role="status" className="flex items-center gap-2 rounded-2xl bg-success/10 px-3 py-2 text-[12px] font-semibold text-success">
                 <span className="flex-1">{notice}</span>
                 <button type="button" onClick={() => setNotice('')} aria-label={t`Close`} className="inline-flex items-center justify-center w-6 h-6 rounded-full hover:bg-ink/10 dark:hover:bg-white/10"><X className="w-3.5 h-3.5" /></button>
               </p>
