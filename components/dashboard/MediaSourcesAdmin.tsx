@@ -14,6 +14,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { i18n } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { apiErrorText } from '../../lib/apiErrors';
+import { Tooltip } from '../ui/tooltip';
 
 // « Sources » admin page (« Veille > Médias > Sources », media_admin or admin
 // role — cf. lib/auth.canAdminMediaSources). Relayed by server.cjs to
@@ -259,14 +260,14 @@ export const MediaSourcesAdmin: React.FC = () => {
                             </button>
                           </span>
                         ) : (
-                          <button
+                          <Tooltip label={t`Delete this feed`}><button
                             type="button"
                             onClick={() => setConfirmDelete(s.id)}
                             className="text-foreground-secondary hover:text-destructive"
-                            title={t`Delete this feed`}
+                            aria-label={t`Delete this feed`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+                          </button></Tooltip>
                         )}
                       </td>
                     </tr>

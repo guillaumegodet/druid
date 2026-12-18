@@ -1,10 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { ChevronDown, CircleHelp, ExternalLink, Languages, LogOut, Moon, Settings, Sun, SunMoon } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { canSeeAdmin, getUserInfo, logout } from '../lib/auth';
 import { currentLocale, setLocale, type Locale } from '../lib/i18n';
 import { helpUrl } from '../lib/helpLinks';
 import { Separator } from './ui/separator';
+import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 
 // « My account » menu: the account-level functions (Administration, help centre, language, theme,
 // logout) gathered behind one button. Same content in two shapes: a dropdown anchored to the
@@ -153,34 +154,17 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ isAdminActive, onOpe
 };
 
 /**
- * « My account » button of the top bar (wide screens) and its dropdown. Closed on a click outside,
- * on Escape (focus back on the button) and after opening Administration.
+ * « My account » button of the top bar (wide screens) and its panel: closed on a click outside, on Escape
+ * (focus back on the button) and after opening Administration or the help centre.
  */
 export const AccountMenuButton: React.FC<Omit<AccountPanelProps, 'onDone'>> = ({ onOpenAdmin, ...rest }) => {
   const { t } = useLingui();
   const userInfo = getUserInfo() as any;
   const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: MouseEvent) => { if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false); };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { setOpen(false); buttonRef.current?.focus(); }
-    };
-    document.addEventListener('mousedown', onDown);
-    document.addEventListener('keydown', onKey);
-    return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey); };
-  }, [open]);
 
   return (
-    <div className="relative" ref={rootRef}>
-      <button
-        ref={buttonRef}
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        aria-controls="druid-account-menu"
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger
         aria-label={t`My account`}
         title={t`My account`}
         className={`flex items-center gap-2.5 py-1 pl-1 pr-2.5 rounded-full border transition-colors ${
@@ -196,16 +180,14 @@ export const AccountMenuButton: React.FC<Omit<AccountPanelProps, 'onDone'>> = ({
           <div className="text-[11px] text-muted-foreground truncate">{userInfo?.email || ''}</div>
         </div>
         <ChevronDown className={`w-4 h-4 text-[#4b473e] dark:text-[#c9c4b6] transition-transform ${open ? 'rotate-180' : ''}`} />
-      </button>
-      {open && (
-        <div id="druid-account-menu" className="absolute right-0 top-full mt-2 w-80 glass-card-strong rounded-3xl shadow-soft-lg p-2 z-50">
-          <AccountPanel
-            {...rest}
-            onOpenAdmin={() => { setOpen(false); onOpenAdmin(); }}
-            onDone={() => setOpen(false)}
-          />
-        </div>
-      )}
-    </div>
+      </PopoverTrigger>
+      <PopoverContent align="end" aria-label={t`My account`} className="w-80 rounded-3xl p-2">
+        <AccountPanel
+          {...rest}
+          onOpenAdmin={() => { setOpen(false); onOpenAdmin(); }}
+          onDone={() => setOpen(false)}
+        />
+      </PopoverContent>
+    </Popover>
   );
 };

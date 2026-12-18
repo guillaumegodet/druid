@@ -20,6 +20,7 @@ import { AssigneeSelect } from './AssigneeSelect';
 import { DuplicateQualifyPanel, type QualifyMode } from './DuplicateQualifyPanel';
 import { TaskEmailPanel } from './TaskEmailPanel';
 import { TaskFollowUpActions } from './TaskFollowUpActions';
+import { Tooltip } from '../ui/tooltip';
 
 export type QualifyHandler = (args: { rowIds: number[]; principalRowId?: number; mode: QualifyMode; endDate?: string }) => Promise<void>;
 /** Rows of a person to qualify: one loaded record per unqualified directory row (lib/directory/people.ts groupQualifiedRows). */
@@ -150,8 +151,8 @@ export const TaskPanel: React.FC<Props> = ({
         <span className="truncate">{family ? familyLabel(family) : typeLabel}</span>
         {position && <span className="whitespace-nowrap">· {position.index + 1} / {position.total}</span>}
         <span className="flex-1" />
-        <button type="button" onClick={() => onStep(-1)} disabled={!position || position.index === 0} aria-label={t`Previous task`} title={t`Previous task (K)`}
-          className="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-ink/10 dark:hover:bg-white/10 disabled:opacity-40"><ChevronLeft className="w-4 h-4" /></button>
+        <Tooltip label={t`Previous task (K)`}><button type="button" onClick={() => onStep(-1)} disabled={!position || position.index === 0} aria-label={t`Previous task`}
+          className="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-ink/10 dark:hover:bg-white/10 disabled:opacity-40"><ChevronLeft className="w-4 h-4" /></button></Tooltip>
         <button type="button" onClick={() => onStep(1)} disabled={!!position && position.index >= position.total - 1} aria-label={t`Next task`} title={t`Next task (J)`}
           className="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-ink/10 dark:hover:bg-white/10 disabled:opacity-40"><ChevronRight className="w-4 h-4" /></button>
         <button type="button" onClick={onClose} aria-label={t`Close the panel`}

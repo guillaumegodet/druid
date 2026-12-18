@@ -14,6 +14,7 @@ import type { ReportDefinition } from '../dashboard/report/definition';
 import type { ReportsBackend, ShareRole, StoredReport } from '../dashboard/report/reportsApi';
 import { selectCls } from './ReportControls';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { Tooltip } from '../ui/tooltip';
 
 /** A person the report can be shared with (suggestion list). */
 export interface ShareCandidate {
@@ -115,14 +116,14 @@ export const ShareDialog: React.FC<{
                   <option value="viewer">{t`Can view`}</option>
                   <option value="editor">{t`Can edit`}</option>
                 </select>
-                <button
+                <Tooltip label={t`Remove`}><button
                   type="button"
                   onClick={() => setShares((cur) => cur.filter((x) => x.grantee !== s.grantee))}
                   aria-label={t`Remove`}
                   className="p-1.5 rounded-sm hover:bg-ink/10 dark:hover:bg-white/10"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
-                </button>
+                </button></Tooltip>
               </li>
             ))}
           </ul>

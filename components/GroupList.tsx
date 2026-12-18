@@ -12,6 +12,7 @@ import { HelpButton } from './HelpButton';
 import { VIEW_HELP } from '../lib/helpLinks';
 import { Dialog, DialogContent, DialogTitle } from './ui/dialog';
 import { askConfirm, showNotice } from '../lib/confirm';
+import { Tooltip } from './ui/tooltip';
 
 /** Props of the GroupList component */
 interface GroupListProps {
@@ -253,9 +254,9 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                           </span>
                         </td>
                         <td className="px-6 py-4 text-right">
-                          <button onClick={e => handleDeleteGroup(group.name, e)} className="text-muted-faint hover:text-[#d64545] transition-colors">
+                          <Tooltip label={t`Delete`}><button onClick={e => handleDeleteGroup(group.name, e)} aria-label={t`Delete`} className="text-muted-faint hover:text-[#d64545] transition-colors">
                             <Trash2 className="w-4 h-4" />
-                          </button>
+                          </button></Tooltip>
                         </td>
                       </tr>
                       {isExpanded && (
@@ -328,12 +329,13 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                                         )}
                                       </div>
                                     </div>
-                                    <button
+                                    <Tooltip label={t`Remove`}><button
                                       onClick={() => handleRemoveMember(m, group.name)}
+                                      aria-label={t`Remove`}
                                       className="text-muted-faint hover:text-[#d64545] transition-colors shrink-0"
                                     >
                                       <XCircle className="w-4 h-4" />
-                                    </button>
+                                    </button></Tooltip>
                                   </div>
                                 ))}
                                 {getGroupMembers(group.name).length === 0 && (

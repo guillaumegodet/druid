@@ -4,6 +4,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { DirectoryApi } from '../../lib/directoryApi';
 import { MERGED_FIELD_LABELS, sourceName } from '../../lib/fieldConflicts';
 import type { SourceOrderEffectView, SourceOrders } from '../../lib/directory/ports';
+import { Tooltip } from '../ui/tooltip';
 
 /**
  * Administration › Record sources (docs/decisions/0010-provenance-par-champ.md): the order in which the
@@ -113,8 +114,8 @@ export const SourcePrioritiesAdmin: React.FC = () => {
                   <li key={s} className="flex items-center gap-2">
                     <span className="w-5 text-right text-muted-foreground">{i + 1}.</span>
                     <span className="flex-1">{nameOfSource(s)}</span>
-                    <button type="button" onClick={() => move(f.field, i, -1)} disabled={i === 0} aria-label={t`Move up`} className="p-1 rounded-sm hover:bg-white/60 disabled:opacity-30"><ArrowUp className="w-3.5 h-3.5" /></button>
-                    <button type="button" onClick={() => move(f.field, i, 1)} disabled={i === order.length - 1} aria-label={t`Move down`} className="p-1 rounded-sm hover:bg-white/60 disabled:opacity-30"><ArrowDown className="w-3.5 h-3.5" /></button>
+                    <Tooltip label={t`Move up`}><button type="button" onClick={() => move(f.field, i, -1)} disabled={i === 0} aria-label={t`Move up`} className="p-1 rounded-sm hover:bg-white/60 disabled:opacity-30"><ArrowUp className="w-3.5 h-3.5" /></button></Tooltip>
+                    <Tooltip label={t`Move down`}><button type="button" onClick={() => move(f.field, i, 1)} disabled={i === order.length - 1} aria-label={t`Move down`} className="p-1 rounded-sm hover:bg-white/60 disabled:opacity-30"><ArrowDown className="w-3.5 h-3.5" /></button></Tooltip>
                   </li>
                 ))}
               </ol>

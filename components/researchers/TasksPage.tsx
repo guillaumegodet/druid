@@ -15,7 +15,6 @@ import { Input } from '../ui/input';
 import { NativeSelect } from '../ui/native-select';
 import { BulkDepartureModal } from './BulkDepartureModal';
 import { STATUS_TONE, TaskPanel, type QualifyHandler, type QualifyRow } from './TaskPanel';
-import { useDismiss } from '../../hooks/useDismiss';
 import { useTaskShortcuts } from '../../hooks/useTaskShortcuts';
 import { SHORT_DATE_TIME, fmtAge, fmtDateTime } from '../../lib/format';
 import { TASK_GUIDANCE, familyLabel } from '../../lib/followUp';
@@ -28,6 +27,7 @@ import {
 import { stepTask, taskAfterClose } from '../../lib/taskPanel';
 import { Spinner } from '../ui/spinner';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../ui/dropdown-menu';
+import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
 
 interface Props {
   state: TasksState;
@@ -103,8 +103,6 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
     return () => observer.disconnect();
   }, []);
   // Popover open in the toolbar: « More filters » or « Tools ».
-  const [popover, setPopover] = useState<'filters' | null>(null);
-  const togglePopover = (which: 'filters') => setPopover((p) => (p === which ? null : which));
   // Detection rules run (lot 5): trigger + polling, then reload of the list.
   const [detect, setDetect] = useState<{ running: boolean; created?: number; resolved?: number; reopened?: number; verified?: number; error?: string } | null>(null);
   const [detectError, setDetectError] = useState('');
@@ -308,7 +306,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
           </button>
         ))}
         {!light && (
-          <ToolbarPopover open={popover === 'filters'} onToggle={() => togglePopover('filters')} onClose={() => setPopover(null)} align="left"
+          <ToolbarPopover align="left"
             buttonClass={familyPillCls(false)} label={<><SlidersHorizontal className="w-3.5 h-3.5" /> <Trans>More filters</Trans>{moreFilters.length > 0 && <span className="font-bold">· {moreFilters.length}</span>}</>}>
             <div className="w-72 p-1.5 space-y-2.5 text-[13px]">
               <label className="flex flex-col gap-1 font-semibold text-foreground"><Trans>Status</Trans>
@@ -479,26 +477,15 @@ const familyPillCls = (active: boolean): string => `inline-flex items-center gap
   ? 'bg-accent border-accent-strong text-ink'
   : 'bg-white/70 dark:bg-white/10 border-ink/10 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15'}`;
 
-/** Toolbar button and the panel it opens below it (« More filters »): closes on an outside click and on Escape. */
+/** Toolbar button and the panel it opens below it (« More filters »). */
 const ToolbarPopover: React.FC<{
   label: React.ReactNode;
   buttonClass: string;
-  open: boolean;
-  onToggle: () => void;
-  onClose: () => void;
   align: 'left' | 'right';
   children: React.ReactNode;
-}> = ({ label, buttonClass, open, onToggle, onClose, align, children }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  useDismiss(ref, open, onClose);
-  return (
-    <div ref={ref} className="relative">
-      <button type="button" aria-expanded={open} onClick={onToggle} className={buttonClass}>{label}</button>
-      {open && (
-        <div className={`absolute ${align === 'right' ? 'right-0' : 'left-0'} mt-2 z-20 rounded-2xl bg-cream-100 dark:bg-[#201e1a] border border-white/60 dark:border-white/10 shadow-soft-lg p-1.5`}>
-          {children}
-        </div>
-      )}
-    </div>
-  );
-};
+}> = ({ label, buttonClass, align, children }) => (
+  <Popover>
+    <PopoverTrigger className={buttonClass}>{label}</PopoverTrigger>
+    <PopoverContent align={align === 'right' ? 'end' : 'start'}>{children}</PopoverContent>
+  </Popover>
+);

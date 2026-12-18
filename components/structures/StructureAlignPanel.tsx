@@ -16,6 +16,7 @@ import { DashboardBuildBar } from './DashboardBuildBar';
 import { fmtDateTime } from '../../lib/format';
 import { Spinner } from '../ui/spinner';
 import { askConfirm } from '../../lib/confirm';
+import { Tooltip } from '../ui/tooltip';
 
 /**
  * « Structures » tab of the alignment page (docs/domaines/saas.md): one row per lab (the only
@@ -374,10 +375,10 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
                 ['arbitrate', t`To review`, counts.arbitrate, 'bg-white/60 dark:bg-white/5'],
                 ['conflict', t`Conflicts`, counts.conflict, 'bg-[rgba(224,158,42,.18)] dark:bg-[rgba(224,158,42,.12)]'],
               ] as [KindFilter, string, number, string][]).map(([k, label, value, tone]) => (
-                <button key={k} type="button" onClick={() => setKind((cur) => (cur === k ? '' : k))} title={kind === k ? t`Remove this filter` : t`Show only this kind of work`}
+                <Tooltip key={k} label={kind === k ? t`Remove this filter` : t`Show only this kind of work`}><button  type="button" onClick={() => setKind((cur) => (cur === k ? '' : k))} aria-label={kind === k ? t`Remove this filter` : t`Show only this kind of work`}
                   className={`text-left rounded-card transition-shadow ${kind === k ? 'ring-2 ring-ink dark:ring-accent' : 'hover:ring-2 hover:ring-ink/30 dark:hover:ring-white/30'}`}>
                   <StatCard label={label} value={value} tone={tone} />
-                </button>
+                </button></Tooltip>
               ))}
             </div>
             <div className="w-full space-y-4">
@@ -412,9 +413,9 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
                       return (
                         <div key={row.id} className={`border-b border-ink/5 dark:border-white/5 last:border-b-0 ${openType ? 'bg-accent/15 dark:bg-accent/10' : i % 2 ? 'bg-white/30 dark:bg-white/[.02]' : ''}`}>
                           <div className="grid unified-grid items-center px-3 py-2 hover:bg-white/70 dark:hover:bg-white/[.06] transition-colors" style={{ '--src-count': types.length } as React.CSSProperties}>
-                            <button type="button" onClick={() => setOpenKey((k) => (k && k.startsWith(`${row.structureId}::`) ? null : cellKey(row, types.find((ty) => isActionable(row.cells[ty])) || types[0])))} title={openType ? t`Close` : t`Open the detail`} className="flex items-center justify-center w-7 h-7 rounded-full text-muted-faint hover:bg-ink/5 dark:hover:bg-white/10">
+                            <Tooltip label={openType ? t`Close` : t`Open the detail`}><button type="button" onClick={() => setOpenKey((k) => (k && k.startsWith(`${row.structureId}::`) ? null : cellKey(row, types.find((ty) => isActionable(row.cells[ty])) || types[0])))} aria-label={openType ? t`Close` : t`Open the detail`} className="flex items-center justify-center w-7 h-7 rounded-full text-muted-faint hover:bg-ink/5 dark:hover:bg-white/10">
                               {openType ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-                            </button>
+                            </button></Tooltip>
                             <div className="min-w-0 pr-3">
                               <div className="flex items-center gap-2 min-w-0">
                                 <a href={`${window.location.pathname}?page=STRUCTURE_DETAIL&id=${encodeURIComponent(row.id)}`} target="_blank" rel="noreferrer" title={t`Open the structure record in a new tab`}

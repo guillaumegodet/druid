@@ -11,6 +11,7 @@ import { HelpButton } from './HelpButton';
 import { VIEW_HELP } from '../lib/helpLinks';
 import { Badge } from './ui/badge';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './ui/dropdown-menu';
+import { Tooltip } from './ui/tooltip';
 
 /** Props of the StructureList component */
 interface StructureListProps {
@@ -386,9 +387,9 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
                  {/* Structure deletion: not implemented (no click handler) → disabled,
                      same convention as the Fusionner button above (code review lot 7b: the button was
                      rendered active while doing nothing on click, with no indication). */}
-                 <button disabled title={t`Structure deletion: not available`} className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[rgba(214,69,69,.14)] text-[#b23b3b] opacity-50 cursor-not-allowed">
+                 <Tooltip label={t`Structure deletion: not available`}><button disabled aria-label={t`Structure deletion: not available`} className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[rgba(214,69,69,.14)] text-[#b23b3b] opacity-50 cursor-not-allowed">
                     <Trash2 className="w-4 h-4" />
-                 </button>
+                 </button></Tooltip>
               </div>
             )}
           </div>

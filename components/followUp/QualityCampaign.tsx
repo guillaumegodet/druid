@@ -13,6 +13,7 @@ import { formatFuzzyDate } from '../../lib/dates';
 import { fmtNumber } from '../../lib/format';
 import { Button } from '../ui/button';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { Tooltip } from '../ui/tooltip';
 
 /** Rows saved at once in the table entry. */
 const PAGE_SIZE = 8;
@@ -188,7 +189,7 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
         {rows.length > 0 && (
           <footer className="flex flex-wrap items-center justify-between gap-2 px-6 py-3 border-t border-ink/5 dark:border-white/5">
             <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
-              <button disabled={busy || page === 0} onClick={() => setPage(page - 1)} aria-label={t`Previous page`} className="p-1 rounded-full hover:bg-ink/5 disabled:opacity-40"><ChevronLeft className="w-4 h-4" /></button>
+              <Tooltip label={t`Previous page`}><button disabled={busy || page === 0} onClick={() => setPage(page - 1)} aria-label={t`Previous page`} className="p-1 rounded-full hover:bg-ink/5 disabled:opacity-40"><ChevronLeft className="w-4 h-4" /></button></Tooltip>
               <span className="tabular-nums">{fmtNumber(page + 1)} / {fmtNumber(pages)}</span>
               <button disabled={busy || page >= pages - 1} onClick={() => setPage(page + 1)} aria-label={t`Next page`} className="p-1 rounded-full hover:bg-ink/5 disabled:opacity-40"><ChevronRight className="w-4 h-4" /></button>
             </div>

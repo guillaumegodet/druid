@@ -154,9 +154,10 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
               <td className="px-5 py-4"><ResearcherIcons identifiers={person.identifiers} /></td>
               {hasCapability('HAS_PRESENCE') && <td className="px-5 py-4"><PresenceBadge presence={person.presence} ldapAccount={person.ldapAccount} affiliations={person.affiliations} /></td>}
               <td className="px-5 py-4 text-right">
-                <button className="text-muted-faint hover:text-foreground dark:text-[#8f897c] transition-colors">
+                {/* Decorative: the whole row opens the record */}
+                <span aria-hidden="true" className="text-muted-faint group-hover:text-foreground dark:text-[#8f897c] transition-colors">
                   <MoreHorizontal className="w-5 h-5" />
-                </button>
+                </span>
               </td>
             </tr>
           ))}

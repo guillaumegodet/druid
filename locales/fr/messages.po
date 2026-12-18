@@ -19458,3 +19458,7 @@ msgstr "OK"
 #: components/researchers/UnifiedAlignPage.tsx:582
 msgid "Continue"
 msgstr "Continuer"
+
+#: components/researchers/LdapCandidatesPage.tsx:203
+msgid "Select"
+msgstr "Sélectionner"

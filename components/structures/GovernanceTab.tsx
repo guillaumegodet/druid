@@ -4,6 +4,7 @@ import { Structure, Membership, SupervisionCode } from '../../types';
 import { getTutelleName } from '../../lib/uaiMapping';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { LEVEL_LABELS, SUPERVISION_LABELS } from '../../lib/structureLabels';
+import { Tooltip } from '../ui/tooltip';
 
 interface GovernanceTabProps {
   structure: Structure;
@@ -36,14 +37,14 @@ const AddExternal: React.FC<{ onAdd: (m: Membership) => void }> = ({ onAdd }) =>
         <label className={labelCls}><Trans>Add by UAI code (external institution)</Trans></label>
         <div className="flex items-center gap-2">
           <input value={uai} onChange={(e) => setUai(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && pushUai()} placeholder={t`e.g. 0753639Y`} className={textCls} />
-          <button type="button" onClick={pushUai} title={t`Add this UAI institution`} className={addBtnCls}><Plus className="w-4 h-4" /></button>
+          <Tooltip label={t`Add this UAI institution`}><button type="button" onClick={pushUai} aria-label={t`Add this UAI institution`} className={addBtnCls}><Plus className="w-4 h-4" /></button></Tooltip>
         </div>
       </div>
       <div>
         <label className={labelCls}><Trans>Add by ROR identifier (external institution)</Trans></label>
         <div className="flex items-center gap-2">
           <input value={ror} onChange={(e) => setRor(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && pushRor()} placeholder={t`e.g. 05hz99a17`} className={textCls} />
-          <button type="button" onClick={pushRor} title={t`Add this ROR institution`} className={addBtnCls}><Plus className="w-4 h-4" /></button>
+          <Tooltip label={t`Add this ROR institution`}><button type="button" onClick={pushRor} aria-label={t`Add this ROR institution`} className={addBtnCls}><Plus className="w-4 h-4" /></button></Tooltip>
         </div>
       </div>
     </div>

@@ -42,6 +42,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '../ui/dropdown-menu';
+import { Tooltip } from '../ui/tooltip';
 
 echarts.use([
   BarChart, PieChart, LineChart, MapChart, LinesChart, ScatterChart, EffectScatterChart,
@@ -330,9 +331,9 @@ const ShareDialog: React.FC<{ url: string; title: string; onClose: () => void }>
           <span className="section-label"><Trans>Direct link</Trans></span>
           <div className={rowClass}>
             <input className={inputClass} readOnly value={url} onFocus={(e) => e.target.select()} />
-            <button type="button" className={btnClass} title={t`Copy link`} onClick={() => copy('url', url)}>
+            <Tooltip label={t`Copy link`}><button type="button" className={btnClass} aria-label={t`Copy link`} onClick={() => copy('url', url)}>
               {copied === 'url' ? <Check className="w-4 h-4 text-pixel-teal" /> : <Copy className="w-4 h-4" />}
-            </button>
+            </button></Tooltip>
             <a className={btnClass} href={url} target="_blank" rel="noreferrer" title={t`Open in a new tab`}>
               <ExternalLink className="w-4 h-4" />
             </a>
@@ -348,14 +349,14 @@ const ShareDialog: React.FC<{ url: string; title: string; onClose: () => void }>
               value={iframeSnippet}
               onFocus={(e) => e.target.select()}
             />
-            <button
+            <Tooltip label={t`Copy the embed code`}><button
               type="button"
               className={btnClass}
-              title={t`Copy the embed code`}
+              aria-label={t`Copy the embed code`}
               onClick={() => copy('iframe', iframeSnippet)}
             >
               {copied === 'iframe' ? <Check className="w-4 h-4 text-pixel-teal" /> : <Copy className="w-4 h-4" />}
-            </button>
+            </button></Tooltip>
           </div>
         </div>
       </DialogContent>
@@ -526,35 +527,37 @@ export const EChartCard: React.FC<EChartCardProps> = ({
         <div className="flex items-center gap-1 shrink-0">
           {headerExtra}
           {doc && (
-            <button
+            <Tooltip label={t`Methodology (description, method, limitations)`}><button
               type="button"
               onClick={() => setDocOpen(true)}
-              title={t`Methodology (description, method, limitations)`}
+              aria-label={t`Methodology (description, method, limitations)`}
               className={toolbarBtn}
             >
               <Info className="w-4 h-4" />
-            </button>
+            </button></Tooltip>
           )}
           {canAddToReport && addToReport && (
-            <button
+            <Tooltip label={t`Add to a report`}><button
               type="button"
               onClick={() => addToReport(exportName, title, chartState)}
-              title={t`Add to a report`}
+              aria-label={t`Add to a report`}
               className={toolbarBtn}
             >
               <FilePlus2 className="w-4 h-4" />
-            </button>
+            </button></Tooltip>
           )}
           {canShare && (
-            <button type="button" onClick={() => setShareOpen(true)} title={t`Share (public link / iframe)`} className={toolbarBtn}>
+            <Tooltip label={t`Share (public link / iframe)`}><button type="button" onClick={() => setShareOpen(true)} aria-label={t`Share (public link / iframe)`} className={toolbarBtn}>
               <Share2 className="w-4 h-4" />
-            </button>
+            </button></Tooltip>
           )}
           <DropdownMenu open={exportOpen} onOpenChange={setExportOpen}>
-            <DropdownMenuTrigger title={t`Download (image or data)`} className={`${toolbarBtn} flex items-center`}>
-              <Download className="w-4 h-4" />
-              <ChevronDown className="w-3 h-3 -ml-0.5" />
-            </DropdownMenuTrigger>
+            <Tooltip label={t`Download (image or data)`}>
+              <DropdownMenuTrigger aria-label={t`Download (image or data)`} className={`${toolbarBtn} flex items-center`}>
+                <Download className="w-4 h-4" />
+                <ChevronDown className="w-3 h-3 -ml-0.5" />
+              </DropdownMenuTrigger>
+            </Tooltip>
             <DropdownMenuContent align="end" sideOffset={4} className="w-60">
               <DropdownMenuItem onClick={() => runExport('png')} className={menuItem}><Trans>PNG image</Trans></DropdownMenuItem>
               <DropdownMenuItem onClick={() => runExport('svg')} className={menuItem}><Trans>SVG image (vector)</Trans></DropdownMenuItem>
@@ -573,14 +576,14 @@ export const EChartCard: React.FC<EChartCardProps> = ({
               )}
             </DropdownMenuContent>
           </DropdownMenu>
-          <button
+          <Tooltip label={fullscreen ? t`Exit full screen` : t`Full screen`}><button
             type="button"
             onClick={() => setFullscreen((f) => !f)}
-            title={fullscreen ? t`Exit full screen` : t`Full screen`}
+            aria-label={fullscreen ? t`Exit full screen` : t`Full screen`}
             className={toolbarBtn}
           >
             {fullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-          </button>
+          </button></Tooltip>
         </div>
       </div>
       {toolbar && <div className="px-5 pb-2">{toolbar}</div>}

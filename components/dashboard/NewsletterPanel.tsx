@@ -13,6 +13,7 @@ import type { NewsletterItem, NewsletterStatus } from '../../lib/publications/ne
 import type { NewsletterEditableField } from '../../lib/publications/store';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 import { askConfirm } from '../../lib/confirm';
+import { Tooltip } from '../ui/tooltip';
 
 // Editorial workflow of the general-public newsletter: news items are generated
 // by /api/newsletter/generate (ILAAS LLM, OpenAlex articles ≤ 30 days) and
@@ -211,9 +212,9 @@ export const NewsletterPanel: React.FC<{
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <button type="button" onClick={onClose} className="btn-pill px-3 py-1.5 text-[13px]" title={t`Back to the watch`}>
+          <Tooltip label={t`Back to the watch`}><button type="button" onClick={onClose} className="btn-pill px-3 py-1.5 text-[13px]" aria-label={t`Back to the watch`}>
             <ArrowLeft className="w-4 h-4" />
-          </button>
+          </button></Tooltip>
           <div className="min-w-0">
             <h3 className="font-disp font-semibold text-[15px] text-foreground">
               <Trans>Public newsletter — {structName}</Trans>
