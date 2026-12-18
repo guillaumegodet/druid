@@ -162,13 +162,13 @@ export const DirectoryApi = {
     (await send<{ items: StructureIdentifier[] }>('POST', `structures/${recordId}/identifiers/primary`, { type, value })).items,
   alignmentsUnified: (sources: UnifiedAlignSource[], mode: AlignMode): Promise<UnifiedAlignDiff> =>
     fetchJson(`alignments/unified?mode=${mode}&sources=${sources.join(',')}`),
-  applyAlignSelection: (selection: { mode: AlignMode; selected: string[]; chosen: Record<string, string>; decisions: Record<string, UnifiedArbitrateDecision> }) =>
-    send<{ updated: number }>('POST', 'alignments/apply', selection),
+  applyAlignSelection: (selection: { mode: AlignMode; selected: string[]; chosen: Record<string, string>; decisions: Record<string, UnifiedArbitrateDecision> }, origin?: AuditOrigin) =>
+    send<{ updated: number }>('POST', 'alignments/apply', selection, origin),
   applyIdrefRedirection: (rowId: string, ppn: string) => send<{ updated: number }>('POST', 'alignments/redirection', { rowId, ppn }),
   rejectAlignCandidate: (rejection: {
     source: UnifiedAlignSource; row: { id: string; uid: string; displayName: string; labo?: string };
     candidate: AlignCandidate | IdrefCandidate; candidateCount: number; decision: ReviewDecision; note: string;
-  }) => send<{ rejected: number; tableCreated: boolean }>('POST', 'alignments/reject', rejection),
+  }, origin?: AuditOrigin) => send<{ rejected: number; tableCreated: boolean }>('POST', 'alignments/reject', rejection, origin),
   updateNewsletterItem: (id: number, fields: Partial<Record<NewsletterEditableField, string>>) =>
     send<{ ok: true }>('PATCH', `newsletter/${id}`, { fields }),
   /** Records the review of the current user on a publication (one per publication and structure). */

@@ -36,6 +36,12 @@ données à exécuter au déploiement).
   « Appliquer / Ne pas appliquer » : rien n'est écrit sans le clic, et une demande impossible (statut interdit, fiche
   sans appartenance ouverte, date illisible) est refusée avant même de demander l'accord. Le journal d'audit et
   l'historique de la fiche les marquent « par l'assistant ».
+- **L'assistant sur l'alignement des identifiants.** Il filtre les fiches à traiter (labo, groupe, source, famille) et
+  explique ce qu'une source propose pour une fiche : valeurs déjà présentes, candidats avec leur score, identifiants
+  partagés, indices et signaux d'identité mêlée. Après accord, il accepte des candidats (vingt au plus à la fois, la
+  liste s'affiche sur la carte d'accord ; un seul par fiche pour une source à identifiant unique) ou en rejette un
+  (« Mauvais candidat », ou « Identité mêlée » avec sa note). Ses acceptations partent seules : les cases cochées par
+  la personne restent en l'état.
 
 ### Modifié
 - **Pages d'alignement : boutons, champs et couleurs du design system.** Alignement unifié des identifiants, fenêtre

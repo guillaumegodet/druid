@@ -24,6 +24,7 @@ export { groupQualifiedRows } from './directory/gristMapping';
 export type { Institution, MergeLogEntry } from './directory/gristMapping';
 import { AnnuaireColumnMeta, planAffiliationRows } from './directory/annuaireWrite';
 import { makeLocalId } from './directory/structureWrite';
+import type { AuditOrigin } from './auditOrigin';
 // Moved to lib/directory/annuaireWrite.ts / structureWrite.ts (migration plan, lots 2 a-b), re-exported for the
 // existing importers.
 export { resolveNewStructureLocalId } from './directory/structureWrite';
@@ -347,8 +348,8 @@ export const GristService = {
     localizeAlignTokens(await DirectoryApi.alignmentsUnified(sources, mode), i18nAlignTexts),
 
   /** Applies the selection of the unified view: the server rebuilds the updates from its own diff. */
-  applyUnifiedSelection: (selection: { mode: AlignMode; selected: string[]; chosen: Record<string, string>; decisions: Record<string, UnifiedArbitrateDecision> }): Promise<{ updated: number }> =>
-    DirectoryApi.applyAlignSelection(selection),
+  applyUnifiedSelection: (selection: { mode: AlignMode; selected: string[]; chosen: Record<string, string>; decisions: Record<string, UnifiedArbitrateDecision> }, origin?: AuditOrigin): Promise<{ updated: number }> =>
+    DirectoryApi.applyAlignSelection(selection, origin),
 
   /** « Mettre à jour » of a replaced IdRef record (new PPN of the verify run). */
   applyIdrefRedirection: (rowId: string, ppn: string): Promise<{ updated: number }> => DirectoryApi.applyIdrefRedirection(rowId, ppn),
@@ -356,9 +357,9 @@ export const GristService = {
   /** « Mauvais candidat » / « Identité mêlée »: row of the source's review table (blacklist / ticket). */
   rejectUnifiedCandidate: (
     source: UnifiedAlignSource, row: { id: string; uid: string; displayName: string; labo?: string },
-    candidate: AlignCandidate | IdrefCandidate, candidateCount = 1, decision: ReviewDecision = 'Rejeté', note = '',
+    candidate: AlignCandidate | IdrefCandidate, candidateCount = 1, decision: ReviewDecision = 'Rejeté', note = '', origin?: AuditOrigin,
   ): Promise<{ rejected: number; tableCreated: boolean }> =>
-    DirectoryApi.rejectAlignCandidate({ source, row, candidate, candidateCount, decision, note }),
+    DirectoryApi.rejectAlignCandidate({ source, row, candidate, candidateCount, decision, note }, origin),
 
   computeStructuresLdapDiff: (): Promise<StructuresLdapDiff> => DirectoryApi.ldapStructures(),
 
