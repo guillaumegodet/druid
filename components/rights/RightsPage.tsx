@@ -193,7 +193,7 @@ const GroupNodeRow: React.FC<{ node: GroupNode; depth: number }> = ({ node, dept
   <div style={{ marginLeft: depth * 16 }} className="flex flex-col gap-1">
     <div className="flex items-center gap-1.5 py-1 text-sm">
       {depth > 0 && <ChevronRight className="w-3.5 h-3.5 text-muted-lighter shrink-0" />}
-      <span className={node.isRoleLeaf ? 'font-mono text-xs px-1.5 py-0.5 rounded bg-accent/20 dark:bg-accent/15' : 'font-semibold text-ink dark:text-[#f5f2ea]'}>
+      <span className={node.isRoleLeaf ? 'font-mono text-xs px-1.5 py-0.5 rounded-sm bg-accent/20 dark:bg-accent/15' : 'font-semibold text-ink dark:text-[#f5f2ea]'}>
         {node.name}
       </span>
       {node.isRoleLeaf && (
@@ -232,7 +232,7 @@ const RolesTab: React.FC = () => {
     {ROLES.map((r) => (
       <div key={r.key} className="glass-card p-3 flex flex-col gap-1">
         <div className="flex items-center gap-2">
-          <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-accent/20 dark:bg-accent/15">{r.key}</span>
+          <span className="font-mono text-xs px-1.5 py-0.5 rounded-sm bg-accent/20 dark:bg-accent/15">{r.key}</span>
           <span className="font-semibold text-sm text-ink dark:text-[#f5f2ea]">{t(r.label)}</span>
           <span
             className={`text-xs px-2 py-0.5 rounded-full ${

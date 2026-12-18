@@ -173,7 +173,7 @@ export const AxesTab: React.FC<{
                 {axe.keywords.map((kw) => (
                   <span
                     key={kw}
-                    className="px-2 py-0.5 rounded text-xs text-ink dark:text-[#f5f2ea]"
+                    className="px-2 py-0.5 rounded-sm text-xs text-ink dark:text-[#f5f2ea]"
                     style={{
                       backgroundColor: `${colorOf(axe.name)}22`,
                       borderLeft: `3px solid ${colorOf(axe.name)}`,

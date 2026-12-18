@@ -143,7 +143,7 @@ const MembersByTeamSection: React.FC<{
 
       <div className="overflow-x-auto px-2 pb-3 max-h-[480px] overflow-y-auto">
         <table className="w-full text-sm">
-          <thead className="sticky top-0 bg-white/90 dark:bg-[#2b2a26]/95 backdrop-blur">
+          <thead className="sticky top-0 bg-white/90 dark:bg-[#2b2a26]/95 backdrop-blur-sm">
             <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-light dark:text-[#8f897c]">
               <th className="px-3 py-2"><Trans>Member</Trans></th>
               <th className="px-3 py-2 w-52"><Trans>Type</Trans></th>

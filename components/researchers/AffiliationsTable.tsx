@@ -58,7 +58,7 @@ const NEW_TEAM_VALUE = '__new_team__';
 
 /** Champ sombre (carte « Appartenances » fond ink, accents jaunes). */
 const darkInput =
-  'box-border rounded-lg bg-white/10 border border-white/15 px-2.5 py-1.5 text-[13px] font-semibold text-white placeholder:text-white/35 outline-none focus:border-accent/70 transition-colors';
+  'box-border rounded-lg bg-white/10 border border-white/15 px-2.5 py-1.5 text-[13px] font-semibold text-white placeholder:text-white/35 outline-hidden focus:border-accent/70 transition-colors';
 
 export const AffiliationsTable: React.FC<AffiliationsTableProps> = ({
   affiliations,
@@ -132,12 +132,12 @@ export const AffiliationsTable: React.FC<AffiliationsTableProps> = ({
               {aff.isPrimary || affiliations.length < 2 ? (
                 <span
                   title={aff.isPrimary ? t`Primary affiliation` : undefined}
-                  className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${aff.isPrimary ? 'bg-[#9a7bff]' : 'bg-white/30'}`}
+                  className={`w-2.5 h-2.5 rounded-full shrink-0 ${aff.isPrimary ? 'bg-[#9a7bff]' : 'bg-white/30'}`}
                 ></span>
               ) : (
                 <button type="button" onClick={() => onChange(idx, 'isPrimary', true)}
                   title={t`Make it the primary affiliation`} aria-label={t`Make it the primary affiliation`}
-                  className="w-2.5 h-2.5 rounded-full flex-shrink-0 bg-white/30 hover:bg-[#9a7bff] ring-2 ring-transparent hover:ring-[#9a7bff]/40 transition-colors"
+                  className="w-2.5 h-2.5 rounded-full shrink-0 bg-white/30 hover:bg-[#9a7bff] ring-2 ring-transparent hover:ring-[#9a7bff]/40 transition-colors"
                 ></button>
               )}
               {aff.role && aff.role !== 'PRINCIPAL' && (

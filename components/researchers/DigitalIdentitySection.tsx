@@ -67,7 +67,7 @@ const LinkField: React.FC<{
           target="_blank"
           rel="noopener noreferrer"
           title={t`Open: ${label}`}
-          className="w-9 h-9 flex-shrink-0 rounded-full flex items-center justify-center text-muted hover:bg-ink/5 dark:text-[#8f897c] dark:hover:bg-white/10 transition-colors"
+          className="w-9 h-9 shrink-0 rounded-full flex items-center justify-center text-muted hover:bg-ink/5 dark:text-[#8f897c] dark:hover:bg-white/10 transition-colors"
         >
           <ExternalLink className="w-4 h-4" />
         </a>

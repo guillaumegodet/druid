@@ -90,13 +90,13 @@ export const OpenalexIdsField: React.FC<OpenalexIdsFieldProps> = ({ list, author
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } }}
             aria-invalid={invalid || undefined}
-            className={`w-full box-border rounded-lg bg-cream-50/80 dark:bg-white/10 border px-2 py-1 text-[13px] font-semibold text-ink dark:text-[#f5f2ea] outline-none focus:border-accent-strong transition-colors ${invalid ? 'border-red-400' : 'border-ink/10 dark:border-white/15'}`}
+            className={`w-full box-border rounded-lg bg-cream-50/80 dark:bg-white/10 border px-2 py-1 text-[13px] font-semibold text-ink dark:text-[#f5f2ea] outline-hidden focus:border-accent-strong transition-colors ${invalid ? 'border-red-400' : 'border-ink/10 dark:border-white/15'}`}
           />
           <button
             type="button"
             onClick={add}
             disabled={!typed.length}
-            className="flex-shrink-0 rounded-lg px-2 py-1 text-[11px] font-semibold text-primary dark:text-primary-light hover:underline disabled:opacity-40 disabled:no-underline"
+            className="shrink-0 rounded-lg px-2 py-1 text-[11px] font-semibold text-primary dark:text-primary-light hover:underline disabled:opacity-40 disabled:no-underline"
           >
             <Trans>Add</Trans>
           </button>

@@ -18,7 +18,7 @@ const SourcesDialog: React.FC<{ onClose: () => void; children: React.ReactNode }
   const { t } = useLingui();
   useEscapeKey(onClose);
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label={t`Sources of the identifiers`} onClick={(e) => e.stopPropagation()}
         className="glass-card-strong w-full max-w-xl max-h-[80vh] p-5 flex flex-col gap-3 bg-white/95 dark:bg-[#33312c] text-[12px]">
         <div className="flex items-start justify-between gap-3">

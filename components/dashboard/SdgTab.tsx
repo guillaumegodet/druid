@@ -286,7 +286,7 @@ const ImpactTable: React.FC<{ agg: SdgAggregates; onOpenList?: (filters: PubFilt
               <tr key={r.id} className="border-t border-ink/5 dark:border-white/5">
                 <td className="px-3 py-2 text-ink dark:text-[#f5f2ea]">
                   <span className="inline-flex items-center gap-2">
-                    <span className="inline-flex w-7 h-7 shrink-0 items-center justify-center rounded text-[11px] font-bold text-white" style={{ background: sdgColor(r.id) }}>{r.id}</span>
+                    <span className="inline-flex w-7 h-7 shrink-0 items-center justify-center rounded-sm text-[11px] font-bold text-white" style={{ background: sdgColor(r.id) }}>{r.id}</span>
                     <a href={sdgUrl(r.id)} target="_blank" rel="noreferrer" className="hover:underline" title={tr`UN page of the goal`}>{sdgTitle(r.id)}</a>
                   </span>
                 </td>

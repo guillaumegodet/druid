@@ -248,7 +248,7 @@ const MethodDialog: React.FC<{
   const { t } = useLingui();
   return (
   <div
-    className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm"
+    className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs"
     onClick={onClose}
   >
     <div
@@ -314,7 +314,7 @@ const ShareDialog: React.FC<{ url: string; title: string; onClose: () => void }>
     'shrink-0 p-2 rounded-lg text-muted-light dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea] hover:bg-ink/5 dark:hover:bg-white/10 transition-colors';
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
       <div
         className="glass-card-strong w-full max-w-xl p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]"
         onClick={(e) => e.stopPropagation()}

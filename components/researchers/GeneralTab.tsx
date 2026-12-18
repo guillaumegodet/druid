@@ -73,12 +73,12 @@ const ProvenanceBadge: React.FC<{
   return (
     <span className="relative inline-flex items-center gap-1">
       <button type="button" onClick={toggle} title={title} aria-expanded={open}
-        className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light hover:bg-primary/20">
+        className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light hover:bg-primary/20">
         {label}
       </button>
       {provenance.conflicts > 0 && (
         <span title={t`A source changed its value since the correction: to review in To do › Source conflicts.`}
-          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
+          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
           <AlertTriangle className="w-2.5 h-2.5" />{t({ message: 'To review', context: 'needs rework' })}
         </span>
       )}
@@ -152,7 +152,7 @@ const NoResearchDutyField: React.FC<{
         <label className="flex items-center gap-3 cursor-pointer"
           title={t`Support staff who take no part in research (project setup, administration…). Ticked: set apart from the research staff in the alignment pages and, on request, in the exports.`}>
           <input type="checkbox" checked={checked} onChange={(e) => onUpdateField('noResearchDuty', e.target.checked, 'employment')}
-            className="w-4 h-4 rounded accent-ink dark:accent-accent" />
+            className="w-4 h-4 rounded-sm accent-ink dark:accent-accent" />
           <span className="text-[13px] font-semibold text-[#4b473e] dark:text-[#e7e2d6]"><Trans>No research duty</Trans></span>
         </label>
         {provenance && !edited && (
@@ -165,7 +165,7 @@ const NoResearchDutyField: React.FC<{
         )}
         {unverified && (
           <span title={t`Nobody checked this box yet (no source, or only the former HR label). Tick it or confirm it as it is.`}
-            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
+            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
             <AlertTriangle className="w-2.5 h-2.5" />{t({ message: 'To verify', context: 'research duty' })}
           </span>
         )}
@@ -188,7 +188,7 @@ const LdapFieldLabel: React.FC<{
   <div className="flex items-center gap-2 mb-1">
     <label className="block text-xs text-muted-lighter dark:text-[#8f897c]">{label}</label>
     {fromLdap && (
-      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light">
+      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light">
         <Lock className="w-2.5 h-2.5" />LDAP
       </span>
     )}
@@ -205,12 +205,12 @@ const SHOW_NU_BLOCK = false;
 const fieldLabel = 'block text-xs text-muted-lighter dark:text-[#8f897c] mb-1';
 /** Field of the secondary sections « Emploi & contrat » / « Nantes Université » (muted tints). */
 const secInput =
-  'w-full box-border h-9 px-3 rounded-xl bg-white/65 dark:bg-white/5 border border-ink/10 dark:border-white/10 text-sm font-medium text-[#4b473e] dark:text-[#e7e2d6] outline-none focus:border-accent-strong focus:ring-2 focus:ring-accent/30 transition-colors';
+  'w-full box-border h-9 px-3 rounded-xl bg-white/65 dark:bg-white/5 border border-ink/10 dark:border-white/10 text-sm font-medium text-[#4b473e] dark:text-[#e7e2d6] outline-hidden focus:border-accent-strong focus:ring-2 focus:ring-accent/30 transition-colors';
 /** Label of the secondary sections. */
 const secLabel = 'block text-xs text-muted-faint dark:text-[#8f897c] mb-1';
 /** Researcher identifier field. */
 const idInput =
-  'w-full box-border rounded-lg bg-cream-50/80 dark:bg-white/10 border border-ink/10 dark:border-white/15 px-2 py-1 text-[13px] font-semibold text-ink dark:text-[#f5f2ea] outline-none focus:border-accent-strong transition-colors';
+  'w-full box-border rounded-lg bg-cream-50/80 dark:bg-white/10 border border-ink/10 dark:border-white/15 px-2 py-1 text-[13px] font-semibold text-ink dark:text-[#f5f2ea] outline-hidden focus:border-accent-strong transition-colors';
 
 interface GeneralTabProps {
   researcher: Researcher;
@@ -277,7 +277,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
           <div className="flex-1 flex flex-col gap-2.5">
              {/* ORCID */}
              <div className="flex items-center gap-3 p-3 rounded-2xl bg-white dark:bg-white/5 border border-ink/5 dark:border-white/10">
-                <span className="w-9 h-9 rounded-xl bg-orcid text-ink flex items-center justify-center text-[12px] font-extrabold flex-shrink-0">iD</span>
+                <span className="w-9 h-9 rounded-xl bg-orcid text-ink flex items-center justify-center text-[12px] font-extrabold shrink-0">iD</span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-0.5">
                     <span className="text-[11px] text-muted-lighter dark:text-[#8f897c]">ORCID<SovisuplusPill mark={svpMarks.orcid} /></span>
@@ -292,7 +292,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
              </div>
              {/* IdRef */}
              <div className="flex items-center gap-3 p-3 rounded-2xl bg-white dark:bg-white/5 border border-ink/5 dark:border-white/10">
-                <span className="w-9 h-9 rounded-xl bg-cream-300 text-ink dark:bg-white/10 dark:text-[#e7e2d6] flex items-center justify-center text-[11px] font-extrabold flex-shrink-0">IdR</span>
+                <span className="w-9 h-9 rounded-xl bg-cream-300 text-ink dark:bg-white/10 dark:text-[#e7e2d6] flex items-center justify-center text-[11px] font-extrabold shrink-0">IdR</span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-0.5">
                     <span className="text-[11px] text-muted-lighter dark:text-[#8f897c]">IdRef<SovisuplusPill mark={svpMarks.idref} /></span>
@@ -307,7 +307,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
              </div>
              {/* IdHAL */}
              <div className="flex items-center gap-3 p-3 rounded-2xl bg-white dark:bg-white/5 border border-ink/5 dark:border-white/10">
-                <span className="w-9 h-9 rounded-xl bg-ink text-white dark:bg-[#f5f2ea] dark:text-ink flex items-center justify-center text-[10px] font-extrabold flex-shrink-0">HAL</span>
+                <span className="w-9 h-9 rounded-xl bg-ink text-white dark:bg-[#f5f2ea] dark:text-ink flex items-center justify-center text-[10px] font-extrabold shrink-0">HAL</span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-0.5">
                     <span className="text-[11px] text-muted-lighter dark:text-[#8f897c]">IdHAL<SovisuplusPill mark={svpMarks.idhal} /></span>
@@ -322,7 +322,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
              </div>
              {/* IdHAL_i (numeric HAL identifier → `idhali` of people.csv for CRISalid) */}
              <div className="flex items-center gap-3 p-3 rounded-2xl bg-white dark:bg-white/5 border border-ink/5 dark:border-white/10">
-                <span className="w-9 h-9 rounded-xl bg-ink/80 text-white dark:bg-[#f5f2ea]/80 dark:text-ink flex items-center justify-center text-[9px] font-extrabold flex-shrink-0">HAL<sub className="text-[8px]">i</sub></span>
+                <span className="w-9 h-9 rounded-xl bg-ink/80 text-white dark:bg-[#f5f2ea]/80 dark:text-ink flex items-center justify-center text-[9px] font-extrabold shrink-0">HAL<sub className="text-[8px]">i</sub></span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-0.5">
                     <span className="text-[11px] text-muted-lighter dark:text-[#8f897c]" title={t`HAL numeric identifier (idHal_i)`}>IdHAL_i<SovisuplusPill mark={svpMarks.idhal_i} /></span>
@@ -377,7 +377,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
              </div>
              {/* Scopus */}
              <div className="flex items-center gap-3 p-3 rounded-2xl bg-white dark:bg-white/5 border border-ink/5 dark:border-white/10">
-                <span className="w-9 h-9 rounded-xl bg-scopus text-white flex items-center justify-center text-[12px] font-extrabold flex-shrink-0">Sc</span>
+                <span className="w-9 h-9 rounded-xl bg-scopus text-white flex items-center justify-center text-[12px] font-extrabold shrink-0">Sc</span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-0.5">
                     <span className="text-[11px] text-muted-lighter dark:text-[#8f897c]">Scopus ID</span>
@@ -393,7 +393,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
              {/* OpenAlex — the A-id list (OpenAlex_ids) is written by the OpenAlex alignment, the author id
                  (openalex_author_id) by the group dashboards; a person may remove or add one here (saved with the record). */}
              <div className="flex items-center gap-3 p-3 rounded-2xl bg-white dark:bg-white/5 border border-ink/5 dark:border-white/10">
-                <span className="w-9 h-9 rounded-xl bg-primary/15 text-primary dark:bg-primary-light/15 dark:text-primary-light flex items-center justify-center text-[11px] font-extrabold flex-shrink-0">OA</span>
+                <span className="w-9 h-9 rounded-xl bg-primary/15 text-primary dark:bg-primary-light/15 dark:text-primary-light flex items-center justify-center text-[11px] font-extrabold shrink-0">OA</span>
                 <div className="flex-1 min-w-0">
                   <OpenalexIdsField
                     list={researcher.identifiers.openalexIds}
@@ -625,7 +625,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
                        type="checkbox"
                        checked={!!researcher.nuFields?.hdr}
                        onChange={(e) => onUpdateField('hdr', e.target.checked, 'nuFields')}
-                       className="w-4 h-4 rounded accent-ink dark:accent-accent"
+                       className="w-4 h-4 rounded-sm accent-ink dark:accent-accent"
                      />
                      <span className="text-[13px] font-semibold text-[#4b473e] dark:text-[#e7e2d6]"><Trans>Accredited to supervise research (HDR)</Trans></span>
                   </label>

@@ -312,7 +312,7 @@ export const ReportEditor: React.FC<{
             <ArrowLeft className="w-4 h-4" /> <Trans>My reports</Trans>
           </button>
           <input
-            className="flex-1 min-w-[220px] bg-transparent font-disp font-bold text-2xl md:text-[28px] text-ink dark:text-[#f5f2ea] outline-none border-b border-transparent focus:border-accent disabled:opacity-100"
+            className="flex-1 min-w-[220px] bg-transparent font-disp font-bold text-2xl md:text-[28px] text-ink dark:text-[#f5f2ea] outline-hidden border-b border-transparent focus:border-accent disabled:opacity-100"
             value={draft.name}
             maxLength={200}
             disabled={!canEdit}
@@ -552,7 +552,7 @@ const IconBtn: React.FC<{ label: string; onClick: () => void; disabled?: boolean
     aria-label={label}
     disabled={disabled}
     onClick={onClick}
-    className="p-1 rounded text-muted-light hover:text-ink hover:bg-ink/10 dark:hover:text-[#f5f2ea] dark:hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent"
+    className="p-1 rounded-sm text-muted-light hover:text-ink hover:bg-ink/10 dark:hover:text-[#f5f2ea] dark:hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent"
   >
     {children}
   </button>

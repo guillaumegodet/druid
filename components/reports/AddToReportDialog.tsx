@@ -104,7 +104,7 @@ export const AddToReportDialog: React.FC<{
   const canSubmit = !busy && targets != null && (targetId === NEW ? !!newName.trim() : !!target?.definition && !full);
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
       <div
         className="glass-card-strong w-full max-w-lg p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]"
         onClick={(e) => e.stopPropagation()}

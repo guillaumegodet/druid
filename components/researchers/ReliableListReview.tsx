@@ -87,7 +87,7 @@ export const ReliableListReview: React.FC<ReliableListReviewProps> = ({
     : null);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
       <div className="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
           <h3 className="flex items-center gap-2 font-disp text-xl font-bold tracking-tight text-ink dark:text-[#f5f2ea]">
@@ -108,7 +108,7 @@ export const ReliableListReview: React.FC<ReliableListReviewProps> = ({
                 onChange={(e) => { setRaw(e.target.value); setDiff(null); }}
                 rows={6}
                 placeholder={t`name,email,uid,status,end date\nDUPONT Jean,jean.dupont@x.fr,jdupont,,\n…`}
-                className="w-full box-border rounded-xl bg-white dark:bg-white/10 border border-ink/10 dark:border-white/15 p-3 text-[12px] font-mono text-ink dark:text-[#f5f2ea] outline-none focus:border-accent-strong focus:ring-2 focus:ring-accent/40 transition-colors"
+                className="w-full box-border rounded-xl bg-white dark:bg-white/10 border border-ink/10 dark:border-white/15 p-3 text-[12px] font-mono text-ink dark:text-[#f5f2ea] outline-hidden focus:border-accent-strong focus:ring-2 focus:ring-accent/40 transition-colors"
               />
               <label className="inline-flex items-center gap-2 text-[12.5px] font-semibold text-ink dark:text-accent cursor-pointer hover:underline">
                 <Upload className="w-3.5 h-3.5" /> <Trans>…or load a CSV</Trans>

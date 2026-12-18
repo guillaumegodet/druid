@@ -34,7 +34,7 @@ export const GroupModal: React.FC<GroupModalProps> = ({ isOpen, onClose, onConfi
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4" role="dialog" aria-modal="true">
       <div className="w-full max-w-md rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden">
         <div className="px-6 py-4 border-b border-ink/5 dark:border-white/5 flex justify-between items-center">
           <h3 className="font-disp text-lg font-bold text-ink dark:text-[#f5f2ea]"><Trans>Add to a group</Trans></h3>

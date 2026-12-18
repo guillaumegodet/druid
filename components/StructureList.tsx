@@ -30,7 +30,7 @@ interface StructureListProps {
 type SortKey = 'identity' | 'supervisors' | 'level' | 'status';
 
 /** Common class of the filter selects (pills) */
-const filterSelectCls = 'h-10 px-4 rounded-full bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-[13px] font-semibold text-ink dark:text-[#f5f2ea] outline-none focus:border-accent-strong transition-colors cursor-pointer';
+const filterSelectCls = 'h-10 px-4 rounded-full bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-[13px] font-semibold text-ink dark:text-[#f5f2ea] outline-hidden focus:border-accent-strong transition-colors cursor-pointer';
 
 /**
  * @component StructureList
@@ -351,7 +351,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
               <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-light" />
               <input
                 type="text"
-                className="w-full h-12 pl-12 pr-5 rounded-full bg-white/85 dark:bg-white/10 border border-white/90 dark:border-white/15 text-[15px] text-ink dark:text-[#f5f2ea] placeholder:text-muted-lighter dark:placeholder:text-[#8f897c] outline-none focus:border-accent-strong focus:ring-2 focus:ring-accent/40 transition-all shadow-soft"
+                className="w-full h-12 pl-12 pr-5 rounded-full bg-white/85 dark:bg-white/10 border border-white/90 dark:border-white/15 text-[15px] text-ink dark:text-[#f5f2ea] placeholder:text-muted-lighter dark:placeholder:text-[#8f897c] outline-hidden focus:border-accent-strong focus:ring-2 focus:ring-accent/40 transition-all shadow-soft"
                 placeholder={t`Search for a structure, an acronym, an RNSR…`}
                 value={searchTerm}
                 onChange={(e) => updateSearch(e.target.value)}
@@ -419,7 +419,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
               <thead>
                 <tr>
                   <th className="px-6 py-4 w-10 border-b border-ink/5 dark:border-white/5">
-                    <input type="checkbox" className="rounded border-ink/20 dark:border-white/20 text-ink focus:ring-accent" checked={isAllSelected} onChange={toggleSelectAll} />
+                    <input type="checkbox" className="rounded-sm border-ink/20 dark:border-white/20 text-ink focus:ring-accent" checked={isAllSelected} onChange={toggleSelectAll} />
                   </th>
                   <SortableHeader label={t`Structure`} sortKey="identity" />
                   <th className="px-6 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c] border-b border-ink/5 dark:border-white/5"><Trans>IDs</Trans></th>
@@ -433,7 +433,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
                 {paginatedStructures.map((s) => (
                   <tr key={s.id} className={`hover:bg-accent/10 cursor-pointer border-b border-ink/5 dark:border-white/5 group transition-colors ${selectedIds.has(s.id) ? 'bg-accent/15' : ''}`} onClick={() => onSelectStructure(s)}>
                     <td className="px-6 py-4" onClick={(e) => { e.stopPropagation(); toggleSelect(s.id); }}>
-                       <input type="checkbox" className="rounded border-ink/20 dark:border-white/20 text-ink focus:ring-accent" checked={selectedIds.has(s.id)} readOnly />
+                       <input type="checkbox" className="rounded-sm border-ink/20 dark:border-white/20 text-ink focus:ring-accent" checked={selectedIds.has(s.id)} readOnly />
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center">

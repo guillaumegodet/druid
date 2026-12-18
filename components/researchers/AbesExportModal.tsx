@@ -155,7 +155,7 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
   const checkbox = 'flex items-center gap-2 text-[13px] text-ink dark:text-[#f5f2ea] cursor-pointer select-none';
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
       <div className="w-full max-w-6xl max-h-[92vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden">
         <header className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
           <div className="flex items-center gap-3">

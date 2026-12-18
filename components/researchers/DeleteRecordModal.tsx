@@ -35,7 +35,7 @@ export const DeleteRecordModal: React.FC<DeleteRecordModalProps> = ({ researcher
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={() => !busy && onClose()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4" onClick={() => !busy && onClose()}>
       <div
         role="dialog"
         aria-modal="true"

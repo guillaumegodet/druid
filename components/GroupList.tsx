@@ -149,7 +149,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
 
       {/* Creation modal */}
       {isCreateModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
           <div className="rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 p-7 w-full max-w-md">
              <h3 className="font-disp text-xl font-bold tracking-tight text-ink dark:text-[#f5f2ea] mb-4"><Trans>New group</Trans></h3>
              <input
@@ -204,7 +204,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
           <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-light" />
           <input
             type="text"
-            className="w-full h-12 pl-12 pr-5 rounded-full bg-white/85 dark:bg-white/10 border border-white/90 dark:border-white/15 text-[15px] text-ink dark:text-[#f5f2ea] placeholder:text-muted-lighter dark:placeholder:text-[#8f897c] outline-none focus:border-accent-strong focus:ring-2 focus:ring-accent/40 transition-all shadow-soft"
+            className="w-full h-12 pl-12 pr-5 rounded-full bg-white/85 dark:bg-white/10 border border-white/90 dark:border-white/15 text-[15px] text-ink dark:text-[#f5f2ea] placeholder:text-muted-lighter dark:placeholder:text-[#8f897c] outline-hidden focus:border-accent-strong focus:ring-2 focus:ring-accent/40 transition-all shadow-soft"
             placeholder={t`Search for a group…`}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -276,7 +276,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                                    <input
                                      autoFocus
                                      type="text"
-                                     className="flex-1 text-[13px] border-b border-ink/15 dark:border-white/15 bg-transparent p-1 text-ink dark:text-[#f5f2ea] placeholder:text-muted-lighter outline-none focus:border-accent-strong transition-colors"
+                                     className="flex-1 text-[13px] border-b border-ink/15 dark:border-white/15 bg-transparent p-1 text-ink dark:text-[#f5f2ea] placeholder:text-muted-lighter outline-hidden focus:border-accent-strong transition-colors"
                                      placeholder={t`Search for a name…`}
                                      value={memberSearchTerm}
                                      onChange={(e) => setMemberSearchTerm(e.target.value)}
@@ -305,7 +305,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                                 {getGroupMembers(group.name).map(m => (
                                   <div key={m.id} className="rounded-card bg-white/80 dark:bg-white/5 border border-ink/5 dark:border-white/10 shadow-soft p-3 flex justify-between items-center gap-2 group/member">
                                     <div className="flex items-center gap-2.5 min-w-0">
-                                      <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#f0a8c0] to-[#e76f9a] text-white font-disp font-bold flex items-center justify-center text-xs shrink-0">
+                                      <div className="w-7 h-7 rounded-full bg-linear-to-br from-[#f0a8c0] to-[#e76f9a] text-white font-disp font-bold flex items-center justify-center text-xs shrink-0">
                                         {m.displayName.charAt(0)}
                                       </div>
                                       <div className="min-w-0">
