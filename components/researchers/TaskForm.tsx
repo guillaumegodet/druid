@@ -13,6 +13,7 @@ import { NativeSelect } from '../ui/native-select';
 import { Textarea } from '../ui/textarea';
 import { Spinner } from '../ui/spinner';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { Button } from '../ui/button';
 
 interface Props {
   researchers: Researcher[];
@@ -114,7 +115,7 @@ export const TaskForm: React.FC<Props> = ({ researchers, initialResearcher = nul
                 autoFocus={!initialResearcher}
               />
               {suggestions.length > 0 && (
-                <ul className="absolute left-0 right-0 z-10 mt-1 rounded-2xl bg-cream-100 dark:bg-[#201e1a] border border-white/60 dark:border-white/10 shadow-soft-lg overflow-hidden">
+                <ul className="absolute left-0 right-0 z-10 mt-1 rounded-2xl bg-cream-100 dark:bg-popover border border-white/60 dark:border-white/10 shadow-soft-lg overflow-hidden">
                   {suggestions.map((r) => (
                     <li key={r.id}>
                       <button
@@ -166,10 +167,10 @@ export const TaskForm: React.FC<Props> = ({ researchers, initialResearcher = nul
         </div>
 
         <div className="px-6 py-4 border-t border-ink/5 dark:border-white/5 flex justify-end gap-2.5">
-          <button onClick={onClose} className="btn-pill h-10" disabled={busy}><Trans>Cancel</Trans></button>
-          <button onClick={submit} className="btn-pill-dark h-10 disabled:opacity-50" disabled={busy}>
+          <Button onClick={onClose} disabled={busy}><Trans>Cancel</Trans></Button>
+          <Button variant="primary" onClick={submit} disabled={busy}>
             {busy ? <Spinner /> : null} <Trans>Create the task</Trans>
-          </button>
+          </Button>
         </div>
       </DialogContent>
     </Dialog>

@@ -21,6 +21,10 @@ données à exécuter au déploiement).
   stade.
 
 ### Modifié
+- **« À traiter » : boutons, champs et couleurs du design system.** Tâches (fiche d'une tâche, suivi, courriel,
+  réaffectation), doublons, journal des fusions, conflits d'import et de valeurs reprennent les composants partagés ;
+  les pastilles de statut et les encadrés d'alerte suivent les couleurs du thème, et les textes secondaires gris clair
+  passent au gris lisible (contraste AA).
 - **Liste du personnel : boutons, cartes et couleurs du design system, et ouverture d'une fiche au clavier.** Le nom
   de chaque ligne est désormais un bouton (Tab puis Entrée ouvre la fiche), et les cases de sélection sont nommées
   pour les lecteurs d'écran. L'en-tête, les actions groupées, les chiffres clés, la création d'un groupe et l'export
@@ -72,6 +76,8 @@ données à exécuter au déploiement).
   sombre). Le clic à la souris ne change pas.
 
 ### Corrigé
+- **« À traiter » : le compteur de l'onglet actif était illisible en mode sombre** (rose pâle sur jaune) ; les trois
+  onglets annoncent aussi lequel est actif aux lecteurs d'écran.
 - **Graphiques : la fiche « À propos » et la fenêtre de partage étaient enfermées dans leur carte**, coupées par ses
   bords au lieu de s'afficher par-dessus la page.
 - **Liste du personnel : « Aucun identifiant » s'affichait en français dans l'interface anglaise.**

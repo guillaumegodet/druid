@@ -161,7 +161,7 @@ export const BulkDepartureModal: React.FC<Props> = ({ tasks, resolveResearcher, 
         </div>
 
         <footer className="px-6 py-4 border-t border-ink/5 dark:border-white/5 bg-white/50 dark:bg-white/[.03] flex items-center justify-between gap-3">
-          <span className="text-[12px] text-muted-faint">
+          <span className="text-[12px] text-muted-foreground">
             {loading ? t`Reading the career paths…` : doneCount
               ? <Plural value={doneCount} one="# record updated, its task closed." other="# records updated, their tasks closed." />
               : <Plural value={ready.length} one="# record with a proposed date." other="# records with a proposed date." />}

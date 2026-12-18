@@ -15,24 +15,26 @@ import { TASK_GUIDANCE, familyLabel } from '../../lib/followUp';
 import { familyOfTaskType } from '../../lib/followUpFamilies';
 import { taskHeadline } from '../../lib/taskFilters';
 import { PRIMARY_ACTION as PRIMARY, primaryActionOf, secondaryStatusesOf } from '../../lib/taskPanel';
-import { Button } from '../ui/button';
+import { Button, buttonVariants } from '../ui/button';
+import { cn } from '../../lib/utils';
 import { AssigneeSelect } from './AssigneeSelect';
 import { DuplicateQualifyPanel, type QualifyMode } from './DuplicateQualifyPanel';
 import { TaskEmailPanel } from './TaskEmailPanel';
 import { TaskFollowUpActions } from './TaskFollowUpActions';
 import { Tooltip } from '../ui/tooltip';
+import { Input } from '../ui/input';
 
 export type QualifyHandler = (args: { rowIds: number[]; principalRowId?: number; mode: QualifyMode; endDate?: string }) => Promise<void>;
 /** Rows of a person to qualify: one loaded record per unqualified directory row (lib/directory/people.ts groupQualifiedRows). */
 export type QualifyRow = { gristRowId: number; name: string; labo: string; confirmedOn: string };
 
 export const STATUS_TONE: Record<TaskStatus, string> = {
-  a_faire: 'bg-[rgba(231,111,154,.2)] text-destructive',
-  en_cours: 'bg-[rgba(224,158,42,.25)] text-warning',
+  a_faire: 'bg-destructive/15 text-destructive',
+  en_cours: 'bg-warning/15 text-warning',
   en_attente: 'bg-white/70 dark:bg-white/10 text-foreground border border-border',
-  fait: 'bg-[rgba(31,122,77,.15)] text-success',
+  fait: 'bg-success/15 text-success',
   abandonnee: 'bg-ink/5 dark:bg-white/5 text-muted-foreground',
-  resolue_auto: 'bg-[rgba(31,122,77,.15)] text-success',
+  resolue_auto: 'bg-success/15 text-success',
 };
 
 type PendingAction = { statut: TaskStatus } | null;
@@ -191,7 +193,7 @@ export const TaskPanel: React.FC<Props> = ({
       )}
       {task.description && <p className="whitespace-pre-wrap text-foreground">{task.description}</p>}
       {task.lien && (
-        <a href={task.lien} target="_blank" rel="noopener noreferrer" className="btn-pill h-8 text-[12px] w-fit"><ExternalLink className="w-3.5 h-3.5" /> <Trans>Open the link</Trans></a>
+        <a href={task.lien} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ size: 'sm' }), 'w-fit')}><ExternalLink className="w-3.5 h-3.5" /> <Trans>Open the link</Trans></a>
       )}
       {task.statut === 'en_attente' && task.attente_motif && <p><Trans>Waiting for:</Trans> <i>{task.attente_motif}</i></p>}
       {task.resolution && <p><Trans>Resolution:</Trans> <i>{task.resolution}</i></p>}
@@ -203,10 +205,10 @@ export const TaskPanel: React.FC<Props> = ({
       {primary === 'qualify' && (
         <>
           {onMerge && qualifyRows.length === 2 && (
-            <button type="button" onClick={() => onMerge([qualifyRows[0].gristRowId, qualifyRows[1].gristRowId])} className="btn-pill h-8 text-[12px]"
+            <Button size="sm" onClick={() => onMerge([qualifyRows[0].gristRowId, qualifyRows[1].gristRowId])}
               title={t`Same person entered twice in the same lab: merge the two rows instead of qualifying them`}>
               <GitMerge className="w-3.5 h-3.5" /> <Trans>Open the merge assistant</Trans>
-            </button>
+            </Button>
           )}
           <DuplicateQualifyPanel rows={qualifyRows} busy={busy} onQualify={qualify} />
         </>
@@ -233,8 +235,8 @@ export const TaskPanel: React.FC<Props> = ({
             {' '}<Trans>If CRISalid knows the record under its former key, a task « Rename in CRISalid » is opened.</Trans>
           </p>
           <div className="flex gap-2 justify-end">
-            <button className="btn-pill h-8 text-[12px]" onClick={() => setConfirmSwitch(false)} disabled={busy}><Trans>Cancel</Trans></button>
-            <button className="btn-pill-dark h-8 text-[12px]" onClick={() => switchUid(switchTo)} disabled={busy} {...PRIMARY}><Trans>Switch to {switchTo}</Trans></button>
+            <Button size="sm" onClick={() => setConfirmSwitch(false)} disabled={busy}><Trans>Cancel</Trans></Button>
+            <Button variant="primary" size="sm" onClick={() => switchUid(switchTo)} disabled={busy} {...PRIMARY}><Trans>Switch to {switchTo}</Trans></Button>
           </div>
         </div>
       ))}
@@ -258,10 +260,10 @@ export const TaskPanel: React.FC<Props> = ({
           <label className="text-[12px] text-muted-foreground">
             {pending.statut === 'en_attente' ? t`Waiting for what? (researcher's answer, ABES batch, external support…)` : t`Resolution (optional)`}
           </label>
-          <input type="text" value={text} onChange={(e) => setText(e.target.value)} className="input-soft" autoFocus onKeyDown={(e) => { if (e.key === 'Enter') confirmPending(); }} />
+          <Input value={text} onChange={(e) => setText(e.target.value)} autoFocus onKeyDown={(e) => { if (e.key === 'Enter') confirmPending(); }} />
           <div className="flex gap-2 justify-end">
-            <button className="btn-pill h-8 text-[12px]" onClick={() => setPending(null)} disabled={busy}><Trans>Cancel</Trans></button>
-            <button className="btn-pill-dark h-8 text-[12px]" onClick={confirmPending} disabled={busy || (pending.statut === 'en_attente' && !text.trim())}>{actionLabel(pending.statut)}</button>
+            <Button size="sm" onClick={() => setPending(null)} disabled={busy}><Trans>Cancel</Trans></Button>
+            <Button variant="primary" size="sm" onClick={confirmPending} disabled={busy || (pending.statut === 'en_attente' && !text.trim())}>{actionLabel(pending.statut)}</Button>
           </div>
         </div>
       )}
@@ -293,9 +295,9 @@ export const TaskPanel: React.FC<Props> = ({
             </ul>
           )}
           <div className="flex gap-2">
-            <input type="text" value={comment} onChange={(e) => setComment(e.target.value)} placeholder={t`Add a comment…`} className="input-soft !h-8 !py-1 text-[12px] flex-1"
+            <Input value={comment} onChange={(e) => setComment(e.target.value)} placeholder={t`Add a comment…`} className="h-8 py-1 text-[12px] flex-1"
               onKeyDown={(e) => { if (e.key === 'Enter' && comment.trim()) sendComment(); }} />
-            <button className="btn-pill h-8 text-[12px]" disabled={busy || !comment.trim()} onClick={sendComment}><Trans>Send</Trans></button>
+            <Button size="sm" disabled={busy || !comment.trim()} onClick={sendComment}><Trans>Send</Trans></Button>
           </div>
         </div>
       </details>
@@ -319,9 +321,9 @@ export const TaskPanel: React.FC<Props> = ({
           </dl>
           {!light && (
             <div className="flex flex-wrap items-center gap-2">
-              <AssigneeSelect value={assignee} onChange={setAssignee} className="input-soft !h-8 !py-1 text-[12px] w-56" />
-              <button className="btn-pill h-8 text-[12px]" disabled={busy || assignee.trim() === (task.assignee || '')} onClick={() => run(() => onPatch(task.id, { assignee: assignee.trim() }))}><Trans>Reassign</Trans></button>
-              {me && assignee.trim() !== me && <button className="btn-pill h-8 text-[12px]" disabled={busy} onClick={() => { setAssignee(me); run(() => onPatch(task.id, { assignee: me })); }}><Trans>Assign to me</Trans></button>}
+              <AssigneeSelect value={assignee} onChange={setAssignee} className="h-8 py-1 text-[12px] w-56" />
+              <Button size="sm" disabled={busy || assignee.trim() === (task.assignee || '')} onClick={() => run(() => onPatch(task.id, { assignee: assignee.trim() }))}><Trans>Reassign</Trans></Button>
+              {me && assignee.trim() !== me && <Button size="sm" disabled={busy} onClick={() => { setAssignee(me); run(() => onPatch(task.id, { assignee: me })); }}><Trans>Assign to me</Trans></Button>}
             </div>
           )}
         </div>
