@@ -13,6 +13,12 @@ données à exécuter au déploiement).
 ## [Non publié]
 
 ### Corrigé
+- **Tableau de bord, périmètre « Effectifs » : seuls les membres comptent comme auteurs internes.** Les co-auteurs
+  rattachés à la structure par le corpus sans figurer dans ses effectifs (membres d'un laboratoire partagé, pour une
+  école dont le périmètre réunit plusieurs laboratoires) apparaissaient dans le réseau de co-signatures, les
+  classements de chercheurs et la colonne « Auteurs » des tableaux, comme s'ils étaient de l'établissement. Ils n'y
+  figurent plus en périmètre « Effectifs », y compris dans les graphiques partagés et les rapports. Le périmètre
+  « Affiliation » est inchangé ; son infobulle précise ce qu'il compte.
 - **« Mon suivi » : retour sur le laboratoire choisi.** « ← Mon suivi », en haut d'un écran ouvert par « Commencer »,
   ramenait la page sur tous les laboratoires : elle revient filtrée sur le laboratoire de la carte. Le laboratoire
   choisi est gardé dans l'adresse (`followLab`).

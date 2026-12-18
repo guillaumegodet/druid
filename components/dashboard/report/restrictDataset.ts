@@ -38,6 +38,17 @@ function headcountAuthorIds(dataset: DashboardDataset): Set<number> {
 }
 
 /**
+ * Staff authors a publication of the « effectifs » scope keeps: current members, plus those who left
+ * (`formerMembers`, counted by the Researchers tab over a past period). The public variant only
+ * carries `effectifsAuthorIds`.
+ */
+function staffAuthorIds(dataset: DashboardDataset, current: Set<number>): Set<number> {
+  const ids = new Set(current);
+  for (const m of dataset.formerMembers ?? []) if (m.authorId != null) ids.add(m.authorId);
+  return ids;
+}
+
+/**
  * True when at least one criterion restricts the publications. Unlike
  * countActiveFilters (badge of the list), the free-text search `q` counts, and
  * `charteSeuil` alone does not (it only refines charterCompliant).
@@ -57,7 +68,11 @@ interface RestrictOptions {
 
 /**
  * Dataset limited to the publications of the scope and filters; every other
- * field is kept as is. The « effectifs » scope without any matched staff
+ * field is kept as is. The « effectifs » scope also narrows the internal authors
+ * of each publication (`authorIds`) to the staff: the corpus attributes to the
+ * structure every member of its labs (composite CRISalid scope of a school,
+ * OpenAlex affiliation), who would otherwise be ranked and drawn as its own
+ * researchers. The « effectifs » scope without any matched staff
  * member keeps the whole corpus, like the dashboard and /embed always did.
  * Returns the input unchanged when nothing restricts it.
  */
@@ -65,7 +80,14 @@ export function restrictDataset(dataset: DashboardDataset, opts: RestrictOptions
   let pubs = dataset.publications;
   if (opts.perimetre === 'effectifs') {
     const ids = headcountAuthorIds(dataset);
-    if (ids.size > 0) pubs = pubs.filter((p) => p.authorIds.some((id) => ids.has(id)));
+    if (ids.size > 0) {
+      const staff = staffAuthorIds(dataset, ids);
+      pubs = pubs
+        .filter((p) => p.authorIds.some((id) => ids.has(id)))
+        .map((p) => (p.authorIds.every((id) => staff.has(id))
+          ? p
+          : { ...p, authorIds: p.authorIds.filter((id) => staff.has(id)) }));
+    }
   }
   const filters = opts.filters ?? {};
   if (hasActiveFilter(filters)) {

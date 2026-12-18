@@ -39,6 +39,7 @@ import { AddToReportDialog } from './reports/AddToReportDialog';
 import { sanitizeChartParams } from './dashboard/chartMeta';
 import { NewReportDialog } from './reports/NewReportDialog';
 import { reportsBackend } from './dashboard/report/reportsApi';
+import { restrictDataset } from './dashboard/report/restrictDataset';
 import { hasStaffAttributes } from './dashboard/staffAggregates';
 import { getRoles, isLockedByPlan } from '../lib/auth';
 import { instanceLabel } from '../lib/instanceRuntime';
@@ -220,15 +221,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data?.slug]);
 
+  // Same restriction as /embed and the reports: publications of the staff, and only the staff as their
+  // internal authors (restrictDataset).
   const scopedData = useMemo(() => {
     if (!data || scope !== 'effectifs' || !canScopeHeadcount) return data;
-    return {
-      ...data,
-      publications: data.publications.filter((p) =>
-        p.authorIds.some((id) => memberAuthorIds.has(id)),
-      ),
-    };
-  }, [data, scope, canScopeHeadcount, memberAuthorIds]);
+    return restrictDataset(data, { perimetre: 'effectifs' });
+  }, [data, scope, canScopeHeadcount]);
   const excluded =
     data && scopedData && scope === 'effectifs'
       ? data.publications.length - scopedData.publications.length
@@ -440,8 +438,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               className="flex items-center gap-0.5 p-0.5 rounded-full bg-white/60 dark:bg-white/10 border border-white/70 dark:border-white/15"
               title={
                 scope === 'effectifs' && excluded > 0
-                  ? t`Affiliation: all publications signed by the structure. Staff: only those with at least one member recognised in the staff list (${excluded.toLocaleString(numberLocale())} publications excluded for lack of a match).`
-                  : t`Affiliation: all publications signed by the structure. Staff: only those with at least one member recognised in the staff list.`
+                  ? t`Affiliation: the whole corpus harvested for the structure, with every author it attributes to it. Staff: only the publications with at least one member recognised in the staff list, and only those members as internal authors (${excluded.toLocaleString(numberLocale())} publications excluded for lack of a match).`
+                  : t`Affiliation: the whole corpus harvested for the structure, with every author it attributes to it. Staff: only the publications with at least one member recognised in the staff list, and only those members as internal authors.`
               }
             >
               {(
