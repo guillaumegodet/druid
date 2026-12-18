@@ -2,7 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import {
   currentActions, currentContext, dismissChange, getPageAgentState, pageAction, registerGlobalActions,
-  registerPageAgent, runToolCall, toolDefinitions, toolResultContent, undoChange, type PageAgent,
+  registerPageAgent, runToolCall, toolDefinitions, toolResultContent, undoChange, waitForScreenChange,
+  type PageAgent,
 } from '../pageAgent';
 
 function dashboardAgent(log: string[] = []): PageAgent {
@@ -144,5 +145,34 @@ describe('pageAgent', () => {
     const spy = vi.fn(() => { throw new Error('not loaded'); });
     cleanup.push(registerPageAgent({ id: 'researcher', title: 'Record', getContext: spy, actions: [] }));
     expect(currentContext()).toEqual({ screen: 'researcher', title: 'Record' });
+  });
+});
+
+describe('waitForScreenChange', () => {
+  it('resolves as soon as another screen connects', async () => {
+    const first = dashboardAgent();
+    const disconnect = registerPageAgent(first);
+    const waiting = waitForScreenChange(first, { timeoutMs: 5000 });
+    disconnect();
+    const second = { ...dashboardAgent(), id: 'researcher' };
+    const disconnectSecond = registerPageAgent(second);
+    await waiting;
+    expect(getPageAgentState().agent).toBe(second);
+    disconnectSecond();
+  });
+
+  it('gives up after the settle delay when the new page connects no screen', async () => {
+    const started = Date.now();
+    await waitForScreenChange(null, { timeoutMs: 5000, settleMs: 20 });
+    expect(Date.now() - started).toBeLessThan(1000);
+  });
+
+  it('gives up after the timeout when the same screen stays connected', async () => {
+    const agent = dashboardAgent();
+    const disconnect = registerPageAgent(agent);
+    const started = Date.now();
+    await waitForScreenChange(agent, { timeoutMs: 30, settleMs: 5000 });
+    expect(Date.now() - started).toBeLessThan(1000);
+    disconnect();
   });
 });

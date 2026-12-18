@@ -167,7 +167,7 @@ export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
             </div>
           ) : (
             <div key={i} className="my-2 break-words">
-              {m.actions?.map((a) => (
+              {m.actions?.filter((a) => a.status !== 'skipped').map((a) => (
                 <PageActionCard
                   key={a.id}
                   record={a}

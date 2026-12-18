@@ -19650,3 +19650,15 @@ msgstr "Select all the records on this page"
 #: components/researchers/ResearcherTable.tsx:105
 msgid "Select {0}"
 msgstr "Select {0}"
+
+#: components/chat/PageActionCard.tsx:37
+msgid "This screen does not offer this action: the assistant tried something it cannot do here."
+msgstr "This screen does not offer this action: the assistant tried something it cannot do here."
+
+#: components/chat/PageActionCard.tsx:39
+msgid "The assistant gave invalid parameters for this action."
+msgstr "The assistant gave invalid parameters for this action."
+
+#: components/chat/PageActionCard.tsx:51
+msgid "Action not available"
+msgstr "Action not available"

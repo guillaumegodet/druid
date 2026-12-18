@@ -19650,3 +19650,15 @@ msgstr "Sélectionner toutes les fiches de la page"
 #: components/researchers/ResearcherTable.tsx:105
 msgid "Select {0}"
 msgstr "Sélectionner {0}"
+
+#: components/chat/PageActionCard.tsx:37
+msgid "This screen does not offer this action: the assistant tried something it cannot do here."
+msgstr "Cet écran ne propose pas cette action : l’assistant a tenté quelque chose qu’il ne peut pas faire ici."
+
+#: components/chat/PageActionCard.tsx:39
+msgid "The assistant gave invalid parameters for this action."
+msgstr "L’assistant a donné des paramètres invalides pour cette action."
+
+#: components/chat/PageActionCard.tsx:51
+msgid "Action not available"
+msgstr "Action indisponible"
