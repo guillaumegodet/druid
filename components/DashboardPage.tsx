@@ -354,7 +354,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     structureLabel: data?.lab ?? null,
     loading,
     tab,
-    visibleTabs: families.flatMap((f) => f.tabs.filter((x) => !lockedTabs.has(x.key)).map((x) => ({ key: x.key, label: t(x.label) }))),
+    // « Collaborations › Partners »: the tab label alone does not say which family it belongs to.
+    visibleTabs: families.flatMap((f) => f.tabs.filter((x) => !lockedTabs.has(x.key)).map((x) => ({
+      key: x.key,
+      label: f.tabs.length > 1 ? `${t(f.label)} › ${t(x.label)}` : t(x.label),
+    }))),
     goTo,
     range,
     bounds,
