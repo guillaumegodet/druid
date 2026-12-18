@@ -3,6 +3,7 @@ import { createRequire } from 'module';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { lingui } from '@lingui/vite-plugin';
+import tailwindcss from '@tailwindcss/vite';
 
 // Version, commit and date of the build (scripts/build-info.cjs, written by `npm run build`; computed
 // on the fly by the development server), compiled into the bundle for lib/buildInfo.ts.
@@ -22,6 +23,8 @@ export default defineConfig(() => {
         // imported directly (lib/i18n.ts) thanks to the Vite plugin.
         react({ babel: { plugins: ['@lingui/babel-plugin-lingui-macro'] } }),
         lingui(),
+        // Tailwind 4 (sources and theme declared in index.css).
+        tailwindcss(),
         {
           // Development routes of the Vite server (the Grist proxy that stood here went with the Grist storage).
           name: 'druid-dev-routes',

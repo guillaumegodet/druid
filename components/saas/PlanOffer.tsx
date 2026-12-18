@@ -76,7 +76,7 @@ export const QuoteDialog: React.FC<{ onClose: () => void; feature?: PlanFeature 
   const field = 'flex flex-col gap-1 text-[12px] font-semibold text-muted dark:text-[#c3beb0]';
   const input = 'input-soft py-1.5 text-sm font-normal';
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
       <div className="glass-card-strong w-full max-w-lg max-h-[90vh] overflow-auto p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]"
         onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={t`Request a quote`}>
         <div className="flex items-center justify-between">

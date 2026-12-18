@@ -91,7 +91,7 @@ const PublicationsModal: React.FC<{ entry: AhEntry; row: TimelineRow; onClose: (
   const name = row.name;
   // Portal: the block's glass card has a backdrop-filter, which would make `fixed` relative to the card.
   return createPortal(
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
       <div className="glass-card-strong w-full max-w-3xl p-5 flex flex-col gap-3 bg-white/95 dark:bg-[#33312c] max-h-[80vh]" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3">
           <h4 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]"><Trans>Publications affiliated to {name}</Trans></h4>
@@ -199,7 +199,7 @@ export const AffiliationHistorySection: React.FC<Props> = ({ researcher, onUpdat
         </div>
         {key && (
           <button type="button" onClick={refresh} disabled={refreshing} className="btn-pill text-[13px] disabled:opacity-50" title={t`Recompute now from the identifiers of the record (about ten seconds)`}>
-            <RefreshCw className={`w-4 h-4${refreshing ? ' animate-spin' : ''}`} /> {refreshing ? t`Computing…` : t`Refresh`}
+            <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} /> {refreshing ? t`Computing…` : t`Refresh`}
           </button>
         )}
       </div>

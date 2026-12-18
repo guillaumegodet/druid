@@ -32,12 +32,12 @@ const ListAvatar: React.FC<{ person: Researcher }> = ({ person }) => {
         referrerPolicy="no-referrer"
         loading="lazy"
         onError={() => setPhotoError(true)}
-        className="h-11 w-11 rounded-full object-cover flex-shrink-0"
+        className="h-11 w-11 rounded-full object-cover shrink-0"
       />
     );
   }
   return (
-    <div className={`h-11 w-11 rounded-full bg-gradient-to-br ${avatarGradient(person.displayName)} flex items-center justify-center font-disp font-bold text-base flex-shrink-0`}>
+    <div className={`h-11 w-11 rounded-full bg-linear-to-br/srgb ${avatarGradient(person.displayName)} flex items-center justify-center font-disp font-bold text-base shrink-0`}>
       {person.displayName.charAt(0)}
     </div>
   );
@@ -78,7 +78,7 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
             <th className="px-5 py-4 w-10 border-b border-ink/5 dark:border-white/5">
               <input
                 type="checkbox"
-                className="w-4 h-4 rounded accent-ink dark:accent-accent"
+                className="w-4 h-4 rounded-sm accent-ink dark:accent-accent"
                 checked={isAllSelected}
                 onChange={onToggleSelectAll}
               />
@@ -101,7 +101,7 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
               onClick={() => onSelectResearcher(person)}
             >
               <td className="px-5 py-4" onClick={e => { e.stopPropagation(); onToggleSelect(person.id); }}>
-                <input type="checkbox" className="w-4 h-4 rounded accent-ink dark:accent-accent" checked={selectedIds.has(person.id)} readOnly />
+                <input type="checkbox" className="w-4 h-4 rounded-sm accent-ink dark:accent-accent" checked={selectedIds.has(person.id)} readOnly />
               </td>
               <td className="px-5 py-4 whitespace-nowrap">
                 <div className="flex items-center">
@@ -119,7 +119,7 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
                       <span>{person.employment.grade || '—'}</span>
                       {person.employment.noResearchDuty && (
                         <span title={t`Support staff: set apart from the research staff`}
-                          className="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-bold uppercase bg-ink/5 text-muted dark:bg-white/10 dark:text-[#c9c3b5]">
+                          className="inline-flex items-center px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase bg-ink/5 text-muted dark:bg-white/10 dark:text-[#c9c3b5]">
                           <Trans>No research duty</Trans>
                         </span>
                       )}
@@ -131,13 +131,13 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
                 {person.affiliations.find(a => a.isPrimary)?.structureName ? (
                   <div className="inline-flex items-center gap-1.5 flex-wrap">
                     <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-[13px] font-semibold text-ink dark:text-[#e7e2d6]">
-                      <span className="w-2 h-2 rounded-full bg-[#7048e8] dark:bg-[#9a7bff] flex-shrink-0"></span>
+                      <span className="w-2 h-2 rounded-full bg-[#7048e8] dark:bg-[#9a7bff] shrink-0"></span>
                       {person.affiliations.find(a => a.isPrimary)?.structureName}
                     </span>
                     {/* Several teams possible (« A|B » in Grist) → one badge per team. */}
                     {String(person.affiliations.find(a => a.isPrimary)?.team || '').split('|').map((tm) => tm.trim()).filter(Boolean).map((tm) => (
                       <span key={tm} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-[13px] font-medium text-[#4b473e] dark:text-[#c9c4b6]">
-                        <span className="w-2 h-2 rounded-full bg-[#0ca678] dark:bg-[#63e6be] flex-shrink-0"></span>
+                        <span className="w-2 h-2 rounded-full bg-[#0ca678] dark:bg-[#63e6be] shrink-0"></span>
                         {tm}
                       </span>
                     ))}

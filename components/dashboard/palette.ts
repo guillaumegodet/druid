@@ -1,5 +1,5 @@
 // Dashboard dataviz palette — derived from the 2026 redesign tokens
-// (tailwind.config.js) then VALIDATED with the dataviz skill validator
+// (theme of index.css) then VALIDATED with the dataviz skill validator
 // (OKLCH luminance band, chroma floor, color-blindness separation
 // Machado adjacent ΔE ≥ 12, contrast ≥ 3:1 vs surface):
 //   light : surface #f9f6ef (white/60 card on cream background) — 4 PASS

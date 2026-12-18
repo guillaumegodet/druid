@@ -28,7 +28,7 @@ import type { LdapLookupOutcome } from './researchers/LdapUidLookup';
 
 /** Status badge overlaid on the hero photo (photo background → opaque pills). */
 const heroStatusPill =
-  'inline-flex items-center h-7 px-3 rounded-full text-xs font-semibold text-white border border-white/25 backdrop-blur-sm';
+  'inline-flex items-center h-7 px-3 rounded-full text-xs font-semibold text-white border border-white/25 backdrop-blur-xs';
 
 /** Props of the ResearcherDetail component */
 interface ResearcherDetailProps {
@@ -233,7 +233,7 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
             <button
               onClick={onBack}
               title={t`Back to the list`}
-              className="w-11 h-11 flex-shrink-0 rounded-full bg-white/80 dark:bg-white/10 border border-white/90 dark:border-white/15 flex items-center justify-center text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15 transition-colors"
+              className="w-11 h-11 shrink-0 rounded-full bg-white/80 dark:bg-white/10 border border-white/90 dark:border-white/15 flex items-center justify-center text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15 transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
@@ -316,19 +316,19 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
                 className="absolute inset-0 w-full h-full object-cover"
               />
             ) : (
-              <div className="absolute inset-0 bg-gradient-to-br from-[#3b5bdb] to-[#7048e8] flex items-center justify-center">
+              <div className="absolute inset-0 bg-linear-to-br/srgb from-[#3b5bdb] to-[#7048e8] flex items-center justify-center">
                 <span className="font-disp font-bold text-white/90 text-7xl tracking-tight select-none">{initials || '?'}</span>
               </div>
             )}
             {/* Readability veil + overlaid content */}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[rgba(20,16,6,.82)] pointer-events-none"></div>
+            <div className="absolute inset-0 bg-linear-to-b/srgb from-transparent via-transparent to-[rgba(20,16,6,.82)] pointer-events-none"></div>
             {/* « modifier » icon → photo URL input */}
             <button
               type="button"
               onClick={openPhotoEdit}
               title={t`Edit photo (URL)`}
               aria-label={t`Edit photo (URL)`}
-              className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white border border-white/30 backdrop-blur-sm flex items-center justify-center transition-colors"
+              className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white border border-white/30 backdrop-blur-xs flex items-center justify-center transition-colors"
             >
               <Pencil className="w-4 h-4" />
             </button>
@@ -413,7 +413,7 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
 
       {/* Photo editing panel (URL → Grist column photo_url, via « Enregistrer ») */}
       {photoEditOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={() => setPhotoEditOpen(false)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4" onClick={() => setPhotoEditOpen(false)}>
           <div
             className="w-full max-w-md rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden"
             onClick={(e) => e.stopPropagation()}
@@ -427,7 +427,7 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
 
             <div className="px-6 py-5 space-y-4">
               <div className="flex items-center gap-4">
-                <div className="w-20 h-20 rounded-2xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-[#3b5bdb] to-[#7048e8] flex items-center justify-center">
+                <div className="w-20 h-20 rounded-2xl overflow-hidden shrink-0 bg-linear-to-br/srgb from-[#3b5bdb] to-[#7048e8] flex items-center justify-center">
                   {photoDraftTrimmed && photoDraftValid ? (
                     <img key={photoDraftTrimmed} src={photoDraftTrimmed} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
                   ) : (

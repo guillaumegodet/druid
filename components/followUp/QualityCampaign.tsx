@@ -105,7 +105,7 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
   // Portal: the modal is opened from inside a glass card, whose backdrop-filter makes it the containing block of
   // `fixed` descendants — rendered in place, the overlay only covered the card and the dialog was clipped.
   return createPortal(
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
       <div className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden">
         <header className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
           <div className="flex items-center gap-3">

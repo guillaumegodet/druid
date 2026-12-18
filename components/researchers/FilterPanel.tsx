@@ -113,7 +113,7 @@ const ChipGroup: React.FC<{ label: string; options: Option[]; selected: string[]
 );
 
 const dateInput =
-  'h-8 px-3 rounded-full bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-[12.5px] font-semibold text-ink dark:text-[#f5f2ea] outline-none focus:border-accent-strong transition-colors dark:[color-scheme:dark]';
+  'h-8 px-3 rounded-full bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-[12.5px] font-semibold text-ink dark:text-[#f5f2ea] outline-hidden focus:border-accent-strong transition-colors dark:[color-scheme:dark]';
 
 const ID_KEYS: (keyof IdFilters)[] = ['orcid', 'hal', 'idref', 'scopus'];
 const ID_LABELS: Record<keyof IdFilters, string> = { orcid: 'ORCID', hal: 'HAL', idref: 'IdRef', scopus: 'Scopus' };
@@ -226,7 +226,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-light dark:text-[#8f897c]" />
         <input
           type="text"
-          className="w-full h-10 rounded-full bg-white/85 dark:bg-white/10 border border-white/90 dark:border-white/15 pl-11 pr-5 text-[14px] text-ink dark:text-[#f5f2ea] placeholder:text-muted-lighter dark:placeholder:text-[#8f897c] outline-none focus:border-accent-strong focus:ring-2 focus:ring-accent/40 shadow-pixel-sm transition-colors"
+          className="w-full h-10 rounded-full bg-white/85 dark:bg-white/10 border border-white/90 dark:border-white/15 pl-11 pr-5 text-[14px] text-ink dark:text-[#f5f2ea] placeholder:text-muted-lighter dark:placeholder:text-[#8f897c] outline-hidden focus:border-accent-strong focus:ring-2 focus:ring-accent/40 shadow-pixel-sm transition-colors"
           placeholder={t`Search for a researcher, a lab, an identifier…`}
           value={searchTerm}
           onChange={e => onSearchChange(e.target.value)}

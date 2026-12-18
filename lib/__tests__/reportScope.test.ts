@@ -94,7 +94,7 @@ describe('chart metadata (CHART_META)', () => {
     }
   });
 
-  it('sanitizes chart parameters: known keys only, rounded and clamped', () => {
+  it('sanitizes chart parameters: known keys only, rounded-sm and clamped', () => {
     expect(sanitizeChartParams('charte-scores', { thresholdPct: 140, other: 3 })).toEqual({ thresholdPct: 100 });
     expect(sanitizeChartParams('top-revues', { n: 12.4 })).toEqual({ n: 12 });
     expect(sanitizeChartParams('top-revues', { n: 'ten' })).toEqual({});

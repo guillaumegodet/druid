@@ -21,13 +21,10 @@ updates:
         patterns: ['@lingui/*']
     ignore:
       # Majors planned by hand: Lingui (catalog/macro migration), @types/node, which follows the Node
-      # version of the Docker image (an LTS line, not the newest release), and Tailwind (v4 moves the
-      # configuration into the CSS and needs its own PostCSS plugin: a migration, not a bump).
+      # version of the Docker image (an LTS line, not the newest release).
       - dependency-name: '@lingui/*'
         update-types: [version-update:semver-major]
       - dependency-name: '@types/node'
-        update-types: [version-update:semver-major]
-      - dependency-name: 'tailwindcss'
         update-types: [version-update:semver-major]
       # Vite and its React plugin move together (@vitejs/plugin-react 6 requires Vite 8, while the app is on
       # Vite 6): a lone plugin major cannot even install. The Vite 8 migration (Rolldown) is done by hand.

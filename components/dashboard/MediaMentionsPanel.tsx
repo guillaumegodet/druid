@@ -229,11 +229,11 @@ const ReviewQueue: React.FC<{ onDecided: () => void; onCountChange?: (n: number)
       <p className="text-xs text-muted dark:text-[#c3beb0]">
         <Plural value={items.filter((i) => i.status === 'en_attente' && !decided[i.id]).length} one="# pending mention" other="# pending mentions" />
         <Trans>, then the recent “auto” ones (to fix a false positive). Keyboard:</Trans>
-        <kbd className="px-1 mx-1 rounded bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15">↑↓</kbd>
+        <kbd className="px-1 mx-1 rounded-sm bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15">↑↓</kbd>
         <Trans>navigate,</Trans>
-        <kbd className="px-1 mx-1 rounded bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15">V</kbd>
+        <kbd className="px-1 mx-1 rounded-sm bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15">V</kbd>
         <Trans>validate,</Trans>
-        <kbd className="px-1 mx-1 rounded bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15">R</kbd>
+        <kbd className="px-1 mx-1 rounded-sm bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15">R</kbd>
         <Trans>reject.</Trans>
       </p>
       {items.map((m, idx) => {

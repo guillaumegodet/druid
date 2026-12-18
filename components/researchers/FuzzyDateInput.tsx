@@ -78,7 +78,7 @@ export const FuzzyDateInput: React.FC<FuzzyDateInputProps> = ({
         onFocus={() => { focused.current = true; }}
         onBlur={() => { focused.current = false; commit(text); }}
         onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); commit(text); } }}
-        className={`${className} w-full pr-8${invalid ? ' !border-[#e05a5a] !text-[#e05a5a]' : ''}`}
+        className={`${className} w-full pr-8 ${invalid ? ' !border-[#e05a5a] !text-[#e05a5a]' : ''}`}
       />
       <button
         type="button"
@@ -86,7 +86,7 @@ export const FuzzyDateInput: React.FC<FuzzyDateInputProps> = ({
         disabled={disabled}
         onClick={openPicker}
         title={t`Pick a full date from the calendar`}
-        className={`absolute right-1.5 p-0.5 rounded transition-colors ${dark ? 'text-white/45 hover:text-accent' : 'text-muted-faint hover:text-ink dark:text-[#8f897c] dark:hover:text-[#f5f2ea]'} disabled:opacity-40`}
+        className={`absolute right-1.5 p-0.5 rounded-sm transition-colors ${dark ? 'text-white/45 hover:text-accent' : 'text-muted-faint hover:text-ink dark:text-[#8f897c] dark:hover:text-[#f5f2ea]'} disabled:opacity-40`}
       >
         <CalendarDays className="w-3.5 h-3.5" />
       </button>

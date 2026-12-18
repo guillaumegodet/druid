@@ -104,7 +104,7 @@ function renderInline(text: string): React.ReactNode[] {
     }
     if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
       return (
-        <code key={i} className="px-1 py-0.5 rounded bg-ink/10 dark:bg-white/10 text-[12px]">
+        <code key={i} className="px-1 py-0.5 rounded-sm bg-ink/10 dark:bg-white/10 text-[12px]">
           {part.slice(1, -1)}
         </code>
       );
@@ -524,7 +524,7 @@ export const ChatWidget: React.FC = () => {
               }
             }}
             placeholder={t`Your question…`}
-            className="flex-1 resize-none max-h-28 rounded-xl bg-white dark:bg-white/10 border border-ink/10 dark:border-white/15 px-3 py-2 text-[13px] font-semibold outline-none focus:border-accent-strong placeholder:text-muted-faint"
+            className="flex-1 resize-none max-h-28 rounded-xl bg-white dark:bg-white/10 border border-ink/10 dark:border-white/15 px-3 py-2 text-[13px] font-semibold outline-hidden focus:border-accent-strong placeholder:text-muted-faint"
           />
           {streaming ? (
             <button

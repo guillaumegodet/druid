@@ -57,7 +57,7 @@ export const HistoryDialog: React.FC<{
     new Date(iso).toLocaleString(numberLocale(), { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
       <div
         className="glass-card-strong w-full max-w-3xl max-h-[85vh] overflow-auto p-5 flex flex-col gap-3 bg-white/95 dark:bg-[#33312c]"
         onClick={(e) => e.stopPropagation()}

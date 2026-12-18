@@ -76,7 +76,7 @@ export const ShareDialog: React.FC<{
   };
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
       <div
         className="glass-card-strong w-full max-w-lg max-h-[90vh] overflow-auto p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]"
         onClick={(e) => e.stopPropagation()}
@@ -126,7 +126,7 @@ export const ShareDialog: React.FC<{
                   type="button"
                   onClick={() => setShares((cur) => cur.filter((x) => x.grantee !== s.grantee))}
                   aria-label={t`Remove`}
-                  className="p-1.5 rounded hover:bg-ink/10 dark:hover:bg-white/10"
+                  className="p-1.5 rounded-sm hover:bg-ink/10 dark:hover:bg-white/10"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -176,7 +176,7 @@ export const ShareDialog: React.FC<{
         </section>
 
         <div className="flex items-center gap-2 text-xs">
-          <code className="flex-1 truncate px-2 py-1.5 rounded bg-ink/5 dark:bg-white/10">{link}</code>
+          <code className="flex-1 truncate px-2 py-1.5 rounded-sm bg-ink/5 dark:bg-white/10">{link}</code>
           <button
             type="button"
             className="btn-pill h-8 px-3 text-[12px]"

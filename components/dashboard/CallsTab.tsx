@@ -130,7 +130,7 @@ const ProjectView: React.FC = () => {
         onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); submit(); } }}
         rows={6}
         placeholder={t`E.g. We study how coastal towns can adapt to erosion and sea-level rise, combining shoreline monitoring by drones, hydrodynamic models and interviews with local stakeholders…`}
-        className="w-full rounded-xl bg-white dark:bg-white/10 border border-ink/10 dark:border-white/15 px-3 py-2 text-[13px] text-ink dark:text-[#f5f2ea] outline-none focus:border-accent-strong"
+        className="w-full rounded-xl bg-white dark:bg-white/10 border border-ink/10 dark:border-white/15 px-3 py-2 text-[13px] text-ink dark:text-[#f5f2ea] outline-hidden focus:border-accent-strong"
       />
       <button
         type="button"

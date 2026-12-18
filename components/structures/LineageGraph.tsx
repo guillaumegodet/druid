@@ -98,7 +98,7 @@ export const LineageGraph: React.FC<LineageGraphProps> = ({ currentStructure }) 
                  <path d="M 0 16 L 64 16" stroke="currentColor" strokeWidth="2" fill="none" strokeDasharray="6 5" strokeLinecap="round" />
               </svg>
               <div className="px-4 py-3 rounded-2xl border border-dashed border-ink/30 dark:border-white/30 bg-transparent">
-                 <div className="w-24 h-4 rounded bg-ink/10 dark:bg-white/10"></div>
+                 <div className="w-24 h-4 rounded-sm bg-ink/10 dark:bg-white/10"></div>
               </div>
            </div>
         </div>

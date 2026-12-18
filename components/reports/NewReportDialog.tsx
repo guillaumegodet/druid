@@ -164,7 +164,7 @@ export const NewReportDialog: React.FC<{
   const label = 'w-24 font-semibold text-ink dark:text-[#f5f2ea]';
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
       <div
         className="glass-card-strong w-full max-w-2xl max-h-[90vh] overflow-auto p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]"
         onClick={(e) => e.stopPropagation()}

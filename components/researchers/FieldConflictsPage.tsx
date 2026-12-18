@@ -124,7 +124,7 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
                       ? <button type="button" onClick={() => onOpenResearcher(c.recordId!, c.uid)} className="font-semibold text-ink dark:text-[#f5f2ea] hover:underline">{c.name}</button>
                       : <span className="font-semibold text-ink dark:text-[#f5f2ea]">{c.name}</span>}
                     {c.labs.length > 0 && <span className="text-muted dark:text-[#8f897c]">{c.labs.join(', ')}</span>}
-                    <span className="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light">{scheme}</span>
+                    <span className="px-1.5 py-0.5 rounded-sm text-[11px] font-semibold bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light">{scheme}</span>
                   </div>
                   <div className="mt-2">
                     {c.kind === 'brought_again'
@@ -162,7 +162,7 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
                   ? <button type="button" onClick={() => onOpenResearcher(c.recordId!, c.uid)} className="font-semibold text-ink dark:text-[#f5f2ea] hover:underline">{c.name}</button>
                   : <span className="font-semibold text-ink dark:text-[#f5f2ea]">{c.name}</span>}
                 {c.labs.length > 0 && <span className="text-muted dark:text-[#8f897c]">{c.labs.join(', ')}</span>}
-                <span className="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light">{fieldLabel}</span>
+                <span className="px-1.5 py-0.5 rounded-sm text-[11px] font-semibold bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light">{fieldLabel}</span>
               </div>
               <div className="mt-2 grid gap-1">
                 <div><Trans>Correction: <strong>{shown}</strong> (by {by} on {on})</Trans></div>
@@ -224,7 +224,7 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
                 return (
                   <div key={imp.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-ink/10 dark:border-white/10 bg-white/40 dark:bg-white/[.04] px-3 py-2 text-[12px]">
                     <span className="font-semibold text-ink dark:text-[#f5f2ea]">{imp.label || fieldSourceName(i18n, imp.source)}</span>
-                    <span className="px-1.5 py-0.5 rounded text-[11px] bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light">{fieldSourceName(i18n, imp.source)}</span>
+                    <span className="px-1.5 py-0.5 rounded-sm text-[11px] bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light">{fieldSourceName(i18n, imp.source)}</span>
                     <span className="text-muted dark:text-[#8f897c]"><Trans>{when} by {who}</Trans></span>
                     {imp.undoneAt
                       ? <span className="text-muted dark:text-[#8f897c] italic"><Trans>cancelled on {undoneOn} by {undoneBy}</Trans></span>

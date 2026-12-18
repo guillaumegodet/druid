@@ -1,6 +1,153 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Tailwind 4. Sources listed explicitly: automatic detection would also scan help/, docs-site/ and the
+   JSON caches at the root, the memory peak of the Docker build that endangered Neo4j on 2026-09-30 (the
+   former tailwind.config.js "content" list). */
+@import "tailwindcss" source(none);
+@source "./index.html";
+@source "./*.{ts,tsx}";
+@source "./components";
+@source "./hooks";
+@source "./lib";
+
+/* Same selector as Tailwind 3's class strategy, `:is(.dark *)`: it keeps the specificity of the
+   former dark: classes, so that dark: still wins over hover: or focus: on the same element. */
+@custom-variant dark (&:is(.dark *));
+
+/* Values of the former tailwind.config.js, unchanged (2026 redesign palette, cream and soft yellow). */
+@theme {
+  --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
+  /* "pixel" kept as a legacy alias: now points to the display font */
+  --font-pixel: 'Schibsted Grotesk', system-ui, sans-serif;
+  --font-disp: 'Schibsted Grotesk', system-ui, sans-serif;
+
+  --color-ink: #1c1b19;
+  --color-accent: #f4d24a;
+  --color-accent-strong: #eec93f;
+  --color-cream-50: #f6f0da;
+  --color-cream-100: #f4f0e6;
+  --color-cream-200: #f2e8ce;
+  --color-cream-300: #f0ede4;
+  --color-cream-400: #e7e3d8;
+  --color-cream-500: #cfcabd;
+  --color-muted: #6f6a5e;
+  --color-muted-light: #8c8677;
+  --color-muted-lighter: #9a9486;
+  --color-muted-faint: #b3ad9f;
+  --color-primary-light: #9a7bff;
+  --color-primary: #7048e8;
+  --color-primary-dark: #1c1b19;
+  --color-background: #f4f0e6;
+  --color-surface: #ffffff;
+  /* Old "pixel-*" tokens remapped to the new palette (compat with existing classes) */
+  --color-pixel-blue: #3b5bdb;
+  --color-pixel-gray: #9a9486;
+  --color-pixel-pink: #e76f9a;
+  --color-pixel-teal: #2ea066;
+  --color-pixel-cyan: #20a4a4;
+  --color-pixel-yellow: #f4d24a;
+  --color-pixel-violet: #7048e8;
+  --color-pixel-red: #d64545;
+  --color-pixel-teal-dark: #1f7a4d;
+  --color-pixel-raspberry: #b23b3b;
+  /* Statuses */
+  --color-status-internal: #1f7a4d;
+  --color-status-external: #9a6a12;
+  --color-status-leaving: #b23b3b;
+  /* External identifiers */
+  --color-orcid: #A6CE39;
+  --color-scopus: #E9711C;
+
+  /* Tailwind 3 values of the default-palette shades in use: Tailwind 4 redefines them in oklch, slightly
+     more saturated. Kept as they were until the semantic colors of lot 2 replace them. */
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-amber-900: #78350f;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+  --color-emerald-900: #064e3b;
+  --color-red-50: #fef2f2;
+  --color-red-200: #fecaca;
+  --color-red-300: #fca5a5;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-red-800: #991b1b;
+  --color-red-900: #7f1d1d;
+  --color-rose-50: #fff1f2;
+  --color-rose-100: #ffe4e6;
+  --color-rose-200: #fecdd3;
+  --color-rose-300: #fda4af;
+  --color-rose-400: #fb7185;
+  --color-rose-500: #f43f5e;
+  --color-rose-700: #be123c;
+  --color-rose-800: #9f1239;
+  --color-rose-900: #881337;
+  --color-sky-100: #e0f2fe;
+  --color-sky-200: #bae6fd;
+  --color-sky-300: #7dd3fc;
+  --color-sky-500: #0ea5e9;
+  --color-sky-600: #0284c7;
+  --color-sky-800: #075985;
+  --color-sky-900: #0c4a6e;
+  --color-stone-200: #e7e5e4;
+  --color-stone-700: #44403c;
+
+  /* Tailwind 3 line heights: fixed rem values, where Tailwind 4 uses ratios. With ratios, a text-3xl title
+     whose size is overridden by md:text-[38px] grew from 36 to 45.6 px, and children inherited a ratio
+     instead of a height. */
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+  --text-5xl--line-height: 1;
+  --text-6xl--line-height: 1;
+  --text-7xl--line-height: 1;
+  --text-8xl--line-height: 1;
+  --text-9xl--line-height: 1;
+
+  /* Soft shadows (the "pixel" names are kept for compat) */
+  --shadow-pixel: 0 12px 30px -22px rgba(50, 42, 15, 0.5);
+  --shadow-pixel-hover: 0 20px 44px -26px rgba(50, 42, 15, 0.55);
+  --shadow-soft: 0 12px 30px -22px rgba(50, 42, 15, 0.5);
+  --shadow-soft-lg: 0 24px 54px -28px rgba(50, 42, 15, 0.55);
+  --shadow-nav-active: 0 12px 26px -14px rgba(20, 16, 6, 0.6);
+
+  --radius-card: 20px;
+  --radius-panel: 24px;
+  --radius-hero: 28px;
+}
+
+/* Tailwind 3 defaults that Tailwind 4 changed, restored so that the screens look the same:
+   gray border when no color is given (v4: currentColor), gray placeholder (v4: text color at 50 %),
+   pointer cursor on buttons (v4: default cursor). */
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    border-color: #e5e7eb;
+  }
+  input::placeholder, textarea::placeholder {
+    color: #9ca3af;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 @layer base {
   /* Native widgets (<select> option lists, calendars, scrollbars)
@@ -110,7 +257,7 @@
 
   .input-soft {
     @apply w-full box-border rounded-xl bg-white dark:bg-white/10 border border-ink/10 dark:border-white/15
-      px-3 py-2 text-sm font-semibold text-ink dark:text-[#f5f2ea] outline-none
+      px-3 py-2 text-sm font-semibold text-ink dark:text-[#f5f2ea] outline-hidden
       focus:border-accent-strong focus:ring-2 focus:ring-accent/40 transition-colors;
   }
 

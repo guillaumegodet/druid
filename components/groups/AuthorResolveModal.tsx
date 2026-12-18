@@ -68,7 +68,7 @@ export const AuthorResolveModal: React.FC<{
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
       <div className="rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 p-7 w-full max-w-2xl max-h-[85vh] flex flex-col">
         <div className="flex items-start justify-between mb-1">
           <h3 className="font-disp text-xl font-bold tracking-tight text-ink dark:text-[#f5f2ea]">

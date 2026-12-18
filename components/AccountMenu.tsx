@@ -24,7 +24,7 @@ const UserAvatar: React.FC<{ size?: 'sm' | 'md' }> = ({ size = 'sm' }) => {
   const initials = userInfo?.name?.substring(0, 2).toUpperCase() || '??';
   const dims = size === 'md' ? 'w-10 h-10 text-[14px]' : 'w-8 h-8 text-[13px]';
   return (
-    <div className={`${dims} shrink-0 rounded-full bg-gradient-to-br from-[#3b5bdb] to-[#7048e8] text-white flex items-center justify-center font-disp font-bold`}>
+    <div className={`${dims} shrink-0 rounded-full bg-linear-to-br/srgb from-[#3b5bdb] to-[#7048e8] text-white flex items-center justify-center font-disp font-bold`}>
       {initials}
     </div>
   );

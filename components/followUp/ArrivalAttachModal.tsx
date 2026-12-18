@@ -75,7 +75,7 @@ export const ArrivalAttachModal: React.FC<Props> = ({ arrival, labs, structures,
   const name = `${arrival.lastName.toUpperCase()} ${arrival.firstName}`.trim();
   // Portal: opened from the LDAP panel, inside glass cards whose backdrop-filter would contain a `fixed` overlay.
   return createPortal(
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={busy ? undefined : onClose}>
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-xs p-4" onClick={busy ? undefined : onClose}>
       <div className="w-full max-w-lg max-h-[90vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden" onClick={(e) => e.stopPropagation()}>
         <header className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
           <div>
