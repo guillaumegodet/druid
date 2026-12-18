@@ -84,8 +84,6 @@ export {
   checkStorageEnv, jobStorageFromEnv, jobContext, tablesFromEnv, closeDatabases,
 } from '../lib/directory/jobStorage';
 export { acceptedTypesFromEnv, graphActionsModeFromEnv } from '../lib/graph/publisher';
-/** Origin of a write request (header X-Druid-Origin), for the routes of server.cjs (tasks). */
-export { originOfHeader } from '../lib/auditOrigin';
 
 /**
  * Session access (server.cjs parseDruidAccess) → scope; null without an authenticated user. A service token reads the
