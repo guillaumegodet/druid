@@ -329,8 +329,8 @@ export const TasksApi = {
     request<{ task: Task }>('/api/tasks', { method: 'POST', body: JSON.stringify(input) }).then((d) => d.task),
   patch: (id: number, patch: TaskPatchInput) =>
     request<{ task: Task }>(`/api/tasks/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }).then((d) => d.task),
-  transition: (id: number, statut: TaskStatus, extra: { motif?: string; resolution?: string } = {}) =>
-    request<{ task: Task }>(`/api/tasks/${id}/transition`, { method: 'POST', body: JSON.stringify({ statut, ...extra }) }).then((d) => d.task),
+  transition: (id: number, statut: TaskStatus, extra: { motif?: string; resolution?: string } = {}, origin?: AuditOrigin) =>
+    request<{ task: Task }>(`/api/tasks/${id}/transition`, { method: 'POST', body: JSON.stringify({ statut, ...extra }) }, origin).then((d) => d.task),
   /** « I don't know »: to the central team with a note, or (`back`, super admin) back to the lab. */
   handOver: (id: number, body: { note?: string; back?: boolean }) =>
     request<{ task: Task }>(`/api/tasks/${id}/handover`, { method: 'POST', body: JSON.stringify(body) }).then((d) => d.task),

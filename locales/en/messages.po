@@ -19965,3 +19965,68 @@ msgstr "unnamed author"
 #: components/researchers/RecordHistorySection.tsx:116
 msgid "by the assistant"
 msgstr "by the assistant"
+
+#: components/researchers/tasksAgent.ts:126
+msgid "Filter the tasks"
+msgstr "Filter the tasks"
+
+#. placeholder {0}: shown.rows.length
+#: components/researchers/tasksAgent.ts:149
+msgid "tasks filtered: {0}"
+msgstr "tasks filtered: {0}"
+
+#: components/researchers/tasksAgent.ts:156
+msgid "Open a task"
+msgstr "Open a task"
+
+#. placeholder {0}: taskHeadline(task)
+#: components/researchers/tasksAgent.ts:168
+msgid "task opened: {0}"
+msgstr "task opened: {0}"
+
+#: components/researchers/tasksAgent.ts:176
+msgid "Open the record of a task"
+msgstr "Open the record of a task"
+
+#. placeholder {0}: task.nom || task.uid_dyna
+#: components/researchers/tasksAgent.ts:184
+msgid "record opened: {0}"
+msgstr "record opened: {0}"
+
+#: components/researchers/tasksAgent.ts:189
+msgid "Change the status of a task"
+msgstr "Change the status of a task"
+
+#. placeholder {0}: taskHeadline(task)
+#. placeholder {1}: i18n._(STATUS_LABELS[to])
+#: components/researchers/tasksAgent.ts:213
+msgid "task « {0} »: {1}"
+msgstr "task « {0} »: {1}"
+
+#: components/researchers/tasksAgent.ts:222
+msgid "Confirm a departure"
+msgstr "Confirm a departure"
+
+#: components/researchers/tasksAgent.ts:243
+msgid "departure of {name} confirmed: {value}"
+msgstr "departure of {name} confirmed: {value}"
+
+#: components/researchers/tasksAgent.ts:250
+msgid "My follow-up: tasks"
+msgstr "My follow-up: tasks"
+
+#: components/researchers/tasksAgent.ts:250
+msgid "Tasks to process"
+msgstr "Tasks to process"
+
+#: components/researchers/tasksAgent.ts:260
+msgid "Which departures are waiting for a date?"
+msgstr "Which departures are waiting for a date?"
+
+#: components/researchers/tasksAgent.ts:261
+msgid "Explain the open task"
+msgstr "Explain the open task"
+
+#: components/researchers/tasksAgent.ts:262
+msgid "Show the tasks of the LS2N on hold"
+msgstr "Show the tasks of the LS2N on hold"

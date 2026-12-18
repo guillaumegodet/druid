@@ -31,6 +31,21 @@ export function findByName<T>(items: T[], query: string, names: (item: T) => str
   }));
 }
 
+/**
+ * Values of a filter from what the model wrote: each one must name exactly one known value (case, accents and word
+ * order ignored), else the action fails with the known values, so that the model can ask or try again.
+ */
+export function resolveNames(known: string[], wanted: string[], what: string): string[] {
+  return wanted.map((w) => {
+    const found = findByName(known, w, (k) => [k]);
+    if (found.length === 1) return found[0];
+    const sample = (found.length ? found : known).slice(0, 15).join(', ');
+    throw new Error(found.length
+      ? `several ${what} match « ${w} »: ${sample} — ask which one`
+      : `no ${what} matches « ${w} » in the list; known: ${sample}${known.length > 15 ? ', …' : ''}`);
+  });
+}
+
 /** Short label of a researcher for the model and the chat: « Jeanne Martin (LS2N) ». */
 export function researcherLabel(r: Researcher): string {
   const lab = r.affiliations.find((a) => a.isPrimary)?.structureName || r.affiliations[0]?.structureName;

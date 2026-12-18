@@ -43,6 +43,9 @@ export interface PageAction<S extends z.ZodType = z.ZodType> {
   /** The action opens another screen: the calls that follow it in the same answer are not run (they were chosen
    * for the screen being left), and the next request waits for the new screen to connect. */
   navigates?: boolean;
+  /** Throws when the call cannot succeed on the screen as it is (a write the user would approve in vain): run before
+   * the approval is asked, its message goes back to the model. */
+  check?: (args: z.infer<S>) => void;
   run: (args: z.infer<S>) => PageActionResult | void | Promise<PageActionResult | void>;
 }
 
@@ -298,6 +301,15 @@ export async function runToolCall(call: ToolCall, options: RunToolCallOptions): 
   if (!checked.success) {
     update({ error: `invalid_arguments: ${describeIssues(checked.error)}` });
     return { ...record };
+  }
+
+  if (action.check) {
+    try {
+      action.check(checked.data);
+    } catch (err) {
+      update({ error: (err as Error)?.message || String(err) });
+      return { ...record };
+    }
   }
 
   if (action.kind === 'write') {
