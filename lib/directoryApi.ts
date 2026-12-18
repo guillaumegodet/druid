@@ -119,8 +119,8 @@ export const DirectoryApi = {
     send<{ updated: number }>('PATCH', 'people/no-research-duty', { recordIds, value }),
   setOpenalexId: (recordId: number, openalexId: string): Promise<unknown> =>
     send('PATCH', `people/${recordId}/openalex-id`, { openalexId }),
-  confirmMemberships: async (entries: MembershipListEntry[]): Promise<number> =>
-    (await send<{ updated: number }>('POST', 'people/confirmations', { entries })).updated,
+  confirmMemberships: async (entries: MembershipListEntry[], origin?: AuditOrigin): Promise<number> =>
+    (await send<{ updated: number }>('POST', 'people/confirmations', { entries }, origin)).updated,
   markAbesSent: async (entries: { recordId: number; hash: string }[], date: string): Promise<number> =>
     (await send<{ updated: number }>('POST', 'abes-exports', { entries, date })).updated,
   duplicates: (): Promise<DuplicatesDiff> => fetchJson('duplicates'),

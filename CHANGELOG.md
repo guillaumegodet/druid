@@ -28,7 +28,14 @@ données à exécuter au déploiement).
 - **Historique des modifications de la fiche.** Un bloc « Modifications », replié en bas de la fiche, liste les
   derniers changements de la fiche, de ses identifiants, appartenances, équipes, liens et tâches : date, auteur et
   champs touchés (jamais leurs valeurs). Les changements faits par l'assistant, après accord, portent la mention « par
-  l'assistant » ; l'assistant n'écrit pas encore en base, cette mention servira à ses prochaines actions.
+  l'assistant ».
+- **L'assistant sur les tâches (« À traiter » et « Mon suivi »).** Il filtre la liste (statut, labo, famille, type,
+  recherche), ouvre une tâche et l'explique (pourquoi elle existe, quoi faire), ouvre la fiche concernée. Il peut aussi
+  changer le statut d'une tâche (en cours, en attente avec son motif, faite, abandonnée) et confirmer un départ avec sa
+  date (fin des appartenances ouvertes du labo, puis tâche close). Ces deux écritures passent par une carte
+  « Appliquer / Ne pas appliquer » : rien n'est écrit sans le clic, et une demande impossible (statut interdit, fiche
+  sans appartenance ouverte, date illisible) est refusée avant même de demander l'accord. Le journal d'audit et
+  l'historique de la fiche les marquent « par l'assistant ».
 
 ### Modifié
 - **Structures : boutons, champs, cartes et couleurs du design system.** Liste des structures, fiche (identification,

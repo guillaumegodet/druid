@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { TasksApi, countOpenTasks, isHandedOver, type Task, type TaskCreateInput, type TaskPatchInput, type TaskStatus } from '../lib/tasks';
 import { apiErrorText } from '../lib/apiErrors';
+import type { AuditOrigin } from '../lib/auditOrigin';
 
 /**
  * State of the « À traiter › Tâches » tab (docs/domaines/taches-doublons.md): the task
@@ -32,8 +33,9 @@ export function useTasks(enabled: boolean, keepHandedOver = true) {
     setTasks((prev) => [task, ...(prev ?? [])]);
     return task;
   }, []);
-  const transition = useCallback(async (id: number, statut: TaskStatus, extra?: { motif?: string; resolution?: string }) => {
-    replace(await TasksApi.transition(id, statut, extra));
+  /** `origin`: the page assistant made the change (audit log). */
+  const transition = useCallback(async (id: number, statut: TaskStatus, extra?: { motif?: string; resolution?: string }, origin?: AuditOrigin) => {
+    replace(await TasksApi.transition(id, statut, extra, origin));
   }, []);
   const patch = useCallback(async (id: number, p: TaskPatchInput) => { replace(await TasksApi.patch(id, p)); }, []);
   const handOver = useCallback(async (id: number, body: { note?: string; back?: boolean }) => {

@@ -28,6 +28,11 @@ import { stepTask, taskAfterClose } from '../../lib/taskPanel';
 import { Spinner } from '../ui/spinner';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../ui/dropdown-menu';
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
+import { usePageAgent } from '../../hooks/usePageAgent';
+import { hasCapability } from '../../lib/auth';
+import { DirectoryApi } from '../../lib/directoryApi';
+import { membershipsToEnd } from '../../lib/followUpActions';
+import { buildTasksAgent, type TaskAgentFilters } from './tasksAgent';
 
 interface Props {
   state: TasksState;
@@ -176,10 +181,10 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
     setNotice(x ? `${taskHeadline(x)}${x.nom ? ` (${x.nom})` : ''} — ${what}` : what);
     setOpenId(next);
   };
-  const panelTransition: TasksState['transition'] = async (id, statut, extra) => {
+  const panelTransition: TasksState['transition'] = async (id, statut, extra, origin) => {
     const inList = rows.some((x) => x.id === id);
     const next = taskAfterClose(rows, id);
-    await transition(id, statut, extra);
+    await transition(id, statut, extra, origin);
     if (inList && !inStatusView(statusView, statut)) leaveTask(id, next, i18n._(STATUS_LABELS[statut]));
   };
   const panelHandOver: TasksState['handOver'] = async (id, body) => {
@@ -224,6 +229,41 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
   const canBatchDepartures = !light && !!onResearchersChanged && batchDepartures.length > 0;
   const canMergeSeries = !light && !!onMergeSeries && mergeSeries.length > 0;
 
+  // The assistant (« This page » mode): filters, opens and explains the tasks; changes a status or confirms a departure
+  // after approval, through the same routes as the panel, audited as its writes.
+  const agentFilters: TaskAgentFilters = { status: statusView, lab: labFilter, family: familyFilter, type: typeFilter, query };
+  const liveRef = useRef({ filters: agentFilters, rows });
+  liveRef.current = { filters: agentFilters, rows };
+  const departureBlocker = (x: Task): string => {
+    if (!isOpenStatus(x.statut)) return 'the task is closed';
+    const r = resolveResearcher(x);
+    if (!r) return 'the record of the task is not loaded: open it to correct it';
+    return membershipsToEnd(r, x.labo).length ? '' : 'no open membership of this lab on the record: correct it on the record';
+  };
+  usePageAgent(hasCapability('HAS_PAGE_CHAT') && tasks ? buildTasksAgent({
+    light,
+    filters: agentFilters,
+    applyFilters: (f) => {
+      setStatusView(f.status); setLabFilter(f.lab); setFamilyFilter(f.family); setTypeFilter(f.type); setQuery(f.query);
+    },
+    labs: labOptions.map((o) => o.lab),
+    families: families.map(([family]) => family),
+    types: typeOptions.map(([type]) => type),
+    rows,
+    openTask,
+    openTaskById: (id) => { setNotice(''); setOpenId(id); },
+    openRecord: onOpenResearcher,
+    transition: (id, status, extra) => panelTransition(id, status, extra, 'assistant'),
+    confirmDeparture: onResearchersChanged ? async (x, value) => {
+      const ends = membershipsToEnd(resolveResearcher(x)!, x.labo);
+      await DirectoryApi.confirmMemberships(ends.map((recordId) => ({ recordId, endDate: value })), 'assistant');
+      await panelTransition(x.id, 'fait', { resolution: t`Departure confirmed, end of membership ${value}` }, 'assistant');
+      afterRecordWritten();
+    } : null,
+    departureBlocker,
+    live: () => liveRef.current,
+  }) : null);
+
   const selectCls = 'h-9 py-1 text-[13px] w-auto';
   const statusViewLabel = (v: TaskStatusView): string => (v === 'todo' ? i18n._(STATUS_LABELS.a_faire)
     : v === 'waiting' ? i18n._(STATUS_LABELS.en_attente) : v === 'closed' ? t({ message: 'Closed', context: 'tasks' }) : v === 'open' ? t`Open (to do and waiting)` : t`All statuses`);
@@ -239,7 +279,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
       {/* The filters scroll with the list: kept above the scrolling area, they left the tasks only the lower half of
           a laptop screen. The page banner shrinks as soon as the list scrolls (useCompactHeader in TodoPage). */}
       <div ref={scrollRef} className="flex-1 overflow-auto px-4 md:px-7 pb-6 space-y-4" data-page-scroll>
-      <div className="pt-2 flex flex-wrap items-center gap-2">
+      <div className="pt-2 flex flex-wrap items-center gap-2" data-agent-target="task-filters">
         <div role="group" aria-label={t`Status`} className="inline-flex p-1 rounded-full bg-ink/5 dark:bg-white/10">
           {SEGMENTED_STATUS_VIEWS.map((v) => (
             <button key={v} type="button" aria-pressed={statusView === v} onClick={() => setStatusView(v)}
@@ -396,7 +436,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
             {rows.length === 0 ? (
               <p className="text-[13px] text-muted-foreground py-8 text-center"><Trans>No task matches these filters.</Trans></p>
             ) : (
-              <div className="min-w-0 rounded-2xl border border-border overflow-hidden bg-white/40 dark:bg-white/[.04]">
+              <div className="min-w-0 rounded-2xl border border-border overflow-hidden bg-white/40 dark:bg-white/[.04]" data-agent-target="task-list">
                 <table className="w-full text-[13px]">
                   <thead className="text-[11px] uppercase tracking-wide text-muted-foreground bg-white/60 dark:bg-white/5">
                     <tr>
@@ -448,7 +488,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
             )}
             {openTask && (
               // Beside the list on a wide screen, kept in sight while the list scrolls; above it on a narrow one.
-              <div ref={panelRef} style={{ '--task-panel-max-h': scrollHeight ? `${scrollHeight - 16}px` : '70vh' } as React.CSSProperties}
+              <div ref={panelRef} data-agent-target="task-panel" style={{ '--task-panel-max-h': scrollHeight ? `${scrollHeight - 16}px` : '70vh' } as React.CSSProperties}
                 className="order-first xl:order-none xl:sticky xl:top-2 xl:max-h-[var(--task-panel-max-h)] xl:overflow-auto rounded-2xl border border-border bg-white/70 dark:bg-white/[.05] shadow-soft p-4">
                 <TaskPanel key={openTask.id} task={openTask} position={openIndex >= 0 ? { index: openIndex, total: rows.length } : null}
                   onStep={step} onClose={() => setOpenId(null)} me={me} light={light} researcher={resolveResearcher(openTask)}

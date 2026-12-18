@@ -7,7 +7,7 @@
 import { z } from 'zod';
 import { t } from '@lingui/core/macro';
 import { flashHighlight, pageAction, type PageAction, type PageAgent } from '../../lib/pageAgent';
-import { findByName } from '../../lib/globalPageActions';
+import { resolveNames } from '../../lib/globalPageActions';
 import { fuzzyDateLowerBound, fuzzyDateUpperBound, normalizeFuzzyDate } from '../../lib/dates';
 import { EMPLOYER_EXTERNAL, EMPLOYER_HOME, EMPLOYER_NONE, INTERNAL_SHORTCUT } from '../../lib/presenceFilter';
 import { MEMBERSHIP_NONE } from '../../lib/membershipFilter';
@@ -71,21 +71,6 @@ const SORT_KEYS: Record<string, SortKey> = { name: 'displayName', presence: 'sta
 
 const invert = <K extends string, V extends string>(map: Record<K, V>, value: string): K | undefined =>
   (Object.keys(map) as K[]).find((k) => map[k] === value);
-
-/**
- * Values of a filter from what the model wrote: each one must name exactly one known value (case, accents and word
- * order ignored), else the action fails with the known values, so that the model can ask or try again.
- */
-function resolveNames(known: string[], wanted: string[], what: string): string[] {
-  return wanted.map((w) => {
-    const found = findByName(known, w, (k) => [k]);
-    if (found.length === 1) return found[0];
-    const sample = (found.length ? found : known).slice(0, 15).join(', ');
-    throw new Error(found.length
-      ? `several ${what} match « ${w} »: ${sample} — ask which one`
-      : `no ${what} matches « ${w} » in the list; known: ${sample}${known.length > 15 ? ', …' : ''}`);
-  });
-}
 
 /** A fuzzy date of the model as a bound of the period filter (`from` → first day, `to` → last day). */
 function periodBound(value: string | undefined, side: 'from' | 'to'): string {

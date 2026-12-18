@@ -41,6 +41,7 @@ export function usePageAgent(agent: PageAgent | null): void {
           get label() { return now().label; },
           get description() { return now().description; },
           get params() { return now().params; },
+          get check() { return now().check; },
           run: (args: never) => now().run(args),
         };
       }) as PageAction[],
