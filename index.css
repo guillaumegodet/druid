@@ -20,7 +20,6 @@
   --font-disp: 'Schibsted Grotesk', system-ui, sans-serif;
 
   --color-ink: #1c1b19;
-  --color-accent: #f4d24a;
   --color-accent-strong: #eec93f;
   --color-cream-50: #f6f0da;
   --color-cream-100: #f4f0e6;
@@ -28,15 +27,10 @@
   --color-cream-300: #f0ede4;
   --color-cream-400: #e7e3d8;
   --color-cream-500: #cfcabd;
-  --color-muted: #6f6a5e;
-  --color-muted-light: #8c8677;
-  --color-muted-lighter: #9a9486;
   --color-muted-faint: #b3ad9f;
-  --color-primary-light: #9a7bff;
-  --color-primary: #7048e8;
-  --color-primary-dark: #1c1b19;
-  --color-background: #f4f0e6;
-  --color-surface: #ffffff;
+  /* Former "primary" violet (provenance badges, some links): "primary" is now the shadcn/ui role */
+  --color-violet: #7048e8;
+  --color-violet-light: #9a7bff;
   /* Old "pixel-*" tokens remapped to the new palette (compat with existing classes) */
   --color-pixel-blue: #3b5bdb;
   --color-pixel-gray: #9a9486;
@@ -134,6 +128,88 @@
   --radius-hero: 28px;
 }
 
+/* Semantic colors, light and dark (shadcn/ui names plus Druid additions). A class such as text-foreground
+   follows the mode by itself: no dark: twin to write. Contrast measured against the cream page
+   (#f4f0e6) and the glass cards (white 60 %) in light mode, the dark page (#201e1a) and white 5 % cards
+   in dark mode: text colors reach 4.5:1 (WCAG AA), muted-faint is kept for non-text marks. */
+:root {
+  --background: #f4f0e6;
+  --foreground: #1c1b19;
+  /* Two levels of secondary text: same gray in light mode (the lightest one that still reaches 4.5:1),
+     distinct in dark mode */
+  --foreground-secondary: #6f6a5e;
+  --muted-foreground: #6f6a5e;
+  --muted: rgb(28 27 25 / 0.05);
+  --card: rgb(255 255 255 / 0.6);
+  --card-foreground: #1c1b19;
+  --popover: #ffffff;
+  --popover-foreground: #1c1b19;
+  --primary: #1c1b19;
+  --primary-foreground: #ffffff;
+  --secondary: rgb(255 255 255 / 0.75);
+  --secondary-foreground: #1c1b19;
+  --accent: #f4d24a;
+  --accent-foreground: #1c1b19;
+  --destructive: #b23b3b;
+  --success: #1f7a4d;
+  --warning: #9a6a12;
+  --link: #7048e8;
+  --border: rgb(28 27 25 / 0.1);
+  --input: rgb(28 27 25 / 0.1);
+  /* Keyboard focus outline: 3:1 against the page in both modes */
+  --ring: #1c1b19;
+}
+
+.dark {
+  --background: #201e1a;
+  --foreground: #f5f2ea;
+  --foreground-secondary: #c3beb0;
+  --muted-foreground: #a8a293;
+  --muted: rgb(255 255 255 / 0.06);
+  --card: rgb(255 255 255 / 0.05);
+  --card-foreground: #f5f2ea;
+  --popover: #2b2a26;
+  --popover-foreground: #f5f2ea;
+  --primary: #f4d24a;
+  --primary-foreground: #1c1b19;
+  --secondary: rgb(255 255 255 / 0.1);
+  --secondary-foreground: #f5f2ea;
+  --accent: #f4d24a;
+  --accent-foreground: #1c1b19;
+  --destructive: #f08c8c;
+  --success: #5fd39a;
+  --warning: #f0c266;
+  --link: #f4d24a;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.15);
+  --ring: #f4d24a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-link: var(--link);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
 /* Tailwind 3 defaults that Tailwind 4 changed, restored so that the screens look the same:
    gray border when no color is given (v4: currentColor), gray placeholder (v4: text color at 50 %),
    pointer cursor on buttons (v4: default cursor). */
@@ -146,6 +222,15 @@
   }
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
+  }
+}
+
+/* Visible keyboard focus on every clickable element (none had one). Utilities such as outline-hidden
+   still win: form fields keep their own focus ring. :focus-visible leaves mouse clicks unchanged. */
+@layer base {
+  :is(a, button, summary, [role="button"], [role="tab"], [role="menuitem"], [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
@@ -178,7 +263,7 @@
   }
 
   body {
-    @apply text-ink font-sans;
+    @apply text-foreground font-sans;
     background: linear-gradient(158deg, #f4f0e6 0%, #f6f0da 60%, #f2e8ce 100%);
     background-attachment: fixed;
     position: relative;
@@ -186,7 +271,6 @@
   }
 
   .dark body {
-    @apply text-[#f5f2ea];
     background: radial-gradient(120% 90% at 80% 0%, #2a2823 0%, #201e1a 60%, #17150f 100%);
     background-attachment: fixed;
   }
@@ -231,7 +315,7 @@
   .btn-pill {
     @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full font-disp font-semibold text-sm
       bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15
-      text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15 transition-colors;
+      text-foreground hover:bg-white dark:hover:bg-white/15 transition-colors;
   }
 
   .btn-pill-dark {
@@ -246,7 +330,7 @@
   }
 
   .section-label {
-    @apply text-xs font-bold uppercase text-muted-lighter dark:text-[#8f897c];
+    @apply text-xs font-bold uppercase text-muted-foreground;
     letter-spacing: 0.09em;
   }
 
@@ -257,27 +341,27 @@
 
   .input-soft {
     @apply w-full box-border rounded-xl bg-white dark:bg-white/10 border border-ink/10 dark:border-white/15
-      px-3 py-2 text-sm font-semibold text-ink dark:text-[#f5f2ea] outline-hidden
+      px-3 py-2 text-sm font-semibold text-foreground outline-hidden
       focus:border-accent-strong focus:ring-2 focus:ring-accent/40 transition-colors;
   }
 
-  /* Pastilles de statut */
+  /* Status pills */
   .status-pill-internal {
     @apply inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-semibold
-      bg-[rgba(46,160,102,.16)] text-[#1f7a4d] dark:bg-[rgba(46,160,102,.22)] dark:text-[#5fd39a];
+      bg-[rgba(46,160,102,.16)] text-success dark:bg-[rgba(46,160,102,.22)];
   }
 
   .status-pill-external {
     @apply inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-semibold
-      bg-[rgba(224,158,42,.18)] text-[#9a6a12] dark:bg-[rgba(224,158,42,.22)] dark:text-[#f0c266];
+      bg-[rgba(224,158,42,.18)] text-warning dark:bg-[rgba(224,158,42,.22)];
   }
 
   .status-pill-leaving {
     @apply inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-semibold
-      bg-[rgba(214,69,69,.14)] text-[#b23b3b] dark:bg-[rgba(214,69,69,.22)] dark:text-[#f08c8c];
+      bg-[rgba(214,69,69,.14)] text-destructive dark:bg-[rgba(214,69,69,.22)];
   }
 
-  /* Badges identifiants externes */
+  /* External identifier badges */
   .id-badge {
     @apply inline-flex items-center h-6 px-2.5 rounded-lg text-[11px] font-bold;
   }

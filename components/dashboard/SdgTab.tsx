@@ -221,19 +221,19 @@ const SdgPeerSection: React.FC<{ dataset: DashboardDataset; range: YearRange }> 
   return (
     <div className="flex flex-col gap-3">
       <div className="px-1">
-        <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]"><Trans>Vs the peer group</Trans></h3>
-        <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+        <h3 className="font-disp font-semibold text-[15px] text-foreground"><Trans>Vs the peer group</Trans></h3>
+        <p className="text-xs text-muted-foreground mt-0.5">
           <Trans>
             Share of each goal in the local corpus compared with its share among the universities selected in the Benchmark view (« Compare with chosen universities »). The peers are read from OpenAlex, all years and all fields, one request per institution, then cached server-side.
           </Trans>
         </p>
       </div>
       {selectedPeerRors.length === 0 ? (
-        <div className="glass-card p-4 text-sm text-muted-light dark:text-[#8f897c]">
+        <div className="glass-card p-4 text-sm text-muted-foreground">
           <Trans>First select a peer group in the Benchmark view (Impact family).</Trans>
         </div>
       ) : selectedPeerRors.length > MAX_PEER_RORS ? (
-        <div className="glass-card p-4 text-sm text-muted-light dark:text-[#8f897c]">
+        <div className="glass-card p-4 text-sm text-muted-foreground">
           <Trans>Group of {fmtNumber(selectedPeerRors.length)} institutions too large for this on-demand computation (max {MAX_PEER_RORS}) — reduce the selection in the Benchmark view.</Trans>
         </div>
       ) : (
@@ -242,14 +242,14 @@ const SdgPeerSection: React.FC<{ dataset: DashboardDataset; range: YearRange }> 
             type="button"
             onClick={fetchPeers}
             disabled={loading}
-            className="pill w-fit px-4 py-1.5 text-sm bg-accent/25 dark:bg-accent/15 text-ink dark:text-[#f5f2ea] hover:bg-accent/40 dark:hover:bg-accent/25 disabled:opacity-50 disabled:cursor-wait cursor-pointer"
+            className="pill w-fit px-4 py-1.5 text-sm bg-accent/25 dark:bg-accent/15 text-foreground hover:bg-accent/40 dark:hover:bg-accent/25 disabled:opacity-50 disabled:cursor-wait cursor-pointer"
           >
             {loading ? tr`Computing…` : peerData ? tr`Recompute for the current selection` : tr`Compare with these ${fmtNumber(selectedPeerRors.length)} peers`}
           </button>
           {error && <div className="text-sm text-red-600 dark:text-red-400">{error}</div>}
           {signature.length > 0 && <SdgPeerSignatureChart data={signature} peerCount={selectedPeerRors.length} />}
           {peerData && signature.length === 0 && !loading && !error && (
-            <div className="glass-card p-4 text-sm text-muted-light dark:text-[#8f897c]">
+            <div className="glass-card p-4 text-sm text-muted-foreground">
               <Trans>No goal with enough local publications over the selected period, or no goal known for the peer group.</Trans>
             </div>
           )}
@@ -264,15 +264,15 @@ const ImpactTable: React.FC<{ agg: SdgAggregates; onOpenList?: (filters: PubFilt
   return (
     <div className="glass-card flex flex-col">
       <div className="px-5 pt-4 pb-3">
-        <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]"><Trans>Open access and impact by goal</Trans></h3>
-        <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+        <h3 className="font-disp font-semibold text-[15px] text-foreground"><Trans>Open access and impact by goal</Trans></h3>
+        <p className="text-xs text-muted-foreground mt-0.5">
           <Trans>Same rules as the Impact tab: FWCI mean on the publications with a value, top 10 % among them.</Trans>
         </p>
       </div>
       <div className="overflow-x-auto px-2 pb-2">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-light dark:text-[#8f897c]">
+            <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
               <th className="px-3 py-2"><Trans>Goal</Trans></th>
               <th className="px-3 py-2 text-right"><Trans>Publications</Trans></th>
               <th className="px-3 py-2 text-right"><Trans>Open access</Trans></th>
@@ -284,13 +284,13 @@ const ImpactTable: React.FC<{ agg: SdgAggregates; onOpenList?: (filters: PubFilt
           <tbody>
             {agg.impact.map((r) => (
               <tr key={r.id} className="border-t border-ink/5 dark:border-white/5">
-                <td className="px-3 py-2 text-ink dark:text-[#f5f2ea]">
+                <td className="px-3 py-2 text-foreground">
                   <span className="inline-flex items-center gap-2">
                     <span className="inline-flex w-7 h-7 shrink-0 items-center justify-center rounded-sm text-[11px] font-bold text-white" style={{ background: sdgColor(r.id) }}>{r.id}</span>
                     <a href={sdgUrl(r.id)} target="_blank" rel="noreferrer" className="hover:underline" title={tr`UN page of the goal`}>{sdgTitle(r.id)}</a>
                   </span>
                 </td>
-                <td className="px-3 py-2 text-right font-semibold text-ink dark:text-[#f5f2ea]">
+                <td className="px-3 py-2 text-right font-semibold text-foreground">
                   {onOpenList ? (
                     <button type="button" className="hover:underline" onClick={() => onOpenList({ sdg: r.id })}>{fmtNumber(r.count)}</button>
                   ) : fmtNumber(r.count)}
@@ -328,7 +328,7 @@ export const SdgTab: React.FC<{
 
   if (!hasAny) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+      <div className="glass-card p-6 text-sm text-muted-foreground">
         <Trans>No Sustainable Development Goal in this export: regenerate the dashboard of the structure (druid-biblio harvests the OpenAlex field since 2026-10-22).</Trans>
       </div>
     );
@@ -337,12 +337,12 @@ export const SdgTab: React.FC<{
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-start justify-between gap-3 px-1">
-        <p className="text-sm text-muted dark:text-[#c3beb0] max-w-3xl">
+        <p className="text-sm text-foreground-secondary max-w-3xl">
           <Trans>
             Goals assigned by OpenAlex to each publication (Aurora classifier, only the goals above its threshold). About half of a corpus carries a goal: the untagged publications are not missing data. A publication counts in each of its goals.
           </Trans>
         </p>
-        <label className="flex items-center gap-2 text-[13px] text-ink dark:text-[#f5f2ea] cursor-pointer select-none whitespace-nowrap">
+        <label className="flex items-center gap-2 text-[13px] text-foreground cursor-pointer select-none whitespace-nowrap">
           <input type="checkbox" className="accent-ink" checked={excludeHealth} onChange={(e) => setExcludeHealth(e.target.checked)} />
           <Trans>Excluding SDG 3 (health)</Trans>
         </label>
@@ -407,7 +407,7 @@ export const SdgTab: React.FC<{
                 className={`px-3 py-1 rounded-full text-[12px] font-semibold border transition-colors ${
                   groupMode === k
                     ? 'bg-ink text-white border-ink dark:bg-[#f5f2ea] dark:text-[#1c1a14] dark:border-[#f5f2ea]'
-                    : 'bg-white/60 dark:bg-white/10 border-ink/10 dark:border-white/15 text-muted dark:text-[#c3beb0] hover:text-ink dark:hover:text-[#f5f2ea]'
+                    : 'bg-white/60 dark:bg-white/10 border-ink/10 dark:border-white/15 text-foreground-secondary hover:text-foreground'
                 }`}
               >
                 {label}
@@ -436,7 +436,7 @@ export const SdgTab: React.FC<{
 
       <ImpactTable agg={agg} onOpenList={onOpenList} />
       <SdgPeerSection dataset={dataset} range={range} />
-      <p className="text-xs text-muted-light dark:text-[#8f897c] px-1">
+      <p className="text-xs text-muted-foreground px-1">
         <Trans>Official titles and colours of the United Nations. The figures are not comparable with rankings built on other classifiers (THE Impact Rankings, SciVal).</Trans>
       </p>
     </div>

@@ -233,13 +233,13 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
             <button
               onClick={onBack}
               title={t`Back to the list`}
-              className="w-11 h-11 shrink-0 rounded-full bg-white/80 dark:bg-white/10 border border-white/90 dark:border-white/15 flex items-center justify-center text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15 transition-colors"
+              className="w-11 h-11 shrink-0 rounded-full bg-white/80 dark:bg-white/10 border border-white/90 dark:border-white/15 flex items-center justify-center text-foreground hover:bg-white dark:hover:bg-white/15 transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
-            <div className="text-sm text-muted dark:text-[#8f897c] truncate">
+            <div className="text-sm text-muted-foreground truncate">
               <Trans>People</Trans> <span className="text-muted-faint">/</span>{' '}
-              <span className="text-ink dark:text-[#f5f2ea] font-semibold">{researcher.lastName} {researcher.firstName}</span>
+              <span className="text-foreground font-semibold">{researcher.lastName} {researcher.firstName}</span>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
@@ -283,7 +283,7 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
                 onClick={() => setDeleteOpen(true)}
                 disabled={isSaving}
                 title={t`Delete this record and all its memberships (restorable from the merge log)`}
-                className="btn-pill text-[#b23b3b] dark:text-[#f08c8c] disabled:opacity-50"
+                className="btn-pill text-destructive disabled:opacity-50"
               >
                 <Trash2 className="w-4 h-4" /> <Trans>Delete</Trans>
               </button>
@@ -419,10 +419,10 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
-              <h3 className="font-disp text-lg font-bold text-ink dark:text-[#f5f2ea] flex items-center gap-2">
+              <h3 className="font-disp text-lg font-bold text-foreground flex items-center gap-2">
                 <Pencil className="w-5 h-5" /> <Trans>Profile photo</Trans>
               </h3>
-              <button onClick={() => setPhotoEditOpen(false)} className="w-9 h-9 rounded-full flex items-center justify-center text-muted hover:bg-ink/5 dark:text-[#8f897c] dark:hover:bg-white/10 transition-colors"><X className="w-5 h-5" /></button>
+              <button onClick={() => setPhotoEditOpen(false)} className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:bg-ink/5 dark:hover:bg-white/10 transition-colors"><X className="w-5 h-5" /></button>
             </div>
 
             <div className="px-6 py-5 space-y-4">
@@ -434,13 +434,13 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
                     <span className="font-disp font-bold text-white/90 text-2xl select-none">{initials || '?'}</span>
                   )}
                 </div>
-                <p className="text-sm text-muted dark:text-[#8f897c]">
+                <p className="text-sm text-muted-foreground">
                   <Trans>Enter the address (http/https) of a public image: lab page, directory, HAL… Leave empty to fall back to the initials.</Trans>
                 </p>
               </div>
 
               <label className="block">
-                <span className="block text-xs text-muted-lighter dark:text-[#8f897c] mb-1"><Trans>Photo URL</Trans></span>
+                <span className="block text-xs text-muted-foreground mb-1"><Trans>Photo URL</Trans></span>
                 <input
                   type="url"
                   autoFocus
@@ -451,10 +451,10 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
                   className="input-soft"
                 />
                 {!photoDraftValid && (
-                  <span className="block mt-1 text-xs text-[#b23b3b] dark:text-[#f08c8c]"><Trans>The URL must start with http:// or https://.</Trans></span>
+                  <span className="block mt-1 text-xs text-destructive"><Trans>The URL must start with http:// or https://.</Trans></span>
                 )}
               </label>
-              <p className="text-xs text-muted-light dark:text-[#8f897c]">
+              <p className="text-xs text-muted-foreground">
                 <Trans>The change will be saved (photo_url field) when you click “Save”.</Trans>
               </p>
             </div>
@@ -463,7 +463,7 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
               {localResearcher.photoUrl ? (
                 <button
                   onClick={() => applyPhoto('')}
-                  className="inline-flex items-center justify-center h-10 px-4 rounded-full font-disp font-semibold text-sm bg-[rgba(214,69,69,.14)] text-[#b23b3b] hover:bg-[rgba(214,69,69,.22)] dark:text-[#f08c8c] transition-colors"
+                  className="inline-flex items-center justify-center h-10 px-4 rounded-full font-disp font-semibold text-sm bg-[rgba(214,69,69,.14)] text-destructive hover:bg-[rgba(214,69,69,.22)] transition-colors"
                 >
                   <Trans>Remove photo</Trans>
                 </button>

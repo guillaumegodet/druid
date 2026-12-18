@@ -29,7 +29,7 @@ interface Props {
 const today = () => new Date().toISOString().slice(0, 10);
 
 const ActionPill: React.FC<{ action: AbesAction }> = ({ action }) => {
-  if (!action) return <span className="text-muted-light dark:text-[#6f6a60]">—</span>;
+  if (!action) return <span className="text-muted-foreground dark:text-[#6f6a60]">—</span>;
   const cls =
     action === 'AJOUT' ? 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200'
     : action === 'MAJ_DATES' ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200'
@@ -40,8 +40,8 @@ const ActionPill: React.FC<{ action: AbesAction }> = ({ action }) => {
 
 const Stat: React.FC<{ label: React.ReactNode; value: React.ReactNode; accent?: boolean }> = ({ label, value, accent }) => (
   <div className="rounded-2xl bg-white/70 dark:bg-white/5 border border-white/70 dark:border-white/10 px-4 py-3">
-    <div className={`font-disp text-2xl font-bold tabular-nums ${accent ? 'text-ink dark:text-accent' : 'text-ink dark:text-[#f5f2ea]'}`}>{value}</div>
-    <div className="text-[12px] text-muted dark:text-[#8f897c] mt-0.5">{label}</div>
+    <div className={`font-disp text-2xl font-bold tabular-nums ${accent ? 'text-ink dark:text-accent' : 'text-foreground'}`}>{value}</div>
+    <div className="text-[12px] text-muted-foreground mt-0.5">{label}</div>
   </div>
 );
 
@@ -152,7 +152,7 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
 
   const actionRows = diff ? Object.entries(diff.stats.actions).sort((a, b) => b[1] - a[1]) : [];
   const preview = diff ? diff.enrichissements.slice(0, 20) : [];
-  const checkbox = 'flex items-center gap-2 text-[13px] text-ink dark:text-[#f5f2ea] cursor-pointer select-none';
+  const checkbox = 'flex items-center gap-2 text-[13px] text-foreground cursor-pointer select-none';
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
@@ -161,13 +161,13 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
           <div className="flex items-center gap-3">
             <BookMarked className="w-5 h-5 text-ink dark:text-accent" />
             <div>
-              <h2 className="font-disp text-lg font-bold tracking-tight text-ink dark:text-[#f5f2ea]"><Trans>ABES export — IdRef enrichment</Trans></h2>
-              <p className="text-[12px] text-muted-light dark:text-[#8f897c]">
+              <h2 className="font-disp text-lg font-bold tracking-tight text-foreground"><Trans>ABES export — IdRef enrichment</Trans></h2>
+              <p className="text-[12px] text-muted-foreground">
                 <Trans>Identifiers (035), affiliations (510) and notes (340) known to Druid but missing from IdRef records. Scope = the filtered list ({researchers.length} records).</Trans>
               </p>
             </div>
           </div>
-          <button onClick={onClose} className="p-2 rounded-full hover:bg-ink/5 dark:hover:bg-white/10 text-muted dark:text-[#8f897c]"><X className="w-5 h-5" /></button>
+          <button onClick={onClose} className="p-2 rounded-full hover:bg-ink/5 dark:hover:bg-white/10 text-muted-foreground"><X className="w-5 h-5" /></button>
         </header>
 
         <div className="flex-1 overflow-auto px-6 py-5 space-y-5">
@@ -192,7 +192,7 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
           </div>
 
           {!diff ? (
-            <div className="flex items-center gap-2 text-[13px] text-muted dark:text-[#8f897c] py-8 justify-center">
+            <div className="flex items-center gap-2 text-[13px] text-muted-foreground py-8 justify-center">
               <Loader2 className="w-4 h-4 animate-spin" /> <Trans>Loading structures, institutions and the IdRef cache…</Trans>
             </div>
           ) : (
@@ -208,14 +208,14 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
               </div>
 
               {diff.stats.sansCache > 0 && (
-                <p className="text-[12px] text-muted dark:text-[#8f897c]">
+                <p className="text-[12px] text-muted-foreground">
                   <Trans>{diff.stats.sansCache} records have an IdRef but their notice has not been re-read: run “Align IdRef → Verify existing” then reopen this export.</Trans>
                 </p>
               )}
 
               <div className="flex flex-wrap gap-2">
                 {actionRows.map(([k, v]) => (
-                  <span key={k} className="inline-flex items-center gap-1.5 rounded-full bg-white/70 dark:bg-white/5 border border-white/70 dark:border-white/10 px-3 py-1 text-[12px] font-mono text-ink dark:text-[#f5f2ea]">
+                  <span key={k} className="inline-flex items-center gap-1.5 rounded-full bg-white/70 dark:bg-white/5 border border-white/70 dark:border-white/10 px-3 py-1 text-[12px] font-mono text-foreground">
                     {k} <b className="tabular-nums">{v}</b>
                   </span>
                 ))}
@@ -223,7 +223,7 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
 
               <div className="rounded-2xl border border-white/70 dark:border-white/10 overflow-x-auto bg-white/50 dark:bg-white/5">
                 <table className="min-w-full text-[12.5px]">
-                  <thead className="text-[11px] uppercase tracking-wide text-muted dark:text-[#8f897c]">
+                  <thead className="text-[11px] uppercase tracking-wide text-muted-foreground">
                     <tr>
                       <th className="text-left px-3 py-2"><Trans>Person</Trans></th>
                       <th className="text-left px-3 py-2">PPN</th>
@@ -239,7 +239,7 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
                   <tbody>
                     {preview.map((row) => (
                       <tr key={row.id_local} className="border-t border-ink/5 dark:border-white/5 align-top">
-                        <td className="px-3 py-2 whitespace-nowrap text-ink dark:text-[#f5f2ea]">{row.nom} {row.prenom}</td>
+                        <td className="px-3 py-2 whitespace-nowrap text-foreground">{row.nom} {row.prenom}</td>
                         <td className="px-3 py-2 font-mono">{row.ppn}</td>
                         <td className="px-3 py-2"><ActionPill action={row.orcid_action} /></td>
                         <td className="px-3 py-2"><ActionPill action={row.idhal_action} /></td>
@@ -247,16 +247,16 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
                         <td className="px-3 py-2 whitespace-nowrap"><ActionPill action={row.etab_action} />{row.etab2_ppn && <> <ActionPill action={row.etab2_action} /></>}</td>
                         <td className="px-3 py-2"><span className="whitespace-nowrap">{row.labo_nom ? `${row.labo_nom.slice(0, 40)}${row.labo_nom.length > 40 ? '…' : ''} ` : ''}</span><ActionPill action={row.labo_action} />{row.labo2_ppn && <> <ActionPill action={row.labo2_action} /></>}</td>
                         <td className="px-3 py-2"><ActionPill action={row.note_340_action} /></td>
-                        <td className="px-3 py-2 text-muted dark:text-[#8f897c] max-w-[280px]">{row.commentaire}</td>
+                        <td className="px-3 py-2 text-muted-foreground max-w-[280px]">{row.commentaire}</td>
                       </tr>
                     ))}
                     {preview.length === 0 && (
-                      <tr><td colSpan={9} className="px-3 py-6 text-center text-muted dark:text-[#8f897c]"><Trans>No row to send with these options.</Trans></td></tr>
+                      <tr><td colSpan={9} className="px-3 py-6 text-center text-muted-foreground"><Trans>No row to send with these options.</Trans></td></tr>
                     )}
                   </tbody>
                 </table>
                 {diff.enrichissements.length > preview.length && (
-                  <div className="px-3 py-2 text-[11px] text-muted dark:text-[#8f897c] border-t border-ink/5 dark:border-white/5">
+                  <div className="px-3 py-2 text-[11px] text-muted-foreground border-t border-ink/5 dark:border-white/5">
                     <Trans>Preview of the first {preview.length} rows out of {diff.enrichissements.length}.</Trans>
                   </div>
                 )}
@@ -266,7 +266,7 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
         </div>
 
         <footer className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-t border-ink/5 dark:border-white/5">
-          <div className="text-[12px] text-muted dark:text-[#8f897c]">
+          <div className="text-[12px] text-muted-foreground">
             {marked !== null
               ? <>
                   <Trans>{marked} records marked as sent on {extractionDate}.</Trans>
@@ -274,7 +274,7 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
                 </>
               : <>
                   <Trans>Workbook: sheets enrichissements, conflits, sans_notice, structures.</Trans>{' '}
-                  <a href={helpUrl('/guides/identifiants/export-abes/', i18n.locale)} target="_blank" rel="noreferrer" className="underline hover:text-ink dark:hover:text-[#f5f2ea]">
+                  <a href={helpUrl('/guides/identifiants/export-abes/', i18n.locale)} target="_blank" rel="noreferrer" className="underline hover:text-foreground">
                     <Trans>Format and action vocabulary</Trans>
                   </a>
                 </>}

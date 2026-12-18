@@ -24,7 +24,7 @@ const PresenceChip: React.FC<{ presence?: Presence }> = ({ presence }) => {
       return <span className="status-pill-leaving">● {t(PRESENCE_LABELS[presence])}</span>;
     case Presence.PARTI:
       return (
-        <span className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-semibold bg-ink/10 text-muted dark:bg-white/10 dark:text-[#8f897c]">
+        <span className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-semibold bg-ink/10 text-muted-foreground dark:bg-white/10">
           ● {t(PRESENCE_LABELS[presence])}
         </span>
       );
@@ -44,8 +44,8 @@ export const LdapAccountMark: React.FC<{ state?: LdapAccountState; onDark?: bool
   const tone = onDark
     ? 'bg-white/20 text-white border border-white/30'
     : state === 'closing'
-      ? 'bg-[rgba(214,69,69,.12)] text-[#b23b3b] dark:text-[#f08c8c]'
-      : 'bg-white border border-ink/10 text-muted dark:bg-white/5 dark:border-white/10 dark:text-[#c9c3b5]';
+      ? 'bg-[rgba(214,69,69,.12)] text-destructive'
+      : 'bg-white border border-border text-muted-foreground dark:bg-white/5 dark:text-[#c9c3b5]';
   return (
     <span title={t(LDAP_ACCOUNT_LABELS[state])} className={`inline-flex items-center gap-1 h-7 px-2 rounded-full text-[11px] font-semibold ${tone}`}>
       <KeyRound className="w-3 h-3" />{state === 'closing' ? t`closing` : 'LDAP'}
@@ -70,8 +70,8 @@ export const ConfirmationMark: React.FC<{ affiliations?: Affiliation[]; now?: Da
     stale ? t`⚠ Confirmation more than 18 months old — to confirm again` : null,
   ].filter(Boolean).join('\n');
   const tone = stale
-    ? 'bg-[rgba(224,158,42,.18)] text-[#9a6a12] dark:bg-[rgba(224,158,42,.22)] dark:text-[#f0c266]'
-    : 'bg-white border border-[rgba(46,160,102,.4)] text-[#1f7a4d] dark:bg-white/5 dark:border-[rgba(95,211,154,.35)] dark:text-[#5fd39a]';
+    ? 'bg-[rgba(224,158,42,.18)] text-warning dark:bg-[rgba(224,158,42,.22)]'
+    : 'bg-white border border-[rgba(46,160,102,.4)] text-success dark:bg-white/5 dark:border-[rgba(95,211,154,.35)]';
   return (
     <span title={tooltip} className={`inline-flex items-center gap-1 h-7 px-2.5 rounded-full text-xs font-semibold ${tone}`}>
       {stale ? <ShieldAlert className="w-3 h-3" /> : <ShieldCheck className="w-3 h-3" />}

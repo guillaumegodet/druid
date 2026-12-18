@@ -34,15 +34,15 @@ const EtprSection: React.FC<{ kpis: OverviewKpis; etpr: number }> = ({ kpis, etp
   const cell = (label: string, value: number, detail: React.ReactNode) => (
     <div className="glass-card-strong p-4 flex flex-col gap-1.5">
       <div className="flex items-start justify-between gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-wide text-muted-light dark:text-[#8f897c]">
+        <span className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
           {label}
         </span>
-        <Gauge className="w-4 h-4 text-muted-lighter dark:text-[#8f897c]" />
+        <Gauge className="w-4 h-4 text-muted-foreground" />
       </div>
-      <div className="font-disp font-bold text-[26px] leading-none text-ink dark:text-[#f5f2ea]">
+      <div className="font-disp font-bold text-[26px] leading-none text-foreground">
         {value.toLocaleString(numberLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
       </div>
-      <div className="text-xs text-muted-light dark:text-[#8f897c]">{detail}</div>
+      <div className="text-xs text-muted-foreground">{detail}</div>
     </div>
   );
   return (
@@ -60,7 +60,7 @@ const EtprSection: React.FC<{ kpis: OverviewKpis; etpr: number }> = ({ kpis, etp
           <>{kpis.conf.toLocaleString(numberLocale())} {t`conf.`} · {etpr.toLocaleString(numberLocale())} ETPR · <Plural value={kpis.nbYears} one="# year" other="# years" /></>,
         )}
       </div>
-      <p className="text-[11px] text-muted-lighter dark:text-[#8f897c] px-1">
+      <p className="text-[11px] text-muted-foreground px-1">
         <Trans>
           RICL = journal articles indexed in Scimago (proxy for “international peer-reviewed journal”); conference papers do not distinguish national / international. Research FTE entered in the structure configuration.
         </Trans>

@@ -40,7 +40,7 @@ const PROFILE_FIELDS: { key: ProfileKey; label: MessageDescriptor; placeholder: 
 const toHref = (v: string) => (v.startsWith('http') ? v : `https://${v}`);
 
 const labelCls =
-  'text-[11px] uppercase tracking-[.06em] text-muted-lighter dark:text-[#8f897c]';
+  'text-[11px] uppercase tracking-[.06em] text-muted-foreground';
 
 /** An editable row: title + field + open button when a URL is entered. */
 const LinkField: React.FC<{
@@ -67,7 +67,7 @@ const LinkField: React.FC<{
           target="_blank"
           rel="noopener noreferrer"
           title={t`Open: ${label}`}
-          className="w-9 h-9 shrink-0 rounded-full flex items-center justify-center text-muted hover:bg-ink/5 dark:text-[#8f897c] dark:hover:bg-white/10 transition-colors"
+          className="w-9 h-9 shrink-0 rounded-full flex items-center justify-center text-muted-foreground hover:bg-ink/5 dark:hover:bg-white/10 transition-colors"
         >
           <ExternalLink className="w-4 h-4" />
         </a>
@@ -97,7 +97,7 @@ export const DigitalIdentitySection: React.FC<{
 
   return (
     <div className="glass-card p-5 flex flex-col gap-5">
-      <h4 className="font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea] flex items-center gap-2">
+      <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
         <IdCard className="w-4 h-4" />
         <Trans>Digital identity</Trans>
       </h4>
@@ -106,11 +106,11 @@ export const DigitalIdentitySection: React.FC<{
         <>
           {/* Public social media — tracked by media monitoring */}
           <div className="flex flex-col gap-3">
-            <div className="flex items-center gap-2 text-ink dark:text-[#f5f2ea]">
+            <div className="flex items-center gap-2 text-foreground">
               <Share2 className="w-3.5 h-3.5 opacity-70" />
               <span className="text-[13px] font-semibold"><Trans>Social media accounts</Trans></span>
             </div>
-            <p className="text-[11px] text-muted-lighter dark:text-[#8f897c] -mt-1.5">
+            <p className="text-[11px] text-muted-foreground -mt-1.5">
               <Trans>
                 Declared public accounts (Bluesky, Mastodon, YouTube channel, podcast, blog, LinkedIn): once entered here, they become sources tracked by the media watch.
               </Trans>
@@ -130,7 +130,7 @@ export const DigitalIdentitySection: React.FC<{
 
           {/* Academic profiles & public CVs */}
           <div className="flex flex-col gap-3">
-            <div className="flex items-center gap-2 text-ink dark:text-[#f5f2ea]">
+            <div className="flex items-center gap-2 text-foreground">
               <GraduationCap className="w-3.5 h-3.5 opacity-70" />
               <span className="text-[13px] font-semibold"><Trans>Profiles & CV</Trans></span>
             </div>
@@ -145,7 +145,7 @@ export const DigitalIdentitySection: React.FC<{
                 />
               ))}
             </div>
-            <p className="text-[11px] text-muted-lighter dark:text-[#8f897c]">
+            <p className="text-[11px] text-muted-foreground">
               <Trans>These links are saved with the record (“Save” button at the top).</Trans>
             </p>
           </div>
@@ -154,7 +154,7 @@ export const DigitalIdentitySection: React.FC<{
         <div>
           <div className={`${labelCls} mb-1.5`}><Trans>Declared accounts & profiles</Trans></div>
           {readonlyLinks.length === 0 ? (
-            <p className="text-xs text-muted dark:text-[#c3beb0]"><Trans>No link declared.</Trans></p>
+            <p className="text-xs text-foreground-secondary"><Trans>No link declared.</Trans></p>
           ) : (
             <div className="flex flex-wrap gap-1.5">
               {readonlyLinks.map((a) => (
@@ -163,7 +163,7 @@ export const DigitalIdentitySection: React.FC<{
                   href={toHref(a.url)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-ink dark:text-[#f5f2ea] hover:shadow-soft transition-shadow"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-foreground hover:shadow-soft transition-shadow"
                 >
                   {a.label}
                   <ExternalLink className="w-3 h-3 opacity-50" />

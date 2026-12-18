@@ -31,7 +31,7 @@ interface NavPillProps {
 
 /** Count next to a label of the bar (« Mon suivi »); nothing at zero. */
 const NavBadge: React.FC<{ n?: number | null }> = ({ n }) => (n
-  ? <span className="px-1.5 py-0.5 rounded-full bg-[rgba(231,111,154,.2)] text-[#b23b3b] dark:text-[#f08c8c] text-[11px] font-bold tabular-nums">{fmtNumber(n)}</span>
+  ? <span className="px-1.5 py-0.5 rounded-full bg-[rgba(231,111,154,.2)] text-destructive text-[11px] font-bold tabular-nums">{fmtNumber(n)}</span>
   : null);
 
 // Pills of the top bar (from 1280 px wide, tighter below 1536 px); the icon is only shown in the
@@ -59,7 +59,7 @@ const MenuItem: React.FC<NavPillProps> = ({ active, onClick, icon, label, badge 
     className={`w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-disp text-[15px] text-left transition-colors ${
       active
         ? 'bg-ink text-white font-semibold dark:bg-accent dark:text-ink'
-        : 'text-ink dark:text-[#f5f2ea] font-medium hover:bg-accent/15'
+        : 'text-foreground font-medium hover:bg-accent/15'
     }`}
   >
     {icon}
@@ -93,7 +93,7 @@ const AlignToolsDropdown: React.FC<AlignToolsDropdownProps> = ({ isUnified, isLd
     `w-full text-left px-4 py-3 text-[13px] font-disp font-semibold flex items-center gap-2.5 transition-colors ${
       active
         ? 'bg-ink text-white dark:bg-accent dark:text-ink'
-        : 'text-ink dark:text-[#f5f2ea] hover:bg-accent/15'
+        : 'text-foreground hover:bg-accent/15'
     }`;
 
   const navigate = (view: ViewState) => {
@@ -192,9 +192,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentView, onChangeView, isO
         <div className="flex items-center gap-3 shrink-0">
           <img src="/druid-logo.png" alt={t`Druid logo`} className="w-[38px] h-[38px] object-contain" />
           <div className="leading-none">
-            <div className="font-disp font-bold text-[19px] text-ink dark:text-[#f5f2ea] tracking-tight">Druid</div>
+            <div className="font-disp font-bold text-[19px] text-foreground tracking-tight">Druid</div>
             {/* Release in use (lib/buildInfo.ts): what a user quotes when reporting a problem. */}
-            <div className="mt-0.5 text-[10.5px] font-medium text-muted-lighter dark:text-[#8f897c] tabular-nums" title={versionDetails()}>
+            <div className="mt-0.5 text-[10.5px] font-medium text-muted-foreground tabular-nums" title={versionDetails()}>
               {versionLabel()}
             </div>
           </div>
@@ -231,7 +231,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentView, onChangeView, isO
           {entries.map((e) => <MenuItem key={e.view} active={e.active} onClick={() => handleNavClick(e.view)} label={e.label} icon={e.icon} badge={e.badge} />)}
           {alignTools.length > 0 && (
             <>
-              <div className="flex items-center gap-2 px-4 pt-3 pb-1 text-[11px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c]">
+              <div className="flex items-center gap-2 px-4 pt-3 pb-1 text-[11px] font-bold uppercase tracking-[.09em] text-muted-foreground">
                 <Wrench className="w-3.5 h-3.5" /> <Trans>Alignment tools</Trans>
               </div>
               {alignTools.map((e) => <MenuItem key={e.view} active={e.active} onClick={() => handleNavClick(e.view)} label={e.label} icon={e.icon} />)}

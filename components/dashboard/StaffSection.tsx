@@ -24,9 +24,9 @@ const chip = (active: boolean) =>
   `pill px-3 py-1 text-xs transition-colors cursor-pointer ${
     active
       ? 'bg-accent text-ink shadow-nav-active'
-      : 'bg-white/50 dark:bg-white/5 text-muted dark:text-[#c3beb0] hover:bg-white dark:hover:bg-white/10'
+      : 'bg-white/50 dark:bg-white/5 text-foreground-secondary hover:bg-white dark:hover:bg-white/10'
   }`;
-const groupLabel = 'text-[11px] font-semibold uppercase tracking-[.08em] text-muted-lighter dark:text-[#8f897c] w-28 shrink-0';
+const groupLabel = 'text-[11px] font-semibold uppercase tracking-[.08em] text-muted-foreground w-28 shrink-0';
 
 
 /** Translated labels of the filter values, age brackets and categories. */
@@ -119,7 +119,7 @@ export const StaffFilterBar: React.FC<{
           <Trans>Present during the period</Trans>
         </button>
         <span className="mx-2 h-5 w-px bg-ink/10 dark:bg-white/10" />
-        <span className="text-[11px] font-semibold uppercase tracking-[.08em] text-muted-lighter dark:text-[#8f897c]"><Trans>Period</Trans></span>
+        <span className="text-[11px] font-semibold uppercase tracking-[.08em] text-muted-foreground"><Trans>Period</Trans></span>
         <YearRangeSelector bounds={periodBounds} range={period} onChange={onPeriodChange} />
       </div>
     </div>
@@ -289,7 +289,7 @@ export const StaffSection: React.FC<{
   return (
     <div className="flex flex-col gap-4">
       {period.end >= currentYear && (
-        <div className="glass-card p-3 flex items-start gap-2 text-xs text-muted dark:text-[#c3beb0]">
+        <div className="glass-card p-3 flex items-start gap-2 text-xs text-foreground-secondary">
           <AlertTriangle className="w-4 h-4 shrink-0 text-status-external" />
           <Trans>The period includes {currentYear}, whose publications are not all harvested yet: the rate of that year is underestimated.</Trans>
         </div>
@@ -355,7 +355,7 @@ export const StaffSection: React.FC<{
 
       <div className="glass-card p-4 flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+          <h3 className="font-disp font-semibold text-[15px] text-foreground">
             <Trans>Rate by age bracket — table</Trans>
           </h3>
           <button type="button" className="btn-pill !h-8 px-3 text-xs inline-flex items-center gap-1.5" onClick={downloadCsv}>
@@ -364,7 +364,7 @@ export const StaffSection: React.FC<{
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="text-left text-[11px] uppercase tracking-wide text-muted-light dark:text-[#8f897c]">
+            <thead className="text-left text-[11px] uppercase tracking-wide text-muted-foreground">
               <tr>
                 <th className="px-3 py-2"><Trans>Age bracket</Trans></th>
                 <th className="px-3 py-2 text-right"><Trans>Number of people</Trans></th>
@@ -394,7 +394,7 @@ export const StaffSection: React.FC<{
             </tbody>
           </table>
         </div>
-        <p className="text-[11px] text-muted-light dark:text-[#8f897c]">
+        <p className="text-[11px] text-muted-foreground">
           <Trans>Population: {populationLabel}.</Trans>{' '}
           {rate.excluded.phdOrEmeritus + rate.excluded.noResearchFte > 0 && (
             <Trans>Out of the rate: PhD students or emeriti ({rate.excluded.phdOrEmeritus}), without research FTE ({rate.excluded.noResearchFte}).</Trans>
@@ -403,7 +403,7 @@ export const StaffSection: React.FC<{
           {rate.excluded.undatedFormer > 0 && <Trans>Former members without end date (left out): {rate.excluded.undatedFormer}.</Trans>}{' '}
           {rate.brackets.some((b) => b.estimatedFteYears > 0) && <Trans>* includes research FTE estimated from the grade.</Trans>}
         </p>
-        <details className="text-[11px] text-muted-light dark:text-[#8f897c]">
+        <details className="text-[11px] text-muted-foreground">
           <summary className="cursor-pointer font-semibold"><Trans>Method</Trans></summary>
           <p className="mt-1 leading-relaxed">{methodText}</p>
         </details>

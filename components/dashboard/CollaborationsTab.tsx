@@ -206,15 +206,15 @@ const InternalCollabSection: React.FC<{
   const { t } = useLingui();
   if (agg.total === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+      <div className="glass-card p-6 text-sm text-muted-foreground">
         <Trans>No publication concerned over the period.</Trans>
       </div>
     );
   }
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-muted dark:text-[#c3beb0] px-1">
-        {caption} — <strong className="text-ink dark:text-[#f5f2ea]">
+      <p className="text-sm text-foreground-secondary px-1">
+        {caption} — <strong className="text-foreground">
           {agg.total.toLocaleString(numberLocale())}
         </strong>{' '}
         {metricLabel}.
@@ -253,7 +253,7 @@ const InternalCollabSection: React.FC<{
       </div>
       {agg.sankey.links.length > 0 && <InternalCollabSankeyChart agg={agg} idPrefix={idPrefix} />}
       {onOpenPairs && (
-        <button type="button" onClick={onOpenPairs} className="self-start px-1 text-sm text-muted dark:text-[#c3beb0] hover:underline cursor-pointer">
+        <button type="button" onClick={onOpenPairs} className="self-start px-1 text-sm text-foreground-secondary hover:underline cursor-pointer">
           <Trans>See the researcher pairs behind these collaborations →</Trans>
         </button>
       )}
@@ -363,7 +363,7 @@ export const CollaborationsTab: React.FC<{
       {sub === 'typology' && (
         <>
           {typology.typed === 0 ? (
-            <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+            <div className="glass-card p-6 text-sm text-muted-foreground">
               <Trans>The collaboration typology is not filled in for this corpus (run <code className="font-mono text-xs">scripts/backfill_collaborations.py</code>).</Trans>
             </div>
           ) : (
@@ -409,7 +409,7 @@ export const CollaborationsTab: React.FC<{
         />
       )}
       {sub === 'nantes' && nantes && nantes.total > 0 && nantesProvenance && nantesProvenance.graphOnly > 0 && (
-        <p className="text-xs text-muted-light dark:text-[#8f897c] px-1">
+        <p className="text-xs text-muted-foreground px-1">
           <Trans>
             Including {nantesProvenance.graphOnly.toLocaleString(numberLocale())} publications found only through the co-authors' lab memberships in the CRISalid graph (for instance clinicians who sign « CHU Nantes » without their lab).
           </Trans>
@@ -426,7 +426,7 @@ export const CollaborationsTab: React.FC<{
                 role="tab"
                 aria-selected={pairsView === key}
                 onClick={() => setPairsView(key)}
-                className={`pill px-3 py-1 text-xs cursor-pointer ${pairsView === key ? 'bg-accent/30 text-ink dark:text-[#f5f2ea] font-semibold' : 'text-muted dark:text-[#c3beb0] hover:bg-accent/15'}`}
+                className={`pill px-3 py-1 text-xs cursor-pointer ${pairsView === key ? 'bg-accent/30 text-foreground font-semibold' : 'text-foreground-secondary hover:bg-accent/15'}`}
               >
                 {label}
               </button>
@@ -441,14 +441,14 @@ export const CollaborationsTab: React.FC<{
       {sub === 'national' && national && (
         <>
           {national.total === 0 ? (
-            <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+            <div className="glass-card p-6 text-sm text-muted-foreground">
               <Trans>No national partners identified (run <code className="font-mono text-xs">scripts/backfill_collaborations.py</code>).</Trans>
             </div>
           ) : (
             <div className="flex flex-col gap-4">
-              <p className="text-sm text-muted dark:text-[#c3beb0] px-1">
+              <p className="text-sm text-foreground-secondary px-1">
                 <Trans>
-                  Co-signing French institutions (outside {home}) — <strong className="text-ink dark:text-[#f5f2ea]">{national.total.toLocaleString(numberLocale())}</strong> publications with ≥ 1 national partner.
+                  Co-signing French institutions (outside {home}) — <strong className="text-foreground">{national.total.toLocaleString(numberLocale())}</strong> publications with ≥ 1 national partner.
                 </Trans>
               </p>
               <FranceMapChart points={national.mapPoints} />

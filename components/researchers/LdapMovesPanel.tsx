@@ -50,10 +50,10 @@ const ACCOUNT_LABEL = (acc: LdapAccountState | null): MessageDescriptor => {
 };
 
 const Chip: React.FC<{ children: React.ReactNode; title?: string }> = ({ children, title }) => (
-  <span title={title} className="px-2 py-0.5 rounded-full bg-white/60 dark:bg-white/5 border border-ink/10 dark:border-white/10 text-[11px] font-semibold text-muted dark:text-[#8f897c] whitespace-nowrap">{children}</span>
+  <span title={title} className="px-2 py-0.5 rounded-full bg-white/60 dark:bg-white/5 border border-border text-[11px] font-semibold text-muted-foreground whitespace-nowrap">{children}</span>
 );
 
-const th = 'px-3 py-2 text-left text-[10.5px] font-bold uppercase tracking-[.06em] text-muted-lighter dark:text-[#8f897c] whitespace-nowrap';
+const th = 'px-3 py-2 text-left text-[10.5px] font-bold uppercase tracking-[.06em] text-muted-foreground whitespace-nowrap';
 const td = 'px-3 py-2 align-top text-[12.5px] text-ink dark:text-[#e7e2d6]';
 
 export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCreate, onAttached, onOpenResearcher, onMarkDeparted, lab = null }) => {
@@ -121,7 +121,7 @@ export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCre
 
   const tabBtn = (v: MovesView, icon: React.ReactNode, label: React.ReactNode) => (
     <button onClick={() => setView(v)}
-      className={`inline-flex items-center gap-1.5 h-9 px-4 rounded-full font-disp text-[13px] font-semibold transition-colors ${view === v ? 'bg-ink text-white dark:bg-accent dark:text-ink' : 'bg-white/60 dark:bg-white/5 border border-ink/10 dark:border-white/10 text-muted dark:text-[#8f897c] hover:bg-white dark:hover:bg-white/10'}`}>
+      className={`inline-flex items-center gap-1.5 h-9 px-4 rounded-full font-disp text-[13px] font-semibold transition-colors ${view === v ? 'bg-ink text-white dark:bg-accent dark:text-ink' : 'bg-white/60 dark:bg-white/5 border border-border text-muted-foreground hover:bg-white dark:hover:bg-white/10'}`}>
       {icon}{label}
     </button>
   );
@@ -131,7 +131,7 @@ export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCre
       <div className="flex-1 overflow-auto px-4 md:px-7 py-4 space-y-4" data-page-scroll>
         <div className="flex flex-wrap items-end gap-3">
           <label className="flex flex-col gap-1">
-            <span className="text-[11px] font-bold uppercase tracking-[.06em] text-muted-lighter dark:text-[#8f897c]"><Trans>Since</Trans></span>
+            <span className="text-[11px] font-bold uppercase tracking-[.06em] text-muted-foreground"><Trans>Since</Trans></span>
             <input type="date" value={since} max={new Date().toISOString().slice(0, 10)} onChange={(e) => e.target.value && setSince(e.target.value)} className="input-soft h-10" />
           </label>
           <PixelBtn onClick={() => void load(since)} disabled={loading} title={t`Search the LDAP directory again`}>
@@ -151,23 +151,23 @@ export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCre
         {!moves && loading && (
           <div className="flex flex-col items-center justify-center py-24 text-muted-faint gap-3">
             <RefreshCw className="w-8 h-8 animate-spin" />
-            <p className="text-[13px] font-semibold text-muted dark:text-[#8f897c]"><Trans>Searching LDAP…</Trans></p>
+            <p className="text-[13px] font-semibold text-muted-foreground"><Trans>Searching LDAP…</Trans></p>
           </div>
         )}
 
         {moves && view === 'arrivals' && (
           <section className="space-y-3">
-            <p className="text-[12.5px] text-muted-light dark:text-[#8f897c]">
+            <p className="text-[12.5px] text-muted-foreground">
               <Trans>Staff accounts created in LDAP since {formatFuzzyDate(moves.since)}, and pre-created accounts (arrival to come), without a Directory record. A person returning with their former account does not appear here.</Trans>
             </p>
             <div className="flex flex-wrap items-center gap-1.5">
               {categories.map(([c, n]) => (
                 <button key={c || '∅'} onClick={() => toggleCat(c)}
-                  className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold border transition-colors ${hidden.has(c) ? 'border-ink/10 dark:border-white/10 text-muted-faint line-through' : 'bg-accent/30 dark:bg-accent/15 border-accent-strong/50 text-ink dark:text-[#f5f2ea]'}`}>
+                  className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold border transition-colors ${hidden.has(c) ? 'border-border text-muted-faint line-through' : 'bg-accent/30 dark:bg-accent/15 border-accent-strong/50 text-foreground'}`}>
                   {c || t`No category`} · {n}
                 </button>
               ))}
-              <label className="ml-2 inline-flex items-center gap-1.5 text-[12px] font-semibold text-muted dark:text-[#8f897c] cursor-pointer">
+              <label className="ml-2 inline-flex items-center gap-1.5 text-[12px] font-semibold text-muted-foreground cursor-pointer">
                 <input type="checkbox" checked={labOnly} onChange={(e) => setLabOnly(e.target.checked)} />
                 <Trans>Assigned to a lab only</Trans>
               </label>
@@ -202,7 +202,7 @@ export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCre
                         </td>
                         <td className={`${td} whitespace-nowrap`}>
                           {a.upcoming
-                            ? <span title={t`Pre-created account: the arrival is still to come`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[rgba(224,158,42,.2)] text-[#9a6a12] dark:text-[#f0c266] text-[11px] font-semibold"><CalendarClock className="w-3 h-3" /><Trans>To come</Trans></span>
+                            ? <span title={t`Pre-created account: the arrival is still to come`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[rgba(224,158,42,.2)] text-warning text-[11px] font-semibold"><CalendarClock className="w-3 h-3" /><Trans>To come</Trans></span>
                             : formatFuzzyDate(a.createdAt) || '—'}
                         </td>
                         <td className={`${td} whitespace-nowrap`}>{formatFuzzyDate(a.dateFin) || '—'}</td>
@@ -233,7 +233,7 @@ export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCre
 
         {moves && view === 'departures' && (
           <section className="space-y-3">
-            <p className="text-[12.5px] text-muted-light dark:text-[#8f897c]">
+            <p className="text-[12.5px] text-muted-foreground">
               <Trans>Directory records whose LDAP account entered a grace period, was locked or became inactive since {formatFuzzyDate(moves.since)}, except records already “Left”. “Mark as left” sets the employment and membership end to that date.</Trans>
             </p>
             {departures.length === 0 ? (

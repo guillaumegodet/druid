@@ -274,7 +274,7 @@ const countryEntry = (label: MessageDescriptor, C: React.FC<CountryChartProps>):
     );
     if (!focus) {
       return (
-        <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+        <div className="glass-card p-6 text-sm text-muted-foreground">
           {i18n._(msg`Choose a partner country in the filters.`)}
         </div>
       );

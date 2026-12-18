@@ -29,13 +29,13 @@ export const KeyFiguresStrip: React.FC<{
     <div className="glass-card px-4 py-3 mb-4 flex flex-wrap items-center gap-x-6 gap-y-3">
       {tiles.map(({ label, value, hint, Icon }) => (
         <div key={label} className="flex items-center gap-2.5 min-w-[140px]">
-          <span className="shrink-0 w-8 h-8 rounded-xl grid place-items-center bg-accent/20 text-ink dark:bg-accent/25 dark:text-[#f5f2ea]">
+          <span className="shrink-0 w-8 h-8 rounded-xl grid place-items-center bg-accent/20 text-foreground dark:bg-accent/25">
             <Icon className="w-4 h-4" />
           </span>
           <span className="leading-tight">
-            <span className="block text-[10.5px] font-bold uppercase tracking-wide text-muted-light dark:text-[#8f897c]">{label}</span>
-            <span className="font-disp font-bold text-[20px] text-ink dark:text-[#f5f2ea] tabular-nums">{value}</span>
-            <span className="ml-1.5 text-[11px] text-muted-light dark:text-[#8f897c]">{hint}</span>
+            <span className="block text-[10.5px] font-bold uppercase tracking-wide text-muted-foreground">{label}</span>
+            <span className="font-disp font-bold text-[20px] text-foreground tabular-nums">{value}</span>
+            <span className="ml-1.5 text-[11px] text-muted-foreground">{hint}</span>
           </span>
         </div>
       ))}

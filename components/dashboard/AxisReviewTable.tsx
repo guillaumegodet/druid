@@ -31,7 +31,7 @@ const ConfidenceDot: React.FC<{ value: number | null | undefined }> = ({ value }
   if (value === null || value === undefined) return null;
   const color = value >= 0.7 ? 'bg-emerald-500' : value >= 0.45 ? 'bg-amber-400' : 'bg-red-400';
   return (
-    <span className="inline-flex items-center gap-1 text-[11px] text-muted-light dark:text-[#8f897c] tabular-nums" title={t`Confidence of the automatic classification`}>
+    <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground tabular-nums" title={t`Confidence of the automatic classification`}>
       <span className={`inline-block w-2 h-2 rounded-full ${color}`} /> {Math.round(value * 100)} %
     </span>
   );
@@ -134,10 +134,10 @@ export const AxisReviewTable: React.FC<{
     <div className="glass-card flex flex-col">
       <div className="flex flex-wrap items-start justify-between gap-3 px-5 pt-4 pb-3">
         <div className="min-w-[260px] flex-1">
-          <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea] flex items-center gap-2">
+          <h3 className="font-disp font-semibold text-[15px] text-foreground flex items-center gap-2">
             <Pencil className="w-4 h-4" /> <Trans>Classification curation</Trans>
           </h3>
-          <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             <Trans>
               {progress.reviewed.toLocaleString(numberLocale())} of {progress.total.toLocaleString(numberLocale())} publications reviewed over the period
             </Trans>
@@ -155,7 +155,7 @@ export const AxisReviewTable: React.FC<{
       </div>
 
       {/* Per-axis progress */}
-      <div className="px-5 pb-3 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-1 text-xs text-muted dark:text-[#c3beb0]">
+      <div className="px-5 pb-3 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-1 text-xs text-foreground-secondary">
         {progress.byAxis.map((row) => (
           <div key={row.axis} className="flex items-center gap-2">
             <span className="truncate flex-1" title={row.axis}>{row.axis}</span>
@@ -180,23 +180,23 @@ export const AxisReviewTable: React.FC<{
           <option value="__all__">{t`All axes`}</option>
           {[...axes, AXE_OTHER].map((a) => <option key={a} value={a}>{a}</option>)}
         </select>
-        <label className="inline-flex items-center gap-1.5 text-[13px] text-muted dark:text-[#c3beb0]">
+        <label className="inline-flex items-center gap-1.5 text-[13px] text-foreground-secondary">
           <input type="checkbox" checked={lowConfidence} onChange={(e) => { setLowConfidence(e.target.checked); setPage(0); }} /> <Trans>Low confidence only</Trans>
         </label>
         <div className="relative">
-          <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-lighter" />
+          <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input className="input-soft !w-56 !pl-8 py-1.5 text-sm" placeholder={t`Title, DOI or journal…`} value={query} onChange={(e) => { setQuery(e.target.value); setPage(0); }} />
         </div>
-        <span className="text-xs text-muted-light dark:text-[#8f897c] tabular-nums"><Plural value={rows.length} one="# publication" other="# publications" /></span>
+        <span className="text-xs text-muted-foreground tabular-nums"><Plural value={rows.length} one="# publication" other="# publications" /></span>
       </div>
 
-      {error && <p className="px-5 pb-2 text-xs font-semibold text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
-      {!canWrite && <p className="px-5 pb-2 text-xs text-muted-light dark:text-[#8f897c]"><Trans>Read-only: the decisions are shown but cannot be changed here.</Trans></p>}
+      {error && <p className="px-5 pb-2 text-xs font-semibold text-destructive">{error}</p>}
+      {!canWrite && <p className="px-5 pb-2 text-xs text-muted-foreground"><Trans>Read-only: the decisions are shown but cannot be changed here.</Trans></p>}
 
       <div className="overflow-x-auto px-2 pb-2">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-light dark:text-[#8f897c]">
+            <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
               <th className="px-3 py-2 w-14"><Trans>Year</Trans></th>
               <th className="px-3 py-2"><Trans>Title</Trans></th>
               <th className="px-3 py-2 w-64"><Trans>Automatic axis</Trans></th>
@@ -213,34 +213,34 @@ export const AxisReviewTable: React.FC<{
               const isEditing = editing === p;
               return (
                 <tr key={`${key}-${i}`} className="border-t border-ink/5 dark:border-white/5 align-top">
-                  <td className="px-3 py-2 font-semibold text-ink dark:text-[#f5f2ea]">{p.year}</td>
-                  <td className="px-3 py-2 text-ink dark:text-[#f5f2ea]">
+                  <td className="px-3 py-2 font-semibold text-foreground">{p.year}</td>
+                  <td className="px-3 py-2 text-foreground">
                     <DoiTitle title={p.title} doi={p.doi} />
                     {p.axeMotivation && (
-                      <details className="mt-1 text-xs text-muted-light dark:text-[#8f897c]">
+                      <details className="mt-1 text-xs text-muted-foreground">
                         <summary className="cursor-pointer"><Trans>Rationale</Trans></summary>
                         <p className="mt-1 leading-relaxed">{p.axeMotivation}</p>
                       </details>
                     )}
                   </td>
                   <td className="px-3 py-2 text-xs">
-                    <div className={auto === AXE_OTHER ? 'text-muted-light dark:text-[#8f897c]' : 'text-ink dark:text-[#f5f2ea] font-semibold'}>{auto}</div>
+                    <div className={auto === AXE_OTHER ? 'text-muted-foreground' : 'text-foreground font-semibold'}>{auto}</div>
                     {p.axesSecondary && p.axesSecondary.length > 0 && (
-                      <div className="text-muted-light dark:text-[#8f897c]" title={t`Secondary axes`}>+ {p.axesSecondary.join(', ')}</div>
+                      <div className="text-muted-foreground" title={t`Secondary axes`}>+ {p.axesSecondary.join(', ')}</div>
                     )}
-                    <div className="mt-0.5 flex items-center gap-2"><ConfidenceDot value={p.axeConfidence} />{p.axeMethod === 'keywords' && <span className="text-[11px] text-muted-light dark:text-[#8f897c]"><Trans>keywords</Trans></span>}</div>
+                    <div className="mt-0.5 flex items-center gap-2"><ConfidenceDot value={p.axeConfidence} />{p.axeMethod === 'keywords' && <span className="text-[11px] text-muted-foreground"><Trans>keywords</Trans></span>}</div>
                   </td>
                   <td className="px-3 py-2 text-xs">
                     {r ? (
                       <div className="space-y-0.5">
                         <span className={`inline-flex items-center px-2 py-0.5 rounded-full font-semibold ${DECISION_STYLE[r.decision]}`}>{decisionLabel[r.decision]}</span>
-                        {r.decision === 'corrected' && <div className="text-ink dark:text-[#f5f2ea]">{r.axes.join(' + ')}</div>}
-                        {r.note && <div className="text-muted-light dark:text-[#8f897c] italic">{r.note}</div>}
-                        <div className="text-muted-lighter dark:text-[#8f897c]">{r.author}</div>
-                        {axeOf(p) !== auto && <div className="text-muted-light dark:text-[#8f897c]"><Trans>Shown as:</Trans> {axeOf(p)}</div>}
+                        {r.decision === 'corrected' && <div className="text-foreground">{r.axes.join(' + ')}</div>}
+                        {r.note && <div className="text-muted-foreground italic">{r.note}</div>}
+                        <div className="text-muted-foreground">{r.author}</div>
+                        {axeOf(p) !== auto && <div className="text-muted-foreground"><Trans>Shown as:</Trans> {axeOf(p)}</div>}
                       </div>
                     ) : (
-                      <span className="text-muted-lighter dark:text-[#8f897c]">—</span>
+                      <span className="text-muted-foreground">—</span>
                     )}
                   </td>
                   <td className="px-3 py-2">
@@ -249,7 +249,7 @@ export const AxisReviewTable: React.FC<{
                         <div className="flex flex-wrap gap-1">
                           {axes.map((a) => (
                             <button key={a} type="button" onClick={() => toggleDraftAxis(a)}
-                              className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border ${draftAxes.includes(a) ? 'bg-ink text-white border-ink dark:bg-[#f5f2ea] dark:text-[#1c1a14]' : 'bg-white/60 dark:bg-white/10 border-ink/10 dark:border-white/15 text-ink dark:text-[#f5f2ea]'}`}
+                              className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border ${draftAxes.includes(a) ? 'bg-ink text-white border-ink dark:bg-[#f5f2ea] dark:text-[#1c1a14]' : 'bg-white/60 dark:bg-white/10 border-ink/10 dark:border-white/15 text-foreground'}`}
                               title={draftAxes[0] === a ? t`Principal axis` : t`Click to add or remove; the first one chosen is the principal axis`}>
                               {draftAxes[0] === a ? '1. ' : draftAxes.includes(a) ? `${draftAxes.indexOf(a) + 1}. ` : ''}{a}
                             </button>
@@ -263,7 +263,7 @@ export const AxisReviewTable: React.FC<{
                       </div>
                     ) : (
                       <div className="flex flex-wrap items-center gap-1">
-                        {busy ? <RefreshCw className="w-3.5 h-3.5 animate-spin text-muted-lighter" /> : flashKey === key ? <Check className="w-3.5 h-3.5 text-pixel-teal" /> : null}
+                        {busy ? <RefreshCw className="w-3.5 h-3.5 animate-spin text-muted-foreground" /> : flashKey === key ? <Check className="w-3.5 h-3.5 text-pixel-teal" /> : null}
                         {auto !== AXE_OTHER && r?.decision !== 'confirmed' && (
                           <button type="button" className="btn-pill px-2.5 py-1 text-[12px] inline-flex items-center gap-1" disabled={busy} onClick={() => decide(p, 'confirmed')} title={t`The automatic axis is right`}>
                             <CheckCircle2 className="w-3.5 h-3.5" /> <Trans>Confirm</Trans>
@@ -294,7 +294,7 @@ export const AxisReviewTable: React.FC<{
               );
             })}
             {pageRows.length === 0 && (
-              <tr><td colSpan={5} className="px-3 py-6 text-center text-sm text-muted-light dark:text-[#8f897c]"><Trans>No publication matches these filters.</Trans></td></tr>
+              <tr><td colSpan={5} className="px-3 py-6 text-center text-sm text-muted-foreground"><Trans>No publication matches these filters.</Trans></td></tr>
             )}
           </tbody>
         </table>

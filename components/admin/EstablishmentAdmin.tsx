@@ -31,7 +31,7 @@ interface TenantView {
 const ROLES: Role[] = ['owner', 'admin', 'viewer', 'lab'];
 const inputCls = 'input-soft py-1.5 text-sm font-normal';
 const btnDark = 'inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-semibold bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14] disabled:opacity-50';
-const btnLight = 'inline-flex items-center gap-1 h-7 px-3 rounded-full text-[11.5px] font-semibold bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15 disabled:opacity-50';
+const btnLight = 'inline-flex items-center gap-1 h-7 px-3 rounded-full text-[11.5px] font-semibold bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15 disabled:opacity-50';
 
 const send = async (method: string, path: string, body?: unknown) => {
   const r = await fetch(`/api/tenant${path}`, { method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined });
@@ -81,7 +81,7 @@ export const EstablishmentAdmin: React.FC = () => {
 
   if (!data) {
     return (
-      <div className="flex items-center gap-2 text-[13px] text-muted dark:text-[#c3beb0] py-10 justify-center">
+      <div className="flex items-center gap-2 text-[13px] text-foreground-secondary py-10 justify-center">
         {error ? <><AlertCircle className="w-4 h-4 text-[#b23b3b]" /> {error}</> : <><RefreshCw className="w-4 h-4 animate-spin" /> <Trans>Loading…</Trans></>}
       </div>
     );
@@ -95,18 +95,18 @@ export const EstablishmentAdmin: React.FC = () => {
       {/* ── Plan and seats ─────────────────────────────────────────────── */}
       <div className="glass-card p-4 flex flex-wrap items-center gap-x-8 gap-y-3">
         <div>
-          <div className="text-[11px] font-semibold uppercase tracking-wide text-muted dark:text-[#c3beb0]"><Trans>Plan</Trans></div>
-          <div className="font-disp font-bold text-lg text-ink dark:text-[#f5f2ea]">{data.plan?.label ?? '—'}</div>
+          <div className="text-[11px] font-semibold uppercase tracking-wide text-foreground-secondary"><Trans>Plan</Trans></div>
+          <div className="font-disp font-bold text-lg text-foreground">{data.plan?.label ?? '—'}</div>
         </div>
         <div>
-          <div className="text-[11px] font-semibold uppercase tracking-wide text-muted dark:text-[#c3beb0]"><Trans>Accounts</Trans></div>
-          <div className={`font-disp font-bold text-lg ${full ? 'text-[#b3441f] dark:text-[#e08a6a]' : 'text-ink dark:text-[#f5f2ea]'}`}>
+          <div className="text-[11px] font-semibold uppercase tracking-wide text-foreground-secondary"><Trans>Accounts</Trans></div>
+          <div className={`font-disp font-bold text-lg ${full ? 'text-[#b3441f] dark:text-[#e08a6a]' : 'text-foreground'}`}>
             {data.seats.allowed === null ? t`${data.seats.used} (unlimited)` : `${data.seats.used} / ${data.seats.allowed}`}
           </div>
         </div>
         <div>
-          <div className="text-[11px] font-semibold uppercase tracking-wide text-muted dark:text-[#c3beb0]"><Trans>Publication history</Trans></div>
-          <div className="font-disp font-bold text-lg text-ink dark:text-[#f5f2ea]">{data.plan?.historyYears ? t`${data.plan.historyYears} years` : t`Complete`}</div>
+          <div className="text-[11px] font-semibold uppercase tracking-wide text-foreground-secondary"><Trans>Publication history</Trans></div>
+          <div className="font-disp font-bold text-lg text-foreground">{data.plan?.historyYears ? t`${data.plan.historyYears} years` : t`Complete`}</div>
         </div>
         {data.plan?.code !== 'complete' && (
           <button type="button" onClick={() => setQuoteOpen(true)} className={`${btnDark} ml-auto`}>
@@ -114,7 +114,7 @@ export const EstablishmentAdmin: React.FC = () => {
           </button>
         )}
         {full && (
-          <p className="basis-full text-[12px] text-muted dark:text-[#c3beb0]">
+          <p className="basis-full text-[12px] text-foreground-secondary">
             <Trans>Every account of the plan is used. The Team and Complete plans add accounts: request a quote.</Trans>
           </p>
         )}
@@ -126,7 +126,7 @@ export const EstablishmentAdmin: React.FC = () => {
       </div>
 
       {(error || notice) && (
-        <div className={`flex items-start gap-2 text-[13px] ${error ? 'text-[#b23b3b] dark:text-[#f08c8c]' : 'text-emerald-700 dark:text-emerald-300'}`}>
+        <div className={`flex items-start gap-2 text-[13px] ${error ? 'text-destructive' : 'text-emerald-700 dark:text-emerald-300'}`}>
           {error ? <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" /> : <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />}
           <span className="break-all">{error || notice}</span>
         </div>
@@ -135,13 +135,13 @@ export const EstablishmentAdmin: React.FC = () => {
       {/* ── Access requests ────────────────────────────────────────────── */}
       {data.accessRequests.length > 0 && (
         <div className="glass-card p-4 flex flex-col gap-3">
-          <h4 className="font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea] flex items-center gap-2">
+          <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
             <Inbox className="w-4 h-4" /> <Trans>Access requests ({data.accessRequests.length})</Trans>
           </h4>
           {data.accessRequests.map((r) => (
             <div key={r.id} className="flex flex-wrap items-center gap-2 text-[13px]">
-              <span className="font-semibold text-ink dark:text-[#f5f2ea]">{r.email}</span>
-              <span className="text-[11.5px] text-muted dark:text-[#8f897c]">{fmtDate(r.createdAt)}</span>
+              <span className="font-semibold text-foreground">{r.email}</span>
+              <span className="text-[11.5px] text-muted-foreground">{fmtDate(r.createdAt)}</span>
               <div className="flex-1" />
               {owner && (
                 <>
@@ -161,13 +161,13 @@ export const EstablishmentAdmin: React.FC = () => {
 
       {/* ── Members ────────────────────────────────────────────────────── */}
       <div className="glass-card p-4 flex flex-col gap-3">
-        <h4 className="font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea] flex items-center gap-2">
+        <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
           <Users className="w-4 h-4" /> <Trans>Members ({data.members.length})</Trans>
         </h4>
         <div className="overflow-x-auto">
           <table className="w-full text-[12.5px]">
             <thead>
-              <tr className="text-left text-muted dark:text-[#c3beb0] border-b border-white/60 dark:border-white/10">
+              <tr className="text-left text-foreground-secondary border-b border-white/60 dark:border-white/10">
                 <th className="py-1.5 pr-3 font-semibold"><Trans>E-mail</Trans></th>
                 <th className="py-1.5 pr-3 font-semibold"><Trans>Role</Trans></th>
                 <th className="py-1.5 pr-3 font-semibold"><Trans>Labs</Trans></th>
@@ -180,7 +180,7 @@ export const EstablishmentAdmin: React.FC = () => {
                 const lastOwner = m.role === 'owner' && otherOwners <= 1;
                 return (
                   <tr key={m.id} className="border-b border-white/40 dark:border-white/5 align-middle">
-                    <td className="py-1.5 pr-3 font-semibold text-ink dark:text-[#f5f2ea]">{m.email}{m.email === data.me.email && <span className="ml-1 text-muted font-normal">(<Trans>you</Trans>)</span>}</td>
+                    <td className="py-1.5 pr-3 font-semibold text-foreground">{m.email}{m.email === data.me.email && <span className="ml-1 text-muted-foreground font-normal">(<Trans>you</Trans>)</span>}</td>
                     <td className="py-1.5 pr-3">
                       {owner && !lastOwner ? (
                         <select className={`${inputCls} !w-auto`} value={m.role} disabled={busy} aria-label={t`Role of ${m.email}`}
@@ -194,8 +194,8 @@ export const EstablishmentAdmin: React.FC = () => {
                         </select>
                       ) : roleLabel[m.role]}
                     </td>
-                    <td className="py-1.5 pr-3 text-muted dark:text-[#c3beb0]">{m.role === 'lab' ? m.labScope.join(', ') : '—'}</td>
-                    <td className="py-1.5 pr-3 text-muted dark:text-[#c3beb0]">{m.pending ? <span className="font-semibold text-[#8a6113] dark:text-[#f0c266]"><Trans>Invited, never signed in</Trans></span> : fmtDate(m.lastLoginAt)}</td>
+                    <td className="py-1.5 pr-3 text-foreground-secondary">{m.role === 'lab' ? m.labScope.join(', ') : '—'}</td>
+                    <td className="py-1.5 pr-3 text-foreground-secondary">{m.pending ? <span className="font-semibold text-[#8a6113] dark:text-[#f0c266]"><Trans>Invited, never signed in</Trans></span> : fmtDate(m.lastLoginAt)}</td>
                     <td className="py-1.5 text-right whitespace-nowrap">
                       {owner && m.pending && (
                         <button type="button" className={btnLight} disabled={busy} onClick={() => act(() => send('POST', `/members/${m.id}/resend`), invited(m.email))}>
@@ -222,18 +222,18 @@ export const EstablishmentAdmin: React.FC = () => {
               const who = email.trim();
               act(() => send('POST', '/members', { email: who, role, labScope: role === 'lab' ? labsOf(labs) : [] }), invited(who)).then((done) => { if (done) { setEmail(''); setLabs(''); } });
             }}>
-            <label className="flex flex-col gap-1 text-[11.5px] font-semibold text-muted dark:text-[#c3beb0]">
+            <label className="flex flex-col gap-1 text-[11.5px] font-semibold text-foreground-secondary">
               <Trans>Invite a colleague</Trans>
               <input type="email" required className={`${inputCls} w-64`} value={email} placeholder="prenom.nom@example.org" onChange={(e) => setEmail(e.target.value)} disabled={full} title={full ? t`Every account of the plan is used` : undefined} />
             </label>
-            <label className="flex flex-col gap-1 text-[11.5px] font-semibold text-muted dark:text-[#c3beb0]">
+            <label className="flex flex-col gap-1 text-[11.5px] font-semibold text-foreground-secondary">
               <Trans>Role</Trans>
               <select className={inputCls} value={role} onChange={(e) => setRole(e.target.value as Role)} disabled={full} title={roleHint[role]}>
                 {ROLES.map((r) => <option key={r} value={r}>{roleLabel[r]}</option>)}
               </select>
             </label>
             {role === 'lab' && (
-              <label className="flex flex-col gap-1 text-[11.5px] font-semibold text-muted dark:text-[#c3beb0]">
+              <label className="flex flex-col gap-1 text-[11.5px] font-semibold text-foreground-secondary">
                 <Trans>Labs (acronyms)</Trans>
                 <input className={`${inputCls} w-48`} value={labs} placeholder="LS2N, GeM" onChange={(e) => setLabs(e.target.value)} required />
               </label>
@@ -252,7 +252,7 @@ export const EstablishmentAdmin: React.FC = () => {
                 )}
               </p>
             ) : (
-              <p className="basis-full text-[11.5px] text-muted dark:text-[#8f897c]">{roleHint[role]}</p>
+              <p className="basis-full text-[11.5px] text-muted-foreground">{roleHint[role]}</p>
             )}
           </form>
         )}
@@ -262,10 +262,10 @@ export const EstablishmentAdmin: React.FC = () => {
 
       {/* ── Mail domains ───────────────────────────────────────────────── */}
       <div className="glass-card p-4 flex flex-col gap-3">
-        <h4 className="font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea] flex items-center gap-2">
+        <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
           <Globe className="w-4 h-4" /> <Trans>Mail domains of the institution</Trans>
         </h4>
-        <p className="text-[11.5px] text-muted dark:text-[#c3beb0] -mt-1">
+        <p className="text-[11.5px] text-foreground-secondary -mt-1">
           <Trans>A colleague with an address of these domains who asks for a sign-in link without an account sends you an access request (you receive an e-mail).</Trans>
         </p>
         {owner ? (
@@ -274,7 +274,7 @@ export const EstablishmentAdmin: React.FC = () => {
             <button type="submit" className={btnDark} disabled={busy}><Trans>Save</Trans></button>
           </form>
         ) : (
-          <p className="text-[13px] text-ink dark:text-[#f5f2ea]">{data.mailDomains.join(', ') || '—'}</p>
+          <p className="text-[13px] text-foreground">{data.mailDomains.join(', ') || '—'}</p>
         )}
       </div>
 

@@ -55,7 +55,7 @@ const TopicChips: React.FC<{ topics: string[]; tone?: 'light' | 'dark' }> = ({ t
     {topics.map((x) => (
       <span
         key={x}
-        className={`pill px-2 py-0.5 text-[10.5px] leading-snug ${tone === 'dark' ? 'bg-white/20 text-white backdrop-blur-xs' : 'bg-pixel-teal/15 text-ink dark:text-[#f5f2ea]'}`}
+        className={`pill px-2 py-0.5 text-[10.5px] leading-snug ${tone === 'dark' ? 'bg-white/20 text-white backdrop-blur-xs' : 'bg-pixel-teal/15 text-foreground'}`}
       >
         {x}
       </span>
@@ -68,14 +68,14 @@ const TrendLine: React.FC<{ trend: PairTrend; first: number; last: number }> = (
   const view: Record<PairTrend, { icon: React.ReactNode; label: string; title: string }> = {
     new: { icon: <Sparkles className="w-3.5 h-3.5 text-pixel-teal" />, label: t`New`, title: t`First joint publication in the last three years` },
     rising: { icon: <ArrowUp className="w-3.5 h-3.5 text-pixel-teal" />, label: t`Rising`, title: t`More joint publications in the last three years than in the three before` },
-    steady: { icon: <Minus className="w-3.5 h-3.5 text-muted-light" />, label: t`Steady`, title: t`Joint publications in the last three years, no more than before` },
-    dormant: { icon: <ArrowDown className="w-3.5 h-3.5 text-[#b23b3b] dark:text-[#f08c8c]" />, label: t`Dormant`, title: t`No joint publication in the last three years` },
+    steady: { icon: <Minus className="w-3.5 h-3.5 text-muted-foreground" />, label: t`Steady`, title: t`Joint publications in the last three years, no more than before` },
+    dormant: { icon: <ArrowDown className="w-3.5 h-3.5 text-destructive" />, label: t`Dormant`, title: t`No joint publication in the last three years` },
   };
   const v = view[trend];
   return (
-    <span className="inline-flex items-center gap-1 text-muted dark:text-[#c3beb0]" title={v.title}>
+    <span className="inline-flex items-center gap-1 text-foreground-secondary" title={v.title}>
       {v.icon}{v.label}
-      <span className="text-muted-light dark:text-[#8f897c]">· {first === last ? first : `${first}–${last}`}</span>
+      <span className="text-muted-foreground">· {first === last ? first : `${first}–${last}`}</span>
     </span>
   );
 };
@@ -187,10 +187,10 @@ const SuggestionCard: React.FC<{
           {s.themes.length > 0 && <TopicChips topics={s.themes} tone="dark" />}
         </div>
       </div>
-      <div className="shrink-0 px-4 py-3 flex flex-col gap-1 text-[12px] text-muted dark:text-[#c3beb0]">
+      <div className="shrink-0 px-4 py-3 flex flex-col gap-1 text-[12px] text-foreground-secondary">
         {s.common > 0 ? (
           <span>
-            <span className="font-semibold text-ink dark:text-[#f5f2ea]">
+            <span className="font-semibold text-foreground">
               <Plural value={s.common} one="# common co-author:" other="# common co-authors:" />
             </span>{' '}
             {s.via.map((v) => v.label).join(', ')}
@@ -312,7 +312,7 @@ export const ResearcherPairsSection: React.FC<{
     <button
       type="button"
       onClick={() => setFilter(f)}
-      className={`pill px-2.5 py-1 text-[11px] font-semibold cursor-pointer transition-colors ${filter === f ? 'bg-ink text-white dark:bg-[#f5f2ea] dark:text-ink' : 'bg-white/60 dark:bg-white/10 text-muted dark:text-[#c3beb0] hover:bg-white'}`}
+      className={`pill px-2.5 py-1 text-[11px] font-semibold cursor-pointer transition-colors ${filter === f ? 'bg-ink text-white dark:bg-[#f5f2ea] dark:text-ink' : 'bg-white/60 dark:bg-white/10 text-foreground-secondary hover:bg-white'}`}
     >
       {label}
     </button>
@@ -322,15 +322,15 @@ export const ResearcherPairsSection: React.FC<{
   return (
     <div className="glass-card p-5 flex flex-col gap-5">
       <div className="flex flex-col gap-0.5">
-        <h4 className="font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea] flex items-center gap-2">
+        <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
           <HeartHandshake className="w-4 h-4" /> {self ? <Trans>Your research pairs</Trans> : <Trans>Research pairs</Trans>}
         </h4>
-        <p className="text-[11px] text-muted-lighter dark:text-[#8f897c]">
+        <p className="text-[11px] text-muted-foreground">
           <Trans>
             From the co-signed publications of the university network (CRISalid, OpenAlex, HAL), large collaborations of
             more than 50 authors left out.
           </Trans>{' '}
-          <a href={helpUrl('/guides/tableau-de-bord/binomes/', i18n.locale)} target="_blank" rel="noreferrer" className="underline hover:text-ink dark:hover:text-[#f5f2ea]">
+          <a href={helpUrl('/guides/tableau-de-bord/binomes/', i18n.locale)} target="_blank" rel="noreferrer" className="underline hover:text-foreground">
             <Trans>How to read this view</Trans>
           </a>
         </p>
@@ -341,7 +341,7 @@ export const ResearcherPairsSection: React.FC<{
       {data.observed.length > 0 && (
         <div className="flex flex-col gap-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11px] uppercase tracking-[.06em] text-muted-lighter dark:text-[#8f897c]">
+            <span className="text-[11px] uppercase tracking-[.06em] text-muted-foreground">
               <Trans>Most frequent co-authors</Trans>
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -355,7 +355,7 @@ export const ResearcherPairsSection: React.FC<{
               {observed.map((p) => <CoauthorCard key={`${p.a.id}-${p.b.id}`} pair={p} partner={partnerOf(p)} links={links} />)}
             </div>
           ) : (
-            <p className="text-[12px] text-muted-lighter dark:text-[#8f897c]"><Trans>No pair with at least two joint publications for this filter.</Trans></p>
+            <p className="text-[12px] text-muted-foreground"><Trans>No pair with at least two joint publications for this filter.</Trans></p>
           )}
         </div>
       )}
@@ -367,9 +367,9 @@ export const ResearcherPairsSection: React.FC<{
               {pending.length === 0 ? (
                 <div className="absolute inset-0 rounded-3xl border-2 border-dashed border-ink/10 dark:border-white/15 flex flex-col items-center justify-center gap-2 p-6 text-center">
                   <HeartHandshake className="w-10 h-10 text-pixel-teal" />
-                  <span className="font-disp font-semibold text-ink dark:text-[#f5f2ea]"><Trans>You have seen every suggestion</Trans></span>
+                  <span className="font-disp font-semibold text-foreground"><Trans>You have seen every suggestion</Trans></span>
                   {!canJudge && (
-                    <button type="button" onClick={() => setPos(0)} className="text-[12px] underline text-muted dark:text-[#c3beb0] cursor-pointer"><Trans>Start again</Trans></button>
+                    <button type="button" onClick={() => setPos(0)} className="text-[12px] underline text-foreground-secondary cursor-pointer"><Trans>Start again</Trans></button>
                   )}
                 </div>
               ) : (
@@ -413,16 +413,16 @@ export const ResearcherPairsSection: React.FC<{
                     <button type="button" className={`${roundBtn} bg-white dark:bg-[#2b2822] border-emerald-200 text-emerald-500`} onClick={() => swipe('right')} title={t`Relevant`} aria-label={t`Relevant`}>
                       <Heart className="w-6 h-6 fill-current" />
                     </button>
-                    <button type="button" className={`${roundBtn} w-9 h-9 bg-white/70 dark:bg-white/10 border-ink/10 text-muted`} onClick={undo} disabled={!history.length} title={t`Undo the last opinion`} aria-label={t`Undo the last opinion`}>
+                    <button type="button" className={`${roundBtn} w-9 h-9 bg-white/70 dark:bg-white/10 border-ink/10 text-muted-foreground`} onClick={undo} disabled={!history.length} title={t`Undo the last opinion`} aria-label={t`Undo the last opinion`}>
                       <Undo2 className="w-4 h-4" />
                     </button>
                   </>
                 ) : (
                   <>
-                    <button type="button" className={`${roundBtn} bg-white dark:bg-[#2b2822] border-ink/10 text-muted`} onClick={() => setPos((p) => Math.max(0, p - 1))} disabled={pos === 0} aria-label={t`Previous`}>
+                    <button type="button" className={`${roundBtn} bg-white dark:bg-[#2b2822] border-ink/10 text-muted-foreground`} onClick={() => setPos((p) => Math.max(0, p - 1))} disabled={pos === 0} aria-label={t`Previous`}>
                       <ChevronLeft className="w-6 h-6" />
                     </button>
-                    <button type="button" className={`${roundBtn} bg-white dark:bg-[#2b2822] border-ink/10 text-muted`} onClick={() => swipe('right')} aria-label={t`Next`}>
+                    <button type="button" className={`${roundBtn} bg-white dark:bg-[#2b2822] border-ink/10 text-muted-foreground`} onClick={() => swipe('right')} aria-label={t`Next`}>
                       <ChevronRight className="w-6 h-6" />
                     </button>
                   </>
@@ -431,9 +431,9 @@ export const ResearcherPairsSection: React.FC<{
             )}
           </div>
 
-          <div className="flex flex-col gap-3 text-[12.5px] text-muted dark:text-[#c3beb0]">
+          <div className="flex flex-col gap-3 text-[12.5px] text-foreground-secondary">
             <div className="flex flex-col gap-1">
-              <span className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+              <span className="font-disp font-semibold text-[15px] text-foreground">
                 {self ? <Trans>Researchers you could work with</Trans> : <Trans>Researchers to meet</Trans>}
               </span>
               <span>
@@ -459,7 +459,7 @@ export const ResearcherPairsSection: React.FC<{
             )}
             {judged.length > 0 && (
               <div className="flex flex-col gap-1.5">
-                <span className="text-[11px] uppercase tracking-[.06em] text-muted-lighter dark:text-[#8f897c]"><Trans>Your opinions</Trans></span>
+                <span className="text-[11px] uppercase tracking-[.06em] text-muted-foreground"><Trans>Your opinions</Trans></span>
                 <div className="flex flex-wrap gap-2">
                   {judged.map((s) => {
                     const p = partnerOf(s);
@@ -473,7 +473,7 @@ export const ResearcherPairsSection: React.FC<{
                         className="group inline-flex items-center gap-1.5 pill pl-0.5 pr-2.5 py-0.5 bg-white/70 dark:bg-white/10 border border-ink/5 dark:border-white/10 hover:bg-white cursor-pointer"
                       >
                         <Portrait label={p.label} photo={links.photoOf(p)} className="w-6 h-6 rounded-full overflow-hidden" textClass="text-[9px]" />
-                        <span className="text-[12px] text-ink dark:text-[#f5f2ea]">{p.label}</span>
+                        <span className="text-[12px] text-foreground">{p.label}</span>
                         <span className={mine === 'relevant' ? 'text-emerald-500' : mine === 'not_relevant' ? 'text-rose-500' : 'text-sky-600'}>{VERDICT_ICON[mine]}</span>
                       </button>
                     );

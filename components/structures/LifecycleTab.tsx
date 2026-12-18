@@ -4,7 +4,7 @@ import { Structure, StructureStatus, LineageType, LineageLink } from '../../type
 import { LineageGraph } from './LineageGraph';
 import { Trans, useLingui } from '@lingui/react/macro';
 
-const labelClass = "block text-[11px] font-semibold text-muted-light dark:text-[#8f897c] mb-1";
+const labelClass = "block text-[11px] font-semibold text-muted-foreground mb-1";
 
 interface LifecycleTabProps {
   structure: Structure;
@@ -61,7 +61,7 @@ export const LifecycleTab: React.FC<LifecycleTabProps> = ({
 
        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-1 glass-card p-6 h-fit">
-             <h3 className="section-label mb-6 border-b border-ink/10 dark:border-white/10 pb-3"><Trans>Current state</Trans></h3>
+             <h3 className="section-label mb-6 border-b border-border pb-3"><Trans>Current state</Trans></h3>
              <div className="space-y-6">
                 <div>
                    <label className={labelClass}><Trans>Unit status</Trans></label>
@@ -98,8 +98,8 @@ export const LifecycleTab: React.FC<LifecycleTabProps> = ({
           </div>
 
           <div className="lg:col-span-2 space-y-6">
-             <div className="flex items-center gap-3 pb-3 border-b border-ink/10 dark:border-white/10">
-               <History className="w-5 h-5 text-muted-lighter dark:text-[#8f897c]" />
+             <div className="flex items-center gap-3 pb-3 border-b border-border">
+               <History className="w-5 h-5 text-muted-foreground" />
                <h3 className="section-label"><Trans>Lineage view</Trans></h3>
              </div>
              <LineageGraph currentStructure={structure} />
@@ -107,17 +107,17 @@ export const LifecycleTab: React.FC<LifecycleTabProps> = ({
        </div>
 
        <div className="space-y-6">
-           <div className="flex items-center gap-3 pb-3 border-b border-ink/10 dark:border-white/10">
-             <Network className="w-5 h-5 text-muted-lighter dark:text-[#8f897c]" />
+           <div className="flex items-center gap-3 pb-3 border-b border-border">
+             <Network className="w-5 h-5 text-muted-foreground" />
              <h3 className="section-label"><Trans>Lineage management</Trans></h3>
            </div>
            <div className="glass-card overflow-hidden">
               <table className="min-w-full">
                 <thead>
                    <tr>
-                      <th className="px-6 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c] border-b border-ink/5 dark:border-white/5"><Trans>Type</Trans></th>
-                      <th className="px-6 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c] border-b border-ink/5 dark:border-white/5"><Trans>Linked structure</Trans></th>
-                      <th className="px-6 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c] border-b border-ink/5 dark:border-white/5"><Trans>Date</Trans></th>
+                      <th className="px-6 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-foreground border-b border-ink/5 dark:border-white/5"><Trans>Type</Trans></th>
+                      <th className="px-6 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-foreground border-b border-ink/5 dark:border-white/5"><Trans>Linked structure</Trans></th>
+                      <th className="px-6 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-foreground border-b border-ink/5 dark:border-white/5"><Trans>Date</Trans></th>
                       <th className="w-16 border-b border-ink/5 dark:border-white/5"></th>
                    </tr>
                 </thead>

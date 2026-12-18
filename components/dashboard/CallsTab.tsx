@@ -26,7 +26,7 @@ import { fmtDate } from '../../lib/format';
 
 type View = 'calls' | 'researchers' | 'candidates' | 'project';
 
-const SELECT_CLASS = 'px-3 py-1.5 rounded-full text-[13px] bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-ink dark:text-[#f5f2ea] max-w-[16rem]';
+const SELECT_CLASS = 'px-3 py-1.5 rounded-full text-[13px] bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-foreground max-w-[16rem]';
 
 const CallRow: React.FC<{
   call: CallWithMatches; programme?: ProgrammeView; showProgramme: boolean; byUid: Map<string, Researcher>; onOpenResearcher?: (r: Researcher) => void;
@@ -38,16 +38,16 @@ const CallRow: React.FC<{
   return (
     <div className="rounded-2xl bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 shadow-soft">
       <button type="button" onClick={() => setOpen(!open)} className="w-full text-left px-4 py-3 flex items-start gap-3">
-        <span className="mt-0.5 shrink-0 text-muted dark:text-[#c3beb0]">{open ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}</span>
+        <span className="mt-0.5 shrink-0 text-foreground-secondary">{open ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}</span>
         <span className="flex-1 min-w-0">
-          <span className="block text-[14px] font-semibold text-ink dark:text-[#f5f2ea]">{localized(call.title, call.titleFr)}</span>
+          <span className="block text-[14px] font-semibold text-foreground">{localized(call.title, call.titleFr)}</span>
           <CallMeta call={call} programme={programme} showProgramme={showProgramme} />
         </span>
         <span className="shrink-0 flex flex-col items-end gap-1 text-[12px]">
-          <span className={`font-semibold tabular-nums ${call.nextDeadline ? 'text-ink dark:text-[#f5f2ea]' : 'text-muted-lighter dark:text-[#8f897c]'}`}>
+          <span className={`font-semibold tabular-nums ${call.nextDeadline ? 'text-foreground' : 'text-muted-foreground'}`}>
             {call.nextDeadline ? t`Deadline ${fmtDate(call.nextDeadline)}` : call.deadlines.length ? t`Closed` : t`No deadline`}
           </span>
-          <span className="text-muted dark:text-[#c3beb0] tabular-nums">
+          <span className="text-foreground-secondary tabular-nums">
             <Plural value={call.matches.length} _0="No researcher" one="# researcher" other="# researchers" />
             {strong > 0 && <> · <Plural value={strong} one="# strong" other="# strong" /></>}
           </span>
@@ -55,19 +55,19 @@ const CallRow: React.FC<{
       </button>
       {open && (
         <div className="px-4 pb-4 space-y-3">
-          {call.summary && <p className="text-[13px] text-muted dark:text-[#c3beb0] leading-relaxed">{localized(call.summary, call.summaryFr)}</p>}
-          <div className="flex flex-wrap gap-3 text-[12px] text-muted dark:text-[#c3beb0]">
+          {call.summary && <p className="text-[13px] text-foreground-secondary leading-relaxed">{localized(call.summary, call.summaryFr)}</p>}
+          <div className="flex flex-wrap gap-3 text-[12px] text-foreground-secondary">
             {call.taxonomy.call && <span><Trans>Call</Trans> {call.taxonomy.call}</span>}
             {call.openingDate && <span><Trans>Opening</Trans> {fmtDate(call.openingDate)}</span>}
             {call.deadlines.length > 0 && <span><Trans>Deadlines</Trans> {call.deadlines.map((d) => fmtDate(d)).join(', ')}</span>}
             {call.url && (
-              <a href={call.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-ink dark:text-[#f5f2ea] hover:underline">
+              <a href={call.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-foreground hover:underline">
                 <ExternalLink className="w-3.5 h-3.5" /> {programme?.funderId === 'eu' ? <Trans>Funding & Tenders portal</Trans> : <Trans>Page of the call</Trans>}
               </a>
             )}
           </div>
           {call.matches.length === 0 ? (
-            <p className="text-[13px] text-muted-lighter dark:text-[#8f897c]"><Trans>No researcher of this structure was retained for this call.</Trans></p>
+            <p className="text-[13px] text-muted-foreground"><Trans>No researcher of this structure was retained for this call.</Trans></p>
           ) : (
             <div className="space-y-2">
               {call.matches.map((m) => (
@@ -96,7 +96,7 @@ const ViewSwitch: React.FC<{ view: View; onChange: (v: View) => void; withCandid
           type="button"
           onClick={() => onChange(k)}
           className={`px-4 py-1.5 rounded-full text-[13px] font-semibold transition-colors ${
-            view === k ? 'bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14]' : 'text-muted dark:text-[#c3beb0] hover:text-ink dark:hover:text-[#f5f2ea]'
+            view === k ? 'bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14]' : 'text-foreground-secondary hover:text-foreground'
           }`}
         >
           {label}
@@ -117,7 +117,7 @@ const ProjectView: React.FC = () => {
   const submit = () => { if (text.trim()) openChat('calls', text.trim()); };
   return (
     <div className="rounded-2xl bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 shadow-soft p-4 space-y-3 max-w-3xl">
-      <p className="text-[13px] text-muted dark:text-[#c3beb0] leading-relaxed">
+      <p className="text-[13px] text-foreground-secondary leading-relaxed">
         <Trans>
           Describe a project in a few sentences — objectives, methods, field of application — in French or in English. The assistant
           compares it with the texts of the open calls of every programme followed (Europe, ANR, calls added by hand…) and presents those
@@ -130,7 +130,7 @@ const ProjectView: React.FC = () => {
         onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); submit(); } }}
         rows={6}
         placeholder={t`E.g. We study how coastal towns can adapt to erosion and sea-level rise, combining shoreline monitoring by drones, hydrodynamic models and interviews with local stakeholders…`}
-        className="w-full rounded-xl bg-white dark:bg-white/10 border border-ink/10 dark:border-white/15 px-3 py-2 text-[13px] text-ink dark:text-[#f5f2ea] outline-hidden focus:border-accent-strong"
+        className="w-full rounded-xl bg-white dark:bg-white/10 border border-ink/10 dark:border-white/15 px-3 py-2 text-[13px] text-foreground outline-hidden focus:border-accent-strong"
       />
       <button
         type="button"
@@ -270,7 +270,7 @@ export const CallsTab: React.FC<{
   if (!calls) {
     return (
       <div className="flex-1 flex items-center justify-center py-12">
-        <div className="flex items-center gap-3 px-5 py-3 rounded-full bg-white/80 dark:bg-white/10 border border-white/80 dark:border-white/15 shadow-soft text-[13px] font-semibold text-ink dark:text-[#f5f2ea]">
+        <div className="flex items-center gap-3 px-5 py-3 rounded-full bg-white/80 dark:bg-white/10 border border-white/80 dark:border-white/15 shadow-soft text-[13px] font-semibold text-foreground">
           <RefreshCw className="w-4 h-4 animate-spin" /> <Trans>Loading the calls for proposals…</Trans>
         </div>
       </div>
@@ -279,7 +279,7 @@ export const CallsTab: React.FC<{
 
   return (
     <div className="space-y-4">
-      <p className="text-[13px] text-muted dark:text-[#c3beb0] leading-relaxed">
+      <p className="text-[13px] text-foreground-secondary leading-relaxed">
         <Trans>
           Calls of the funding programmes matched automatically to the researchers of {structureLabel} from the publications known to
           the CRISalid graph (partial coverage). Your opinion on each match helps improve the matching.
@@ -290,7 +290,7 @@ export const CallsTab: React.FC<{
         </span>
       </p>
       {perimeters.length > 0 && (
-        <p className={`text-[13px] rounded-2xl px-4 py-2 ${outsidePerimeter ? 'bg-amber-50 dark:bg-amber-900/20 text-amber-900 dark:text-amber-100' : 'bg-white/60 dark:bg-white/5 text-muted dark:text-[#c3beb0]'}`}>
+        <p className={`text-[13px] rounded-2xl px-4 py-2 ${outsidePerimeter ? 'bg-amber-50 dark:bg-amber-900/20 text-amber-900 dark:text-amber-100' : 'bg-white/60 dark:bg-white/5 text-foreground-secondary'}`}>
           <Trans>Matching computed on the publications of: {perimeters.join(', ')}.</Trans>
           {outsidePerimeter && (
             <> <Trans>{structureLabel} is outside this perimeter: only its researchers who co-signed publications of that perimeter can appear here, which says nothing about its own coverage.</Trans></>
@@ -302,12 +302,12 @@ export const CallsTab: React.FC<{
         <ViewSwitch view={view} onChange={setView} withCandidates={canUseEstablishmentTools()} withProject={hasCapability('HAS_CALLS_CHAT')} />
         {(view === 'calls' || view === 'researchers') && (<>
         <label className="relative">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-lighter dark:text-[#8f897c]" />
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={view === 'calls' ? t`Search a call…` : t`Search a researcher…`}
-            className="pl-9 pr-3 py-1.5 rounded-full text-[13px] bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-ink dark:text-[#f5f2ea] w-56"
+            className="pl-9 pr-3 py-1.5 rounded-full text-[13px] bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-foreground w-56"
           />
         </label>
         {categories.length > 1 && (
@@ -343,11 +343,11 @@ export const CallsTab: React.FC<{
             {subsets.map((s) => <option key={s} value={s}>{s}</option>)}
           </select>
         )}
-        <label className="inline-flex items-center gap-1.5 text-[13px] text-muted dark:text-[#c3beb0]">
+        <label className="inline-flex items-center gap-1.5 text-[13px] text-foreground-secondary">
           <input type="checkbox" checked={includePast} onChange={(e) => setIncludePast(e.target.checked)} /> <Trans>Include closed calls</Trans>
         </label>
         {view === 'calls' && (
-          <label className="inline-flex items-center gap-1.5 text-[13px] text-muted dark:text-[#c3beb0]">
+          <label className="inline-flex items-center gap-1.5 text-[13px] text-foreground-secondary">
             <input type="checkbox" checked={onlyMatched} onChange={(e) => setOnlyMatched(e.target.checked)} /> <Trans>Calls with researchers only</Trans>
           </label>
         )}
@@ -360,7 +360,7 @@ export const CallsTab: React.FC<{
         <CallCandidates researchers={researchers} onOpenResearcher={onOpenResearcher} />
       ) : view === 'calls' ? (
         callRows.length === 0 ? (
-          <p className="text-[13px] text-muted-lighter dark:text-[#8f897c]"><Trans>No call matches these filters.</Trans></p>
+          <p className="text-[13px] text-muted-foreground"><Trans>No call matches these filters.</Trans></p>
         ) : (
           <div className="space-y-2">
             {callRows.map((c) => (
@@ -369,7 +369,7 @@ export const CallsTab: React.FC<{
           </div>
         )
       ) : researcherRows.length === 0 ? (
-        <p className="text-[13px] text-muted-lighter dark:text-[#8f897c]"><Trans>No researcher matches these filters.</Trans></p>
+        <p className="text-[13px] text-muted-foreground"><Trans>No researcher matches these filters.</Trans></p>
       ) : (
         <div className="space-y-3">
           {researcherRows.map((r) => {
@@ -378,20 +378,20 @@ export const CallsTab: React.FC<{
               <div key={r.uid} className="rounded-2xl bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 shadow-soft p-4 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   {record && onOpenResearcher ? (
-                    <button type="button" onClick={() => onOpenResearcher(record)} className="font-semibold text-[15px] text-ink dark:text-[#f5f2ea] hover:underline">{record.displayName}</button>
+                    <button type="button" onClick={() => onOpenResearcher(record)} className="font-semibold text-[15px] text-foreground hover:underline">{record.displayName}</button>
                   ) : (
-                    <span className="font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">{r.personName}</span>
+                    <span className="font-semibold text-[15px] text-foreground">{r.personName}</span>
                   )}
-                  <span className="text-[12px] text-muted dark:text-[#c3beb0] tabular-nums"><Plural value={r.matches.length} one="# call" other="# calls" /></span>
+                  <span className="text-[12px] text-foreground-secondary tabular-nums"><Plural value={r.matches.length} one="# call" other="# calls" /></span>
                 </div>
                 <div className="space-y-2">
                   {r.matches.map((m) => (
                     <div key={m.pairId} className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2 text-[13px]">
-                        <span className="font-semibold text-ink dark:text-[#f5f2ea]">{localized(m.call.title, m.call.titleFr)}</span>
-                        <span className="text-muted dark:text-[#c3beb0]">{m.call.callId}</span>
-                        {showProgramme && programmeOf.get(m.call.programmeId) && <span className="text-muted dark:text-[#c3beb0]">{programmeOf.get(m.call.programmeId)!.name}</span>}
-                        {m.call.deadlines.length > 0 && <span className="text-muted dark:text-[#c3beb0] tabular-nums">{m.call.deadlines.map((d) => fmtDate(d)).join(', ')}</span>}
+                        <span className="font-semibold text-foreground">{localized(m.call.title, m.call.titleFr)}</span>
+                        <span className="text-foreground-secondary">{m.call.callId}</span>
+                        {showProgramme && programmeOf.get(m.call.programmeId) && <span className="text-foreground-secondary">{programmeOf.get(m.call.programmeId)!.name}</span>}
+                        {m.call.deadlines.length > 0 && <span className="text-foreground-secondary tabular-nums">{m.call.deadlines.map((d) => fmtDate(d)).join(', ')}</span>}
                       </div>
                       <MatchCard match={m} researcher={record} onFeedback={onFeedback} busy={busy} showName={false} links={links} />
                     </div>

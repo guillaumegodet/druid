@@ -51,7 +51,7 @@ const MEDIA_TYPE_OPTIONS = Object.keys(TYPE_LABELS) as (keyof typeof TYPE_LABELS
 // Outside the component: i18n._ (the calling component re-renders on language change).
 function healthDot(health?: SourceHealth | null) {
   if (!health || !health.last_run) {
-    return { color: 'bg-muted-lighter dark:bg-[#8f897c]', title: i18n._(msg`Never collected`) };
+    return { color: 'bg-muted-foreground dark:bg-[#8f897c]', title: i18n._(msg`Never collected`) };
   }
   const status = health.last_status;
   const empty = health.consecutive_empty;
@@ -59,7 +59,7 @@ function healthDot(health?: SourceHealth | null) {
     return { color: 'bg-[#d64545]', title: i18n._(msg`Down — ${status}, ${empty} empty run(s)`) };
   }
   if (health.consecutive_empty >= 1) {
-    return { color: 'bg-pixel-amber', title: i18n._(msg`Watch — ${empty} empty run(s) in a row`) };
+    return { color: 'bg-warning', title: i18n._(msg`Watch — ${empty} empty run(s) in a row`) };
   }
   const last = health.last_run.slice(0, 16).replace('T', ' ');
   return { color: 'bg-emerald-500', title: i18n._(msg`OK — last collection ${last}`) };
@@ -179,38 +179,38 @@ export const MediaSourcesAdmin: React.FC = () => {
   };
 
   const inputCls = 'input-soft py-1.5 text-sm font-normal w-full';
-  const labelCls = 'flex flex-col gap-1 text-xs font-semibold text-muted dark:text-[#c3beb0]';
+  const labelCls = 'flex flex-col gap-1 text-xs font-semibold text-foreground-secondary';
 
   return (
     <div className="flex flex-col gap-6">
       {/* ── Source list ───────────────────────────────────────────────── */}
       <div className="glass-card p-4 flex flex-col gap-3">
         <div className="flex items-center justify-between">
-          <h4 className="font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea] flex items-center gap-2">
+          <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
             <Rss className="w-4 h-4" /> <Trans>Harvested sources ({data?.sources.length ?? '…'})</Trans>
           </h4>
           <button
             type="button"
             onClick={load}
-            className="inline-flex items-center gap-1 text-xs text-muted dark:text-[#c3beb0] hover:text-ink dark:hover:text-[#f5f2ea]"
+            className="inline-flex items-center gap-1 text-xs text-foreground-secondary hover:text-foreground"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> <Trans>Refresh</Trans>
           </button>
         </div>
         {error && (
-          <div className="flex items-center gap-2 text-sm text-[#b23b3b] dark:text-[#f08c8c]">
+          <div className="flex items-center gap-2 text-sm text-destructive">
             <AlertCircle className="w-4 h-4 shrink-0" /> {error}
           </div>
         )}
         {loading && !data ? (
-          <div className="flex items-center gap-2 text-[13px] text-muted dark:text-[#c3beb0] py-6 justify-center">
+          <div className="flex items-center gap-2 text-[13px] text-foreground-secondary py-6 justify-center">
             <RefreshCw className="w-4 h-4 animate-spin" /> <Trans>Loading sources…</Trans>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-[12.5px]">
               <thead>
-                <tr className="text-left text-muted dark:text-[#c3beb0] border-b border-white/60 dark:border-white/10">
+                <tr className="text-left text-foreground-secondary border-b border-white/60 dark:border-white/10">
                   <th className="py-1.5 pr-3 font-semibold"><Trans>Health</Trans></th>
                   <th className="py-1.5 pr-3 font-semibold"><Trans>Name</Trans></th>
                   <th className="py-1.5 pr-3 font-semibold"><Trans>Type</Trans></th>
@@ -229,16 +229,16 @@ export const MediaSourcesAdmin: React.FC = () => {
                           title={dot.title}
                         />
                       </td>
-                      <td className="py-1.5 pr-3 font-medium text-ink dark:text-[#f5f2ea] max-w-[220px] truncate" title={s.url}>
+                      <td className="py-1.5 pr-3 font-medium text-foreground max-w-[220px] truncate" title={s.url}>
                         {s.name}
                       </td>
-                      <td className="py-1.5 pr-3 text-muted dark:text-[#c3beb0]">
+                      <td className="py-1.5 pr-3 text-foreground-secondary">
                         {mediaTypeLabel(s.media_type)}
                       </td>
-                      <td className="py-1.5 pr-3 text-muted dark:text-[#c3beb0]">{scopeLabel(s)}</td>
+                      <td className="py-1.5 pr-3 text-foreground-secondary">{scopeLabel(s)}</td>
                       <td className="py-1.5 pr-3 text-right">
                         {s.readonly ? (
-                          <span className="px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-[10px] font-semibold text-muted dark:text-[#c3beb0]">
+                          <span className="px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-[10px] font-semibold text-foreground-secondary">
                             <Trans>built-in</Trans>
                           </span>
                         ) : confirmDelete === s.id ? (
@@ -246,14 +246,14 @@ export const MediaSourcesAdmin: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => deleteSource(s.id)}
-                              className="text-[11px] font-semibold text-[#b23b3b] dark:text-[#f08c8c] hover:underline"
+                              className="text-[11px] font-semibold text-destructive hover:underline"
                             >
                               <Trans>Confirm</Trans>
                             </button>
                             <button
                               type="button"
                               onClick={() => setConfirmDelete(null)}
-                              className="text-[11px] text-muted dark:text-[#c3beb0] hover:underline"
+                              className="text-[11px] text-foreground-secondary hover:underline"
                             >
                               <Trans>undo</Trans>
                             </button>
@@ -262,7 +262,7 @@ export const MediaSourcesAdmin: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setConfirmDelete(s.id)}
-                            className="text-muted dark:text-[#c3beb0] hover:text-[#b23b3b] dark:hover:text-[#f08c8c]"
+                            className="text-foreground-secondary hover:text-destructive"
                             title={t`Delete this feed`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -281,7 +281,7 @@ export const MediaSourcesAdmin: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* ── Add an RSS feed ──────────────────────────────────────────── */}
         <form onSubmit={submitFeed} className="glass-card p-4 flex flex-col gap-3">
-          <h4 className="font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea]">
+          <h4 className="font-disp font-semibold text-[14px] text-foreground">
             <Trans>Add an RSS feed</Trans>
           </h4>
           <label className={labelCls}>
@@ -325,7 +325,7 @@ export const MediaSourcesAdmin: React.FC = () => {
               onChange={(e) => setFeedForm((f) => ({ ...f, structure: e.target.value }))}
             />
           </label>
-          <label className="flex items-center gap-2 text-xs text-ink dark:text-[#f5f2ea]">
+          <label className="flex items-center gap-2 text-xs text-foreground">
             <input
               type="checkbox"
               checked={feedForm.institution}
@@ -333,7 +333,7 @@ export const MediaSourcesAdmin: React.FC = () => {
             />
             <Trans>Institution's own feed (auto-validated, no filtering)</Trans>
           </label>
-          <label className="flex items-center gap-2 text-xs text-ink dark:text-[#f5f2ea]">
+          <label className="flex items-center gap-2 text-xs text-foreground">
             <input
               type="checkbox"
               checked={feedForm.require_match}
@@ -342,7 +342,7 @@ export const MediaSourcesAdmin: React.FC = () => {
             <Trans>General media — only keep articles mentioning a lab/the university</Trans>
           </label>
           {feedError && (
-            <div className="flex items-start gap-2 text-xs text-[#b23b3b] dark:text-[#f08c8c]">
+            <div className="flex items-start gap-2 text-xs text-destructive">
               <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" /> {feedError}
             </div>
           )}
@@ -363,10 +363,10 @@ export const MediaSourcesAdmin: React.FC = () => {
 
         {/* ── Add a news item from a URL ───────────────────────────────── */}
         <form onSubmit={submitMention} className="glass-card p-4 flex flex-col gap-3">
-          <h4 className="font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea]">
+          <h4 className="font-disp font-semibold text-[14px] text-foreground">
             <Trans>Add a news item from a URL</Trans>
           </h4>
-          <p className="text-[11px] text-muted dark:text-[#c3beb0] -mt-1">
+          <p className="text-[11px] text-foreground-secondary -mt-1">
             <Trans>100% manual entry (no automatic detection) — published immediately.</Trans>
           </p>
           <label className={labelCls}>
@@ -439,7 +439,7 @@ export const MediaSourcesAdmin: React.FC = () => {
               onChange={(e) => setMentionForm((f) => ({ ...f, structures: e.target.value }))}
             />
           </label>
-          <label className="flex items-center gap-2 text-xs text-ink dark:text-[#f5f2ea]">
+          <label className="flex items-center gap-2 text-xs text-foreground">
             <input
               type="checkbox"
               checked={mentionForm.institution}
@@ -448,7 +448,7 @@ export const MediaSourcesAdmin: React.FC = () => {
             <Trans>Concerns the institution (Nantes Université)</Trans>
           </label>
           {mentionError && (
-            <div className="flex items-start gap-2 text-xs text-[#b23b3b] dark:text-[#f08c8c]">
+            <div className="flex items-start gap-2 text-xs text-destructive">
               <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" /> {mentionError}
             </div>
           )}

@@ -265,13 +265,13 @@ export const ReportEditor: React.FC<{
     return (
       <div className="p-6 flex flex-col gap-3">
         <button type="button" onClick={onBack} className="btn-pill h-9 px-3 text-[13px] self-start"><ArrowLeft className="w-4 h-4" /> <Trans>My reports</Trans></button>
-        <div className="glass-card p-5 text-sm text-[#b23b3b] dark:text-[#f08c8c]">{loadError}</div>
+        <div className="glass-card p-5 text-sm text-destructive">{loadError}</div>
       </div>
     );
   }
   if (!stored) {
     return (
-      <div className="flex items-center gap-2 p-6 text-sm text-muted-light dark:text-[#8f897c]">
+      <div className="flex items-center gap-2 p-6 text-sm text-muted-foreground">
         <RefreshCw className="w-4 h-4 animate-spin" /> <Trans>Loading…</Trans>
       </div>
     );
@@ -280,7 +280,7 @@ export const ReportEditor: React.FC<{
     return (
       <div className="p-6 flex flex-col gap-3">
         <button type="button" onClick={onBack} className="btn-pill h-9 px-3 text-[13px] self-start"><ArrowLeft className="w-4 h-4" /> <Trans>My reports</Trans></button>
-        <div className="glass-card p-5 text-sm text-[#b23b3b] dark:text-[#f08c8c]">
+        <div className="glass-card p-5 text-sm text-destructive">
           <Trans>This report can no longer be opened: its definition does not match the current format ({stored.definitionError}).</Trans>
         </div>
       </div>
@@ -312,20 +312,20 @@ export const ReportEditor: React.FC<{
             <ArrowLeft className="w-4 h-4" /> <Trans>My reports</Trans>
           </button>
           <input
-            className="flex-1 min-w-[220px] bg-transparent font-disp font-bold text-2xl md:text-[28px] text-ink dark:text-[#f5f2ea] outline-hidden border-b border-transparent focus:border-accent disabled:opacity-100"
+            className="flex-1 min-w-[220px] bg-transparent font-disp font-bold text-2xl md:text-[28px] text-foreground outline-hidden border-b border-transparent focus:border-accent disabled:opacity-100"
             value={draft.name}
             maxLength={200}
             disabled={!canEdit}
             onChange={(e) => edit((d) => ({ ...d, name: e.target.value }))}
             aria-label={t`Report name`}
           />
-          <span className={`text-xs ${saveState === 'error' || saveState === 'conflict' ? 'text-[#b23b3b] dark:text-[#f08c8c]' : 'text-muted-light dark:text-[#8f897c]'}`}>
+          <span className={`text-xs ${saveState === 'error' || saveState === 'conflict' ? 'text-destructive' : 'text-muted-foreground'}`}>
             {canEdit ? saveLabel[saveState] : t`Read only`}
           </span>
           {canShare && (
             <button type="button" onClick={() => setSharing(true)} className="btn-pill h-9 px-3 text-[13px]" title={t`Share the report`}>
               <Share2 className="w-4 h-4" /> <Trans>Share</Trans>
-              {shareSummary && <span className="text-xs text-muted-light dark:text-[#8f897c]">· {shareSummary}</span>}
+              {shareSummary && <span className="text-xs text-muted-foreground">· {shareSummary}</span>}
             </button>
           )}
           {backend.kind === 'server' && (
@@ -383,7 +383,7 @@ export const ReportEditor: React.FC<{
             onChange={(perimetre) => edit((d) => ({ ...d, context: { ...d.context, perimetre } }))}
           />
           {filterChips.map((c) => (
-            <span key={c.key} className="inline-flex items-center gap-1 pl-2.5 pr-1 py-0.5 rounded-full bg-accent/25 text-xs font-semibold text-ink dark:text-[#f5f2ea]">
+            <span key={c.key} className="inline-flex items-center gap-1 pl-2.5 pr-1 py-0.5 rounded-full bg-accent/25 text-xs font-semibold text-foreground">
               {c.label}
               {canEdit && (
                 <button type="button" onClick={() => removeFilter(c.key)} aria-label={t`Remove this filter`} className="p-0.5 rounded-full hover:bg-ink/10">
@@ -393,21 +393,21 @@ export const ReportEditor: React.FC<{
             </span>
           ))}
           {resolved?.publicationCount != null && (
-            <span className="text-xs text-muted-light dark:text-[#8f897c]">
+            <span className="text-xs text-muted-foreground">
               <Trans>{resolved.publicationCount} publications</Trans>
             </span>
           )}
         </div>
         {saveState === 'conflict' && (
-          <div className="glass-card p-3 text-sm flex flex-wrap items-center gap-3 text-[#b23b3b] dark:text-[#f08c8c]">
+          <div className="glass-card p-3 text-sm flex flex-wrap items-center gap-3 text-destructive">
             <Trans>This report was changed elsewhere since you opened it; your latest changes are not saved.</Trans>
             <button type="button" onClick={load} className="btn-pill h-8 px-3 text-[12px]"><Trans>Reload the saved version</Trans></button>
           </div>
         )}
         {saveState === 'error' && saveError && (
-          <div className="text-sm text-[#b23b3b] dark:text-[#f08c8c]">{saveError}</div>
+          <div className="text-sm text-destructive">{saveError}</div>
         )}
-        {pdfMessage && <div className="text-sm text-muted dark:text-[#c3beb0]">{pdfMessage}</div>}
+        {pdfMessage && <div className="text-sm text-foreground-secondary">{pdfMessage}</div>}
       </header>
 
       <div className="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-[340px_1fr]">
@@ -494,7 +494,7 @@ export const ReportEditor: React.FC<{
             ))}
           </ol>
           {draft.blocks.length === 0 && (
-            <p className="text-xs text-muted-light dark:text-[#8f897c]">
+            <p className="text-xs text-muted-foreground">
               {canEdit ? <Trans>Add a first block with the buttons above.</Trans> : <Trans>This report is empty.</Trans>}
             </p>
           )}
@@ -552,14 +552,14 @@ const IconBtn: React.FC<{ label: string; onClick: () => void; disabled?: boolean
     aria-label={label}
     disabled={disabled}
     onClick={onClick}
-    className="p-1 rounded-sm text-muted-light hover:text-ink hover:bg-ink/10 dark:hover:text-[#f5f2ea] dark:hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent"
+    className="p-1 rounded-sm text-muted-foreground hover:text-foreground hover:bg-ink/10 dark:hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent"
   >
     {children}
   </button>
 );
 
 const BlockIcon: React.FC<{ block: ReportBlock }> = ({ block }) => {
-  const cls = 'w-4 h-4 shrink-0 text-muted-light';
+  const cls = 'w-4 h-4 shrink-0 text-muted-foreground';
   if (block.kind === 'chart') return <BarChart3 className={cls} />;
   if (block.kind === 'kpis') return <Gauge className={cls} />;
   if (block.kind === 'section') return <Heading className={cls} />;
@@ -611,7 +611,7 @@ const BlockSettings: React.FC<{
           <option value="executive">{t(AI_TASK_LABELS.executive)}</option>
           <option value="domains">{t(AI_TASK_LABELS.domains)}</option>
         </select>
-        <p className="text-[11px] text-muted-light dark:text-[#8f897c]">
+        <p className="text-[11px] text-muted-foreground">
           {block.task === 'domains'
             ? <Trans>Groups the topics of the corpus into major themes, then writes a synthesis per theme; the figures are computed by Druid.</Trans>
             : <Trans>Summary, key points and cooperation leads written from the key figures and the analysis by theme of this report (generate it first).</Trans>}
@@ -625,7 +625,7 @@ const BlockSettings: React.FC<{
               : block.text ? t`Regenerate` : t`Generate`}
           </button>
         )}
-        {ai.error && <p className="text-xs text-[#b23b3b] dark:text-[#f08c8c]">{ai.error}</p>}
+        {ai.error && <p className="text-xs text-destructive">{ai.error}</p>}
         {block.text !== undefined && (
           <>
             <textarea className="input-soft text-[13px]" rows={10} value={block.text} maxLength={20000} disabled={!canEdit}
@@ -660,7 +660,7 @@ const BlockSettings: React.FC<{
       <div className={box}>
         <textarea className="input-soft font-mono text-[13px]" rows={8} value={block.markdown} maxLength={20000} disabled={!canEdit}
           onChange={(e) => onPatch({ markdown: e.target.value })} aria-label={t`Text`} />
-        <p className="text-[11px] text-muted-light dark:text-[#8f897c]">
+        <p className="text-[11px] text-muted-foreground">
           <Trans># heading · - bullet · **bold** · *italic* · [label](https://…) · blank line = new paragraph</Trans>
         </p>
       </div>
@@ -680,7 +680,7 @@ const BlockSettings: React.FC<{
           <ParamInputs defs={REMOTE_PARAMS[source]} params={block.params} canEdit={canEdit} onChange={(params) => onPatch({ params })} />
         )}
         <label className="flex items-center gap-2">
-          <span className="text-xs font-semibold text-muted dark:text-[#c3beb0] w-28"><Trans>Max. rows in the PDF</Trans></span>
+          <span className="text-xs font-semibold text-foreground-secondary w-28"><Trans>Max. rows in the PDF</Trans></span>
           <input type="number" className="input-soft !w-24" min={1} max={5000} disabled={!canEdit}
             value={block.limit ?? ''} placeholder="500"
             onChange={(e) => onPatch({ limit: e.target.value === '' ? undefined : Math.max(1, Math.min(5000, Number(e.target.value))) })} />
@@ -709,19 +709,19 @@ const BlockSettings: React.FC<{
   return (
     <div className={box}>
       <label className="flex flex-col gap-1">
-        <span className="text-xs font-semibold text-muted dark:text-[#c3beb0]"><Trans>Title (optional)</Trans></span>
+        <span className="text-xs font-semibold text-foreground-secondary"><Trans>Title (optional)</Trans></span>
         <input className="input-soft" value={block.title ?? ''} maxLength={300} disabled={!canEdit}
           placeholder={label ? t(label) : ''}
           onChange={(e) => onPatch({ title: e.target.value || undefined })} />
       </label>
       <label className="flex flex-col gap-1">
-        <span className="text-xs font-semibold text-muted dark:text-[#c3beb0]"><Trans>Note printed under the chart</Trans></span>
+        <span className="text-xs font-semibold text-foreground-secondary"><Trans>Note printed under the chart</Trans></span>
         <textarea className="input-soft" rows={3} value={block.note ?? ''} maxLength={20000} disabled={!canEdit}
           onChange={(e) => onPatch({ note: e.target.value || undefined })} />
       </label>
       <ParamInputs defs={chartParamDefs(block.chartId)} params={block.params} canEdit={canEdit} onChange={(params) => onPatch({ params })} />
       {((block.override && Object.keys(block.override).length > 0) || block.ownFilters) && (
-        <div className="flex items-center justify-between gap-2 text-xs text-muted dark:text-[#c3beb0]">
+        <div className="flex items-center justify-between gap-2 text-xs text-foreground-secondary">
           <Trans>This chart has its own scope (structure, period or filters).</Trans>
           {canEdit && (
             <button type="button" className="btn-pill h-7 px-2 text-[11px]" onClick={() => onPatch({ override: undefined, ownFilters: undefined })}>
@@ -755,7 +755,7 @@ const ParamInputs: React.FC<{
     <>
       {defs.map((def) => (
         <label key={def.key} className="flex items-center gap-2">
-          <span className="text-xs font-semibold text-muted dark:text-[#c3beb0] w-28">{paramLabel(def.key)}</span>
+          <span className="text-xs font-semibold text-foreground-secondary w-28">{paramLabel(def.key)}</span>
           {def.values ? (
             <select className={selectCls} value={String(params[def.key] ?? def.default ?? def.values[0])} disabled={!canEdit}
               onChange={(e) => setParam(def.key, e.target.value)}>

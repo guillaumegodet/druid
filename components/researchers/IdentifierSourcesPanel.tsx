@@ -22,8 +22,8 @@ const SourcesDialog: React.FC<{ onClose: () => void; children: React.ReactNode }
       <div role="dialog" aria-modal="true" aria-label={t`Sources of the identifiers`} onClick={(e) => e.stopPropagation()}
         className="glass-card-strong w-full max-w-xl max-h-[80vh] p-5 flex flex-col gap-3 bg-white/95 dark:bg-[#33312c] text-[12px]">
         <div className="flex items-start justify-between gap-3">
-          <h4 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]"><Trans>Sources of the identifiers</Trans></h4>
-          <button type="button" onClick={onClose} title={t`Close`} aria-label={t`Close`} className="p-1.5 rounded-lg text-muted-light dark:text-[#8f897c] hover:bg-ink/5 dark:hover:bg-white/10"><X className="w-4 h-4" /></button>
+          <h4 className="font-disp font-semibold text-[15px] text-foreground"><Trans>Sources of the identifiers</Trans></h4>
+          <button type="button" onClick={onClose} title={t`Close`} aria-label={t`Close`} className="p-1.5 rounded-lg text-muted-foreground hover:bg-ink/5 dark:hover:bg-white/10"><X className="w-4 h-4" /></button>
         </div>
         <div className="flex flex-col gap-3 overflow-y-auto">{children}</div>
       </div>
@@ -67,12 +67,12 @@ export const IdentifierSourcesButton: React.FC<{ recordId?: number }> = ({ recor
           uppercase letter-spacing of the section label. */}
       {open && createPortal(
         <SourcesDialog onClose={() => setOpen(false)}>
-          {error && <p className="text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
-          {!data && !error && <p className="text-muted dark:text-[#c3beb0]"><Trans>Loading…</Trans></p>}
-          {data && Object.keys(data).length === 0 && <p className="text-muted dark:text-[#c3beb0]"><Trans>No identifier recorded yet.</Trans></p>}
+          {error && <p className="text-destructive">{error}</p>}
+          {!data && !error && <p className="text-foreground-secondary"><Trans>Loading…</Trans></p>}
+          {data && Object.keys(data).length === 0 && <p className="text-foreground-secondary"><Trans>No identifier recorded yet.</Trans></p>}
           {data && Object.entries(data).map(([scheme, values]) => (
             <div key={scheme}>
-              <div className="text-[11px] font-bold uppercase tracking-wide text-muted-lighter dark:text-[#8f897c] mb-1">{SCHEME_LABELS[scheme] ?? scheme}</div>
+              <div className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground mb-1">{SCHEME_LABELS[scheme] ?? scheme}</div>
               <ul className="space-y-1.5">
                 {values.map((v) => {
                   const by = isSovisuplusAuthor(v.setAside?.by) ? t`the researcher in SoVisu+` : v.setAside?.by;
@@ -80,10 +80,10 @@ export const IdentifierSourcesButton: React.FC<{ recordId?: number }> = ({ recor
                   const mixed = mixedIdentityLabel(i18n, by, v.setAside?.at);
                   return (
                     <li key={v.value} className="break-words">
-                      <span className={`font-mono ${v.shown ? 'text-ink dark:text-[#f5f2ea]' : 'text-muted dark:text-[#8f897c] line-through'}`}>{v.value}</span>
-                      {v.shown && <span className="ml-1 text-muted dark:text-[#c3beb0]">{v.primary ? t`primary` : t`secondary`}</span>}
+                      <span className={`font-mono ${v.shown ? 'text-foreground' : 'text-muted-foreground line-through'}`}>{v.value}</span>
+                      {v.shown && <span className="ml-1 text-foreground-secondary">{v.primary ? t`primary` : t`secondary`}</span>}
                       {v.sources.length > 0 && (
-                        <span className="ml-1 text-muted dark:text-[#c3beb0]">
+                        <span className="ml-1 text-foreground-secondary">
                           · {v.sources.map((s) => `${sourceName(s.source)} ${s.at.slice(0, 10)}${s.by && !isSovisuplusAuthor(s.by) ? ` (${s.by})` : ''}`).join(', ')}
                         </span>
                       )}

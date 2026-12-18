@@ -95,7 +95,7 @@ export const PeriodInput: React.FC<{
           >
             {RELATIVE_YEARS.map((n) => <option key={n} value={n}>{t`${n} years`}</option>)}
           </select>
-          <label className="inline-flex items-center gap-1 text-xs text-muted dark:text-[#c3beb0]">
+          <label className="inline-flex items-center gap-1 text-xs text-foreground-secondary">
             <input
               type="checkbox"
               checked={value.includeCurrent}
@@ -118,7 +118,7 @@ export const PeriodInput: React.FC<{
           >
             {years.map((y) => <option key={y} value={y}>{y}</option>)}
           </select>
-          <span className="text-muted-light">→</span>
+          <span className="text-muted-foreground">→</span>
           <select
             className={selectCls}
             value={value.end}

@@ -13,9 +13,9 @@ import { FUNDER_CATEGORY_LABELS } from '../dashboard/fundersAggregates';
 import { fmtDate } from '../../lib/format';
 
 const inputCls = 'input-soft py-1.5 text-sm font-normal w-full';
-const labelCls = 'flex flex-col gap-1 text-xs font-semibold text-muted dark:text-[#c3beb0]';
+const labelCls = 'flex flex-col gap-1 text-xs font-semibold text-foreground-secondary';
 const primaryBtn = 'inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-semibold bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14] disabled:opacity-50';
-const secondaryBtn = 'pill px-3 py-1.5 text-[12px] inline-flex items-center gap-1.5 bg-white/60 dark:bg-white/10 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15 disabled:opacity-50';
+const secondaryBtn = 'pill px-3 py-1.5 text-[12px] inline-flex items-center gap-1.5 bg-white/60 dark:bg-white/10 text-foreground hover:bg-white dark:hover:bg-white/15 disabled:opacity-50';
 const sameName = (a: string, b: string) => slugOf(a, 200) === slugOf(b, 200);
 const categoryLabel = (c: string) => (FUNDER_CATEGORY_LABELS[c] ? i18n._(FUNDER_CATEGORY_LABELS[c]) : c);
 
@@ -93,7 +93,7 @@ const Duplicates: React.FC<{ items: Duplicate[] }> = ({ items }) => (
     <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
     <div>
       <Trans>A call with this URL is already known:</Trans>
-      <ul className="mt-1 list-disc pl-4">{items.map((d) => <li key={d.callId}>{d.title} <span className="text-muted dark:text-[#c3beb0]">({d.callId}, {d.programmeId})</span></li>)}</ul>
+      <ul className="mt-1 list-disc pl-4">{items.map((d) => <li key={d.callId}>{d.title} <span className="text-foreground-secondary">({d.callId}, {d.programmeId})</span></li>)}</ul>
     </div>
   </div>
 );
@@ -169,15 +169,15 @@ const CallEditor: React.FC<{
   return (
     <div className="glass-card p-4 flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
-        <h4 className="font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea]">
+        <h4 className="font-disp font-semibold text-[14px] text-foreground">
           {form?.callId ? <Trans>Edit a call</Trans> : <Trans>Add a call</Trans>}
         </h4>
-        <button type="button" onClick={onClose} className="text-muted dark:text-[#c3beb0] hover:text-ink" aria-label={t`Close`}><X className="w-4 h-4" /></button>
+        <button type="button" onClick={onClose} className="text-foreground-secondary hover:text-ink" aria-label={t`Close`}><X className="w-4 h-4" /></button>
       </div>
 
       {!form?.callId && (
         <div className="flex flex-col gap-2">
-          <p className="text-[12px] text-muted dark:text-[#c3beb0]">
+          <p className="text-[12px] text-foreground-secondary">
             {canExtract
               ? <Trans>Give the address of the page of the call, or its PDF: Druid reads the text and the language model of the instance proposes the fields. Nothing is saved before your review.</Trans>
               : <Trans>The language model of the instance is not configured (ILAAS_API_KEY): fill in the fields by hand.</Trans>}
@@ -185,7 +185,7 @@ const CallEditor: React.FC<{
           {canExtract && (
             <div className="flex flex-wrap items-center gap-2">
               <form className="flex items-center gap-2 flex-1 min-w-[18rem]" onSubmit={(e) => { e.preventDefault(); if (url.trim()) read({ url: url.trim() }); }}>
-                <Link2 className="w-4 h-4 text-muted dark:text-[#c3beb0] shrink-0" />
+                <Link2 className="w-4 h-4 text-foreground-secondary shrink-0" />
                 <input className={inputCls} type="url" value={url} placeholder="https://…" onChange={(e) => setUrl(e.target.value)} aria-label={t`Address of the call`} />
                 <button type="submit" className={primaryBtn} disabled={reading || !url.trim()}>
                   {reading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />} <Trans>Read</Trans>
@@ -214,14 +214,14 @@ const CallEditor: React.FC<{
               </button>
             </div>
           )}
-          {reading && <p className="text-[12px] text-muted dark:text-[#c3beb0] inline-flex items-center gap-1.5"><Loader2 className="w-3.5 h-3.5 animate-spin" /> <Trans>Reading the call and proposing the fields (up to a minute)…</Trans></p>}
-          {readNote && <p className="text-[12px] text-ink dark:text-[#f5f2ea]">{readNote}</p>}
+          {reading && <p className="text-[12px] text-foreground-secondary inline-flex items-center gap-1.5"><Loader2 className="w-3.5 h-3.5 animate-spin" /> <Trans>Reading the call and proposing the fields (up to a minute)…</Trans></p>}
+          {readNote && <p className="text-[12px] text-foreground">{readNote}</p>}
         </div>
       )}
 
       {duplicates.length > 0 && <Duplicates items={duplicates} />}
       {error && (
-        <div className="flex items-start gap-2 text-xs text-[#b23b3b] dark:text-[#f08c8c]"><AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" /> {error}</div>
+        <div className="flex items-start gap-2 text-xs text-destructive"><AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" /> {error}</div>
       )}
 
       {form && (() => {
@@ -404,10 +404,10 @@ const CatalogueImport: React.FC<{ onClose: () => void; onImported: () => void }>
   return (
     <div className="glass-card p-4 flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
-        <h4 className="font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea]"><Trans>Import a catalogue of calls</Trans></h4>
-        <button type="button" onClick={onClose} className="text-muted dark:text-[#c3beb0] hover:text-ink" aria-label={t`Close`}><X className="w-4 h-4" /></button>
+        <h4 className="font-disp font-semibold text-[14px] text-foreground"><Trans>Import a catalogue of calls</Trans></h4>
+        <button type="button" onClick={onClose} className="text-foreground-secondary hover:text-ink" aria-label={t`Close`}><X className="w-4 h-4" /></button>
       </div>
-      <p className="text-[12px] text-muted dark:text-[#c3beb0] leading-relaxed">
+      <p className="text-[12px] text-foreground-secondary leading-relaxed">
         <Trans>
           A CSV (UTF-8) or Excel file, one call per row, the first row naming the columns: Title (required), Funder, Category,
           Programme, URL, Language, Opening, Deadline, Deadline 2, Summary, Objectives, Scope, Eligibility, Budget, Reference. The
@@ -422,16 +422,16 @@ const CatalogueImport: React.FC<{ onClose: () => void; onImported: () => void }>
           <Upload className="w-3.5 h-3.5" /> {file ? file.name : <Trans>Choose a file</Trans>}
           <input type="file" accept=".csv,.txt,.xlsx,.xls,.ods,.rtf" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) load(f); }} />
         </label>
-        <label className="inline-flex items-center gap-2 text-[12px] text-ink dark:text-[#f5f2ea] cursor-pointer">
+        <label className="inline-flex items-center gap-2 text-[12px] text-foreground cursor-pointer">
           <input type="checkbox" checked={validate} onChange={(e) => setValidate(e.target.checked)} />
           <Trans>Import the calls as validated (else they wait for a validation)</Trans>
         </label>
-        {busy && <Loader2 className="w-4 h-4 animate-spin text-muted" />}
+        {busy && <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />}
       </div>
-      {error && <div className="flex items-start gap-2 text-xs text-[#b23b3b] dark:text-[#f08c8c]"><AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" /> {error}</div>}
+      {error && <div className="flex items-start gap-2 text-xs text-destructive"><AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" /> {error}</div>}
       {report && (
         <div className="flex flex-col gap-2">
-          <p className="text-[12px] text-muted dark:text-[#c3beb0]">
+          <p className="text-[12px] text-foreground-secondary">
             <Trans>Columns read:</Trans> {Object.entries(report.columns).map(([h, field]) => `${h} → ${field}`).join(', ')}
             {report.ignored.length > 0 && <> · <Trans>ignored:</Trans> {report.ignored.join(', ')}</>}
             {report.truncated > 0 && <> · <Plural value={report.truncated} one="# row beyond the limit left out" other="# rows beyond the limit left out" /></>}
@@ -439,7 +439,7 @@ const CatalogueImport: React.FC<{ onClose: () => void; onImported: () => void }>
           <div className="overflow-x-auto max-h-80 rounded-2xl bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15">
             <table className="w-full text-[12px]">
               <thead>
-                <tr className="text-left text-[11px] uppercase tracking-wide text-muted dark:text-[#c3beb0]">
+                <tr className="text-left text-[11px] uppercase tracking-wide text-foreground-secondary">
                   <th className="px-3 py-1.5 font-semibold"><Trans>Row</Trans></th>
                   <th className="px-3 py-1.5 font-semibold"><Trans>Title</Trans></th>
                   <th className="px-3 py-1.5 font-semibold"><Trans>Programme</Trans></th>
@@ -449,10 +449,10 @@ const CatalogueImport: React.FC<{ onClose: () => void; onImported: () => void }>
               <tbody>
                 {report.lines.map((l) => (
                   <tr key={l.line} className="border-t border-white/80 dark:border-white/10 align-top">
-                    <td className="px-3 py-1.5 tabular-nums text-muted dark:text-[#c3beb0]">{l.line}</td>
-                    <td className="px-3 py-1.5 text-ink dark:text-[#f5f2ea]">{l.title}</td>
-                    <td className="px-3 py-1.5 text-muted dark:text-[#c3beb0]">{l.programme}</td>
-                    <td className={`px-3 py-1.5 ${l.action === 'error' || l.errors.length ? 'text-[#b23b3b] dark:text-[#f08c8c]' : 'text-emerald-700 dark:text-emerald-300'}`}>
+                    <td className="px-3 py-1.5 tabular-nums text-foreground-secondary">{l.line}</td>
+                    <td className="px-3 py-1.5 text-foreground">{l.title}</td>
+                    <td className="px-3 py-1.5 text-foreground-secondary">{l.programme}</td>
+                    <td className={`px-3 py-1.5 ${l.action === 'error' || l.errors.length ? 'text-destructive' : 'text-emerald-700 dark:text-emerald-300'}`}>
                       {actionLabel[l.action]}{l.errors.length > 0 && <> — {l.errors.map(translateApiError).join(' · ')}</>}
                     </td>
                   </tr>
@@ -549,7 +549,7 @@ export const ManualCallsAdmin: React.FC = () => {
   const statusStyle: Record<ReviewStatus, string> = {
     to_validate: 'bg-amber-100 text-amber-900 dark:bg-amber-900/30 dark:text-amber-200',
     validated: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/30 dark:text-emerald-200',
-    rejected: 'bg-white/60 text-muted dark:bg-white/10 dark:text-[#c3beb0]',
+    rejected: 'bg-white/60 text-foreground-secondary dark:bg-white/10',
   };
   const filters: [ReviewStatus | 'all', string][] = [
     ['to_validate', `${t`To validate`} (${counts.to_validate})`], ['validated', `${t`Validated`} (${counts.validated})`],
@@ -560,8 +560,8 @@ export const ManualCallsAdmin: React.FC = () => {
     <section className="space-y-3">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-[14px] font-semibold text-ink dark:text-[#f5f2ea]"><Trans>Calls added by hand</Trans></h3>
-          <p className="text-[13px] text-muted dark:text-[#c3beb0] leading-relaxed max-w-3xl">
+          <h3 className="text-[14px] font-semibold text-foreground"><Trans>Calls added by hand</Trans></h3>
+          <p className="text-[13px] text-foreground-secondary leading-relaxed max-w-3xl">
             <Trans>
               Calls of the funders that no collector reads (Region, foundations, other France 2030 operators, internal calls…). A call
               waits « to validate » until someone of the institution validates it; only validated calls appear in the « Calls for
@@ -584,15 +584,15 @@ export const ManualCallsAdmin: React.FC = () => {
       {catalogue && <CatalogueImport onClose={() => setCatalogue(false)} onImported={load} />}
 
       {items === null ? (
-        <div className="flex items-center gap-2 text-[13px] text-muted dark:text-[#c3beb0]"><Loader2 className="w-4 h-4 animate-spin" /> <Trans>Loading the calls…</Trans></div>
+        <div className="flex items-center gap-2 text-[13px] text-foreground-secondary"><Loader2 className="w-4 h-4 animate-spin" /> <Trans>Loading the calls…</Trans></div>
       ) : items.length === 0 ? (
-        <p className="text-[13px] text-muted dark:text-[#c3beb0]"><Trans>No call added by hand yet.</Trans></p>
+        <p className="text-[13px] text-foreground-secondary"><Trans>No call added by hand yet.</Trans></p>
       ) : (
         <>
           <div className="flex flex-wrap gap-1.5">
             {filters.map(([key, label]) => (
               <button key={key} type="button" onClick={() => setFilter(key)}
-                className={`pill px-3 py-1 text-[12px] ${filter === key ? 'bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14]' : 'bg-white/60 dark:bg-white/10 text-ink dark:text-[#f5f2ea]'}`}>
+                className={`pill px-3 py-1 text-[12px] ${filter === key ? 'bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14]' : 'bg-white/60 dark:bg-white/10 text-foreground'}`}>
                 {label}
               </button>
             ))}
@@ -600,7 +600,7 @@ export const ManualCallsAdmin: React.FC = () => {
           <div className="overflow-x-auto rounded-2xl bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 shadow-soft">
             <table className="w-full text-[13px]">
               <thead>
-                <tr className="text-left text-[11px] uppercase tracking-wide text-muted dark:text-[#c3beb0]">
+                <tr className="text-left text-[11px] uppercase tracking-wide text-foreground-secondary">
                   <th className="px-4 py-2 font-semibold"><Trans>Call</Trans></th>
                   <th className="px-3 py-2 font-semibold"><Trans>Funder › programme</Trans></th>
                   <th className="px-3 py-2 font-semibold"><Trans>Deadline</Trans></th>
@@ -613,16 +613,16 @@ export const ManualCallsAdmin: React.FC = () => {
                 {shown.map((c) => (
                   <tr key={c.callId} className="border-t border-white/80 dark:border-white/10 align-top">
                     <td className="px-4 py-2">
-                      <div className="font-semibold text-ink dark:text-[#f5f2ea]">{c.title}</div>
-                      <div className="text-[11px] text-muted dark:text-[#c3beb0] inline-flex flex-wrap items-center gap-2">
+                      <div className="font-semibold text-foreground">{c.title}</div>
+                      <div className="text-[11px] text-foreground-secondary inline-flex flex-wrap items-center gap-2">
                         <span>{c.callId}</span>
                         {c.url && <a href={c.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:underline"><ExternalLink className="w-3 h-3" /> <Trans>page</Trans></a>}
                         {c.addedBy && <span><Trans>added by {c.addedBy}</Trans></span>}
                         {c.taxonomy.source && <span className="pill px-1.5 py-0 bg-white/60 dark:bg-white/10">{c.taxonomy.source === 'researchconnect' ? 'ResearchConnect' : c.taxonomy.source}</span>}
                       </div>
                     </td>
-                    <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{c.funderName} › {c.programmeName}</td>
-                    <td className="px-3 py-2 whitespace-nowrap tabular-nums text-ink dark:text-[#f5f2ea]">{c.deadlines.length ? c.deadlines.map((d) => fmtDate(d)).join(', ') : '—'}</td>
+                    <td className="px-3 py-2 text-foreground-secondary">{c.funderName} › {c.programmeName}</td>
+                    <td className="px-3 py-2 whitespace-nowrap tabular-nums text-foreground">{c.deadlines.length ? c.deadlines.map((d) => fmtDate(d)).join(', ') : '—'}</td>
                     <td className="px-3 py-2">
                       <span className={`pill px-2 py-0.5 text-[11px] font-semibold ${statusStyle[c.reviewStatus]}`} title={c.reviewedBy ? t`by ${c.reviewedBy}` : undefined}>{statusLabel[c.reviewStatus]}</span>
                     </td>
@@ -639,7 +639,7 @@ export const ManualCallsAdmin: React.FC = () => {
                           <button type="button" className={secondaryBtn} disabled={busy === c.callId} onClick={() => review(c, 'rejected')}><X className="w-3.5 h-3.5" /> <Trans>Reject</Trans></button>
                         )}
                         {c.matches === 0 && (confirmDelete === c.callId ? (
-                          <button type="button" className={`${secondaryBtn} text-[#b23b3b] dark:text-[#f08c8c]`} disabled={busy === c.callId} onClick={() => remove(c)}>
+                          <button type="button" className={`${secondaryBtn} text-destructive`} disabled={busy === c.callId} onClick={() => remove(c)}>
                             <Trash2 className="w-3.5 h-3.5" /> <Trans>Confirm the deletion</Trans>
                           </button>
                         ) : (

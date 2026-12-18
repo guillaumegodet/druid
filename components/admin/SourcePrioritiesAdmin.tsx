@@ -79,22 +79,22 @@ export const SourcePrioritiesAdmin: React.FC = () => {
   };
 
   if (!data) {
-    return error ? <p className="text-[13px] font-semibold text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>
-      : <p className="text-[13px] text-muted"><RefreshCw className="inline w-4 h-4 animate-spin" /> <Trans>Loading…</Trans></p>;
+    return error ? <p className="text-[13px] font-semibold text-destructive">{error}</p>
+      : <p className="text-[13px] text-muted-foreground"><RefreshCw className="inline w-4 h-4 animate-spin" /> <Trans>Loading…</Trans></p>;
   }
   return (
     <div className="space-y-4">
-      <p className="text-[13px] text-muted dark:text-[#8f897c]">
+      <p className="text-[13px] text-muted-foreground">
         <Trans>For each field, the record shows the value of the most trusted source that gives one. A correction typed in a record always wins and is not part of the order. Changing an order recomputes the records of the field: preview it first.</Trans>
       </p>
       <div className="flex flex-wrap items-center gap-2 text-[13px]">
-        <span className="text-muted dark:text-[#8f897c]"><Trans>Starting profile:</Trans></span>
+        <span className="text-muted-foreground"><Trans>Starting profile:</Trans></span>
         <button type="button" onClick={() => applyProfile(data.profiles.ldap)} className="btn-pill h-8 text-[12px]"><Trans>University with an LDAP directory</Trans></button>
         <button type="button" onClick={() => applyProfile(data.profiles.no_ldap)} className="btn-pill h-8 text-[12px]"><Trans>Without LDAP (HR export first)</Trans></button>
         <span className="flex-1" />
         <button type="button" onClick={exportJson} className="btn-pill h-8 text-[12px]"><Download className="w-3.5 h-3.5" /> <Trans>Export (JSON)</Trans></button>
       </div>
-      {error && <p className="text-[13px] font-semibold text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
+      {error && <p className="text-[13px] font-semibold text-destructive">{error}</p>}
       <div className="grid gap-4 md:grid-cols-2">
         {data.fields.map((f) => {
           const order = drafts[f.field] ?? [];
@@ -106,12 +106,12 @@ export const SourcePrioritiesAdmin: React.FC = () => {
           const total = effect?.persons ?? 0;
           const m = done?.changed ?? 0;
           return (
-            <div key={f.field} className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white/40 dark:bg-white/[.04] px-4 py-3 text-[13px]">
-              <div className="font-semibold text-ink dark:text-[#f5f2ea] mb-2">{fieldName(f.field)}</div>
+            <div key={f.field} className="rounded-2xl border border-border bg-white/40 dark:bg-white/[.04] px-4 py-3 text-[13px]">
+              <div className="font-semibold text-foreground mb-2">{fieldName(f.field)}</div>
               <ol className="space-y-1">
                 {order.map((s, i) => (
                   <li key={s} className="flex items-center gap-2">
-                    <span className="w-5 text-right text-muted">{i + 1}.</span>
+                    <span className="w-5 text-right text-muted-foreground">{i + 1}.</span>
                     <span className="flex-1">{nameOfSource(s)}</span>
                     <button type="button" onClick={() => move(f.field, i, -1)} disabled={i === 0} aria-label={t`Move up`} className="p-1 rounded-sm hover:bg-white/60 disabled:opacity-30"><ArrowUp className="w-3.5 h-3.5" /></button>
                     <button type="button" onClick={() => move(f.field, i, 1)} disabled={i === order.length - 1} aria-label={t`Move down`} className="p-1 rounded-sm hover:bg-white/60 disabled:opacity-30"><ArrowDown className="w-3.5 h-3.5" /></button>
@@ -119,7 +119,7 @@ export const SourcePrioritiesAdmin: React.FC = () => {
                 ))}
               </ol>
               {unranked.length > 0 && (
-                <div className="mt-2 flex flex-wrap items-center gap-1 text-[12px] text-muted dark:text-[#8f897c]">
+                <div className="mt-2 flex flex-wrap items-center gap-1 text-[12px] text-muted-foreground">
                   <Trans>Not ranked (come last):</Trans>
                   {unranked.map((s) => (
                     <button key={s} type="button" onClick={() => setDraft(f.field, [...order, s])} className="btn-pill h-6 text-[11px]"><Plus className="w-3 h-3" /> {nameOfSource(s)}</button>
@@ -133,19 +133,19 @@ export const SourcePrioritiesAdmin: React.FC = () => {
                 <button type="button" disabled={!changedOrder || !effect || busy === f.field} onClick={() => run(f.field, true)} className="btn-pill h-8 text-[12px]">
                   <Check className="w-3.5 h-3.5" /> <Trans>Save and recompute</Trans>
                 </button>
-                {changedOrder && <button type="button" onClick={() => setDraft(f.field, f.sources.map((s) => s.source))} className="text-[12px] underline text-muted"><Trans>Cancel</Trans></button>}
+                {changedOrder && <button type="button" onClick={() => setDraft(f.field, f.sources.map((s) => s.source))} className="text-[12px] underline text-muted-foreground"><Trans>Cancel</Trans></button>}
               </div>
               {effect && (
                 <div className="mt-2 text-[12px]">
-                  <div className="font-semibold text-ink dark:text-[#f5f2ea]"><Trans>{n} of {total} records would change.</Trans></div>
+                  <div className="font-semibold text-foreground"><Trans>{n} of {total} records would change.</Trans></div>
                   {effect.examples.length > 0 && (
-                    <ul className="mt-1 text-muted dark:text-[#8f897c]">
+                    <ul className="mt-1 text-muted-foreground">
                       {effect.examples.map((x, i) => <li key={i}>{x.name} : {x.before ?? '∅'} → {x.after ?? '∅'}</li>)}
                     </ul>
                   )}
                 </div>
               )}
-              {done && <p className="mt-2 text-[12px] font-semibold text-ink dark:text-[#f5f2ea]"><Trans>Saved: {m} records recomputed.</Trans></p>}
+              {done && <p className="mt-2 text-[12px] font-semibold text-foreground"><Trans>Saved: {m} records recomputed.</Trans></p>}
             </div>
           );
         })}

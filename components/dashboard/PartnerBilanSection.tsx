@@ -142,10 +142,10 @@ const ThemeFraming: React.FC<{
   return (
     <div className="glass-card p-4 flex flex-col gap-3">
       <div>
-        <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea] flex items-center gap-1.5">
+        <h3 className="font-disp font-semibold text-[15px] text-foreground flex items-center gap-1.5">
           <Sparkles className="w-4 h-4" /> <Trans>Thematic analysis (AI)</Trans>
         </h3>
-        <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+        <p className="text-xs text-muted-foreground mt-0.5">
           <Trans>
             Describe the topic you are interested in for {institutionLabel} — the AI suggests subjects among those actually present in these publications, to be corrected before running the analysis.
           </Trans>
@@ -173,13 +173,13 @@ const ThemeFraming: React.FC<{
 
       {themeKeys && (
         <div className="flex flex-col gap-2">
-          <p className="text-xs text-muted-light dark:text-[#8f897c]">
+          <p className="text-xs text-muted-foreground">
             {themeDomains.length > 0
               ? t`Subjects selected for “${analyzedFor}” (domains: ${themeDomains.join(', ')}) — correct if needed:`
               : t`Subjects selected for “${analyzedFor}” — correct if needed:`}
           </p>
           {themeKeys.length === 0 ? (
-            <p className="text-sm text-muted-light dark:text-[#8f897c]">
+            <p className="text-sm text-muted-foreground">
               <Trans>
                 No subject seems to match this topic in these publications. You can add some manually below, or rephrase the topic.
               </Trans>
@@ -192,7 +192,7 @@ const ThemeFraming: React.FC<{
                   type="button"
                   onClick={() => setThemeKeys(themeKeys.filter((x) => x !== k))}
                   title={t`Remove this subject`}
-                  className="pill inline-flex items-center gap-1 pl-3 pr-2 py-1 text-xs bg-accent/20 dark:bg-accent/15 text-ink dark:text-[#f5f2ea] hover:bg-accent/35 dark:hover:bg-accent/25 cursor-pointer"
+                  className="pill inline-flex items-center gap-1 pl-3 pr-2 py-1 text-xs bg-accent/20 dark:bg-accent/15 text-foreground hover:bg-accent/35 dark:hover:bg-accent/25 cursor-pointer"
                 >
                   {k}
                   <X className="w-3 h-3 opacity-60" />
@@ -218,7 +218,7 @@ const ThemeFraming: React.FC<{
                 {synthStatus === 'loading' ? t`Generating the analysis…` : t`Generate the analysis`}
               </button>
               {themeBilan && (
-                <span className="text-xs text-muted-light dark:text-[#8f897c]">
+                <span className="text-xs text-muted-foreground">
                   {themeBilan.total === 0
                     ? t`No publication matches these subjects over the displayed period.`
                     : <Plural value={themeBilan.total} one="# matching publication" other="# matching publications" />}
@@ -232,7 +232,7 @@ const ThemeFraming: React.FC<{
           {synthResult && themeBilan && themeBilan.total > 0 && (
             <div className="flex flex-col gap-4 pt-1">
               <div className="glass-card-strong p-4 flex flex-col gap-2">
-                <p className="text-sm text-ink dark:text-[#f5f2ea] whitespace-pre-line">
+                <p className="text-sm text-foreground whitespace-pre-line">
                   {synthResult.synthesis}
                 </p>
                 {onOpenList && (
@@ -241,7 +241,7 @@ const ThemeFraming: React.FC<{
                     onClick={() =>
                       onOpenList({ partnerKeys: selectedPartnerKeys, themeKeys: themeKeys ?? [] })
                     }
-                    className="pill self-start px-3 py-1.5 text-xs bg-accent/20 dark:bg-accent/15 text-ink dark:text-[#f5f2ea] hover:bg-accent/35 dark:hover:bg-accent/25 cursor-pointer"
+                    className="pill self-start px-3 py-1.5 text-xs bg-accent/20 dark:bg-accent/15 text-foreground hover:bg-accent/35 dark:hover:bg-accent/25 cursor-pointer"
                   >
                     <Trans>View the {themeBilan.total.toLocaleString(numberLocale())} publications</Trans>
                   </button>
@@ -349,7 +349,7 @@ export const PartnerBilanSection: React.FC<{
       />
 
       {bilan && bilan.total === 0 && (
-        <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+        <div className="glass-card p-6 text-sm text-muted-foreground">
           {selected.length > 1
             ? t`No joint publication with this group of institutions over the displayed period.`
             : t`No joint publication with this institution over the displayed period.`}
@@ -359,8 +359,8 @@ export const PartnerBilanSection: React.FC<{
       {bilan && bilan.total > 0 && (
         <div className="flex flex-col gap-4">
           <div className="glass-card-strong p-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-muted dark:text-[#c3beb0]">
-              <strong className="text-ink dark:text-[#f5f2ea]">
+            <p className="text-sm text-foreground-secondary">
+              <strong className="text-foreground">
                 {bilan.total.toLocaleString(numberLocale())}
               </strong>{' '}
               <Plural value={bilan.total} one="publication with" other="publications with" />{' '}

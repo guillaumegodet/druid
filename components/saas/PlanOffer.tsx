@@ -73,25 +73,25 @@ export const QuoteDialog: React.FC<{ onClose: () => void; feature?: PlanFeature 
       setDone(true);
     } catch (err) { setError(apiErrorText(err) || String(err)); } finally { setBusy(false); }
   };
-  const field = 'flex flex-col gap-1 text-[12px] font-semibold text-muted dark:text-[#c3beb0]';
+  const field = 'flex flex-col gap-1 text-[12px] font-semibold text-foreground-secondary';
   const input = 'input-soft py-1.5 text-sm font-normal';
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
       <div className="glass-card-strong w-full max-w-lg max-h-[90vh] overflow-auto p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]"
         onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={t`Request a quote`}>
         <div className="flex items-center justify-between">
-          <h2 className="font-disp font-bold text-xl text-ink dark:text-[#f5f2ea]"><Trans>Request a quote</Trans></h2>
+          <h2 className="font-disp font-bold text-xl text-foreground"><Trans>Request a quote</Trans></h2>
           <button type="button" onClick={onClose} aria-label={t`Close`} className="p-1.5 rounded-lg hover:bg-ink/5 dark:hover:bg-white/10"><X className="w-4 h-4" /></button>
         </div>
         {done ? (
-          <div className="flex flex-col gap-3 text-[14px] text-ink dark:text-[#f5f2ea]">
+          <div className="flex flex-col gap-3 text-[14px] text-foreground">
             <p className="flex items-start gap-2"><CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
               <Trans>Your request is sent. We answer you by e-mail ({getUserInfo().email}) with a quote.</Trans></p>
             <button type="button" onClick={onClose} className="self-end inline-flex items-center h-9 px-4 rounded-full text-sm font-semibold bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14]"><Trans>Close</Trans></button>
           </div>
         ) : (
           <form onSubmit={submit} className="flex flex-col gap-3">
-            <p className="text-[13px] text-muted dark:text-[#c3beb0]">
+            <p className="text-[13px] text-foreground-secondary">
               <Trans>Public institutions pay on invoice with a purchase order; the price depends on the number of researchers. Nothing is committed by this request.</Trans>
             </p>
             <label className={field}><Trans>Plan</Trans>
@@ -111,7 +111,7 @@ export const QuoteDialog: React.FC<{ onClose: () => void; feature?: PlanFeature 
               <textarea className={`${input} min-h-[90px] rounded-2xl`} maxLength={4000} value={message} onChange={(e) => setMessage(e.target.value)}
                 placeholder={t`Context, deadline, who will use Druid…`} />
             </label>
-            {error && <p className="text-[13px] font-semibold text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
+            {error && <p className="text-[13px] font-semibold text-destructive">{error}</p>}
             <button type="submit" disabled={busy} className="self-end inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-sm font-semibold bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14] disabled:opacity-50">
               {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />} <Trans>Send the request</Trans>
             </button>
@@ -132,10 +132,10 @@ export const LockedFeature: React.FC<{ feature: PlanFeature }> = ({ feature }) =
   return (
     <div className="flex-1 flex items-center justify-center p-6">
       <div className="glass-card max-w-lg w-full p-6 flex flex-col gap-3 text-center items-center">
-        <div className="w-11 h-11 rounded-full bg-accent/30 flex items-center justify-center"><Lock className="w-5 h-5 text-ink dark:text-[#f5f2ea]" /></div>
-        <h3 className="font-disp font-bold text-lg text-ink dark:text-[#f5f2ea]">{t(text.title)}</h3>
-        <p className="text-[14px] leading-relaxed text-muted dark:text-[#c3beb0]">{t(text.body)}</p>
-        <p className="text-[13px] font-semibold text-ink dark:text-[#f5f2ea]">
+        <div className="w-11 h-11 rounded-full bg-accent/30 flex items-center justify-center"><Lock className="w-5 h-5 text-foreground" /></div>
+        <h3 className="font-disp font-bold text-lg text-foreground">{t(text.title)}</h3>
+        <p className="text-[14px] leading-relaxed text-foreground-secondary">{t(text.body)}</p>
+        <p className="text-[13px] font-semibold text-foreground">
           {unlocking ? t`Available with the ${unlocking.label} plan.` : t`Not included in your plan.`}
         </p>
         <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-sm font-semibold bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14]">

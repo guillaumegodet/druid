@@ -379,7 +379,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     `pill flex items-center gap-2 px-4 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
       active
         ? 'bg-ink text-white dark:bg-accent dark:text-ink shadow-nav-active'
-        : 'bg-white/60 dark:bg-white/10 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15'
+        : 'bg-white/60 dark:bg-white/10 text-foreground hover:bg-white dark:hover:bg-white/15'
     }`;
 
   const isAdmin = getRoles().includes('admin');
@@ -391,13 +391,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
-            <h2 className="font-disp font-bold text-xl text-ink dark:text-[#f5f2ea] leading-tight">
+            <h2 className="font-disp font-bold text-xl text-foreground leading-tight">
               {data ? t`Dashboard — ${data.lab}` : t`Dashboard`}
             </h2>
             <HelpButton path={DASHBOARD_TAB_HELP[tab]} />
           </div>
           {data && (
-            <p className="text-sm text-muted-light dark:text-[#8f897c] truncate">{data.name}</p>
+            <p className="text-sm text-muted-foreground truncate">{data.name}</p>
           )}
         </div>
         <div className="flex flex-wrap items-center gap-3">
@@ -455,7 +455,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   className={`pill px-3 py-1 text-xs transition-colors cursor-pointer ${
                     scope === key
                       ? 'bg-ink text-white dark:bg-accent dark:text-ink'
-                      : 'text-muted dark:text-[#c3beb0] hover:bg-white dark:hover:bg-white/10'
+                      : 'text-foreground-secondary hover:bg-white dark:hover:bg-white/10'
                   }`}
                 >
                   {label}
@@ -534,14 +534,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       <>
           {loading && (
             <div className="flex-1 flex items-center justify-center">
-              <div className="flex items-center gap-3 px-5 py-3 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft text-[13px] font-semibold text-ink dark:text-[#f5f2ea]">
+              <div className="flex items-center gap-3 px-5 py-3 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft text-[13px] font-semibold text-foreground">
                 <RefreshCw className="w-4 h-4 animate-spin" />
                 <Trans>Loading data…</Trans>
               </div>
             </div>
           )}
           {!loading && error && (
-            <div className="glass-card p-6 flex items-start gap-3 text-sm text-muted dark:text-[#c3beb0]">
+            <div className="glass-card p-6 flex items-start gap-3 text-sm text-foreground-secondary">
               <AlertCircle className="w-5 h-5 shrink-0 text-status-external" />
               <div>
                 {error === 'no-data' ? (
@@ -591,7 +591,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               {tab === 'phd' && <PhdTab dataset={scopedData} range={range} onOpenList={openList} />}
               {tab === 'staff' && researchersLoading && !staffResearchers && (
                 <div className="flex-1 flex items-center justify-center">
-                  <div className="flex items-center gap-3 px-5 py-3 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft text-[13px] font-semibold text-ink dark:text-[#f5f2ea]">
+                  <div className="flex items-center gap-3 px-5 py-3 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft text-[13px] font-semibold text-foreground">
                     <RefreshCw className="w-4 h-4 animate-spin" />
                     <Trans>Loading the directory…</Trans>
                   </div>

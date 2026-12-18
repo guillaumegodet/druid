@@ -122,18 +122,28 @@ glossaire : [conventions de code](docs/contribuer/conventions.md).
 
 ## Santé du code
 
-`npm run lint:health`, lancé par la CI, enchaîne trois contrôles :
+`npm run lint:health`, lancé par la CI, enchaîne quatre contrôles :
 
 | Contrôle | Outil | Échoue sur |
 |---|---|---|
 | `lint:dead` | knip (`knip.json`) | un fichier que rien n'importe, un export ou un type exporté que personne n'utilise, une dépendance inutile ou absente de `package.json` |
 | `lint:deps` | dependency-cruiser (`.dependency-cruiser.cjs`) | un nouveau cycle d'imports (y compris `import type`), un composant qui importe le serveur, `lib/` ou le serveur qui importe un composant, un import de `lib/gristCopy/` hors de son script |
 | `lint:dup` | jscpd (`.jscpd.json`) | une duplication (8 lignes et 70 jetons au moins, tests exclus) qui dépasse le seuil du fichier |
+| `lint:tokens` | `scripts/tests/check_design_tokens.cjs` | plus de couleurs en dur (`text-[#…]`, `bg-[rgba(…)]`), de tailles `text-[Npx]`, de `fixed inset-0`, de `confirm()` / `alert()` que le relevé `design-tokens-baseline.json`, ou une classe collée à une interpolation (`pr-8${x}`, invisible pour Tailwind) |
 
 Un export qui ne sert qu'à son propre fichier perd son `export`. Les cycles déjà présents sont listés dans
 `.dependency-cruiser-known-violations.json` : on ne régénère ce fichier (`npm run lint:deps:baseline`) que pour le
 raccourcir, après avoir cassé un cycle. Le seuil de duplication ne fait que baisser : une PR qui factorise des clones
 l'abaisse à la nouvelle mesure.
+
+### Couleurs et mode sombre
+
+Les couleurs de l'interface sont des variables d'`index.css`, claires et sombres : `text-foreground`,
+`text-foreground-secondary`, `text-muted-foreground`, `text-destructive`, `text-success`, `text-warning`,
+`border-border`, et les rôles shadcn/ui (`primary`, `secondary`, `accent`, `muted`, `card`, `popover`, `ring`). Une
+telle classe suit le mode toute seule : pas de jumelle `dark:` à écrire. `muted-faint` ne sert qu'aux marques non
+textuelles (pastilles, séparateurs) : son contraste est trop faible pour du texte. Le relevé de `lint:tokens` ne fait que
+baisser : une PR qui remplace des couleurs en dur le régénère (`node scripts/tests/check_design_tokens.cjs --update`).
 
 ## Dépendances
 

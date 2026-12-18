@@ -87,7 +87,7 @@ export const CountryPicker: React.FC<{
       {open && (
         <div className="absolute z-20 mt-1 w-72 glass-card-strong p-1.5 flex flex-col gap-1 bg-white/95 dark:bg-[#33312c]">
           <div className="relative">
-            <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-lighter" />
+            <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <input
               autoFocus
               className="input-soft !w-full !pl-8 py-1.5 text-sm"
@@ -115,16 +115,16 @@ export const CountryPicker: React.FC<{
                 aria-selected={o.cc === value}
                 onMouseEnter={() => setActive(i)}
                 onClick={() => pick(o.cc)}
-                className={`px-2.5 py-1.5 rounded-md text-sm text-ink dark:text-[#f5f2ea] cursor-pointer flex items-center justify-between gap-2 ${
+                className={`px-2.5 py-1.5 rounded-md text-sm text-foreground cursor-pointer flex items-center justify-between gap-2 ${
                   i === active ? 'bg-accent/20 dark:bg-accent/15' : ''
                 } ${o.cc === value ? 'font-semibold' : ''}`}
               >
                 <span>{o.label}</span>
-                <span className="text-xs text-muted-lighter shrink-0">{fmtNumber(o.count)}</span>
+                <span className="text-xs text-muted-foreground shrink-0">{fmtNumber(o.count)}</span>
               </li>
             ))}
             {!matches.length && (
-              <li className="px-2.5 py-1.5 text-sm text-muted-light dark:text-[#8f897c]">{t`No partner country matches.`}</li>
+              <li className="px-2.5 py-1.5 text-sm text-muted-foreground">{t`No partner country matches.`}</li>
             )}
           </ul>
         </div>

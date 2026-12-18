@@ -20,7 +20,7 @@ interface ExportView {
 
 const inputCls = 'input-soft py-1.5 text-sm font-normal';
 const btnDark = 'inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-semibold bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14] disabled:opacity-50';
-const btnLight = 'inline-flex items-center gap-1 h-7 px-3 rounded-full text-[11.5px] font-semibold bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15 disabled:opacity-50';
+const btnLight = 'inline-flex items-center gap-1 h-7 px-3 rounded-full text-[11.5px] font-semibold bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15 disabled:opacity-50';
 const btnDanger = 'inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-semibold bg-[#b23b3b] text-white disabled:opacity-40';
 
 const call = async (method: string, path: string, body?: unknown) => {
@@ -78,15 +78,15 @@ export const DataLifecycle: React.FC<{ slug: string; deletion: DeletionView | nu
 
   return (
     <div className="glass-card p-4 flex flex-col gap-4">
-      <h4 className="font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea] flex items-center gap-2">
+      <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
         <Archive className="w-4 h-4" /> <Trans>Data of the institution</Trans>
       </h4>
-      {error && <div className="flex items-start gap-2 text-[13px] text-[#b23b3b] dark:text-[#f08c8c]"><AlertCircle className="w-4 h-4 shrink-0 mt-0.5" /> {error}</div>}
+      {error && <div className="flex items-start gap-2 text-[13px] text-destructive"><AlertCircle className="w-4 h-4 shrink-0 mt-0.5" /> {error}</div>}
 
       {/* ── Export ─────────────────────────────────────────────────────── */}
       <div className="flex flex-col gap-2">
-        <span className="font-semibold text-[13px] text-ink dark:text-[#f5f2ea]"><Trans>Export the data</Trans></span>
-        <p className="text-[11.5px] text-muted dark:text-[#c3beb0] -mt-1">
+        <span className="font-semibold text-[13px] text-foreground"><Trans>Export the data</Trans></span>
+        <p className="text-[11.5px] text-foreground-secondary -mt-1">
           <Trans>One archive with everything this Druid holds: the database (PostgreSQL, restorable as is), the dashboards of the labs and the list of the accounts. It is prepared on the server, you receive an e-mail when it is ready, and it can be downloaded here for 7 days. It holds personal data: keep it safe.</Trans>
         </p>
         <div className="flex flex-wrap items-center gap-2">
@@ -98,8 +98,8 @@ export const DataLifecycle: React.FC<{ slug: string; deletion: DeletionView | nu
           <ul className="flex flex-col gap-1.5">
             {exports.map((e) => (
               <li key={e.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px]">
-                <span className="text-muted dark:text-[#8f897c]">{fmtDateTime(e.createdAt, SHORT_DATE_TIME)}</span>
-                <span className={e.status === 'failed' ? 'text-[#b3441f] dark:text-[#e08a6a]' : 'text-ink dark:text-[#f5f2ea]'}>{statusText(e)}</span>
+                <span className="text-muted-foreground">{fmtDateTime(e.createdAt, SHORT_DATE_TIME)}</span>
+                <span className={e.status === 'failed' ? 'text-[#b3441f] dark:text-[#e08a6a]' : 'text-foreground'}>{statusText(e)}</span>
                 {e.available && (
                   <a className={btnLight} href={`/api/tenant/exports/${e.id}/download`} download={e.fileName ?? undefined}>
                     <Download className="w-3.5 h-3.5" /> <Trans>Download</Trans>
@@ -113,7 +113,7 @@ export const DataLifecycle: React.FC<{ slug: string; deletion: DeletionView | nu
 
       {/* ── Deletion ───────────────────────────────────────────────────── */}
       <div className="flex flex-col gap-2 pt-3 border-t border-white/60 dark:border-white/10">
-        <span className="font-semibold text-[13px] text-ink dark:text-[#f5f2ea]"><Trans>Delete this Druid</Trans></span>
+        <span className="font-semibold text-[13px] text-foreground"><Trans>Delete this Druid</Trans></span>
         {deletion ? (
           <>
             <p className="flex items-start gap-2 text-[12.5px] font-semibold text-[#b3441f] dark:text-[#e08a6a]">
@@ -127,7 +127,7 @@ export const DataLifecycle: React.FC<{ slug: string; deletion: DeletionView | nu
             </div>
           </>
         ) : (
-          <details className="text-[12px] text-muted dark:text-[#c3beb0]">
+          <details className="text-[12px] text-foreground-secondary">
             <summary className="cursor-pointer font-semibold"><Trans>Ask for the deletion of this Druid and of all its data</Trans></summary>
             <div className="flex flex-col gap-2 pt-2">
               <p className="text-[11.5px]">

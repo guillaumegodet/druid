@@ -14,8 +14,8 @@ interface IdentificationTabProps {
   onOpenMemberships?: () => void;
 }
 
-const readOnlyClass = "input-soft bg-cream-300/60 dark:bg-white/5 text-muted dark:text-[#8f897c] cursor-not-allowed";
-const labelClass = "block text-[11px] font-semibold text-muted-light dark:text-[#8f897c] mb-1";
+const readOnlyClass = "input-soft bg-cream-300/60 dark:bg-white/5 text-muted-foreground cursor-not-allowed";
+const labelClass = "block text-[11px] font-semibold text-muted-foreground mb-1";
 
 export const IdentificationTab: React.FC<IdentificationTabProps> = ({
   structure,
@@ -30,8 +30,8 @@ export const IdentificationTab: React.FC<IdentificationTabProps> = ({
     <div className="space-y-10 animate-in fade-in duration-300">
        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           <div className="space-y-6">
-             <div className="flex items-center gap-3 pb-3 border-b border-ink/10 dark:border-white/10">
-                <Building className="w-5 h-5 text-muted-lighter dark:text-[#8f897c]" />
+             <div className="flex items-center gap-3 pb-3 border-b border-border">
+                <Building className="w-5 h-5 text-muted-foreground" />
                 <h3 className="section-label"><Trans>Names</Trans></h3>
              </div>
              <div className="space-y-4">
@@ -75,7 +75,7 @@ export const IdentificationTab: React.FC<IdentificationTabProps> = ({
                         placeholder={structure.acronym ? GristService.makeLocalId(structure) : ''}
                         className="input-soft font-mono"
                       />
-                      <p className="mt-1 text-[11px] text-muted-light dark:text-[#8f897c]">
+                      <p className="mt-1 text-[11px] text-muted-foreground">
                         <Trans>Enter the institution's entity code if it exists (LDAP supannCodeEntite). It cannot be changed afterwards. Left empty, the identifier shown is generated.</Trans>
                       </p>
                     </>
@@ -95,8 +95,8 @@ export const IdentificationTab: React.FC<IdentificationTabProps> = ({
           </div>
 
           <div className="space-y-6">
-             <div className="flex items-center gap-3 pb-3 border-b border-ink/10 dark:border-white/10">
-                <Layers className="w-5 h-5 text-muted-lighter dark:text-[#8f897c]" />
+             <div className="flex items-center gap-3 pb-3 border-b border-border">
+                <Layers className="w-5 h-5 text-muted-foreground" />
                 <h3 className="section-label"><Trans>Typology & codes</Trans></h3>
              </div>
              <div className="space-y-4">

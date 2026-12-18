@@ -87,7 +87,7 @@ export const FlowMapChart: React.FC<{ data: FlowMapAggregates }> = ({ data }) =>
 
   if (!ready) {
     return (
-      <div className="glass-card h-[500px] flex items-center justify-center text-sm text-muted-light dark:text-[#8f897c]">
+      <div className="glass-card h-[500px] flex items-center justify-center text-sm text-muted-foreground">
         <RefreshCw className="w-4 h-4 animate-spin mr-2" /> Chargement de la carte…
       </div>
     );

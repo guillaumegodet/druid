@@ -16,7 +16,7 @@ interface IdentifiersTabProps {
 }
 
 const inputClass = "input-soft font-mono";
-const labelClass = "block text-[11px] font-semibold text-muted-light dark:text-[#8f897c] mb-1";
+const labelClass = "block text-[11px] font-semibold text-muted-foreground mb-1";
 
 /** Types shown on the record by level (decision of 2026-10-21): a lab carries the harvesting identifiers, an
  * institution or a grouping its legal and registry ones; a team carries none (the harvesting uses its lab's). */
@@ -60,7 +60,7 @@ const IdentifierList: React.FC<{ recordId: number; writable: boolean; types: Str
         if (!values.length && !writable) return null;
         return (
           <div key={type} className="flex flex-wrap items-start gap-x-3 gap-y-1 py-1.5 border-b border-ink/5 dark:border-white/5 last:border-b-0">
-            <span className="w-36 shrink-0 text-[11px] font-bold uppercase tracking-[.06em] text-muted-lighter dark:text-[#8f897c] pt-1">{meta.label}</span>
+            <span className="w-36 shrink-0 text-[11px] font-bold uppercase tracking-[.06em] text-muted-foreground pt-1">{meta.label}</span>
             <div className="flex-1 min-w-0 space-y-1">
               {values.length === 0 && <span className="text-[12px] text-muted-faint">—</span>}
               {values.map((i) => {
@@ -73,8 +73,8 @@ const IdentifierList: React.FC<{ recordId: number; writable: boolean; types: Str
                     {bad && <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#8a6113] dark:text-[#f0c266]"><AlertTriangle className="w-3 h-3" /> {(i.checkResult as any).exists === false ? t`record not found` : (i.checkResult as any).closed ? t`closed record` : t`record names something else`}</span>}
                     {writable && (
                       <span className="flex items-center gap-2">
-                        {meta.multi && !i.isPrimary && <button type="button" disabled={busy} onClick={() => act(() => DirectoryApi.setPrimaryStructureIdentifier(recordId, type, i.value))} className="text-[11.5px] font-semibold underline text-muted hover:text-ink dark:hover:text-[#f5f2ea] disabled:opacity-50"><Trans>make primary</Trans></button>}
-                        <button type="button" disabled={busy} onClick={() => { if (window.confirm(t`Remove ${i.value}? It will not be suggested again by the alignment.`)) act(() => DirectoryApi.removeStructureIdentifier(recordId, type, i.value)); }} className="text-[11.5px] font-semibold underline text-muted hover:text-[#b23b3b] disabled:opacity-50"><Trans>remove</Trans></button>
+                        {meta.multi && !i.isPrimary && <button type="button" disabled={busy} onClick={() => act(() => DirectoryApi.setPrimaryStructureIdentifier(recordId, type, i.value))} className="text-[11.5px] font-semibold underline text-muted-foreground hover:text-foreground disabled:opacity-50"><Trans>make primary</Trans></button>}
+                        <button type="button" disabled={busy} onClick={() => { if (window.confirm(t`Remove ${i.value}? It will not be suggested again by the alignment.`)) act(() => DirectoryApi.removeStructureIdentifier(recordId, type, i.value)); }} className="text-[11.5px] font-semibold underline text-muted-foreground hover:text-[#b23b3b] disabled:opacity-50"><Trans>remove</Trans></button>
                       </span>
                     )}
                   </div>
@@ -90,7 +90,7 @@ const IdentifierList: React.FC<{ recordId: number; writable: boolean; types: Str
             </div>
             {writable && adding !== type && (values.length === 0 || meta.multi) && (
               <button type="button" disabled={busy} onClick={() => { setAdding(type); setValue(''); }} title={t`Add a ${meta.label} identifier`}
-                className="shrink-0 inline-flex items-center gap-1 h-8 px-2.5 rounded-full border border-ink/15 dark:border-white/15 text-[11.5px] font-semibold text-muted hover:text-ink dark:hover:text-[#f5f2ea] hover:bg-white/70 dark:hover:bg-white/10 disabled:opacity-50">
+                className="shrink-0 inline-flex items-center gap-1 h-8 px-2.5 rounded-full border border-ink/15 dark:border-white/15 text-[11.5px] font-semibold text-muted-foreground hover:text-foreground hover:bg-white/70 dark:hover:bg-white/10 disabled:opacity-50">
                 <Plus className="w-3.5 h-3.5" /> <Trans>Add</Trans>
               </button>
             )}
@@ -118,12 +118,12 @@ export const IdentifiersTab: React.FC<IdentifiersTabProps> = ({
     <div className="space-y-10 animate-in fade-in duration-300">
        <div className={`grid grid-cols-1 ${useList ? 'lg:grid-cols-[3fr_2fr]' : 'md:grid-cols-2'} gap-10`}>
           <div className="space-y-6">
-             <div className="flex items-center gap-3 pb-3 border-b border-ink/10 dark:border-white/10">
-                <Fingerprint className="w-5 h-5 text-muted-lighter dark:text-[#8f897c]" />
+             <div className="flex items-center gap-3 pb-3 border-b border-border">
+                <Fingerprint className="w-5 h-5 text-muted-foreground" />
                 <h3 className="section-label"><Trans>Third-party identifiers</Trans></h3>
              </div>
              {useList && String(structure.level) === StructureLevel.EQUIPE ? (
-               <p className="text-[13px] text-muted dark:text-[#8f897c]"><Trans>A team carries no identifier of its own: the publications are harvested through the identifiers of its lab.</Trans></p>
+               <p className="text-[13px] text-muted-foreground"><Trans>A team carries no identifier of its own: the publications are harvested through the identifiers of its lab.</Trans></p>
              ) : useList ? <IdentifierList recordId={recordId} writable={canWrite()} types={RECORD_TYPES[String(structure.level)] || RECORD_TYPES[StructureLevel.ENTITE]} /> : (
              <div className="space-y-4">
                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -161,8 +161,8 @@ export const IdentifiersTab: React.FC<IdentifiersTabProps> = ({
           </div>
 
           <div className="space-y-6">
-             <div className="flex items-center gap-3 pb-3 border-b border-ink/10 dark:border-white/10">
-                <Link2 className="w-5 h-5 text-muted-lighter dark:text-[#8f897c]" />
+             <div className="flex items-center gap-3 pb-3 border-b border-border">
+                <Link2 className="w-5 h-5 text-muted-foreground" />
                 <h3 className="section-label"><Trans>Links & signature</Trans></h3>
              </div>
              <div className="space-y-4">

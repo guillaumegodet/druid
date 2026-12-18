@@ -98,7 +98,7 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
   return (
     <div>
       <div className="px-4 md:px-7 pt-2 pb-3 flex flex-wrap items-center gap-2">
-        <p className="text-[13px] text-muted dark:text-[#8f897c]">
+        <p className="text-[13px] text-muted-foreground">
           <Trans>A manual correction wins over the imports and the LDAP. A source that changed its value since is listed here: nothing changes until you choose.</Trans>
         </p>
         <div className="flex-1" />
@@ -107,10 +107,10 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
         </button>
       </div>
       <div className="px-4 md:px-7 space-y-3">
-        {error && <p className="text-[13px] font-semibold text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
+        {error && <p className="text-[13px] font-semibold text-destructive">{error}</p>}
         {identifiers.length > 0 && (
           <section className="space-y-3">
-            <h2 className="font-disp text-[15px] font-semibold text-ink dark:text-[#f5f2ea]"><Trans>Identifiers set aside</Trans></h2>
+            <h2 className="font-disp text-[15px] font-semibold text-foreground"><Trans>Identifiers set aside</Trans></h2>
             {identifiers.map((c) => {
               const k = `id:${c.personId}|${c.scheme}|${c.value}`;
               const setAside = setAsideLabel(i18n, c.rejectedBy, c.rejectedAt);
@@ -118,13 +118,13 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
               const value = c.value;
               const sources = c.sources.map((x) => `${sourceName(x.source)} (${x.at.slice(0, 10)})`).join(', ');
               return (
-                <div key={k} className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white/40 dark:bg-white/[.04] px-4 py-3 text-[13px]">
+                <div key={k} className="rounded-2xl border border-border bg-white/40 dark:bg-white/[.04] px-4 py-3 text-[13px]">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     {c.recordId !== null
-                      ? <button type="button" onClick={() => onOpenResearcher(c.recordId!, c.uid)} className="font-semibold text-ink dark:text-[#f5f2ea] hover:underline">{c.name}</button>
-                      : <span className="font-semibold text-ink dark:text-[#f5f2ea]">{c.name}</span>}
-                    {c.labs.length > 0 && <span className="text-muted dark:text-[#8f897c]">{c.labs.join(', ')}</span>}
-                    <span className="px-1.5 py-0.5 rounded-sm text-[11px] font-semibold bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light">{scheme}</span>
+                      ? <button type="button" onClick={() => onOpenResearcher(c.recordId!, c.uid)} className="font-semibold text-foreground hover:underline">{c.name}</button>
+                      : <span className="font-semibold text-foreground">{c.name}</span>}
+                    {c.labs.length > 0 && <span className="text-muted-foreground">{c.labs.join(', ')}</span>}
+                    <span className="px-1.5 py-0.5 rounded-sm text-[11px] font-semibold bg-violet/10 text-violet dark:bg-violet-light/15 dark:text-violet-light">{scheme}</span>
                   </div>
                   <div className="mt-2">
                     {c.kind === 'brought_again'
@@ -147,7 +147,7 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
           </section>
         )}
         {items.length === 0 && identifiers.length === 0 && (
-          <p className="text-[13px] text-muted dark:text-[#8f897c] py-8 text-center"><Trans>No source conflict.</Trans></p>
+          <p className="text-[13px] text-muted-foreground py-8 text-center"><Trans>No source conflict.</Trans></p>
         )}
         {items.map((c) => {
           const k = keyOf(c);
@@ -156,13 +156,13 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
           const on = day(c.correctedAt);
           const shown = c.value ?? '∅';
           return (
-            <div key={k} className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white/40 dark:bg-white/[.04] px-4 py-3 text-[13px]">
+            <div key={k} className="rounded-2xl border border-border bg-white/40 dark:bg-white/[.04] px-4 py-3 text-[13px]">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 {c.recordId !== null
-                  ? <button type="button" onClick={() => onOpenResearcher(c.recordId!, c.uid)} className="font-semibold text-ink dark:text-[#f5f2ea] hover:underline">{c.name}</button>
-                  : <span className="font-semibold text-ink dark:text-[#f5f2ea]">{c.name}</span>}
-                {c.labs.length > 0 && <span className="text-muted dark:text-[#8f897c]">{c.labs.join(', ')}</span>}
-                <span className="px-1.5 py-0.5 rounded-sm text-[11px] font-semibold bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light">{fieldLabel}</span>
+                  ? <button type="button" onClick={() => onOpenResearcher(c.recordId!, c.uid)} className="font-semibold text-foreground hover:underline">{c.name}</button>
+                  : <span className="font-semibold text-foreground">{c.name}</span>}
+                {c.labs.length > 0 && <span className="text-muted-foreground">{c.labs.join(', ')}</span>}
+                <span className="px-1.5 py-0.5 rounded-sm text-[11px] font-semibold bg-violet/10 text-violet dark:bg-violet-light/15 dark:text-violet-light">{fieldLabel}</span>
               </div>
               <div className="mt-2 grid gap-1">
                 <div><Trans>Correction: <strong>{shown}</strong> (by {by} on {on})</Trans></div>
@@ -171,10 +171,10 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
                   const since = day(d.observedAt);
                   const value = d.value;
                   return (
-                    <div key={d.source} className="text-muted dark:text-[#8f897c]">
+                    <div key={d.source} className="text-muted-foreground">
                       {d.kind === 'new_since_manual'
-                        ? <Trans>{source} now gives <strong className="text-ink dark:text-[#f5f2ea]">{value}</strong> (since {since}, after the correction)</Trans>
-                        : <Trans>{source} changed to <strong className="text-ink dark:text-[#f5f2ea]">{value}</strong> (since {since})</Trans>}
+                        ? <Trans>{source} now gives <strong className="text-foreground">{value}</strong> (since {since}, after the correction)</Trans>
+                        : <Trans>{source} changed to <strong className="text-foreground">{value}</strong> (since {since})</Trans>}
                     </div>
                   );
                 })}
@@ -208,11 +208,11 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
         })}
         {imports.length > 0 && (
           <section className="pt-4">
-            <h2 className="font-disp text-[15px] font-semibold text-ink dark:text-[#f5f2ea] mb-1"><Trans>Recent imports</Trans></h2>
-            <p className="text-[12px] text-muted dark:text-[#8f897c] mb-2">
+            <h2 className="font-disp text-[15px] font-semibold text-foreground mb-1"><Trans>Recent imports</Trans></h2>
+            <p className="text-[12px] text-muted-foreground mb-2">
               <Trans>Cancelling an import removes the values it brought to the date of birth and the grade; the records take the value of the other sources again. The records, memberships and identifiers it created stay.</Trans>
             </p>
-            {undoneNote && <p className="text-[12px] font-semibold text-ink dark:text-[#f5f2ea] mb-2">{undoneNote}</p>}
+            {undoneNote && <p className="text-[12px] font-semibold text-foreground mb-2">{undoneNote}</p>}
             <div className="space-y-2">
               {imports.map((imp) => {
                 const when = imp.createdAt.slice(0, 10);
@@ -222,17 +222,17 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
                 const undoneOn = imp.undoneAt ? imp.undoneAt.slice(0, 10) : '';
                 const undoneBy = imp.undoneBy ?? '';
                 return (
-                  <div key={imp.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-ink/10 dark:border-white/10 bg-white/40 dark:bg-white/[.04] px-3 py-2 text-[12px]">
-                    <span className="font-semibold text-ink dark:text-[#f5f2ea]">{imp.label || fieldSourceName(i18n, imp.source)}</span>
-                    <span className="px-1.5 py-0.5 rounded-sm text-[11px] bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light">{fieldSourceName(i18n, imp.source)}</span>
-                    <span className="text-muted dark:text-[#8f897c]"><Trans>{when} by {who}</Trans></span>
+                  <div key={imp.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-border bg-white/40 dark:bg-white/[.04] px-3 py-2 text-[12px]">
+                    <span className="font-semibold text-foreground">{imp.label || fieldSourceName(i18n, imp.source)}</span>
+                    <span className="px-1.5 py-0.5 rounded-sm text-[11px] bg-violet/10 text-violet dark:bg-violet-light/15 dark:text-violet-light">{fieldSourceName(i18n, imp.source)}</span>
+                    <span className="text-muted-foreground"><Trans>{when} by {who}</Trans></span>
                     {imp.undoneAt
-                      ? <span className="text-muted dark:text-[#8f897c] italic"><Trans>cancelled on {undoneOn} by {undoneBy}</Trans></span>
-                      : <span className="text-muted dark:text-[#8f897c]"><Trans>{n} values, {p} records</Trans></span>}
+                      ? <span className="text-muted-foreground italic"><Trans>cancelled on {undoneOn} by {undoneBy}</Trans></span>
+                      : <span className="text-muted-foreground"><Trans>{n} values, {p} records</Trans></span>}
                     <span className="flex-1" />
                     {!imp.undoneAt && imp.values > 0 && (confirming === imp.id ? (
                       <>
-                        <span className="font-semibold text-ink dark:text-[#f5f2ea]"><Trans>Remove these {n} values?</Trans></span>
+                        <span className="font-semibold text-foreground"><Trans>Remove these {n} values?</Trans></span>
                         <button type="button" disabled={busy === `import:${imp.id}`} onClick={() => undo(imp)} className="btn-pill h-8 text-[12px]">
                           {busy === `import:${imp.id}` ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />} <Trans>Confirm</Trans>
                         </button>

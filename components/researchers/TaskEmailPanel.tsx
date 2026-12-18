@@ -43,10 +43,10 @@ export const TaskEmailPanel: React.FC<{
     if (ok) setPrepared('copied');
   };
   return (
-    <div className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white/60 dark:bg-white/5">
-      <button type="button" onClick={() => setOpen(!open)} data-task-primary={primary && !open ? '' : undefined} className="w-full flex items-center gap-2 px-3 py-2 text-left font-semibold text-ink dark:text-[#f5f2ea]">
+    <div className="rounded-2xl border border-border bg-white/60 dark:bg-white/5">
+      <button type="button" onClick={() => setOpen(!open)} data-task-primary={primary && !open ? '' : undefined} className="w-full flex items-center gap-2 px-3 py-2 text-left font-semibold text-foreground">
         <Mail className="w-4 h-4" /> <Trans>Email to the researcher</Trans>
-        {to ? <span className="text-[12px] font-normal text-muted dark:text-[#8f897c]">— {to}</span> : <span className="text-[11px] font-bold text-[#9a6a12] dark:text-[#f0c266]"><Trans>no email in the Directory</Trans></span>}
+        {to ? <span className="text-[12px] font-normal text-muted-foreground">— {to}</span> : <span className="text-[11px] font-bold text-warning"><Trans>no email in the Directory</Trans></span>}
         <span className="flex-1" />
         {open ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
       </button>

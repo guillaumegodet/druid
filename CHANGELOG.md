@@ -17,8 +17,18 @@ données à exécuter au déploiement).
   hauteurs de ligne, les bordures et le comportement du mode sombre de Tailwind 3 sont conservés. La configuration
   du thème est passée de `tailwind.config.js` à `index.css` ; `postcss`, `autoprefixer` et `postcss.config.js` sont
   retirés. Navigateurs requis : Safari 16.4, Chrome 111, Firefox 128 ou plus récents.
+- **Textes secondaires plus lisibles** (contraste AA). En clair, les gris les plus pâles (libellés de section en
+  capitales, légendes, compteurs) prennent le gris des sous-titres ; en sombre, le texte atténué est un peu plus
+  clair. Les couleurs de l'interface passent par des variables claires et sombres (`index.css`) : une seule classe au
+  lieu d'une couleur par mode.
+- **Contour visible au clavier** : un lien ou un bouton atteint avec Tab est entouré (encre en clair, jaune en
+  sombre). Le clic à la souris ne change pas.
 
 ### Corrigé
+- **Mentions dans les médias : couleur ambre manquante.** Dans Tableau de bord › Veille, la mention sélectionnée
+  n'était pas encadrée et le badge « en attente » n'avait pas de fond ; dans Administration › Sources médias, la
+  pastille « à surveiller » était invisible. La couleur `pixel-amber`, utilisée mais jamais définie, est remplacée
+  par la couleur d'avertissement.
 - **Tableau de bord, périmètre « Effectifs » : seuls les membres comptent comme auteurs internes.** Les co-auteurs
   rattachés à la structure par le corpus sans figurer dans ses effectifs (membres d'un laboratoire partagé, pour une
   école dont le périmètre réunit plusieurs laboratoires) apparaissaient dans le réseau de co-signatures, les

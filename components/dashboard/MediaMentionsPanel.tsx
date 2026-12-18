@@ -203,7 +203,7 @@ const ReviewQueue: React.FC<{ onDecided: () => void; onCountChange?: (n: number)
 
   if (error) {
     return (
-      <div className="glass-card p-6 flex items-start gap-3 text-sm text-muted dark:text-[#c3beb0]">
+      <div className="glass-card p-6 flex items-start gap-3 text-sm text-foreground-secondary">
         <AlertCircle className="w-5 h-5 shrink-0 text-status-external" />
         <div><Trans>The review queue could not be loaded: {error}</Trans></div>
       </div>
@@ -211,14 +211,14 @@ const ReviewQueue: React.FC<{ onDecided: () => void; onCountChange?: (n: number)
   }
   if (!items) {
     return (
-      <div className="flex items-center gap-2 text-[13px] text-muted dark:text-[#c3beb0] py-8 justify-center">
+      <div className="flex items-center gap-2 text-[13px] text-foreground-secondary py-8 justify-center">
         <RefreshCw className="w-4 h-4 animate-spin" /> <Trans>Loading the queue…</Trans>
       </div>
     );
   }
   if (items.length === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted dark:text-[#c3beb0]">
+      <div className="glass-card p-6 text-sm text-foreground-secondary">
         <Trans>Nothing to review — the queue is empty. 🎉</Trans>
       </div>
     );
@@ -226,7 +226,7 @@ const ReviewQueue: React.FC<{ onDecided: () => void; onCountChange?: (n: number)
 
   return (
     <div className="flex flex-col gap-2" ref={listRef}>
-      <p className="text-xs text-muted dark:text-[#c3beb0]">
+      <p className="text-xs text-foreground-secondary">
         <Plural value={items.filter((i) => i.status === 'en_attente' && !decided[i.id]).length} one="# pending mention" other="# pending mentions" />
         <Trans>, then the recent “auto” ones (to fix a false positive). Keyboard:</Trans>
         <kbd className="px-1 mx-1 rounded-sm bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15">↑↓</kbd>
@@ -244,32 +244,32 @@ const ReviewQueue: React.FC<{ onDecided: () => void; onCountChange?: (n: number)
             data-idx={idx}
             onClick={() => setFocus(idx)}
             className={`glass-card p-4 flex flex-col gap-2 transition-all ${
-              idx === focus ? 'ring-2 ring-pixel-amber/70' : ''
+              idx === focus ? 'ring-2 ring-warning/70' : ''
             } ${done ? 'opacity-45' : ''}`}
           >
             <div className="flex flex-wrap items-center gap-2 text-[11px]">
               <span
                 className={`px-2 py-0.5 rounded-full font-semibold ${
                   m.status === 'en_attente'
-                    ? 'bg-pixel-amber/25 text-ink dark:text-[#f5f2ea]'
-                    : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted dark:text-[#c3beb0]'
+                    ? 'bg-warning/25 text-foreground'
+                    : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-foreground-secondary'
                 }`}
               >
                 {m.status === 'en_attente' ? t`pending` : t`auto`}
               </span>
-              <span className="px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 font-semibold text-muted dark:text-[#c3beb0]">
+              <span className="px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 font-semibold text-foreground-secondary">
                 {mediaTypeLabel(m.media_type)}
               </span>
               {m.structures.map((s) => (
                 <span
                   key={s.slug}
-                  className="px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 font-semibold text-muted dark:text-[#c3beb0]"
+                  className="px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 font-semibold text-foreground-secondary"
                   title={t`via ${s.via} — confidence ${Math.round(s.confidence * 100)}%`}
                 >
                   {s.acro} · {Math.round(s.confidence * 100)} %
                 </span>
               ))}
-              <span className="ml-auto text-muted dark:text-[#c3beb0] font-medium">
+              <span className="ml-auto text-foreground-secondary font-medium">
                 {m.media_name}
                 {m.published_at ? ` · ${m.published_at.slice(0, 10)}` : ''}
               </span>
@@ -278,23 +278,23 @@ const ReviewQueue: React.FC<{ onDecided: () => void; onCountChange?: (n: number)
               href={m.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-semibold text-ink dark:text-[#f5f2ea] hover:underline inline-flex items-start gap-1.5"
+              className="text-sm font-semibold text-foreground hover:underline inline-flex items-start gap-1.5"
             >
               <span className="min-w-0">{m.title || m.url}</span>
               <ExternalLink className="w-3.5 h-3.5 shrink-0 mt-0.5 opacity-50" />
             </a>
             {m.excerpt && m.excerpt !== m.title && (
-              <div className="text-xs text-muted dark:text-[#c3beb0] line-clamp-2">{m.excerpt}</div>
+              <div className="text-xs text-foreground-secondary line-clamp-2">{m.excerpt}</div>
             )}
             <div className="flex items-center gap-2">
               {done ? (
                 <>
-                  <span className="text-xs font-semibold text-muted dark:text-[#c3beb0]">
+                  <span className="text-xs font-semibold text-foreground-secondary">
                     {done === 'validee' ? t`✓ validated` : done === 'rejetee' ? t`✕ rejected` : t`back to pending`}
                   </span>
                   <button
                     onClick={() => decide(m, 'en_attente')}
-                    className="inline-flex items-center gap-1 text-xs text-muted dark:text-[#c3beb0] hover:text-ink dark:hover:text-[#f5f2ea]"
+                    className="inline-flex items-center gap-1 text-xs text-foreground-secondary hover:text-foreground"
                   >
                     <Undo2 className="w-3.5 h-3.5" /> <Trans>undo</Trans>
                   </button>
@@ -318,7 +318,7 @@ const ReviewQueue: React.FC<{ onDecided: () => void; onCountChange?: (n: number)
                   </button>
                   <button
                     onClick={() => decide(m, 'rejetee')}
-                    className="inline-flex items-center gap-1 h-8 px-3 rounded-full text-xs font-semibold bg-[rgba(214,69,69,.14)] text-[#b23b3b] dark:text-[#f08c8c] hover:bg-[rgba(214,69,69,.22)] transition-colors"
+                    className="inline-flex items-center gap-1 h-8 px-3 rounded-full text-xs font-semibold bg-[rgba(214,69,69,.14)] text-destructive hover:bg-[rgba(214,69,69,.22)] transition-colors"
                   >
                     <X className="w-3.5 h-3.5" /> <Trans>Reject</Trans>
                   </button>
@@ -435,7 +435,7 @@ export const MediaMentionsPanel: React.FC<{ slug: string }> = ({ slug }) => {
   if (loading) {
     return (
       <div className="flex-1 flex items-center justify-center py-16">
-        <div className="flex items-center gap-3 px-5 py-3 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft text-[13px] font-semibold text-ink dark:text-[#f5f2ea]">
+        <div className="flex items-center gap-3 px-5 py-3 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft text-[13px] font-semibold text-foreground">
           <RefreshCw className="w-4 h-4 animate-spin" />
           <Trans>Loading the media watch…</Trans>
         </div>
@@ -444,7 +444,7 @@ export const MediaMentionsPanel: React.FC<{ slug: string }> = ({ slug }) => {
   }
   if (error) {
     return (
-      <div className="glass-card p-6 flex items-start gap-3 text-sm text-muted dark:text-[#c3beb0]">
+      <div className="glass-card p-6 flex items-start gap-3 text-sm text-foreground-secondary">
         <AlertCircle className="w-5 h-5 shrink-0 text-status-external" />
         <div><Trans>The media watch could not be loaded: {error}</Trans></div>
       </div>
@@ -455,11 +455,11 @@ export const MediaMentionsPanel: React.FC<{ slug: string }> = ({ slug }) => {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea] flex items-center gap-2">
+          <h3 className="font-disp font-semibold text-[15px] text-foreground flex items-center gap-2">
             <Megaphone className="w-4 h-4" />
             <Trans>Media presence</Trans>
           </h3>
-          <p className="text-xs text-muted dark:text-[#c3beb0]">
+          <p className="text-xs text-foreground-secondary">
             <Trans>Mentions collected automatically (online press, videos, radio, podcasts, outreach) — official open sources.</Trans>
             {payload?.generated_at && <> <Trans>Last collection: {payload.generated_at.slice(0, 16).replace('T', ' ')}.</Trans></>}
           </p>
@@ -476,7 +476,7 @@ export const MediaMentionsPanel: React.FC<{ slug: string }> = ({ slug }) => {
                 className={`px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-colors ${
                   view === k
                     ? 'bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14]'
-                    : 'text-muted dark:text-[#c3beb0] hover:text-ink dark:hover:text-[#f5f2ea]'
+                    : 'text-foreground-secondary hover:text-foreground'
                 }`}
               >
                 {label}
@@ -486,7 +486,7 @@ export const MediaMentionsPanel: React.FC<{ slug: string }> = ({ slug }) => {
           )}
           {view === 'liste' && (
             <>
-              <label className="flex flex-col gap-1 text-xs font-semibold text-muted dark:text-[#c3beb0]">
+              <label className="flex flex-col gap-1 text-xs font-semibold text-foreground-secondary">
                 <Trans>Period</Trans>
                 <select
                   className="input-soft py-1.5 text-sm font-normal cursor-pointer"
@@ -498,7 +498,7 @@ export const MediaMentionsPanel: React.FC<{ slug: string }> = ({ slug }) => {
                   ))}
                 </select>
               </label>
-              <label className="flex flex-col gap-1 text-xs font-semibold text-muted dark:text-[#c3beb0]">
+              <label className="flex flex-col gap-1 text-xs font-semibold text-foreground-secondary">
                 <Trans>Media type</Trans>
                 <select
                   className="input-soft py-1.5 text-sm font-normal cursor-pointer"
@@ -519,7 +519,7 @@ export const MediaMentionsPanel: React.FC<{ slug: string }> = ({ slug }) => {
       {view === 'valider' ? (
         <ReviewQueue onDecided={() => setRefreshTick((t) => t + 1)} onCountChange={setPendingCount} />
       ) : items.length === 0 ? (
-        <div className="glass-card p-6 text-sm text-muted dark:text-[#c3beb0]">
+        <div className="glass-card p-6 text-sm text-foreground-secondary">
           <Trans>No mention over the period. Collection is recent: the volume builds up night after night (and the review queue comes in phase 2).</Trans>
         </div>
       ) : (
@@ -533,13 +533,13 @@ export const MediaMentionsPanel: React.FC<{ slug: string }> = ({ slug }) => {
               className="glass-card p-4 flex flex-col gap-1.5 hover:shadow-lg transition-shadow group"
             >
               <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                <span className="px-2 py-0.5 rounded-full bg-pixel-amber/20 text-ink dark:text-[#f5f2ea] font-semibold">
+                <span className="px-2 py-0.5 rounded-full bg-warning/20 text-foreground font-semibold">
                   {mediaTypeLabel(m.media_type)}
                 </span>
                 {m.structures.map((s) => (
                   <span
                     key={s.slug}
-                    className="px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 font-semibold text-muted dark:text-[#c3beb0]"
+                    className="px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 font-semibold text-foreground-secondary"
                   >
                     {s.acro}
                   </span>
@@ -548,23 +548,23 @@ export const MediaMentionsPanel: React.FC<{ slug: string }> = ({ slug }) => {
                   className={`px-2 py-0.5 rounded-full font-semibold ${
                     m.status === 'validee'
                       ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                      : 'bg-white/70 dark:bg-white/10 text-muted dark:text-[#c3beb0] border border-white/80 dark:border-white/15'
+                      : 'bg-white/70 dark:bg-white/10 text-foreground-secondary border border-white/80 dark:border-white/15'
                   }`}
                   title={t`Matching confidence: ${Math.round(m.confidence * 100)}%`}
                 >
                   {m.status === 'validee' ? t`validated` : t`auto`}
                 </span>
-                <span className="ml-auto text-muted dark:text-[#c3beb0] font-medium">
+                <span className="ml-auto text-foreground-secondary font-medium">
                   {m.media_name}
                   {m.published_at ? ` · ${m.published_at.slice(0, 10)}` : ''}
                 </span>
               </div>
-              <div className="text-sm font-semibold text-ink dark:text-[#f5f2ea] group-hover:underline flex items-start gap-1.5">
+              <div className="text-sm font-semibold text-foreground group-hover:underline flex items-start gap-1.5">
                 <span className="min-w-0">{m.title || m.url}</span>
                 <ExternalLink className="w-3.5 h-3.5 shrink-0 mt-0.5 opacity-50" />
               </div>
               {m.excerpt && m.excerpt !== m.title && (
-                <div className="text-xs text-muted dark:text-[#c3beb0] line-clamp-2">
+                <div className="text-xs text-foreground-secondary line-clamp-2">
                   {m.excerpt}
                 </div>
               )}
@@ -583,7 +583,7 @@ export const MediaMentionsPanel: React.FC<{ slug: string }> = ({ slug }) => {
         if (broken.length === 0) return null;
         return (
           <p
-            className="text-[11px] text-muted-lighter dark:text-[#8f897c]"
+            className="text-[11px] text-muted-foreground"
             title={broken
               .map((c) => `${c.collector} : ${c.last_status}, ${c.consecutive_empty} runs vides`)
               .join(' · ')}

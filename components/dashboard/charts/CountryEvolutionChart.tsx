@@ -67,7 +67,7 @@ export const CountryEvolutionChart: React.FC<{
   );
 
   const selector = (
-    <label className="flex items-center gap-1.5 text-xs text-muted dark:text-[#c3beb0] mr-2">
+    <label className="flex items-center gap-1.5 text-xs text-foreground-secondary mr-2">
       {tr`Countries:`}
       <select
         className="input-soft !w-auto !py-1 !px-2 text-xs font-semibold cursor-pointer"

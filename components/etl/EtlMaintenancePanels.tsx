@@ -76,30 +76,30 @@ export const EffectifsPanel: React.FC<{ slug: string; laboAcronym: string; disab
           <Trans>Resynchronise from the Directory</Trans>
         </button>
       </div>
-      <p className="text-[12.5px] text-muted-light dark:text-[#8f897c]">
+      <p className="text-[12.5px] text-muted-foreground">
         {data?.count
           ? t`${data.count} members in effectifs.csv — updated on ${fmtDateTime(data.updatedAt, undefined, '—')}. The file is also resynchronised at each regeneration.`
           : t`No cached staff list for this structure.`}
       </p>
       {stats && (
-        <p className="text-[12px] text-muted-light dark:text-[#8f897c]">
+        <p className="text-[12px] text-muted-foreground">
           <Trans>
             Out of {stats.total_labo ?? 0} row(s) LABO = {laboAcronym} in the directory: {stats.valides_retenus ?? 0} confirmed kept, {stats.non_valides_ignores ?? 0} unconfirmed ignored, {stats.departs_ignores ?? 0} departing ignored.
           </Trans>
         </p>
       )}
       {error && <p className="flex items-start gap-2 text-[13px] text-[#d64545]"><AlertCircle className="w-4 h-4 shrink-0 mt-0.5" /> {error}</p>}
-      {notice && <p className="flex items-start gap-2 text-[13px] text-[#1f7a4d] dark:text-[#5fd39a]"><CheckCircle className="w-4 h-4 shrink-0 mt-0.5" /> {notice}</p>}
+      {notice && <p className="flex items-start gap-2 text-[13px] text-success"><CheckCircle className="w-4 h-4 shrink-0 mt-0.5" /> {notice}</p>}
       {rows.length > 0 && (
-        <div className="overflow-x-auto max-h-72 overflow-y-auto rounded-xl border border-ink/10 dark:border-white/10">
+        <div className="overflow-x-auto max-h-72 overflow-y-auto rounded-xl border border-border">
           <table className="w-full text-[12px]">
             <thead className="sticky top-0 bg-white/90 dark:bg-[#2a2823]">
-              <tr>{columns.map((c) => <th key={c} className="text-left font-semibold px-2 py-1.5 text-muted dark:text-[#c3beb0]">{c}</th>)}</tr>
+              <tr>{columns.map((c) => <th key={c} className="text-left font-semibold px-2 py-1.5 text-foreground-secondary">{c}</th>)}</tr>
             </thead>
             <tbody>
               {rows.map((r, i) => (
                 <tr key={i} className="border-t border-ink/5 dark:border-white/5">
-                  {columns.map((c) => <td key={c} className="px-2 py-1 text-ink dark:text-[#f5f2ea] whitespace-nowrap">{r[c]}</td>)}
+                  {columns.map((c) => <td key={c} className="px-2 py-1 text-foreground whitespace-nowrap">{r[c]}</td>)}
                 </tr>
               ))}
             </tbody>
@@ -107,7 +107,7 @@ export const EffectifsPanel: React.FC<{ slug: string; laboAcronym: string; disab
         </div>
       )}
       {(data?.rows.length || 0) > PREVIEW_ROWS && (
-        <button type="button" className="text-[12px] underline text-muted self-start" onClick={() => setShowRows((v) => !v)}>
+        <button type="button" className="text-[12px] underline text-muted-foreground self-start" onClick={() => setShowRows((v) => !v)}>
           {showRows ? t`Collapse the preview` : t`Show all ${data?.rows.length ?? 0} rows`}
         </button>
       )}

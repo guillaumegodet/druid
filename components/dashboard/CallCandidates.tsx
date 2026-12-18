@@ -35,7 +35,7 @@ interface CandidateView {
   phdOn: string | null;
 }
 
-const SELECT_CLASS = 'px-3 py-1.5 rounded-full text-[13px] bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-ink dark:text-[#f5f2ea]';
+const SELECT_CLASS = 'px-3 py-1.5 rounded-full text-[13px] bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-foreground';
 
 /** Sentence of a reason of the eligibility engine (also used by the block of the researcher record). */
 export const useEligibilityReasonLabel = (): ((r: EligibilityReason) => string) => {
@@ -120,10 +120,10 @@ export const CallCandidates: React.FC<{
   if (error) {
     return <p className="flex items-center gap-2 text-[13px] text-red-700 dark:text-red-300"><AlertCircle className="w-4 h-4" /> {error}</p>;
   }
-  if (!rules) return <p className="text-[13px] text-muted dark:text-[#c3beb0]"><Trans>Loading…</Trans></p>;
+  if (!rules) return <p className="text-[13px] text-foreground-secondary"><Trans>Loading…</Trans></p>;
   if (!rules.length) {
     return (
-      <p className="text-[13px] text-muted-lighter dark:text-[#8f897c]">
+      <p className="text-[13px] text-muted-foreground">
         <Trans>No open call states an eligibility rule by career stage yet (ERC Starting and Consolidator Grants, ANR JCJC…).</Trans>
       </p>
     );
@@ -150,7 +150,7 @@ export const CallCandidates: React.FC<{
         </button>
       </div>
       {rule && (
-        <p className="text-[13px] rounded-2xl px-4 py-2 bg-white/60 dark:bg-white/5 text-muted dark:text-[#c3beb0]">
+        <p className="text-[13px] rounded-2xl px-4 py-2 bg-white/60 dark:bg-white/5 text-foreground-secondary">
           <Trans>PhD defended between {fmtDate(rule.phdFrom)} and {fmtDate(rule.phdTo)}</Trans>
           {rule.deadlines.length > 0 && <> · <Trans>Deadline {rule.deadlines.map((d) => fmtDate(d)).join(', ')}</Trans></>}
           {rule.sourceText && <span className="block italic mt-0.5">« {rule.sourceText} »</span>}
@@ -158,16 +158,16 @@ export const CallCandidates: React.FC<{
         </p>
       )}
       {candidates === null ? (
-        <p className="text-[13px] text-muted dark:text-[#c3beb0]"><Trans>Loading…</Trans></p>
+        <p className="text-[13px] text-foreground-secondary"><Trans>Loading…</Trans></p>
       ) : rows.length === 0 ? (
-        <p className="text-[13px] text-muted-lighter dark:text-[#8f897c]"><Trans>No candidate matches these filters.</Trans></p>
+        <p className="text-[13px] text-muted-foreground"><Trans>No candidate matches these filters.</Trans></p>
       ) : (
         <>
-          <p className="text-[12px] text-muted dark:text-[#c3beb0] tabular-nums"><Plural value={rows.length} one="# candidate" other="# candidates" /></p>
+          <p className="text-[12px] text-foreground-secondary tabular-nums"><Plural value={rows.length} one="# candidate" other="# candidates" /></p>
           <div className="overflow-x-auto rounded-2xl bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 shadow-soft">
             <table className="w-full text-[13px]">
               <thead>
-                <tr className="text-left text-[12px] text-muted dark:text-[#c3beb0]">
+                <tr className="text-left text-[12px] text-foreground-secondary">
                   <th className="px-3 py-2 font-semibold"><Trans>Researcher</Trans></th>
                   <th className="px-3 py-2 font-semibold"><Trans>Labs</Trans></th>
                   <th className="px-3 py-2 font-semibold"><Trans>Grade</Trans></th>
@@ -182,17 +182,17 @@ export const CallCandidates: React.FC<{
                     <tr key={c.uid || c.rowIds.join('-') || c.personName} className="border-t border-black/5 dark:border-white/10 align-top">
                       <td className="px-3 py-2">
                         {record && onOpenResearcher
-                          ? <button type="button" onClick={() => onOpenResearcher(record)} className="font-semibold text-ink dark:text-[#f5f2ea] hover:underline text-left">{c.personName}</button>
-                          : <span className="font-semibold text-ink dark:text-[#f5f2ea]">{c.personName}</span>}
+                          ? <button type="button" onClick={() => onOpenResearcher(record)} className="font-semibold text-foreground hover:underline text-left">{c.personName}</button>
+                          : <span className="font-semibold text-foreground">{c.personName}</span>}
                       </td>
-                      <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{c.units.join(', ')}</td>
-                      <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{c.grade}</td>
+                      <td className="px-3 py-2 text-foreground-secondary">{c.units.join(', ')}</td>
+                      <td className="px-3 py-2 text-foreground-secondary">{c.grade}</td>
                       <td className="px-3 py-2 tabular-nums">{c.phdOn ? fmtDate(c.phdOn) : ''}</td>
                       <td className="px-3 py-2">
                         <span className={`font-semibold ${c.verdict === 'eligible' ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'}`}>
                           {c.verdict === 'eligible' ? t`Eligible` : t`To check`}
                         </span>
-                        {c.verdict === 'check' && <span className="block text-[12px] text-muted dark:text-[#c3beb0]">{c.reasons.map(reasonLabel).join(' ; ')}</span>}
+                        {c.verdict === 'check' && <span className="block text-[12px] text-foreground-secondary">{c.reasons.map(reasonLabel).join(' ; ')}</span>}
                       </td>
                     </tr>
                   );

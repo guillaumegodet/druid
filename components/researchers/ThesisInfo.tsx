@@ -58,15 +58,15 @@ export const ThesisInfo: React.FC<{ uid: string; rowId?: number; labelClassName:
             : <Trans>In progress</Trans>}
           {current.institution && <> · {current.institution}</>}
           {current.discipline && <> · {current.discipline}</>}
-          {current.title && <span className="block text-muted dark:text-[#c3beb0] italic">{current.title}</span>}
+          {current.title && <span className="block text-foreground-secondary italic">{current.title}</span>}
           {current.source === 'theses.fr' && (
-            <a href={thesisPageUrl(current.nnt)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-ink dark:text-[#f5f2ea] hover:underline" title={t`Open the thesis on theses.fr`}>
+            <a href={thesisPageUrl(current.nnt)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-foreground hover:underline" title={t`Open the thesis on theses.fr`}>
               <ExternalLink className="w-3.5 h-3.5" /> theses.fr
             </a>
           )}
         </p>
       ) : (
-        <p className="text-[13px] text-muted dark:text-[#c3beb0]">
+        <p className="text-[13px] text-foreground-secondary">
           {data.check?.error ? <Trans>theses.fr could not be read at the last check.</Trans> : <Trans>No thesis found on theses.fr for the IdRef of the record.</Trans>}
         </p>
       )}

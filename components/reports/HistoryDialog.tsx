@@ -65,29 +65,29 @@ export const HistoryDialog: React.FC<{
         aria-modal="true"
       >
         <div className="flex items-center justify-between">
-          <h2 className="font-disp font-bold text-xl text-ink dark:text-[#f5f2ea]"><Trans>History of the report</Trans></h2>
+          <h2 className="font-disp font-bold text-xl text-foreground"><Trans>History of the report</Trans></h2>
           <button type="button" onClick={onClose} aria-label={t`Close`} className="p-1.5 rounded-lg hover:bg-ink/5 dark:hover:bg-white/10">
             <X className="w-4 h-4" />
           </button>
         </div>
         {!history && !error && (
-          <p className="flex items-center gap-2 text-sm text-muted-light dark:text-[#8f897c]">
+          <p className="flex items-center gap-2 text-sm text-muted-foreground">
             <RefreshCw className="w-4 h-4 animate-spin" /> <Trans>Loading…</Trans>
           </p>
         )}
-        {error && <p className="text-sm text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
+        {error && <p className="text-sm text-destructive">{error}</p>}
         {history && !history.archive && (
-          <p className="text-xs text-muted-light dark:text-[#8f897c]">
+          <p className="text-xs text-muted-foreground">
             <Trans>PDFs are not archived on this instance: the history keeps the date, author and scope of each generation.</Trans>
           </p>
         )}
         {history && history.archive && (
-          <p className="text-xs text-muted-light dark:text-[#8f897c]">
+          <p className="text-xs text-muted-foreground">
             <Trans>The last 20 PDFs of the report are kept, for two years at most.</Trans>
           </p>
         )}
         {history && history.generations.length === 0 && (
-          <p className="text-sm text-muted dark:text-[#c3beb0]">
+          <p className="text-sm text-foreground-secondary">
             {canEdit || canManage
               ? <Trans>No PDF generated yet.</Trans>
               : <Trans>No version of this report has been shared as PDF yet.</Trans>}
@@ -96,7 +96,7 @@ export const HistoryDialog: React.FC<{
         {history && history.generations.length > 0 && (
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-xs text-muted dark:text-[#c3beb0]">
+              <tr className="text-left text-xs text-foreground-secondary">
                 <th className="py-1 pr-3 font-semibold"><Trans>Generated</Trans></th>
                 <th className="py-1 pr-3 font-semibold"><Trans>By</Trans></th>
                 <th className="py-1 pr-3 font-semibold"><Trans>Period</Trans></th>
@@ -126,7 +126,7 @@ export const HistoryDialog: React.FC<{
                       )}
                       {canEdit && g.definitionSnapshot != null && (confirmRestore === g.id ? (
                         <>
-                          <button type="button" className="btn-pill h-7 px-2.5 text-[11px] text-[#b23b3b] dark:text-[#f08c8c]" onClick={() => restore(g)}>
+                          <button type="button" className="btn-pill h-7 px-2.5 text-[11px] text-destructive" onClick={() => restore(g)}>
                             <Trans>Replace the current content</Trans>
                           </button>
                           <button type="button" className="btn-pill h-7 px-2.5 text-[11px]" onClick={() => setConfirmRestore(null)}>

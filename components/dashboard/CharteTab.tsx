@@ -328,10 +328,10 @@ const SignaturesTable: React.FC<{
     <div className="glass-card flex flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
         <div>
-          <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+          <h3 className="font-disp font-semibold text-[15px] text-foreground">
             <Trans>Detected signatures</Trans>
           </h3>
-          <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             <Plural value={rows.length} one="# signature, sorted from least to most compliant" other="# signatures, sorted from least to most compliant" />
           </p>
         </div>
@@ -369,7 +369,7 @@ const SignaturesTable: React.FC<{
       <div className="overflow-x-auto px-2 pb-2">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-light dark:text-[#8f897c]">
+            <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
               <th className="px-3 py-2 w-14"><Trans>Year</Trans></th>
               <th className="px-3 py-2 w-16 text-right"><Trans>Score</Trans></th>
               <th className="px-3 py-2 w-20"><Trans>Compliant</Trans></th>
@@ -383,26 +383,26 @@ const SignaturesTable: React.FC<{
               const conf = charterCompliant(p, seuil);
               return (
                 <tr key={`${p.doi ?? p.title}-${i}`} className="border-t border-ink/5 dark:border-white/5 align-top">
-                  <td className="px-3 py-2 font-semibold text-ink dark:text-[#f5f2ea]">{p.year}</td>
-                  <td className="px-3 py-2 text-right font-semibold text-ink dark:text-[#f5f2ea]">
+                  <td className="px-3 py-2 font-semibold text-foreground">{p.year}</td>
+                  <td className="px-3 py-2 text-right font-semibold text-foreground">
                     {Math.round((p.charte!.score as number) * 100)} %
                   </td>
                   <td className="px-3 py-2">
                     <span
                       className={`inline-flex px-2 py-0.5 rounded-lg text-[11px] font-bold ${
                         conf
-                          ? 'bg-[rgba(46,160,102,.16)] text-[#1f7a4d] dark:bg-[rgba(46,160,102,.22)] dark:text-[#5fd39a]'
-                          : 'bg-[rgba(214,69,69,.14)] text-[#b23b3b] dark:bg-[rgba(214,69,69,.22)] dark:text-[#f08c8c]'
+                          ? 'bg-[rgba(46,160,102,.16)] text-success dark:bg-[rgba(46,160,102,.22)]'
+                          : 'bg-[rgba(214,69,69,.14)] text-destructive dark:bg-[rgba(214,69,69,.22)]'
                       }`}
                     >
                       {conf ? t`Compliant` : t`Non-compliant`}
                     </span>
                   </td>
-                  <td className="px-3 py-2 text-muted dark:text-[#c3beb0] font-mono text-xs leading-relaxed">
+                  <td className="px-3 py-2 text-foreground-secondary font-mono text-xs leading-relaxed">
                     {p.charte!.signature ?? '—'}
                   </td>
-                  <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{authorsOf(p) || '—'}</td>
-                  <td className="px-3 py-2 text-ink dark:text-[#f5f2ea]">
+                  <td className="px-3 py-2 text-foreground-secondary">{authorsOf(p) || '—'}</td>
+                  <td className="px-3 py-2 text-foreground">
                     <DoiTitle title={p.title} doi={p.doi} />
                   </td>
                 </tr>
@@ -435,7 +435,7 @@ export const CharteTab: React.FC<{
 
   if (agg.analysable === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+      <div className="glass-card p-6 text-sm text-muted-foreground">
         <Trans>
           Compliance not computed for this structure: it requires the raw OpenAlex affiliations (column missing from old ETLs — rerun the ETL) and a signature model in the Nantes Université charter (appendix 2).
         </Trans>
@@ -451,7 +451,7 @@ export const CharteTab: React.FC<{
     // The adjusted threshold goes with a chart added to a report (thresholdPct parameter).
     <ChartStateContext.Provider value={chartState}>
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-muted dark:text-[#c3beb0] px-1">
+      <p className="text-sm text-foreground-secondary px-1">
         <Trans>
           Compares the raw OpenAlex affiliation of the structure's authors with the signature model of the common charter (June 2022). The score is the share of charter criteria satisfied.
         </Trans>
@@ -459,11 +459,11 @@ export const CharteTab: React.FC<{
       {dataset.charteModele && (
         <div className="glass-card-strong px-4 py-3 text-sm">
           <span className="section-label mr-2"><Trans>Reference model</Trans></span>
-          <code className="font-mono text-xs text-ink dark:text-[#f5f2ea]">{dataset.charteModele}</code>
+          <code className="font-mono text-xs text-foreground">{dataset.charteModele}</code>
         </div>
       )}
       {dataset.charteComposite && (
-        <div className="glass-card-strong px-4 py-3 text-sm text-muted dark:text-[#c3beb0]">
+        <div className="glass-card-strong px-4 py-3 text-sm text-foreground-secondary">
           <span className="section-label mr-2"><Trans>Aggregated monitoring</Trans></span>
           <Trans>
             This structure has no official signature of its own: each publication is assessed against the charter model of <strong>its lab</strong>, and the indicators below are the sum of the member labs' monitoring.
@@ -472,7 +472,7 @@ export const CharteTab: React.FC<{
       )}
 
       {/* Compliance threshold */}
-      <label className="flex flex-wrap items-center gap-3 px-1 text-sm text-muted dark:text-[#c3beb0]">
+      <label className="flex flex-wrap items-center gap-3 px-1 text-sm text-foreground-secondary">
         <Trans>Compliance threshold (share of criteria to satisfy):</Trans>
         <input
           type="range"
@@ -483,7 +483,7 @@ export const CharteTab: React.FC<{
           onChange={(e) => setSeuilPct(Number(e.target.value))}
           className="accent-[#7048e8] w-44"
         />
-        <strong className="text-ink dark:text-[#f5f2ea]">{thresholdPct} %</strong>
+        <strong className="text-foreground">{thresholdPct} %</strong>
       </label>
 
       {/* KPI */}
@@ -517,7 +517,7 @@ export const CharteTab: React.FC<{
         />
       </div>
       {nonAnalysees > 0 && (
-        <p className="text-[11px] text-muted-lighter dark:text-[#8f897c] px-1 -mt-2">
+        <p className="text-[11px] text-muted-foreground px-1 -mt-2">
           <Trans>
             ⚠️ {nonAnalysees.toLocaleString(numberLocale())} publication(s) out of {agg.total.toLocaleString(numberLocale())} without raw OpenAlex affiliation are not analysed (BSO-only corpus).
           </Trans>
@@ -559,7 +559,7 @@ export const CharteTab: React.FC<{
             onSelect={onOpenList ? (team) => onOpenList({ team, charterCompliant: true, charteSeuil: seuil }) : undefined}
           />
         ) : (
-          <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+          <div className="glass-card p-6 text-sm text-muted-foreground">
             <Trans>
               Compliance by team unavailable: no team with at least 3 analysable publications (staff not matched?).
             </Trans>

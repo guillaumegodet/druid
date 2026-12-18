@@ -13,19 +13,19 @@ const listHref = (params: Record<string, string>): string =>
 
 const Section: React.FC<{ title: React.ReactNode; intro: React.ReactNode; children: React.ReactNode }> = ({ title, intro, children }) => (
   <section className="rounded-3xl bg-white/70 dark:bg-white/5 border border-white/80 dark:border-white/10 p-5">
-    <h2 className="font-disp text-lg font-bold text-ink dark:text-[#f5f2ea]">{title}</h2>
-    <p className="text-[13px] text-muted dark:text-[#8f897c] mt-1 mb-3">{intro}</p>
+    <h2 className="font-disp text-lg font-bold text-foreground">{title}</h2>
+    <p className="text-[13px] text-muted-foreground mt-1 mb-3">{intro}</p>
     {children}
   </section>
 );
 
 const ValueLink: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-ink dark:text-[#f5f2ea] hover:underline">
+  <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-foreground hover:underline">
     {children} <ExternalLink className="w-3 h-3 opacity-60" />
   </a>
 );
 
-const thCls = 'text-left font-semibold text-muted dark:text-[#8f897c] py-1.5 pr-4';
+const thCls = 'text-left font-semibold text-muted-foreground py-1.5 pr-4';
 const tdCls = 'py-1.5 pr-4 border-t border-ink/5 dark:border-white/5';
 
 /**
@@ -40,7 +40,7 @@ export const OffReferencePage: React.FC<Props> = ({ summary }) => {
   return (
     <div className="flex-1 overflow-auto px-4 md:px-7 pb-6 space-y-4" data-page-scroll>
       {grades.length === 0 && teams.length === 0 && labsWithoutTeams.length === 0 && (
-        <p className="text-[14px] text-muted dark:text-[#8f897c]"><Trans>Every grade and team label of the list is in the reference.</Trans></p>
+        <p className="text-[14px] text-muted-foreground"><Trans>Every grade and team label of the list is in the reference.</Trans></p>
       )}
       {grades.length > 0 && (
         <Section

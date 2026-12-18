@@ -44,9 +44,9 @@ export const OpenalexIdsField: React.FC<OpenalexIdsFieldProps> = ({ list, author
   return (
     <>
       <div className="flex items-center justify-between mb-0.5">
-        <span className="text-[11px] text-muted-lighter dark:text-[#8f897c]" title={t`A removed A-id is no longer proposed by the OpenAlex alignment`}>OpenAlex</span>
+        <span className="text-[11px] text-muted-foreground" title={t`A removed A-id is no longer proposed by the OpenAlex alignment`}>OpenAlex</span>
         {ids.length > 0 && (
-          <a href={`https://openalex.org/authors/${ids[0].id}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[11px] font-semibold text-primary dark:text-primary-light hover:underline">
+          <a href={`https://openalex.org/authors/${ids[0].id}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[11px] font-semibold text-violet dark:text-violet-light hover:underline">
             <ExternalLink className="w-3 h-3" /> openalex.org
           </a>
         )}
@@ -68,7 +68,7 @@ export const OpenalexIdsField: React.FC<OpenalexIdsFieldProps> = ({ list, author
                 <button
                   type="button"
                   onClick={() => remove(id)}
-                  className="ml-0.5 text-muted-lighter hover:text-red-600 dark:text-[#8f897c] dark:hover:text-red-400"
+                  className="ml-0.5 text-muted-foreground hover:text-red-600 dark:hover:text-red-400"
                   title={t`Remove this OpenAlex ID (saved with the record)`}
                   aria-label={t`Remove ${id}`}
                 >
@@ -90,13 +90,13 @@ export const OpenalexIdsField: React.FC<OpenalexIdsFieldProps> = ({ list, author
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } }}
             aria-invalid={invalid || undefined}
-            className={`w-full box-border rounded-lg bg-cream-50/80 dark:bg-white/10 border px-2 py-1 text-[13px] font-semibold text-ink dark:text-[#f5f2ea] outline-hidden focus:border-accent-strong transition-colors ${invalid ? 'border-red-400' : 'border-ink/10 dark:border-white/15'}`}
+            className={`w-full box-border rounded-lg bg-cream-50/80 dark:bg-white/10 border px-2 py-1 text-[13px] font-semibold text-foreground outline-hidden focus:border-accent-strong transition-colors ${invalid ? 'border-red-400' : 'border-ink/10 dark:border-white/15'}`}
           />
           <button
             type="button"
             onClick={add}
             disabled={!typed.length}
-            className="shrink-0 rounded-lg px-2 py-1 text-[11px] font-semibold text-primary dark:text-primary-light hover:underline disabled:opacity-40 disabled:no-underline"
+            className="shrink-0 rounded-lg px-2 py-1 text-[11px] font-semibold text-violet dark:text-violet-light hover:underline disabled:opacity-40 disabled:no-underline"
           >
             <Trans>Add</Trans>
           </button>

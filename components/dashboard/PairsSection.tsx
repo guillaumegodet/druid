@@ -78,7 +78,7 @@ export const PairBaseFilters: React.FC<{
 
 /** What the two pair views show for a structure outside the university co-authorship network. */
 export const NotInNetwork: React.FC = () => (
-  <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+  <div className="glass-card p-6 text-sm text-muted-foreground">
     <Trans>This structure is not part of the university co-authorship network.</Trans>
   </div>
 );
@@ -87,7 +87,7 @@ export const NotInNetwork: React.FC = () => (
 export const ShowMore: React.FC<{ remaining: number; onMore: () => void }> = ({ remaining, onMore }) =>
   remaining > 0 ? (
     <div className="flex justify-center py-2">
-      <button type="button" onClick={onMore} className="text-xs text-muted dark:text-[#c3beb0] hover:underline cursor-pointer">
+      <button type="button" onClick={onMore} className="text-xs text-foreground-secondary hover:underline cursor-pointer">
         <Trans>Show more ({fmtNumber(remaining)} remaining)</Trans>
       </button>
     </div>
@@ -103,29 +103,29 @@ export const AuthorCell: React.FC<{ author: PairAuthor }> = ({ author }) => {
       target="_blank"
       rel="noreferrer"
       onClick={(e) => e.stopPropagation()}
-      className="font-semibold text-ink dark:text-[#f5f2ea] hover:underline"
+      className="font-semibold text-foreground hover:underline"
     >
       {author.label}
     </a>
   ) : (
-    <span className="font-semibold text-ink dark:text-[#f5f2ea]">{author.label}</span>
+    <span className="font-semibold text-foreground">{author.label}</span>
   );
   const badge = 'pill px-1.5 py-px text-[10px] whitespace-nowrap';
   return (
     <div className="flex flex-col gap-0.5">
       {name}
-      <div className="flex flex-wrap items-center gap-1 text-[11px] text-muted dark:text-[#c3beb0]">
+      <div className="flex flex-wrap items-center gap-1 text-[11px] text-foreground-secondary">
         <span>{author.labs.join(', ')}</span>
         {author.poles.length > 0 && (
-          <span className="text-muted-light dark:text-[#8f897c]">· {author.poles.join(', ')}</span>
+          <span className="text-muted-foreground">· {author.poles.join(', ')}</span>
         )}
         {kinds.has('assoc') && (
-          <span className={`${badge} bg-pixel-teal/15 text-ink dark:text-[#f5f2ea]`} title={t`Associate or visiting member of the lab in the directory`}>
+          <span className={`${badge} bg-pixel-teal/15 text-foreground`} title={t`Associate or visiting member of the lab in the directory`}>
             <Trans>associate</Trans>
           </span>
         )}
         {kinds.has('pubs') && (
-          <span className={`${badge} bg-[#f0b429]/20 text-ink dark:text-[#f5f2ea]`} title={t`Lab deduced from the publications only: the directory does not list this person in the lab`}>
+          <span className={`${badge} bg-[#f0b429]/20 text-foreground`} title={t`Lab deduced from the publications only: the directory does not list this person in the lab`}>
             <Trans>lab from publications</Trans>
           </span>
         )}
@@ -144,14 +144,14 @@ const TrendCell: React.FC<{ trend: PairTrend; first: number; last: number }> = (
   const labels: Record<PairTrend, { icon: React.ReactNode; label: string; title: string }> = {
     new: { icon: <Sparkles className="w-3.5 h-3.5 text-pixel-teal" />, label: t`New`, title: t`First joint publication in the last three years` },
     rising: { icon: <ArrowUp className="w-3.5 h-3.5 text-pixel-teal" />, label: t`Rising`, title: t`More joint publications in the last three years than in the three before` },
-    steady: { icon: <Minus className="w-3.5 h-3.5 text-muted-light" />, label: t`Steady`, title: t`Joint publications in the last three years, no more than before` },
-    dormant: { icon: <ArrowDown className="w-3.5 h-3.5 text-[#b23b3b] dark:text-[#f08c8c]" />, label: t`Dormant`, title: t`No joint publication in the last three years` },
+    steady: { icon: <Minus className="w-3.5 h-3.5 text-muted-foreground" />, label: t`Steady`, title: t`Joint publications in the last three years, no more than before` },
+    dormant: { icon: <ArrowDown className="w-3.5 h-3.5 text-destructive" />, label: t`Dormant`, title: t`No joint publication in the last three years` },
   };
   const l = labels[trend];
   return (
     <div className="flex flex-col gap-0.5" title={l.title}>
       <span className="inline-flex items-center gap-1 whitespace-nowrap">{l.icon}{l.label}</span>
-      <span className="text-[11px] text-muted-light dark:text-[#8f897c]">{first === last ? first : `${first}–${last}`}</span>
+      <span className="text-[11px] text-muted-foreground">{first === last ? first : `${first}–${last}`}</span>
     </div>
   );
 };
@@ -222,7 +222,7 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
     <button
       type="button"
       onClick={() => setSort(key)}
-      className={`uppercase tracking-wide cursor-pointer ${sort === key ? 'text-ink dark:text-[#f5f2ea] underline' : 'hover:underline'}`}
+      className={`uppercase tracking-wide cursor-pointer ${sort === key ? 'text-foreground underline' : 'hover:underline'}`}
     >
       {label}
     </button>
@@ -269,9 +269,9 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
               <option key={n} value={n}>{t`≥ ${n} joint publications`}</option>
             ))}
           </select>
-          {loading && <Loader2 className="w-4 h-4 animate-spin text-muted-light" aria-label={t`Loading`} />}
+          {loading && <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" aria-label={t`Loading`} />}
         </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-muted dark:text-[#c3beb0]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-foreground-secondary">
           <label className={PAIR_CHECK} title={t`Distance between the OpenAlex field profiles of the two researchers, outside their joint publications`}>
             <input type="checkbox" checked={distantOnly} onChange={(e) => setDistantOnly(e.target.checked)} className="accent-[#7048e8]" />
             <Trans>Distant disciplinary profiles only (distance ≥ {DISTANT_PROFILES})</Trans>
@@ -288,19 +288,19 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
       </div>
 
       {data === 'error' && (
-        <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+        <div className="glass-card p-6 text-sm text-muted-foreground">
           <Trans>The researcher pairs could not be loaded.</Trans>
         </div>
       )}
       {data === null && (
-        <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+        <div className="glass-card p-6 text-sm text-muted-foreground">
           <Trans>Loading the university network…</Trans>
         </div>
       )}
 
       {loaded && (
         <>
-          <p className="text-sm text-muted dark:text-[#c3beb0] px-1">
+          <p className="text-sm text-foreground-secondary px-1">
             <Plural
               value={loaded.total}
               one="# pair of researchers"
@@ -344,10 +344,10 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
                 type="button"
                 onClick={() => setLabPair(null)}
                 title={t`Show every pair`}
-                className="pill inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-accent/25 dark:bg-accent/20 text-ink dark:text-[#f5f2ea] hover:bg-accent/40 cursor-pointer"
+                className="pill inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-accent/25 dark:bg-accent/20 text-foreground hover:bg-accent/40 cursor-pointer"
               >
                 {labPair[0]} × {labPair[1]}
-                {cellData && <span className="text-muted-light dark:text-[#8f897c]">· {fmtNumber(cellData.total)}</span>}
+                {cellData && <span className="text-muted-foreground">· {fmtNumber(cellData.total)}</span>}
                 <X className="w-3 h-3 opacity-60" />
               </button>
             )}
@@ -355,7 +355,7 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
               <button
                 type="button"
                 onClick={downloadCsv}
-                className="ml-auto inline-flex items-center gap-1 text-xs text-muted dark:text-[#c3beb0] hover:underline cursor-pointer"
+                className="ml-auto inline-flex items-center gap-1 text-xs text-foreground-secondary hover:underline cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" /> <Trans>Pairs (CSV)</Trans>
               </button>
@@ -375,18 +375,18 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
           )}
 
           {labPair && !cellData ? (
-            <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+            <div className="glass-card p-6 text-sm text-muted-foreground">
               <Trans>Loading…</Trans>
             </div>
           ) : rows.length === 0 ? (
-            <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+            <div className="glass-card p-6 text-sm text-muted-foreground">
               <Trans>No pair of researchers matches these filters over the period.</Trans>
             </div>
           ) : (
             <div className="glass-card overflow-x-auto px-2 pb-2">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-light dark:text-[#8f897c]">
+                  <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
                     <th className="px-3 py-2"><Trans>Researcher</Trans></th>
                     <th className="px-3 py-2"><Trans>Researcher</Trans></th>
                     <th className="px-3 py-2 text-right">{sortBtn('shared', t`Joint pubs`)}</th>
@@ -406,19 +406,19 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
                     >
                       <td className="px-3 py-2"><AuthorCell author={p.a} /></td>
                       <td className="px-3 py-2"><AuthorCell author={p.b} /></td>
-                      <td className="px-3 py-2 text-right font-semibold text-ink dark:text-[#f5f2ea]">{p.shared}</td>
-                      <td className="px-3 py-2 text-right whitespace-nowrap text-muted dark:text-[#c3beb0]">
+                      <td className="px-3 py-2 text-right font-semibold text-foreground">{p.shared}</td>
+                      <td className="px-3 py-2 text-right whitespace-nowrap text-foreground-secondary">
                         {pct(p.share[0])} · {pct(p.share[1])}
                       </td>
                       <td className="px-3 py-2 text-xs"><TrendCell trend={p.trend} first={p.first} last={p.last} /></td>
                       <td className="px-3 py-2 text-right">
                         {p.distance == null ? '—' : (
-                          <span className={p.distance >= DISTANT_PROFILES ? 'font-semibold text-ink dark:text-[#f5f2ea]' : 'text-muted dark:text-[#c3beb0]'}>
+                          <span className={p.distance >= DISTANT_PROFILES ? 'font-semibold text-foreground' : 'text-foreground-secondary'}>
                             {p.distance.toLocaleString(i18n.locale, { minimumFractionDigits: 2 })}
                           </span>
                         )}
                       </td>
-                      <td className="px-3 py-2 text-xs text-muted dark:text-[#c3beb0]">{p.subfields.join(', ')}</td>
+                      <td className="px-3 py-2 text-xs text-foreground-secondary">{p.subfields.join(', ')}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -427,7 +427,7 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
             </div>
           )}
 
-          <p className="text-xs text-muted-light dark:text-[#8f897c] leading-relaxed px-1">
+          <p className="text-xs text-muted-foreground leading-relaxed px-1">
             <Trans>
               Source: university-wide corpus ({loaded.source}) of {new Date(loaded.generatedAt).toLocaleDateString(i18n.locale)}.
               The numbers are lower bounds: {coveragePct}% of the internal signatures are linked to a lab. They describe
@@ -440,7 +440,7 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
             {loaded.restricted && (
               <> <Trans>Only the pairs involving a researcher of your lab are shown.</Trans></>
             )}{' '}
-            <a href={helpUrl('/guides/tableau-de-bord/binomes/', i18n.locale)} target="_blank" rel="noreferrer" className="underline hover:text-ink dark:hover:text-[#f5f2ea]">
+            <a href={helpUrl('/guides/tableau-de-bord/binomes/', i18n.locale)} target="_blank" rel="noreferrer" className="underline hover:text-foreground">
               <Trans>How to read this view</Trans>
             </a>
           </p>

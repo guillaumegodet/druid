@@ -46,7 +46,7 @@ export const LdapUidLookup: React.FC<Props> = ({ uid, onUidChange, onLookup, aut
 
   return (
     <div className="md:col-span-2">
-      <label className="block text-xs text-muted-lighter dark:text-[#8f897c] mb-1"><Trans>UID (Dyna)</Trans></label>
+      <label className="block text-xs text-muted-foreground mb-1"><Trans>UID (Dyna)</Trans></label>
       <div className="flex gap-2">
         <input
           type="text"
@@ -72,7 +72,7 @@ export const LdapUidLookup: React.FC<Props> = ({ uid, onUidChange, onLookup, aut
         </p>
       )}
       {outcome && (
-        <div className={`mt-1.5 flex items-start gap-1.5 text-[12px] font-semibold ${outcome.tone === 'ok' ? 'text-[#2e7d32] dark:text-[#a5d6a7]' : 'text-[#9a6a12] dark:text-[#f0c266]'}`}>
+        <div className={`mt-1.5 flex items-start gap-1.5 text-[12px] font-semibold ${outcome.tone === 'ok' ? 'text-[#2e7d32] dark:text-[#a5d6a7]' : 'text-warning'}`}>
           {outcome.tone === 'ok' ? <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 shrink-0" /> : <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" />}
           <div>{outcome.lines.map((l) => <p key={l}>{l}</p>)}</div>
         </div>

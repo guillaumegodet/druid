@@ -75,7 +75,7 @@ export const CountryMapChart: React.FC<{
 
   if (!ready) {
     return (
-      <div className="glass-card h-[520px] flex items-center justify-center text-sm text-muted-light dark:text-[#8f897c]">
+      <div className="glass-card h-[520px] flex items-center justify-center text-sm text-muted-foreground">
         <RefreshCw className="w-4 h-4 animate-spin mr-2" /> <Trans>Loading the map…</Trans>
       </div>
     );

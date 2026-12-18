@@ -24,7 +24,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
   onErrorDismiss
 }) => {
   return (
-    <div className="flex flex-col h-screen w-full text-ink dark:text-[#f5f2ea] font-sans overflow-hidden transition-colors duration-200">
+    <div className="flex flex-col h-screen w-full text-foreground font-sans overflow-hidden transition-colors duration-200">
       {/* Decorative yellow halo */}
       <div
         aria-hidden

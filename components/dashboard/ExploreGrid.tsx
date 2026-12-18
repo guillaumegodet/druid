@@ -34,20 +34,20 @@ export const ExploreGrid: React.FC<{
                 onClick={() => onNavigate(first)}
                 className="flex items-start gap-3 text-left group"
               >
-                <span className="shrink-0 w-10 h-10 rounded-xl grid place-items-center bg-accent/20 text-ink dark:bg-accent/25 dark:text-[#f5f2ea]">
+                <span className="shrink-0 w-10 h-10 rounded-xl grid place-items-center bg-accent/20 text-foreground dark:bg-accent/25">
                   <Icon className="w-5 h-5" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-1.5 font-disp font-bold text-[15px] text-ink dark:text-[#f5f2ea]">
+                  <span className="flex items-center gap-1.5 font-disp font-bold text-[15px] text-foreground">
                     {t(f.label)}
                     <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0" />
                   </span>
-                  <span className="block text-[12px] leading-snug text-muted-light dark:text-[#8f897c]">{t(f.description)}</span>
+                  <span className="block text-[12px] leading-snug text-muted-foreground">{t(f.description)}</span>
                 </span>
                 {figure && (
                   <span className="shrink-0 text-right">
-                    <span className="block font-disp font-bold text-[22px] leading-none text-ink dark:text-[#f5f2ea] tabular-nums">{figure.value}</span>
-                    <span className="block text-[10.5px] font-semibold uppercase tracking-wide text-muted-lighter dark:text-[#8f897c]">{figure.label}</span>
+                    <span className="block font-disp font-bold text-[22px] leading-none text-foreground tabular-nums">{figure.value}</span>
+                    <span className="block text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground">{figure.label}</span>
                   </span>
                 )}
               </button>
@@ -59,7 +59,7 @@ export const ExploreGrid: React.FC<{
                       type="button"
                       title={t(tab.hint)}
                       onClick={() => onNavigate(tab.key)}
-                      className="pill px-2.5 py-1 text-[11.5px] bg-white/60 dark:bg-white/10 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15 transition-colors cursor-pointer"
+                      className="pill px-2.5 py-1 text-[11.5px] bg-white/60 dark:bg-white/10 text-foreground hover:bg-white dark:hover:bg-white/15 transition-colors cursor-pointer"
                     >
                       {t(tab.label)}
                     </button>

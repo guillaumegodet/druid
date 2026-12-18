@@ -113,8 +113,8 @@ export const AddToReportDialog: React.FC<{
       >
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="font-disp font-bold text-xl text-ink dark:text-[#f5f2ea]"><Trans>Add to a report</Trans></h2>
-            <p className="text-sm text-muted dark:text-[#c3beb0]">{chartTitle} — {viewLabel}</p>
+            <h2 className="font-disp font-bold text-xl text-foreground"><Trans>Add to a report</Trans></h2>
+            <p className="text-sm text-foreground-secondary">{chartTitle} — {viewLabel}</p>
           </div>
           <button type="button" onClick={onClose} aria-label={t`Close`} className="p-1.5 rounded-lg hover:bg-ink/5 dark:hover:bg-white/10">
             <X className="w-4 h-4" />
@@ -123,7 +123,7 @@ export const AddToReportDialog: React.FC<{
 
         {done ? (
           <>
-            <p className="flex items-center gap-2 text-sm text-ink dark:text-[#f5f2ea]">
+            <p className="flex items-center gap-2 text-sm text-foreground">
               <Check className="w-4 h-4 text-pixel-teal" /> <Trans>Added to « {done.name} ».</Trans>
             </p>
             <div className="flex justify-end gap-2">
@@ -138,7 +138,7 @@ export const AddToReportDialog: React.FC<{
         ) : (
           <>
             {targets == null ? (
-              <div className="flex items-center gap-2 text-sm text-muted-light dark:text-[#8f897c]">
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <RefreshCw className="w-4 h-4 animate-spin" /> <Trans>Loading your reports…</Trans>
               </div>
             ) : (
@@ -147,12 +147,12 @@ export const AddToReportDialog: React.FC<{
                   <label key={r.id} className="flex items-center gap-2 text-sm cursor-pointer rounded-md px-2 py-1 hover:bg-ink/5 dark:hover:bg-white/5">
                     <input type="radio" name="target" checked={targetId === r.id} onChange={() => setTargetId(r.id)} />
                     <span className="truncate">{r.name}</span>
-                    {r.role === 'editor' && <span className="text-xs text-muted-light">({t`by ${r.owner}`})</span>}
+                    {r.role === 'editor' && <span className="text-xs text-muted-foreground">({t`by ${r.owner}`})</span>}
                   </label>
                 ))}
                 <label className="flex items-center gap-2 text-sm cursor-pointer rounded-md px-2 py-1 hover:bg-ink/5 dark:hover:bg-white/5">
                   <input type="radio" name="target" checked={targetId === NEW} onChange={() => setTargetId(NEW)} />
-                  <FilePlus2 className="w-4 h-4 text-muted-light" /> <Trans>New report</Trans>
+                  <FilePlus2 className="w-4 h-4 text-muted-foreground" /> <Trans>New report</Trans>
                 </label>
               </fieldset>
             )}
@@ -169,24 +169,24 @@ export const AddToReportDialog: React.FC<{
 
             {targetId !== NEW && differs && (
               <fieldset className="flex flex-col gap-1.5 text-sm">
-                <legend className="text-xs font-semibold text-muted dark:text-[#c3beb0] mb-1">
+                <legend className="text-xs font-semibold text-foreground-secondary mb-1">
                   {diff?.filters
                     ? <Trans>The report covers {reportLabel}, with filters.</Trans>
                     : <Trans>The report covers {reportLabel}.</Trans>}
                 </legend>
                 <label className="flex items-start gap-2 cursor-pointer">
                   <input type="radio" name="mode" className="mt-1" checked={mode === 'report'} onChange={() => setMode('report')} />
-                  <span><Trans>Follow the report scope</Trans> <span className="text-muted-light">— <Trans>the chart is recomputed on the report structure, years and filters</Trans></span></span>
+                  <span><Trans>Follow the report scope</Trans> <span className="text-muted-foreground">— <Trans>the chart is recomputed on the report structure, years and filters</Trans></span></span>
                 </label>
                 <label className="flex items-start gap-2 cursor-pointer">
                   <input type="radio" name="mode" className="mt-1" checked={mode === 'dashboard'} onChange={() => setMode('dashboard')} />
-                  <span><Trans>Keep what the dashboard shows</Trans> <span className="text-muted-light">— {viewLabel}</span></span>
+                  <span><Trans>Keep what the dashboard shows</Trans> <span className="text-muted-foreground">— {viewLabel}</span></span>
                 </label>
               </fieldset>
             )}
 
-            {full && <p className="text-sm text-[#b23b3b] dark:text-[#f08c8c]"><Trans>This report already holds the maximum number of blocks.</Trans></p>}
-            {error && <p className="text-sm text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
+            {full && <p className="text-sm text-destructive"><Trans>This report already holds the maximum number of blocks.</Trans></p>}
+            {error && <p className="text-sm text-destructive">{error}</p>}
 
             <div className="flex justify-end gap-2">
               <button type="button" onClick={onClose} className="btn-pill h-9 px-4 text-[13px]"><Trans>Cancel</Trans></button>

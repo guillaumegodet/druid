@@ -211,7 +211,7 @@ export const StaffTab: React.FC<{
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-        <p className="text-[12px] text-muted-light dark:text-[#8f897c]">
+        <p className="text-[12px] text-muted-foreground">
           <Trans>
             Druid directory as of {new Date().toLocaleDateString(i18n.locale)} — {fmtNumber(researchers.length)} records with an active affiliation to {structureLabel}. Live data, independent of the period and scope above.
           </Trans>

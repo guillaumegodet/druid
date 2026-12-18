@@ -85,7 +85,7 @@ const ToggleChip: React.FC<{ active: boolean; onClick: () => void; children: Rea
     className={`inline-flex items-center h-7 px-3 rounded-full font-disp font-semibold text-[12px] transition-colors ${
       active
         ? 'bg-accent border border-accent-strong text-ink'
-        : 'bg-white/60 dark:bg-white/5 border border-white/70 dark:border-white/10 text-muted dark:text-[#c9c3b5] hover:bg-white/90 dark:hover:bg-white/10'
+        : 'bg-white/60 dark:bg-white/5 border border-white/70 dark:border-white/10 text-muted-foreground dark:text-[#c9c3b5] hover:bg-white/90 dark:hover:bg-white/10'
     }`}
   >
     {children}
@@ -97,7 +97,7 @@ const ToggleChip: React.FC<{ active: boolean; onClick: () => void; children: Rea
  * stretch their row and leave holes under them. */
 const ChipGroup: React.FC<{ label: string; options: Option[]; selected: string[]; onChange: (vals: string[]) => void; wide?: boolean }> = ({ label, options, selected, onChange, wide = false }) => (
   <div className={wide ? 'basis-full' : 'max-w-full'}>
-    <div className="text-[10.5px] font-bold uppercase tracking-[.07em] text-muted-light dark:text-[#8f897c] mb-1.5">{label}</div>
+    <div className="text-[10.5px] font-bold uppercase tracking-[.07em] text-muted-foreground mb-1.5">{label}</div>
     <div className="flex flex-wrap gap-1.5">
       {options.map((o) => (
         <ToggleChip
@@ -113,7 +113,7 @@ const ChipGroup: React.FC<{ label: string; options: Option[]; selected: string[]
 );
 
 const dateInput =
-  'h-8 px-3 rounded-full bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-[12.5px] font-semibold text-ink dark:text-[#f5f2ea] outline-hidden focus:border-accent-strong transition-colors dark:[color-scheme:dark]';
+  'h-8 px-3 rounded-full bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-[12.5px] font-semibold text-foreground outline-hidden focus:border-accent-strong transition-colors dark:[color-scheme:dark]';
 
 const ID_KEYS: (keyof IdFilters)[] = ['orcid', 'hal', 'idref', 'scopus'];
 const ID_LABELS: Record<keyof IdFilters, string> = { orcid: 'ORCID', hal: 'HAL', idref: 'IdRef', scopus: 'Scopus' };
@@ -223,10 +223,10 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
     {/* Pill search bar + bulk actions */}
     <div className="flex flex-col lg:flex-row lg:items-center gap-3">
       <div className="relative flex-1">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-light dark:text-[#8f897c]" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
         <input
           type="text"
-          className="w-full h-10 rounded-full bg-white/85 dark:bg-white/10 border border-white/90 dark:border-white/15 pl-11 pr-5 text-[14px] text-ink dark:text-[#f5f2ea] placeholder:text-muted-lighter dark:placeholder:text-[#8f897c] outline-hidden focus:border-accent-strong focus:ring-2 focus:ring-accent/40 shadow-pixel-sm transition-colors"
+          className="w-full h-10 rounded-full bg-white/85 dark:bg-white/10 border border-white/90 dark:border-white/15 pl-11 pr-5 text-[14px] text-foreground placeholder:text-muted-foreground outline-hidden focus:border-accent-strong focus:ring-2 focus:ring-accent/40 shadow-pixel-sm transition-colors"
           placeholder={t`Search for a researcher, a lab, an identifier…`}
           value={searchTerm}
           onChange={e => onSearchChange(e.target.value)}
@@ -257,11 +257,11 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
                   {[true, false].map((value) => (
                     <button key={String(value)} type="button" role="menuitem"
                       onClick={() => { setDutyMenuOpen(false); onSetNoResearchDuty(value); }}
-                      className="w-full text-left px-3 py-2 rounded-lg hover:bg-accent/15 text-ink dark:text-[#f5f2ea]">
+                      className="w-full text-left px-3 py-2 rounded-lg hover:bg-accent/15 text-foreground">
                       {value ? t`Tick for the ${selectedCount} selected records` : t`Untick for the ${selectedCount} selected records (research staff)`}
                     </button>
                   ))}
-                  <p className="px-3 pt-1 pb-1.5 text-[11.5px] text-muted dark:text-[#8f897c]">
+                  <p className="px-3 pt-1 pb-1.5 text-[11.5px] text-muted-foreground">
                     <Trans>Recorded as checked by you: the imports no longer change it.</Trans>
                   </p>
                 </div>
@@ -274,7 +274,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
 
     {/* Main filters on one row + « More filters » toggle */}
     <div className="flex flex-wrap items-center gap-1.5">
-      <Filter className="w-4 h-4 mr-0.5 text-muted-light dark:text-[#8f897c]" />
+      <Filter className="w-4 h-4 mr-0.5 text-muted-foreground" />
       <MultiSelectFilter
         label={t`Lab`}
         title={t`Lab of the primary affiliation`}
@@ -334,7 +334,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
         className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-full font-disp font-semibold text-[12.5px] transition-colors border ${
           moreOpen
             ? 'bg-ink text-white border-ink dark:bg-[#f5f2ea] dark:text-ink dark:border-[#f5f2ea]'
-            : 'bg-transparent border-ink/15 dark:border-white/20 text-ink dark:text-[#f5f2ea] hover:bg-white/60 dark:hover:bg-white/10'
+            : 'bg-transparent border-ink/15 dark:border-white/20 text-foreground hover:bg-white/60 dark:hover:bg-white/10'
         }`}
       >
         <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -346,7 +346,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
 
       {/* Active values of the closed panel, removable one by one. */}
       {!moreOpen && hiddenActive.map((f) => (
-        <span key={f.key} className="inline-flex items-center gap-1 h-7 pl-3 pr-1 rounded-full bg-accent/25 border border-accent-strong/40 text-[12px] font-semibold text-ink dark:text-[#f5f2ea]" title={`${f.label} · ${f.value}`}>
+        <span key={f.key} className="inline-flex items-center gap-1 h-7 pl-3 pr-1 rounded-full bg-accent/25 border border-accent-strong/40 text-[12px] font-semibold text-foreground" title={`${f.label} · ${f.value}`}>
           <span className="text-ink/60 dark:text-[#c9c3b5]">{f.label}</span>
           <span className="truncate max-w-[180px]">· {f.value}</span>
           <button type="button" onClick={f.clear} aria-label={t`Remove the filter ${f.label}`} className="w-5 h-5 rounded-full inline-flex items-center justify-center hover:bg-ink/10 dark:hover:bg-white/10">
@@ -356,7 +356,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
       ))}
 
       {anyActive && (
-        <button type="button" onClick={onClearFilters} className="h-8 px-2 text-[12.5px] font-semibold text-muted dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea] underline-offset-2 hover:underline">
+        <button type="button" onClick={onClearFilters} className="h-8 px-2 text-[12.5px] font-semibold text-muted-foreground hover:text-foreground underline-offset-2 hover:underline">
           <Trans>Clear all</Trans>
         </button>
       )}
@@ -378,7 +378,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
         <ChipGroup label={t`Cluster`} options={toOptions(poles)} selected={filterPoles} onChange={onPoleChange} />
         <ChipGroup label={t`Identifiers present`} options={idOptions} selected={selectedIds} onChange={setSelectedIds} />
         <div>
-          <div className="text-[10.5px] font-bold uppercase tracking-[.07em] text-muted-light dark:text-[#8f897c] mb-1.5"><Trans>Employment period</Trans></div>
+          <div className="text-[10.5px] font-bold uppercase tracking-[.07em] text-muted-foreground mb-1.5"><Trans>Employment period</Trans></div>
           <div className="flex flex-wrap items-center gap-1.5">
             <input type="date" aria-label={t`Start of the period`} value={filterDateStart} onChange={e => onDateStartChange(e.target.value)} className={dateInput} />
             <span className="text-muted-faint dark:text-[#8f897c]">→</span>

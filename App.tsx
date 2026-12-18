@@ -1017,7 +1017,7 @@ function App() {
             <div className="flex flex-col h-full">
               {followUpBanner}
               <header className="px-4 md:px-7 pt-6 pb-2">
-                <h1 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-ink dark:text-[#f5f2ea] leading-none"><Trans>Tasks of my labs</Trans></h1>
+                <h1 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-foreground leading-none"><Trans>Tasks of my labs</Trans></h1>
               </header>
               <TasksPage light state={tasksState} researchers={researchers} me={getUserInfo().preferred_username}
                 onNewTask={() => {}} onOpenResearcher={openTaskResearcher} onResearchersChanged={writable ? afterMergeChange : undefined} structures={structures}
@@ -1073,7 +1073,7 @@ function App() {
         return (
           <React.Suspense
             fallback={
-              <div className="h-full flex items-center justify-center text-sm font-semibold text-muted-light dark:text-[#8f897c]">
+              <div className="h-full flex items-center justify-center text-sm font-semibold text-muted-foreground">
                 <Trans>Loading dashboard…</Trans>
               </div>
             }
@@ -1094,7 +1094,7 @@ function App() {
         return (
           <React.Suspense
             fallback={
-              <div className="h-full flex items-center justify-center text-sm font-semibold text-muted-light dark:text-[#8f897c]">
+              <div className="h-full flex items-center justify-center text-sm font-semibold text-muted-foreground">
                 <Trans>Loading…</Trans>
               </div>
             }
@@ -1107,7 +1107,7 @@ function App() {
         return (
           <React.Suspense
             fallback={
-              <div className="h-full flex items-center justify-center text-sm font-semibold text-muted-light dark:text-[#8f897c]">
+              <div className="h-full flex items-center justify-center text-sm font-semibold text-muted-foreground">
                 <Trans>Loading…</Trans>
               </div>
             }
@@ -1141,7 +1141,7 @@ function App() {
       }
     >
       {!loading && !hasFullAccess() && structures.length === 0 && researchers.length === 0 && (
-        <div className="glass-card p-4 mb-4 text-sm text-ink dark:text-[#f5f2ea]">
+        <div className="glass-card p-4 mb-4 text-sm text-foreground">
           {isLabViewer() ? (
             <Trans>
               Your account has a “lab” right, but no directory record carries your identifier with a current laboratory — contact an administrator to have your record updated.
@@ -1196,7 +1196,7 @@ function App() {
         <PeopleFileImport onClose={() => setFileImportOpen(false)} onApplied={() => { void refreshData(); }} />
       )}
       {isUnifiedRunning(unifiedProgress) && (
-        <div className="fixed bottom-4 right-24 z-50 flex items-center gap-3 px-5 py-3 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft text-[13px] font-semibold text-ink dark:text-[#f5f2ea]">
+        <div className="fixed bottom-4 right-24 z-50 flex items-center gap-3 px-5 py-3 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft text-[13px] font-semibold text-foreground">
           <span className="w-3.5 h-3.5 border-2 border-ink dark:border-accent border-t-transparent rounded-full animate-spin" />
           <Trans>Unified alignment: {UNIFIED_ALIGN_SOURCES.filter((s) => unifiedProgress?.[s]?.running).length} source(s) running</Trans>
         </div>

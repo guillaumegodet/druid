@@ -56,16 +56,16 @@ export const GraphActionsPanel: React.FC<{
   const toSend = status.pending.length + status.toQueue.length;
   const alert = status.failed.length > 0 || status.unreadable.length > 0;
   const person = (uid: string) => (onOpenResearcher
-    ? <button type="button" onClick={() => onOpenResearcher(uid)} className="font-semibold text-ink dark:text-[#f5f2ea] hover:underline">{uid}</button>
-    : <span className="font-semibold text-ink dark:text-[#f5f2ea]">{uid}</span>);
+    ? <button type="button" onClick={() => onOpenResearcher(uid)} className="font-semibold text-foreground hover:underline">{uid}</button>
+    : <span className="font-semibold text-foreground">{uid}</span>);
   const identifier = (a: Identifier) => (
-    <>{person(a.uid)} <span className="text-muted-light dark:text-[#8f897c]">· {TYPE_LABELS[a.type] ?? a.type} ·</span>{' '}
+    <>{person(a.uid)} <span className="text-muted-foreground">· {TYPE_LABELS[a.type] ?? a.type} ·</span>{' '}
       <span className="font-mono">{a.value}</span></>
   );
   const section = (title: React.ReactNode, rows: React.ReactNode[], hint?: React.ReactNode) => rows.length > 0 && (
     <div>
-      <div className="text-[12px] font-semibold text-muted dark:text-[#8f897c]">{title}</div>
-      {hint && <div className="text-[11px] text-muted-light dark:text-[#8f897c]">{hint}</div>}
+      <div className="text-[12px] font-semibold text-muted-foreground">{title}</div>
+      {hint && <div className="text-[11px] text-muted-foreground">{hint}</div>}
       <ul className="mt-1 max-h-48 overflow-auto space-y-0.5 text-[12px]">{rows}</ul>
     </div>
   );
@@ -74,8 +74,8 @@ export const GraphActionsPanel: React.FC<{
     <details className={`group rounded-card bg-white/40 dark:bg-white/5 border overflow-hidden ${
       alert ? 'border-red-300 dark:border-red-400/40' : 'border-ink/5 dark:border-white/10'}`}>
       {/* A flex summary loses the native disclosure triangle: chevron and « Details » show that it opens. */}
-      <summary className="list-none [&::-webkit-details-marker]:hidden px-4 py-2 text-[12px] font-semibold text-muted dark:text-[#8f897c] flex flex-wrap items-center gap-x-3 gap-y-1 cursor-pointer hover:bg-accent/10 transition-colors">
-        <span className="inline-flex items-center gap-1.5 text-ink dark:text-[#f5f2ea]">
+      <summary className="list-none [&::-webkit-details-marker]:hidden px-4 py-2 text-[12px] font-semibold text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 cursor-pointer hover:bg-accent/10 transition-colors">
+        <span className="inline-flex items-center gap-1.5 text-foreground">
           <ChevronRight className="w-3.5 h-3.5 transition-transform group-open:rotate-90" />
           <Share2 className="w-3.5 h-3.5 text-[#e09e2a]" /> <Trans>Identifier removals sent to the CRISalid graph</Trans>
         </span>
@@ -92,7 +92,7 @@ export const GraphActionsPanel: React.FC<{
         <span className="ml-auto underline decoration-dotted underline-offset-2 group-open:hidden"><Trans>Details</Trans></span>
         <span className="ml-auto underline decoration-dotted underline-offset-2 hidden group-open:inline"><Trans>Hide</Trans></span>
       </summary>
-      <div className="px-4 py-3 space-y-3 text-[12px] text-muted-light dark:text-[#8f897c]">
+      <div className="px-4 py-3 space-y-3 text-[12px] text-muted-foreground">
         <p>
           <Trans>
             An identifier removed or changed in the directory is sent to the CRISalid graph as a removal, so that the

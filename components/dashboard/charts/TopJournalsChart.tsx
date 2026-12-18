@@ -71,7 +71,7 @@ export const TopJournalsChart: React.FC<{ rows: JournalRow[]; defaultN?: number 
 
   const selector =
     maxN > 5 ? (
-      <label className="flex items-center gap-1.5 text-xs text-muted dark:text-[#c3beb0] mr-2">
+      <label className="flex items-center gap-1.5 text-xs text-foreground-secondary mr-2">
         <Trans>Journals: {topN}</Trans>
         <input
           type="range"
@@ -86,7 +86,7 @@ export const TopJournalsChart: React.FC<{ rows: JournalRow[]; defaultN?: number 
     ) : undefined;
 
   const legend = (
-    <div className="flex items-center gap-2 px-5 pb-3 text-[11px] text-muted-light dark:text-[#8f897c]">
+    <div className="flex items-center gap-2 px-5 pb-3 text-[11px] text-muted-foreground">
       <span>0 %</span>
       <span
         className="h-2 w-32 rounded-full"

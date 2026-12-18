@@ -100,7 +100,7 @@ const HelpTip: React.FC<{ text: string }> = ({ text }) => (
   <span
     tabIndex={0}
     title={text}
-    className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-muted-light dark:border-[#8f897c] text-[9px] leading-none text-muted-light dark:text-[#8f897c] cursor-help shrink-0 align-middle"
+    className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-muted-foreground dark:border-[#8f897c] text-[9px] leading-none text-muted-foreground cursor-help shrink-0 align-middle"
   >
     ?
   </span>
@@ -115,7 +115,7 @@ const HelpTip: React.FC<{ text: string }> = ({ text }) => (
 const FilterChip: React.FC<{ label: string; hint?: string }> = ({ label, hint }) => (
   <span
     title={hint}
-    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-accent/15 text-ink dark:text-[#f5f2ea] border border-accent/25 cursor-default"
+    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-accent/15 text-foreground border border-accent/25 cursor-default"
   >
     {label}
   </span>
@@ -131,8 +131,8 @@ const longDate = (iso: string | null) => fmtDate(iso, { year: 'numeric', month: 
  * question), distinct from individual chart titles. */
 const SectionHeader: React.FC<{ title: string; subtitle?: string }> = ({ title, subtitle }) => (
   <div className="px-1 pt-3 first:pt-0">
-    <h2 className="font-disp font-bold text-lg text-ink dark:text-[#f5f2ea]">{title}</h2>
-    {subtitle && <p className="text-sm text-muted dark:text-[#c3beb0] mt-0.5">{subtitle}</p>}
+    <h2 className="font-disp font-bold text-lg text-foreground">{title}</h2>
+    {subtitle && <p className="text-sm text-foreground-secondary mt-0.5">{subtitle}</p>}
   </div>
 );
 
@@ -151,7 +151,7 @@ const CollapsibleSection: React.FC<{
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1.5 text-sm font-semibold text-ink dark:text-[#f5f2ea] hover:text-accent transition-colors cursor-pointer w-fit"
+        className="flex items-center gap-1.5 text-sm font-semibold text-foreground hover:text-accent transition-colors cursor-pointer w-fit"
       >
         <ChevronRight className={`w-4 h-4 shrink-0 transition-transform ${open ? 'rotate-90' : ''}`} />
         {icon}
@@ -453,11 +453,11 @@ const PeerGroupPicker: React.FC<{
   return (
     <div className="glass-card p-4 flex flex-col gap-3">
       <div>
-        <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea] flex items-center gap-1.5">
+        <h3 className="font-disp font-semibold text-[15px] text-foreground flex items-center gap-1.5">
           <Users className="w-4 h-4" /> <Trans>Comparable universities</Trans>
           <HelpTip text={t`The percentile below is recomputed only among the universities chosen here (+ the institution), instead of the 2,831 universities of the world reference set.`} />
         </h3>
-        <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+        <p className="text-xs text-muted-foreground mt-0.5">
           <Trans>
             Choose universities from the Leiden Ranking Open Edition reference set to recompute the percentile within this group rather than the whole world.
           </Trans>
@@ -471,7 +471,7 @@ const PeerGroupPicker: React.FC<{
               type="button"
               onClick={() => onChange(g.rors)}
               title={t`Replaces the current selection with this predefined group`}
-              className="pill inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-accent/20 dark:bg-accent/15 text-ink dark:text-[#f5f2ea] hover:bg-accent/35 dark:hover:bg-accent/25 cursor-pointer"
+              className="pill inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-accent/20 dark:bg-accent/15 text-foreground hover:bg-accent/35 dark:hover:bg-accent/25 cursor-pointer"
             >
               {g.label} · <Plural value={g.rors.length} one="# university" other="# universities" />
             </button>
@@ -479,7 +479,7 @@ const PeerGroupPicker: React.FC<{
         </div>
       )}
       <div className="relative">
-        <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-lighter" />
+        <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
         <input
           className="input-soft !w-full !pl-8 py-1.5 text-sm"
           placeholder={t`Search for a university or a country…`}
@@ -496,10 +496,10 @@ const PeerGroupPicker: React.FC<{
                   onChange([...selected, p.ror as string]);
                   setQuery('');
                 }}
-                className="text-left px-2.5 py-1.5 rounded-md text-sm text-ink dark:text-[#f5f2ea] hover:bg-accent/20 dark:hover:bg-accent/15 cursor-pointer"
+                className="text-left px-2.5 py-1.5 rounded-md text-sm text-foreground hover:bg-accent/20 dark:hover:bg-accent/15 cursor-pointer"
               >
                 {p.university}
-                <span className="text-xs text-muted-light dark:text-[#8f897c] ml-1.5">{p.country}</span>
+                <span className="text-xs text-muted-foreground ml-1.5">{p.country}</span>
               </button>
             ))}
           </div>
@@ -513,7 +513,7 @@ const PeerGroupPicker: React.FC<{
               type="button"
               onClick={() => onChange(selected.filter((r) => r !== p.ror))}
               title={t`Remove this university`}
-              className="pill inline-flex items-center gap-1 pl-3 pr-2 py-1 text-xs bg-accent/20 dark:bg-accent/15 text-ink dark:text-[#f5f2ea] hover:bg-accent/35 dark:hover:bg-accent/25 cursor-pointer"
+              className="pill inline-flex items-center gap-1 pl-3 pr-2 py-1 text-xs bg-accent/20 dark:bg-accent/15 text-foreground hover:bg-accent/35 dark:hover:bg-accent/25 cursor-pointer"
             >
               {p.university}
               <X className="w-3 h-3 opacity-60" />
@@ -522,7 +522,7 @@ const PeerGroupPicker: React.FC<{
           <button
             type="button"
             onClick={() => onChange([])}
-            className="text-xs text-muted-light dark:text-[#8f897c] hover:underline ml-1 cursor-pointer"
+            className="text-xs text-muted-foreground hover:underline ml-1 cursor-pointer"
           >
             <Trans>Clear all</Trans>
           </button>
@@ -531,7 +531,7 @@ const PeerGroupPicker: React.FC<{
       {onSaveGroup && (
         <div className="flex flex-col gap-2 pt-1 border-t border-line/60">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-semibold text-ink dark:text-[#f5f2ea] flex items-center gap-1">
+            <h4 className="text-xs font-semibold text-foreground flex items-center gap-1">
               <Trans>My saved lists</Trans>
               <HelpTip text={t`Saved on the server and tied to your profile (not the browser): available from any computer, unlike the weighting views below which stay local to this browser.`} />
             </h4>
@@ -549,7 +549,7 @@ const PeerGroupPicker: React.FC<{
               onClick={saveGroup}
               disabled={!groupName.trim() || selected.length === 0 || savingGroup}
               title={selected.length === 0 ? t`Select at least one university before saving` : undefined}
-              className="pill inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-ink dark:text-[#f5f2ea] bg-accent/25 hover:bg-accent/35 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              className="pill inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-foreground bg-accent/25 hover:bg-accent/35 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" /> <Trans>Save the selection</Trans>
             </button>
@@ -567,7 +567,7 @@ const PeerGroupPicker: React.FC<{
                   type="button"
                   onClick={() => onChange(g.rors)}
                   title={t`Load this list (replaces the current selection)`}
-                  className="pill inline-flex items-center gap-1 pl-3 pr-2 py-1 text-xs bg-ink/5 dark:bg-white/10 text-ink dark:text-[#f5f2ea] hover:bg-accent/25 dark:hover:bg-accent/20 cursor-pointer"
+                  className="pill inline-flex items-center gap-1 pl-3 pr-2 py-1 text-xs bg-ink/5 dark:bg-white/10 text-foreground hover:bg-accent/25 dark:hover:bg-accent/20 cursor-pointer"
                 >
                   {g.name} · {fmtNumber(g.rors.length)}
                   {onDeleteGroup && (
@@ -604,11 +604,11 @@ const PeerComparisonTable: React.FC<{
       <table className="w-full text-sm border-collapse">
         <thead>
           <tr className="border-b border-line">
-            <th className="text-left py-2 pr-3 font-semibold text-ink dark:text-[#f5f2ea]"><Trans>University</Trans></th>
+            <th className="text-left py-2 pr-3 font-semibold text-foreground"><Trans>University</Trans></th>
             {keys.map((k) => (
               <th
                 key={k}
-                className="text-right py-2 px-2 font-semibold text-ink dark:text-[#f5f2ea] whitespace-nowrap"
+                className="text-right py-2 px-2 font-semibold text-foreground whitespace-nowrap"
               >
                 <span className="inline-flex items-center gap-1">
                   {k}
@@ -620,20 +620,20 @@ const PeerComparisonTable: React.FC<{
         </thead>
         <tbody>
           <tr className="border-b border-line/60 bg-accent/10 dark:bg-accent/10 font-semibold">
-            <td className="py-1.5 pr-3 text-ink dark:text-[#f5f2ea]">{ownLabel}</td>
+            <td className="py-1.5 pr-3 text-foreground">{ownLabel}</td>
             {keys.map((k) => (
-              <td key={k} className="text-right py-1.5 px-2 text-ink dark:text-[#f5f2ea] whitespace-nowrap">
+              <td key={k} className="text-right py-1.5 px-2 text-foreground whitespace-nowrap">
                 {formatIndicatorValue(k, ownIndicators[k].value)}
               </td>
             ))}
           </tr>
           {peers.map((p) => (
             <tr key={p.ror} className="border-b border-line/40">
-              <td className="py-1.5 pr-3 text-muted dark:text-[#c3beb0]">
-                {p.university} <span className="text-xs text-muted-light dark:text-[#8f897c]">{p.country}</span>
+              <td className="py-1.5 pr-3 text-foreground-secondary">
+                {p.university} <span className="text-xs text-muted-foreground">{p.country}</span>
               </td>
               {keys.map((k) => (
-                <td key={k} className="text-right py-1.5 px-2 text-muted dark:text-[#c3beb0] whitespace-nowrap">
+                <td key={k} className="text-right py-1.5 px-2 text-foreground-secondary whitespace-nowrap">
                   {p.indicators[k] != null ? formatIndicatorValue(k, p.indicators[k]) : '—'}
                 </td>
               ))}
@@ -652,10 +652,10 @@ const ScoreGauge: React.FC<{ score: number }> = ({ score }) => {
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-baseline justify-between">
-        <span className="font-disp font-bold text-[32px] leading-none text-ink dark:text-[#f5f2ea]">
+        <span className="font-disp font-bold text-[32px] leading-none text-foreground">
           {score.toFixed(1)}
         </span>
-        <span className="text-xs text-muted-light dark:text-[#8f897c]">/ 100</span>
+        <span className="text-xs text-muted-foreground">/ 100</span>
       </div>
       <div className="h-2.5 rounded-full bg-ink/10 dark:bg-white/10 overflow-hidden">
         <div className="h-full rounded-full transition-all" style={{ width: `${score}%`, backgroundColor: color }} />
@@ -695,11 +695,11 @@ const WeightingPanel: React.FC<{
   return (
     <div className="glass-card p-4 flex flex-col gap-4">
       <div>
-        <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea] flex items-center gap-1.5">
+        <h3 className="font-disp font-semibold text-[15px] text-foreground flex items-center gap-1.5">
           <SlidersHorizontal className="w-4 h-4" /> <Trans>Weighting — composite score</Trans>
           <HelpTip text={t`Average of the selected Leiden Ranking Open Edition percentiles, weighted by the sliders below. An indicator set to 0 is excluded from the computation. Limited to the Scientific impact axis: the disciplinary profile has no comparable reference distribution (see note below).`} />
         </h3>
-        <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+        <p className="text-xs text-muted-foreground mt-0.5">
           <Trans>
             Decide for yourself what matters: sliders at 0 to exclude an indicator, predefined profiles as a starting point. “An indicator-building workshop, not yet another ranking” (see framing note §1).
           </Trans>
@@ -713,7 +713,7 @@ const WeightingPanel: React.FC<{
             type="button"
             title={t(preset.description)}
             onClick={() => onChange(preset.weights)}
-            className="pill px-3 py-1 text-xs text-ink dark:text-[#f5f2ea] bg-ink/5 dark:bg-white/10 hover:bg-accent/25 dark:hover:bg-accent/20 cursor-pointer"
+            className="pill px-3 py-1 text-xs text-foreground bg-ink/5 dark:bg-white/10 hover:bg-accent/25 dark:hover:bg-accent/20 cursor-pointer"
           >
             {t(preset.label)}
           </button>
@@ -724,11 +724,11 @@ const WeightingPanel: React.FC<{
         {LEIDEN_ORDER.map((key) => (
           <div key={key} className="flex flex-col gap-1">
             <div className="flex items-center justify-between text-xs">
-              <span className="inline-flex items-center gap-1 text-ink dark:text-[#f5f2ea] font-medium">
+              <span className="inline-flex items-center gap-1 text-foreground font-medium">
                 {leidenLabel(key)}
                 <HelpTip text={leidenDefinition(key)} />
               </span>
-              <span className="text-muted-light dark:text-[#8f897c]">{t`weight ${weights[key] ?? 0}`}</span>
+              <span className="text-muted-foreground">{t`weight ${weights[key] ?? 0}`}</span>
             </div>
             <input
               type="range"
@@ -745,19 +745,19 @@ const WeightingPanel: React.FC<{
 
       {hasPeerGroup && (
         <div className="flex items-center gap-2 text-xs">
-          <span className="text-muted-light dark:text-[#8f897c]"><Trans>Reference:</Trans></span>
+          <span className="text-muted-foreground"><Trans>Reference:</Trans></span>
           <div className="inline-flex rounded-lg overflow-hidden border border-line">
             <button
               type="button"
               onClick={() => onReferenceChange('world')}
-              className={`px-2.5 py-1 cursor-pointer ${reference === 'world' ? 'bg-accent/30 text-ink dark:text-[#f5f2ea] font-semibold' : 'text-muted-light dark:text-[#8f897c]'}`}
+              className={`px-2.5 py-1 cursor-pointer ${reference === 'world' ? 'bg-accent/30 text-foreground font-semibold' : 'text-muted-foreground'}`}
             >
               <Trans>World</Trans>
             </button>
             <button
               type="button"
               onClick={() => onReferenceChange('peers')}
-              className={`px-2.5 py-1 cursor-pointer ${reference === 'peers' ? 'bg-accent/30 text-ink dark:text-[#f5f2ea] font-semibold' : 'text-muted-light dark:text-[#8f897c]'}`}
+              className={`px-2.5 py-1 cursor-pointer ${reference === 'peers' ? 'bg-accent/30 text-foreground font-semibold' : 'text-muted-foreground'}`}
             >
               <Trans>Comparable universities</Trans>
             </button>
@@ -768,8 +768,8 @@ const WeightingPanel: React.FC<{
       {score?.score != null ? (
         <div className="flex flex-col gap-2 pt-1">
           <div className="flex items-baseline gap-2">
-            <span className="font-disp font-bold text-2xl text-ink dark:text-[#f5f2ea]">{score.score.toFixed(1)}</span>
-            <span className="text-sm text-muted-light dark:text-[#8f897c]">
+            <span className="font-disp font-bold text-2xl text-foreground">{score.score.toFixed(1)}</span>
+            <span className="text-sm text-muted-foreground">
               <Trans>/ 100 — reported at the top of the page on every change</Trans>
             </span>
           </div>
@@ -779,14 +779,14 @@ const WeightingPanel: React.FC<{
               .sort((a, b) => b.weight - a.weight)
               .map((c) => (
                 <div key={c.key} className="flex items-center gap-2 text-xs">
-                  <span className="w-28 shrink-0 text-muted dark:text-[#c3beb0]">{leidenLabel(c.key)}</span>
+                  <span className="w-28 shrink-0 text-foreground-secondary">{leidenLabel(c.key)}</span>
                   <div className="flex-1 h-1.5 rounded-full bg-ink/10 dark:bg-white/10 overflow-hidden">
                     <div
                       className="h-full rounded-full bg-accent"
                       style={{ width: `${Math.max(2, c.percentile)}%` }}
                     />
                   </div>
-                  <span className="w-20 shrink-0 text-right text-muted-light dark:text-[#8f897c]">
+                  <span className="w-20 shrink-0 text-right text-muted-foreground">
                     <span dangerouslySetInnerHTML={{ __html: ordinalHtml(c.percentile) }} /> · {t`weight ${c.weight}`}
                   </span>
                 </div>
@@ -794,7 +794,7 @@ const WeightingPanel: React.FC<{
           </div>
         </div>
       ) : (
-        <div className="text-sm text-muted-light dark:text-[#8f897c]">
+        <div className="text-sm text-muted-foreground">
           <Trans>All sliders are at 0 — choose a profile or raise at least one indicator.</Trans>
         </div>
       )}
@@ -812,7 +812,7 @@ const WeightingPanel: React.FC<{
             type="button"
             onClick={saveView}
             disabled={!viewName.trim()}
-            className="pill inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-ink dark:text-[#f5f2ea] bg-accent/25 hover:bg-accent/35 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            className="pill inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-foreground bg-accent/25 hover:bg-accent/35 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
             <Save className="w-3.5 h-3.5" /> <Trans>Save this view</Trans>
           </button>
@@ -825,7 +825,7 @@ const WeightingPanel: React.FC<{
                 type="button"
                 onClick={() => onChange(v.weights)}
                 title={t`Load this view`}
-                className="pill inline-flex items-center gap-1 pl-3 pr-2 py-1 text-xs bg-ink/5 dark:bg-white/10 text-ink dark:text-[#f5f2ea] hover:bg-accent/25 dark:hover:bg-accent/20 cursor-pointer"
+                className="pill inline-flex items-center gap-1 pl-3 pr-2 py-1 text-xs bg-ink/5 dark:bg-white/10 text-foreground hover:bg-accent/25 dark:hover:bg-accent/20 cursor-pointer"
               >
                 {v.name}
                 <X
@@ -903,7 +903,7 @@ const SynthesisHeader: React.FC<{
 
   return (
     <div className="glass-card-strong p-5 flex flex-col sm:flex-row gap-4 sm:items-center">
-      <div className="shrink-0 w-14 h-14 rounded-2xl grid place-items-center bg-accent/25 text-ink dark:text-[#f5f2ea]">
+      <div className="shrink-0 w-14 h-14 rounded-2xl grid place-items-center bg-accent/25 text-foreground">
         <Compass className="w-7 h-7" />
       </div>
       <div className="flex-1 flex flex-col sm:flex-row sm:items-center gap-3">
@@ -912,7 +912,7 @@ const SynthesisHeader: React.FC<{
             <ScoreGauge score={score.score} />
           </div>
         )}
-        <p className="text-sm text-ink dark:text-[#f5f2ea] leading-snug">{sentence}</p>
+        <p className="text-sm text-foreground leading-snug">{sentence}</p>
       </div>
     </div>
   );
@@ -931,7 +931,7 @@ const NearestPeersRow: React.FC<{
   if (peers.length === 0) return null;
   return (
     <div className="flex flex-wrap items-center gap-1.5 px-1 -mt-2">
-      <span className="text-xs text-muted-light dark:text-[#8f897c]">
+      <span className="text-xs text-muted-foreground">
         <Trans>Closest institutions on this weighting:</Trans>
       </span>
       {peers.map((p) => {
@@ -943,10 +943,10 @@ const NearestPeersRow: React.FC<{
             disabled={already}
             onClick={() => onAdd(p.ror)}
             title={already ? t`Already in the comparison group` : t`Add to the comparison group`}
-            className="pill inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-accent/15 dark:bg-accent/10 text-ink dark:text-[#f5f2ea] hover:bg-accent/30 dark:hover:bg-accent/20 disabled:opacity-50 disabled:cursor-default cursor-pointer"
+            className="pill inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-accent/15 dark:bg-accent/10 text-foreground hover:bg-accent/30 dark:hover:bg-accent/20 disabled:opacity-50 disabled:cursor-default cursor-pointer"
           >
             {p.university}
-            {p.country && <span className="text-muted-light dark:text-[#8f897c]">· {p.country}</span>}
+            {p.country && <span className="text-muted-foreground">· {p.country}</span>}
           </button>
         );
       })}
@@ -1161,7 +1161,7 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
 
   if (!dataset.benchmark) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+      <div className="glass-card p-6 text-sm text-muted-foreground">
         <Trans>
           The Benchmark is only available at institution level (positioning built to match the granularity of the Leiden Ranking Open Edition) — this structure is not eligible, or the matching OpenAlex institution could not be resolved.
         </Trans>
@@ -1192,7 +1192,7 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
         title={tr`Scientific impact`}
         subtitle={tr`Position of the institution as seen by OpenAlex, compared with the Leiden Ranking Open Edition (CWTS).`}
       />
-      <p className="text-xs text-muted-light dark:text-[#8f897c] px-1 -mt-2">
+      <p className="text-xs text-muted-foreground px-1 -mt-2">
         <Trans>
           Figures for the whole institution, all fields and all years — independent of the period/scope selected at the top of the page. They <em>do not match</em> those of the other tabs (publication corpus exported for this structure): this is expected, not an error (see §3 of the framing note).
         </Trans>
@@ -1258,8 +1258,8 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
                 onClick={() => setPubsScope('core')}
                 className={`px-3 py-1 rounded-full cursor-pointer transition-colors ${
                   pubsScope === 'core' || selectedDomain
-                    ? 'bg-accent/40 text-ink dark:text-[#f5f2ea] font-semibold'
-                    : 'text-muted-light dark:text-[#8f897c]'
+                    ? 'bg-accent/40 text-foreground font-semibold'
+                    : 'text-muted-foreground'
                 }`}
               >
                 <Trans>Core publications</Trans>
@@ -1271,8 +1271,8 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
                 title={selectedDomain ? tr`Unavailable per major field — Leiden does not compute this family of indicators at field level` : undefined}
                 className={`px-3 py-1 rounded-full cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
                   pubsScope === 'all' && !selectedDomain
-                    ? 'bg-accent/40 text-ink dark:text-[#f5f2ea] font-semibold'
-                    : 'text-muted-light dark:text-[#8f897c]'
+                    ? 'bg-accent/40 text-foreground font-semibold'
+                    : 'text-muted-foreground'
                 }`}
               >
                 <Trans>All publications</Trans>
@@ -1320,7 +1320,7 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
                 title={tr`Position — all publications`}
                 subtitle={tr`World percentile (0-100), “all publications” mode — headline indicator differs from core mode, see tooltip above`}
               />
-              <p className="text-xs text-muted-light dark:text-[#8f897c] px-1 -mt-2">
+              <p className="text-xs text-muted-foreground px-1 -mt-2">
                 <Trans>
                   The custom peer group and the composite score above are still computed in “core publications” mode, the only mode in which Leiden computes all the field-normalised indicators needed for a multi-criteria weighting.
                 </Trans>
@@ -1333,7 +1333,7 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
             icon={<Users className="w-4 h-4" />}
             defaultOpen
           >
-            <p className="text-xs text-muted-light dark:text-[#8f897c] -mt-1">
+            <p className="text-xs text-muted-foreground -mt-1">
               <Trans>Period {leiden.period} · {fmtNumber(activePeers.length)} universities in the reference set</Trans>
               {selectedDomain ? <> <Trans>in this field</Trans></> : ''}
               {leiden.university ? <> · <Trans>listed as “{leiden.university}”</Trans></> : ''}
@@ -1369,7 +1369,7 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
           </CollapsibleSection>
         </>
       ) : (
-        <div className="glass-card p-4 text-sm text-muted-light dark:text-[#8f897c]">
+        <div className="glass-card p-4 text-sm text-muted-foreground">
           <Trans>
             Leiden Ranking Open Edition reference set not yet imported on the ETL side — only the direct OpenAlex positioning is available for now (see §4.3 of the framing note and <code className="font-mono text-xs">scripts/import_leiden_reference.py</code>).
           </Trans>
@@ -1393,14 +1393,14 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
         profile.signature.length > 0 ? (
           <SignatureChart data={profile.signature} />
         ) : (
-          <div className="glass-card p-4 text-sm text-muted-light dark:text-[#8f897c]">
+          <div className="glass-card p-4 text-sm text-muted-foreground">
             <Trans>
               No subfield reaches the threshold of {MIN_SIGNATURE_COUNT} publications over the selected period to compute a reliable disciplinary signature.
             </Trans>
           </div>
         )
       ) : (
-        <div className="glass-card p-4 text-sm text-muted-light dark:text-[#8f897c]">
+        <div className="glass-card p-4 text-sm text-muted-foreground">
           <Trans>
             OpenAlex world reference (fields/subfields) not yet imported on the ETL side — the local disciplinary profile remains available above, without world comparison (see <code className="font-mono text-xs">scripts/import_openalex_topics_reference.py</code>).
           </Trans>
@@ -1409,19 +1409,19 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
 
       {leiden && (
         <CollapsibleSection title={tr`Signature vs peer group (Topic level)`} icon={<Users className="w-4 h-4" />}>
-          <p className="text-xs text-muted-light dark:text-[#8f897c] -mt-1">
+          <p className="text-xs text-muted-foreground -mt-1">
             <Trans>
               Computed on demand for the peer group selected in “Compare with chosen universities” (Scientific impact axis, above) — queries OpenAlex live for each institution of the group, at Topic granularity (finer than the 5 Leiden major fields), then caches the result server-side.
             </Trans>
           </p>
           {selectedPeerRors.length === 0 ? (
-            <div className="glass-card p-4 text-sm text-muted-light dark:text-[#8f897c]">
+            <div className="glass-card p-4 text-sm text-muted-foreground">
               <Trans>
                 First select a peer group in the “Compare with chosen universities” section of the Scientific impact axis, above.
               </Trans>
             </div>
           ) : selectedPeerRors.length > MAX_PEER_TOPIC_RORS ? (
-            <div className="glass-card p-4 text-sm text-muted-light dark:text-[#8f897c]">
+            <div className="glass-card p-4 text-sm text-muted-foreground">
               <Trans>
                 Group of {fmtNumber(selectedPeerRors.length)} institutions too large for this on-demand computation (max {MAX_PEER_TOPIC_RORS}) — reduce the selection above.
               </Trans>
@@ -1432,7 +1432,7 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
                 type="button"
                 onClick={fetchPeerTopicDistribution}
                 disabled={peerTopicLoading}
-                className="pill w-fit px-4 py-1.5 text-sm bg-accent/25 dark:bg-accent/15 text-ink dark:text-[#f5f2ea] hover:bg-accent/40 dark:hover:bg-accent/25 disabled:opacity-50 disabled:cursor-wait cursor-pointer"
+                className="pill w-fit px-4 py-1.5 text-sm bg-accent/25 dark:bg-accent/15 text-foreground hover:bg-accent/40 dark:hover:bg-accent/25 disabled:opacity-50 disabled:cursor-wait cursor-pointer"
               >
                 {peerTopicLoading
                   ? tr`Computing…`
@@ -1447,7 +1447,7 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
                 <TopicPeerSignatureChart data={topicPeerSignature} peerCount={selectedPeerRors.length} />
               )}
               {peerTopicData && topicPeerSignature.length === 0 && !peerTopicLoading && !peerTopicError && (
-                <div className="glass-card p-4 text-sm text-muted-light dark:text-[#8f897c]">
+                <div className="glass-card p-4 text-sm text-muted-foreground">
                   <Trans>
                     No usable common topic between the local corpus and the peer group over the selected period.
                   </Trans>
@@ -1476,7 +1476,7 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
           />
         </div>
         {specialisationReading && (
-          <p className="text-xs text-muted-light dark:text-[#8f897c] px-1 -mt-1">
+          <p className="text-xs text-muted-foreground px-1 -mt-1">
             <Trans>{specialisationReading.qualifier} profile: the observed concentration is equivalent to {fmtNumber(specialisationReading.effectiveN)} subfields of equal weight</Trans>
             {specialisationReading.coreCount > 0 && (
               <>
@@ -1489,7 +1489,7 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
         )}
         {citationImpact.length > 0 && (
           <>
-            <p className="text-xs text-muted-light dark:text-[#8f897c] px-1">
+            <p className="text-xs text-muted-foreground px-1">
               <Trans>
                 Complementary, purely local reading (no world comparison here, unlike the signature vs world reference above): which subfields gather more citations than their share of publication volume would suggest.
               </Trans>

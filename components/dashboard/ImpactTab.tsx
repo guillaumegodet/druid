@@ -85,13 +85,13 @@ const ImpactGroupingSection: React.FC<{
           ))}
         </div>
         {grouping === 'researcher' && (
-          <span className="text-[11px] text-muted-lighter dark:text-[#8f897c]">
+          <span className="text-[11px] text-muted-foreground">
             <Trans>Top {RESEARCHER_TOP} by mean FWCI</Trans>
           </span>
         )}
       </div>
       {rows.length === 0 ? (
-        <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+        <div className="glass-card p-6 text-sm text-muted-foreground">
           <Trans>No FWCI data for this grouping over the period.</Trans>
         </div>
       ) : (
@@ -150,10 +150,10 @@ const TopPublicationsTable: React.FC<{ dataset: DashboardDataset; range: YearRan
     <div className="glass-card flex flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
         <div>
-          <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+          <h3 className="font-disp font-semibold text-[15px] text-foreground">
             <Trans>Most cited publications</Trans>
           </h3>
-          <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             <Plural value={rows.length} one="# publication" other="# publications" /> — <Trans>citations normalised by discipline (FWCI)</Trans>
           </p>
         </div>
@@ -180,7 +180,7 @@ const TopPublicationsTable: React.FC<{ dataset: DashboardDataset; range: YearRan
       </div>
 
       {rows.length === 0 ? (
-        <p className="px-5 pb-5 text-sm text-muted-light dark:text-[#8f897c]">
+        <p className="px-5 pb-5 text-sm text-muted-foreground">
           <Trans>No publication in this category for the current selection.</Trans>
         </p>
       ) : (
@@ -188,7 +188,7 @@ const TopPublicationsTable: React.FC<{ dataset: DashboardDataset; range: YearRan
           <div className="overflow-x-auto px-2 pb-2">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-light dark:text-[#8f897c]">
+                <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
                   <th className="px-3 py-2 w-14"><Trans>Year</Trans></th>
                   <th className="px-3 py-2"><Trans>Title</Trans></th>
                   <th className="px-3 py-2 w-56"><Trans>{dataset.lab} authors</Trans></th>
@@ -201,19 +201,19 @@ const TopPublicationsTable: React.FC<{ dataset: DashboardDataset; range: YearRan
               <tbody>
                 {pageRows.map((r, i) => (
                   <tr key={`${r.doi ?? r.title}-${i}`} className="border-t border-ink/5 dark:border-white/5 align-top">
-                    <td className="px-3 py-2 font-semibold text-ink dark:text-[#f5f2ea]">{r.year}</td>
-                    <td className="px-3 py-2 text-ink dark:text-[#f5f2ea]">
+                    <td className="px-3 py-2 font-semibold text-foreground">{r.year}</td>
+                    <td className="px-3 py-2 text-foreground">
                       <DoiTitle title={r.title} doi={r.doi} />
                     </td>
-                    <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{r.authors || '—'}</td>
-                    <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{r.journal ?? '—'}</td>
-                    <td className="px-3 py-2 text-right font-semibold text-ink dark:text-[#f5f2ea]">
+                    <td className="px-3 py-2 text-foreground-secondary">{r.authors || '—'}</td>
+                    <td className="px-3 py-2 text-foreground-secondary">{r.journal ?? '—'}</td>
+                    <td className="px-3 py-2 text-right font-semibold text-foreground">
                       {r.fwci != null ? r.fwci.toLocaleString(numberLocale(), { maximumFractionDigits: 2 }) : '—'}
                     </td>
-                    <td className="px-3 py-2 text-right text-muted dark:text-[#c3beb0]">
+                    <td className="px-3 py-2 text-right text-foreground-secondary">
                       {r.citedByCount.toLocaleString(numberLocale())}
                     </td>
-                    <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{r.teams || '—'}</td>
+                    <td className="px-3 py-2 text-foreground-secondary">{r.teams || '—'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -247,7 +247,7 @@ export const ImpactTab: React.FC<{
             onSelect={onOpenList ? (key) => onOpenList({ quartile: key }) : undefined}
           />
         ) : (
-          <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+          <div className="glass-card p-6 text-sm text-muted-foreground">
             <Trans>No Scimago-ranked journal over the period.</Trans>
           </div>
         )}

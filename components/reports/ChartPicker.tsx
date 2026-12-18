@@ -59,13 +59,13 @@ export const ChartPicker: React.FC<{
         aria-modal="true"
       >
         <div className="flex items-center justify-between">
-          <h2 className="font-disp font-bold text-xl text-ink dark:text-[#f5f2ea]"><Trans>Add a chart</Trans></h2>
+          <h2 className="font-disp font-bold text-xl text-foreground"><Trans>Add a chart</Trans></h2>
           <button type="button" onClick={onClose} aria-label={t`Close`} className="p-1.5 rounded-lg hover:bg-ink/5 dark:hover:bg-white/10">
             <X className="w-4 h-4" />
           </button>
         </div>
         <label className="relative">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-light" />
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input
             className="input-soft !pl-9"
             autoFocus
@@ -85,11 +85,11 @@ export const ChartPicker: React.FC<{
                       type="button"
                       disabled={c.missing.length > 0}
                       onClick={() => onPick(c.id)}
-                      className="w-full text-left px-2.5 py-1.5 rounded-md text-sm text-ink dark:text-[#f5f2ea] hover:bg-accent/20 dark:hover:bg-accent/15 cursor-pointer disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-transparent"
+                      className="w-full text-left px-2.5 py-1.5 rounded-md text-sm text-foreground hover:bg-accent/20 dark:hover:bg-accent/15 cursor-pointer disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-transparent"
                     >
                       {c.label}
                       {c.missing.length > 0 && (
-                        <span className="ml-2 text-xs text-muted-light dark:text-[#8f897c]">
+                        <span className="ml-2 text-xs text-muted-foreground">
                           ({c.missing.map((f) => t(FEATURE_LABELS[f])).join(', ')})
                         </span>
                       )}
@@ -100,7 +100,7 @@ export const ChartPicker: React.FC<{
             </section>
           ))}
           {groups.length === 0 && (
-            <p className="text-sm text-muted-light dark:text-[#8f897c]"><Trans>No chart matches.</Trans></p>
+            <p className="text-sm text-muted-foreground"><Trans>No chart matches.</Trans></p>
           )}
         </div>
       </div>

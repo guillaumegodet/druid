@@ -73,7 +73,7 @@ const ProvenanceBadge: React.FC<{
   return (
     <span className="relative inline-flex items-center gap-1">
       <button type="button" onClick={toggle} title={title} aria-expanded={open}
-        className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light hover:bg-primary/20">
+        className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase bg-violet/10 text-violet dark:bg-violet-light/15 dark:text-violet-light hover:bg-violet/20">
         {label}
       </button>
       {provenance.conflicts > 0 && (
@@ -86,20 +86,20 @@ const ProvenanceBadge: React.FC<{
         <div role="dialog" aria-label={t`Sources of the value`}
           className="absolute left-0 top-full mt-1 z-20 w-72 rounded-xl border border-ink/10 dark:border-white/15 bg-white dark:bg-[#24221f] shadow-lg p-3 text-[12px] normal-case font-normal">
           <div className="flex items-center justify-between mb-2">
-            <span className="font-semibold text-ink dark:text-[#f5f2ea]"><Trans>Sources of the value</Trans></span>
-            <button type="button" onClick={() => setOpen(false)} aria-label={t`Close`} className="text-muted hover:text-ink"><X className="w-3.5 h-3.5" /></button>
+            <span className="font-semibold text-foreground"><Trans>Sources of the value</Trans></span>
+            <button type="button" onClick={() => setOpen(false)} aria-label={t`Close`} className="text-muted-foreground hover:text-ink"><X className="w-3.5 h-3.5" /></button>
           </div>
-          {error && <p className="text-[#b23b3b] dark:text-[#f08c8c] mb-2">{error}</p>}
-          {!sources && !error && <p className="text-muted"><Trans>Loading…</Trans></p>}
-          {sources && sources.length === 0 && <p className="text-muted"><Trans>No source recorded yet.</Trans></p>}
+          {error && <p className="text-destructive mb-2">{error}</p>}
+          {!sources && !error && <p className="text-muted-foreground"><Trans>Loading…</Trans></p>}
+          {sources && sources.length === 0 && <p className="text-muted-foreground"><Trans>No source recorded yet.</Trans></p>}
           {sources && sources.length > 0 && (
             <ul className="space-y-1">
               {sources.map((s) => (
                 <li key={s.source} className="flex flex-wrap items-baseline gap-x-2">
-                  <span className={`font-semibold ${s.source === provenance.source ? 'text-primary dark:text-primary-light' : 'text-ink dark:text-[#f5f2ea]'}`}>{nameOf(s.source)}</span>
-                  <span className="text-ink dark:text-[#f5f2ea]">{s.value === null ? '∅' : formatValue ? formatValue(s.value) : s.value}</span>
-                  <span className="text-muted">{s.observedAt.slice(0, 10)}{s.source === 'manual' && s.assertedBy ? ` · ${s.assertedBy}` : ''}</span>
-                  {kindText(s.kind) && <span className="text-muted italic">{kindText(s.kind)}</span>}
+                  <span className={`font-semibold ${s.source === provenance.source ? 'text-violet dark:text-violet-light' : 'text-foreground'}`}>{nameOf(s.source)}</span>
+                  <span className="text-foreground">{s.value === null ? '∅' : formatValue ? formatValue(s.value) : s.value}</span>
+                  <span className="text-muted-foreground">{s.observedAt.slice(0, 10)}{s.source === 'manual' && s.assertedBy ? ` · ${s.assertedBy}` : ''}</span>
+                  {kindText(s.kind) && <span className="text-muted-foreground italic">{kindText(s.kind)}</span>}
                 </li>
               ))}
             </ul>
@@ -176,7 +176,7 @@ const NoResearchDutyField: React.FC<{
           </button>
         )}
       </div>
-      {error && <p className="text-[12px] text-[#b23b3b] dark:text-[#f08c8c] mt-1">{error}</p>}
+      {error && <p className="text-[12px] text-destructive mt-1">{error}</p>}
     </div>
   );
 };
@@ -186,9 +186,9 @@ const LdapFieldLabel: React.FC<{
   canCorrect?: boolean; onDropped?: (value: string | null, provenance: FieldProvenance) => void;
 }> = ({ label, fromLdap, provenance, field, recordId, canCorrect, onDropped }) => (
   <div className="flex items-center gap-2 mb-1">
-    <label className="block text-xs text-muted-lighter dark:text-[#8f897c]">{label}</label>
+    <label className="block text-xs text-muted-foreground">{label}</label>
     {fromLdap && (
-      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase bg-primary/10 text-primary dark:bg-primary-light/15 dark:text-primary-light">
+      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase bg-violet/10 text-violet dark:bg-violet-light/15 dark:text-violet-light">
         <Lock className="w-2.5 h-2.5" />LDAP
       </span>
     )}
@@ -202,15 +202,15 @@ const LdapFieldLabel: React.FC<{
 const SHOW_NU_BLOCK = false;
 
 /** Standard field label (light cards). */
-const fieldLabel = 'block text-xs text-muted-lighter dark:text-[#8f897c] mb-1';
+const fieldLabel = 'block text-xs text-muted-foreground mb-1';
 /** Field of the secondary sections « Emploi & contrat » / « Nantes Université » (muted tints). */
 const secInput =
-  'w-full box-border h-9 px-3 rounded-xl bg-white/65 dark:bg-white/5 border border-ink/10 dark:border-white/10 text-sm font-medium text-[#4b473e] dark:text-[#e7e2d6] outline-hidden focus:border-accent-strong focus:ring-2 focus:ring-accent/30 transition-colors';
+  'w-full box-border h-9 px-3 rounded-xl bg-white/65 dark:bg-white/5 border border-border text-sm font-medium text-[#4b473e] dark:text-[#e7e2d6] outline-hidden focus:border-accent-strong focus:ring-2 focus:ring-accent/30 transition-colors';
 /** Label of the secondary sections. */
 const secLabel = 'block text-xs text-muted-faint dark:text-[#8f897c] mb-1';
 /** Researcher identifier field. */
 const idInput =
-  'w-full box-border rounded-lg bg-cream-50/80 dark:bg-white/10 border border-ink/10 dark:border-white/15 px-2 py-1 text-[13px] font-semibold text-ink dark:text-[#f5f2ea] outline-hidden focus:border-accent-strong transition-colors';
+  'w-full box-border rounded-lg bg-cream-50/80 dark:bg-white/10 border border-ink/10 dark:border-white/15 px-2 py-1 text-[13px] font-semibold text-foreground outline-hidden focus:border-accent-strong transition-colors';
 
 interface GeneralTabProps {
   researcher: Researcher;
@@ -280,7 +280,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
                 <span className="w-9 h-9 rounded-xl bg-orcid text-ink flex items-center justify-center text-[12px] font-extrabold shrink-0">iD</span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-0.5">
-                    <span className="text-[11px] text-muted-lighter dark:text-[#8f897c]">ORCID<SovisuplusPill mark={svpMarks.orcid} /></span>
+                    <span className="text-[11px] text-muted-foreground">ORCID<SovisuplusPill mark={svpMarks.orcid} /></span>
                     {researcher.identifiers.orcid && (
                       <a href={`https://orcid.org/${researcher.identifiers.orcid}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[11px] font-semibold text-[#7a9a24] dark:text-orcid hover:underline">
                         <ExternalLink className="w-3 h-3" /> orcid.org
@@ -295,9 +295,9 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
                 <span className="w-9 h-9 rounded-xl bg-cream-300 text-ink dark:bg-white/10 dark:text-[#e7e2d6] flex items-center justify-center text-[11px] font-extrabold shrink-0">IdR</span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-0.5">
-                    <span className="text-[11px] text-muted-lighter dark:text-[#8f897c]">IdRef<SovisuplusPill mark={svpMarks.idref} /></span>
+                    <span className="text-[11px] text-muted-foreground">IdRef<SovisuplusPill mark={svpMarks.idref} /></span>
                     {researcher.identifiers.idref && (
-                      <a href={`https://www.idref.fr/${researcher.identifiers.idref}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[11px] font-semibold text-primary dark:text-primary-light hover:underline">
+                      <a href={`https://www.idref.fr/${researcher.identifiers.idref}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[11px] font-semibold text-violet dark:text-violet-light hover:underline">
                         <ExternalLink className="w-3 h-3" /> idref.fr
                       </a>
                     )}
@@ -310,9 +310,9 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
                 <span className="w-9 h-9 rounded-xl bg-ink text-white dark:bg-[#f5f2ea] dark:text-ink flex items-center justify-center text-[10px] font-extrabold shrink-0">HAL</span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-0.5">
-                    <span className="text-[11px] text-muted-lighter dark:text-[#8f897c]">IdHAL<SovisuplusPill mark={svpMarks.idhal} /></span>
+                    <span className="text-[11px] text-muted-foreground">IdHAL<SovisuplusPill mark={svpMarks.idhal} /></span>
                     {researcher.identifiers.halId && (
-                      <a href={`https://hal.science/search/index/q/*/authIdHal_s/${researcher.identifiers.halId}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[11px] font-semibold text-muted dark:text-[#8f897c] hover:underline">
+                      <a href={`https://hal.science/search/index/q/*/authIdHal_s/${researcher.identifiers.halId}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[11px] font-semibold text-muted-foreground hover:underline">
                         <ExternalLink className="w-3 h-3" /> hal.science
                       </a>
                     )}
@@ -325,9 +325,9 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
                 <span className="w-9 h-9 rounded-xl bg-ink/80 text-white dark:bg-[#f5f2ea]/80 dark:text-ink flex items-center justify-center text-[9px] font-extrabold shrink-0">HAL<sub className="text-[8px]">i</sub></span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-0.5">
-                    <span className="text-[11px] text-muted-lighter dark:text-[#8f897c]" title={t`HAL numeric identifier (idHal_i)`}>IdHAL_i<SovisuplusPill mark={svpMarks.idhal_i} /></span>
+                    <span className="text-[11px] text-muted-foreground" title={t`HAL numeric identifier (idHal_i)`}>IdHAL_i<SovisuplusPill mark={svpMarks.idhal_i} /></span>
                     {researcher.identifiers.halIdNum && (
-                      <a href={halIdNumSearchUrl(researcher.identifiers.halIdNum)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[11px] font-semibold text-muted dark:text-[#8f897c] hover:underline">
+                      <a href={halIdNumSearchUrl(researcher.identifiers.halIdNum)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[11px] font-semibold text-muted-foreground hover:underline">
                         <ExternalLink className="w-3 h-3" /> hal.science
                       </a>
                     )}
@@ -343,7 +343,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
                   />
                   {/* Other HAL persons of the researcher: kept, never exported (only the primary one is harvested) — lib/halIds.ts */}
                   <div className="mt-2">
-                    <span className="block text-[11px] text-muted-lighter dark:text-[#8f897c] mb-0.5" title={t`Only the primary IdHAL_i is sent to CRISalid and harvested`}>
+                    <span className="block text-[11px] text-muted-foreground mb-0.5" title={t`Only the primary IdHAL_i is sent to CRISalid and harvested`}>
                       <Trans>Other IdHAL_i (not harvested)</Trans>
                     </span>
                     <input
@@ -363,7 +363,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
                             <button
                               type="button"
                               onClick={() => promoteSecondaryHalId(id)}
-                              className="ml-0.5 text-primary dark:text-primary-light hover:underline"
+                              className="ml-0.5 text-violet dark:text-violet-light hover:underline"
                               title={t`Make it the primary IdHAL_i (the one harvested by CRISalid)`}
                             >
                               <Trans>make primary</Trans>
@@ -380,7 +380,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
                 <span className="w-9 h-9 rounded-xl bg-scopus text-white flex items-center justify-center text-[12px] font-extrabold shrink-0">Sc</span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-0.5">
-                    <span className="text-[11px] text-muted-lighter dark:text-[#8f897c]">Scopus ID</span>
+                    <span className="text-[11px] text-muted-foreground">Scopus ID</span>
                     {researcher.identifiers.scopusId && (
                       <a href={`https://www.scopus.com/authid/detail.uri?authorId=${researcher.identifiers.scopusId}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[11px] font-semibold text-scopus hover:underline">
                         <ExternalLink className="w-3 h-3" /> scopus.com
@@ -393,7 +393,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
              {/* OpenAlex — the A-id list (OpenAlex_ids) is written by the OpenAlex alignment, the author id
                  (openalex_author_id) by the group dashboards; a person may remove or add one here (saved with the record). */}
              <div className="flex items-center gap-3 p-3 rounded-2xl bg-white dark:bg-white/5 border border-ink/5 dark:border-white/10">
-                <span className="w-9 h-9 rounded-xl bg-primary/15 text-primary dark:bg-primary-light/15 dark:text-primary-light flex items-center justify-center text-[11px] font-extrabold shrink-0">OA</span>
+                <span className="w-9 h-9 rounded-xl bg-violet/15 text-violet dark:bg-violet-light/15 dark:text-violet-light flex items-center justify-center text-[11px] font-extrabold shrink-0">OA</span>
                 <div className="flex-1 min-w-0">
                   <OpenalexIdsField
                     list={researcher.identifiers.openalexIds}

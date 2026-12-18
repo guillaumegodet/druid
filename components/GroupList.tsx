@@ -151,7 +151,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
       {isCreateModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
           <div className="rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 p-7 w-full max-w-md">
-             <h3 className="font-disp text-xl font-bold tracking-tight text-ink dark:text-[#f5f2ea] mb-4"><Trans>New group</Trans></h3>
+             <h3 className="font-disp text-xl font-bold tracking-tight text-foreground mb-4"><Trans>New group</Trans></h3>
              <input
                type="text"
                autoFocus
@@ -160,7 +160,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                onChange={(e) => setNewGroupName(e.target.value)}
                placeholder={t`Group name…`}
              />
-             <p className="text-[12.5px] text-muted-light dark:text-[#8f897c] mb-6">
+             <p className="text-[12.5px] text-muted-foreground mb-6">
                <Trans>The group will be kept as soon as it has at least one member.</Trans>
              </p>
              <div className="flex justify-end gap-3">
@@ -174,7 +174,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
       <header className="page-header px-4 md:px-7 pt-5 pb-2 flex flex-col md:flex-row md:items-end justify-between gap-4" data-compact={compact || undefined}>
         <div>
           <div className="flex flex-wrap items-center gap-4">
-            <h2 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-ink dark:text-[#f5f2ea]">
+            <h2 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-foreground">
               <Trans>Functional groups</Trans>
             </h2>
             <span className="count-badge">
@@ -182,12 +182,12 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
             </span>
             <HelpButton path={VIEW_HELP[ViewState.GROUPS_LIST]} />
             {saving && (
-              <span className="inline-flex items-center gap-1.5 text-[13px] text-muted-light dark:text-[#8f897c]">
+              <span className="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" /> <Trans>Saving…</Trans>
               </span>
             )}
           </div>
-          <p className="page-header-sub text-[15px] text-muted dark:text-[#8f897c] mt-1">
+          <p className="page-header-sub text-[15px] text-muted-foreground mt-1">
             <Trans>Cross-cutting selections of researchers (scientific council, projects, cohorts…)</Trans>
           </p>
         </div>
@@ -201,10 +201,10 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
 
       <div className="px-4 md:px-7 py-4 flex-1 overflow-auto" data-page-scroll>
         <div className="relative max-w-md w-full mb-4">
-          <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-light" />
+          <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <input
             type="text"
-            className="w-full h-12 pl-12 pr-5 rounded-full bg-white/85 dark:bg-white/10 border border-white/90 dark:border-white/15 text-[15px] text-ink dark:text-[#f5f2ea] placeholder:text-muted-lighter dark:placeholder:text-[#8f897c] outline-hidden focus:border-accent-strong focus:ring-2 focus:ring-accent/40 transition-all shadow-soft"
+            className="w-full h-12 pl-12 pr-5 rounded-full bg-white/85 dark:bg-white/10 border border-white/90 dark:border-white/15 text-[15px] text-foreground placeholder:text-muted-foreground outline-hidden focus:border-accent-strong focus:ring-2 focus:ring-accent/40 transition-all shadow-soft"
             placeholder={t`Search for a group…`}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
@@ -217,8 +217,8 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
               <thead>
                 <tr>
                   <th className="w-12 border-b border-ink/5 dark:border-white/5"></th>
-                  <th className="px-6 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c] border-b border-ink/5 dark:border-white/5"><Trans>Group</Trans></th>
-                  <th className="px-6 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c] border-b border-ink/5 dark:border-white/5"><Trans>Members</Trans></th>
+                  <th className="px-6 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-foreground border-b border-ink/5 dark:border-white/5"><Trans>Group</Trans></th>
+                  <th className="px-6 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-foreground border-b border-ink/5 dark:border-white/5"><Trans>Members</Trans></th>
                   <th className="w-12 border-b border-ink/5 dark:border-white/5"></th>
                 </tr>
               </thead>
@@ -231,15 +231,15 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                         className={`hover:bg-accent/10 cursor-pointer transition-colors border-b border-ink/5 dark:border-white/5 ${isExpanded ? 'bg-accent/15' : ''}`}
                         onClick={() => setExpandedGroup(isExpanded ? null : group.name)}
                       >
-                        <td className="px-6 py-4 text-muted-light dark:text-[#8f897c]">{isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}</td>
+                        <td className="px-6 py-4 text-muted-foreground">{isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}</td>
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
                             <div className="w-9 h-9 rounded-xl bg-accent/25 dark:bg-accent/20 text-ink dark:text-accent flex items-center justify-center shrink-0">
                               <Layers className="w-4 h-4" />
                             </div>
-                            <span className="font-disp text-[15px] font-semibold text-ink dark:text-[#f5f2ea]">{group.name}</span>
+                            <span className="font-disp text-[15px] font-semibold text-foreground">{group.name}</span>
                             {draftGroups.includes(group.name) && (
-                              <span className="inline-flex items-center h-6 px-2.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/10 dark:border-white/10 text-[11px] font-semibold text-muted-light dark:text-[#8f897c]">
+                              <span className="inline-flex items-center h-6 px-2.5 rounded-full bg-cream-50 dark:bg-white/10 border border-border text-[11px] font-semibold text-muted-foreground">
                                 <Trans>Draft</Trans>
                               </span>
                             )}
@@ -259,11 +259,11 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                       {isExpanded && (
                         <tr className="bg-cream-50/50 dark:bg-white/[.03]">
                           <td colSpan={4} className="px-6 md:px-12 py-6 border-b border-ink/5 dark:border-white/5">
-                             <div className="flex items-center justify-between mb-4 border-b border-ink/10 dark:border-white/10 pb-2">
+                             <div className="flex items-center justify-between mb-4 border-b border-border pb-2">
                                 <h4 className="section-label"><Trans>Member list</Trans></h4>
                                 <button
                                   onClick={() => setAddingMemberToGroup(group.name)}
-                                  className="text-[13px] font-disp font-semibold text-[#1f7a4d] dark:text-[#5fd39a] flex items-center gap-1.5 hover:underline"
+                                  className="text-[13px] font-disp font-semibold text-success flex items-center gap-1.5 hover:underline"
                                 >
                                   <UserPlus className="w-3.5 h-3.5" /> <Trans>Add a member</Trans>
                                 </button>
@@ -272,11 +272,11 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                              {addingMemberToGroup === group.name && (
                                <div className="mb-4 p-4 rounded-card bg-white/80 dark:bg-white/5 border border-ink/5 dark:border-white/10 shadow-soft">
                                  <div className="flex items-center gap-2 mb-2">
-                                   <Search className="w-3.5 h-3.5 text-muted-light" />
+                                   <Search className="w-3.5 h-3.5 text-muted-foreground" />
                                    <input
                                      autoFocus
                                      type="text"
-                                     className="flex-1 text-[13px] border-b border-ink/15 dark:border-white/15 bg-transparent p-1 text-ink dark:text-[#f5f2ea] placeholder:text-muted-lighter outline-hidden focus:border-accent-strong transition-colors"
+                                     className="flex-1 text-[13px] border-b border-ink/15 dark:border-white/15 bg-transparent p-1 text-foreground placeholder:text-muted-foreground outline-hidden focus:border-accent-strong transition-colors"
                                      placeholder={t`Search for a name…`}
                                      value={memberSearchTerm}
                                      onChange={(e) => setMemberSearchTerm(e.target.value)}
@@ -288,14 +288,14 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                                       <button
                                         key={cand.id}
                                         onClick={() => handleAddMember(cand, group.name)}
-                                        className="w-full text-left p-2 rounded-xl text-[13px] font-semibold text-ink dark:text-[#f5f2ea] hover:bg-accent/15 transition-colors flex items-center justify-between group/cand"
+                                        className="w-full text-left p-2 rounded-xl text-[13px] font-semibold text-foreground hover:bg-accent/15 transition-colors flex items-center justify-between group/cand"
                                       >
                                         <span>{cand.displayName}</span>
                                         <Plus className="w-3 h-3 opacity-0 group-hover/cand:opacity-100" />
                                       </button>
                                     ))}
                                     {memberSearchTerm && getCandidatesForGroup(group.name).length === 0 && (
-                                      <p className="text-[12px] text-muted-light dark:text-[#8f897c] p-2 italic"><Trans>No result.</Trans></p>
+                                      <p className="text-[12px] text-muted-foreground p-2 italic"><Trans>No result.</Trans></p>
                                     )}
                                  </div>
                                </div>
@@ -312,9 +312,9 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                                         <span className="block text-[13px] font-semibold text-ink dark:text-[#e7e2d6] truncate">{m.displayName}</span>
                                         {/* Harvestability: ORCID, confirmed author ID, or to be identified */}
                                         {m.identifiers.orcid ? (
-                                          <span className="text-[11px] text-[#1f7a4d] dark:text-[#5fd39a]">✓ ORCID</span>
+                                          <span className="text-[11px] text-success">✓ ORCID</span>
                                         ) : m.identifiers.openalexId ? (
-                                          <span className="text-[11px] text-[#1f7a4d] dark:text-[#5fd39a]">✓ <Trans>OpenAlex author</Trans></span>
+                                          <span className="text-[11px] text-success">✓ <Trans>OpenAlex author</Trans></span>
                                         ) : (
                                           <button
                                             onClick={() => setResolveTarget(m)}
@@ -335,7 +335,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                                   </div>
                                 ))}
                                 {getGroupMembers(group.name).length === 0 && (
-                                  <p className="col-span-3 text-center py-4 text-[13px] text-muted-light dark:text-[#8f897c] italic">
+                                  <p className="col-span-3 text-center py-4 text-[13px] text-muted-foreground italic">
                                     <Trans>No member in this group</Trans>
                                   </p>
                                 )}

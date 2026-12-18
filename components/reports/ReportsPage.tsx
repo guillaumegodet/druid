@@ -84,7 +84,7 @@ export const ReportsPage: React.FC<{
   }
 
   const tabCls = (active: boolean) =>
-    `inline-flex items-center gap-2 h-10 px-4 rounded-full font-disp text-[13px] font-semibold transition-colors ${active ? 'bg-accent border border-accent-strong text-ink' : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted dark:text-[#8f897c] hover:bg-white dark:hover:bg-white/15'}`;
+    `inline-flex items-center gap-2 h-10 px-4 rounded-full font-disp text-[13px] font-semibold transition-colors ${active ? 'bg-accent border border-accent-strong text-ink' : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted-foreground hover:bg-white dark:hover:bg-white/15'}`;
   const count = (n: number | undefined) =>
     n ? <span className="px-1.5 py-0.5 rounded-full bg-ink/10 dark:bg-white/15 text-[11px] font-bold">{n}</span> : null;
 
@@ -95,10 +95,10 @@ export const ReportsPage: React.FC<{
           <div className="flex items-center gap-3">
             <FileText className="page-header-icon w-7 h-7 text-[#3b5bdb] dark:text-[#91a7ff]" />
             <div>
-              <h1 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-ink dark:text-[#f5f2ea] leading-none">
+              <h1 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-foreground leading-none">
                 <Trans>My reports</Trans>
               </h1>
-              <p className="page-header-sub text-[15px] text-muted dark:text-[#8f897c] mt-1.5">
+              <p className="page-header-sub text-[15px] text-muted-foreground mt-1.5">
                 {backend.kind === 'browser'
                   ? <Trans>Reports built from the dashboard charts — kept in this browser on this read-only instance</Trans>
                   : <Trans>Reports built from the dashboard charts, saved, shareable and exportable as PDF</Trans>}
@@ -126,15 +126,15 @@ export const ReportsPage: React.FC<{
 
       <div className="flex-1 overflow-auto px-4 md:px-7 pb-8">
         {error && (
-          <div className="glass-card p-4 mb-3 text-sm text-[#b23b3b] dark:text-[#f08c8c]">{error}</div>
+          <div className="glass-card p-4 mb-3 text-sm text-destructive">{error}</div>
         )}
         {!lists && !error && (
-          <div className="flex items-center gap-2 p-6 text-sm text-muted-light dark:text-[#8f897c]">
+          <div className="flex items-center gap-2 p-6 text-sm text-muted-foreground">
             <RefreshCw className="w-4 h-4 animate-spin" /> <Trans>Loading…</Trans>
           </div>
         )}
         {lists && rows.length === 0 && (
-          <div className="glass-card p-6 text-sm text-muted dark:text-[#c3beb0]">
+          <div className="glass-card p-6 text-sm text-foreground-secondary">
             {tab === 'mine' ? (
               <Trans>No report yet. Create one, then add charts, key figures and text; its PDF is generated in one click.</Trans>
             ) : tab === 'shared' ? (
@@ -149,11 +149,11 @@ export const ReportsPage: React.FC<{
             {rows.map((r) => (
               <li key={r.id} className="glass-card p-4 flex flex-wrap items-center gap-3">
                 <button type="button" onClick={() => onOpenReport(r.id)} className="flex-1 min-w-[240px] text-left cursor-pointer">
-                  <div className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">{r.name}</div>
+                  <div className="font-disp font-semibold text-[15px] text-foreground">{r.name}</div>
                   {r.description && (
-                    <div className="text-sm text-muted dark:text-[#c3beb0] line-clamp-2">{r.description}</div>
+                    <div className="text-sm text-foreground-secondary line-clamp-2">{r.description}</div>
                   )}
-                  <div className="text-xs text-muted-light dark:text-[#8f897c] mt-1 flex flex-wrap gap-x-3">
+                  <div className="text-xs text-muted-foreground mt-1 flex flex-wrap gap-x-3">
                     <span><Trans>Updated {formatDate(r.updatedAt)}</Trans></span>
                     {r.lastGeneratedAt && <span><Trans>Last PDF {formatDate(r.lastGeneratedAt)}</Trans></span>}
                     {tab !== 'mine' && <span><Trans>by {r.owner}</Trans></span>}
@@ -179,7 +179,7 @@ export const ReportsPage: React.FC<{
                         type="button"
                         onClick={() => void remove(r.id)}
                         disabled={busy === r.id}
-                        className="btn-pill h-8 px-3 text-[12px] text-[#b23b3b] dark:text-[#f08c8c]"
+                        className="btn-pill h-8 px-3 text-[12px] text-destructive"
                       >
                         <Trans>Confirm deletion</Trans>
                       </button>
@@ -194,7 +194,7 @@ export const ReportsPage: React.FC<{
                       title={t`Delete`}
                       // Labelled, like « Duplicate »: a fixed w-8 left no room for the icon inside the
                       // px-5 padding of btn-pill (invisible button, 2026-09-28).
-                      className="btn-pill h-8 px-3 text-[12px] text-[#b23b3b] dark:text-[#f08c8c]"
+                      className="btn-pill h-8 px-3 text-[12px] text-destructive"
                     >
                       <Trash2 className="w-3.5 h-3.5" /> <Trans>Delete</Trans>
                     </button>

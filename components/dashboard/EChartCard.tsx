@@ -256,13 +256,13 @@ const MethodDialog: React.FC<{
       onClick={(e) => e.stopPropagation()}
     >
       <div className="flex items-start justify-between gap-3">
-        <h4 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+        <h4 className="font-disp font-semibold text-[15px] text-foreground">
           <Trans>About “{title}”</Trans>
         </h4>
         <button
           type="button"
           onClick={onClose}
-          className="shrink-0 p-2 rounded-lg text-muted-light dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea] hover:bg-ink/5 dark:hover:bg-white/10 transition-colors"
+          className="shrink-0 p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-ink/5 dark:hover:bg-white/10 transition-colors"
           title={t`Close`}
         >
           <X className="w-4 h-4" />
@@ -311,7 +311,7 @@ const ShareDialog: React.FC<{ url: string; title: string; onClose: () => void }>
   const inputClass =
     'input-soft flex-1 !py-1.5 text-xs font-mono truncate';
   const btnClass =
-    'shrink-0 p-2 rounded-lg text-muted-light dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea] hover:bg-ink/5 dark:hover:bg-white/10 transition-colors';
+    'shrink-0 p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-ink/5 dark:hover:bg-white/10 transition-colors';
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
@@ -321,10 +321,10 @@ const ShareDialog: React.FC<{ url: string; title: string; onClose: () => void }>
       >
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h4 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+            <h4 className="font-disp font-semibold text-[15px] text-foreground">
               <Trans>Share “{title}”</Trans>
             </h4>
-            <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               <Trans>Public link: accessible without authentication, with the current filters (structure and year range).</Trans>
             </p>
           </div>
@@ -511,9 +511,9 @@ export const EChartCard: React.FC<EChartCardProps> = ({
   };
 
   const menuItem =
-    'w-full text-left px-3.5 py-2 rounded-xl text-[13px] font-semibold text-ink dark:text-[#f5f2ea] hover:bg-accent/10 transition-colors';
+    'w-full text-left px-3.5 py-2 rounded-xl text-[13px] font-semibold text-foreground hover:bg-accent/10 transition-colors';
   const toolbarBtn =
-    'p-1.5 rounded-lg text-muted-light dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea] hover:bg-ink/5 dark:hover:bg-white/10 transition-colors';
+    'p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-ink/5 dark:hover:bg-white/10 transition-colors';
 
   const wrapperClass = fullscreen
     ? 'fixed inset-0 z-50 flex flex-col p-6 bg-[#f4f0e6] dark:bg-[#201e1a]'
@@ -523,11 +523,11 @@ export const EChartCard: React.FC<EChartCardProps> = ({
     <div className={wrapperClass}>
       <div className="flex items-start justify-between gap-3 px-5 pt-4 pb-1">
         <div className="min-w-0">
-          <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea] leading-tight truncate">
+          <h3 className="font-disp font-semibold text-[15px] text-foreground leading-tight truncate">
             {title}
           </h3>
           {subtitle && (
-            <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">{subtitle}</p>
+            <p className="text-xs text-muted-foreground mt-0.5">{subtitle}</p>
           )}
         </div>
         <div className="flex items-center gap-1 shrink-0">
@@ -587,7 +587,7 @@ export const EChartCard: React.FC<EChartCardProps> = ({
                   </button>
                   {tables.length > 0 && (
                     <>
-                      <div className="my-1 border-t border-ink/10 dark:border-white/10" />
+                      <div className="my-1 border-t border-border" />
                       <button
                         type="button"
                         role="menuitem"
@@ -618,7 +618,7 @@ export const EChartCard: React.FC<EChartCardProps> = ({
         <div className="px-5 pb-2 text-xs text-red-600 dark:text-red-400" role="alert">{exportError}</div>
       )}
       {emptyMessage && (
-        <div className="px-5 pb-5 pt-2 text-sm text-muted-light dark:text-[#8f897c]">{emptyMessage}</div>
+        <div className="px-5 pb-5 pt-2 text-sm text-muted-foreground">{emptyMessage}</div>
       )}
       {/* Container always mounted (single ECharts init) — hidden in empty state,
           the ResizeObserver ignores passes at 0 and re-measures when back. */}

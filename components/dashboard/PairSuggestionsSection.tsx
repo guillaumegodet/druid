@@ -45,7 +45,7 @@ export const SharedReferences: React.FC<{ s: PairSuggestion; className?: string 
   if (!s.references) return null;
   return (
     <span className={className}>
-      <span className="font-semibold text-ink dark:text-[#f5f2ea]">
+      <span className="font-semibold text-foreground">
         <Plural value={s.references} one="# shared reference" other="# shared references" />
       </span>
       {s.coupling != null && s.coupling > 0 && (
@@ -54,7 +54,7 @@ export const SharedReferences: React.FC<{ s: PairSuggestion; className?: string 
       {ids.length > 0 && !open && (
         <>
           {' '}
-          <button type="button" onClick={() => setOpen(true)} className="underline hover:text-ink dark:hover:text-[#f5f2ea] cursor-pointer">
+          <button type="button" onClick={() => setOpen(true)} className="underline hover:text-foreground cursor-pointer">
             <Plural value={ids.length} one="show the rarest one" other="show the # rarest" />
           </button>
         </>
@@ -86,7 +86,7 @@ export const SharedReferences: React.FC<{ s: PairSuggestion; className?: string 
 export const DirectCitations: React.FC<{ s: PairSuggestion; className?: string }> = ({ s, className = '' }) => {
   if (!s.cites || (!s.cites.ab && !s.cites.ba)) return null;
   const Line: React.FC<{ from: string; n: number; to: string }> = ({ from, n, to }) => (
-    <span className="font-semibold text-ink dark:text-[#f5f2ea]">
+    <span className="font-semibold text-foreground">
       {n === 1
         ? <Trans>{from} already cites one publication of {to}</Trans>
         : <Trans>{from} already cites {n} publications of {to}</Trans>}
@@ -105,11 +105,11 @@ const ReasonCell: React.FC<{ s: PairSuggestion; level: ThemeLevel }> = ({ s, lev
   const { i18n } = useLingui();
   const others = s.common - s.via.length;
   return (
-    <div className="flex flex-col gap-1 text-xs text-muted dark:text-[#c3beb0]">
+    <div className="flex flex-col gap-1 text-xs text-foreground-secondary">
       <DirectCitations s={s} />
       {s.common > 0 && (
         <span>
-          <span className="font-semibold text-ink dark:text-[#f5f2ea]">
+          <span className="font-semibold text-foreground">
             <Plural value={s.common} one="# common co-author:" other="# common co-authors:" />
           </span>
           {' '}
@@ -119,7 +119,7 @@ const ReasonCell: React.FC<{ s: PairSuggestion; level: ThemeLevel }> = ({ s, lev
       )}
       {s.themes.length > 0 && (
         <span>
-          <span className="font-semibold text-ink dark:text-[#f5f2ea]">
+          <span className="font-semibold text-foreground">
             {level === 'topic' ? <Trans>Shared research topics:</Trans> : <Trans>Shared subfields:</Trans>}
           </span>
           {' '}
@@ -161,7 +161,7 @@ const FeedbackButtons: React.FC<{ s: PairSuggestion; busy: boolean; onFeedback: 
             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap transition-colors disabled:opacity-50 ${
               mine
                 ? 'bg-ink text-white border-ink dark:bg-[#f5f2ea] dark:text-[#1c1a14] dark:border-[#f5f2ea]'
-                : 'bg-white/70 dark:bg-white/10 border-white/80 dark:border-white/15 text-muted dark:text-[#c3beb0] hover:text-ink dark:hover:text-[#f5f2ea]'
+                : 'bg-white/70 dark:bg-white/10 border-white/80 dark:border-white/15 text-foreground-secondary hover:text-foreground'
             }`}
           >
             {mine ? <Check className="w-3.5 h-3.5" /> : o.icon}
@@ -291,9 +291,9 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
               <option key={n} value={n}>{t`≤ ${n} per researcher`}</option>
             ))}
           </select>
-          {loading && <Loader2 className="w-4 h-4 animate-spin text-muted-light" aria-label={t`Loading`} />}
+          {loading && <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" aria-label={t`Loading`} />}
         </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-muted dark:text-[#c3beb0]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-foreground-secondary">
           <label className={PAIR_CHECK}>
             <input type="checkbox" checked={includePhd} onChange={(e) => setIncludePhd(e.target.checked)} className="accent-[#7048e8]" />
             <Trans>Suggest PhD students</Trans>
@@ -306,12 +306,12 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
       </div>
 
       {data === 'error' && (
-        <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+        <div className="glass-card p-6 text-sm text-muted-foreground">
           <Trans>The suggested connections could not be loaded.</Trans>
         </div>
       )}
       {data === null && (
-        <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+        <div className="glass-card p-6 text-sm text-muted-foreground">
           <Trans>Loading the university network…</Trans>
         </div>
       )}
@@ -319,11 +319,11 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
       {loaded && (
         <>
           <div className="flex flex-wrap items-center gap-2 px-1">
-            <p className="text-sm text-muted dark:text-[#c3beb0]">
+            <p className="text-sm text-foreground-secondary">
               <Plural value={loaded.total} one="# suggested connection" other="# suggested connections" />
             </p>
             {asideCount > 0 && (
-              <label className={`${PAIR_CHECK} text-xs text-muted dark:text-[#c3beb0]`}>
+              <label className={`${PAIR_CHECK} text-xs text-foreground-secondary`}>
                 <input type="checkbox" checked={showAside} onChange={(e) => setShowAside(e.target.checked)} className="accent-[#7048e8]" />
                 <Plural value={asideCount} one="Show the # suggestion you set aside" other="Show the # suggestions you set aside" />
               </label>
@@ -331,7 +331,7 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
             {canExportFeedback && (
               <a
                 href="/api/network/suggestions/feedback.csv"
-                className="ml-auto inline-flex items-center gap-1 text-xs text-muted dark:text-[#c3beb0] hover:underline"
+                className="ml-auto inline-flex items-center gap-1 text-xs text-foreground-secondary hover:underline"
               >
                 <Download className="w-3.5 h-3.5" /> <Trans>Every opinion (CSV)</Trans>
               </a>
@@ -340,7 +340,7 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
               <button
                 type="button"
                 onClick={downloadCsv}
-                className={`${canExportFeedback ? '' : 'ml-auto'} inline-flex items-center gap-1 text-xs text-muted dark:text-[#c3beb0] hover:underline cursor-pointer`}
+                className={`${canExportFeedback ? '' : 'ml-auto'} inline-flex items-center gap-1 text-xs text-foreground-secondary hover:underline cursor-pointer`}
               >
                 <Download className="w-3.5 h-3.5" /> <Trans>Suggestions (CSV)</Trans>
               </button>
@@ -348,17 +348,17 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
           </div>
 
           {feedbackError && (
-            <p className="text-xs text-[#b23b3b] dark:text-[#f08c8c] px-1">{feedbackError}</p>
+            <p className="text-xs text-destructive px-1">{feedbackError}</p>
           )}
           {rows.length === 0 ? (
-            <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+            <div className="glass-card p-6 text-sm text-muted-foreground">
               <Trans>No suggested connection matches these filters over the period.</Trans>
             </div>
           ) : (
             <div className="glass-card overflow-x-auto px-2 pb-2">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-light dark:text-[#8f897c]">
+                  <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
                     <th className="px-3 py-2"><Trans>Researcher</Trans></th>
                     <th className="px-3 py-2"><Trans>Researcher</Trans></th>
                     <th className="px-3 py-2"><Trans>Why</Trans></th>
@@ -377,7 +377,7 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
                       <td className="px-3 py-2"><AuthorCell author={s.a} /></td>
                       <td className="px-3 py-2"><AuthorCell author={s.b} /></td>
                       <td className="px-3 py-2"><ReasonCell s={s} level={level} /></td>
-                      <td className="px-3 py-2 text-right text-muted dark:text-[#c3beb0]">{s.score.toFixed(2)}</td>
+                      <td className="px-3 py-2 text-right text-foreground-secondary">{s.score.toFixed(2)}</td>
                       {loaded.feedback && (
                         <td className="px-3 py-2"><FeedbackButtons s={s} busy={busyKey === s.key} onFeedback={onFeedback} /></td>
                       )}
@@ -389,7 +389,7 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
             </div>
           )}
 
-          <p className="text-xs text-muted-light dark:text-[#8f897c] leading-relaxed px-1">
+          <p className="text-xs text-muted-foreground leading-relaxed px-1">
             <Trans>
               Researchers of different labs who have not co-signed any publication, ranked by their common co-authors
               and the closeness of their OpenAlex research topics over the period (subfields when the network has no
@@ -407,7 +407,7 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
             {loaded.restricted && (
               <> <Trans>Only the suggestions involving a researcher of your lab are shown.</Trans></>
             )}{' '}
-            <a href={helpUrl('/guides/tableau-de-bord/binomes/', i18n.locale)} target="_blank" rel="noreferrer" className="underline hover:text-ink dark:hover:text-[#f5f2ea]">
+            <a href={helpUrl('/guides/tableau-de-bord/binomes/', i18n.locale)} target="_blank" rel="noreferrer" className="underline hover:text-foreground">
               <Trans>How to read this view</Trans>
             </a>
           </p>

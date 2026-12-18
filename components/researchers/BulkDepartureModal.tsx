@@ -111,16 +111,16 @@ export const BulkDepartureModal: React.FC<Props> = ({ tasks, resolveResearcher, 
           <div className="flex items-center gap-3">
             <CalendarCheck className="w-5 h-5 text-ink dark:text-accent" />
             <div>
-              <h2 className="font-disp text-lg font-bold tracking-tight text-ink dark:text-[#f5f2ea]"><Trans>Report the departures in batch</Trans></h2>
-              <p className="text-[12px] text-muted-light dark:text-[#8f897c]"><Trans>End date proposed by the career path of each record (same date as the button of the record). It is written as the end of the record's open memberships, and the task is closed as done.</Trans></p>
+              <h2 className="font-disp text-lg font-bold tracking-tight text-foreground"><Trans>Report the departures in batch</Trans></h2>
+              <p className="text-[12px] text-muted-foreground"><Trans>End date proposed by the career path of each record (same date as the button of the record). It is written as the end of the record's open memberships, and the task is closed as done.</Trans></p>
             </div>
           </div>
-          <button onClick={onClose} disabled={applying} className="p-2 rounded-full hover:bg-ink/5 dark:hover:bg-white/10 text-muted dark:text-[#8f897c]" aria-label={t`Close`}><X className="w-5 h-5" /></button>
+          <button onClick={onClose} disabled={applying} className="p-2 rounded-full hover:bg-ink/5 dark:hover:bg-white/10 text-muted-foreground" aria-label={t`Close`}><X className="w-5 h-5" /></button>
         </header>
 
         <div className="flex-1 overflow-auto px-6 py-4">
           <table className="w-full text-[13px]">
-            <thead className="text-[11px] uppercase tracking-wide text-muted-lighter dark:text-[#8f897c]">
+            <thead className="text-[11px] uppercase tracking-wide text-muted-foreground">
               <tr>
                 <th className="text-left px-2 py-2 w-8">
                   <input type="checkbox" checked={allChecked} disabled={applying || !ready.length} aria-label={t`Tick all`}
@@ -141,16 +141,16 @@ export const BulkDepartureModal: React.FC<Props> = ({ tasks, resolveResearcher, 
                       {row?.kind === 'ready' && !out && <input type="checkbox" checked={checked.has(x.id)} disabled={applying} onChange={() => toggle(x.id)} aria-label={x.nom} />}
                     </td>
                     <td className="px-2 py-2">
-                      <div className="font-semibold text-ink dark:text-[#f5f2ea]">{x.nom || x.uid_dyna}</div>
-                      <div className="text-[11px] text-muted-light dark:text-[#8f897c]">{x.labo}{x.labo ? ' · ' : ''}{isTaskType(x.type) ? i18n._(TASK_TYPES[x.type].label) : x.type}</div>
+                      <div className="font-semibold text-foreground">{x.nom || x.uid_dyna}</div>
+                      <div className="text-[11px] text-muted-foreground">{x.labo}{x.labo ? ' · ' : ''}{isTaskType(x.type) ? i18n._(TASK_TYPES[x.type].label) : x.type}</div>
                     </td>
-                    <td className="px-2 py-2 text-[12px] text-muted dark:text-[#c3beb0] max-w-md">{x.description.split('\n')[0]}</td>
+                    <td className="px-2 py-2 text-[12px] text-foreground-secondary max-w-md">{x.description.split('\n')[0]}</td>
                     <td className="px-2 py-2 whitespace-nowrap">
                       {row?.kind === 'loading' && <RefreshCw className="w-4 h-4 animate-spin text-muted-faint" />}
-                      {row?.kind === 'skip' && <span className="text-[12px] text-muted-light dark:text-[#8f897c]">{row.reason}</span>}
-                      {row?.kind === 'ready' && <span className="font-semibold text-ink dark:text-[#f5f2ea]">{row.date}</span>}
-                      {out?.kind === 'done' && <span className="ml-2 inline-flex items-center gap-1 text-[12px] font-bold text-[#1f7a4d] dark:text-[#5fd39a]"><Check className="w-3.5 h-3.5" /><Trans>reported</Trans></span>}
-                      {out?.kind === 'error' && <span className="ml-2 inline-flex items-center gap-1 text-[12px] font-bold text-[#b23b3b] dark:text-[#f08c8c]"><AlertTriangle className="w-3.5 h-3.5" />{out.message}</span>}
+                      {row?.kind === 'skip' && <span className="text-[12px] text-muted-foreground">{row.reason}</span>}
+                      {row?.kind === 'ready' && <span className="font-semibold text-foreground">{row.date}</span>}
+                      {out?.kind === 'done' && <span className="ml-2 inline-flex items-center gap-1 text-[12px] font-bold text-success"><Check className="w-3.5 h-3.5" /><Trans>reported</Trans></span>}
+                      {out?.kind === 'error' && <span className="ml-2 inline-flex items-center gap-1 text-[12px] font-bold text-destructive"><AlertTriangle className="w-3.5 h-3.5" />{out.message}</span>}
                     </td>
                   </tr>
                 );
@@ -166,7 +166,7 @@ export const BulkDepartureModal: React.FC<Props> = ({ tasks, resolveResearcher, 
               : <Plural value={ready.length} one="# record with a proposed date." other="# records with a proposed date." />}
           </span>
           <div className="flex items-center gap-3">
-            <button onClick={onClose} disabled={applying} className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full font-disp font-semibold text-[13px] bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15 shadow-soft transition-colors disabled:opacity-50">
+            <button onClick={onClose} disabled={applying} className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full font-disp font-semibold text-[13px] bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15 shadow-soft transition-colors disabled:opacity-50">
               {doneCount ? <Trans>Close</Trans> : <Trans>Cancel</Trans>}
             </button>
             <button onClick={apply} disabled={applying || !toApply.length}

@@ -124,13 +124,13 @@ export const GroupDashboardSection: React.FC<{
   const running = generating || status?.state === 'running';
 
   return (
-    <div className="mt-6 pt-4 border-t border-ink/10 dark:border-white/10">
+    <div className="mt-6 pt-4 border-t border-border">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
         <div>
           <h4 className="section-label flex items-center gap-2">
             <BarChart3 className="w-4 h-4" /> <Trans>Bibliometric dashboard</Trans>
           </h4>
-          <p className="text-[12.5px] text-muted-light dark:text-[#8f897c] mt-1">
+          <p className="text-[12.5px] text-muted-foreground mt-1">
             <Plural
               value={members.length}
               one={`{harvestableCount}/# harvestable member (ORCID or identified OpenAlex author)`}
@@ -140,7 +140,7 @@ export const GroupDashboardSection: React.FC<{
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
-          <label className="text-[12.5px] font-semibold text-muted dark:text-[#c3beb0]">
+          <label className="text-[12.5px] font-semibold text-foreground-secondary">
             <Trans>Period</Trans>
             <input
               type="number"
@@ -152,7 +152,7 @@ export const GroupDashboardSection: React.FC<{
               disabled={running}
             />
           </label>
-          <span className="text-muted-light">–</span>
+          <span className="text-muted-foreground">–</span>
           <input
             type="number"
             className="input-soft !w-20 py-1 text-sm"
@@ -194,7 +194,7 @@ export const GroupDashboardSection: React.FC<{
       </div>
 
       {running && (
-        <p className="flex items-center gap-2 text-[13px] text-muted dark:text-[#c3beb0]">
+        <p className="flex items-center gap-2 text-[13px] text-foreground-secondary">
           <Loader2 className="w-4 h-4 animate-spin shrink-0" />
           <span className="truncate">
             {lastLog ? t`Harvesting in progress — ${lastLog}` : t`Harvesting in progress…`}
@@ -207,13 +207,13 @@ export const GroupDashboardSection: React.FC<{
         </p>
       )}
       {!running && status?.state === 'done' && (
-        <p className="flex items-center gap-2 text-[13px] text-[#1f7a4d] dark:text-[#5fd39a]">
+        <p className="flex items-center gap-2 text-[13px] text-success">
           <CheckCircle className="w-4 h-4 shrink-0" />
           {lastLog ? t`Dashboard generated — ${lastLog}` : t`Dashboard generated`}
         </p>
       )}
       {!running && !status && info?.hasDashboard && info.endedAt && (
-        <p className="text-[12.5px] text-muted-light dark:text-[#8f897c]">
+        <p className="text-[12.5px] text-muted-foreground">
           <Trans>Last generation: {new Date(info.endedAt).toLocaleString(i18n.locale)}</Trans>
         </p>
       )}

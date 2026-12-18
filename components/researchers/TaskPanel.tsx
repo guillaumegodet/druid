@@ -26,12 +26,12 @@ export type QualifyHandler = (args: { rowIds: number[]; principalRowId?: number;
 export type QualifyRow = { gristRowId: number; name: string; labo: string; confirmedOn: string };
 
 export const STATUS_TONE: Record<TaskStatus, string> = {
-  a_faire: 'bg-[rgba(231,111,154,.2)] text-[#b23b3b] dark:text-[#f08c8c]',
-  en_cours: 'bg-[rgba(224,158,42,.25)] text-[#9a6a12] dark:text-[#f0c266]',
-  en_attente: 'bg-white/70 dark:bg-white/10 text-ink dark:text-[#f5f2ea] border border-ink/10 dark:border-white/10',
-  fait: 'bg-[rgba(31,122,77,.15)] text-[#1f7a4d] dark:text-[#5fd39a]',
-  abandonnee: 'bg-ink/5 dark:bg-white/5 text-muted dark:text-[#8f897c]',
-  resolue_auto: 'bg-[rgba(31,122,77,.15)] text-[#1f7a4d] dark:text-[#5fd39a]',
+  a_faire: 'bg-[rgba(231,111,154,.2)] text-destructive',
+  en_cours: 'bg-[rgba(224,158,42,.25)] text-warning',
+  en_attente: 'bg-white/70 dark:bg-white/10 text-foreground border border-border',
+  fait: 'bg-[rgba(31,122,77,.15)] text-success',
+  abandonnee: 'bg-ink/5 dark:bg-white/5 text-muted-foreground',
+  resolue_auto: 'bg-[rgba(31,122,77,.15)] text-success',
 };
 
 type PendingAction = { statut: TaskStatus } | null;
@@ -139,14 +139,14 @@ export const TaskPanel: React.FC<Props> = ({
   const sendComment = () => run(async () => { await TasksApi.addEvent(task.id, 'commentaire', comment.trim()); setComment(''); await loadEvents(); });
 
   const family = familyOfTaskType(task.type);
-  const linkCls = 'font-semibold text-muted dark:text-[#8f897c] underline underline-offset-2 hover:text-ink dark:hover:text-[#f5f2ea] disabled:opacity-50';
+  const linkCls = 'font-semibold text-muted-foreground underline underline-offset-2 hover:text-foreground disabled:opacity-50';
   const metaRow = (label: React.ReactNode, value: React.ReactNode) => (
-    <><dt className="text-muted dark:text-[#8f897c]">{label}</dt><dd className="text-ink dark:text-[#f5f2ea] min-w-0 break-words">{value}</dd></>
+    <><dt className="text-muted-foreground">{label}</dt><dd className="text-foreground min-w-0 break-words">{value}</dd></>
   );
 
   return (
     <div className="space-y-4 text-[13px]">
-      <div className="flex items-center gap-2 text-[12px] font-semibold text-muted dark:text-[#8f897c]">
+      <div className="flex items-center gap-2 text-[12px] font-semibold text-muted-foreground">
         <span className="truncate">{family ? familyLabel(family) : typeLabel}</span>
         {position && <span className="whitespace-nowrap">· {position.index + 1} / {position.total}</span>}
         <span className="flex-1" />
@@ -159,18 +159,18 @@ export const TaskPanel: React.FC<Props> = ({
       </div>
 
       <div className="space-y-1">
-        <h3 className="font-disp text-[17px] font-bold leading-snug text-ink dark:text-[#f5f2ea]">{taskHeadline(task)}</h3>
+        <h3 className="font-disp text-[17px] font-bold leading-snug text-foreground">{taskHeadline(task)}</h3>
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           {task.chercheur || task.uid_dyna ? (
-            <span className="inline-flex items-center gap-1 font-semibold text-ink dark:text-[#f5f2ea]">
+            <span className="inline-flex items-center gap-1 font-semibold text-foreground">
               <User className="w-3.5 h-3.5 shrink-0" /> {task.nom || task.uid_dyna}
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 text-[12px] font-bold text-[#9a6a12] dark:text-[#f0c266]" title={t`No Directory record linked to this task`}>
+            <span className="inline-flex items-center gap-1 text-[12px] font-bold text-warning" title={t`No Directory record linked to this task`}>
               <AlertTriangle className="w-3.5 h-3.5" /> <Trans>To complete</Trans>
             </span>
           )}
-          {task.labo && <span className="text-muted dark:text-[#8f897c]">· {task.labo}</span>}
+          {task.labo && <span className="text-muted-foreground">· {task.labo}</span>}
           {(task.chercheur || task.uid_dyna) && (
             <button type="button" onClick={onOpenResearcher} className={`text-[12px] ${linkCls}`}><Trans>Open the record</Trans></button>
           )}
@@ -181,14 +181,14 @@ export const TaskPanel: React.FC<Props> = ({
       </div>
 
       {guidance ? (
-        <div className="rounded-2xl bg-accent/10 px-3 py-2 space-y-1 text-ink dark:text-[#f5f2ea]">
+        <div className="rounded-2xl bg-accent/10 px-3 py-2 space-y-1 text-foreground">
           <p>{i18n._(guidance.why)}</p>
           <p className="font-semibold">{i18n._(guidance.todo)}</p>
         </div>
       ) : (
-        <p className="font-semibold text-ink dark:text-[#f5f2ea]">{typeLabel}</p>
+        <p className="font-semibold text-foreground">{typeLabel}</p>
       )}
-      {task.description && <p className="whitespace-pre-wrap text-ink dark:text-[#f5f2ea]">{task.description}</p>}
+      {task.description && <p className="whitespace-pre-wrap text-foreground">{task.description}</p>}
       {task.lien && (
         <a href={task.lien} target="_blank" rel="noopener noreferrer" className="btn-pill h-8 text-[12px] w-fit"><ExternalLink className="w-3.5 h-3.5" /> <Trans>Open the link</Trans></a>
       )}
@@ -226,8 +226,8 @@ export const TaskPanel: React.FC<Props> = ({
           <ArrowRightLeft className="w-4 h-4" /> <Trans>Switch to the LDAP uid</Trans>
         </PixelBtn>
       ) : (
-        <div className="flex flex-col gap-2 rounded-2xl border border-ink/10 dark:border-white/10 p-3 bg-white/60 dark:bg-white/5">
-          <p className="text-[12px] text-ink dark:text-[#f5f2ea]">
+        <div className="flex flex-col gap-2 rounded-2xl border border-border p-3 bg-white/60 dark:bg-white/5">
+          <p className="text-[12px] text-foreground">
             <Trans>Every row of the record moves from <b className="font-mono">{switchFrom}</b> to <b className="font-mono">{switchTo}</b>. Check the warnings above first.</Trans>
             {' '}<Trans>If CRISalid knows the record under its former key, a task « Rename in CRISalid » is opened.</Trans>
           </p>
@@ -253,8 +253,8 @@ export const TaskPanel: React.FC<Props> = ({
       )}
 
       {pending && (
-        <div className="flex flex-col gap-2 rounded-2xl border border-ink/10 dark:border-white/10 p-3 bg-white/60 dark:bg-white/5">
-          <label className="text-[12px] text-muted dark:text-[#8f897c]">
+        <div className="flex flex-col gap-2 rounded-2xl border border-border p-3 bg-white/60 dark:bg-white/5">
+          <label className="text-[12px] text-muted-foreground">
             {pending.statut === 'en_attente' ? t`Waiting for what? (researcher's answer, ABES batch, external support…)` : t`Resolution (optional)`}
           </label>
           <input type="text" value={text} onChange={(e) => setText(e.target.value)} className="input-soft" autoFocus onKeyDown={(e) => { if (e.key === 'Enter') confirmPending(); }} />
@@ -271,22 +271,22 @@ export const TaskPanel: React.FC<Props> = ({
           ))}
         </div>
       )}
-      {error && <p className="font-semibold text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
+      {error && <p className="font-semibold text-destructive">{error}</p>}
 
-      <details className="group rounded-2xl border border-ink/10 dark:border-white/10 bg-white/40 dark:bg-white/[.03]">
+      <details className="group rounded-2xl border border-border bg-white/40 dark:bg-white/[.03]">
         {/* No flex on <summary>: it would hide the disclosure triangle that « Details » shows. */}
-        <summary className="cursor-pointer select-none px-3 py-2 font-semibold text-ink dark:text-[#f5f2ea]">
-          <MessageSquare className="inline w-4 h-4 mr-1.5 -mt-0.5 text-muted-lighter" />{events ? t`History (${events.length})` : t`History`}
+        <summary className="cursor-pointer select-none px-3 py-2 font-semibold text-foreground">
+          <MessageSquare className="inline w-4 h-4 mr-1.5 -mt-0.5 text-muted-foreground" />{events ? t`History (${events.length})` : t`History`}
         </summary>
         <div className="px-3 pb-3 space-y-2">
           {!events ? (
-            <p className="text-[12px] text-muted-light dark:text-[#8f897c]">{t`Loading…`}</p>
+            <p className="text-[12px] text-muted-foreground">{t`Loading…`}</p>
           ) : (
             <ul className="space-y-1.5 max-h-64 overflow-auto pr-1">
               {events.map((ev) => (
                 <li key={ev.id} className="text-[12px]">
-                  <span className="text-muted-light dark:text-[#8f897c]">{fmtDateTime(ev.date, SHORT_DATE_TIME)}</span> · <b className="text-ink dark:text-[#f5f2ea]">{ev.auteur}</b> · {ev.action in EVENT_ACTION_LABELS ? i18n._(EVENT_ACTION_LABELS[ev.action as TaskEventAction]) : ev.action}
-                  {ev.detail && <div className="text-muted dark:text-[#8f897c] whitespace-pre-wrap pl-2 border-l border-ink/10 dark:border-white/10 ml-1">{ev.detail}</div>}
+                  <span className="text-muted-foreground">{fmtDateTime(ev.date, SHORT_DATE_TIME)}</span> · <b className="text-foreground">{ev.auteur}</b> · {ev.action in EVENT_ACTION_LABELS ? i18n._(EVENT_ACTION_LABELS[ev.action as TaskEventAction]) : ev.action}
+                  {ev.detail && <div className="text-muted-foreground whitespace-pre-wrap pl-2 border-l border-border ml-1">{ev.detail}</div>}
                 </li>
               ))}
             </ul>
@@ -299,8 +299,8 @@ export const TaskPanel: React.FC<Props> = ({
         </div>
       </details>
 
-      <details className="rounded-2xl border border-ink/10 dark:border-white/10 bg-white/40 dark:bg-white/[.03]">
-        <summary className="cursor-pointer select-none px-3 py-2 font-semibold text-ink dark:text-[#f5f2ea]"><Trans context="tasks">Details</Trans></summary>
+      <details className="rounded-2xl border border-border bg-white/40 dark:bg-white/[.03]">
+        <summary className="cursor-pointer select-none px-3 py-2 font-semibold text-foreground"><Trans context="tasks">Details</Trans></summary>
         <div className="px-3 pb-3 space-y-3">
           <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[12px]">
             {metaRow(<Trans>Type</Trans>, typeLabel)}
@@ -326,7 +326,7 @@ export const TaskPanel: React.FC<Props> = ({
         </div>
       </details>
 
-      <p className="text-[11px] text-muted-light dark:text-[#8f897c]"><Trans>J / K: next / previous task · Enter: main action</Trans></p>
+      <p className="text-[11px] text-muted-foreground"><Trans>J / K: next / previous task · Enter: main action</Trans></p>
     </div>
   );
 };
