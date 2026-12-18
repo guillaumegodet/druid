@@ -119,10 +119,11 @@ function loadMessages(mode: ChatMode): ChatMessage[] {
 
 const ChatPanel: React.FC = () => {
   const { t, i18n } = useLingui();
-  const { agent } = usePageAgentState();
+  const { agent, globalActions } = usePageAgentState();
   const [pageResetKey, setPageResetKey] = useState(0);
   // Modes offered by this instance; no mode at all ⇒ no widget.
-  const pageAvailable = hasCapability('HAS_PAGE_CHAT') && !!agent;
+  // Offered on every screen that has actions, its own or the navigation ones (open a section, a record).
+  const pageAvailable = hasCapability('HAS_PAGE_CHAT') && (!!agent || globalActions.length > 0);
   const modes: ChatMode[] = [
     ...(pageAvailable ? (['page'] as const) : []),
     ...(hasCapability('HAS_PIPELINES_CHAT') ? (['data'] as const) : []),
@@ -286,7 +287,8 @@ const ChatPanel: React.FC = () => {
 
   // Opened from a connected screen: the « This page » mode is chosen (decision D3 of the assistant).
   const openPanel = () => {
-    if (pageAvailable) switchMode('page');
+    // Opens on « This page » only where the screen has actions of its own; elsewhere the last mode stays.
+    if (pageAvailable && agent) switchMode('page');
     setOpen(true);
   };
 
@@ -320,7 +322,7 @@ const ChatPanel: React.FC = () => {
           </p>
           <p className="text-[11px] text-muted-foreground truncate">
             {mode === 'page'
-              ? (agent ? <Trans>acts on: {agent.title}</Trans> : <Trans>no screen connected</Trans>)
+              ? (agent ? <Trans>acts on: {agent.title}</Trans> : <Trans>opens sections and records</Trans>)
               : mode === 'help'
               ? <Trans>how to use Druid, answers from the help centre</Trans>
               : mode === 'calls'
