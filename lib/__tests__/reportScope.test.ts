@@ -176,6 +176,20 @@ describe('restrictDataset', () => {
     expect(titles(restrictDataset(publicVariant, { perimetre: 'effectifs' }))).toEqual(['Heart valves', 'Local study']);
   });
 
+  it('keeps only the staff as internal authors in the headcount scope', () => {
+    // Author 9 belongs to a lab of the structure, not to its staff: a co-author, not one of its researchers.
+    const scoped = restrictDataset(DS, { perimetre: 'effectifs' });
+    expect(scoped.publications.map((p) => p.authorIds)).toEqual([[1], [2], [1]]);
+    // A publication signed by the staff only is passed through untouched.
+    expect(scoped.publications[1]).toBe(DS.publications[1]);
+    // A member who left stays an internal author of the publications co-signed with a current member.
+    const withFormer = { ...DS, formerMembers: [{ authorId: 9, type: 'EC' }] } as unknown as DashboardDataset;
+    expect(restrictDataset(withFormer, { perimetre: 'effectifs' }).publications.map((p) => p.authorIds))
+      .toEqual([[1, 9], [2], [1]]);
+    // The affiliation scope leaves the authors as exported.
+    expect(restrictDataset(DS, { perimetre: 'affiliation' })).toBe(DS);
+  });
+
   it('counts the free-text search as a filter (unlike the list badge)', () => {
     expect(hasActiveFilter({ q: 'heart' })).toBe(true);
     expect(hasActiveFilter({ q: '  ' })).toBe(false);

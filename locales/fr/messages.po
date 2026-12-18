@@ -495,12 +495,12 @@ msgstr "Configurer"
 
 #. placeholder {0}: excluded.toLocaleString(numberLocale())
 #: components/DashboardPage.tsx:443
-msgid "Affiliation: all publications signed by the structure. Staff: only those with at least one member recognised in the staff list ({0} publications excluded for lack of a match)."
-msgstr "Affiliation : toutes les publications signées de la structure. Effectifs : uniquement celles d'au moins un membre reconnu dans les effectifs ({0} publications exclues faute de correspondance)."
+msgid "Affiliation: the whole corpus harvested for the structure, with every author it attributes to it. Staff: only the publications with at least one member recognised in the staff list, and only those members as internal authors ({0} publications excluded for lack of a match)."
+msgstr "Affiliation : tout le corpus moissonné pour la structure, avec tous les auteurs qu'il lui rattache. Effectifs : uniquement les publications d'au moins un membre reconnu dans les effectifs, et seuls ces membres comptent comme auteurs internes ({0} publications exclues faute de correspondance)."
 
 #: components/DashboardPage.tsx:444
-msgid "Affiliation: all publications signed by the structure. Staff: only those with at least one member recognised in the staff list."
-msgstr "Affiliation : toutes les publications signées de la structure. Effectifs : uniquement celles d'au moins un membre reconnu dans les effectifs."
+msgid "Affiliation: the whole corpus harvested for the structure, with every author it attributes to it. Staff: only the publications with at least one member recognised in the staff list, and only those members as internal authors."
+msgstr "Affiliation : tout le corpus moissonné pour la structure, avec tous les auteurs qu'il lui rattache. Effectifs : uniquement les publications d'au moins un membre reconnu dans les effectifs, et seuls ces membres comptent comme auteurs internes."
 
 #: components/DashboardPage.tsx:449
 #: components/dashboard/report/composeReportPdf.ts:28

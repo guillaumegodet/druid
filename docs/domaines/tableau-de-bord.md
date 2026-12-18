@@ -79,8 +79,10 @@ stratégiques, l'ETP recherche saisi, le modèle de la charte de signature, et s
 ### Périmètre et période
 
 10. Deux périmètres : **Affiliation** (tout le corpus moissonné pour la structure) et **Effectifs** (publications dont
-    au moins un auteur est rapproché d'un membre). Le périmètre par défaut vient de `filter_to_effectifs` de la
-    structure.
+    au moins un auteur est rapproché d'un membre). En **Effectifs**, seuls les membres et anciens membres restent
+    auteurs internes de ces publications : le corpus rattache à la structure tous les membres de ses laboratoires
+    (périmètre composite d'une école), qui ne sont pas tous de l'établissement. Le périmètre par défaut vient de
+    `filter_to_effectifs` de la structure.
 11. Sans aucun membre rapproché, le périmètre **Effectifs** n'est pas proposé : tout reste en **Affiliation**.
 12. Le périmètre, la période et l'onglet vont dans l'URL (`?struct=&tab=&from=&to=&perimetre=effectifs`) : un lien
     rouvre la même vue.
