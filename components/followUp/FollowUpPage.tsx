@@ -21,6 +21,9 @@ import {
   FAMILIES_BY_AUDIENCE, FOLLOW_UP_LAB_URL_KEY, audiencesOf, columnTotal, columnsOf, familyTotal, labTotal, labsByTotal, membershipsOf,
   readUrlKey, settledTotal, writeUrlKey, type FollowUpColumn,
 } from '../../lib/followUpView';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
+import { cn } from '../../lib/utils';
 
 interface Props {
   state: FollowUpState;
@@ -102,9 +105,9 @@ export const FollowUpPage: React.FC<Props> = ({ state, institutionWide, openerOf
             </div>
             <HelpButton path={VIEW_HELP[ViewState.FOLLOW_UP]} />
           </div>
-          <button onClick={() => reload()} disabled={loading} className="btn-pill" title={t`Count again`}>
+          <Button size="lg" onClick={() => reload()} disabled={loading} title={t`Count again`}>
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} /> <Trans>Refresh</Trans>
-          </button>
+          </Button>
         </div>
         {summary && (
           <p className="text-[13px] text-muted-foreground mb-3">
@@ -117,21 +120,21 @@ export const FollowUpPage: React.FC<Props> = ({ state, institutionWide, openerOf
       </header>
 
       <div className="flex-1 overflow-auto px-4 md:px-7 pb-8 flex flex-col gap-6" data-page-scroll>
-        {error && <div className="glass-card p-4 text-sm text-destructive">{error}</div>}
-        {!summary && loading && <div className="glass-card p-6 text-sm text-muted-foreground"><Trans>Counting what waits for your labs…</Trans></div>}
+        {error && <Card className="p-4 text-sm text-destructive">{error}</Card>}
+        {!summary && loading && <Card className="p-6 text-sm text-muted-foreground"><Trans>Counting what waits for your labs…</Trans></Card>}
         {summary && labs.length === 0 && (
-          <div className="glass-card p-6 text-sm text-muted-foreground">
+          <Card className="p-6 text-sm text-muted-foreground">
             <Trans>No lab is entrusted to you yet. An administrator names the correspondents of each lab in Administration › Access rights.</Trans>
-          </div>
+          </Card>
         )}
         {summary && labs.length > 0 && total === 0 && (
-          <div className="glass-card p-5 flex items-center gap-3 text-foreground">
-            <CircleCheck className="w-6 h-6 text-[#2f8a5b]" />
+          <Card className="p-5 flex items-center gap-3 text-foreground">
+            <CircleCheck className="w-6 h-6 text-success" />
             {lab ? <Trans>Everything is up to date for {lab}.</Trans> : <Trans>Everything is up to date for your labs.</Trans>}
-          </div>
+          </Card>
         )}
         {summary && audiences.includes('identifiers') && summary.alignmentAt === null && (
-          <div className="glass-card p-4 text-sm text-muted-foreground"><Trans>The alignment cases could not be counted: the identifier cards are not shown.</Trans></div>
+          <Card className="p-4 text-sm text-muted-foreground"><Trans>The alignment cases could not be counted: the identifier cards are not shown.</Trans></Card>
         )}
         {summary && audiences.map((audience) => {
           const families = FAMILIES_BY_AUDIENCE[audience].filter((f) => f !== 'arrivals' || summary.arrivalsAt !== null)
@@ -197,7 +200,7 @@ const ActionCard: React.FC<{ family: FollowUpFamily; count: number; lab: string 
   const card = FOLLOW_UP_CARDS[family];
   const empty = count === 0;
   return (
-    <div className={`glass-card p-4 flex flex-col gap-2 ${empty ? 'opacity-55' : ''}`}>
+    <Card className={cn('p-4 flex flex-col gap-2', empty && 'opacity-55')}>
       <div className="flex items-baseline gap-2">
         <span className="font-disp text-3xl font-bold tabular-nums text-foreground">{fmtNumber(count)}</span>
         <span className="font-disp text-[15px] font-semibold text-foreground leading-tight">{card.title(count)}</span>
@@ -212,7 +215,7 @@ const ActionCard: React.FC<{ family: FollowUpFamily; count: number; lab: string 
             </button>
           )}
       </div>
-    </div>
+    </Card>
   );
 };
 
@@ -227,7 +230,7 @@ const MembershipsGauge: React.FC<{ labs: FollowUpLabSummary[]; confirmLab: strin
   const confirmed = m.current - m.notConfirmed;
   const [current, notConfirmed, recent, toReconfirm] = [m.current, m.notConfirmed, m.recentNotConfirmed, m.toReconfirm].map((n) => fmtNumber(n));
   return (
-    <section className="glass-card p-4 flex flex-col gap-2">
+    <Card className="p-4 flex flex-col gap-2">
       <h2 className="text-[12px] font-bold uppercase tracking-[.09em] text-muted-foreground"><Trans>Memberships confirmed</Trans></h2>
       <Gauge part={confirmed} whole={m.current} />
       <p className="text-[13px] text-muted-foreground">
@@ -235,13 +238,13 @@ const MembershipsGauge: React.FC<{ labs: FollowUpLabSummary[]; confirmLab: strin
       </p>
       {toConfirm > 0 && (confirmLab ? (
         <div>
-          <button onClick={() => setOpen(true)} className="btn-pill"><ShieldCheck className="w-4 h-4" /> <Trans>Confirm my list</Trans></button>
+          <Button size="lg" onClick={() => setOpen(true)}><ShieldCheck className="w-4 h-4" /> <Trans>Confirm my list</Trans></Button>
         </div>
       ) : labs.length > 1 && (
         <p className="text-[12px] text-muted-foreground"><Trans>Choose a lab to confirm its list.</Trans></p>
       ))}
       {open && confirmLab && <ConfirmListModal lab={confirmLab} onClose={() => setOpen(false)} onWritten={onWritten} />}
-    </section>
+    </Card>
   );
 };
 
@@ -249,7 +252,7 @@ const Gauge: React.FC<{ part: number; whole: number; ok?: boolean }> = ({ part, 
   const pct = ratioPct(part, whole) ?? 0;
   return (
     <div className="h-2 rounded-full bg-ink/10 dark:bg-white/10 overflow-hidden" role="meter" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-      <div className={`h-full rounded-full ${ok ? 'bg-[#2f8a5b]' : 'bg-accent-strong'}`} style={{ width: `${pct}%` }} />
+      <div className={`h-full rounded-full ${ok ? 'bg-success' : 'bg-accent-strong'}`} style={{ width: `${pct}%` }} />
     </div>
   );
 };
@@ -277,7 +280,7 @@ const QualityBlock: React.FC<{ lab: FollowUpLabSummary; structures: Structure[];
   const labName = lab.lab;
   const indicators = (['management', 'identifiers'] as const).filter((a) => lab.roles.includes(a)).flatMap((a) => INDICATORS_BY_AUDIENCE[a]);
   return (
-    <section className="glass-card p-4 flex flex-col gap-3">
+    <Card className="p-4 flex flex-col gap-3">
       <div>
         <h2 className="text-[12px] font-bold uppercase tracking-[.09em] text-muted-foreground"><Trans>Quality of the directory — {labName}</Trans></h2>
         <p className="text-[13px] text-muted-foreground mt-1"><Trans>To complete at your own pace: these gaps are not counted in « My follow-up ».</Trans></p>
@@ -301,7 +304,7 @@ const QualityBlock: React.FC<{ lab: FollowUpLabSummary; structures: Structure[];
           onClose={() => setCompleting(null)}
           onWritten={() => { setVersion((v) => v + 1); onDirectoryChanged?.(); }} />
       )}
-    </section>
+    </Card>
   );
 };
 
@@ -322,7 +325,7 @@ const IndicatorRow: React.FC<{ label: string; ind: IndicatorSummary; onComplete?
       </span>
       <span>
         {onComplete && missing > 0 && (
-          <button className="btn-pill" onClick={onComplete}><Trans context="action">Complete</Trans></button>
+          <Button size="sm" onClick={onComplete}><Trans context="action">Complete</Trans></Button>
         )}
       </span>
     </div>
@@ -334,7 +337,7 @@ const LabTable: React.FC<{ labs: FollowUpLabSummary[]; onPick: (lab: string) => 
   const { i18n } = useLingui();
   const columns = columnsOf(labs);
   return (
-    <section className="glass-card p-4 overflow-x-auto">
+    <Card className="p-4 overflow-x-auto">
       <h2 className="text-[12px] font-bold uppercase tracking-[.09em] text-muted-foreground mb-2"><Trans>By lab</Trans></h2>
       <table className="w-full text-[13px] tabular-nums">
         <thead>
@@ -356,6 +359,6 @@ const LabTable: React.FC<{ labs: FollowUpLabSummary[]; onPick: (lab: string) => 
           ))}
         </tbody>
       </table>
-    </section>
+    </Card>
   );
 };

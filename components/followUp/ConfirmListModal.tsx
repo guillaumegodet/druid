@@ -11,6 +11,7 @@ import { fmtDate, fmtNumber } from '../../lib/format';
 import { Button } from '../ui/button';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 import { Tooltip } from '../ui/tooltip';
+import { Input } from '../ui/input';
 
 interface Props {
   lab: string;
@@ -128,7 +129,7 @@ export const ConfirmListModal: React.FC<Props> = ({ lab, onClose, onWritten }) =
         </header>
 
         <div className="flex-1 min-h-0 overflow-auto px-6 py-4 flex flex-col gap-4">
-          {error && <p className="text-[12px] text-[#b4412c] dark:text-[#ff9b85]">{error}</p>}
+          {error && <p className="text-[12px] text-destructive">{error}</p>}
           {notice && <p className="text-[12px] text-success">{notice}</p>}
           {items === null && !error && <p className="text-sm text-muted-foreground">{t`Loading…`}</p>}
           {items && items.length === 0 && <p className="text-[13px] text-muted-foreground"><Trans>Every current membership of the lab is confirmed.</Trans></p>}
@@ -175,9 +176,9 @@ export const ConfirmListModal: React.FC<Props> = ({ lab, onClose, onWritten }) =
                           <td className="px-2 py-1.5">
                             {departing === x.membershipId ? (
                               <div className="flex flex-col gap-1.5">
-                                <input type="text" autoFocus value={endDate} onChange={(e) => setEndDate(e.target.value)} disabled={busy}
+                                <Input autoFocus value={endDate} onChange={(e) => setEndDate(e.target.value)} disabled={busy}
                                   placeholder={t`YYYY, YYYY-MM or YYYY-MM-DD`} aria-label={t`End of membership`} aria-invalid={!!endDate && !end}
-                                  className="input-soft !h-9 w-full" />
+                                  className="h-9 w-full" />
                                 <div className="flex items-center gap-1.5">
                                   <Button disabled={busy || !end} onClick={() => declareDeparture(x)} variant="primary">
                                     <Trans>Record</Trans>

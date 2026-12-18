@@ -14,6 +14,8 @@ import { fmtNumber } from '../../lib/format';
 import { Button } from '../ui/button';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 import { Tooltip } from '../ui/tooltip';
+import { Input } from '../ui/input';
+import { NativeSelect } from '../ui/native-select';
 
 /** Rows saved at once in the table entry. */
 const PAGE_SIZE = 8;
@@ -120,7 +122,7 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
         </header>
 
         <div className="flex-1 overflow-auto px-6 py-4 flex flex-col gap-5">
-          {error && <p className="text-[12px] text-[#b4412c] dark:text-[#ff9b85]">{error}</p>}
+          {error && <p className="text-[12px] text-destructive">{error}</p>}
           {notice && <p className="text-[12px] text-success">{notice}</p>}
 
           {withProposals && (
@@ -194,7 +196,7 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
               <button disabled={busy || page >= pages - 1} onClick={() => setPage(page + 1)} aria-label={t`Next page`} className="p-1 rounded-full hover:bg-ink/5 disabled:opacity-40"><ChevronRight className="w-4 h-4" /></button>
             </div>
             <div className="flex items-center gap-2">
-              {invalid && <span className="text-[12px] text-[#b4412c] dark:text-[#ff9b85]"><Trans>A value is not valid: correct it or empty it.</Trans></span>}
+              {invalid && <span className="text-[12px] text-destructive"><Trans>A value is not valid: correct it or empty it.</Trans></span>}
               <Button disabled={busy || invalid || !toSave.length} onClick={savePage} variant="success">
                 <Check className="w-4 h-4" /> <Trans>Save this page</Trans>
               </Button>
@@ -224,7 +226,7 @@ const ProposalGroupRow: React.FC<{
     <div className="rounded-card border border-ink/5 dark:border-white/10 bg-white/50 dark:bg-white/[.03] px-3 py-2">
       <div className="flex flex-wrap items-center gap-3">
         <span className="tabular-nums font-bold text-foreground w-12 text-right">{fmtNumber(group.count)}</span>
-        <span className="flex-1 min-w-[12rem] text-[13px] text-ink dark:text-[#e7e2d6]">{label}{valueLabel && <> → <strong>{valueLabel}</strong></>}</span>
+        <span className="flex-1 min-w-[12rem] text-[13px] text-foreground">{label}{valueLabel && <> → <strong>{valueLabel}</strong></>}</span>
         <button className="text-[12px] text-muted-foreground hover:underline" onClick={() => setOpen(!open)}>
           {open ? <Trans>Hide the list</Trans> : <Trans>See the list</Trans>}
         </button>
@@ -254,16 +256,16 @@ const EntryInput: React.FC<{ field: UnknownField; value: string; disabled: boole
   ({ field, value, disabled, invalid, teams, onChange }) => {
     const { t, i18n } = useLingui();
     if (field === 'arrival_date') {
-      return <input type="text" value={value} disabled={disabled} aria-invalid={invalid} placeholder={t`YYYY-MM or YYYY-MM-DD`}
-        onChange={(e) => onChange(e.target.value)} className="input-soft !h-8 w-40" />;
+      return <Input value={value} disabled={disabled} aria-invalid={invalid} placeholder={t`YYYY-MM or YYYY-MM-DD`}
+        onChange={(e) => onChange(e.target.value)} className="h-8 w-40" />;
     }
     const options = field === 'membership_type'
       ? MEMBERSHIP_TYPES.map((m) => ({ value: m, label: i18n._(MEMBERSHIP_LABELS[m]) }))
       : teams.map((team) => ({ value: team, label: team }));
     return (
-      <select value={value} disabled={disabled} aria-invalid={invalid} onChange={(e) => onChange(e.target.value)} className="input-soft !h-8 !w-56">
+      <NativeSelect value={value} disabled={disabled} aria-invalid={invalid} onChange={(e) => onChange(e.target.value)} className="h-8 w-56">
         <option value="">{t`— Choose —`}</option>
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-      </select>
+      </NativeSelect>
     );
   };
