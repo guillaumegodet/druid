@@ -59,18 +59,18 @@ export const TodoPage: React.FC<Props> = ({ tab: requestedTab, onTabChange, task
   const { t } = useLingui();
   const { compact, onScrollCapture } = useCompactHeader();
   const tabCls = (active: boolean) =>
-    `inline-flex items-center gap-2 h-10 px-4 rounded-full font-disp text-[13px] font-semibold transition-colors ${active ? 'bg-accent border border-accent-strong text-ink' : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted dark:text-[#8f897c] hover:bg-white dark:hover:bg-white/15'}`;
-  const sectionTitleCls = 'px-4 md:px-7 pt-2 font-disp text-[19px] font-bold text-ink dark:text-[#f5f2ea]';
-  const counter = (n: number) => n > 0 && <span className="px-1.5 py-0.5 rounded-full bg-[rgba(231,111,154,.2)] text-[#b23b3b] dark:text-[#f08c8c] text-[11px] font-bold">{n}</span>;
+    `inline-flex items-center gap-2 h-10 px-4 rounded-full font-disp text-[13px] font-semibold transition-colors ${active ? 'bg-accent border border-accent-strong text-ink' : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted-foreground hover:bg-white dark:hover:bg-white/15'}`;
+  const sectionTitleCls = 'px-4 md:px-7 pt-2 font-disp text-[19px] font-bold text-foreground';
+  const counter = (n: number) => n > 0 && <span className="px-1.5 py-0.5 rounded-full bg-[rgba(231,111,154,.2)] text-destructive text-[11px] font-bold">{n}</span>;
   return (
     <div className="flex flex-col h-full" onScrollCapture={onScrollCapture}>
       <header className="page-header px-4 md:px-7 pt-6 pb-2" data-compact={compact || undefined}>
         <div className="page-header-top flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-3">
-            <ClipboardList className="page-header-icon w-7 h-7 text-[#b23b3b] dark:text-[#f08c8c]" />
+            <ClipboardList className="page-header-icon w-7 h-7 text-destructive" />
             <div>
-              <h1 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-ink dark:text-[#f5f2ea] leading-none"><Trans>To process</Trans></h1>
-              <p className="page-header-sub text-[15px] text-muted dark:text-[#8f897c] mt-1.5">
+              <h1 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-foreground leading-none"><Trans>To process</Trans></h1>
+              <p className="page-header-sub text-[15px] text-muted-foreground mt-1.5">
                 {tab === 'fusions'
                   ? <Trans>Merges and deletions of records carried out in Druid — each one can be restored</Trans>
                   : tab === 'taches'
@@ -83,7 +83,7 @@ export const TodoPage: React.FC<Props> = ({ tab: requestedTab, onTabChange, task
             <HelpButton path={TODO_TAB_HELP[tab]} />
           </div>
           <button type="button" onClick={() => onTabChange('fusions')} aria-pressed={tab === 'fusions'}
-            className={`inline-flex items-center gap-1.5 text-[13px] font-semibold underline-offset-2 hover:underline ${tab === 'fusions' ? 'text-ink dark:text-[#f5f2ea] underline' : 'text-muted dark:text-[#8f897c]'}`}
+            className={`inline-flex items-center gap-1.5 text-[13px] font-semibold underline-offset-2 hover:underline ${tab === 'fusions' ? 'text-foreground underline' : 'text-muted-foreground'}`}
             title={t`Merges and deletions carried out, to restore if needed`}>
             <History className="w-4 h-4" /> <Trans>Merge log</Trans>
           </button>

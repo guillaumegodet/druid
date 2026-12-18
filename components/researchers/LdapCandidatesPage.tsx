@@ -110,13 +110,13 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
       {/* Header */}
       <div className={`px-4 md:px-7 ${embedded ? 'pt-2' : 'pt-6'} pb-4 flex flex-wrap items-end justify-between gap-4`}>
         {embedded ? (
-          <p className="text-[13px] text-muted dark:text-[#8f897c]"><Trans>Records without identifier → matching to LDAP staff (email, then name)</Trans></p>
+          <p className="text-[13px] text-muted-foreground"><Trans>Records without identifier → matching to LDAP staff (email, then name)</Trans></p>
         ) : (
           <div className="flex items-center gap-3">
             <ScanSearch className="w-7 h-7 text-ink dark:text-accent" />
             <div>
-              <h2 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-ink dark:text-[#f5f2ea] leading-none"><Trans>LDAP linking</Trans></h2>
-              <p className="text-[15px] text-muted dark:text-[#8f897c] mt-1.5">
+              <h2 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-foreground leading-none"><Trans>LDAP linking</Trans></h2>
+              <p className="text-[15px] text-muted-foreground mt-1.5">
                 <Trans>Records without identifier → matching to LDAP staff (email, then name)</Trans>
               </p>
             </div>
@@ -126,7 +126,7 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
           <button
             onClick={onRerun}
             disabled={running}
-            className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full font-disp font-semibold text-sm bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15 shadow-soft transition-colors disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full font-disp font-semibold text-sm bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15 shadow-soft transition-colors disabled:opacity-50"
           >
             {running ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ScanSearch className="w-4 h-4" />}
             {running ? t`Searching…` : t`Run LDAP search`}
@@ -145,7 +145,7 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
       <div className="px-4 md:px-7 py-4 flex-1 overflow-auto space-y-8" data-page-scroll>
         {/* Progress / summary */}
         {progress && (
-          <div className="text-[13px] text-muted dark:text-[#8f897c]">
+          <div className="text-[13px] text-muted-foreground">
             {running
               ? <Trans>Search in progress… {progressDone}/{progressTotal} records, {progressMatched} matched, <Plural value={progressAmbiguous} one="# homonym" other="# homonyms" />.</Trans>
               : progress.error
@@ -161,7 +161,7 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
 
         {proposals.length === 0 && ambiguous.length === 0 ? (
           <div className="glass-card p-10 text-center">
-            <p className="text-[15px] text-muted dark:text-[#8f897c]">
+            <p className="text-[15px] text-muted-foreground">
               {running ? t`LDAP search in progress…` : t`No suggestion. Run the LDAP search to match records without identifier.`}
             </p>
           </div>
@@ -170,15 +170,15 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
             {/* Section 1: sure candidates (only 1) */}
             {proposals.length > 0 && (
               <section>
-                <h3 className="font-disp text-lg font-bold tracking-tight text-ink dark:text-[#f5f2ea] mb-3">
+                <h3 className="font-disp text-lg font-bold tracking-tight text-foreground mb-3">
                   <Trans>Candidates ({proposals.length}) — <Plural value={selectedCount} one="# selected" other="# selected" /></Trans>
                 </h3>
                 <div className="glass-card overflow-hidden">
                   <table className="w-full text-sm">
                     <thead className="border-b border-ink/5 dark:border-white/5">
-                      <tr className="text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c]">
+                      <tr className="text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-foreground">
                         <th className="px-4 py-3 w-10">
-                          <button onClick={toggleAll} title={t`Check / uncheck all`} className="text-muted dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea]">
+                          <button onClick={toggleAll} title={t`Check / uncheck all`} className="text-muted-foreground hover:text-foreground">
                             {allSelected ? <CheckSquare className="w-4 h-4" /> : <Square className="w-4 h-4" />}
                           </button>
                         </th>
@@ -203,16 +203,16 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
                                 {checked ? <CheckSquare className="w-4 h-4 text-ink dark:text-accent" /> : <Square className="w-4 h-4 text-muted-faint" />}
                               </button>
                             </td>
-                            <td className="px-4 py-3 font-disp font-semibold text-ink dark:text-[#f5f2ea]">
+                            <td className="px-4 py-3 font-disp font-semibold text-foreground">
                               {String(p.nom).toUpperCase()} {p.prenom}
-                              <div className="font-sans font-normal text-[12px] text-muted-light dark:text-[#8f897c]">{p.email || t`(no email)`}</div>
+                              <div className="font-sans font-normal text-[12px] text-muted-foreground">{p.email || t`(no email)`}</div>
                             </td>
                             <td className="px-4 py-3">
-                              <span className={`inline-flex items-center h-6 px-2.5 rounded-full text-[11px] font-semibold ${p.matchedBy === 'email' ? 'bg-[rgba(46,160,102,.16)] text-[#1f7a4d] dark:bg-[rgba(46,160,102,.22)] dark:text-[#5fd39a]' : 'bg-[rgba(224,158,42,.18)] text-[#9a6a12] dark:bg-[rgba(224,158,42,.22)] dark:text-[#f0c266]'}`}>
+                              <span className={`inline-flex items-center h-6 px-2.5 rounded-full text-[11px] font-semibold ${p.matchedBy === 'email' ? 'bg-[rgba(46,160,102,.16)] text-success dark:bg-[rgba(46,160,102,.22)]' : 'bg-[rgba(224,158,42,.18)] text-warning dark:bg-[rgba(224,158,42,.22)]'}`}>
                                 {p.matchedBy === 'email' ? t`email` : t`name`}
                               </span>
                             </td>
-                            <td className="px-4 py-3 text-[13px] text-muted dark:text-[#8f897c]">{p.labo}</td>
+                            <td className="px-4 py-3 text-[13px] text-muted-foreground">{p.labo}</td>
                             <td className="px-4 py-3 text-[13.5px] font-medium text-ink dark:text-[#e7e2d6]">{p.ldap.displayName}</td>
                             <td className="px-4 py-3 font-mono text-[12px] font-bold text-ink dark:text-accent">{p.ldap.uid}</td>
                             <td className="px-4 py-3 text-[12px] text-muted-faint">
@@ -220,7 +220,7 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
                                 <span className="inline-flex flex-wrap items-center gap-1.5">
                                   <span title={dupLab
                                     ? t`This uid is already carried by a record of another lab (${dupLab}): this row is a duplicate of that person. Add this membership to that record, then remove this one.`
-                                    : t`This uid is already carried by another row of the same lab: linking would create a duplicate.`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[rgba(231,111,154,.2)] text-[#b23b3b] dark:text-[#f08c8c] text-[11px] font-bold">
+                                    : t`This uid is already carried by another row of the same lab: linking would create a duplicate.`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[rgba(231,111,154,.2)] text-destructive text-[11px] font-bold">
                                     <Copy className="w-3 h-3" /> <Trans>duplicate of {p.duplicateOf.name}</Trans>
                                   </span>
                                   {onMerge && !dupLab && (
@@ -237,7 +237,7 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
                     </tbody>
                   </table>
                 </div>
-                <p className="text-[12.5px] text-muted-light dark:text-[#8f897c] mt-2">
+                <p className="text-[12.5px] text-muted-foreground mt-2">
                   <Trans>Matches by <b>name</b> are unchecked by default (less reliable than email) — check them after verification.</Trans>
                 </p>
               </section>
@@ -246,21 +246,21 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
             {/* Section 2: homonyms to arbitrate */}
             {ambiguous.length > 0 && (
               <section>
-                <h3 className="font-disp text-lg font-bold tracking-tight text-ink dark:text-[#f5f2ea] mb-3">
+                <h3 className="font-disp text-lg font-bold tracking-tight text-foreground mb-3">
                   <Trans>Homonyms to decide ({ambiguous.length}) — <Plural value={arbitratedCount} one="# decided" other="# decided" /></Trans>
                 </h3>
                 <div className="space-y-3">
                   {ambiguous.map((a) => (
                     <div key={a.gristRowId} className="glass-card p-5">
                       <div className="flex items-baseline justify-between mb-3">
-                        <div className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+                        <div className="font-disp font-semibold text-[15px] text-foreground">
                           {String(a.nom).toUpperCase()} {a.prenom}
-                          <span className="ml-2 font-sans font-normal text-[12px] text-muted-light dark:text-[#8f897c]">{a.email || t`(no email)`} · {a.labo}</span>
+                          <span className="ml-2 font-sans font-normal text-[12px] text-muted-foreground">{a.email || t`(no email)`} · {a.labo}</span>
                         </div>
                         <span className="text-[12px] text-muted-faint"><Plural value={a.candidates.length} one="# candidate" other="# candidates" /></span>
                       </div>
                       <div className="flex flex-col gap-1">
-                        <label className="flex items-center gap-2 px-2 py-1.5 rounded-xl text-[13px] text-muted-light dark:text-[#8f897c] cursor-pointer hover:bg-accent/10 transition-colors">
+                        <label className="flex items-center gap-2 px-2 py-1.5 rounded-xl text-[13px] text-muted-foreground cursor-pointer hover:bg-accent/10 transition-colors">
                           <input
                             type="radio"
                             name={`ambig-${a.gristRowId}`}

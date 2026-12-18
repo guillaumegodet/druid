@@ -18,7 +18,7 @@ export const ThemeKeyAdder: React.FC<{
 
   return (
     <div className="relative w-full max-w-sm">
-      <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-lighter" />
+      <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
       <input
         className="input-soft !w-full !pl-7 py-1 text-xs"
         placeholder={placeholder}
@@ -35,7 +35,7 @@ export const ThemeKeyAdder: React.FC<{
                 onAdd(k);
                 setQuery('');
               }}
-              className="text-left px-2.5 py-1 rounded-md text-xs text-ink dark:text-[#f5f2ea] hover:bg-accent/20 dark:hover:bg-accent/15 cursor-pointer"
+              className="text-left px-2.5 py-1 rounded-md text-xs text-foreground hover:bg-accent/20 dark:hover:bg-accent/15 cursor-pointer"
             >
               {k}
             </button>

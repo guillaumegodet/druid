@@ -25,7 +25,7 @@ interface Props {
 }
 
 const MAX_CHART_ROWS = 14;
-const labelCls = 'text-[11px] uppercase tracking-[.06em] text-muted-lighter dark:text-[#8f897c]';
+const labelCls = 'text-[11px] uppercase tracking-[.06em] text-muted-foreground';
 const CLASS_DOT: Record<OrgClass, string> = {
   local: 'bg-[#2ea066]',
   other: 'bg-[#3b5bdb] dark:bg-[#5c7cfa]',
@@ -94,24 +94,24 @@ const PublicationsModal: React.FC<{ entry: AhEntry; row: TimelineRow; onClose: (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
       <div className="glass-card-strong w-full max-w-3xl p-5 flex flex-col gap-3 bg-white/95 dark:bg-[#33312c] max-h-[80vh]" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3">
-          <h4 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]"><Trans>Publications affiliated to {name}</Trans></h4>
-          <button type="button" onClick={onClose} title={t`Close`} className="p-1.5 rounded-lg text-muted-light dark:text-[#8f897c] hover:bg-ink/5 dark:hover:bg-white/10"><X className="w-4 h-4" /></button>
+          <h4 className="font-disp font-semibold text-[15px] text-foreground"><Trans>Publications affiliated to {name}</Trans></h4>
+          <button type="button" onClick={onClose} title={t`Close`} className="p-1.5 rounded-lg text-muted-foreground hover:bg-ink/5 dark:hover:bg-white/10"><X className="w-4 h-4" /></button>
         </div>
-        {truncated && <p className="text-[11px] text-muted-lighter dark:text-[#8f897c]"><Trans>Only the most recent publications of the record are kept for this list.</Trans></p>}
+        {truncated && <p className="text-[11px] text-muted-foreground"><Trans>Only the most recent publications of the record are kept for this list.</Trans></p>}
         <ul className="flex flex-col divide-y divide-ink/5 dark:divide-white/10 overflow-y-auto">
           {pubs.map((p, i) => (
             <li key={i} className="py-2 flex items-baseline gap-3 text-[13px]">
-              <span className="w-10 shrink-0 tabular-nums text-muted dark:text-[#c3beb0]">{p.y || '—'}</span>
-              <span className="flex-1 text-ink dark:text-[#f5f2ea]">{p.t || t`(untitled)`}</span>
-              <span className="shrink-0 text-[11px] text-muted-lighter dark:text-[#8f897c]">{p.s.map((x) => (x === 'graph' ? 'CRISalid' : x === 'openalex' ? 'OpenAlex' : 'Scopus')).join(' · ')}</span>
+              <span className="w-10 shrink-0 tabular-nums text-foreground-secondary">{p.y || '—'}</span>
+              <span className="flex-1 text-foreground">{p.t || t`(untitled)`}</span>
+              <span className="shrink-0 text-[11px] text-muted-foreground">{p.s.map((x) => (x === 'graph' ? 'CRISalid' : x === 'openalex' ? 'OpenAlex' : 'Scopus')).join(' · ')}</span>
               {p.doi && (
-                <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer" title={p.doi} className="shrink-0 text-muted dark:text-[#c3beb0] hover:text-ink dark:hover:text-[#f5f2ea]">
+                <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer" title={p.doi} className="shrink-0 text-foreground-secondary hover:text-foreground">
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
             </li>
           ))}
-          {!pubs.length && <li className="py-2 text-[13px] text-muted dark:text-[#c3beb0]"><Trans>No publication: this establishment only comes from ORCID.</Trans></li>}
+          {!pubs.length && <li className="py-2 text-[13px] text-foreground-secondary"><Trans>No publication: this establishment only comes from ORCID.</Trans></li>}
         </ul>
       </div>
     </div>,
@@ -187,11 +187,11 @@ export const AffiliationHistorySection: React.FC<Props> = ({ researcher, onUpdat
     <div className="glass-card p-5 flex flex-col gap-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h4 className="font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea] flex items-center gap-2">
+          <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
             <History className="w-4 h-4" /> <Trans>Career path</Trans>
           </h4>
           {entry && (
-            <p className="text-[11px] text-muted-lighter dark:text-[#8f897c]">
+            <p className="text-[11px] text-muted-foreground">
               <Trans>Computed on {computedAt} · {sourcesText}</Trans>
               {entry.incomplete.length > 0 && <> · <Trans>incomplete (source unavailable at that time)</Trans></>}
             </p>
@@ -206,9 +206,9 @@ export const AffiliationHistorySection: React.FC<Props> = ({ researcher, onUpdat
 
       {error && <p className="text-[12px] text-[#b23b3b] dark:text-[#e57373]">{error}</p>}
 
-      {state === 'loading' && <p className="text-xs text-muted dark:text-[#c3beb0]"><Trans>Loading…</Trans></p>}
+      {state === 'loading' && <p className="text-xs text-foreground-secondary"><Trans>Loading…</Trans></p>}
       {state === 'missing' && (
-        <p className="text-xs text-muted dark:text-[#c3beb0]">
+        <p className="text-xs text-foreground-secondary">
           {run?.running
             ? <Trans>Not computed yet: the weekly computation is in progress ({runDone}/{runTotal} records). Use « Refresh » to compute this record now.</Trans>
             : <Trans>Not computed yet. The path is built from the ORCID, IdHAL, IdRef, OpenAlex and Scopus identifiers of the record (see « Researcher identifiers alignment »): use « Refresh » once they are filled.</Trans>}
@@ -220,7 +220,7 @@ export const AffiliationHistorySection: React.FC<Props> = ({ researcher, onUpdat
           {(signals.length > 0 || endSuggestion || startSuggestion || reported.end || reported.start) && (
             <div className={`rounded-2xl px-4 py-3 flex flex-col gap-2 text-[13px] ${alert ? 'bg-[rgba(224,158,42,.12)] border border-[rgba(224,158,42,.35)]' : 'bg-ink/[.03] dark:bg-white/5 border border-ink/5 dark:border-white/10'}`}>
               {signals.map((s, i) => (
-                <div key={i} className="flex items-start gap-2 text-ink dark:text-[#f5f2ea]">
+                <div key={i} className="flex items-start gap-2 text-foreground">
                   {alert && i === 0 ? <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-[#ab7f10] dark:text-[#e0b04a]" /> : <Info className="w-4 h-4 mt-0.5 shrink-0 opacity-60" />}
                   <span><SignalLine s={s} /></span>
                 </div>
@@ -229,10 +229,10 @@ export const AffiliationHistorySection: React.FC<Props> = ({ researcher, onUpdat
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   {/* Once reported, the field holds the date and the suggestion disappears: keep the notice. */}
                   {reported.end
-                    ? <span className="text-[12px] text-muted dark:text-[#c3beb0]"><CalendarCheck className="inline w-3.5 h-3.5 mr-1" /><Trans>End of employment set to {reportedEnd} — save the record to keep it.</Trans></span>
+                    ? <span className="text-[12px] text-foreground-secondary"><CalendarCheck className="inline w-3.5 h-3.5 mr-1" /><Trans>End of employment set to {reportedEnd} — save the record to keep it.</Trans></span>
                     : endSuggestion && <button type="button" onClick={() => report('end', endSuggestion)} className="btn-pill text-[12px]"><Trans>Report {endSuggestion} as end of employment</Trans></button>}
                   {reported.start
-                    ? <span className="text-[12px] text-muted dark:text-[#c3beb0]"><CalendarCheck className="inline w-3.5 h-3.5 mr-1" /><Trans>Start of employment set to {reportedStart} — save the record to keep it.</Trans></span>
+                    ? <span className="text-[12px] text-foreground-secondary"><CalendarCheck className="inline w-3.5 h-3.5 mr-1" /><Trans>Start of employment set to {reportedStart} — save the record to keep it.</Trans></span>
                     : startSuggestion && <button type="button" onClick={() => report('start', startSuggestion)} className="btn-pill text-[12px]"><Trans>Report {startSuggestion} as start of employment</Trans></button>}
                 </div>
               )}
@@ -242,7 +242,7 @@ export const AffiliationHistorySection: React.FC<Props> = ({ researcher, onUpdat
           {chartRows.length > 0 ? (
             <AffiliationTimelineChart rows={chartRows} range={range} employment={employment} now={now} onRowClick={(r) => r.estIndex !== null && setOpenRow(r)} />
           ) : (
-            <p className="text-xs text-muted dark:text-[#c3beb0]"><Trans>No affiliated publication and no ORCID position found for the identifiers of this record.</Trans></p>
+            <p className="text-xs text-foreground-secondary"><Trans>No affiliated publication and no ORCID position found for the identifiers of this record.</Trans></p>
           )}
 
           {rows.length > 0 && (
@@ -262,28 +262,28 @@ export const AffiliationHistorySection: React.FC<Props> = ({ researcher, onUpdat
                     const est = r.estIndex !== null ? entry.establishments[r.estIndex] : null;
                     return (
                       <tr key={i} className={`align-top ${r.estIndex !== null ? 'cursor-pointer hover:bg-ink/[.03] dark:hover:bg-white/5' : ''}`} onClick={() => r.estIndex !== null && setOpenRow(r)}>
-                        <td className="py-2 pr-3 text-ink dark:text-[#f5f2ea]">
+                        <td className="py-2 pr-3 text-foreground">
                           <span className="inline-flex items-center gap-2">
                             <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${CLASS_DOT[r.cls]}`} aria-hidden />
                             <span>{r.name}</span>
-                            {r.country && <span className="text-[11px] text-muted-lighter dark:text-[#8f897c]">{r.country}</span>}
+                            {r.country && <span className="text-[11px] text-muted-foreground">{r.country}</span>}
                           </span>
                           {est && est.labs.length > 0 && (
-                            <div className="text-[11px] text-muted dark:text-[#c3beb0] mt-0.5 pl-[18px]">{est.labs.slice(0, 3).map((l) => `${l.name} (${l.count})`).join(' · ')}</div>
+                            <div className="text-[11px] text-foreground-secondary mt-0.5 pl-[18px]">{est.labs.slice(0, 3).map((l) => `${l.name} (${l.count})`).join(' · ')}</div>
                           )}
                         </td>
-                        <td className="py-2 pr-3 text-muted dark:text-[#c3beb0] whitespace-nowrap">
+                        <td className="py-2 pr-3 text-foreground-secondary whitespace-nowrap">
                           {r.periods.length ? r.periods.map((p, k) => <div key={k}>{p.start || '?'} – {p.end || t`ongoing`}{p.kind === 'invited' ? ` (${t`invited`})` : ''}</div>) : '—'}
                         </td>
-                        <td className="py-2 pr-3 text-muted dark:text-[#c3beb0]">{r.inScopus === 'current' ? t`current` : r.inScopus === 'history' ? t`history` : '—'}</td>
-                        <td className="py-2 pr-3 text-muted dark:text-[#c3beb0] tabular-nums">{periodText(r.first, r.last)}</td>
-                        <td className="py-2 text-right tabular-nums text-ink dark:text-[#f5f2ea]">{r.count || '—'}</td>
+                        <td className="py-2 pr-3 text-foreground-secondary">{r.inScopus === 'current' ? t`current` : r.inScopus === 'history' ? t`history` : '—'}</td>
+                        <td className="py-2 pr-3 text-foreground-secondary tabular-nums">{periodText(r.first, r.last)}</td>
+                        <td className="py-2 text-right tabular-nums text-foreground">{r.count || '—'}</td>
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
-              <p className="mt-2 text-[11px] text-muted-lighter dark:text-[#8f897c]">
+              <p className="mt-2 text-[11px] text-muted-foreground">
                 <Trans>{totalPubs} publications, {withAffiliation} with an affiliation. A publication counts for each establishment it declares, so the counts may exceed the total. National organisms (CNRS, Inserm…) are shown but never read as a departure.</Trans>
               </p>
             </div>

@@ -85,15 +85,15 @@ export const ShareDialog: React.FC<{
       >
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="font-disp font-bold text-xl text-ink dark:text-[#f5f2ea]"><Trans>Share the report</Trans></h2>
-            <p className="text-sm text-muted dark:text-[#c3beb0]">{report.name}</p>
+            <h2 className="font-disp font-bold text-xl text-foreground"><Trans>Share the report</Trans></h2>
+            <p className="text-sm text-foreground-secondary">{report.name}</p>
           </div>
           <button type="button" onClick={onClose} aria-label={t`Close`} className="p-1.5 rounded-lg hover:bg-ink/5 dark:hover:bg-white/10">
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <p className="text-xs text-muted dark:text-[#c3beb0]">
+        <p className="text-xs text-foreground-secondary">
           <Trans>Each reader sees the report computed with their own access to the data: a chart on a structure they cannot open shows as unavailable.</Trans>
         </p>
         {nominative && (
@@ -105,14 +105,14 @@ export const ShareDialog: React.FC<{
         <section className="flex flex-col gap-2">
           <h3 className="section-label"><Trans>People</Trans></h3>
           {shares.length === 0 && (
-            <p className="text-sm text-muted-light dark:text-[#8f897c]"><Trans>Not shared with anyone yet.</Trans></p>
+            <p className="text-sm text-muted-foreground"><Trans>Not shared with anyone yet.</Trans></p>
           )}
           <ul className="flex flex-col gap-1">
             {shares.map((s) => (
               <li key={s.grantee} className="flex items-center gap-2 text-sm">
                 <span className="flex-1 truncate">
                   {labelOf.get(s.grantee) ?? s.grantee}
-                  {labelOf.has(s.grantee) && <span className="text-xs text-muted-light"> · {s.grantee}</span>}
+                  {labelOf.has(s.grantee) && <span className="text-xs text-muted-foreground"> · {s.grantee}</span>}
                 </span>
                 <select
                   className={selectCls}
@@ -161,7 +161,7 @@ export const ShareDialog: React.FC<{
             <input type="checkbox" className="mt-1" checked={instanceWide} onChange={(e) => setInstanceWide(e.target.checked)} />
             <span>
               <Trans>Visible to every user of this instance</Trans>
-              <span className="block text-xs text-muted-light dark:text-[#8f897c]"><Trans>Read only; anyone can duplicate it to make their own version.</Trans></span>
+              <span className="block text-xs text-muted-foreground"><Trans>Read only; anyone can duplicate it to make their own version.</Trans></span>
             </span>
           </label>
           {isSuperAdmin() && (
@@ -169,7 +169,7 @@ export const ShareDialog: React.FC<{
               <input type="checkbox" className="mt-1" checked={template} onChange={(e) => setTemplate(e.target.checked)} />
               <span>
                 <Trans>Publish as a template of the instance</Trans>
-                <span className="block text-xs text-muted-light dark:text-[#8f897c]"><Trans>Offered to everyone in « New report », on the structure and period they choose.</Trans></span>
+                <span className="block text-xs text-muted-foreground"><Trans>Offered to everyone in « New report », on the structure and period they choose.</Trans></span>
               </span>
             </label>
           )}
@@ -186,7 +186,7 @@ export const ShareDialog: React.FC<{
           </button>
         </div>
 
-        {error && <p className="text-sm text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
+        {error && <p className="text-sm text-destructive">{error}</p>}
         <div className="flex justify-end gap-2">
           <button type="button" onClick={onClose} className="btn-pill h-9 px-4 text-[13px]"><Trans>Cancel</Trans></button>
           <button type="button" onClick={() => void save()} disabled={saving} className="btn-pill-dark h-9 px-4 text-[13px] disabled:opacity-40">

@@ -75,7 +75,7 @@ export const TaskForm: React.FC<Props> = ({ researchers, initialResearcher = nul
     }
   };
 
-  const labelCls = 'block text-xs text-muted-lighter dark:text-[#8f897c] mb-1';
+  const labelCls = 'block text-xs text-muted-foreground mb-1';
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-xs p-4" role="dialog" aria-modal="true">
       <div className="w-full max-w-2xl max-h-[92vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden">
@@ -83,11 +83,11 @@ export const TaskForm: React.FC<Props> = ({ researchers, initialResearcher = nul
           <div className="flex items-center gap-3">
             <ClipboardList className="w-5 h-5 text-ink dark:text-accent" />
             <div>
-              <h2 className="font-disp text-lg font-bold tracking-tight text-ink dark:text-[#f5f2ea]"><Trans>New task</Trans></h2>
-              <p className="text-[12px] text-muted-light dark:text-[#8f897c]"><Trans>Something to do outside Druid (IdRef, ORCID, HAL, OpenAlex, Scopus, HR)</Trans></p>
+              <h2 className="font-disp text-lg font-bold tracking-tight text-foreground"><Trans>New task</Trans></h2>
+              <p className="text-[12px] text-muted-foreground"><Trans>Something to do outside Druid (IdRef, ORCID, HAL, OpenAlex, Scopus, HR)</Trans></p>
             </div>
           </div>
-          <button onClick={onClose} className="p-2 rounded-full hover:bg-ink/5 dark:hover:bg-white/10 text-muted dark:text-[#8f897c]"><X className="w-5 h-5" /></button>
+          <button onClick={onClose} className="p-2 rounded-full hover:bg-ink/5 dark:hover:bg-white/10 text-muted-foreground"><X className="w-5 h-5" /></button>
         </header>
 
         <div className="px-6 py-5 space-y-4 overflow-auto">
@@ -115,17 +115,17 @@ export const TaskForm: React.FC<Props> = ({ researchers, initialResearcher = nul
                       <button
                         type="button"
                         onClick={() => { setResearcher(r); setQuery(r.displayName); }}
-                        className="w-full text-left px-3.5 py-2 text-[13px] hover:bg-accent/10 text-ink dark:text-[#f5f2ea] flex justify-between gap-3"
+                        className="w-full text-left px-3.5 py-2 text-[13px] hover:bg-accent/10 text-foreground flex justify-between gap-3"
                       >
                         <span className="font-semibold">{r.displayName}</span>
-                        <span className="text-muted-light dark:text-[#8f897c] truncate">{r.affiliations[0]?.structureName || ''}{r.uid ? ` · ${r.uid}` : ''}</span>
+                        <span className="text-muted-foreground truncate">{r.affiliations[0]?.structureName || ''}{r.uid ? ` · ${r.uid}` : ''}</span>
                       </button>
                     </li>
                   ))}
                 </ul>
               )}
               {!researcher && query.trim() && suggestions.length === 0 && (
-                <p className="mt-1 text-[11px] text-muted-light dark:text-[#8f897c]"><Trans>No record selected — the task will be created without a researcher link (badge « to complete »).</Trans></p>
+                <p className="mt-1 text-[11px] text-muted-foreground"><Trans>No record selected — the task will be created without a researcher link (badge « to complete »).</Trans></p>
               )}
             </div>
             <div>
@@ -157,7 +157,7 @@ export const TaskForm: React.FC<Props> = ({ researchers, initialResearcher = nul
               <AssigneeSelect value={assignee} onChange={setAssignee} />
             </div>
           </div>
-          {error && <p className="text-[13px] font-semibold text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
+          {error && <p className="text-[13px] font-semibold text-destructive">{error}</p>}
         </div>
 
         <div className="px-6 py-4 border-t border-ink/5 dark:border-white/5 flex justify-end gap-2.5">

@@ -419,7 +419,7 @@ const OpenApcSubTab: React.FC<{ data: OpenApcData }> = ({ data }) => {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-muted dark:text-[#c3beb0] px-1">
+      <p className="text-sm text-foreground-secondary px-1">
         <Trans>
           Amounts <strong>actually paid</strong> by {data.institution}, taken from the accounting system (<strong>SIFAC</strong>) and aggregated by the <strong>Couperin</strong> consortium via <a href={data.sourceUrl} target="_blank" rel="noreferrer" className="underline">OpenAPC</a>. This is the most reliable source for actual APC spending — mostly “gold” APCs (natively open access journals: MDPI, Frontiers, PLoS…), complementary to the Elsevier agreement (hybrid). Period {data.yearMin}–{data.yearMax}.
         </Trans>
@@ -451,10 +451,10 @@ const OpenApcSubTab: React.FC<{ data: OpenApcData }> = ({ data }) => {
       <div className="glass-card flex flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
           <div>
-            <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+            <h3 className="font-disp font-semibold text-[15px] text-foreground">
               <Trans>Details of APCs paid</Trans>
             </h3>
-            <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               <Plural value={rows.length} one="# payment" other="# payments" /> — <Trans>source OpenAPC / SIFAC</Trans>
             </p>
           </div>
@@ -465,7 +465,7 @@ const OpenApcSubTab: React.FC<{ data: OpenApcData }> = ({ data }) => {
         <div className="overflow-x-auto px-2 pb-2">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-light dark:text-[#8f897c]">
+              <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
                 <th className="px-3 py-2 w-14"><Trans>Year</Trans></th>
                 <th className="px-3 py-2 w-28 text-right"><Trans>Paid</Trans></th>
                 <th className="px-3 py-2 w-24"><Trans>Type</Trans></th>
@@ -476,11 +476,11 @@ const OpenApcSubTab: React.FC<{ data: OpenApcData }> = ({ data }) => {
             <tbody>
               {pageRows.map((r, i) => (
                 <tr key={`${r.doi ?? r.journal}-${i}`} className="border-t border-ink/5 dark:border-white/5 align-top">
-                  <td className="px-3 py-2 font-semibold text-ink dark:text-[#f5f2ea]">{r.year ?? '—'}</td>
-                  <td className="px-3 py-2 text-right font-semibold text-ink dark:text-[#f5f2ea] whitespace-nowrap">{eur(r.euro)}</td>
-                  <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{r.hybrid ? tr`hybrid` : 'gold'}</td>
-                  <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{r.publisher}</td>
-                  <td className="px-3 py-2 text-ink dark:text-[#f5f2ea]">
+                  <td className="px-3 py-2 font-semibold text-foreground">{r.year ?? '—'}</td>
+                  <td className="px-3 py-2 text-right font-semibold text-foreground whitespace-nowrap">{eur(r.euro)}</td>
+                  <td className="px-3 py-2 text-foreground-secondary">{r.hybrid ? tr`hybrid` : 'gold'}</td>
+                  <td className="px-3 py-2 text-foreground-secondary">{r.publisher}</td>
+                  <td className="px-3 py-2 text-foreground">
                     {r.doi ? (
                       <a href={doiUrl(r.doi) ?? undefined} target="_blank" rel="noreferrer" className="hover:underline">{r.journal}</a>
                     ) : r.journal}
@@ -583,12 +583,12 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
       {/* ─────────────── Sub-tab 1: OpenAlex estimate ────────────────────── */}
       {sub === 'estimation' &&
         (agg.pubs.length === 0 ? (
-          <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+          <div className="glass-card p-6 text-sm text-muted-foreground">
             <Trans>No publication with an estimated APC in the selection.</Trans>
           </div>
         ) : (
           <>
-            <p className="text-sm text-muted dark:text-[#c3beb0] px-1">
+            <p className="text-sm text-foreground-secondary px-1">
               <Trans>
                 <strong>Estimate modelled by OpenAlex</strong> (all publishers): journal list price, or amount paid when known. OpenAlex <em>does not indicate who paid the fees</em> — an overview with no certainty about the payer or the actual spending (see the other sub-tabs for ground truth). Amounts converted to euros (foreign currencies converted from USD at ~€0.92).
               </Trans>
@@ -631,12 +631,12 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
       {/* ─────────────── Sub-tab 2: publisher agreements (Elsevier) ──────────────── */}
       {sub === 'deal' &&
         (!hasDeal ? (
-          <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+          <div className="glass-card p-6 text-sm text-muted-foreground">
             <Trans>No article under a publisher agreement in the selection. (Elsevier for now; other publishers will follow.)</Trans>
           </div>
         ) : (
           <>
-            <p className="text-sm text-muted dark:text-[#c3beb0] px-1">
+            <p className="text-sm text-foreground-secondary px-1">
               <Trans>
                 <strong>Elsevier transformative agreement</strong> (Couperin): ground truth from the publisher report — the Nantes U corresponding author triggered the agreement (<em>confirmed payer</em>). The APC is <em>covered by the national subscription</em>, paid as a lump sum by the universities (~€390k/year for Nantes U): it is not a per-article payment. The <em>list value</em> is the cumulative publisher list price (raw reference value, <strong>not a cost avoided</strong>); the <em>actual residual cost</em> is what remains invoiced after the discount (≈ 0 for most). “Non-OA” articles are those where the author declined open access (no APC), kept for monitoring. Amounts in euros.
               </Trans>
@@ -645,7 +645,7 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
             <div className="glass-card px-5 pt-4 pb-4">
               <div className="flex items-center gap-2 mb-3">
                 <BadgeCheck className="w-4 h-4" style={{ color: t.series[1] }} />
-                <h3 className="font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea]">
+                <h3 className="font-disp font-semibold text-[14px] text-foreground">
                   <Trans>Elsevier transformative agreement · Nantes U confirmed payer</Trans>
                 </h3>
               </div>
@@ -687,10 +687,10 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
             <div className="glass-card flex flex-col">
               <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
                 <div>
-                  <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+                  <h3 className="font-disp font-semibold text-[15px] text-foreground">
                     <Trans>Details of articles under publisher agreement</Trans>
                   </h3>
-                  <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+                  <p className="text-xs text-muted-foreground mt-0.5">
                     <Plural value={dealRows.length} one="# Elsevier article, sorted by decreasing amount" other="# Elsevier articles, sorted by decreasing amount" />
                   </p>
                 </div>
@@ -701,7 +701,7 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
         <div className="overflow-x-auto px-2 pb-2">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-light dark:text-[#8f897c]">
+              <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
                 <th className="px-3 py-2 w-14"><Trans>Year</Trans></th>
                 <th className="px-3 py-2 w-56"><Trans>Journal</Trans></th>
                 <th className="px-3 py-2 w-32 text-right"><Trans>APC amount</Trans></th>
@@ -716,14 +716,14 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
             <tbody>
               {pageRows.map((p, i) => (
                 <tr key={`${p.doi ?? p.title}-${i}`} className="border-t border-ink/5 dark:border-white/5 align-top">
-                  <td className="px-3 py-2 font-semibold text-ink dark:text-[#f5f2ea]">{p.year}</td>
-                  <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{p.journal ?? '—'}</td>
-                  <td className="px-3 py-2 text-right font-semibold text-ink dark:text-[#f5f2ea] whitespace-nowrap">
+                  <td className="px-3 py-2 font-semibold text-foreground">{p.year}</td>
+                  <td className="px-3 py-2 text-foreground-secondary">{p.journal ?? '—'}</td>
+                  <td className="px-3 py-2 text-right font-semibold text-foreground whitespace-nowrap">
                     {(() => {
                       const dl = p.publisherDeal;
                       if (dl && dl.model === 'subscription')
                         return (
-                          <span className="text-muted-light dark:text-[#8f897c] font-normal" title={tr`Non-OA: the author declined open access — no APC`}>
+                          <span className="text-muted-foreground font-normal" title={tr`Non-OA: the author declined open access — no APC`}>
                             0 €
                           </span>
                         );
@@ -733,7 +733,7 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
                           <>
                             <div>{dl.listAmountEur != null ? eur(dl.listAmountEur) : oa != null ? eur(oa) : '—'}</div>
                             {dl.paidAfterDiscountEur != null && (
-                              <div className="text-[11px] font-normal text-muted-light dark:text-[#8f897c]">
+                              <div className="text-[11px] font-normal text-muted-foreground">
                                 <Trans>residual {eur(dl.paidAfterDiscountEur)}</Trans>
                               </div>
                             )}
@@ -747,7 +747,7 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
                   <td className="px-3 py-2">
                     {(() => {
                       const dl = p.publisherDeal;
-                      if (!dl) return <span className="text-muted-light dark:text-[#8f897c]">—</span>;
+                      if (!dl) return <span className="text-muted-foreground">—</span>;
                       if (isDealOa(dl))
                         return (
                           <span className="inline-flex flex-col gap-0.5">
@@ -759,28 +759,28 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
                               <BadgeCheck className="w-3.5 h-3.5" /> <Trans>Nantes U payer</Trans>
                             </span>
                             {dl.agreement && (
-                              <span className="text-[10px] text-muted-light dark:text-[#8f897c]">{dl.agreement}</span>
+                              <span className="text-[10px] text-muted-foreground">{dl.agreement}</span>
                             )}
                           </span>
                         );
                       return (
-                        <span className="inline-flex items-center gap-1 text-[11px] text-muted-light dark:text-[#8f897c] whitespace-nowrap" title={tr`Elsevier article under agreement, published non-OA (no APC)`}>
+                        <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground whitespace-nowrap" title={tr`Elsevier article under agreement, published non-OA (no APC)`}>
                           <Ban className="w-3.5 h-3.5" /> Elsevier · non-OA
                         </span>
                       );
                     })()}
                   </td>
-                  <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">
+                  <td className="px-3 py-2 text-foreground-secondary">
                     {p.apcDetail?.correspondingAuthors.join(', ') || '—'}
                   </td>
-                  <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">
+                  <td className="px-3 py-2 text-foreground-secondary">
                     {p.apcDetail?.correspondingInstitutions.join(', ') || '—'}
                   </td>
-                  <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{authorsOf(p) || '—'}</td>
-                  <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">
+                  <td className="px-3 py-2 text-foreground-secondary">{authorsOf(p) || '—'}</td>
+                  <td className="px-3 py-2 text-foreground-secondary">
                     {p.oaStatus ? oaLabel(p.oaStatus) : '—'}
                   </td>
-                  <td className="px-3 py-2 text-ink dark:text-[#f5f2ea]">
+                  <td className="px-3 py-2 text-foreground">
                     <DoiTitle title={p.title} doi={p.doi} />
                   </td>
                 </tr>

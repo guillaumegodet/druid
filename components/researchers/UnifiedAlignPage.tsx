@@ -80,7 +80,7 @@ const HalRolePill: React.FC<{ role: 'primary' | 'secondary' | null }> = ({ role 
   if (!role) return null;
   return role === 'primary'
     ? <span className="self-center shrink-0 px-2 py-0.5 rounded-full bg-ink text-white dark:bg-[#f5f2ea] dark:text-ink text-[10.5px] font-bold" title={t`Primary IdHAL_i: the one harvested by CRISalid`}><Trans>primary</Trans></span>
-    : <span className="self-center shrink-0 px-2 py-0.5 rounded-full border border-ink/20 dark:border-white/20 text-[10.5px] font-bold text-muted dark:text-[#8f897c]" title={t`Secondary IdHAL_i: kept in the record, not harvested`}><Trans>secondary</Trans></span>;
+    : <span className="self-center shrink-0 px-2 py-0.5 rounded-full border border-ink/20 dark:border-white/20 text-[10.5px] font-bold text-muted-foreground" title={t`Secondary IdHAL_i: kept in the record, not harvested`}><Trans>secondary</Trans></span>;
 };
 
 const isStrongScore = (f: NonNullable<PersonAlignCell['fill']>[number]) => !!(f.matchedIds?.length || f.score === 'fort');
@@ -128,7 +128,7 @@ const SourcePastille: React.FC<{
     const fill = cell.fill || [];
     const strong = fill.some(isStrongScore);
     const tone = strong
-      ? 'bg-[rgba(46,160,102,.14)] text-[#1f7a4d] dark:bg-[rgba(46,160,102,.18)] dark:text-[#5fd39a] border border-transparent'
+      ? 'bg-[rgba(46,160,102,.14)] text-success dark:bg-[rgba(46,160,102,.18)] border border-transparent'
       : 'bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15';
     if (fill.length === 1) {
       const key = unifiedFillKey(rowId, src, unifiedCandidateId(src, fill[0].candidate));
@@ -152,7 +152,7 @@ const SourcePastille: React.FC<{
   }
   if (cell.status === 'arbitrate') {
     const title = t`Name mismatch between the record and its IdRef entry — confirm or detach`;
-    return <button onClick={onToggleOpen} title={title} aria-label={title} className={`${base} ${cell.arbitrate?.suspect ? 'bg-[rgba(214,69,69,.14)] text-[#b23b3b] dark:text-[#f08c8c]' : 'bg-[rgba(231,111,154,.15)] text-[#a3436a] dark:bg-[rgba(231,111,154,.2)] dark:text-[#e88fb0]'}`}><GitCompare className="w-3.5 h-3.5 shrink-0" /><span className="ua-text">{t`name mismatch`}</span>{warn}</button>;
+    return <button onClick={onToggleOpen} title={title} aria-label={title} className={`${base} ${cell.arbitrate?.suspect ? 'bg-[rgba(214,69,69,.14)] text-destructive' : 'bg-[rgba(231,111,154,.15)] text-[#a3436a] dark:bg-[rgba(231,111,154,.2)] dark:text-[#e88fb0]'}`}><GitCompare className="w-3.5 h-3.5 shrink-0" /><span className="ua-text">{t`name mismatch`}</span>{warn}</button>;
   }
   if (cell.status === 'redirect') {
     const title = t`IdRef entry merged/replaced by ABES — update the PPN`;
@@ -166,7 +166,7 @@ const SourcePastille: React.FC<{
     const title = t`Already filled in: ${(cell.existing || []).join(', ')}`;
     return (
       <button onClick={onToggleOpen} title={title} aria-label={title}
-        className={`${base} bg-[rgba(46,160,102,.10)] text-[#1f7a4d]/80 dark:text-[#5fd39a]/80`}>
+        className={`${base} bg-[rgba(46,160,102,.10)] text-success/80`}>
         <Check className="w-3.5 h-3.5 shrink-0" /><span className="ua-text">{t`filled in`}</span>
       </button>
     );
@@ -183,12 +183,12 @@ const RedirectionCard: React.FC<{ r: Redirection; applying: boolean; onUpdatePpn
   const { t } = useLingui();
   return (
     <div className={`rounded-card border px-4 py-3 text-[12.5px] ${r.nameMismatch ? 'border-[rgba(224,158,42,.4)] bg-[rgba(224,158,42,.12)] dark:bg-[rgba(224,158,42,.1)]' : 'border-ink/10 dark:border-white/15 bg-white/70 dark:bg-white/5'}`}>
-      <p className="text-muted dark:text-[#8f897c] mb-2"><Trans>The directory's IdRef points to a record merged or removed by ABES: IdRef redirects to the record replacing it. “Update” replaces the old PPN with the new one.</Trans></p>
+      <p className="text-muted-foreground mb-2"><Trans>The directory's IdRef points to a record merged or removed by ABES: IdRef redirects to the record replacing it. “Update” replaces the old PPN with the new one.</Trans></p>
       <div className="flex flex-wrap items-center gap-2">
-        <a href={`https://www.idref.fr/${r.ppn}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11px] font-bold text-muted dark:text-[#8f897c] line-through hover:underline">
+        <a href={`https://www.idref.fr/${r.ppn}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11px] font-bold text-muted-foreground line-through hover:underline">
           <Link2 className="w-3 h-3" /> {r.ppn}
         </a>
-        <ArrowRight className="w-3.5 h-3.5 text-muted-light dark:text-[#8f897c]" />
+        <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
         <a href={`https://www.idref.fr/${r.newPpn}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11px] font-bold text-ink dark:text-[#e7e2d6] hover:underline">
           <Link2 className="w-3 h-3" /> {r.newPpn}
         </a>
@@ -206,7 +206,7 @@ const RedirectionCard: React.FC<{ r: Redirection; applying: boolean; onUpdatePpn
           <AlertTriangle className="w-3.5 h-3.5" /> <Trans>Name mismatch: the replacement record does not carry the directory name — check that it is the same person.</Trans>
         </div>
       )}
-      {!r.candidate && <div className="mt-1 text-[12px] text-muted dark:text-[#8f897c]"><Trans>Replacement record unreadable during the run — check on IdRef before updating.</Trans></div>}
+      {!r.candidate && <div className="mt-1 text-[12px] text-muted-foreground"><Trans>Replacement record unreadable during the run — check on IdRef before updating.</Trans></div>}
     </div>
   );
 };
@@ -263,7 +263,7 @@ const SourceDrawer: React.FC<DrawerProps> = ({ src, row, cell, selected, onToggl
   return (
     <div className="space-y-4">
       {!!cell.existing?.length && !cell.arbitrate && !cell.redirection && (
-        <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-muted dark:text-[#8f897c]">
+        <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-muted-foreground">
           <Trans>Already in the Directory:</Trans>
           {isMulti ? <ExistingPill ids={cell.existing} /> : <span className="font-mono text-ink dark:text-[#e7e2d6]">{cell.existing.join(' | ')}</span>}
         </div>
@@ -297,7 +297,7 @@ const SourceDrawer: React.FC<DrawerProps> = ({ src, row, cell, selected, onToggl
 
       {cell.ambiguous && (
         <div className="space-y-1">
-          <p className="text-[11px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c]">
+          <p className="text-[11px] font-bold uppercase tracking-[.09em] text-muted-foreground">
             <Trans>Ambiguous — decide</Trans> · <Plural value={cell.ambiguous.candidates.length} one="# candidate" other="# candidates" />
           </p>
           {cell.ambiguous.candidates.map((c) => {
@@ -317,7 +317,7 @@ const SourceDrawer: React.FC<DrawerProps> = ({ src, row, cell, selected, onToggl
             );
           })}
           {!isMulti && (
-            <label className="flex items-center gap-2 cursor-pointer p-2 rounded-xl text-[12px] font-semibold text-muted-light dark:text-[#8f897c] hover:bg-accent/10 transition-colors">
+            <label className="flex items-center gap-2 cursor-pointer p-2 rounded-xl text-[12px] font-semibold text-muted-foreground hover:bg-accent/10 transition-colors">
               <input type="radio" name={`amb-${ambKey}`} checked={!chosenIds.length} onChange={() => onClearChoice(ambKey)} className="accent-[#1c1b19] dark:accent-[#f4d24a]" />
               <Trans>Ignore (write nothing)</Trans>
             </label>
@@ -337,10 +337,10 @@ const SourceDrawer: React.FC<DrawerProps> = ({ src, row, cell, selected, onToggl
             <div key={i} className="rounded-card border border-[rgba(224,158,42,.4)] bg-[rgba(224,158,42,.12)] dark:bg-[rgba(224,158,42,.1)] px-3 py-2 text-[12.5px]">
               <div className="flex flex-wrap items-center gap-2">
                 <AlertTriangle className="w-3.5 h-3.5 text-[#8a6113] dark:text-[#f0c266]" />
-                <span className="font-semibold text-ink dark:text-[#f5f2ea]">{c.reason}</span>
+                <span className="font-semibold text-foreground">{c.reason}</span>
                 {c.candidate && <CandidateLink src={src} c={c.candidate} />}
               </div>
-              <div className="text-muted dark:text-[#8f897c]">{c.detail}</div>
+              <div className="text-muted-foreground">{c.detail}</div>
             </div>
           ))}
         </div>
@@ -623,7 +623,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
   const generatedAt = fmtDateTime(diff?.generatedAt);
   const melees = useMemo<ReviewMixedItem[]>(() => sources.flatMap((s) => diff?.melees?.[s] || []), [diff, sources]);
   const groupBtn = (g: AlignGroup, icon: React.ReactNode, label: React.ReactNode, title?: string) => (
-    <button onClick={() => setGroup(g)} title={title} className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-disp text-[13px] font-semibold transition-colors ${group === g ? 'bg-ink text-white dark:bg-accent dark:text-ink shadow-nav-active' : 'text-muted dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea]'}`}>
+    <button onClick={() => setGroup(g)} title={title} className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-disp text-[13px] font-semibold transition-colors ${group === g ? 'bg-ink text-white dark:bg-accent dark:text-ink shadow-nav-active' : 'text-muted-foreground hover:text-foreground'}`}>
       {icon} {label}
     </button>
   );
@@ -638,15 +638,15 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
           <div className="flex items-center gap-3">
             <Sparkles className="page-header-icon w-7 h-7 text-[#7048e8] dark:text-[#9a7bff]" />
             <div>
-              <h1 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-ink dark:text-[#f5f2ea] leading-none">{structuresTab ? <Trans>Structure identifier alignment</Trans> : <Trans>Researcher identifier alignment</Trans>}</h1>
-              <p className="page-header-sub text-[15px] text-muted dark:text-[#8f897c] mt-1.5">{structuresTab ? <Trans>RNSR · ROR · HAL · OpenAlex · IdRef · Wikidata — one row per lab, one column per identifier</Trans> : <Trans>IdRef · ORCID · HAL · OpenAlex · Scopus — one row per person, one column per identifier</Trans>}</p>
+              <h1 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-foreground leading-none">{structuresTab ? <Trans>Structure identifier alignment</Trans> : <Trans>Researcher identifier alignment</Trans>}</h1>
+              <p className="page-header-sub text-[15px] text-muted-foreground mt-1.5">{structuresTab ? <Trans>RNSR · ROR · HAL · OpenAlex · IdRef · Wikidata — one row per lab, one column per identifier</Trans> : <Trans>IdRef · ORCID · HAL · OpenAlex · Scopus — one row per person, one column per identifier</Trans>}</p>
             </div>
             <HelpButton path={structuresTab ? '/guides/identifiants/aligner-les-structures/' : VIEW_HELP[ViewState.UNIFIED_ALIGN]} />
           </div>
           {structuresWritable !== null && (
             <div className="flex items-center gap-1 rounded-3xl bg-white/70 dark:bg-white/10 backdrop-blur-xl border border-white/70 dark:border-white/15 p-1 shadow-soft">
               {([['people', <Users key="p" className="w-3.5 h-3.5" />, t`People`], ['structures', <Building2 key="s" className="w-3.5 h-3.5" />, t`Structures`]] as ['people' | 'structures', React.ReactNode, string][]).map(([k, icon, label]) => (
-                <button key={k} onClick={() => setTab(k)} className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-disp text-[13px] font-semibold transition-colors ${tab === k ? 'bg-ink text-white dark:bg-accent dark:text-ink shadow-nav-active' : 'text-muted dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea]'}`}>{icon} {label}</button>
+                <button key={k} onClick={() => setTab(k)} className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-disp text-[13px] font-semibold transition-colors ${tab === k ? 'bg-ink text-white dark:bg-accent dark:text-ink shadow-nav-active' : 'text-muted-foreground hover:text-foreground'}`}>{icon} {label}</button>
               ))}
             </div>
           )}
@@ -655,7 +655,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
         <div className="flex flex-wrap items-center gap-2">
           {(['search', 'verify'] as AlignMode[]).map((m) => (
             <button key={m} onClick={() => onModeChange(m)} disabled={anyRunning}
-              className={`inline-flex items-center h-10 px-4 rounded-full font-disp text-[13px] font-semibold transition-colors disabled:opacity-50 ${mode === m ? 'bg-accent border border-accent-strong text-ink' : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted dark:text-[#8f897c] hover:bg-white dark:hover:bg-white/15'}`}>
+              className={`inline-flex items-center h-10 px-4 rounded-full font-disp text-[13px] font-semibold transition-colors disabled:opacity-50 ${mode === m ? 'bg-accent border border-accent-strong text-ink' : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted-foreground hover:bg-white dark:hover:bg-white/15'}`}>
               {t(MODE_LABEL[m])}
             </button>
           ))}
@@ -682,7 +682,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
         </div>
         )}
         {!structuresTab && progress && (
-          <div className="flex flex-wrap gap-3 mt-2 text-[11px] font-semibold text-muted dark:text-[#8f897c]">
+          <div className="flex flex-wrap gap-3 mt-2 text-[11px] font-semibold text-muted-foreground">
             {sources.map((s) => {
               const p = progress[s];
               if (!p) return null;
@@ -721,7 +721,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
         {!diff ? (
           <div className="flex flex-col items-center justify-center py-24 text-muted-faint gap-3">
             <RefreshCw className="w-8 h-8 animate-spin" />
-            <p className="text-[13px] font-semibold text-muted dark:text-[#8f897c]">{t`Loading the unified view…`}</p>
+            <p className="text-[13px] font-semibold text-muted-foreground">{t`Loading the unified view…`}</p>
           </div>
         ) : (
           <>
@@ -741,9 +741,9 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
               ))}
             </div>
             {(srcFilter || kindFilter || familyFilter) && (
-              <p className="text-[12px] font-semibold text-muted dark:text-[#8f897c] -mt-3 mb-4">
+              <p className="text-[12px] font-semibold text-muted-foreground -mt-3 mb-4">
                 <Trans>Filtered view</Trans>{familyFilter ? ` · ${familyLabel(familyFilter)}` : ''}{srcFilter ? ` · ${SOURCE_LABEL[srcFilter]}` : ''}{kindFilter ? ` · ${{ strong: t`candidates to check`, ambiguous: t`ambiguous`, arbitrate: t`name mismatches / replaced entries`, conflict: t`conflicts` }[kindFilter]}` : ''}
-                {' '}<button type="button" onClick={() => { setSrcFilter(''); setKindFilter(''); setFamilyFilter(''); }} className="underline hover:text-ink dark:hover:text-[#f5f2ea]"><Trans>Reset</Trans></button>
+                {' '}<button type="button" onClick={() => { setSrcFilter(''); setKindFilter(''); setFamilyFilter(''); }} className="underline hover:text-foreground"><Trans>Reset</Trans></button>
               </p>
             )}
 
@@ -754,7 +754,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
               </div>
 
               {strongKeys.length > 0 && (
-                <button onClick={toggleAllStrong} className="flex items-center gap-1.5 text-[12px] font-semibold text-[#1f7a4d] dark:text-[#5fd39a] hover:underline transition-colors">
+                <button onClick={toggleAllStrong} className="flex items-center gap-1.5 text-[12px] font-semibold text-success hover:underline transition-colors">
                   {allStrongSelected ? <CheckSquare className="w-4 h-4" /> : <Square className="w-4 h-4" />}
                   {allStrongSelected ? t`Uncheck all strong candidates` : t`Check all strong candidates`} ({strongKeys.filter((k) => selected.has(k)).length}/{strongKeys.length})
                 </button>
@@ -767,13 +767,13 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
                   {/* One column per source: the header names the source, the badges say the state. No
                       overflow wrapper here: it would break the sticky header (own scroll context). */}
                   <div>
-                  <div className="grid unified-grid sticky -top-4 max-md:top-0 z-10 rounded-t-card items-center px-3 py-2 bg-[#f3efe4] dark:bg-[#24231f] border-b border-ink/8 dark:border-white/10 text-[10.5px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c]"
+                  <div className="grid unified-grid sticky -top-4 max-md:top-0 z-10 rounded-t-card items-center px-3 py-2 bg-[#f3efe4] dark:bg-[#24231f] border-b border-ink/8 dark:border-white/10 text-[10.5px] font-bold uppercase tracking-[.09em] text-muted-foreground"
                     style={{ '--src-count': sources.length } as React.CSSProperties}>
                     <span />
                     <span><Trans>Person</Trans></span>
                     {sources.map((s) => (
                       <button key={s} type="button" onClick={() => setSrcFilter((f) => (f === s ? '' : s))} title={srcFilter === s ? t`Remove the source filter` : t`Only records with something to do on ${SOURCE_LABEL[s]}`}
-                        className={`text-center rounded-full py-0.5 transition-colors ${srcFilter === s ? 'bg-ink text-white dark:bg-accent dark:text-ink' : srcFilter ? 'opacity-40 hover:opacity-100' : 'hover:text-ink dark:hover:text-[#f5f2ea]'}`}>
+                        className={`text-center rounded-full py-0.5 transition-colors ${srcFilter === s ? 'bg-ink text-white dark:bg-accent dark:text-ink' : srcFilter ? 'opacity-40 hover:opacity-100' : 'hover:text-foreground'}`}>
                         <span className="ua-text">{SOURCE_LABEL[s]}</span><span className="ua-icon justify-center">{SOURCE_SHORT[s]}</span> <span className={`ua-text font-mono normal-case tracking-normal ${srcFilter === s ? 'opacity-80' : 'text-muted-faint'}`}>{sourceCounts[s]}</span>
                       </button>
                     ))}
@@ -793,12 +793,12 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
                           </button>
                           <div className="min-w-0 pr-3">
                             <div className="flex items-center gap-2 min-w-0">
-                              {quick && <span className="inline-flex shrink-0" title={t`Identifier already shared by the record and the profile — near certainty`}><Zap className="w-4 h-4 text-[#1f7a4d] dark:text-[#5fd39a]" /></span>}
+                              {quick && <span className="inline-flex shrink-0" title={t`Identifier already shared by the record and the profile — near certainty`}><Zap className="w-4 h-4 text-success" /></span>}
                               {/* Opens the researcher record in a new tab (membership dates, identifiers…) while
                                   the candidates stay on screen. ?id=G-<row> is the deep link App.tsx resolves. */}
                               <a href={`${window.location.pathname}?page=RESEARCHER_DETAIL&id=${encodeURIComponent(row.id)}`} target="_blank" rel="noreferrer"
                                 title={t`Open the researcher record in a new tab`}
-                                className="group/name inline-flex items-center gap-1 min-w-0 font-disp text-[15px] font-semibold text-ink dark:text-[#f5f2ea] hover:underline">
+                                className="group/name inline-flex items-center gap-1 min-w-0 font-disp text-[15px] font-semibold text-foreground hover:underline">
                                 <span className="truncate">{row.displayName || '—'}</span>
                                 <ExternalLink className="w-3.5 h-3.5 shrink-0 text-muted-faint opacity-0 group-hover/name:opacity-100 transition-opacity" />
                               </a>
@@ -816,7 +816,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
                         </div>
                         {rowOpenSrc && openCell && (
                           <div className="px-3 sm:px-5 pb-4 sm:pl-12 pt-3 border-t border-ink/5 dark:border-white/5 bg-white/50 dark:bg-white/[.03]">
-                            <div className="text-[10.5px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c] mb-2">{SOURCE_LABEL[rowOpenSrc]} — {row.displayName}</div>
+                            <div className="text-[10.5px] font-bold uppercase tracking-[.09em] text-muted-foreground mb-2">{SOURCE_LABEL[rowOpenSrc]} — {row.displayName}</div>
                             <SourceDrawer src={rowOpenSrc} row={row} cell={openCell} selected={selected} onToggleSelect={toggleSelect}
                               chosen={chosen} onChoose={onChoose} onClearChoice={onClearChoice}
                               decision={decisions[rowSourceKey(row.id, rowOpenSrc)]}
@@ -854,7 +854,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
       )}
 
       {toast && (
-        <div className="fixed bottom-4 right-4 z-50 flex items-center gap-2 px-5 py-3 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft text-[13px] font-semibold text-ink dark:text-[#f5f2ea]">
+        <div className="fixed bottom-4 right-4 z-50 flex items-center gap-2 px-5 py-3 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft text-[13px] font-semibold text-foreground">
           <Check className="w-4 h-4 text-[#2ea066] dark:text-[#5fd39a]" /> {toast}
         </div>
       )}

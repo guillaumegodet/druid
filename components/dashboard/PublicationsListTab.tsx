@@ -32,7 +32,7 @@ const FilterSelect: React.FC<{
   const { t } = useLingui();
   if (options.length === 0) return null;
   return (
-    <label className="flex flex-col gap-1 text-xs font-semibold text-muted dark:text-[#c3beb0]">
+    <label className="flex flex-col gap-1 text-xs font-semibold text-foreground-secondary">
       {label}
       <select
         className="input-soft py-1.5 text-sm font-normal cursor-pointer"
@@ -55,7 +55,7 @@ const FilterCheckbox: React.FC<{
   checked: boolean;
   onChange: (checked: boolean) => void;
 }> = ({ label, checked, onChange }) => (
-  <label className="flex items-center gap-2 text-[13px] text-ink dark:text-[#f5f2ea] cursor-pointer select-none">
+  <label className="flex items-center gap-2 text-[13px] text-foreground cursor-pointer select-none">
     <input
       type="checkbox"
       className="accent-current w-3.5 h-3.5"
@@ -200,17 +200,17 @@ export const PublicationsListTab: React.FC<{
     <div className={embedded ? 'flex flex-col' : 'glass-card flex flex-col'}>
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
         <div>
-          <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+          <h3 className="font-disp font-semibold text-[15px] text-foreground">
             <Trans>Publication list</Trans>
           </h3>
-          <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             <Plural value={rows.length} one="# publication over the period" other="# publications over the period" />
             {activeCount > 0 && <> (<Plural value={activeCount} one="# filter" other="# filters" />)</>}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
-            <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-lighter" />
+            <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <input
               className="input-soft !w-64 !pl-8 py-1.5 text-sm"
               placeholder={t`Title, journal or DOI…`}
@@ -251,7 +251,7 @@ export const PublicationsListTab: React.FC<{
               type="button"
               onClick={() => patch({ [c.key]: undefined })}
               title={t`Remove this filter`}
-              className="pill inline-flex items-center gap-1 pl-3 pr-2 py-1 text-xs bg-accent/20 dark:bg-accent/15 text-ink dark:text-[#f5f2ea] hover:bg-accent/35 dark:hover:bg-accent/25 cursor-pointer"
+              className="pill inline-flex items-center gap-1 pl-3 pr-2 py-1 text-xs bg-accent/20 dark:bg-accent/15 text-foreground hover:bg-accent/35 dark:hover:bg-accent/25 cursor-pointer"
             >
               {c.label}
               <X className="w-3 h-3 opacity-60" />
@@ -260,7 +260,7 @@ export const PublicationsListTab: React.FC<{
           <button
             type="button"
             onClick={() => onFiltersChange({})}
-            className="text-xs text-muted-light dark:text-[#8f897c] hover:underline ml-1 cursor-pointer"
+            className="text-xs text-muted-foreground hover:underline ml-1 cursor-pointer"
           >
             <Trans>Clear all</Trans>
           </button>
@@ -295,7 +295,7 @@ export const PublicationsListTab: React.FC<{
               onChange={(v) => patch({ language: v || undefined })}
             />
             {options.journals.length > 0 && (
-              <label className="flex flex-col gap-1 text-xs font-semibold text-muted dark:text-[#c3beb0]">
+              <label className="flex flex-col gap-1 text-xs font-semibold text-foreground-secondary">
                 <Trans>Journal (exact name)</Trans>
                 <input
                   className="input-soft py-1.5 text-sm font-normal"
@@ -433,7 +433,7 @@ export const PublicationsListTab: React.FC<{
       <div className="overflow-x-auto px-2 pb-2">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-light dark:text-[#8f897c]">
+            <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
               <th className="px-3 py-2 w-16"><Trans>Year</Trans></th>
               <th className="px-3 py-2"><Trans>Title</Trans></th>
               <th className="px-3 py-2 w-64"><Trans>Journal</Trans></th>
@@ -447,13 +447,13 @@ export const PublicationsListTab: React.FC<{
                 key={`${p.doi ?? p.title}-${i}`}
                 className="border-t border-ink/5 dark:border-white/5 align-top"
               >
-                <td className="px-3 py-2 font-semibold text-ink dark:text-[#f5f2ea]">{p.year}</td>
-                <td className="px-3 py-2 text-ink dark:text-[#f5f2ea]">
+                <td className="px-3 py-2 font-semibold text-foreground">{p.year}</td>
+                <td className="px-3 py-2 text-foreground">
                   <DoiTitle title={p.title} doi={p.doi} />
                 </td>
-                <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{p.journal ?? '—'}</td>
-                <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{p.pubType ?? '—'}</td>
-                <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">
+                <td className="px-3 py-2 text-foreground-secondary">{p.journal ?? '—'}</td>
+                <td className="px-3 py-2 text-foreground-secondary">{p.pubType ?? '—'}</td>
+                <td className="px-3 py-2 text-foreground-secondary">
                   {p.oaStatus ? oaLabel(p.oaStatus) : '—'}
                 </td>
               </tr>

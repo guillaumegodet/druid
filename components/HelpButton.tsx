@@ -21,7 +21,7 @@ export const HelpButton: React.FC<{ path: string; pill?: boolean }> = ({ path, p
       className={
         pill
           ? 'btn-pill !px-3.5'
-          : 'inline-flex items-center justify-center w-8 h-8 rounded-full shrink-0 text-muted hover:text-ink hover:bg-ink/5 dark:text-[#8f897c] dark:hover:text-[#f5f2ea] dark:hover:bg-white/10 transition-colors'
+          : 'inline-flex items-center justify-center w-8 h-8 rounded-full shrink-0 text-muted-foreground hover:text-foreground hover:bg-ink/5 dark:hover:bg-white/10 transition-colors'
       }
     >
       <CircleHelp className={pill ? 'w-4 h-4' : 'w-5 h-5'} />

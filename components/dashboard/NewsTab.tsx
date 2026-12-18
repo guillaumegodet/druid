@@ -52,7 +52,7 @@ const NewsModeSwitch: React.FC<{
         className={`px-4 py-1.5 rounded-full text-[13px] font-semibold transition-colors ${
           mode === k
             ? 'bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14]'
-            : 'text-muted dark:text-[#c3beb0] hover:text-ink dark:hover:text-[#f5f2ea]'
+            : 'text-foreground-secondary hover:text-foreground'
         }`}
       >
         {label}
@@ -190,7 +190,7 @@ const FilterSelect: React.FC<{
   const { t } = useLingui();
   if (options.length === 0) return null;
   return (
-    <label className="flex flex-col gap-1 text-xs font-semibold text-muted dark:text-[#c3beb0]">
+    <label className="flex flex-col gap-1 text-xs font-semibold text-foreground-secondary">
       {label}
       <select
         className="input-soft py-1.5 text-sm font-normal cursor-pointer"
@@ -477,7 +477,7 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
   if (loading) {
     return (
       <div className="flex-1 flex items-center justify-center py-16">
-        <div className="flex items-center gap-3 px-5 py-3 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft text-[13px] font-semibold text-ink dark:text-[#f5f2ea]">
+        <div className="flex items-center gap-3 px-5 py-3 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft text-[13px] font-semibold text-foreground">
           <RefreshCw className="w-4 h-4 animate-spin" />
           <Trans>Querying OpenAlex…</Trans>
         </div>
@@ -487,7 +487,7 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
 
   if (error) {
     return (
-      <div className="glass-card p-6 flex items-start gap-3 text-sm text-muted dark:text-[#c3beb0]">
+      <div className="glass-card p-6 flex items-start gap-3 text-sm text-foreground-secondary">
         <AlertCircle className="w-5 h-5 shrink-0 text-status-external" />
         <div><Trans>The publication watch could not be loaded: {error}</Trans></div>
       </div>
@@ -500,10 +500,10 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
       {/* Header: period, sort, export */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+          <h3 className="font-disp font-semibold text-[15px] text-foreground">
             <Trans>New publications watch</Trans>
           </h3>
-          <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             <Trans>Live OpenAlex data — publications dated within the last {days} days</Trans>
             {payload && <> <Trans>(retrieved on {new Date(payload.fetchedAt).toLocaleString(numberLocale())})</Trans></>}
             {payload?.truncated && <> — <Trans>display limited to the {items.length.toLocaleString(numberLocale())} most recent out of {payload.total.toLocaleString(numberLocale())}</Trans></>}
@@ -537,7 +537,7 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
                 className={`pill px-3 py-1 text-xs transition-colors cursor-pointer ${
                   sortBy === key
                     ? 'bg-ink text-white dark:bg-accent dark:text-ink'
-                    : 'text-muted dark:text-[#c3beb0] hover:bg-white dark:hover:bg-white/10'
+                    : 'text-foreground-secondary hover:bg-white dark:hover:bg-white/10'
                 }`}
               >
                 {label}
@@ -605,10 +605,10 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
             onChange={(v) => patch({ subfield: v || undefined })}
             allLabel={tr({ message: `All`, context: "feminine" })}
           />
-          <label className="flex flex-col gap-1 text-xs font-semibold text-muted dark:text-[#c3beb0]">
+          <label className="flex flex-col gap-1 text-xs font-semibold text-foreground-secondary">
             <Trans>Keywords</Trans>
             <div className="relative">
-              <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-lighter" />
+              <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <input
                 className="input-soft !pl-8 py-1.5 text-sm font-normal w-full"
                 placeholder={tr`robot, energy…`}
@@ -617,7 +617,7 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
               />
             </div>
           </label>
-          <label className="flex flex-col gap-1 text-xs font-semibold text-muted dark:text-[#c3beb0]">
+          <label className="flex flex-col gap-1 text-xs font-semibold text-foreground-secondary">
             <Trans>Author</Trans>
             <input
               className="input-soft py-1.5 text-sm font-normal"
@@ -646,7 +646,7 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
           />
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-3">
-          <label className="flex items-center gap-2 text-[13px] text-ink dark:text-[#f5f2ea] cursor-pointer select-none">
+          <label className="flex items-center gap-2 text-[13px] text-foreground cursor-pointer select-none">
             <input
               type="checkbox"
               className="accent-current w-3.5 h-3.5"
@@ -659,7 +659,7 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
             <button
               type="button"
               onClick={() => setFilters({})}
-              className="text-xs text-muted-light dark:text-[#8f897c] hover:underline cursor-pointer"
+              className="text-xs text-muted-foreground hover:underline cursor-pointer"
             >
               <Trans>Clear all</Trans>
             </button>
@@ -672,7 +672,7 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
         <div className="overflow-x-auto px-2 pb-2 pt-2">
           <table className="w-full text-sm min-w-[960px]">
             <thead>
-              <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-light dark:text-[#8f897c]">
+              <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
                 <th className="px-3 py-2"><Trans>Title</Trans></th>
                 <th className="px-3 py-2 w-48"><Trans>Authors</Trans></th>
                 <th className="px-3 py-2 w-28"><Trans>Lab</Trans></th>
@@ -689,23 +689,23 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
                 const quart = quartileLookup(it);
                 return (
                   <tr key={it.id} className="border-t border-ink/5 dark:border-white/5 align-top">
-                    <td className="px-3 py-2 text-ink dark:text-[#f5f2ea]">
+                    <td className="px-3 py-2 text-foreground">
                       {it.title ?? tr`(untitled)`}
-                      <span className="block text-[11px] text-muted-light dark:text-[#8f897c] mt-0.5">
+                      <span className="block text-[11px] text-muted-foreground mt-0.5">
                         {docTypeLabel(it)}
                         {quart && ` · ${quart}`}
                       </span>
                     </td>
-                    <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{authorsLabel(it)}</td>
-                    <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">
+                    <td className="px-3 py-2 text-foreground-secondary">{authorsLabel(it)}</td>
+                    <td className="px-3 py-2 text-foreground-secondary">
                       {it.labs.length > 0 ? it.labs.join(', ') : '—'}
                     </td>
-                    <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{it.sourceName ?? '—'}</td>
-                    <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{it.topics[0] ?? '—'}</td>
-                    <td className="px-3 py-2 font-semibold text-ink dark:text-[#f5f2ea] whitespace-nowrap">
+                    <td className="px-3 py-2 text-foreground-secondary">{it.sourceName ?? '—'}</td>
+                    <td className="px-3 py-2 text-foreground-secondary">{it.topics[0] ?? '—'}</td>
+                    <td className="px-3 py-2 font-semibold text-foreground whitespace-nowrap">
                       {fmtDate(it.date, undefined, '—')}
                     </td>
-                    <td className="px-3 py-2 text-right text-muted dark:text-[#c3beb0]">
+                    <td className="px-3 py-2 text-right text-foreground-secondary">
                       {it.citedByCount.toLocaleString(numberLocale())}
                     </td>
                     <td className="px-3 py-2 whitespace-nowrap">
@@ -728,7 +728,7 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
                           target="_blank"
                           rel="noreferrer"
                           title={tr`Open the publication`}
-                          className="inline-flex p-1.5 rounded-lg text-muted-light dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea] hover:bg-ink/5 dark:hover:bg-white/10 transition-colors"
+                          className="inline-flex p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-ink/5 dark:hover:bg-white/10 transition-colors"
                         >
                           <ExternalLink className="w-4 h-4" />
                         </a>
@@ -737,7 +737,7 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
                         type="button"
                         onClick={() => openPost(it)}
                         title={tr`Generate a LinkedIn / X post draft`}
-                        className="inline-flex p-1.5 rounded-lg text-muted-light dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea] hover:bg-ink/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                        className="inline-flex p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-ink/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
                       >
                         <Megaphone className="w-4 h-4" />
                       </button>
@@ -747,7 +747,7 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
               })}
               {pageRows.length === 0 && (
                 <tr>
-                  <td colSpan={9} className="px-3 py-8 text-center text-sm text-muted dark:text-[#c3beb0]">
+                  <td colSpan={9} className="px-3 py-8 text-center text-sm text-foreground-secondary">
                     <Trans>No publication over this period with these filters.</Trans>
                   </td>
                 </tr>
@@ -764,11 +764,11 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
         <div ref={postRef} className="glass-card p-4 flex flex-col gap-3">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h4 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea] flex items-center gap-2">
+              <h4 className="font-disp font-semibold text-[15px] text-foreground flex items-center gap-2">
                 <Megaphone className="w-4 h-4" /> <Trans>Social media assistant</Trans>
-                {postLoading && <RefreshCw className="w-4 h-4 animate-spin text-muted-light dark:text-[#8f897c]" />}
+                {postLoading && <RefreshCw className="w-4 h-4 animate-spin text-muted-foreground" />}
               </h4>
-              <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+              <p className="text-xs text-muted-foreground mt-0.5">
                 <Trans>LinkedIn / X post draft for “{postItem.title}”</Trans> —{' '}
                 {postLoading ? tr`generating…` : tr`tailored to the article's content, editable before copying.`}
               </p>
@@ -777,7 +777,7 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
               type="button"
               onClick={() => setPostItem(null)}
               title={tr`Close`}
-              className="p-1.5 rounded-lg text-muted-light dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea] hover:bg-ink/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-ink/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

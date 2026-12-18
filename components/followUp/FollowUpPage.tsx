@@ -93,8 +93,8 @@ export const FollowUpPage: React.FC<Props> = ({ state, institutionWide, openerOf
           <div className="flex items-center gap-3">
             <Compass className="page-header-icon w-7 h-7 text-[#3b6eb2] dark:text-[#8cb8f0]" />
             <div>
-              <h1 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-ink dark:text-[#f5f2ea] leading-none"><Trans>My follow-up</Trans></h1>
-              <p className="page-header-sub text-[15px] text-muted dark:text-[#8f897c] mt-1.5">
+              <h1 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-foreground leading-none"><Trans>My follow-up</Trans></h1>
+              <p className="page-header-sub text-[15px] text-muted-foreground mt-1.5">
                 {institutionWide
                   ? <Trans>What waits for the labs, for the lab management and for the identifiers</Trans>
                   : labs.length === 1 ? <Trans>What waits for your lab</Trans> : <Trans>What waits for your {labCount} labs</Trans>}
@@ -107,7 +107,7 @@ export const FollowUpPage: React.FC<Props> = ({ state, institutionWide, openerOf
           </button>
         </div>
         {summary && (
-          <p className="text-[13px] text-muted dark:text-[#8f897c] mb-3">
+          <p className="text-[13px] text-muted-foreground mb-3">
             <Trans>{settled} cases settled over the last 30 days</Trans>
             {alignedAt && <> · <Trans>alignment counted on {alignedAt}</Trans></>}
             {summary.arrivalsAt && arrivalsSince && <> · <Trans>university accounts created since {arrivalsSince}</Trans></>}
@@ -117,21 +117,21 @@ export const FollowUpPage: React.FC<Props> = ({ state, institutionWide, openerOf
       </header>
 
       <div className="flex-1 overflow-auto px-4 md:px-7 pb-8 flex flex-col gap-6" data-page-scroll>
-        {error && <div className="glass-card p-4 text-sm text-[#b23b3b] dark:text-[#f08c8c]">{error}</div>}
-        {!summary && loading && <div className="glass-card p-6 text-sm text-muted"><Trans>Counting what waits for your labs…</Trans></div>}
+        {error && <div className="glass-card p-4 text-sm text-destructive">{error}</div>}
+        {!summary && loading && <div className="glass-card p-6 text-sm text-muted-foreground"><Trans>Counting what waits for your labs…</Trans></div>}
         {summary && labs.length === 0 && (
-          <div className="glass-card p-6 text-sm text-muted dark:text-[#8f897c]">
+          <div className="glass-card p-6 text-sm text-muted-foreground">
             <Trans>No lab is entrusted to you yet. An administrator names the correspondents of each lab in Administration › Access rights.</Trans>
           </div>
         )}
         {summary && labs.length > 0 && total === 0 && (
-          <div className="glass-card p-5 flex items-center gap-3 text-ink dark:text-[#f5f2ea]">
+          <div className="glass-card p-5 flex items-center gap-3 text-foreground">
             <CircleCheck className="w-6 h-6 text-[#2f8a5b]" />
             {lab ? <Trans>Everything is up to date for {lab}.</Trans> : <Trans>Everything is up to date for your labs.</Trans>}
           </div>
         )}
         {summary && audiences.includes('identifiers') && summary.alignmentAt === null && (
-          <div className="glass-card p-4 text-sm text-muted dark:text-[#8f897c]"><Trans>The alignment cases could not be counted: the identifier cards are not shown.</Trans></div>
+          <div className="glass-card p-4 text-sm text-muted-foreground"><Trans>The alignment cases could not be counted: the identifier cards are not shown.</Trans></div>
         )}
         {summary && audiences.map((audience) => {
           const families = FAMILIES_BY_AUDIENCE[audience].filter((f) => f !== 'arrivals' || summary.arrivalsAt !== null)
@@ -139,7 +139,7 @@ export const FollowUpPage: React.FC<Props> = ({ state, institutionWide, openerOf
           const held = selected.filter((l) => l.roles.includes(audience));
           return (
             <section key={audience} className="flex flex-col gap-3">
-              <h2 className="text-[12px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c]">
+              <h2 className="text-[12px] font-bold uppercase tracking-[.09em] text-muted-foreground">
                 {audience === 'management' ? <Trans>Who is in the lab</Trans> : <Trans>The researchers' identifiers</Trans>}
               </h2>
               <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
@@ -169,7 +169,7 @@ const LabPicker: React.FC<{ labs: FollowUpLabSummary[]; lab: string | null; onCh
   if (institutionWide || labs.length > MAX_CHIPS) {
     return (
       <select value={lab ?? ''} onChange={(e) => onChange(e.target.value || null)} aria-label={t`Lab`}
-        className="h-10 px-3 rounded-full bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-sm text-ink dark:text-[#f5f2ea]">
+        className="h-10 px-3 rounded-full bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-sm text-foreground">
         <option value="">{t`All the labs`}</option>
         {[...labs].sort((a, b) => a.lab.localeCompare(b.lab)).map((l) => (
           <option key={l.lab} value={l.lab}>{l.lab} · {fmtNumber(labTotal(l))}</option>
@@ -178,7 +178,7 @@ const LabPicker: React.FC<{ labs: FollowUpLabSummary[]; lab: string | null; onCh
     );
   }
   const chip = (active: boolean) =>
-    `inline-flex items-center gap-2 h-9 px-3.5 rounded-full font-disp text-[13px] font-semibold transition-colors ${active ? 'bg-accent border border-accent-strong text-ink' : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted dark:text-[#8f897c] hover:bg-white dark:hover:bg-white/15'}`;
+    `inline-flex items-center gap-2 h-9 px-3.5 rounded-full font-disp text-[13px] font-semibold transition-colors ${active ? 'bg-accent border border-accent-strong text-ink' : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted-foreground hover:bg-white dark:hover:bg-white/15'}`;
   return (
     <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t`Labs`}>
       <button className={chip(lab === null)} onClick={() => onChange(null)} aria-pressed={lab === null}>{t`All my labs`} · {fmtNumber(all)}</button>
@@ -199,15 +199,15 @@ const ActionCard: React.FC<{ family: FollowUpFamily; count: number; lab: string 
   return (
     <div className={`glass-card p-4 flex flex-col gap-2 ${empty ? 'opacity-55' : ''}`}>
       <div className="flex items-baseline gap-2">
-        <span className="font-disp text-3xl font-bold tabular-nums text-ink dark:text-[#f5f2ea]">{fmtNumber(count)}</span>
-        <span className="font-disp text-[15px] font-semibold text-ink dark:text-[#f5f2ea] leading-tight">{card.title(count)}</span>
+        <span className="font-disp text-3xl font-bold tabular-nums text-foreground">{fmtNumber(count)}</span>
+        <span className="font-disp text-[15px] font-semibold text-foreground leading-tight">{card.title(count)}</span>
       </div>
-      <p className="text-[13px] text-muted dark:text-[#8f897c] flex-1">{i18n._(card.hint)}</p>
+      <p className="text-[13px] text-muted-foreground flex-1">{i18n._(card.hint)}</p>
       <div className="flex justify-end">
         {empty
-          ? <span className="text-[13px] text-muted-lighter dark:text-[#8f897c]"><Trans>Nothing to do</Trans></span>
+          ? <span className="text-[13px] text-muted-foreground"><Trans>Nothing to do</Trans></span>
           : onStart && (
-            <button onClick={() => onStart(lab)} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink dark:text-[#f5f2ea] hover:underline">
+            <button onClick={() => onStart(lab)} className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-foreground hover:underline">
               <Trans>Get started</Trans> <ArrowRight className="w-4 h-4" />
             </button>
           )}
@@ -228,9 +228,9 @@ const MembershipsGauge: React.FC<{ labs: FollowUpLabSummary[]; confirmLab: strin
   const [current, notConfirmed, recent, toReconfirm] = [m.current, m.notConfirmed, m.recentNotConfirmed, m.toReconfirm].map((n) => fmtNumber(n));
   return (
     <section className="glass-card p-4 flex flex-col gap-2">
-      <h2 className="text-[12px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c]"><Trans>Memberships confirmed</Trans></h2>
+      <h2 className="text-[12px] font-bold uppercase tracking-[.09em] text-muted-foreground"><Trans>Memberships confirmed</Trans></h2>
       <Gauge part={confirmed} whole={m.current} />
-      <p className="text-[13px] text-muted dark:text-[#8f897c]">
+      <p className="text-[13px] text-muted-foreground">
         <Trans>{current} current memberships: {notConfirmed} not confirmed by a reliable list, of which {recent} began less than a year ago; {toReconfirm} to confirm again (more than 18 months).</Trans>
       </p>
       {toConfirm > 0 && (confirmLab ? (
@@ -238,7 +238,7 @@ const MembershipsGauge: React.FC<{ labs: FollowUpLabSummary[]; confirmLab: strin
           <button onClick={() => setOpen(true)} className="btn-pill"><ShieldCheck className="w-4 h-4" /> <Trans>Confirm my list</Trans></button>
         </div>
       ) : labs.length > 1 && (
-        <p className="text-[12px] text-muted-light dark:text-[#8f897c]"><Trans>Choose a lab to confirm its list.</Trans></p>
+        <p className="text-[12px] text-muted-foreground"><Trans>Choose a lab to confirm its list.</Trans></p>
       ))}
       {open && confirmLab && <ConfirmListModal lab={confirmLab} onClose={() => setOpen(false)} onWritten={onWritten} />}
     </section>
@@ -279,11 +279,11 @@ const QualityBlock: React.FC<{ lab: FollowUpLabSummary; structures: Structure[];
   return (
     <section className="glass-card p-4 flex flex-col gap-3">
       <div>
-        <h2 className="text-[12px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c]"><Trans>Quality of the directory — {labName}</Trans></h2>
-        <p className="text-[13px] text-muted dark:text-[#8f897c] mt-1"><Trans>To complete at your own pace: these gaps are not counted in « My follow-up ».</Trans></p>
+        <h2 className="text-[12px] font-bold uppercase tracking-[.09em] text-muted-foreground"><Trans>Quality of the directory — {labName}</Trans></h2>
+        <p className="text-[13px] text-muted-foreground mt-1"><Trans>To complete at your own pace: these gaps are not counted in « My follow-up ».</Trans></p>
       </div>
-      {error && <p className="text-sm text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
-      {!quality && !error && <p className="text-sm text-muted">{t`Loading…`}</p>}
+      {error && <p className="text-sm text-destructive">{error}</p>}
+      {!quality && !error && <p className="text-sm text-muted-foreground">{t`Loading…`}</p>}
       {quality && (
         <div className="flex flex-col gap-2.5">
           {indicators.map((key) => {
@@ -313,9 +313,9 @@ const IndicatorRow: React.FC<{ label: string; ind: IndicatorSummary; onComplete?
   const [missingText, proposedText] = [fmtNumber(missing), fmtNumber(proposed)];
   return (
     <div className="grid grid-cols-[minmax(8rem,12rem)_1fr_auto_auto] items-center gap-3 text-[13px]">
-      <span className="font-semibold text-ink dark:text-[#f5f2ea]">{label}</span>
+      <span className="font-semibold text-foreground">{label}</span>
       <Gauge part={ind.filled} whole={ind.total} ok={ok} />
-      <span className="tabular-nums text-muted dark:text-[#8f897c] whitespace-nowrap">
+      <span className="tabular-nums text-muted-foreground whitespace-nowrap">
         {pct === null ? '—' : `${pct} %`}
         {ok ? <> · <Trans>enough</Trans></> : missing > 0 && <> · <Trans>{missingText} missing</Trans></>}
         {!ok && proposed > 0 && <> · <Trans>Druid proposes {proposedText}</Trans></>}
@@ -335,10 +335,10 @@ const LabTable: React.FC<{ labs: FollowUpLabSummary[]; onPick: (lab: string) => 
   const columns = columnsOf(labs);
   return (
     <section className="glass-card p-4 overflow-x-auto">
-      <h2 className="text-[12px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c] mb-2"><Trans>By lab</Trans></h2>
+      <h2 className="text-[12px] font-bold uppercase tracking-[.09em] text-muted-foreground mb-2"><Trans>By lab</Trans></h2>
       <table className="w-full text-[13px] tabular-nums">
         <thead>
-          <tr className="text-left text-muted dark:text-[#8f897c]">
+          <tr className="text-left text-muted-foreground">
             <th className="py-1.5 pr-3 font-semibold"><Trans>Lab</Trans></th>
             {columns.map((c) => <th key={c} className="py-1.5 px-3 font-semibold text-right">{i18n._(COLUMN_LABELS[c])}</th>)}
             <th className="py-1.5 pl-3 font-semibold text-right"><Trans>Total</Trans></th>
@@ -348,7 +348,7 @@ const LabTable: React.FC<{ labs: FollowUpLabSummary[]; onPick: (lab: string) => 
           {labsByTotal(labs).map((l) => (
             <tr key={l.lab} className="border-t border-ink/5 dark:border-white/10">
               <td className="py-1.5 pr-3">
-                <button onClick={() => onPick(l.lab)} className="font-semibold text-ink dark:text-[#f5f2ea] hover:underline" title={l.name ?? undefined}>{l.lab}</button>
+                <button onClick={() => onPick(l.lab)} className="font-semibold text-foreground hover:underline" title={l.name ?? undefined}>{l.lab}</button>
               </td>
               {columns.map((c) => <td key={c} className="py-1.5 px-3 text-right">{fmtNumber(columnTotal(l, c))}</td>)}
               <td className="py-1.5 pl-3 text-right font-semibold">{fmtNumber(labTotal(l))}</td>

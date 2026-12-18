@@ -161,7 +161,7 @@ export const NewReportDialog: React.FC<{
 
   const waitingData = template.needsDataset && dataset === undefined;
   const row = 'flex flex-wrap items-center gap-2';
-  const label = 'w-24 font-semibold text-ink dark:text-[#f5f2ea]';
+  const label = 'w-24 font-semibold text-foreground';
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
@@ -172,7 +172,7 @@ export const NewReportDialog: React.FC<{
         aria-modal="true"
       >
         <div className="flex items-center justify-between">
-          <h2 className="font-disp font-bold text-xl text-ink dark:text-[#f5f2ea]"><Trans>New report</Trans></h2>
+          <h2 className="font-disp font-bold text-xl text-foreground"><Trans>New report</Trans></h2>
           <button type="button" onClick={onClose} aria-label={t`Close`} className="p-1.5 rounded-lg hover:bg-ink/5 dark:hover:bg-white/10">
             <X className="w-4 h-4" />
           </button>
@@ -190,10 +190,10 @@ export const NewReportDialog: React.FC<{
                 onClick={() => setTemplateId(tpl.id)}
                 className={`text-left rounded-xl p-3 border transition-colors ${active ? 'border-accent-strong bg-accent/25' : 'border-ink/10 dark:border-white/15 hover:bg-ink/5 dark:hover:bg-white/5'}`}
               >
-                <div className="flex items-center gap-1.5 font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea]">
+                <div className="flex items-center gap-1.5 font-disp font-semibold text-[14px] text-foreground">
                   {active && <Check className="w-4 h-4" />} {t(tpl.label)}
                 </div>
-                <div className="text-xs text-muted dark:text-[#c3beb0] mt-1">{t(tpl.description)}</div>
+                <div className="text-xs text-foreground-secondary mt-1">{t(tpl.description)}</div>
               </button>
             );
           })}
@@ -214,10 +214,10 @@ export const NewReportDialog: React.FC<{
                     onClick={() => setTemplateId(`report:${r.id}`)}
                     className={`text-left rounded-xl p-3 border transition-colors ${active ? 'border-accent-strong bg-accent/25' : 'border-ink/10 dark:border-white/15 hover:bg-ink/5 dark:hover:bg-white/5'}`}
                   >
-                    <div className="flex items-center gap-1.5 font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea]">
+                    <div className="flex items-center gap-1.5 font-disp font-semibold text-[14px] text-foreground">
                       {active && <Check className="w-4 h-4" />} {r.name}
                     </div>
-                    {r.description && <div className="text-xs text-muted dark:text-[#c3beb0] mt-1 line-clamp-2">{r.description}</div>}
+                    {r.description && <div className="text-xs text-foreground-secondary mt-1 line-clamp-2">{r.description}</div>}
                   </button>
                 );
               })}
@@ -279,7 +279,7 @@ export const NewReportDialog: React.FC<{
               />
               {affiliates.length > 0 && (
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="text-muted dark:text-[#c3beb0]">
+                  <span className="text-foreground-secondary">
                     <Trans>Affiliated institutions (ROR) that also co-signed:</Trans>{' '}
                     {affiliates.map((a) => a.name).join(', ')}
                   </span>
@@ -307,7 +307,7 @@ export const NewReportDialog: React.FC<{
         </div>
 
         {waitingData && (
-          <p className="flex items-center gap-2 text-xs text-muted-light dark:text-[#8f897c]">
+          <p className="flex items-center gap-2 text-xs text-muted-foreground">
             <RefreshCw className="w-3.5 h-3.5 animate-spin" /> <Trans>Loading the structure's data to choose the charts…</Trans>
           </p>
         )}
@@ -316,7 +316,7 @@ export const NewReportDialog: React.FC<{
             <Trans>No data for this structure: the report will list every chart of the template.</Trans>
           </p>
         )}
-        {error && <div className="text-sm text-[#b23b3b] dark:text-[#f08c8c]">{error}</div>}
+        {error && <div className="text-sm text-destructive">{error}</div>}
         <div className="flex justify-end gap-2">
           <button type="button" onClick={onClose} className="btn-pill h-9 px-4 text-[13px]"><Trans>Cancel</Trans></button>
           <button

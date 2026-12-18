@@ -22,7 +22,7 @@ export const LineageGraph: React.FC<LineageGraphProps> = ({ currentStructure }) 
 
   if (links.length === 0) {
     return (
-      <div className="p-8 rounded-panel border border-dashed border-ink/20 dark:border-white/20 flex flex-col items-center justify-center text-muted-lighter dark:text-[#8f897c] gap-4 bg-white/40 dark:bg-white/5">
+      <div className="p-8 rounded-panel border border-dashed border-ink/20 dark:border-white/20 flex flex-col items-center justify-center text-muted-foreground gap-4 bg-white/40 dark:bg-white/5">
         <History className="w-12 h-12 opacity-20" />
         <p className="text-xs font-semibold uppercase tracking-[.09em] text-center">Aucun antécédent enregistré pour cette unité</p>
       </div>
@@ -36,7 +36,7 @@ export const LineageGraph: React.FC<LineageGraphProps> = ({ currentStructure }) 
       case LineageType.INTEGRATION: return "bg-[#2ea066]";
       case LineageType.FUSION: return "bg-[#e76f9a]";
       case LineageType.SCISSION: return "bg-[#e09e2a]";
-      default: return "bg-muted";
+      default: return "bg-muted-foreground";
     }
   };
 
@@ -50,8 +50,8 @@ export const LineageGraph: React.FC<LineageGraphProps> = ({ currentStructure }) 
              <div key={idx} className="relative flex items-center gap-4">
                 <div className="flex flex-col items-end">
                    <div className="px-4 py-3 rounded-2xl bg-white/85 dark:bg-white/10 border border-white/90 dark:border-white/15 shadow-soft max-w-[200px]">
-                      <h4 className="text-[13px] font-disp font-semibold truncate text-ink dark:text-[#f5f2ea]">{link.relatedStructureName}</h4>
-                      <p className="text-[11px] text-muted-light dark:text-[#8f897c] mt-1">{link.date}</p>
+                      <h4 className="text-[13px] font-disp font-semibold truncate text-foreground">{link.relatedStructureName}</h4>
+                      <p className="text-[11px] text-muted-foreground mt-1">{link.date}</p>
                    </div>
                    <div className={`mt-2 px-2.5 py-0.5 rounded-full ${getTypeColor(link.type)} text-white text-[10px] font-bold uppercase tracking-wide`}>
                       {link.type}
@@ -85,7 +85,7 @@ export const LineageGraph: React.FC<LineageGraphProps> = ({ currentStructure }) 
            </div>
            {/* Current status indicator */}
            <div className="absolute -bottom-8 left-1/2 -translate-x-1/2">
-              <div className="px-4 py-1 rounded-full bg-white/85 dark:bg-white/10 border border-white/90 dark:border-white/15 text-ink dark:text-[#f5f2ea] text-[11px] font-bold uppercase tracking-wide shadow-soft">
+              <div className="px-4 py-1 rounded-full bg-white/85 dark:bg-white/10 border border-white/90 dark:border-white/15 text-foreground text-[11px] font-bold uppercase tracking-wide shadow-soft">
                  {currentStructure.status}
               </div>
            </div>

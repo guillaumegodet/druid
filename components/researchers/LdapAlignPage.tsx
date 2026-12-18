@@ -62,11 +62,11 @@ export const LdapAlignPage: React.FC<Props> = ({ mode, onModeChange, candDiff, c
 
   const ldapWithoutRecordSection = (
     <section>
-      <div className="flex items-center gap-2 pb-2 mb-2 border-b border-ink/5 dark:border-white/5 text-muted-lighter dark:text-[#8f897c]">
+      <div className="flex items-center gap-2 pb-2 mb-2 border-b border-ink/5 dark:border-white/5 text-muted-foreground">
         <UserPlus className="w-4 h-4" />
-        <h3 className="font-disp text-base font-bold tracking-tight text-ink dark:text-[#f5f2ea]"><Trans>LDAP uid without Directory record ({ldapWithoutRecord.length})</Trans></h3>
+        <h3 className="font-disp text-base font-bold tracking-tight text-foreground"><Trans>LDAP uid without Directory record ({ldapWithoutRecord.length})</Trans></h3>
       </div>
-      <p className="text-[12.5px] text-muted-light dark:text-[#8f897c] mb-2">
+      <p className="text-[12.5px] text-muted-foreground mb-2">
         {ldapDiff
           ? <Trans>LDAP people without a Directory record — automatic creation planned for Phase 2 (requires extending the LDAP extraction to name/first name/email). List from the last LDAP sync (“Check existing ones” tab).</Trans>
           : <Trans>List available after an LDAP sync (“Check existing ones” tab).</Trans>}
@@ -74,7 +74,7 @@ export const LdapAlignPage: React.FC<Props> = ({ mode, onModeChange, candDiff, c
       {ldapWithoutRecord.length > 0 && (
         <div className="flex flex-wrap gap-1.5 max-h-32 overflow-auto">
           {ldapWithoutRecord.map((uid) => (
-            <span key={uid} className="px-2.5 py-0.5 rounded-full bg-white/40 dark:bg-white/5 border border-ink/5 dark:border-white/10 font-mono text-[11px] text-muted-light dark:text-[#8f897c]">{uid}</span>
+            <span key={uid} className="px-2.5 py-0.5 rounded-full bg-white/40 dark:bg-white/5 border border-ink/5 dark:border-white/10 font-mono text-[11px] text-muted-foreground">{uid}</span>
           ))}
         </div>
       )}
@@ -89,8 +89,8 @@ export const LdapAlignPage: React.FC<Props> = ({ mode, onModeChange, candDiff, c
           <div className="flex items-center gap-3">
             <UserSearch className="page-header-icon w-7 h-7 text-ink dark:text-accent" />
             <div>
-              <h1 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-ink dark:text-[#f5f2ea] leading-none"><Trans>LDAP alignment</Trans></h1>
-              <p className="page-header-sub text-[15px] text-muted dark:text-[#8f897c] mt-1.5">
+              <h1 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-foreground leading-none"><Trans>LDAP alignment</Trans></h1>
+              <p className="page-header-sub text-[15px] text-muted-foreground mt-1.5">
                 {mode === 'search'
                   ? <Trans>Link records without a uid to LDAP staff</Trans>
                   : mode === 'verify'
@@ -104,7 +104,7 @@ export const LdapAlignPage: React.FC<Props> = ({ mode, onModeChange, candDiff, c
         <div className="flex flex-wrap items-center gap-2">
           {(['search', 'verify', 'moves'] as LdapAlignMode[]).map((m) => (
             <button key={m} onClick={() => onModeChange(m)} disabled={running}
-              className={`inline-flex items-center h-10 px-4 rounded-full font-disp text-[13px] font-semibold transition-colors disabled:opacity-50 ${mode === m ? 'bg-accent border border-accent-strong text-ink' : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted dark:text-[#8f897c] hover:bg-white dark:hover:bg-white/15'}`}>
+              className={`inline-flex items-center h-10 px-4 rounded-full font-disp text-[13px] font-semibold transition-colors disabled:opacity-50 ${mode === m ? 'bg-accent border border-accent-strong text-ink' : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted-foreground hover:bg-white dark:hover:bg-white/15'}`}>
               {t(MODE_LABEL[m])}
             </button>
           ))}

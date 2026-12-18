@@ -27,7 +27,7 @@ type Statut = NewsletterStatus;
 type NlItem = NewsletterItem;
 
 const STATUT_META: Record<Statut, { label: MessageDescriptor; cls: string }> = {
-  genere: { label: msg`Generated`, cls: 'bg-white/70 dark:bg-white/10 text-muted dark:text-[#c3beb0]' },
+  genere: { label: msg`Generated`, cls: 'bg-white/70 dark:bg-white/10 text-foreground-secondary' },
   envoye: { label: msg`Under review`, cls: 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300' },
   valide: { label: msg`Validated`, cls: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300' },
   rejete: { label: msg`Discarded`, cls: 'bg-rose-100 dark:bg-rose-500/20 text-rose-800 dark:text-rose-300' },
@@ -213,10 +213,10 @@ export const NewsletterPanel: React.FC<{
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div className="min-w-0">
-            <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+            <h3 className="font-disp font-semibold text-[15px] text-foreground">
               <Trans>Public newsletter — {structName}</Trans>
             </h3>
-            <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               <Trans>Briefs generated from the last 30 days' articles, validated by the researchers, then distributed.</Trans>
             </p>
           </div>
@@ -231,7 +231,7 @@ export const NewsletterPanel: React.FC<{
             {numeros.map((n) => <option key={n} value={n}>{n}</option>)}
           </select>
           <label
-            className="flex items-center gap-2 text-[12px] text-muted-light dark:text-[#8f897c]"
+            className="flex items-center gap-2 text-[12px] text-muted-foreground"
             title={t`Target length of the generated brief (only affects new briefs)`}
           >
             <span className="whitespace-nowrap"><Trans>Length: {chars} chars</Trans></span>
@@ -274,9 +274,9 @@ export const NewsletterPanel: React.FC<{
       )}
 
       {loading ? (
-        <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]"><Trans>Loading…</Trans></div>
+        <div className="glass-card p-6 text-sm text-muted-foreground"><Trans>Loading…</Trans></div>
       ) : visible.length === 0 ? (
-        <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+        <div className="glass-card p-6 text-sm text-muted-foreground">
           <Trans>No brief for issue {numero}. Click “Generate briefs” to popularise the articles published in the last 30 days.</Trans>
         </div>
       ) : (
@@ -293,7 +293,7 @@ export const NewsletterPanel: React.FC<{
                   {STATUT_META[item.statut] ? t(STATUT_META[item.statut].label) : item.statut}
                   {item.statut === 'valide' && item.valide_par ? ` · ${item.valide_par}` : ''}
                 </span>
-                <span className="text-[11px] text-muted-light dark:text-[#8f897c]">
+                <span className="text-[11px] text-muted-foreground">
                   {item.date_publication}{item.journal ? ` · ${item.journal}` : ''}{item.labs ? ` · ${item.labs}` : ''}
                 </span>
               </div>
@@ -310,14 +310,14 @@ export const NewsletterPanel: React.FC<{
                       {item.chercheur_nom.trim().charAt(0).toUpperCase()}
                     </span>
                   )}
-                  <span className="text-sm font-semibold text-ink dark:text-[#f5f2ea]">
+                  <span className="text-sm font-semibold text-foreground">
                     {item.chercheur_url ? (
                       <a href={item.chercheur_url} target="_blank" rel="noreferrer" className="hover:underline">
                         {item.chercheur_nom}
                       </a>
                     ) : item.chercheur_nom}
                     {item.labs && (
-                      <span className="ml-1 text-xs font-normal text-muted-light dark:text-[#8f897c]">· {item.labs}</span>
+                      <span className="ml-1 text-xs font-normal text-muted-foreground">· {item.labs}</span>
                     )}
                   </span>
                 </div>
@@ -335,7 +335,7 @@ export const NewsletterPanel: React.FC<{
                 placeholder={t`Public brief (2-3 sentences)`}
                 onChange={(e) => setItems((prev) => prev.map((i) => (i.id === item.id ? { ...i, resume: e.target.value } : i)))}
               />
-              <p className="text-[11px] italic text-muted-light dark:text-[#8f897c]">
+              <p className="text-[11px] italic text-muted-foreground">
                 <Trans>Original title: {item.titre}</Trans>
                 {item.doi && (
                   <> · <a className="underline" href={`https://doi.org/${item.doi}`} target="_blank" rel="noreferrer">DOI</a></>
@@ -369,7 +369,7 @@ export const NewsletterPanel: React.FC<{
                     <Mail className="w-3.5 h-3.5" /> <Trans>Request validation ({item.chercheur_nom || item.chercheur_email})</Trans>
                   </a>
                 ) : (
-                  <span className="text-[11px] text-muted-light dark:text-[#8f897c]">
+                  <span className="text-[11px] text-muted-foreground">
                     <Trans>No researcher matched in the directory</Trans>
                   </span>
                 )}
@@ -418,7 +418,7 @@ export const NewsletterPanel: React.FC<{
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex flex-wrap items-center justify-between gap-2 p-3 border-b border-black/10 dark:border-white/10">
-              <span className="font-disp font-semibold text-sm text-ink dark:text-[#f5f2ea]">
+              <span className="font-disp font-semibold text-sm text-foreground">
                 <Trans>Preview</Trans> — <Plural value={valides.length} one="# validated brief" other="# validated briefs" /> · {numero}
               </span>
               <div className="flex flex-wrap items-center gap-2">

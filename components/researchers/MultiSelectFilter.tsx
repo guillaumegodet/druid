@@ -43,26 +43,26 @@ export const MultiSelectFilter: React.FC<MultiSelectFilterProps> = ({ label, opt
         className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-full font-disp font-semibold text-[12.5px] transition-colors ${
           active
             ? 'bg-accent border border-accent-strong text-ink'
-            : 'bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15'
+            : 'bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15'
         }`}
       >
         <span className={active ? 'text-ink/60' : ''}>{label}</span>
         {active && <span className="truncate max-w-[140px]">· {valueLabel}</span>}
-        <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition-transform ${open ? 'rotate-180' : ''} ${active ? 'text-ink/60' : 'text-muted-light dark:text-[#8f897c]'}`} />
+        <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition-transform ${open ? 'rotate-180' : ''} ${active ? 'text-ink/60' : 'text-muted-foreground'}`} />
       </button>
       {open && (
         <div className="absolute top-full left-0 mt-1.5 rounded-2xl bg-cream-100 dark:bg-[#201e1a] border border-white/60 dark:border-white/10 shadow-soft-lg z-30 min-w-[220px] max-h-[300px] overflow-y-auto p-1.5">
           {options.map(opt => (
             <label key={opt.value} title={opt.hint} className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl cursor-pointer hover:bg-accent/10 transition-colors">
               <input type="checkbox" checked={selected.includes(opt.value)} onChange={() => toggle(opt.value)} className="w-4 h-4 rounded-sm accent-ink dark:accent-accent" />
-              <span className={`text-[12.5px] truncate ${opt.offReference ? 'italic font-medium text-muted dark:text-[#8f897c]' : 'font-semibold text-ink dark:text-[#f5f2ea]'}`}>{opt.label}</span>
+              <span className={`text-[12.5px] truncate ${opt.offReference ? 'italic font-medium text-muted-foreground' : 'font-semibold text-foreground'}`}>{opt.label}</span>
             </label>
           ))}
           {active && (
             <button
               type="button"
               onClick={() => onChange([])}
-              className="w-full mt-1 pt-2 pb-1 px-3 border-t border-ink/5 dark:border-white/5 text-left text-[12px] font-semibold text-muted dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea]"
+              className="w-full mt-1 pt-2 pb-1 px-3 border-t border-ink/5 dark:border-white/5 text-left text-[12px] font-semibold text-muted-foreground hover:text-foreground"
             >
               {t`Clear selection`}
             </button>

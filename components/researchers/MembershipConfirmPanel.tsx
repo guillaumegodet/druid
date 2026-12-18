@@ -17,7 +17,7 @@ interface MembershipConfirmPanelProps {
 }
 
 const tab = (on: boolean) => `flex-1 inline-flex items-center justify-center gap-1.5 h-9 rounded-full text-[13px] font-semibold transition-colors ${
-  on ? 'bg-ink text-white dark:bg-accent dark:text-ink' : 'text-muted hover:bg-ink/5 dark:text-[#8f897c] dark:hover:bg-white/10'}`;
+  on ? 'bg-ink text-white dark:bg-accent dark:text-ink' : 'text-muted-foreground hover:bg-ink/5 dark:hover:bg-white/10'}`;
 
 /**
  * « Confirm the membership » and « Declare a departure » of a record (decision 0017): what a person states about one
@@ -61,18 +61,18 @@ export const MembershipConfirmPanel: React.FC<MembershipConfirmPanelProps> = ({ 
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4" onClick={onClose}>
       <div className="w-full max-w-md rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
-          <h3 className="font-disp text-lg font-bold text-ink dark:text-[#f5f2ea] flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-[#1f7a4d] dark:text-[#5fd39a]" /> <Trans>Membership</Trans>
+          <h3 className="font-disp text-lg font-bold text-foreground flex items-center gap-2">
+            <ShieldCheck className="w-5 h-5 text-success" /> <Trans>Membership</Trans>
           </h3>
-          <button onClick={onClose} className="w-9 h-9 rounded-full flex items-center justify-center text-muted hover:bg-ink/5 dark:text-[#8f897c] dark:hover:bg-white/10 transition-colors"><X className="w-5 h-5" /></button>
+          <button onClick={onClose} className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:bg-ink/5 dark:hover:bg-white/10 transition-colors"><X className="w-5 h-5" /></button>
         </div>
 
         <div className="px-6 py-5 space-y-4">
-          <p className="text-sm text-muted dark:text-[#8f897c]">{researcher.lastName} {researcher.firstName}</p>
+          <p className="text-sm text-muted-foreground">{researcher.lastName} {researcher.firstName}</p>
 
           {rows.length > 1 && (
             <label className="block">
-              <span className="block text-xs text-muted-lighter dark:text-[#8f897c] mb-1"><Trans>Lab</Trans></span>
+              <span className="block text-xs text-muted-foreground mb-1"><Trans>Lab</Trans></span>
               <select value={recordId} onChange={(e) => setRecordId(Number(e.target.value))} className="input-soft">
                 {rows.map((x) => (
                   <option key={x.recordId} value={x.recordId}>
@@ -83,32 +83,32 @@ export const MembershipConfirmPanel: React.FC<MembershipConfirmPanelProps> = ({ 
             </label>
           )}
 
-          <div className="flex gap-1 p-1 rounded-full bg-white/60 dark:bg-white/5 border border-ink/10 dark:border-white/10">
+          <div className="flex gap-1 p-1 rounded-full bg-white/60 dark:bg-white/5 border border-border">
             <button className={tab(mode === 'confirm')} onClick={() => setMode('confirm')}><ShieldCheck className="w-4 h-4" /> <Trans>Confirm</Trans></button>
             <button className={tab(mode === 'depart')} onClick={() => setMode('depart')}><LogOut className="w-4 h-4" /> <Trans>Declare a departure</Trans></button>
           </div>
 
           {mode === 'confirm' ? (
             <>
-              <p className="text-xs text-muted-light dark:text-[#8f897c]">
+              <p className="text-xs text-muted-foreground">
                 <Trans>Confirms that the person belongs to this lab today (a list, a check with the lab). The presence does not change: it follows from the dates.</Trans>
               </p>
               <label className="block">
-                <span className="block text-xs text-muted-lighter dark:text-[#8f897c] mb-1"><Trans>Source</Trans></span>
+                <span className="block text-xs text-muted-foreground mb-1"><Trans>Source</Trans></span>
                 <input type="text" value={source} onChange={(e) => setSource(e.target.value)} placeholder={t`E.g. 2026 lab survey, HR list…`} className="input-soft" />
               </label>
               <div className="grid grid-cols-2 gap-3 text-sm">
-                <div className="rounded-xl bg-white/60 dark:bg-white/5 border border-ink/10 dark:border-white/10 px-3 py-2">
-                  <div className="text-[11px] uppercase tracking-[.06em] text-muted-lighter dark:text-[#8f897c]"><Trans>Date (auto)</Trans></div>
-                  <div className="font-semibold text-ink dark:text-[#f5f2ea]">{today}</div>
+                <div className="rounded-xl bg-white/60 dark:bg-white/5 border border-border px-3 py-2">
+                  <div className="text-[11px] uppercase tracking-[.06em] text-muted-foreground"><Trans>Date (auto)</Trans></div>
+                  <div className="font-semibold text-foreground">{today}</div>
                 </div>
-                <div className="rounded-xl bg-white/60 dark:bg-white/5 border border-ink/10 dark:border-white/10 px-3 py-2">
-                  <div className="text-[11px] uppercase tracking-[.06em] text-muted-lighter dark:text-[#8f897c]"><Trans>Confirmed by (auto)</Trans></div>
-                  <div className="font-semibold text-ink dark:text-[#f5f2ea] truncate" title={by}>{by || '—'}</div>
+                <div className="rounded-xl bg-white/60 dark:bg-white/5 border border-border px-3 py-2">
+                  <div className="text-[11px] uppercase tracking-[.06em] text-muted-foreground"><Trans>Confirmed by (auto)</Trans></div>
+                  <div className="font-semibold text-foreground truncate" title={by}>{by || '—'}</div>
                 </div>
               </div>
               {current?.confirmation?.date && (
-                <p className="text-xs text-muted-light dark:text-[#8f897c]">
+                <p className="text-xs text-muted-foreground">
                   {current.confirmation.by
                     ? t`Already confirmed on ${current.confirmation.date} by ${current.confirmation.by}.`
                     : t`Already confirmed on ${current.confirmation.date}.`}
@@ -117,19 +117,19 @@ export const MembershipConfirmPanel: React.FC<MembershipConfirmPanelProps> = ({ 
             </>
           ) : (
             <>
-              <p className="text-xs text-muted-light dark:text-[#8f897c]">
+              <p className="text-xs text-muted-foreground">
                 <Trans>Writes the end of the membership: a past date makes the person Left from this lab, a date within 3 months makes them Leaving. A departure from the institution (end of contract, retirement) is the employment end, on the General tab.</Trans>
               </p>
               <label className="block">
-                <span className="block text-xs text-muted-lighter dark:text-[#8f897c] mb-1"><Trans>End of membership (YYYY, YYYY-MM or YYYY-MM-DD)</Trans></span>
+                <span className="block text-xs text-muted-foreground mb-1"><Trans>End of membership (YYYY, YYYY-MM or YYYY-MM-DD)</Trans></span>
                 <input type="text" value={endDate} onChange={(e) => setEndDate(e.target.value)} placeholder={today} className="input-soft" />
               </label>
-              {endDate.trim() && !end && <p className="text-xs font-semibold text-[#b23b3b] dark:text-[#f08c8c]"><Trans>This is not a date.</Trans></p>}
-              {current?.endDate && <p className="text-xs text-muted-light dark:text-[#8f897c]"><Trans>Current end: {formatFuzzyDate(current.endDate)}.</Trans></p>}
+              {endDate.trim() && !end && <p className="text-xs font-semibold text-destructive"><Trans>This is not a date.</Trans></p>}
+              {current?.endDate && <p className="text-xs text-muted-foreground"><Trans>Current end: {formatFuzzyDate(current.endDate)}.</Trans></p>}
             </>
           )}
 
-          {error && <p className="text-xs font-semibold text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
+          {error && <p className="text-xs font-semibold text-destructive">{error}</p>}
         </div>
 
         <div className="flex items-center justify-between gap-3 px-6 py-4 border-t border-ink/5 dark:border-white/5">
@@ -137,7 +137,7 @@ export const MembershipConfirmPanel: React.FC<MembershipConfirmPanelProps> = ({ 
             <button
               onClick={() => write({ confirmation: null })}
               disabled={busy}
-              className="inline-flex items-center justify-center h-10 px-4 rounded-full font-disp font-semibold text-sm bg-[rgba(214,69,69,.14)] text-[#b23b3b] hover:bg-[rgba(214,69,69,.22)] dark:text-[#f08c8c] transition-colors disabled:opacity-50"
+              className="inline-flex items-center justify-center h-10 px-4 rounded-full font-disp font-semibold text-sm bg-[rgba(214,69,69,.14)] text-destructive hover:bg-[rgba(214,69,69,.22)] transition-colors disabled:opacity-50"
             >
               <Trans>Remove the confirmation</Trans>
             </button>

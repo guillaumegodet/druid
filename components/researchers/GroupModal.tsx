@@ -37,13 +37,13 @@ export const GroupModal: React.FC<GroupModalProps> = ({ isOpen, onClose, onConfi
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4" role="dialog" aria-modal="true">
       <div className="w-full max-w-md rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden">
         <div className="px-6 py-4 border-b border-ink/5 dark:border-white/5 flex justify-between items-center">
-          <h3 className="font-disp text-lg font-bold text-ink dark:text-[#f5f2ea]"><Trans>Add to a group</Trans></h3>
-          <button onClick={handleClose} className="w-9 h-9 rounded-full flex items-center justify-center text-muted hover:bg-ink/5 dark:text-[#8f897c] dark:hover:bg-white/10 transition-colors">
+          <h3 className="font-disp text-lg font-bold text-foreground"><Trans>Add to a group</Trans></h3>
+          <button onClick={handleClose} className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:bg-ink/5 dark:hover:bg-white/10 transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
         <div className="px-6 py-5 space-y-4">
-          <label className="block text-xs text-muted-lighter dark:text-[#8f897c]"><Trans>Group name</Trans></label>
+          <label className="block text-xs text-muted-foreground"><Trans>Group name</Trans></label>
           <input
             type="text"
             value={groupInput}
@@ -56,7 +56,7 @@ export const GroupModal: React.FC<GroupModalProps> = ({ isOpen, onClose, onConfi
           <datalist id="existing-groups">
             {allGroups.map(g => <option key={g} value={g} />)}
           </datalist>
-          <div className="text-sm font-semibold rounded-xl bg-accent/15 text-ink dark:text-[#f5f2ea] px-3.5 py-2.5">
+          <div className="text-sm font-semibold rounded-xl bg-accent/15 text-foreground px-3.5 py-2.5">
             <Plural value={selectedCount} one="# researcher selected" other="# researchers selected" />
           </div>
         </div>

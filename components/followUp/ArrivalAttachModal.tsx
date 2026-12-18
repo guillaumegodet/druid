@@ -79,20 +79,20 @@ export const ArrivalAttachModal: React.FC<Props> = ({ arrival, labs, structures,
       <div className="w-full max-w-lg max-h-[90vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden" onClick={(e) => e.stopPropagation()}>
         <header className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
           <div>
-            <h3 className="font-disp text-lg font-bold text-ink dark:text-[#f5f2ea] flex items-center gap-2">
-              <UserCheck className="w-5 h-5 text-[#1f7a4d] dark:text-[#5fd39a]" /> <Trans>Attach the arrival</Trans>
+            <h3 className="font-disp text-lg font-bold text-foreground flex items-center gap-2">
+              <UserCheck className="w-5 h-5 text-success" /> <Trans>Attach the arrival</Trans>
             </h3>
-            <p className="text-[12px] text-muted dark:text-[#8f897c]">{name} · <span className="font-mono">{arrival.uid}</span>{arrival.categorie ? ` · ${arrival.categorie}` : ''}</p>
+            <p className="text-[12px] text-muted-foreground">{name} · <span className="font-mono">{arrival.uid}</span>{arrival.categorie ? ` · ${arrival.categorie}` : ''}</p>
           </div>
           <button onClick={onClose} disabled={busy} aria-label={t`Close`}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-muted hover:bg-ink/5 dark:text-[#8f897c] dark:hover:bg-white/10 transition-colors"><X className="w-5 h-5" /></button>
+            className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:bg-ink/5 dark:hover:bg-white/10 transition-colors"><X className="w-5 h-5" /></button>
         </header>
         <div className="flex-1 min-h-0 overflow-auto px-6 py-5 space-y-4">
-          <p className="text-[12.5px] text-muted-light dark:text-[#8f897c]">
+          <p className="text-[12.5px] text-muted-foreground">
             <Trans>The record is created from LDAP and its membership is confirmed by the lab. Arrival date proposed: the creation of the account (none for a pre-created account); membership type proposed by the LDAP category.</Trans>
           </p>
           <label className="flex flex-col gap-1">
-            <span className="text-[12px] font-semibold text-ink dark:text-[#f5f2ea]"><Trans>Lab</Trans></span>
+            <span className="text-[12px] font-semibold text-foreground"><Trans>Lab</Trans></span>
             <select className="input-soft" value={lab} disabled={busy || labs.length < 2}
               onChange={(e) => { setLab(e.target.value); setDraft((d) => ({ ...d, team: '', unknown: d.unknown.filter((f) => f !== 'team') })); }}>
               {labs.map((l) => <option key={l} value={l}>{l}</option>)}

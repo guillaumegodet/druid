@@ -114,8 +114,8 @@ export const NetworkTab: React.FC<{ dataset: DashboardDataset; range: YearRange;
 
   const slider = (
     <div className="flex items-center gap-3 mr-2">
-      {loading && <Loader2 className="w-4 h-4 animate-spin text-muted-light" aria-label={t`Loading`} />}
-      <label className="flex items-center gap-2 text-xs text-muted dark:text-[#c3beb0]">
+      {loading && <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" aria-label={t`Loading`} />}
+      <label className="flex items-center gap-2 text-xs text-foreground-secondary">
         <span className="whitespace-nowrap"><Trans>Min. publications: {minPubs}</Trans></span>
         <input
           type="range"
@@ -225,7 +225,7 @@ const InterLabToolbar: React.FC<{
   return (
     <div className="flex flex-col gap-2.5 text-xs">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="inline-flex items-center gap-1 font-semibold text-ink dark:text-[#f5f2ea] mr-1">
+        <span className="inline-flex items-center gap-1 font-semibold text-foreground mr-1">
           <Network className="w-3.5 h-3.5" />
           {meta.focus ? <Trans>Open to other labs of the university</Trans> : <Trans>Labs to show</Trans>}
         </span>
@@ -235,7 +235,7 @@ const InterLabToolbar: React.FC<{
             type="button"
             onClick={() => onLabsChange(labs.filter((s) => s !== l.slug))}
             title={t`Remove this lab`}
-            className={`${chipClass} bg-accent/25 dark:bg-accent/20 text-ink dark:text-[#f5f2ea] hover:bg-accent/40`}
+            className={`${chipClass} bg-accent/25 dark:bg-accent/20 text-foreground hover:bg-accent/40`}
           >
             {l.acronym}
             <X className="w-3 h-3 opacity-60" />
@@ -247,16 +247,16 @@ const InterLabToolbar: React.FC<{
             type="button"
             onClick={() => add(lab)}
             title={t`Add this lab`}
-            className={`${chipClass} bg-white/60 dark:bg-white/10 text-ink dark:text-[#f5f2ea] hover:bg-accent/20`}
+            className={`${chipClass} bg-white/60 dark:bg-white/10 text-foreground hover:bg-accent/20`}
           >
             + {lab.acronym}
-            <span className="text-muted-light dark:text-[#8f897c]">
+            <span className="text-muted-foreground">
               <Plural value={copubs} one="# co-pub." other="# co-pubs" />
             </span>
           </button>
         ))}
         <div className="relative">
-          <Search className="w-3.5 h-3.5 absolute left-2 top-1/2 -translate-y-1/2 text-muted-lighter" />
+          <Search className="w-3.5 h-3.5 absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input
             className="input-soft !w-40 !pl-7 py-1 text-xs"
             placeholder={t`Other lab…`}
@@ -270,22 +270,22 @@ const InterLabToolbar: React.FC<{
                   key={lab.acronym}
                   type="button"
                   onClick={() => add(lab)}
-                  className="text-left px-2.5 py-1.5 rounded-md text-ink dark:text-[#f5f2ea] hover:bg-accent/20 cursor-pointer flex justify-between gap-2"
+                  className="text-left px-2.5 py-1.5 rounded-md text-foreground hover:bg-accent/20 cursor-pointer flex justify-between gap-2"
                 >
                   <span>{lab.acronym}</span>
-                  <span className="text-muted-lighter"><Plural value={copubs} one="# co-pub." other="# co-pubs" /></span>
+                  <span className="text-muted-foreground"><Plural value={copubs} one="# co-pub." other="# co-pubs" /></span>
                 </button>
               ))}
             </div>
           )}
         </div>
         {selected.length > 0 && (
-          <button type="button" onClick={() => onLabsChange([])} className="text-muted-light dark:text-[#8f897c] hover:underline cursor-pointer">
+          <button type="button" onClick={() => onLabsChange([])} className="text-muted-foreground hover:underline cursor-pointer">
             <Trans>Clear</Trans>
           </button>
         )}
       </div>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-muted dark:text-[#c3beb0]">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-foreground-secondary">
         <label className="inline-flex items-center gap-1.5 cursor-pointer" title={t`Every lab not selected above becomes a single node`}>
           <input type="checkbox" checked={aggregateOthers} onChange={(e) => onAggregateOthersChange(e.target.checked)} className="accent-[#7048e8]" />
           <Trans>Show the other labs as grouped nodes</Trans>
@@ -300,7 +300,7 @@ const InterLabToolbar: React.FC<{
         </label>
       </div>
       {(labs.length > 0 || aggregateOthers) && (
-        <p className="text-muted-light dark:text-[#8f897c] leading-relaxed">
+        <p className="text-muted-foreground leading-relaxed">
           <Trans>
             Source: university-wide corpus ({meta.source}) of {generated}; {coveragePct}% of the internal signatures are
             linked to a lab, the others are not shown. Outlined authors belong to several labs.
@@ -346,33 +346,33 @@ export const CommonPublicationsPanel: React.FC<{
   return (
     <div className="glass-card p-4 flex flex-col gap-2">
       <div className="flex items-start justify-between gap-3">
-        <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+        <h3 className="font-disp font-semibold text-[15px] text-foreground">
           <Trans>Co-publications {from} — {to}</Trans>
           {state && state !== 'error' && (
-            <span className="ml-2 text-xs font-normal text-muted-light dark:text-[#8f897c]">
+            <span className="ml-2 text-xs font-normal text-muted-foreground">
               <Plural value={state.total} one="# publication" other="# publications" />
             </span>
           )}
         </h3>
-        <button type="button" onClick={onClose} title={t`Close`} className="p-1 rounded-md text-muted-light hover:text-ink dark:hover:text-[#f5f2ea] cursor-pointer">
+        <button type="button" onClick={onClose} title={t`Close`} className="p-1 rounded-md text-muted-foreground hover:text-foreground cursor-pointer">
           <X className="w-4 h-4" />
         </button>
       </div>
-      {state === null && <p className="text-xs text-muted-light"><Trans>Loading…</Trans></p>}
-      {state === 'error' && <p className="text-xs text-muted-light"><Trans>The publications could not be loaded.</Trans></p>}
+      {state === null && <p className="text-xs text-muted-foreground"><Trans>Loading…</Trans></p>}
+      {state === 'error' && <p className="text-xs text-muted-foreground"><Trans>The publications could not be loaded.</Trans></p>}
       {state && state !== 'error' && (
         <ul className="flex flex-col gap-1.5 text-sm max-h-80 overflow-y-auto">
           {state.pubs.map((p, i) => {
             const url = p.doi ? doiUrl(p.doi) : null;
             return (
               <li key={`${p.doi ?? ''}-${i}`} className="flex gap-2">
-                <span className="text-xs text-muted-light dark:text-[#8f897c] w-10 shrink-0 pt-0.5">{p.year}</span>
+                <span className="text-xs text-muted-foreground w-10 shrink-0 pt-0.5">{p.year}</span>
                 {url ? (
-                  <a href={url} target="_blank" rel="noopener noreferrer" className="text-ink dark:text-[#f5f2ea] hover:underline">
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="text-foreground hover:underline">
                     {p.title ?? p.doi}
                   </a>
                 ) : (
-                  <span className="text-ink dark:text-[#f5f2ea]">{p.title ?? t`(untitled)`}</span>
+                  <span className="text-foreground">{p.title ?? t`(untitled)`}</span>
                 )}
               </li>
             );

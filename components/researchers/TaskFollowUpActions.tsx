@@ -89,7 +89,7 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
   if (!open) return null;
   if (isHandedOver(task)) {
     return (
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-ink/5 dark:bg-white/5 px-3 py-2 text-[12px] text-ink dark:text-[#f5f2ea]">
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-ink/5 dark:bg-white/5 px-3 py-2 text-[12px] text-foreground">
         <HelpCircle className="w-4 h-4 shrink-0" />
         <span><Trans>Sent to the central team by {task.renvoye_par} on {fmtDateTime(task.renvoye_le, SHORT_DATE_TIME)}: the lab did not know.</Trans></span>
         {centralTeam && (
@@ -97,7 +97,7 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
             <Undo2 className="w-3.5 h-3.5" /> <Trans>Hand back to the lab</Trans>
           </button>
         )}
-        {error && <p className="w-full text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
+        {error && <p className="w-full text-destructive">{error}</p>}
       </div>
     );
   }
@@ -116,8 +116,8 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
 
   // Enter in the date field confirms, as Enter elsewhere in the panel presses the main action.
   const dateField = (label: React.ReactNode, onConfirm: () => void) => (
-    <label className="flex flex-col gap-1 text-[12px] text-muted dark:text-[#8f897c]">
-      <span className="font-semibold text-ink dark:text-[#f5f2ea]">{label}</span>
+    <label className="flex flex-col gap-1 text-[12px] text-muted-foreground">
+      <span className="font-semibold text-foreground">{label}</span>
       <input type="text" value={date} onChange={(e) => setDate(e.target.value)} disabled={busy}
         onKeyDown={(e) => { if (e.key === 'Enter' && value && canWriteEnd && !busy) { e.preventDefault(); onConfirm(); } }} placeholder={t`YYYY, YYYY-MM or YYYY-MM-DD`}
         className="input-soft !h-9 w-64" aria-invalid={!!date && !value} />
@@ -126,15 +126,15 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
         {proposedBy === 'defence' && <Trans>Proposed: the defence date; the year or the month is enough.</Trans>}
         {!proposedBy && <Trans>The year or the month is enough.</Trans>}
       </span>
-      {!!date && !value && <span className="text-[#b23b3b] dark:text-[#f08c8c]"><Trans>Not a date.</Trans></span>}
+      {!!date && !value && <span className="text-destructive"><Trans>Not a date.</Trans></span>}
     </label>
   );
   const noRow = researcher && !ends.length
-    ? <p className="text-[12px] text-muted dark:text-[#8f897c]"><Trans>No open membership of this lab on the record: correct it on the record.</Trans></p>
+    ? <p className="text-[12px] text-muted-foreground"><Trans>No open membership of this lab on the record: correct it on the record.</Trans></p>
     : null;
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-ink/10 dark:border-white/10 p-3 bg-white/60 dark:bg-white/5">
+    <div className="flex flex-col gap-3 rounded-2xl border border-border p-3 bg-white/60 dark:bg-white/5">
       {action === 'departure' && onWritten && (
         <>
           {dateField(<Trans>Departure date</Trans>, confirmDeparture)}
@@ -180,7 +180,7 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
       )}
       {action === 'arrival' && onWritten && (!membership || !draft ? (
         <div className="flex flex-wrap items-center gap-2">
-          <p className="text-[12px] text-muted dark:text-[#8f897c]"><Trans>Membership not found among the loaded records: complete it on the record.</Trans></p>
+          <p className="text-[12px] text-muted-foreground"><Trans>Membership not found among the loaded records: complete it on the record.</Trans></p>
           <PixelBtn disabled={busy} onClick={onOpenResearcher}><UserRound className="w-4 h-4" /> <Trans>Open the record</Trans></PixelBtn>
         </div>
       ) : gaps.length ? (
@@ -199,7 +199,7 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
         </>
       ) : (
         <div className="flex flex-wrap items-center gap-2">
-          <p className="text-[12px] text-muted dark:text-[#8f897c]"><Trans>Nothing left to complete on this membership.</Trans></p>
+          <p className="text-[12px] text-muted-foreground"><Trans>Nothing left to complete on this membership.</Trans></p>
           <PixelBtn disabled={busy} onClick={() => run(() => onTransition(task.id, 'fait', { resolution: t`Arrival completed` }))} {...PRIMARY_ACTION}><Trans>Close the task</Trans></PixelBtn>
         </div>
       ))}
@@ -212,7 +212,7 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
         </div>
       ) : (
         <div className="flex flex-col gap-2">
-          <label className="text-[12px] text-muted dark:text-[#8f897c]"><Trans>The task goes to the central team. What do you know? (optional)</Trans></label>
+          <label className="text-[12px] text-muted-foreground"><Trans>The task goes to the central team. What do you know? (optional)</Trans></label>
           <input type="text" value={unknown} onChange={(e) => setUnknown(e.target.value)} className="input-soft" autoFocus disabled={busy} />
           <div className="flex gap-2 justify-end">
             <button className="btn-pill h-8 text-[12px]" onClick={() => setUnknown(null)} disabled={busy}><Trans>Cancel</Trans></button>
@@ -222,7 +222,7 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
           </div>
         </div>
       ))}
-      {error && <p className="text-[12px] text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
+      {error && <p className="text-[12px] text-destructive">{error}</p>}
     </div>
   );
 };

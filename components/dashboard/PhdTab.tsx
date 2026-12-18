@@ -23,7 +23,7 @@ export const PhdTab: React.FC<{
 
   if (!hasTeams(publications) || agg.totalPhdPubs === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+      <div className="glass-card p-6 text-sm text-muted-foreground">
         <Trans>
           No PhD student publication identified: this tab requires a staff file (with the “doctorant” type) matched to authors in druid-biblio.
         </Trans>

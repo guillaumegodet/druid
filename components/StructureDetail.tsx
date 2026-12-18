@@ -92,15 +92,15 @@ export const StructureDetail: React.FC<StructureDetailProps> = ({ structure, all
     <div className="flex flex-col h-full relative">
       <header className="px-4 md:px-7 pt-5 pb-2 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <button onClick={onBack} disabled={isSaving} className="w-11 h-11 shrink-0 rounded-full bg-white/80 dark:bg-white/10 border border-white/90 dark:border-white/15 flex items-center justify-center text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15 transition-colors disabled:opacity-50">
+          <button onClick={onBack} disabled={isSaving} className="w-11 h-11 shrink-0 rounded-full bg-white/80 dark:bg-white/10 border border-white/90 dark:border-white/15 flex items-center justify-center text-foreground hover:bg-white dark:hover:bg-white/15 transition-colors disabled:opacity-50">
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-3">
-              <h2 className="font-disp text-2xl md:text-3xl font-bold tracking-tight text-ink dark:text-[#f5f2ea]">{localStructure.acronym || (isNew ? t`New structure` : '')}</h2>
+              <h2 className="font-disp text-2xl md:text-3xl font-bold tracking-tight text-foreground">{localStructure.acronym || (isNew ? t`New structure` : '')}</h2>
               <span className="inline-flex items-center h-7 px-3 rounded-full bg-accent/25 dark:bg-accent/15 text-ink dark:text-accent text-xs font-bold">{localStructure.type || '—'}</span>
             </div>
-            <p className="text-[14px] text-muted dark:text-[#8f897c] mt-0.5 truncate">
+            <p className="text-[14px] text-muted-foreground mt-0.5 truncate">
                {localStructure.officialName}
             </p>
           </div>
@@ -151,7 +151,7 @@ export const StructureDetail: React.FC<StructureDetailProps> = ({ structure, all
                className={`px-5 py-2 rounded-full font-disp font-semibold text-sm whitespace-nowrap transition-colors ${
                  activeTab === tab
                  ? 'bg-ink text-white dark:bg-accent dark:text-ink shadow-nav-active'
-                 : 'text-muted dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea]'
+                 : 'text-muted-foreground hover:text-foreground'
                }`}
              >
                {t(TAB_LABELS[tab])}

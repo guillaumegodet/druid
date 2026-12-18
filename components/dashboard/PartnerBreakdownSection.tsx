@@ -85,17 +85,17 @@ export const PartnerBreakdownSection: React.FC<{
     <div className="glass-card p-4 flex flex-col gap-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea] flex items-center gap-1.5">
+          <h3 className="font-disp font-semibold text-[15px] text-foreground flex items-center gap-1.5">
             <Landmark className="w-4 h-4" /> <Trans>By university</Trans>
           </h3>
-          <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             <Trans>
               Nantes Université's collaborations with each member of {groupLabel}. A publication co-signed by several members counts for each of them: the bars add up to more than the total of {fmtNumber(breakdown.total)} publications.
             </Trans>
           </p>
         </div>
         {hasAuthorCount && (
-          <label className="flex items-center gap-2 text-[13px] text-ink dark:text-[#f5f2ea] cursor-pointer select-none shrink-0">
+          <label className="flex items-center gap-2 text-[13px] text-foreground cursor-pointer select-none shrink-0">
             <input
               type="checkbox"
               className="accent-current w-3.5 h-3.5"
@@ -104,7 +104,7 @@ export const PartnerBreakdownSection: React.FC<{
             />
             <Trans>{"Exclude large collaborations (> "}{HYPER_AUTHORED_THRESHOLD} authors)</Trans>
             {excludeHyper && breakdown.excludedHyperAuthored > 0 && (
-              <span className="text-xs text-muted-light dark:text-[#8f897c]">
+              <span className="text-xs text-muted-foreground">
                 — <Plural value={breakdown.excludedHyperAuthored} one="# publication excluded" other="# publications excluded" />
               </span>
             )}
@@ -137,7 +137,7 @@ export const PartnerBreakdownSection: React.FC<{
       </div>
 
       {missingMembers.length > 0 && (
-        <p className="text-xs text-muted-light dark:text-[#8f897c]">
+        <p className="text-xs text-muted-foreground">
           <Plural
             value={missingMembers.length}
             one="Member with no co-publication in the corpus:"
@@ -156,7 +156,7 @@ export const PartnerBreakdownSection: React.FC<{
             className={`pill px-2.5 py-1 text-xs cursor-pointer ${
               e.key === currentKey
                 ? 'bg-accent text-ink shadow-nav-active'
-                : 'bg-accent/20 dark:bg-accent/15 text-ink dark:text-[#f5f2ea] hover:bg-accent/35 dark:hover:bg-accent/25'
+                : 'bg-accent/20 dark:bg-accent/15 text-foreground hover:bg-accent/35 dark:hover:bg-accent/25'
             }`}
           >
             {e.name} · {fmtNumber(e.total)}
@@ -167,9 +167,9 @@ export const PartnerBreakdownSection: React.FC<{
       {current && (
         <div className="flex flex-col gap-4">
           <div className="glass-card-strong p-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-muted dark:text-[#c3beb0]">
-              <strong className="text-ink dark:text-[#f5f2ea]">{current.name}</strong> —{' '}
-              <strong className="text-ink dark:text-[#f5f2ea]">{fmtNumber(current.total)}</strong>{' '}
+            <p className="text-sm text-foreground-secondary">
+              <strong className="text-foreground">{current.name}</strong> —{' '}
+              <strong className="text-foreground">{fmtNumber(current.total)}</strong>{' '}
               <Plural value={current.total} one="joint publication" other="joint publications" />{' '}
               <Trans>over the period.</Trans>
             </p>
@@ -214,7 +214,7 @@ export const PartnerBreakdownSection: React.FC<{
               }
             />
             <div className="glass-card-strong p-4 flex flex-col gap-2 min-w-0">
-              <h4 className="font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea]">
+              <h4 className="font-disp font-semibold text-[14px] text-foreground">
                 <Trans>Recent publications</Trans>
               </h4>
               <ul className="flex flex-col gap-2 text-[13px]">
@@ -222,7 +222,7 @@ export const PartnerBreakdownSection: React.FC<{
                   const url = doiUrl(p.doi);
                   return (
                     <li key={`${p.doi ?? p.title}-${i}`} className="flex gap-2 min-w-0">
-                      <span className="font-semibold text-ink dark:text-[#f5f2ea] shrink-0 w-10">
+                      <span className="font-semibold text-foreground shrink-0 w-10">
                         {p.year ?? '—'}
                       </span>
                       <span className="min-w-0">
@@ -231,16 +231,16 @@ export const PartnerBreakdownSection: React.FC<{
                             href={url}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-ink dark:text-[#f5f2ea] hover:underline inline-flex items-start gap-1"
+                            className="text-foreground hover:underline inline-flex items-start gap-1"
                           >
                             <span>{p.title ?? p.doi}</span>
                             <ExternalLink className="w-3 h-3 mt-1 shrink-0 opacity-60" />
                           </a>
                         ) : (
-                          <span className="text-ink dark:text-[#f5f2ea]">{p.title ?? '—'}</span>
+                          <span className="text-foreground">{p.title ?? '—'}</span>
                         )}
                         {p.journal && (
-                          <span className="block text-xs text-muted-light dark:text-[#8f897c]">
+                          <span className="block text-xs text-muted-foreground">
                             {p.journal}
                           </span>
                         )}
@@ -250,7 +250,7 @@ export const PartnerBreakdownSection: React.FC<{
                 })}
               </ul>
               {current.publications.length > RECENT_PUBLICATIONS_N && (
-                <p className="text-xs text-muted-light dark:text-[#8f897c]">
+                <p className="text-xs text-muted-foreground">
                   <Plural
                     value={current.publications.length - RECENT_PUBLICATIONS_N}
                     one="+ # more publication, see the full list above."

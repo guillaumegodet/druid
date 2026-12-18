@@ -41,8 +41,8 @@ const writeUrlState = (s: { cc: string; excludeLarge: boolean; groupAffiliates: 
   window.history.replaceState(window.history.state, '', `${window.location.pathname}?${p.toString()}`);
 };
 
-const sectionTitle = 'font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea] px-1';
-const note = 'text-xs text-muted-light dark:text-[#8f897c] px-1';
+const sectionTitle = 'font-disp font-semibold text-[15px] text-foreground px-1';
+const note = 'text-xs text-muted-foreground px-1';
 
 /**
  * « Pays » sub-tab of the Collaborations tab (docs/domaines/tableau-de-bord.md): the
@@ -93,7 +93,7 @@ export const CountrySection: React.FC<{
 
   if (!options.length || !cc || !focus || !impact) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+      <div className="glass-card p-6 text-sm text-muted-foreground">
         <Trans>No international co-publication over the period.</Trans>
       </div>
     );
@@ -113,7 +113,7 @@ export const CountrySection: React.FC<{
     <div className="flex flex-col gap-4">
       {/* relative z-10: the country list opens over the cards below (each glass card is its own stacking context). */}
       <div className="glass-card p-4 flex flex-wrap items-center gap-x-5 gap-y-3 relative z-10">
-        <div className="flex items-center gap-2 text-[13px] text-ink dark:text-[#f5f2ea]">
+        <div className="flex items-center gap-2 text-[13px] text-foreground">
           <Globe2 className="w-4 h-4" />
           <span className="font-semibold"><Trans>Partner country</Trans></span>
           <CountryPicker
@@ -125,7 +125,7 @@ export const CountrySection: React.FC<{
           />
         </div>
         {hasAuthorCount && (
-          <label className="flex items-center gap-2 text-[13px] text-ink dark:text-[#f5f2ea] cursor-pointer select-none">
+          <label className="flex items-center gap-2 text-[13px] text-foreground cursor-pointer select-none">
             <input
               type="checkbox"
               className="accent-current w-3.5 h-3.5"
@@ -136,7 +136,7 @@ export const CountrySection: React.FC<{
           </label>
         )}
         {hasParents && (
-          <label className="flex items-center gap-2 text-[13px] text-ink dark:text-[#f5f2ea] cursor-pointer select-none">
+          <label className="flex items-center gap-2 text-[13px] text-foreground cursor-pointer select-none">
             <input
               type="checkbox"
               className="accent-current w-3.5 h-3.5"
@@ -158,7 +158,7 @@ export const CountrySection: React.FC<{
       </div>
 
       {focus.total === 0 ? (
-        <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+        <div className="glass-card p-6 text-sm text-muted-foreground">
           <Trans>No co-publication with {country} over the period.</Trans>
         </div>
       ) : (

@@ -64,7 +64,7 @@ export const KpiCard: React.FC<KpiCardData & { onClick?: () => void }> = ({
   >
     <span className="absolute inset-y-0 left-0 w-1" style={{ backgroundColor: color, opacity: 0.85 }} />
     <div className="flex items-start justify-between gap-2">
-      <span className="text-[11px] font-bold uppercase tracking-wide text-muted-light dark:text-[#8f897c] leading-snug">
+      <span className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground leading-snug">
         {label}
       </span>
       <span
@@ -74,7 +74,7 @@ export const KpiCard: React.FC<KpiCardData & { onClick?: () => void }> = ({
         {icon}
       </span>
     </div>
-    <div className="mt-auto font-disp font-bold text-[28px] leading-none text-ink dark:text-[#f5f2ea]">
+    <div className="mt-auto font-disp font-bold text-[28px] leading-none text-foreground">
       {value}
     </div>
     {hint && (

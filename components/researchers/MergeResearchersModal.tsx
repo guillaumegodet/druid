@@ -145,19 +145,19 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
           <div className="flex items-center gap-3">
             <GitMerge className="w-5 h-5 text-ink dark:text-accent" />
             <div>
-              <h2 className="font-disp text-lg font-bold tracking-tight text-ink dark:text-[#f5f2ea]">
+              <h2 className="font-disp text-lg font-bold tracking-tight text-foreground">
                 <Trans>Merge two records</Trans>
-                {series && <span className="ml-2 text-[13px] font-semibold text-muted dark:text-[#8f897c]"><Trans>pair {series.position} of {series.total}</Trans></span>}
+                {series && <span className="ml-2 text-[13px] font-semibold text-muted-foreground"><Trans>pair {series.position} of {series.total}</Trans></span>}
               </h2>
-              <p className="text-[12px] text-muted-light dark:text-[#8f897c]"><Trans>The kept row is completed, then the other one is deleted. The operation is logged in the merge log and can be restored.</Trans></p>
+              <p className="text-[12px] text-muted-foreground"><Trans>The kept row is completed, then the other one is deleted. The operation is logged in the merge log and can be restored.</Trans></p>
             </div>
           </div>
-          <button onClick={onClose} disabled={saving} className="p-2 rounded-full hover:bg-ink/5 dark:hover:bg-white/10 text-muted dark:text-[#8f897c]"><X className="w-5 h-5" /></button>
+          <button onClick={onClose} disabled={saving} className="p-2 rounded-full hover:bg-ink/5 dark:hover:bg-white/10 text-muted-foreground"><X className="w-5 h-5" /></button>
         </header>
 
         <div className="flex-1 overflow-auto px-6 py-5 space-y-5">
           {error && (
-            <div className="flex items-center gap-3 px-4 py-3 rounded-card bg-[rgba(214,69,69,.12)] border border-[rgba(214,69,69,.35)] text-[13px] font-semibold text-[#b23b3b] dark:text-[#f08c8c]">
+            <div className="flex items-center gap-3 px-4 py-3 rounded-card bg-[rgba(214,69,69,.12)] border border-[rgba(214,69,69,.35)] text-[13px] font-semibold text-destructive">
               <AlertTriangle className="w-4 h-4 shrink-0" /> {error}
             </div>
           )}
@@ -180,12 +180,12 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
                         : 'bg-white/30 dark:bg-white/[.03] border-ink/5 dark:border-white/5 opacity-75 hover:opacity-100'}`}
                     >
                       <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className="font-disp text-[15px] font-semibold text-ink dark:text-[#f5f2ea]">{rowTitle(r)}</span>
-                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isKeep ? 'bg-ink text-white dark:bg-accent dark:text-ink' : 'bg-white/60 dark:bg-white/5 text-muted dark:text-[#8f897c]'}`}>
+                        <span className="font-disp text-[15px] font-semibold text-foreground">{rowTitle(r)}</span>
+                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isKeep ? 'bg-ink text-white dark:bg-accent dark:text-ink' : 'bg-white/60 dark:bg-white/5 text-muted-foreground'}`}>
                           {isKeep ? t`Kept` : t`Absorbed`}
                         </span>
                       </div>
-                      <div className="text-[12px] text-muted dark:text-[#8f897c] flex flex-wrap gap-x-3 gap-y-0.5">
+                      <div className="text-[12px] text-muted-foreground flex flex-wrap gap-x-3 gap-y-0.5">
                         <span className="font-mono">G-{r.rowId}</span>
                         <span>{String(f['LABO'] || '∅')}</span>
                         {f['uid_dyna'] && <span className="font-mono">{String(f['uid_dyna'])}</span>}
@@ -201,7 +201,7 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
               </p>
 
               {!effective.sameUid && (
-                <label className="flex items-start gap-3 px-4 py-3 rounded-card bg-[rgba(224,158,42,.18)] dark:bg-[rgba(224,158,42,.14)] border border-[rgba(224,158,42,.45)] text-[13px] text-[#9a6a12] dark:text-[#f0c266] cursor-pointer">
+                <label className="flex items-start gap-3 px-4 py-3 rounded-card bg-[rgba(224,158,42,.18)] dark:bg-[rgba(224,158,42,.14)] border border-[rgba(224,158,42,.45)] text-[13px] text-warning cursor-pointer">
                   <input type="checkbox" className="mt-0.5 w-4 h-4" checked={confirmDifferentPerson} onChange={(e) => setConfirmDifferentPerson(e.target.checked)} />
                   <span><AlertTriangle className="w-4 h-4 inline mr-1" /><Trans>The two rows do not share the same uid_dyna. I confirm they are the same person.</Trans></span>
                 </label>
@@ -210,7 +210,7 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
               {/* Field-by-field decisions */}
               <section>
                 <div className="flex items-center justify-between pb-2 mb-2 border-b border-ink/5 dark:border-white/5">
-                  <h3 className="font-disp text-base font-bold tracking-tight text-ink dark:text-[#f5f2ea]"><Trans>Fields to decide ({decisions.length})</Trans></h3>
+                  <h3 className="font-disp text-base font-bold tracking-tight text-foreground"><Trans>Fields to decide ({decisions.length})</Trans></h3>
                   <span className="text-[12px] text-muted-faint"><Trans>Suggested value pre-selected — change it if needed.</Trans></span>
                 </div>
                 {decisions.length === 0 ? (
@@ -219,7 +219,7 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
                   <div className="overflow-x-auto">
                     <table className="w-full text-[12.5px]">
                       <thead>
-                        <tr className="text-[10px] uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c]">
+                        <tr className="text-[10px] uppercase tracking-[.09em] text-muted-foreground">
                           <th className="text-left py-1.5 pr-3 font-bold"><Trans>Field</Trans></th>
                           <th className="text-left py-1.5 pr-3 font-bold w-[36%]"><Trans>Kept</Trans> <span className="font-mono normal-case">G-{effective.keep.rowId}</span></th>
                           <th className="text-left py-1.5 pr-3 font-bold w-[36%]"><Trans>Absorbed</Trans> <span className="font-mono normal-case">G-{effective.drop.rowId}</span></th>
@@ -237,7 +237,7 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
                                   {editable && (
                                     <input type="radio" name={`f-${f.col}`} className="mt-0.5" checked={f.choice === side} onChange={() => setChoices((c) => ({ ...c, [f.col]: side }))} />
                                   )}
-                                  <span className={`break-words ${active ? 'text-ink dark:text-[#f5f2ea] font-semibold' : 'text-muted dark:text-[#8f897c]'}`}>{label || <span className="italic text-muted-faint">{t`empty`}</span>}</span>
+                                  <span className={`break-words ${active ? 'text-foreground font-semibold' : 'text-muted-foreground'}`}>{label || <span className="italic text-muted-faint">{t`empty`}</span>}</span>
                                 </label>
                               </td>
                             );
@@ -245,7 +245,7 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
                           return (
                             <tr key={f.col} className="border-t border-ink/5 dark:border-white/5">
                               <td className="py-1.5 pr-3 align-top">
-                                <div className="font-semibold text-ink dark:text-[#f5f2ea]">{f.label}</div>
+                                <div className="font-semibold text-foreground">{f.label}</div>
                                 <div className="text-[11px] text-muted-faint" title={f.col}>
                                   {f.kind === 'fill' && <Trans>fill-in</Trans>}
                                   {f.kind === 'concat' && <Trans>union</Trans>}
@@ -265,14 +265,14 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
 
               {/* Identical / already filled fields */}
               <section>
-                <button type="button" onClick={() => setShowSame((v) => !v)} className="flex items-center gap-1.5 text-[12px] font-semibold text-muted dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea]">
+                <button type="button" onClick={() => setShowSame((v) => !v)} className="flex items-center gap-1.5 text-[12px] font-semibold text-muted-foreground hover:text-foreground">
                   {showSame ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
                   <Trans>Fields without decision ({sameFields.length}) — identical, or filled only on the kept row</Trans>
                 </button>
                 {showSame && (
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {sameFields.map((f) => (
-                      <span key={f.col} className="px-2.5 py-0.5 rounded-full bg-white/50 dark:bg-white/5 border border-ink/5 dark:border-white/10 text-[11px] text-muted dark:text-[#8f897c]" title={fmt(f.col, f.keepValue)}>
+                      <span key={f.col} className="px-2.5 py-0.5 rounded-full bg-white/50 dark:bg-white/5 border border-ink/5 dark:border-white/10 text-[11px] text-muted-foreground" title={fmt(f.col, f.keepValue)}>
                         {f.label}{fmt(f.col, f.keepValue) ? ` : ${fmt(f.col, f.keepValue).slice(0, 40)}` : ''}
                       </span>
                     ))}
@@ -289,11 +289,11 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
           </span>
           <div className="flex items-center gap-3">
             {series && (
-              <button onClick={series.onSkip} disabled={saving} title={t`Leaves this pair as it is and opens the next one`} className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full font-disp font-semibold text-[13px] bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15 shadow-soft transition-colors disabled:opacity-50">
+              <button onClick={series.onSkip} disabled={saving} title={t`Leaves this pair as it is and opens the next one`} className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full font-disp font-semibold text-[13px] bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15 shadow-soft transition-colors disabled:opacity-50">
                 <Trans>Skip</Trans>
               </button>
             )}
-            <button onClick={onClose} disabled={saving} className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full font-disp font-semibold text-[13px] bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15 shadow-soft transition-colors disabled:opacity-50">
+            <button onClick={onClose} disabled={saving} className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full font-disp font-semibold text-[13px] bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15 shadow-soft transition-colors disabled:opacity-50">
               <Trans>Cancel</Trans>
             </button>
             <button

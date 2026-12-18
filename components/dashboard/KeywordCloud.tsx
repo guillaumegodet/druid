@@ -43,7 +43,7 @@ export const KeywordCloud: React.FC<{
 
   if (freqs.length === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+      <div className="glass-card p-6 text-sm text-muted-foreground">
         <Trans>No text (titles / topics) to generate the keyword cloud.</Trans>
       </div>
     );
@@ -68,10 +68,10 @@ export const KeywordCloud: React.FC<{
   return (
     <div className="glass-card p-5 flex flex-col gap-3">
       <div>
-        <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+        <h3 className="font-disp font-semibold text-[15px] text-foreground">
           <Trans>Keyword cloud</Trans>
         </h3>
-        <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+        <p className="text-xs text-muted-foreground mt-0.5">
           <Trans>
             Most frequent words in titles and OpenAlex topics (one occurrence per publication, stop words excluded) — size and colour ∝ number of publications.
           </Trans>
@@ -103,16 +103,16 @@ export const KeywordCloud: React.FC<{
         )}
       </div>
       <details className="text-sm">
-        <summary className="cursor-pointer text-muted dark:text-[#c3beb0] font-semibold text-[13px]">
+        <summary className="cursor-pointer text-foreground-secondary font-semibold text-[13px]">
           <Trans>Top 25 keywords</Trans>
         </summary>
         <table className="mt-2 text-sm w-full max-w-md">
           <tbody>
             {freqs.slice(0, 25).map(({ word, count }, i) => (
               <tr key={word} className="border-t border-ink/5 dark:border-white/5">
-                <td className="py-1 pr-3 text-muted-lighter dark:text-[#8f897c] w-8">{i + 1}</td>
-                <td className="py-1 pr-3 text-ink dark:text-[#f5f2ea] font-semibold">{word}</td>
-                <td className="py-1 text-muted dark:text-[#c3beb0]">
+                <td className="py-1 pr-3 text-muted-foreground w-8">{i + 1}</td>
+                <td className="py-1 pr-3 text-foreground font-semibold">{word}</td>
+                <td className="py-1 text-foreground-secondary">
                   {count.toLocaleString(numberLocale())}
                 </td>
               </tr>

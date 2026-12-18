@@ -240,7 +240,7 @@ export const ResearchersTab: React.FC<{
     return (
       <div className="flex flex-col gap-4">
         {staffPart}
-        <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+        <div className="glass-card p-6 text-sm text-muted-foreground">
           <Trans>No internal author identified over the period.</Trans>
         </div>
       </div>
@@ -251,14 +251,14 @@ export const ResearchersTab: React.FC<{
     <div className="flex flex-col gap-4">
       {staffPart}
       {filtered && (
-        <p className="px-1 text-[11px] text-muted-lighter dark:text-[#8f897c]">
+        <p className="px-1 text-[11px] text-muted-foreground">
           <Trans>Ranking below: restricted to the filtered population, over the dashboard period ({range.start}–{range.end}).</Trans>
         </p>
       )}
     <div className="flex flex-col gap-3">
       {dims.length > 1 && (
         <div className="flex flex-wrap items-center gap-3 px-1">
-          <span className="text-[11px] font-semibold uppercase tracking-[.08em] text-muted-lighter dark:text-[#8f897c]">
+          <span className="text-[11px] font-semibold uppercase tracking-[.08em] text-muted-foreground">
             <Trans>Colour and grouping</Trans>
           </span>
           <div className="flex items-center gap-1.5">
@@ -269,7 +269,7 @@ export const ResearchersTab: React.FC<{
             ))}
           </div>
           {effectiveDim !== 'none' && (
-            <span className="text-[11px] text-muted-lighter dark:text-[#8f897c]">
+            <span className="text-[11px] text-muted-foreground">
               <Trans>grouped by {dimLabel.toLowerCase()} — sharing unavailable for this view</Trans>
             </span>
           )}

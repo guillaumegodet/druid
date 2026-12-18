@@ -117,7 +117,7 @@ export const ImportConflictsPage: React.FC<Props> = ({ tables, onResolved }) => 
       </div>
 
       <div className="px-4 md:px-7 space-y-4">
-        {error && <p className="text-[13px] font-semibold text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
+        {error && <p className="text-[13px] font-semibold text-destructive">{error}</p>}
         {!items ? (
           <div className="flex flex-col items-center justify-center py-24 text-muted-faint gap-3">
             <RefreshCw className="w-8 h-8 animate-spin" />
@@ -129,16 +129,16 @@ export const ImportConflictsPage: React.FC<Props> = ({ tables, onResolved }) => 
               <StatCard label={t`Records concerned`} value={recordsCount} />
               <StatCard label={t`Edited since the import`} value={changedCount} />
             </div>
-            <p className="text-[12px] text-muted dark:text-[#8f897c]">
+            <p className="text-[12px] text-muted-foreground">
               <Trans>Values of the {source} directory that differ from Druid. The empty cells have already been filled by the import; here, choose for each line which value to keep. The choice is written to the record at once, with a line in its comments.</Trans>
             </p>
 
             {rows.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-ink/10 dark:border-white/10 bg-white/40 dark:bg-white/[.04] px-3 py-2 text-[13px]">
+              <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-white/40 dark:bg-white/[.04] px-3 py-2 text-[13px]">
                 {pendingBulk ? (
                   <>
-                    <AlertTriangle className="w-4 h-4 text-[#b23b3b] dark:text-[#f08c8c]" />
-                    <span className="font-semibold text-ink dark:text-[#f5f2ea]">
+                    <AlertTriangle className="w-4 h-4 text-destructive" />
+                    <span className="font-semibold text-foreground">
                       {pendingBulk === 'import'
                         ? t`Take the ${source} value for the ${rows.length} displayed conflicts?`
                         : t`Keep the current value for the ${rows.length} displayed conflicts?`}
@@ -150,7 +150,7 @@ export const ImportConflictsPage: React.FC<Props> = ({ tables, onResolved }) => 
                   </>
                 ) : (
                   <>
-                    <span className="text-muted dark:text-[#8f897c]"><Trans>For the {rows.length} displayed conflicts:</Trans></span>
+                    <span className="text-muted-foreground"><Trans>For the {rows.length} displayed conflicts:</Trans></span>
                     <button type="button" disabled={busy} onClick={() => setPendingBulk('import')} className="btn-pill h-8 text-[12px]"><Check className="w-3.5 h-3.5" /> <Trans>Take {source}</Trans></button>
                     <button type="button" disabled={busy} onClick={() => setPendingBulk('current')} className="btn-pill h-8 text-[12px]"><Undo2 className="w-3.5 h-3.5" /> <Trans>Keep current</Trans></button>
                   </>
@@ -159,33 +159,33 @@ export const ImportConflictsPage: React.FC<Props> = ({ tables, onResolved }) => 
             )}
 
             {rows.length === 0 ? (
-              <p className="text-[13px] text-muted dark:text-[#8f897c] py-8 text-center">
+              <p className="text-[13px] text-muted-foreground py-8 text-center">
                 {items.length === 0 ? <Trans>No conflict left to settle.</Trans> : <Trans>Nothing to show with these filters.</Trans>}
               </p>
             ) : (
               people.slice(0, MAX_PEOPLE).map((group) => {
                 const head = group[0];
                 return (
-                  <div key={head.record} className="rounded-2xl border border-ink/10 dark:border-white/10 overflow-hidden bg-white/40 dark:bg-white/[.04]">
+                  <div key={head.record} className="rounded-2xl border border-border overflow-hidden bg-white/40 dark:bg-white/[.04]">
                     <div className="flex flex-wrap items-center gap-2 px-3 py-2 bg-white/60 dark:bg-white/5">
                       {/* Opens the record in a new tab, the conflicts staying on screen. Same lookup as
                           App.openConflictRecord: the record row first (?id=G-<row>, resolved by App.tsx), then the uid. */}
                       <a href={`${window.location.pathname}?page=RESEARCHER_DETAIL&id=${encodeURIComponent(head.record ? `G-${head.record}` : head.uid)}`}
                         target="_blank" rel="noreferrer" title={t`Open the researcher record in a new tab`}
-                        className="group/name inline-flex items-center gap-1.5 font-semibold text-ink dark:text-[#f5f2ea] hover:underline">
+                        className="group/name inline-flex items-center gap-1.5 font-semibold text-foreground hover:underline">
                         <User className="w-3.5 h-3.5" /> {head.person}
                         <ExternalLink className="w-3.5 h-3.5 text-muted-faint opacity-60 group-hover/name:opacity-100 transition-opacity" />
                       </a>
-                      {head.lab && <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-ink/5 dark:bg-white/10 text-muted dark:text-[#8f897c]">{head.lab}</span>}
+                      {head.lab && <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-ink/5 dark:bg-white/10 text-muted-foreground">{head.lab}</span>}
                       <div className="flex-1" />
                       {group.length > 1 && (
-                        <button type="button" disabled={busy} onClick={() => resolve(group.map((c) => ({ id: c.id, choice: 'import' })))} className="text-[12px] font-semibold text-muted dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea] hover:underline">
+                        <button type="button" disabled={busy} onClick={() => resolve(group.map((c) => ({ id: c.id, choice: 'import' })))} className="text-[12px] font-semibold text-muted-foreground hover:text-foreground hover:underline">
                           <Trans>Take {source} for this record</Trans>
                         </button>
                       )}
                     </div>
                     <table className="w-full text-[13px]">
-                      <thead className="text-[11px] uppercase tracking-wide text-muted-lighter dark:text-[#8f897c]">
+                      <thead className="text-[11px] uppercase tracking-wide text-muted-foreground">
                         <tr>
                           <th className="text-left px-3 py-1.5 w-44"><Trans>Field</Trans></th>
                           <th className="text-left px-3 py-1.5"><Trans>Current value</Trans></th>
@@ -196,14 +196,14 @@ export const ImportConflictsPage: React.FC<Props> = ({ tables, onResolved }) => 
                       <tbody>
                         {group.map((c) => (
                           <tr key={c.id} className="border-t border-ink/5 dark:border-white/5">
-                            <td className={`${cell} font-semibold text-ink dark:text-[#f5f2ea]`}>{fieldLabel(c.field)}</td>
+                            <td className={`${cell} font-semibold text-foreground`}>{fieldLabel(c.field)}</td>
                             <td className={`${cell} break-all`}>
                               {c.current || <span className="text-muted-faint">—</span>}
                               {c.changedSinceImport && <div className="text-[11px] text-[#9a6b00] dark:text-[#e0b24a]"><Trans>edited since the import</Trans></div>}
                             </td>
                             <td className={`${cell} break-all`}>
                               {c.imported}
-                              {c.remark && <div className="text-[11px] text-muted dark:text-[#8f897c]">{c.remark}</div>}
+                              {c.remark && <div className="text-[11px] text-muted-foreground">{c.remark}</div>}
                             </td>
                             <td className={`${cell} text-right`}>
                               {editing === c.id ? (
@@ -236,7 +236,7 @@ export const ImportConflictsPage: React.FC<Props> = ({ tables, onResolved }) => 
               })
             )}
             {people.length > MAX_PEOPLE && (
-              <p className="text-[11px] text-muted dark:text-[#8f897c]"><Trans>First {MAX_PEOPLE} records out of {people.length} — narrow with the filters.</Trans></p>
+              <p className="text-[11px] text-muted-foreground"><Trans>First {MAX_PEOPLE} records out of {people.length} — narrow with the filters.</Trans></p>
             )}
           </>
         )}

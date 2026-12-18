@@ -160,10 +160,10 @@ const AllJournalsTable: React.FC<{
     <div className="glass-card flex flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
         <div>
-          <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+          <h3 className="font-disp font-semibold text-[15px] text-foreground">
             <Trans>All journals</Trans>
           </h3>
-          <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             <Plural value={rows.length} one="# journal" other="# journals" /> — <Trans>the Nantilus link searches the catalogue for the journal by ISSN</Trans>
           </p>
         </div>
@@ -186,7 +186,7 @@ const AllJournalsTable: React.FC<{
       <div className="overflow-x-auto px-2 pb-2">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-light dark:text-[#8f897c]">
+            <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
               <th className="px-3 py-2"><Trans>Journal</Trans></th>
               {hasPublisher && <th className="px-3 py-2 w-48"><Trans>Publisher</Trans></th>}
               <th className="px-3 py-2 w-24">ISSN</th>
@@ -204,12 +204,12 @@ const AllJournalsTable: React.FC<{
               const linkable = r.issn && (r.accessCat !== 'inconnu' || r.licenceNationale);
               return (
                 <tr key={r.journal} className="border-t border-ink/5 dark:border-white/5 align-top">
-                  <td className="px-3 py-2 text-ink dark:text-[#f5f2ea] font-semibold">{r.journal}</td>
+                  <td className="px-3 py-2 text-foreground font-semibold">{r.journal}</td>
                   {hasPublisher && (
-                    <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{r.publisher ?? '—'}</td>
+                    <td className="px-3 py-2 text-foreground-secondary">{r.publisher ?? '—'}</td>
                   )}
-                  <td className="px-3 py-2 text-muted dark:text-[#c3beb0] font-mono text-xs">{r.issn ?? '—'}</td>
-                  <td className="px-3 py-2 text-right font-semibold text-ink dark:text-[#f5f2ea]">
+                  <td className="px-3 py-2 text-foreground-secondary font-mono text-xs">{r.issn ?? '—'}</td>
+                  <td className="px-3 py-2 text-right font-semibold text-foreground">
                     {onOpenList ? (
                       <button
                         type="button"
@@ -224,15 +224,15 @@ const AllJournalsTable: React.FC<{
                     )}
                   </td>
                   {hasQuartile && (
-                    <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{r.quartile ?? '—'}</td>
+                    <td className="px-3 py-2 text-foreground-secondary">{r.quartile ?? '—'}</td>
                   )}
-                  <td className="px-3 py-2 text-right text-muted dark:text-[#c3beb0]">{r.pctOpen} %</td>
-                  <td className="px-3 py-2 text-right text-muted dark:text-[#c3beb0]">
+                  <td className="px-3 py-2 text-right text-foreground-secondary">{r.pctOpen} %</td>
+                  <td className="px-3 py-2 text-right text-foreground-secondary">
                     {r.citations.toLocaleString(numberLocale())}
                   </td>
                   <td className="px-3 py-2">
                     <span
-                      className="inline-flex items-center gap-1.5 text-xs text-muted dark:text-[#c3beb0]"
+                      className="inline-flex items-center gap-1.5 text-xs text-foreground-secondary"
                       title={accessLabel(r.accessCat)}
                     >
                       <span
@@ -287,7 +287,7 @@ export const JournalsTab: React.FC<{
 
   if (agg.nbPubs === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+      <div className="glass-card p-6 text-sm text-muted-foreground">
         <Trans>
           No publication in an identified journal over the period (journal articles only, HAL/arXiv-type repositories excluded).
         </Trans>
@@ -331,9 +331,9 @@ export const JournalsTab: React.FC<{
         />
       </div>
       {agg.topJournal && (
-        <p className="text-sm text-muted dark:text-[#c3beb0] px-1">
+        <p className="text-sm text-foreground-secondary px-1">
           <Trans>
-            Most frequent journal: <strong className="text-ink dark:text-[#f5f2ea]">{agg.topJournal.name}</strong> ({agg.topJournal.count.toLocaleString(numberLocale())} publications).
+            Most frequent journal: <strong className="text-foreground">{agg.topJournal.name}</strong> ({agg.topJournal.count.toLocaleString(numberLocale())} publications).
           </Trans>
         </p>
       )}
@@ -344,7 +344,7 @@ export const JournalsTab: React.FC<{
         <>
           <div className="flex flex-col gap-1 px-1 mt-2">
             <h3 className="section-label"><Trans>FNEGE journal ranking</Trans></h3>
-            <p className="text-sm text-muted dark:text-[#c3beb0]">
+            <p className="text-sm text-foreground-secondary">
               <Trans>
                 FNEGE 2025 reference list (management sciences), applied by ISSN then journal title to the period's journal articles. “Unranked” = articles published in a journal absent from the list.
               </Trans>
@@ -377,15 +377,15 @@ export const JournalsTab: React.FC<{
         <>
           <div className="flex flex-col gap-1 px-1">
             <h3 className="section-label"><Trans>Journal access at Nantes Université</Trans></h3>
-            <p className="text-sm text-muted dark:text-[#c3beb0]">
+            <p className="text-sm text-foreground-secondary">
               <Trans>
-                <strong className="text-ink dark:text-[#f5f2ea]">{agg.nbAccessible.toLocaleString(numberLocale())}</strong> publications ({pctAccessible}%) published in a journal accessible to Nantes Université researchers.
+                <strong className="text-foreground">{agg.nbAccessible.toLocaleString(numberLocale())}</strong> publications ({pctAccessible}%) published in a journal accessible to Nantes Université researchers.
               </Trans>
               {agg.lnJournals > 0 && (
                 <>
                   {' '}
                   <Trans>
-                    Including <strong className="text-ink dark:text-[#f5f2ea]">{agg.lnJournals} journals</strong> ({agg.lnPubs.toLocaleString(numberLocale())} publications) acquired under national licence (ISTEX) — permanent national access.
+                    Including <strong className="text-foreground">{agg.lnJournals} journals</strong> ({agg.lnPubs.toLocaleString(numberLocale())} publications) acquired under national licence (ISTEX) — permanent national access.
                   </Trans>
                 </>
               )}
@@ -408,7 +408,7 @@ export const JournalsTab: React.FC<{
         </>
       ) : (
         <>
-          <div className="glass-card p-5 text-sm text-muted dark:text-[#c3beb0]">
+          <div className="glass-card p-5 text-sm text-foreground-secondary">
             <Trans>
               Access enrichment not available for this structure — drop<code className="font-mono text-xs mx-1">journals_access.csv</code>in its druid-biblio folder to enable the breakdown by access. Meanwhile, OpenAlex open access / closed access breakdown:
             </Trans>
@@ -426,7 +426,7 @@ export const JournalsTab: React.FC<{
       {/* ── Top journals ── */}
       <TopJournalsChart rows={agg.rows} />
       {agg.top10SharePct != null && (
-        <p className="text-sm text-muted dark:text-[#c3beb0] px-1 -mt-2">
+        <p className="text-sm text-foreground-secondary px-1 -mt-2">
           <Trans>The top 10 journals account for {agg.top10SharePct}% of publications.</Trans>
         </p>
       )}

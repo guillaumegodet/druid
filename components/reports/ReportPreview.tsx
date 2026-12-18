@@ -43,7 +43,7 @@ const MarkdownView: React.FC<{ md: string }> = ({ md }) => (
 );
 
 const Placeholder: React.FC<{ children: React.ReactNode; spin?: boolean }> = ({ children, spin }) => (
-  <div className="glass-card p-5 flex items-center gap-2 text-sm text-muted-light dark:text-[#8f897c]">
+  <div className="glass-card p-5 flex items-center gap-2 text-sm text-muted-foreground">
     {spin ? <RefreshCw className="w-4 h-4 animate-spin" /> : <AlertTriangle className="w-4 h-4" />}
     {children}
   </div>
@@ -65,11 +65,11 @@ const TableBlock: React.FC<{ tableId: string; rb: ResolvedBlock; limit?: number 
   const rest = data.rows.length - PREVIEW_ROWS;
   return (
     <div className="glass-card p-4 flex flex-col gap-2">
-      <h4 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">{tableLabel(tableId)}</h4>
+      <h4 className="font-disp font-semibold text-[15px] text-foreground">{tableLabel(tableId)}</h4>
       <div className="overflow-auto">
         <table className="w-full text-xs">
           <thead>
-            <tr className="text-left text-muted dark:text-[#c3beb0]">
+            <tr className="text-left text-foreground-secondary">
               {data.columns.map((c, i) => <th key={i} className="py-1 pr-3 font-semibold">{t(c.label)}</th>)}
             </tr>
           </thead>
@@ -89,7 +89,7 @@ const TableBlock: React.FC<{ tableId: string; rb: ResolvedBlock; limit?: number 
         </table>
       </div>
       {(rest > 0 || data.omitted > 0) && (
-        <p className="text-xs text-muted-light dark:text-[#8f897c]">
+        <p className="text-xs text-muted-foreground">
           <Trans>Preview limited to {PREVIEW_ROWS} rows; the PDF prints {data.rows.length} of {data.rows.length + data.omitted}.</Trans>
         </p>
       )}
@@ -101,7 +101,7 @@ const BlockBody: React.FC<{ rb: ResolvedBlock }> = ({ rb }) => {
   const { t } = useLingui();
   const b = rb.block;
   if (b.kind === 'section') {
-    return <h3 className="font-disp font-bold text-2xl text-ink dark:text-[#f5f2ea] pt-2 border-l-4 border-accent pl-3">{b.title || '—'}</h3>;
+    return <h3 className="font-disp font-bold text-2xl text-foreground pt-2 border-l-4 border-accent pl-3">{b.title || '—'}</h3>;
   }
   if (b.kind === 'text') {
     return b.markdown.trim()
@@ -118,7 +118,7 @@ const BlockBody: React.FC<{ rb: ResolvedBlock }> = ({ rb }) => {
     }
     return (
       <div className="glass-card p-5 border-l-4 border-accent flex flex-col gap-2">
-        <p className={`text-xs font-semibold flex items-center gap-1.5 ${b.reviewedBy ? 'text-muted-light dark:text-[#8f897c]' : 'text-[#9a6b00] dark:text-[#f4d24a]'}`}>
+        <p className={`text-xs font-semibold flex items-center gap-1.5 ${b.reviewedBy ? 'text-muted-foreground' : 'text-[#9a6b00] dark:text-[#f4d24a]'}`}>
           <Sparkles className="w-3.5 h-3.5" /> {aiFrameLabel(b)}
         </p>
         <MarkdownView md={b.text} />
@@ -136,7 +136,7 @@ const BlockBody: React.FC<{ rb: ResolvedBlock }> = ({ rb }) => {
   if (!rb.scope || !(rb.dataset || rb.remote)) return null;
   // A block fed by a remote source ignores the publication filters of the report: say so.
   const filtersIgnored = rb.remoteRequest && hasActiveFilter(rb.scope.filters) && (
-    <p className="text-xs text-muted-light dark:text-[#8f897c] px-1">
+    <p className="text-xs text-muted-foreground px-1">
       <Trans>The publication filters do not apply to this block.</Trans>
     </p>
   );
@@ -160,7 +160,7 @@ const BlockBody: React.FC<{ rb: ResolvedBlock }> = ({ rb }) => {
   }
   return (
     <div className="flex flex-col gap-1.5">
-      {b.title?.trim() && <h4 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea] px-1">{b.title}</h4>}
+      {b.title?.trim() && <h4 className="font-disp font-semibold text-[15px] text-foreground px-1">{b.title}</h4>}
       {rb.trivial.length > 0 && (
         <p className="text-xs text-[#9a6b00] dark:text-[#f4d24a] px-1 flex items-center gap-1">
           <AlertTriangle className="w-3.5 h-3.5" /> <Trans>This chart says little under the current filters.</Trans>
@@ -188,7 +188,7 @@ export const ReportPreview: React.FC<{
 }> = ({ resolved, selectedId, onSelect }) => {
   if (resolved.blocks.length === 0) {
     return (
-      <div className="glass-card p-8 text-center text-sm text-muted dark:text-[#c3beb0]">
+      <div className="glass-card p-8 text-center text-sm text-foreground-secondary">
         <Trans>This report is empty. Add a section, a chart, key figures or text from the left-hand column.</Trans>
       </div>
     );

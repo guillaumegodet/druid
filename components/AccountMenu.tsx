@@ -69,8 +69,8 @@ function Segmented<T extends string>({ value, options, onChange, ariaLabel }: {
 }
 
 const rowCls = 'w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-disp text-[15px] text-left transition-colors';
-const rowIdleCls = 'text-ink dark:text-[#f5f2ea] font-medium hover:bg-accent/15';
-const settingCls = 'flex items-center justify-between gap-3 pl-4 pr-1.5 py-1.5 font-disp text-[15px] font-medium text-ink dark:text-[#f5f2ea]';
+const rowIdleCls = 'text-foreground font-medium hover:bg-accent/15';
+const settingCls = 'flex items-center justify-between gap-3 pl-4 pr-1.5 py-1.5 font-disp text-[15px] font-medium text-foreground';
 
 /** Content of the « My account » menu: identity, Administration, help, language, theme, logout. */
 export const AccountPanel: React.FC<AccountPanelProps> = ({ isAdminActive, onOpenAdmin, isDarkMode, toggleTheme, onDone }) => {
@@ -83,8 +83,8 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ isAdminActive, onOpe
       <div className="flex items-center gap-3 px-3 py-2.5">
         <UserAvatar size="md" />
         <div className="flex-1 min-w-0 leading-[1.2]">
-          <div className="text-[14px] font-semibold truncate text-ink dark:text-[#f5f2ea]">{userInfo?.name || t`Unknown`}</div>
-          <div className="text-[12px] text-muted-lighter truncate">{userInfo?.email || ''}</div>
+          <div className="text-[14px] font-semibold truncate text-foreground">{userInfo?.name || t`Unknown`}</div>
+          <div className="text-[12px] text-muted-foreground truncate">{userInfo?.email || ''}</div>
         </div>
       </div>
 
@@ -110,7 +110,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ isAdminActive, onOpe
       >
         <CircleHelp className="w-5 h-5" />
         <span className="flex-1"><Trans>Help centre</Trans></span>
-        <ExternalLink className="w-4 h-4 text-muted-lighter" aria-label={t`opens in a new tab`} />
+        <ExternalLink className="w-4 h-4 text-muted-foreground" aria-label={t`opens in a new tab`} />
       </a>
 
       <div className={settingCls}>
@@ -141,7 +141,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ isAdminActive, onOpe
       {!userInfo?.anonymous && (
         <>
           <div className="my-1 border-t border-ink/5 dark:border-white/10" />
-          <button onClick={() => logout()} className={`${rowCls} font-medium text-[#b23b3b] dark:text-[#f08c8c] hover:bg-[rgba(214,69,69,.1)]`}>
+          <button onClick={() => logout()} className={`${rowCls} font-medium text-destructive hover:bg-[rgba(214,69,69,.1)]`}>
             <LogOut className="w-5 h-5" />
             <span><Trans>Log out</Trans></span>
           </button>
@@ -191,8 +191,8 @@ export const AccountMenuButton: React.FC<Omit<AccountPanelProps, 'onDone'>> = ({
         <UserAvatar />
         {/* Name and email from 1536 px, avatar alone below. */}
         <div className="hidden 2xl:block max-w-[200px] text-left leading-[1.15] overflow-hidden">
-          <div className="text-[13px] font-semibold truncate text-ink dark:text-[#f5f2ea]">{userInfo?.name || t`Unknown`}</div>
-          <div className="text-[11px] text-muted-lighter truncate">{userInfo?.email || ''}</div>
+          <div className="text-[13px] font-semibold truncate text-foreground">{userInfo?.name || t`Unknown`}</div>
+          <div className="text-[11px] text-muted-foreground truncate">{userInfo?.email || ''}</div>
         </div>
         <ChevronDown className={`w-4 h-4 text-[#4b473e] dark:text-[#c9c4b6] transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>

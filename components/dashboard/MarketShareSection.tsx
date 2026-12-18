@@ -169,7 +169,7 @@ export const MarketShareSection: React.FC<{
     `pill px-3 py-1 text-xs transition-colors cursor-pointer ${
       active
         ? 'bg-ink text-white dark:bg-accent dark:text-ink'
-        : 'bg-white/50 dark:bg-white/5 text-muted dark:text-[#c3beb0] hover:bg-white dark:hover:bg-white/10'
+        : 'bg-white/50 dark:bg-white/5 text-foreground-secondary hover:bg-white dark:hover:bg-white/10'
     }`;
 
   if (index.ranking.length === 0) {
@@ -179,10 +179,10 @@ export const MarketShareSection: React.FC<{
   return (
     <div className="glass-card p-5 flex flex-col gap-4">
       <div>
-        <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+        <h3 className="font-disp font-semibold text-[15px] text-foreground">
           <Trans>Market share and evolution</Trans>
         </h3>
-        <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+        <p className="text-xs text-muted-foreground mt-0.5">
           <Trans>
             Weight of a selection (country, team or foreign organisation) in the whole filtered corpus, and its evolution over time.
           </Trans>

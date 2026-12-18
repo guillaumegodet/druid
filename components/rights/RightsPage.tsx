@@ -157,10 +157,10 @@ const RoleChip: React.FC<{ groupPath: string }> = ({ groupPath }) => {
   const { role, scopeLabel, isEstablishment } = parseGroupPath(groupPath);
   return (
     <span
-      className="pill inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-accent/20 dark:bg-accent/15 text-ink dark:text-[#f5f2ea]"
+      className="pill inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-accent/20 dark:bg-accent/15 text-foreground"
       title={groupPath}
     >
-      {role} <span className="text-muted-light dark:text-[#8f897c]">·</span>{' '}
+      {role} <span className="text-muted-foreground">·</span>{' '}
       {isEstablishment ? <Trans>institution</Trans> : scopeLabel}
     </span>
   );
@@ -169,15 +169,15 @@ const RoleChip: React.FC<{ groupPath: string }> = ({ groupPath }) => {
 const UsersTab: React.FC<{ users: RightsUser[] }> = ({ users }) => (
   <div className="flex flex-col gap-2">
     {users.length === 0 && (
-      <p className="text-sm text-muted-light dark:text-[#8f897c]"><Trans>No user with a right recognised by Druid.</Trans></p>
+      <p className="text-sm text-muted-foreground"><Trans>No user with a right recognised by Druid.</Trans></p>
     )}
     {users.map((u) => (
       <div key={u.id} className="glass-card p-3 flex flex-col gap-1.5">
         <div className="flex items-baseline gap-2 flex-wrap">
-          <span className="font-semibold text-sm text-ink dark:text-[#f5f2ea]">
+          <span className="font-semibold text-sm text-foreground">
             {u.firstName || u.lastName ? `${u.firstName ?? ''} ${u.lastName ?? ''}`.trim() : u.username}
           </span>
-          <span className="text-xs text-muted-light dark:text-[#8f897c]">
+          <span className="text-xs text-muted-foreground">
             {u.username}{u.email ? ` · ${u.email}` : ''}
           </span>
         </div>
@@ -192,19 +192,19 @@ const UsersTab: React.FC<{ users: RightsUser[] }> = ({ users }) => (
 const GroupNodeRow: React.FC<{ node: GroupNode; depth: number }> = ({ node, depth }) => (
   <div style={{ marginLeft: depth * 16 }} className="flex flex-col gap-1">
     <div className="flex items-center gap-1.5 py-1 text-sm">
-      {depth > 0 && <ChevronRight className="w-3.5 h-3.5 text-muted-lighter shrink-0" />}
-      <span className={node.isRoleLeaf ? 'font-mono text-xs px-1.5 py-0.5 rounded-sm bg-accent/20 dark:bg-accent/15' : 'font-semibold text-ink dark:text-[#f5f2ea]'}>
+      {depth > 0 && <ChevronRight className="w-3.5 h-3.5 text-muted-foreground shrink-0" />}
+      <span className={node.isRoleLeaf ? 'font-mono text-xs px-1.5 py-0.5 rounded-sm bg-accent/20 dark:bg-accent/15' : 'font-semibold text-foreground'}>
         {node.name}
       </span>
       {node.isRoleLeaf && (
-        <span className="text-xs text-muted-light dark:text-[#8f897c]">
+        <span className="text-xs text-muted-foreground">
           <Plural value={node.members.length} one="# member" other="# members" />
         </span>
       )}
     </div>
     {node.isRoleLeaf === true
       ? node.members.length > 0 && (
-          <div style={{ marginLeft: 20 }} className="text-xs text-muted-light dark:text-[#8f897c]">
+          <div style={{ marginLeft: 20 }} className="text-xs text-muted-foreground">
             {node.members.map((m) => (m.firstName || m.lastName ? `${m.firstName ?? ''} ${m.lastName ?? ''}`.trim() : m.username)).join(', ')}
           </div>
         )
@@ -214,11 +214,11 @@ const GroupNodeRow: React.FC<{ node: GroupNode; depth: number }> = ({ node, dept
 
 const GroupsTab: React.FC<{ tree: GroupTree }> = ({ tree }) => (
   <div className="glass-card p-4">
-    <div className="flex items-center gap-1.5 text-sm font-semibold text-ink dark:text-[#f5f2ea] mb-2">
+    <div className="flex items-center gap-1.5 text-sm font-semibold text-foreground mb-2">
       <FolderTree className="w-4 h-4" /> {tree.name}
     </div>
     {tree.children.length === 0 ? (
-      <p className="text-sm text-muted-light dark:text-[#8f897c]"><Trans>No subgroup.</Trans></p>
+      <p className="text-sm text-muted-foreground"><Trans>No subgroup.</Trans></p>
     ) : (
       tree.children.map((c) => <GroupNodeRow key={c.id} node={c} depth={1} />)
     )}
@@ -233,18 +233,18 @@ const RolesTab: React.FC = () => {
       <div key={r.key} className="glass-card p-3 flex flex-col gap-1">
         <div className="flex items-center gap-2">
           <span className="font-mono text-xs px-1.5 py-0.5 rounded-sm bg-accent/20 dark:bg-accent/15">{r.key}</span>
-          <span className="font-semibold text-sm text-ink dark:text-[#f5f2ea]">{t(r.label)}</span>
+          <span className="font-semibold text-sm text-foreground">{t(r.label)}</span>
           <span
             className={`text-xs px-2 py-0.5 rounded-full ${
               r.interpretedByDruid
                 ? 'bg-pixel-teal/20 text-pixel-teal'
-                : 'bg-muted-lighter/30 text-muted-light dark:text-[#8f897c]'
+                : 'bg-muted-foreground/30 text-muted-foreground'
             }`}
           >
             {r.interpretedByDruid ? t`interpreted by Druid` : t`other app`}
           </span>
         </div>
-        <p className="text-sm text-muted-light dark:text-[#8f897c]">{t(r.description)}</p>
+        <p className="text-sm text-muted-foreground">{t(r.description)}</p>
       </div>
     ))}
   </div>
@@ -274,7 +274,7 @@ export const RightsPage: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      {tab !== 'followUp' && <p className="text-sm text-muted-light dark:text-[#8f897c] leading-snug">
+      {tab !== 'followUp' && <p className="text-sm text-muted-foreground leading-snug">
         <Trans>
           Read-only — mirrors the group tree of the Keycloak realm <code className="font-mono text-xs">crisalid-inst</code> under the institution. Rights are assigned (adding or removing a user from a group) in the Keycloak console, not here.
         </Trans>
@@ -300,7 +300,7 @@ export const RightsPage: React.FC = () => {
       ) : (
         <>
           {(tab === 'users' ? users : groups).loading && (
-            <p className="text-sm text-muted-light dark:text-[#8f897c]"><Trans>Querying Keycloak…</Trans></p>
+            <p className="text-sm text-muted-foreground"><Trans>Querying Keycloak…</Trans></p>
           )}
           {(tab === 'users' ? users.error : groups.error) && (
             <div className="glass-card p-4 flex items-center gap-2 text-sm text-red-500">

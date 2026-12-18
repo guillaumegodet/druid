@@ -26,7 +26,7 @@ export const ArrivalFields: React.FC<Props> = ({ draft, onChange, fields, teams,
   const toggleUnknown = (f: UnknownField) =>
     onChange({ ...draft, unknown: unknown(f) ? draft.unknown.filter((x) => x !== f) : [...draft.unknown, f] });
   const unknownBox = (f: UnknownField) => (
-    <label className="inline-flex items-center gap-1.5 text-[12px] text-muted dark:text-[#8f897c] cursor-pointer">
+    <label className="inline-flex items-center gap-1.5 text-[12px] text-muted-foreground cursor-pointer">
       <input type="checkbox" checked={unknown(f)} onChange={() => toggleUnknown(f)} disabled={disabled} />
       <Trans>Unknown</Trans>
     </label>
@@ -34,9 +34,9 @@ export const ArrivalFields: React.FC<Props> = ({ draft, onChange, fields, teams,
   const missing = (f: UnknownField) => !isAnswered(draft, f, teams);
   const row = (f: UnknownField, label: React.ReactNode, input: React.ReactNode, hint?: React.ReactNode) => (
     <div key={f} className="flex flex-col gap-1">
-      <span className="text-[12px] font-semibold text-ink dark:text-[#f5f2ea]">{label}</span>
+      <span className="text-[12px] font-semibold text-foreground">{label}</span>
       <div className="flex flex-wrap items-center gap-3">{input}{unknownBox(f)}</div>
-      {hint && <span className="text-[12px] text-muted dark:text-[#8f897c]">{hint}</span>}
+      {hint && <span className="text-[12px] text-muted-foreground">{hint}</span>}
     </div>
   );
 

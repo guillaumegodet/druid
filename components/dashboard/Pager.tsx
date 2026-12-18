@@ -12,7 +12,7 @@ export function paginate<T>(rows: readonly T[], page: number, pageSize: number):
 /** Previous / Next footer of a table; nothing when the table holds a single page. */
 export const Pager: React.FC<{ page: number; pageCount: number; onPage: (page: number) => void }> = ({ page, pageCount, onPage }) =>
   pageCount > 1 ? (
-    <div className="flex items-center justify-between px-5 py-3 border-t border-ink/5 dark:border-white/5 text-sm text-muted dark:text-[#c3beb0]">
+    <div className="flex items-center justify-between px-5 py-3 border-t border-ink/5 dark:border-white/5 text-sm text-foreground-secondary">
       <button type="button" className="btn-pill px-3 py-1 text-[13px] disabled:opacity-40" disabled={page === 0} onClick={() => onPage(page - 1)}>
         ← <Trans>Previous</Trans>
       </button>

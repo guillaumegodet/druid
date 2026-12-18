@@ -96,10 +96,10 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
       <div className="w-full max-w-3xl max-h-[92vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden">
         <div className="flex items-start justify-between gap-4 px-4 sm:px-6 pt-5 pb-3 border-b border-ink/5 dark:border-white/5">
           <div>
-            <h2 className="font-disp text-lg font-bold text-ink dark:text-[#f5f2ea]">
+            <h2 className="font-disp text-lg font-bold text-foreground">
               {mode === 'verify' ? <Trans>Check the existing identifiers</Trans> : <Trans>Search the missing identifiers</Trans>}
             </h2>
-            <p className="text-[12.5px] text-muted dark:text-[#8f897c]">
+            <p className="text-[12.5px] text-muted-foreground">
               {labo ? t`Scope: ${labo}` : t`Scope: all structures`} · {group === 'doctorants' ? t`PhD students` : group === 'hors_recherche' ? t`No research duty` : t`Research staff`}
             </p>
           </div>
@@ -109,12 +109,12 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
         <div className="flex-1 overflow-auto px-4 sm:px-6 py-4 space-y-4 text-[13px]">
           {error && <p className="text-[#b3441f] dark:text-[#e08a6a] font-semibold">{error}</p>}
           {!estimate && !error && (
-            <p className="flex items-center gap-2 text-muted dark:text-[#8f897c]"><RefreshCw className="w-4 h-4 animate-spin" /> <Trans>Counting the records to process…</Trans></p>
+            <p className="flex items-center gap-2 text-muted-foreground"><RefreshCw className="w-4 h-4 animate-spin" /> <Trans>Counting the records to process…</Trans></p>
           )}
           {estimate && (
             <>
               {restricted ? (
-                <p className="text-muted dark:text-[#8f897c]"><Trans>The search covers the records of this lab never searched (or in error).</Trans></p>
+                <p className="text-muted-foreground"><Trans>The search covers the records of this lab never searched (or in error).</Trans></p>
               ) : (
               <div className="flex flex-wrap gap-4">
                 <label className="inline-flex items-center gap-2 cursor-pointer">
@@ -129,7 +129,7 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
               )}
               <div className="overflow-x-auto -mx-1 px-1">
               <table className="w-full min-w-[480px]">
-                <thead className="text-[11px] uppercase tracking-wide text-muted-light dark:text-[#8f897c]">
+                <thead className="text-[11px] uppercase tracking-wide text-muted-foreground">
                   <tr>
                     <th className="text-left py-1.5"><Trans>Source</Trans></th>
                     <th className="text-right py-1.5"><Trans>To process</Trans></th>
@@ -144,7 +144,7 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
                     return (
                       <tr key={s} className="border-t border-ink/5 dark:border-white/5 align-top">
                         <td className="py-2">
-                          <label className="inline-flex items-center gap-2 font-semibold text-ink dark:text-[#f5f2ea] cursor-pointer">
+                          <label className="inline-flex items-center gap-2 font-semibold text-foreground cursor-pointer">
                             <input type="checkbox" checked={checked.has(s)} disabled={n === 0} onChange={() => toggle(s)} />
                             {sourceLabel[s]}
                           </label>
@@ -152,7 +152,7 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
                         <td className="py-2 text-right tabular-nums">
                           {fmtNumber(n)}
                           {scope === 'never' && e.eligible > e.pending && (
-                            <div className="text-[11px] text-muted-light dark:text-[#8f897c]">{t`${fmtNumber(e.eligible - e.pending)} already searched`}</div>
+                            <div className="text-[11px] text-muted-foreground">{t`${fmtNumber(e.eligible - e.pending)} already searched`}</div>
                           )}
                         </td>
                         {!restricted && (
@@ -177,8 +177,8 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
               </table>
               </div>
               {pools && shown.includes('scopus') && (
-                <div className="rounded-2xl bg-white/60 dark:bg-white/5 border border-ink/5 dark:border-white/10 px-4 py-3 text-[12.5px] text-muted dark:text-[#b8b1a3] space-y-1">
-                  <p className="font-semibold text-ink dark:text-[#f5f2ea]"><Trans>Scopus — weekly Elsevier quota</Trans></p>
+                <div className="rounded-2xl bg-white/60 dark:bg-white/5 border border-ink/5 dark:border-white/10 px-4 py-3 text-[12.5px] text-muted-foreground dark:text-[#b8b1a3] space-y-1">
+                  <p className="font-semibold text-foreground"><Trans>Scopus — weekly Elsevier quota</Trans></p>
                   <p>{t`Available for the alignment: ${fmtNumber(pools.search?.available ?? 0)} Author Search, ${fmtNumber(pools.author?.available ?? 0)} Author Retrieval — about ${fmtNumber(estimate.scopus.affordable ?? 0)} records.`}</p>
                   <p>
                     {estimate.scopus.keys > 1

@@ -17,7 +17,7 @@ export const YearRangeSelector: React.FC<Props> = ({ bounds, range, onChange }) 
     'input-soft !w-auto py-1.5 pr-7 text-sm font-semibold cursor-pointer';
 
   return (
-    <div className="flex items-center gap-2 text-sm text-muted dark:text-[#c3beb0]">
+    <div className="flex items-center gap-2 text-sm text-foreground-secondary">
       <span><Trans>From</Trans></span>
       <select
         className={selectClass}

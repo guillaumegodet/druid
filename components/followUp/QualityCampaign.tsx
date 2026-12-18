@@ -111,21 +111,21 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
           <div className="flex items-center gap-3">
             <ListChecks className="w-5 h-5 text-ink dark:text-accent" />
             <div>
-              <h2 className="font-disp text-lg font-bold tracking-tight text-ink dark:text-[#f5f2ea]">{lab} · {fieldLabel}</h2>
-              <p className="text-[12px] text-muted-light dark:text-[#8f897c]"><Trans>Current members of the lab without this value. « Unknown » is an answer: the value is no longer asked for.</Trans></p>
+              <h2 className="font-disp text-lg font-bold tracking-tight text-foreground">{lab} · {fieldLabel}</h2>
+              <p className="text-[12px] text-muted-foreground"><Trans>Current members of the lab without this value. « Unknown » is an answer: the value is no longer asked for.</Trans></p>
             </div>
           </div>
-          <button onClick={onClose} disabled={busy} className="p-2 rounded-full hover:bg-ink/5 dark:hover:bg-white/10 text-muted dark:text-[#8f897c]" aria-label={t`Close`}><X className="w-5 h-5" /></button>
+          <button onClick={onClose} disabled={busy} className="p-2 rounded-full hover:bg-ink/5 dark:hover:bg-white/10 text-muted-foreground" aria-label={t`Close`}><X className="w-5 h-5" /></button>
         </header>
 
         <div className="flex-1 overflow-auto px-6 py-4 flex flex-col gap-5">
           {error && <p className="text-[12px] text-[#b4412c] dark:text-[#ff9b85]">{error}</p>}
-          {notice && <p className="text-[12px] text-[#1f7a4d] dark:text-[#5fd39a]">{notice}</p>}
+          {notice && <p className="text-[12px] text-success">{notice}</p>}
 
           {withProposals && (
             <section className="flex flex-col gap-2">
-              <h3 className="text-[12px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c]"><Trans>Druid's proposals, by group</Trans></h3>
-              <p className="text-[12.5px] text-muted dark:text-[#8f897c]"><Trans>Confirm a group in one click; open it to untick the exceptions, which are then completed in the table below.</Trans></p>
+              <h3 className="text-[12px] font-bold uppercase tracking-[.09em] text-muted-foreground"><Trans>Druid's proposals, by group</Trans></h3>
+              <p className="text-[12.5px] text-muted-foreground"><Trans>Confirm a group in one click; open it to untick the exceptions, which are then completed in the table below.</Trans></p>
               {proposals.map((g) => (
                 <ProposalGroupRow key={`${g.group}|${g.value ?? ''}`} group={g} label={i18n._(GROUP_LABELS[g.group])} valueLabel={valueLabel(g.value)}
                   busy={busy} onConfirm={(ids) => confirmGroup(g, ids)} formatValue={valueLabel} />
@@ -134,18 +134,18 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
           )}
 
           <section className="flex flex-col gap-2">
-            <h3 className="text-[12px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c]"><Trans>To fill in</Trans></h3>
-            {missing === null && !error && <p className="text-sm text-muted">{t`Loading…`}</p>}
-            {missing && rows.length === 0 && <p className="text-[13px] text-muted"><Trans>Nothing left to fill in for this lab.</Trans></p>}
+            <h3 className="text-[12px] font-bold uppercase tracking-[.09em] text-muted-foreground"><Trans>To fill in</Trans></h3>
+            {missing === null && !error && <p className="text-sm text-muted-foreground">{t`Loading…`}</p>}
+            {missing && rows.length === 0 && <p className="text-[13px] text-muted-foreground"><Trans>Nothing left to fill in for this lab.</Trans></p>}
             {rows.length > 0 && (
               <>
-                <p className="text-[12.5px] text-muted dark:text-[#8f897c]">
+                <p className="text-[12.5px] text-muted-foreground">
                   <Plural value={rows.length} one="# membership, the latest arrivals first. A row left blank is skipped." other="# memberships, the latest arrivals first. A row left blank is skipped." />
                   {field === 'arrival_date' && <> <Trans>The month is enough; the year alone before 2020.</Trans></>}
                 </p>
                 <table className="w-full text-[13px] table-fixed">
                   <colgroup><col className="w-[24%]" /><col /><col className="w-[15rem]" /><col className="w-[5.5rem]" /></colgroup>
-                  <thead className="text-[11px] uppercase tracking-wide text-muted-lighter dark:text-[#8f897c]">
+                  <thead className="text-[11px] uppercase tracking-wide text-muted-foreground">
                     <tr>
                       <th className="text-left px-2 py-1.5"><Trans>Name</Trans></th>
                       <th className="text-left px-2 py-1.5"><Trans>Known</Trans></th>
@@ -159,13 +159,13 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
                       const known = [x.employmentType, x.startDate && t`arrived ${formatFuzzyDate(x.startDate)}`, field !== 'team' && x.team].filter(Boolean).join(' · ');
                       return (
                         <tr key={x.membershipId} className="border-t border-ink/5 dark:border-white/5 align-top">
-                          <td className="px-2 py-2.5 font-semibold text-ink dark:text-[#f5f2ea] break-words">{x.name}</td>
-                          <td className="px-2 py-2.5 text-[12px] text-muted dark:text-[#8f897c] break-words">{known || '—'}</td>
+                          <td className="px-2 py-2.5 font-semibold text-foreground break-words">{x.name}</td>
+                          <td className="px-2 py-2.5 text-[12px] text-muted-foreground break-words">{known || '—'}</td>
                           <td className="px-2 py-1.5">
                             <EntryInput field={field} value={d.value} disabled={busy || d.unknown} invalid={entry === 'invalid'} teams={teams}
                               onChange={(value) => setDraft(x.membershipId, { value })} />
                             {x.proposal && !d.value && !d.unknown && (
-                              <button className="block mt-1 text-[11.5px] text-muted hover:underline dark:text-[#8f897c]" disabled={busy}
+                              <button className="block mt-1 text-[11.5px] text-muted-foreground hover:underline" disabled={busy}
                                 onClick={() => setDraft(x.membershipId, { value: x.proposal! })}>
                                 <Trans>Druid proposes: {valueLabel(x.proposal)}</Trans>
                               </button>
@@ -187,7 +187,7 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
 
         {rows.length > 0 && (
           <footer className="flex flex-wrap items-center justify-between gap-2 px-6 py-3 border-t border-ink/5 dark:border-white/5">
-            <div className="flex items-center gap-2 text-[12px] text-muted dark:text-[#8f897c]">
+            <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
               <button disabled={busy || page === 0} onClick={() => setPage(page - 1)} aria-label={t`Previous page`} className="p-1 rounded-full hover:bg-ink/5 disabled:opacity-40"><ChevronLeft className="w-4 h-4" /></button>
               <span className="tabular-nums">{fmtNumber(page + 1)} / {fmtNumber(pages)}</span>
               <button disabled={busy || page >= pages - 1} onClick={() => setPage(page + 1)} aria-label={t`Next page`} className="p-1 rounded-full hover:bg-ink/5 disabled:opacity-40"><ChevronRight className="w-4 h-4" /></button>
@@ -223,9 +223,9 @@ const ProposalGroupRow: React.FC<{
   return (
     <div className="rounded-card border border-ink/5 dark:border-white/10 bg-white/50 dark:bg-white/[.03] px-3 py-2">
       <div className="flex flex-wrap items-center gap-3">
-        <span className="tabular-nums font-bold text-ink dark:text-[#f5f2ea] w-12 text-right">{fmtNumber(group.count)}</span>
+        <span className="tabular-nums font-bold text-foreground w-12 text-right">{fmtNumber(group.count)}</span>
         <span className="flex-1 min-w-[12rem] text-[13px] text-ink dark:text-[#e7e2d6]">{label}{valueLabel && <> → <strong>{valueLabel}</strong></>}</span>
-        <button className="text-[12px] text-muted hover:underline dark:text-[#8f897c]" onClick={() => setOpen(!open)}>
+        <button className="text-[12px] text-muted-foreground hover:underline" onClick={() => setOpen(!open)}>
           {open ? <Trans>Hide the list</Trans> : <Trans>See the list</Trans>}
         </button>
         <PixelBtn disabled={busy || !ids.length} onClick={() => onConfirm(ids)} tone="bg-[#1f7a4d] text-white hover:bg-[#186540]">
@@ -240,7 +240,7 @@ const ProposalGroupRow: React.FC<{
                 <input type="checkbox" checked={!unticked.has(i.membershipId)} disabled={busy}
                   onChange={() => setUnticked((u) => { const n = new Set(u); if (n.has(i.membershipId)) n.delete(i.membershipId); else n.add(i.membershipId); return n; })} />
                 <span>{i.name}</span>
-                {!group.value && <span className="text-muted dark:text-[#8f897c]">· {formatValue(i.value)}</span>}
+                {!group.value && <span className="text-muted-foreground">· {formatValue(i.value)}</span>}
               </label>
             </li>
           ))}

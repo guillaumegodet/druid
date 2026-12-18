@@ -18,7 +18,7 @@ export const BooksTab: React.FC<{
 
   if (agg.total === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+      <div className="glass-card p-6 text-sm text-muted-foreground">
         <Trans>No chapter, monograph or edited book over the period.</Trans>
       </div>
     );

@@ -29,7 +29,7 @@ import type { MessageDescriptor } from '@lingui/core';
 import { subTabClass } from './subTabClass';
 
 const Empty: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">{children}</div>
+  <div className="glass-card p-6 text-sm text-muted-foreground">{children}</div>
 );
 
 /** Key figures when the tab opens: intl/national evolution, world map,

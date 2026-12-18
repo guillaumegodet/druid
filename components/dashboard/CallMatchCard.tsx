@@ -78,7 +78,7 @@ const FeedbackButtons: React.FC<{ match: CallMatch; onFeedback: (pairId: string,
             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold border transition-colors ${
               mine
                 ? 'bg-ink text-white border-ink dark:bg-[#f5f2ea] dark:text-[#1c1a14] dark:border-[#f5f2ea]'
-                : 'bg-white/70 dark:bg-white/10 border-white/80 dark:border-white/15 text-muted dark:text-[#c3beb0] hover:text-ink dark:hover:text-[#f5f2ea]'
+                : 'bg-white/70 dark:bg-white/10 border-white/80 dark:border-white/15 text-foreground-secondary hover:text-foreground'
             }`}
             title={t`Your opinion on this match (one per person, the last one wins)`}
           >
@@ -105,27 +105,27 @@ export const MatchCard: React.FC<{
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           {showName && (researcher && onOpenResearcher ? (
-            <button type="button" onClick={() => onOpenResearcher(researcher)} className="font-semibold text-[14px] text-ink dark:text-[#f5f2ea] hover:underline truncate">
+            <button type="button" onClick={() => onOpenResearcher(researcher)} className="font-semibold text-[14px] text-foreground hover:underline truncate">
               {researcher.displayName || match.personName}
             </button>
           ) : (
-            <span className="font-semibold text-[14px] text-ink dark:text-[#f5f2ea] truncate">{match.personName}</span>
+            <span className="font-semibold text-[14px] text-foreground truncate">{match.personName}</span>
           ))}
           <OverallBadge overall={match.overall} score={match.score} />
         </div>
         <FeedbackButtons match={match} onFeedback={onFeedback} busy={busy} />
       </div>
-      {match.justification && <p className="text-[13px] text-muted dark:text-[#c3beb0] leading-relaxed">{localized(match.justification, match.justificationFr)}</p>}
+      {match.justification && <p className="text-[13px] text-foreground-secondary leading-relaxed">{localized(match.justification, match.justificationFr)}</p>}
       {relevant.length > 0 && (
         <ul className="text-[12.5px] space-y-1">
           {shown.map((p) => (
             <li key={p.uid} className="flex gap-2">
-              <span className="shrink-0 text-muted-lighter dark:text-[#8f897c] tabular-nums">{p.year ?? '—'}</span>
+              <span className="shrink-0 text-muted-foreground tabular-nums">{p.year ?? '—'}</span>
               <a
                 href={linkOf(links, p.title)}
                 target="_blank"
                 rel="noreferrer"
-                className="text-ink dark:text-[#f5f2ea] hover:underline inline-flex items-start gap-1"
+                className="text-foreground hover:underline inline-flex items-start gap-1"
                 title={links.has(normTitle(p.title)) ? t`Open the publication (DOI)` : t`Search this title on OpenAlex (DOI unknown)`}
               >
                 <span>{p.title}</span>
@@ -135,7 +135,7 @@ export const MatchCard: React.FC<{
           ))}
           {relevant.length > 3 && (
             <li>
-              <button type="button" onClick={() => setOpen(!open)} className="text-[12px] font-semibold text-muted hover:text-ink dark:text-[#c3beb0] dark:hover:text-[#f5f2ea]">
+              <button type="button" onClick={() => setOpen(!open)} className="text-[12px] font-semibold text-foreground-secondary hover:text-foreground">
                 {open ? <Trans>Fewer publications</Trans> : <Plural value={relevant.length - 3} one="# more publication" other="# more publications" />}
               </button>
             </li>
@@ -148,7 +148,7 @@ export const MatchCard: React.FC<{
 
 /** Second line of a call: identifier, programme (when several are shown) and the classification of the source. */
 export const CallMeta: React.FC<{ call: Call; programme?: ProgrammeView; showProgramme: boolean }> = ({ call, programme, showProgramme }) => (
-  <span className="block text-[12px] text-muted dark:text-[#c3beb0] mt-0.5">
+  <span className="block text-[12px] text-foreground-secondary mt-0.5">
     {call.callId}
     {showProgramme && programme && <> · {programme.name}</>}
     {call.scheme && <> · {call.scheme}</>}

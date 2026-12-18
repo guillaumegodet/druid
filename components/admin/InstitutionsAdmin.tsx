@@ -15,8 +15,8 @@ const EMPTY_FORM: InstitutionForm = { name: '', label: '', uai: '', ror: '', idr
 const formOf = (e: Institution): InstitutionForm => ({ name: e.name, label: e.label === e.name ? '' : e.label, uai: e.uai, ror: e.ror, idref: e.idref });
 
 const inputCls = 'input-soft py-1.5 text-sm font-normal w-full';
-const labelCls = 'flex flex-col gap-1 text-xs font-semibold text-muted dark:text-[#c3beb0]';
-const linkCls = 'inline-flex items-center gap-1 text-ink dark:text-[#f5f2ea] hover:underline';
+const labelCls = 'flex flex-col gap-1 text-xs font-semibold text-foreground-secondary';
+const linkCls = 'inline-flex items-center gap-1 text-foreground hover:underline';
 
 /** Comparison key of the search box and of the sort: case and accents ignored. */
 const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -136,15 +136,15 @@ export const InstitutionsAdmin: React.FC<{
     <div className="flex flex-col gap-6">
       {/* ── New institution ─────────────────────────────────────────────── */}
       <form onSubmit={submitCreate} className="glass-card p-4 flex flex-col gap-3">
-        <h4 className="font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea] flex items-center gap-2">
+        <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
           <Plus className="w-4 h-4" /> <Trans>Add an employing institution</Trans>
         </h4>
-        <p className="text-[11px] text-muted dark:text-[#c3beb0] -mt-1">
+        <p className="text-[11px] text-foreground-secondary -mt-1">
           <Trans>The name is what the record form shows in its « Employing institution » dropdown (short, in capitals like the existing ones). The identifiers are optional: UAI (7 digits and a letter), ROR (9 characters, with or without https://ror.org/), IdRef PPN (9 characters).</Trans>
         </p>
         {fields(form, setForm)}
         {formError && (
-          <div className="flex items-start gap-2 text-xs text-[#b23b3b] dark:text-[#f08c8c]">
+          <div className="flex items-start gap-2 text-xs text-destructive">
             <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" /> {formError}
           </div>
         )}
@@ -163,35 +163,35 @@ export const InstitutionsAdmin: React.FC<{
       {/* ── List ────────────────────────────────────────────────────────── */}
       <div className="glass-card p-4 flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h4 className="font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea] flex items-center gap-2">
+          <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
             <Building2 className="w-4 h-4" /> <Trans>Employing institutions ({items?.length ?? '…'})</Trans>
           </h4>
           <div className="flex items-center gap-3">
             <label className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted dark:text-[#c3beb0]" />
+              <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-foreground-secondary" />
               <input className="input-soft py-1 pl-8 text-sm font-normal w-56" value={query} placeholder={t`Filter…`}
                 onChange={(e) => setQuery(e.target.value)} aria-label={t`Filter the institutions`} />
             </label>
             <button type="button" onClick={load}
-              className="inline-flex items-center gap-1 text-xs text-muted dark:text-[#c3beb0] hover:text-ink dark:hover:text-[#f5f2ea]">
+              className="inline-flex items-center gap-1 text-xs text-foreground-secondary hover:text-foreground">
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> <Trans>Refresh</Trans>
             </button>
           </div>
         </div>
         {error && (
-          <div className="flex items-center gap-2 text-sm text-[#b23b3b] dark:text-[#f08c8c]">
+          <div className="flex items-center gap-2 text-sm text-destructive">
             <AlertCircle className="w-4 h-4 shrink-0" /> {error}
           </div>
         )}
         {loading && !items ? (
-          <div className="flex items-center gap-2 text-[13px] text-muted dark:text-[#c3beb0] py-6 justify-center">
+          <div className="flex items-center gap-2 text-[13px] text-foreground-secondary py-6 justify-center">
             <RefreshCw className="w-4 h-4 animate-spin" /> <Trans>Loading institutions…</Trans>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-[12.5px]">
               <thead>
-                <tr className="text-left text-muted dark:text-[#c3beb0] border-b border-white/60 dark:border-white/10">
+                <tr className="text-left text-foreground-secondary border-b border-white/60 dark:border-white/10">
                   <th className="py-1.5 pr-3 font-semibold"><Trans>Name</Trans></th>
                   <th className="py-1.5 pr-3 font-semibold"><Trans>Long form</Trans></th>
                   <th className="py-1.5 pr-3 font-semibold">UAI</th>
@@ -208,7 +208,7 @@ export const InstitutionsAdmin: React.FC<{
                       <form onSubmit={submitEdit} className="flex flex-col gap-3">
                         {fields(editing.draft, (draft) => setEditing({ id: e.id, draft }))}
                         {editError && (
-                          <div className="flex items-start gap-2 text-xs text-[#b23b3b] dark:text-[#f08c8c]">
+                          <div className="flex items-start gap-2 text-xs text-destructive">
                             <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" /> {editError}
                           </div>
                         )}
@@ -219,7 +219,7 @@ export const InstitutionsAdmin: React.FC<{
                             <Trans>Save</Trans>
                           </button>
                           <button type="button" onClick={() => { setEditing(null); setEditError(null); }}
-                            className="inline-flex items-center gap-1 h-8 px-3 rounded-full text-xs text-muted dark:text-[#c3beb0] hover:text-ink dark:hover:text-[#f5f2ea]">
+                            className="inline-flex items-center gap-1 h-8 px-3 rounded-full text-xs text-foreground-secondary hover:text-foreground">
                             <X className="w-3.5 h-3.5" /> <Trans>Cancel</Trans>
                           </button>
                         </div>
@@ -228,9 +228,9 @@ export const InstitutionsAdmin: React.FC<{
                   </tr>
                 ) : (
                   <tr key={e.id} className="border-b border-white/40 dark:border-white/5 last:border-0">
-                    <td className="py-1.5 pr-3 font-medium text-ink dark:text-[#f5f2ea] whitespace-nowrap">{e.name}</td>
-                    <td className="py-1.5 pr-3 text-muted dark:text-[#c3beb0]">{e.label !== e.name ? e.label : ''}</td>
-                    <td className="py-1.5 pr-3 text-muted dark:text-[#c3beb0] font-mono text-[11.5px]">{e.uai}</td>
+                    <td className="py-1.5 pr-3 font-medium text-foreground whitespace-nowrap">{e.name}</td>
+                    <td className="py-1.5 pr-3 text-foreground-secondary">{e.label !== e.name ? e.label : ''}</td>
+                    <td className="py-1.5 pr-3 text-foreground-secondary font-mono text-[11.5px]">{e.uai}</td>
                     <td className="py-1.5 pr-3 font-mono text-[11.5px]">
                       {e.ror && (
                         <a href={`https://ror.org/${e.ror}`} target="_blank" rel="noopener noreferrer" className={linkCls}>
@@ -245,25 +245,25 @@ export const InstitutionsAdmin: React.FC<{
                         </a>
                       )}
                     </td>
-                    <td className="py-1.5 pr-3 text-right tabular-nums text-muted dark:text-[#c3beb0]">
+                    <td className="py-1.5 pr-3 text-right tabular-nums text-foreground-secondary">
                       {usage.get(e.name) ? nf.format(usage.get(e.name)!) : ''}
                     </td>
                     <td className="py-1.5 pr-3 text-right">
                       <button type="button" onClick={() => { setEditing({ id: e.id, draft: formOf(e) }); setEditError(null); }}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-muted dark:text-[#c3beb0] hover:text-ink dark:hover:text-[#f5f2ea]">
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-foreground-secondary hover:text-foreground">
                         <Pencil className="w-3 h-3" /> <Trans>Edit</Trans>
                       </button>
                     </td>
                   </tr>
                 ))}
                 {items && visible.length === 0 && (
-                  <tr><td colSpan={7} className="py-4 text-center text-muted dark:text-[#c3beb0]"><Trans>No institution matches.</Trans></td></tr>
+                  <tr><td colSpan={7} className="py-4 text-center text-foreground-secondary"><Trans>No institution matches.</Trans></td></tr>
                 )}
               </tbody>
             </table>
           </div>
         )}
-        <p className="text-[11px] text-muted dark:text-[#c3beb0]">
+        <p className="text-[11px] text-foreground-secondary">
           <Trans>Institutions are never deleted from here: directory records refer to them. « Records » counts the loaded records whose employer is this institution.</Trans>
         </p>
       </div>

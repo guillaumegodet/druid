@@ -30,7 +30,7 @@ interface StructureListProps {
 type SortKey = 'identity' | 'supervisors' | 'level' | 'status';
 
 /** Common class of the filter selects (pills) */
-const filterSelectCls = 'h-10 px-4 rounded-full bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-[13px] font-semibold text-ink dark:text-[#f5f2ea] outline-hidden focus:border-accent-strong transition-colors cursor-pointer';
+const filterSelectCls = 'h-10 px-4 rounded-full bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-[13px] font-semibold text-foreground outline-hidden focus:border-accent-strong transition-colors cursor-pointer';
 
 /**
  * @component StructureList
@@ -206,7 +206,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
     return (
       <th
         scope="col"
-        className="px-6 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c] cursor-pointer group hover:text-ink dark:hover:text-[#f5f2ea] transition-colors select-none border-b border-ink/5 dark:border-white/5"
+        className="px-6 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-foreground cursor-pointer group hover:text-foreground transition-colors select-none border-b border-ink/5 dark:border-white/5"
         onClick={() => handleSort(sortKey)}
       >
         <div className="flex items-center gap-1">
@@ -226,7 +226,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
       <header className="page-header px-4 md:px-7 pt-5 pb-2 flex flex-col md:flex-row md:items-end justify-between gap-4" data-compact={compact || undefined}>
         <div>
           <div className="flex flex-wrap items-center gap-4">
-            <h2 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-ink dark:text-[#f5f2ea]">
+            <h2 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-foreground">
               <Trans>Research structures</Trans>
             </h2>
             <span className="count-badge">
@@ -234,7 +234,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
             </span>
             <HelpButton path={VIEW_HELP[ViewState.STRUCTURES_LIST]} />
           </div>
-          <p className="page-header-sub text-[15px] text-muted dark:text-[#8f897c] mt-1">
+          <p className="page-header-sub text-[15px] text-muted-foreground mt-1">
             <Trans>Directory of labs and teams</Trans>
           </p>
         </div>
@@ -252,13 +252,13 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
             <div className="absolute right-0 mt-2 w-48 glass-card-strong rounded-card shadow-soft-lg z-20 overflow-hidden opacity-0 invisible group-hover/export:opacity-100 group-hover/export:visible transition-all">
                <button
                 onClick={() => ExportService.exportToCSV(exportRows(), 'structures_druid')}
-                className="w-full text-left px-4 py-3 text-[13px] font-semibold text-ink dark:text-[#f5f2ea] hover:bg-accent/15 transition-colors border-b border-ink/5 dark:border-white/5"
+                className="w-full text-left px-4 py-3 text-[13px] font-semibold text-foreground hover:bg-accent/15 transition-colors border-b border-ink/5 dark:border-white/5"
                >
                  CSV
                </button>
                <button
                 onClick={() => ExportService.exportToExcel(exportRows(), 'structures_druid')}
-                className="w-full text-left px-4 py-3 text-[13px] font-semibold text-ink dark:text-[#f5f2ea] hover:bg-accent/15 transition-colors"
+                className="w-full text-left px-4 py-3 text-[13px] font-semibold text-foreground hover:bg-accent/15 transition-colors"
                >
                  Excel (.xlsx)
                </button>
@@ -272,7 +272,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
               <div className="absolute right-0 mt-2 w-72 glass-card-strong rounded-card shadow-soft-lg z-20 overflow-hidden">
                 <button
                   onClick={() => { setShowSyncMenu(false); onManualSync?.(); }}
-                  className="w-full text-left px-4 py-3 text-[13px] font-semibold text-ink dark:text-[#f5f2ea] hover:bg-accent/15 border-b border-ink/5 dark:border-white/5 flex items-center gap-2.5 transition-colors"
+                  className="w-full text-left px-4 py-3 text-[13px] font-semibold text-foreground hover:bg-accent/15 border-b border-ink/5 dark:border-white/5 flex items-center gap-2.5 transition-colors"
                 >
                   <RefreshCw className={`w-4 h-4 text-[#3b5bdb] ${loading ? 'animate-spin' : ''}`} />
                   <Trans>Force directory refresh</Trans>
@@ -282,7 +282,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
                 {onLdapImport && (
                 <button
                   onClick={() => { setShowSyncMenu(false); onLdapImport(); }}
-                  className="w-full text-left px-4 py-3 text-[13px] font-semibold text-ink dark:text-[#f5f2ea] hover:bg-accent/15 flex items-center gap-2.5 transition-colors"
+                  className="w-full text-left px-4 py-3 text-[13px] font-semibold text-foreground hover:bg-accent/15 flex items-center gap-2.5 transition-colors"
                 >
                   <Building className="w-4 h-4 text-[#1f7a4d]" />
                   <Trans>Import from LDAP</Trans>
@@ -311,7 +311,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
                 className={`flex items-center gap-2 px-5 py-2 rounded-full font-disp font-semibold text-sm transition-colors ${
                   active
                     ? 'bg-ink text-white dark:bg-accent dark:text-ink shadow-nav-active'
-                    : 'text-muted dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea]'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 <Icon className="w-4 h-4" /> {label}
@@ -330,7 +330,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
                 href="/api/structures-hierarchy.html?force=1"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-[13px] font-disp font-semibold text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15 transition-colors"
+                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-[13px] font-disp font-semibold text-foreground hover:bg-white dark:hover:bg-white/15 transition-colors"
                 title={t`Open full screen / regenerate from the current structures.csv`}
               >
                 <RefreshCw className="w-3 h-3" /> <Trans>Full screen</Trans>
@@ -348,17 +348,17 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
           {/* Search + filters as pills */}
           <div className="flex flex-wrap items-center gap-3 mb-4">
             <div className="relative flex-1 min-w-[240px]">
-              <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-light" />
+              <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <input
                 type="text"
-                className="w-full h-12 pl-12 pr-5 rounded-full bg-white/85 dark:bg-white/10 border border-white/90 dark:border-white/15 text-[15px] text-ink dark:text-[#f5f2ea] placeholder:text-muted-lighter dark:placeholder:text-[#8f897c] outline-hidden focus:border-accent-strong focus:ring-2 focus:ring-accent/40 transition-all shadow-soft"
+                className="w-full h-12 pl-12 pr-5 rounded-full bg-white/85 dark:bg-white/10 border border-white/90 dark:border-white/15 text-[15px] text-foreground placeholder:text-muted-foreground outline-hidden focus:border-accent-strong focus:ring-2 focus:ring-accent/40 transition-all shadow-soft"
                 placeholder={t`Search for a structure, an acronym, an RNSR…`}
                 value={searchTerm}
                 onChange={(e) => updateSearch(e.target.value)}
               />
             </div>
 
-            <Filter className="w-4 h-4 text-muted-lighter hidden md:block" />
+            <Filter className="w-4 h-4 text-muted-foreground hidden md:block" />
             <select
               value={filterLevel}
               onChange={(e) => updateLevel(e.target.value)}
@@ -422,7 +422,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
                     <input type="checkbox" className="rounded-sm border-ink/20 dark:border-white/20 text-ink focus:ring-accent" checked={isAllSelected} onChange={toggleSelectAll} />
                   </th>
                   <SortableHeader label={t`Structure`} sortKey="identity" />
-                  <th className="px-6 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c] border-b border-ink/5 dark:border-white/5"><Trans>IDs</Trans></th>
+                  <th className="px-6 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-foreground border-b border-ink/5 dark:border-white/5"><Trans>IDs</Trans></th>
                   <SortableHeader label={t`Supervising bodies`} sortKey="supervisors" />
                   <SortableHeader label={t`Level`} sortKey="level" />
                   <SortableHeader label={t`Status`} sortKey="status" />
@@ -441,7 +441,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
                            <Network className="w-5 h-5" />
                         </div>
                         <div className="ml-4 min-w-0">
-                          <span className="font-disp text-[15px] font-semibold text-ink dark:text-[#f5f2ea]">{s.acronym}</span>
+                          <span className="font-disp text-[15px] font-semibold text-foreground">{s.acronym}</span>
                           {/* Team: parent lab (parent_structure) as a breadcrumb, clickable → lab record. */}
                           {String(s.level) === StructureLevel.EQUIPE && s.parentStructure && (() => {
                             const lab = structures.find((x) => x.acronym.toUpperCase() === String(s.parentStructure).toUpperCase() && String(x.level) === StructureLevel.ENTITE);
@@ -449,13 +449,13 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
                               <button
                                 onClick={(e) => { e.stopPropagation(); if (lab) onSelectStructure(lab); }}
                                 title={lab ? t`Team of lab ${lab.acronym} — open its record` : t`Parent lab “${s.parentStructure}” not found in the list`}
-                                className={`ml-2 inline-flex items-center gap-1 align-middle px-2 py-0.5 rounded-full text-[11px] font-bold ${lab ? 'bg-[rgba(46,160,102,.14)] text-[#1f7a4d] dark:text-[#5fd39a] hover:bg-[rgba(46,160,102,.26)]' : 'bg-[rgba(224,158,42,.18)] text-[#8a5a00] dark:text-[#f0c266] cursor-default'} transition-colors`}
+                                className={`ml-2 inline-flex items-center gap-1 align-middle px-2 py-0.5 rounded-full text-[11px] font-bold ${lab ? 'bg-[rgba(46,160,102,.14)] text-success hover:bg-[rgba(46,160,102,.26)]' : 'bg-[rgba(224,158,42,.18)] text-[#8a5a00] dark:text-[#f0c266] cursor-default'} transition-colors`}
                               >
                                 <CornerDownRight className="w-3 h-3" /> {s.parentStructure}
                               </button>
                             );
                           })()}
-                          <span className="block text-[12px] text-muted-light dark:text-[#8f897c] line-clamp-1">{s.officialName}</span>
+                          <span className="block text-[12px] text-muted-foreground line-clamp-1">{s.officialName}</span>
                         </div>
                       </div>
                     </td>
@@ -463,14 +463,14 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
                       <div className="flex flex-col gap-1">
                         {s.rnsrId && (
                           <div className="flex items-center gap-1.5">
-                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-muted dark:text-[#8f897c]">RNSR</span>
-                            <span className="text-[11px] font-mono text-muted dark:text-[#8f897c]">{s.rnsrId}</span>
+                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-muted-foreground">RNSR</span>
+                            <span className="text-[11px] font-mono text-muted-foreground">{s.rnsrId}</span>
                           </div>
                         )}
                         {s.rorId && (
                           <div className="flex items-center gap-1.5">
                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[rgba(59,91,219,.1)] dark:bg-[rgba(59,91,219,.25)] border border-[rgba(59,91,219,.2)] text-[#3b5bdb] dark:text-[#9db1f2]">ROR</span>
-                             <span className="text-[11px] font-mono text-muted dark:text-[#8f897c]">{s.rorId}</span>
+                             <span className="text-[11px] font-mono text-muted-foreground">{s.rorId}</span>
                           </div>
                         )}
                       </div>
@@ -487,7 +487,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
                     <td className="px-6 py-4 text-xs">{getLevelBadge(s.level)}</td>
                     <td className="px-6 py-4">{getStatusBadge(s.status)}</td>
                     <td className="px-6 py-4 text-right">
-                       <ArrowRight className="w-5 h-5 text-muted-faint group-hover:text-ink dark:group-hover:text-[#f5f2ea] transition-colors" />
+                       <ArrowRight className="w-5 h-5 text-muted-faint group-hover:text-foreground transition-colors" />
                     </td>
                   </tr>
                 ))}
@@ -495,14 +495,14 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
             </table>
 
             {sortedStructures.length === 0 && (
-               <div className="p-20 text-center text-muted dark:text-[#8f897c] font-disp font-semibold text-sm"><Trans>No structure found.</Trans></div>
+               <div className="p-20 text-center text-muted-foreground font-disp font-semibold text-sm"><Trans>No structure found.</Trans></div>
             )}
           </div>
 
           {totalPages > 1 && (
             <div className="px-6 py-4 flex items-center justify-between border-t border-ink/5 dark:border-white/5">
-               <div className="text-sm text-muted dark:text-[#8f897c]">
-                 <Trans>Page <span className="font-bold text-ink dark:text-[#f5f2ea]">{currentPage}</span> / <span className="font-bold text-ink dark:text-[#f5f2ea]">{totalPages}</span></Trans>
+               <div className="text-sm text-muted-foreground">
+                 <Trans>Page <span className="font-bold text-foreground">{currentPage}</span> / <span className="font-bold text-foreground">{totalPages}</span></Trans>
                </div>
                <div className="flex gap-2">
                  <button

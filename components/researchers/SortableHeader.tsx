@@ -16,7 +16,7 @@ export const SortableHeader: React.FC<SortableHeaderProps> = ({ label, sortKey, 
   return (
     <th
       scope="col"
-      className="px-5 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c] cursor-pointer group hover:text-ink dark:hover:text-[#f5f2ea] transition-colors select-none border-b border-ink/5 dark:border-white/5"
+      className="px-5 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-foreground cursor-pointer group hover:text-foreground transition-colors select-none border-b border-ink/5 dark:border-white/5"
       onClick={() => onSort(sortKey)}
     >
       <div className="flex items-center gap-1">

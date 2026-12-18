@@ -86,7 +86,7 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
             <SortableHeader label={t`Identity`} sortKey="displayName" sortConfig={sortConfig} onSort={onSort} />
             <SortableHeader label={t({ message: `Affiliation`, context: "membership" })} sortKey="structureName" sortConfig={sortConfig} onSort={onSort} />
             <SortableHeader label={t`Employer`} sortKey="employer" sortConfig={sortConfig} onSort={onSort} />
-            <th className="px-5 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-lighter dark:text-[#8f897c] border-b border-ink/5 dark:border-white/5"><Trans>Identifiers</Trans></th>
+            <th className="px-5 py-4 text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-foreground border-b border-ink/5 dark:border-white/5"><Trans>Identifiers</Trans></th>
             {/* Presence + LDAP account + validation: configurable per instance (HAS_PRESENCE) —
                 irrelevant for an instance that only enters its present staff (Centrale). */}
             {hasCapability('HAS_PRESENCE') && <SortableHeader label={t`Presence`} sortKey="status" sortConfig={sortConfig} onSort={onSort} />}
@@ -107,7 +107,7 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
                 <div className="flex items-center">
                   <ListAvatar person={person} />
                   <div className="ml-3.5">
-                    <div className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea] flex items-center gap-1.5">
+                    <div className="font-disp font-semibold text-[15px] text-foreground flex items-center gap-1.5">
                       {person.displayName}
                       {departureKeys?.has(affiliationHistoryKey(person) || '') && (
                         <span title={t`Probable departure (career path)`} aria-label={t`Probable departure (career path)`} className="inline-flex">
@@ -115,11 +115,11 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
                         </span>
                       )}
                     </div>
-                    <div className="text-xs text-muted-light dark:text-[#8f897c] flex items-center gap-1.5">
+                    <div className="text-xs text-muted-foreground flex items-center gap-1.5">
                       <span>{person.employment.grade || '—'}</span>
                       {person.employment.noResearchDuty && (
                         <span title={t`Support staff: set apart from the research staff`}
-                          className="inline-flex items-center px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase bg-ink/5 text-muted dark:bg-white/10 dark:text-[#c9c3b5]">
+                          className="inline-flex items-center px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase bg-ink/5 text-muted-foreground dark:bg-white/10 dark:text-[#c9c3b5]">
                           <Trans>No research duty</Trans>
                         </span>
                       )}
@@ -154,7 +154,7 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
               <td className="px-5 py-4"><ResearcherIcons identifiers={person.identifiers} /></td>
               {hasCapability('HAS_PRESENCE') && <td className="px-5 py-4"><PresenceBadge presence={person.presence} ldapAccount={person.ldapAccount} affiliations={person.affiliations} /></td>}
               <td className="px-5 py-4 text-right">
-                <button className="text-muted-faint hover:text-ink dark:text-[#8f897c] dark:hover:text-[#f5f2ea] transition-colors">
+                <button className="text-muted-faint hover:text-foreground dark:text-[#8f897c] transition-colors">
                   <MoreHorizontal className="w-5 h-5" />
                 </button>
               </td>
@@ -166,24 +166,24 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
       {loading && (
         <div className="p-20 flex flex-col items-center justify-center gap-4">
           <RefreshCw className="w-8 h-8 text-ink dark:text-accent animate-spin" />
-          <p className="text-muted dark:text-[#8f897c]"><Trans>Loading the records…</Trans></p>
+          <p className="text-muted-foreground"><Trans>Loading the records…</Trans></p>
         </div>
       )}
       {!loading && sortedCount === 0 && (
-        <div className="p-20 text-center text-muted dark:text-[#8f897c]"><Trans>No researcher found.</Trans></div>
+        <div className="p-20 text-center text-muted-foreground"><Trans>No researcher found.</Trans></div>
       )}
     </div>
 
     {!loading && totalPages > 1 && (
       <div className="px-5 py-4 flex items-center justify-between border-t border-ink/5 dark:border-white/5">
-        <div className="text-sm text-muted dark:text-[#8f897c]">
-          <Trans>Page <span className="font-bold text-ink dark:text-[#f5f2ea]">{currentPage}</span> / <span className="font-bold text-ink dark:text-[#f5f2ea]">{totalPages}</span></Trans>
+        <div className="text-sm text-muted-foreground">
+          <Trans>Page <span className="font-bold text-foreground">{currentPage}</span> / <span className="font-bold text-foreground">{totalPages}</span></Trans>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => onPageChange(Math.max(1, currentPage - 1))}
             disabled={currentPage === 1}
-            className="h-9 px-4 rounded-full font-disp font-semibold text-sm bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15 disabled:opacity-40 transition-colors"
+            className="h-9 px-4 rounded-full font-disp font-semibold text-sm bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15 disabled:opacity-40 transition-colors"
           >
             ← <Trans>Prev.</Trans>
           </button>
@@ -199,7 +199,7 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
                 <button
                   key={pageNum}
                   onClick={() => onPageChange(pageNum)}
-                  className={`w-9 h-9 rounded-full font-disp font-semibold text-sm transition-colors ${currentPage === pageNum ? 'bg-ink text-white dark:bg-accent dark:text-ink' : 'bg-white/60 dark:bg-white/10 text-muted dark:text-[#8f897c] hover:bg-white dark:hover:bg-white/15'}`}
+                  className={`w-9 h-9 rounded-full font-disp font-semibold text-sm transition-colors ${currentPage === pageNum ? 'bg-ink text-white dark:bg-accent dark:text-ink' : 'bg-white/60 dark:bg-white/10 text-muted-foreground hover:bg-white dark:hover:bg-white/15'}`}
                 >
                   {pageNum}
                 </button>
@@ -209,7 +209,7 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
           <button
             onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
             disabled={currentPage === totalPages}
-            className="h-9 px-4 rounded-full font-disp font-semibold text-sm bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15 disabled:opacity-40 transition-colors"
+            className="h-9 px-4 rounded-full font-disp font-semibold text-sm bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15 disabled:opacity-40 transition-colors"
           >
             <Trans context="short">Next</Trans> →
           </button>

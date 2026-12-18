@@ -59,7 +59,7 @@ export const AxesTab: React.FC<{
 
   if (!hasAxes) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+      <div className="glass-card p-6 text-sm text-muted-foreground">
         <Trans>
           No strategic axis defined for this structure: fill in<code className="font-mono text-xs mx-1">strategic_axes</code>(names + keywords) in its druid-biblio configuration then rerun the ETL.
         </Trans>
@@ -72,7 +72,7 @@ export const AxesTab: React.FC<{
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-muted dark:text-[#c3beb0] px-1">
+      <p className="text-sm text-foreground-secondary px-1">
         {byEmbeddings ? (
           <Trans>
             Axis assigned automatically from the title and abstract of each publication, compared with the description of the axes; the language model then decides between the closest axes and « unclassified » (theoretical or methodological work stays unclassified on purpose). The decisions taken in the curation below take precedence over the classification and apply at once to the charts.
@@ -133,7 +133,7 @@ export const AxesTab: React.FC<{
                 className={`px-3 py-1 rounded-full text-[12px] font-semibold border transition-colors ${
                   teamMode === k
                     ? 'bg-ink text-white border-ink dark:bg-[#f5f2ea] dark:text-[#1c1a14] dark:border-[#f5f2ea]'
-                    : 'bg-white/60 dark:bg-white/10 border-ink/10 dark:border-white/15 text-muted dark:text-[#c3beb0] hover:text-ink dark:hover:text-[#f5f2ea]'
+                    : 'bg-white/60 dark:bg-white/10 border-ink/10 dark:border-white/15 text-foreground-secondary hover:text-foreground'
                 }`}
               >
                 {label}
@@ -153,19 +153,19 @@ export const AxesTab: React.FC<{
 
       {/* ── Keywords per axis ── */}
       <div className="glass-card p-5 flex flex-col gap-2">
-        <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+        <h3 className="font-disp font-semibold text-[15px] text-foreground">
           <Trans>Keywords by strategic axis</Trans>
         </h3>
         {dataset.strategicAxes.map((axe) => (
           <details key={axe.name} className="text-sm">
-            <summary className="cursor-pointer font-semibold text-ink dark:text-[#f5f2ea] py-1">
+            <summary className="cursor-pointer font-semibold text-foreground py-1">
               <span
                 className="inline-block w-2.5 h-2.5 rounded-full mr-2 align-middle"
                 style={{ backgroundColor: colorOf(axe.name) }}
               />
               {axe.name}
               {axe.keywords.length === 0 && (
-                <span className="text-muted-light dark:text-[#8f897c] font-normal"> <Trans>(no keyword defined)</Trans></span>
+                <span className="text-muted-foreground font-normal"> <Trans>(no keyword defined)</Trans></span>
               )}
             </summary>
             {axe.keywords.length > 0 && (
@@ -173,7 +173,7 @@ export const AxesTab: React.FC<{
                 {axe.keywords.map((kw) => (
                   <span
                     key={kw}
-                    className="px-2 py-0.5 rounded-sm text-xs text-ink dark:text-[#f5f2ea]"
+                    className="px-2 py-0.5 rounded-sm text-xs text-foreground"
                     style={{
                       backgroundColor: `${colorOf(axe.name)}22`,
                       borderLeft: `3px solid ${colorOf(axe.name)}`,
@@ -191,7 +191,7 @@ export const AxesTab: React.FC<{
       {/* ── Curation: axis reviews ── */}
       {reviews.supported ? (
         reviews.error ? (
-          <div className="glass-card p-5 text-sm text-muted dark:text-[#c3beb0]">
+          <div className="glass-card p-5 text-sm text-foreground-secondary">
             <Trans>Curation unavailable ({reviews.error}) — the classifications shown are those of the ETL.</Trans>
           </div>
         ) : (
@@ -205,7 +205,7 @@ export const AxesTab: React.FC<{
           />
         )
       ) : reviews.supported === null ? (
-        <div className="glass-card p-5 flex items-center gap-2 text-sm text-muted-light dark:text-[#8f897c]">
+        <div className="glass-card p-5 flex items-center gap-2 text-sm text-muted-foreground">
           <RefreshCw className="w-4 h-4 animate-spin" /> <Trans>Loading the curation…</Trans>
         </div>
       ) : null}

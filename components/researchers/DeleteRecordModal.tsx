@@ -43,29 +43,29 @@ export const DeleteRecordModal: React.FC<DeleteRecordModalProps> = ({ researcher
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
-          <h3 className="font-disp text-lg font-bold text-ink dark:text-[#f5f2ea] flex items-center gap-2">
-            <Trash2 className="w-5 h-5 text-[#b23b3b] dark:text-[#f08c8c]" /> <Trans>Delete the record</Trans>
+          <h3 className="font-disp text-lg font-bold text-foreground flex items-center gap-2">
+            <Trash2 className="w-5 h-5 text-destructive" /> <Trans>Delete the record</Trans>
           </h3>
-          <button onClick={onClose} disabled={busy} className="w-9 h-9 rounded-full flex items-center justify-center text-muted hover:bg-ink/5 dark:text-[#8f897c] dark:hover:bg-white/10 transition-colors"><X className="w-5 h-5" /></button>
+          <button onClick={onClose} disabled={busy} className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:bg-ink/5 dark:hover:bg-white/10 transition-colors"><X className="w-5 h-5" /></button>
         </div>
 
         <div className="px-6 py-5 space-y-4 text-sm">
-          <p className="font-semibold text-ink dark:text-[#f5f2ea]">
-            {name} {researcher.uid && <span className="font-mono font-normal text-muted dark:text-[#8f897c]">{researcher.uid}</span>}
+          <p className="font-semibold text-foreground">
+            {name} {researcher.uid && <span className="font-mono font-normal text-muted-foreground">{researcher.uid}</span>}
           </p>
-          <p className="text-muted dark:text-[#8f897c]">
+          <p className="text-muted-foreground">
             {labs.length > 0
               ? <Trans>The record and all its memberships ({labs.join(', ')}) are removed from the directory, with its identifiers and links.</Trans>
               : <Trans>The record is removed from the directory, with its identifiers and links.</Trans>}
           </p>
-          <p className="text-muted dark:text-[#8f897c]">
+          <p className="text-muted-foreground">
             <Trans>Each membership is kept in the merge log (To process › Merges): « Restore » brings the record back, without the history of its values by source.</Trans>
           </p>
-          <p className="text-muted dark:text-[#8f897c]">
+          <p className="text-muted-foreground">
             <Trans>A person who left is not deleted: validate the record as departed instead. A duplicate is merged.</Trans>
           </p>
           <label className="block">
-            <span className="block text-xs text-muted-lighter dark:text-[#8f897c] mb-1"><Trans>Reason (kept in the merge log)</Trans></span>
+            <span className="block text-xs text-muted-foreground mb-1"><Trans>Reason (kept in the merge log)</Trans></span>
             <input
               type="text"
               value={note}
@@ -75,7 +75,7 @@ export const DeleteRecordModal: React.FC<DeleteRecordModalProps> = ({ researcher
               maxLength={2000}
             />
           </label>
-          {error && <p className="text-[12.5px] font-semibold text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
+          {error && <p className="text-[12.5px] font-semibold text-destructive">{error}</p>}
         </div>
 
         <div className="flex items-center justify-end gap-2.5 px-6 py-4 border-t border-ink/5 dark:border-white/5">

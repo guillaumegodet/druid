@@ -25,7 +25,7 @@ export const SourcesTab: React.FC<{
 
   if (agg.total === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+      <div className="glass-card p-6 text-sm text-muted-foreground">
         <Trans>
           Provenance data is not yet available for this structure: rerun the harvest (CRISalid source enabled) then the dashboard export from the administration page.
         </Trans>

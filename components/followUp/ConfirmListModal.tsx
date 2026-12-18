@@ -106,7 +106,7 @@ export const ConfirmListModal: React.FC<Props> = ({ lab, onClose, onWritten }) =
   });
 
   const tab = (on: boolean) => `inline-flex items-center gap-2 h-9 px-3.5 rounded-full font-disp text-[13px] font-semibold transition-colors ${on
-    ? 'bg-accent border border-accent-strong text-ink' : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted dark:text-[#8f897c] hover:bg-white dark:hover:bg-white/15'}`;
+    ? 'bg-accent border border-accent-strong text-ink' : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted-foreground hover:bg-white dark:hover:bg-white/15'}`;
   const pickedCount = rows.filter((x) => picked.has(x.membershipId)).length;
   const [neverCount, staleCount] = [fmtNumber(never.length), fmtNumber(stale.length)];
 
@@ -115,22 +115,22 @@ export const ConfirmListModal: React.FC<Props> = ({ lab, onClose, onWritten }) =
       <div className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden">
         <header className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
           <div className="flex items-center gap-3">
-            <ShieldCheck className="w-5 h-5 text-[#1f7a4d] dark:text-[#5fd39a]" />
+            <ShieldCheck className="w-5 h-5 text-success" />
             <div>
-              <h2 className="font-disp text-lg font-bold tracking-tight text-ink dark:text-[#f5f2ea]"><Trans>{lab} · Memberships to confirm</Trans></h2>
-              <p className="text-[12px] text-muted-light dark:text-[#8f897c]">
+              <h2 className="font-disp text-lg font-bold tracking-tight text-foreground"><Trans>{lab} · Memberships to confirm</Trans></h2>
+              <p className="text-[12px] text-muted-foreground">
                 <Trans>Tick the people who still belong to the lab and confirm them. The confirmation bounds the headcount of the bibliometric reports; it never changes the presence. Someone has left: declare the departure, with its date.</Trans>
               </p>
             </div>
           </div>
-          <button onClick={onClose} disabled={busy} className="p-2 rounded-full hover:bg-ink/5 dark:hover:bg-white/10 text-muted dark:text-[#8f897c]" aria-label={t`Close`}><X className="w-5 h-5" /></button>
+          <button onClick={onClose} disabled={busy} className="p-2 rounded-full hover:bg-ink/5 dark:hover:bg-white/10 text-muted-foreground" aria-label={t`Close`}><X className="w-5 h-5" /></button>
         </header>
 
         <div className="flex-1 min-h-0 overflow-auto px-6 py-4 flex flex-col gap-4">
           {error && <p className="text-[12px] text-[#b4412c] dark:text-[#ff9b85]">{error}</p>}
-          {notice && <p className="text-[12px] text-[#1f7a4d] dark:text-[#5fd39a]">{notice}</p>}
-          {items === null && !error && <p className="text-sm text-muted">{t`Loading…`}</p>}
-          {items && items.length === 0 && <p className="text-[13px] text-muted"><Trans>Every current membership of the lab is confirmed.</Trans></p>}
+          {notice && <p className="text-[12px] text-success">{notice}</p>}
+          {items === null && !error && <p className="text-sm text-muted-foreground">{t`Loading…`}</p>}
+          {items && items.length === 0 && <p className="text-[13px] text-muted-foreground"><Trans>Every current membership of the lab is confirmed.</Trans></p>}
           {items && items.length > 0 && (
             <>
               <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t`Memberships to confirm`}>
@@ -142,11 +142,11 @@ export const ConfirmListModal: React.FC<Props> = ({ lab, onClose, onWritten }) =
                 </button>
               </div>
               {rows.length === 0 ? (
-                <p className="text-[13px] text-muted"><Trans>Nothing in this list.</Trans></p>
+                <p className="text-[13px] text-muted-foreground"><Trans>Nothing in this list.</Trans></p>
               ) : (
                 <table className="w-full text-[13px] table-fixed">
                   <colgroup><col className="w-10" /><col className="w-[26%]" /><col /><col className="w-[18rem]" /></colgroup>
-                  <thead className="text-[11px] uppercase tracking-wide text-muted-lighter dark:text-[#8f897c]">
+                  <thead className="text-[11px] uppercase tracking-wide text-muted-foreground">
                     <tr>
                       <th className="px-2 py-1.5 text-left">
                         <input type="checkbox" className="w-4 h-4" checked={allShownPicked} disabled={busy} aria-label={t`Tick the whole page`}
@@ -169,8 +169,8 @@ export const ConfirmListModal: React.FC<Props> = ({ lab, onClose, onWritten }) =
                             <input type="checkbox" className="w-4 h-4" checked={picked.has(x.membershipId)} disabled={busy} aria-label={t`Confirm ${x.name}`}
                               onChange={(e) => toggle(x.membershipId, e.target.checked)} />
                           </td>
-                          <td className="px-2 py-2.5 font-semibold text-ink dark:text-[#f5f2ea] break-words">{x.name}</td>
-                          <td className="px-2 py-2.5 text-[12px] text-muted dark:text-[#8f897c] break-words" title={x.confirmedSource || undefined}>{known || '—'}</td>
+                          <td className="px-2 py-2.5 font-semibold text-foreground break-words">{x.name}</td>
+                          <td className="px-2 py-2.5 text-[12px] text-muted-foreground break-words" title={x.confirmedSource || undefined}>{known || '—'}</td>
                           <td className="px-2 py-1.5">
                             {departing === x.membershipId ? (
                               <div className="flex flex-col gap-1.5">
@@ -181,12 +181,12 @@ export const ConfirmListModal: React.FC<Props> = ({ lab, onClose, onWritten }) =
                                   <PixelBtn disabled={busy || !end} onClick={() => declareDeparture(x)} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink">
                                     <Trans>Record</Trans>
                                   </PixelBtn>
-                                  <button className="text-[12px] text-muted hover:underline dark:text-[#8f897c]" disabled={busy}
+                                  <button className="text-[12px] text-muted-foreground hover:underline" disabled={busy}
                                     onClick={() => { setDeparting(null); setEndDate(''); }}><Trans>Cancel</Trans></button>
                                 </div>
                               </div>
                             ) : (
-                              <button className="inline-flex items-center gap-1.5 mt-1 text-[12px] font-semibold text-muted hover:text-ink hover:underline dark:text-[#8f897c] dark:hover:text-[#f5f2ea]"
+                              <button className="inline-flex items-center gap-1.5 mt-1 text-[12px] font-semibold text-muted-foreground hover:text-foreground hover:underline"
                                 disabled={busy} onClick={() => { setDeparting(x.membershipId); setEndDate(''); toggle(x.membershipId, false); }}>
                                 <LogOut className="w-3.5 h-3.5" /> <Trans>Declare a departure</Trans>
                               </button>
@@ -204,7 +204,7 @@ export const ConfirmListModal: React.FC<Props> = ({ lab, onClose, onWritten }) =
 
         {rows.length > 0 && (
           <footer className="flex flex-wrap items-center justify-between gap-2 px-6 py-3 border-t border-ink/5 dark:border-white/5">
-            <div className="flex items-center gap-2 text-[12px] text-muted dark:text-[#8f897c]">
+            <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
               <button disabled={busy || page === 0} onClick={() => setPage(page - 1)} aria-label={t`Previous page`} className="p-1 rounded-full hover:bg-ink/5 disabled:opacity-40"><ChevronLeft className="w-4 h-4" /></button>
               <span className="tabular-nums">{fmtNumber(page + 1)} / {fmtNumber(pages)}</span>
               <button disabled={busy || page >= pages - 1} onClick={() => setPage(page + 1)} aria-label={t`Next page`} className="p-1 rounded-full hover:bg-ink/5 disabled:opacity-40"><ChevronRight className="w-4 h-4" /></button>

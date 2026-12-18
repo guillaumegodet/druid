@@ -117,10 +117,10 @@ const MembersByTeamSection: React.FC<{
     <div className="glass-card flex flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
         <div>
-          <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+          <h3 className="font-disp font-semibold text-[15px] text-foreground">
             <Trans>Members by {teamLabel}</Trans>
           </h3>
-          <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             <Plural value={rows.length} one="# member" other="# members" />
             {researchers.length > 0 && <> · <Trans>{matched} with a record in People (click to open)</Trans></>}
           </p>
@@ -144,7 +144,7 @@ const MembersByTeamSection: React.FC<{
       <div className="overflow-x-auto px-2 pb-3 max-h-[480px] overflow-y-auto">
         <table className="w-full text-sm">
           <thead className="sticky top-0 bg-white/90 dark:bg-[#2b2a26]/95 backdrop-blur-sm">
-            <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-light dark:text-[#8f897c]">
+            <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
               <th className="px-3 py-2"><Trans>Member</Trans></th>
               <th className="px-3 py-2 w-52"><Trans>Type</Trans></th>
               <th className="px-3 py-2 w-56">{teamLabel.charAt(0).toUpperCase() + teamLabel.slice(1)}(s)</th>
@@ -166,12 +166,12 @@ const MembersByTeamSection: React.FC<{
                       <ExternalLink className="w-3 h-3 opacity-60" />
                     </button>
                   ) : (
-                    <span className="text-ink dark:text-[#f5f2ea]">{r.label}</span>
+                    <span className="text-foreground">{r.label}</span>
                   )}
                 </td>
-                <td className="px-3 py-1.5 text-muted dark:text-[#c3beb0]">{r.type ?? '—'}</td>
-                <td className="px-3 py-1.5 text-muted dark:text-[#c3beb0]">{r.teamsDisplay}</td>
-                <td className="px-3 py-1.5 text-right text-muted dark:text-[#c3beb0]">
+                <td className="px-3 py-1.5 text-foreground-secondary">{r.type ?? '—'}</td>
+                <td className="px-3 py-1.5 text-foreground-secondary">{r.teamsDisplay}</td>
+                <td className="px-3 py-1.5 text-right text-foreground-secondary">
                   {r.pubCount > 0 ? r.pubCount.toLocaleString(numberLocale()) : '—'}
                 </td>
               </tr>
@@ -290,7 +290,7 @@ const TeamRadarSection: React.FC<{ dataset: DashboardDataset; range: YearRange }
     `pill px-2.5 py-1 text-xs cursor-pointer transition-colors ${
       active
         ? 'bg-accent text-ink shadow-nav-active'
-        : 'bg-white/50 dark:bg-white/5 text-muted dark:text-[#c3beb0] hover:bg-white dark:hover:bg-white/10'
+        : 'bg-white/50 dark:bg-white/5 text-foreground-secondary hover:bg-white dark:hover:bg-white/10'
     }`;
 
   const headerExtra = (
@@ -312,7 +312,7 @@ const TeamRadarSection: React.FC<{ dataset: DashboardDataset; range: YearRange }
           <Sparkles className="w-3 h-3" /> <Trans>By theme (AI)</Trans>
         </button>
       </div>
-      <label className="flex items-center gap-1.5 text-xs text-muted dark:text-[#c3beb0]">
+      <label className="flex items-center gap-1.5 text-xs text-foreground-secondary">
         {t`Level:`}
         <select
           className="input-soft !w-auto !py-1 !px-2 text-xs font-semibold cursor-pointer"
@@ -349,7 +349,7 @@ const TeamRadarSection: React.FC<{ dataset: DashboardDataset; range: YearRange }
         {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
         {themeKeys && themeKeys.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs text-muted-light dark:text-[#8f897c] mr-1">
+            <span className="text-xs text-muted-foreground mr-1">
               <Trans>Radar axes (click to remove):</Trans>
             </span>
             {themeKeys.map((k) => (
@@ -358,7 +358,7 @@ const TeamRadarSection: React.FC<{ dataset: DashboardDataset; range: YearRange }
                 type="button"
                 onClick={() => setThemeKeys(themeKeys.filter((x) => x !== k))}
                 title={t`Remove this axis`}
-                className="pill inline-flex items-center gap-1 pl-3 pr-2 py-1 text-xs bg-accent/20 dark:bg-accent/15 text-ink dark:text-[#f5f2ea] hover:bg-accent/35 dark:hover:bg-accent/25 cursor-pointer"
+                className="pill inline-flex items-center gap-1 pl-3 pr-2 py-1 text-xs bg-accent/20 dark:bg-accent/15 text-foreground hover:bg-accent/35 dark:hover:bg-accent/25 cursor-pointer"
               >
                 {k}
                 <X className="w-3 h-3 opacity-60" />
@@ -422,7 +422,7 @@ export const TeamsTab: React.FC<{
 
   if (!hasTeams(publications) && dataset.members.length === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+      <div className="glass-card p-6 text-sm text-muted-foreground">
         <Trans>
           The teams of this structure are not filled in (no staff matched to authors). Add a staff file with teams in druid-biblio to enable this tab.
         </Trans>
@@ -433,7 +433,7 @@ export const TeamsTab: React.FC<{
   if (!hasTeams(publications)) {
     return (
       <div className="flex flex-col gap-4">
-        <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+        <div className="glass-card p-6 text-sm text-muted-foreground">
           <Trans>
             The publications of this structure are not yet matched to teams — only the member list is available.
           </Trans>

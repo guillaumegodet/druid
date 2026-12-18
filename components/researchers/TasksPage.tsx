@@ -241,9 +241,9 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
         <div role="group" aria-label={t`Status`} className="inline-flex p-1 rounded-full bg-ink/5 dark:bg-white/10">
           {SEGMENTED_STATUS_VIEWS.map((v) => (
             <button key={v} type="button" aria-pressed={statusView === v} onClick={() => setStatusView(v)}
-              className={`inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full font-disp text-[13px] font-semibold transition-colors ${statusView === v ? 'bg-white dark:bg-white/15 shadow-soft text-ink dark:text-[#f5f2ea]' : 'text-muted dark:text-[#8f897c] hover:text-ink dark:hover:text-[#f5f2ea]'}`}>
+              className={`inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full font-disp text-[13px] font-semibold transition-colors ${statusView === v ? 'bg-white dark:bg-white/15 shadow-soft text-foreground' : 'text-muted-foreground hover:text-foreground'}`}>
               {statusViewLabel(v)}
-              {v !== 'closed' && <span className={`font-bold ${v === 'todo' && viewCounts.todo > 0 ? 'text-[#b23b3b] dark:text-[#f08c8c]' : 'text-muted dark:text-[#8f897c]'}`}>{viewCounts[v]}</span>}
+              {v !== 'closed' && <span className={`font-bold ${v === 'todo' && viewCounts.todo > 0 ? 'text-destructive' : 'text-muted-foreground'}`}>{viewCounts[v]}</span>}
             </button>
           ))}
         </div>
@@ -305,32 +305,32 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
           <ToolbarPopover open={popover === 'filters'} onToggle={() => togglePopover('filters')} onClose={() => setPopover(null)} align="left"
             buttonClass={familyPillCls(false)} label={<><SlidersHorizontal className="w-3.5 h-3.5" /> <Trans>More filters</Trans>{moreFilters.length > 0 && <span className="font-bold">· {moreFilters.length}</span>}</>}>
             <div className="w-72 p-1.5 space-y-2.5 text-[13px]">
-              <label className="flex flex-col gap-1 font-semibold text-ink dark:text-[#f5f2ea]"><Trans>Status</Trans>
+              <label className="flex flex-col gap-1 font-semibold text-foreground"><Trans>Status</Trans>
                 <select value={statusView} onChange={(e) => setStatusView(e.target.value as TaskStatusView)} className={selectCls}>
                   {STATUS_VIEWS.map((v) => <option key={v} value={v}>{statusViewLabel(v)}</option>)}
                 </select>
               </label>
-              <label className="flex flex-col gap-1 font-semibold text-ink dark:text-[#f5f2ea]"><Trans>Base</Trans>
+              <label className="flex flex-col gap-1 font-semibold text-foreground"><Trans>Base</Trans>
                 <select value={baseFilter} onChange={(e) => setBaseFilter(e.target.value as '' | TaskBase)} className={selectCls}>
                   <option value="">{t`All bases`}</option>
                   {TASK_BASES.map((b) => <option key={b} value={b}>{b}</option>)}
                 </select>
               </label>
-              <label className="flex flex-col gap-1 font-semibold text-ink dark:text-[#f5f2ea]"><Trans>Channel</Trans>
+              <label className="flex flex-col gap-1 font-semibold text-foreground"><Trans>Channel</Trans>
                 <select value={canalFilter} onChange={(e) => setCanalFilter(e.target.value as '' | TaskCanal)} className={selectCls}>
                   <option value="">{t`All channels`}</option>
                   {(Object.keys(CANAL_LABELS) as TaskCanal[]).map((c) => <option key={c} value={c}>{i18n._(CANAL_LABELS[c])}</option>)}
                 </select>
               </label>
-              <label className="flex flex-col gap-1 font-semibold text-ink dark:text-[#f5f2ea]"><Trans>Task type</Trans>
+              <label className="flex flex-col gap-1 font-semibold text-foreground"><Trans>Task type</Trans>
                 {familyFilter ? (
                   <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className={selectCls}>
                     <option value="">{t`All types`}</option>
                     {typeOptions.map(([type, n]) => <option key={type} value={type}>{typeLabel(type)} ({n})</option>)}
                   </select>
-                ) : <span className="text-[12px] font-normal text-muted dark:text-[#8f897c]"><Trans>Choose a family first.</Trans></span>}
+                ) : <span className="text-[12px] font-normal text-muted-foreground"><Trans>Choose a family first.</Trans></span>}
               </label>
-              <label className="inline-flex items-center gap-1.5 font-semibold text-ink dark:text-[#f5f2ea] cursor-pointer">
+              <label className="inline-flex items-center gap-1.5 font-semibold text-foreground cursor-pointer">
                 <input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} /> <Trans>Mine</Trans>
               </label>
             </div>
@@ -340,14 +340,14 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
       {moreFilters.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
           {moreFilters.map((key) => (
-            <span key={key} className="inline-flex items-center gap-1 h-7 pl-2.5 pr-1 rounded-full bg-ink/10 dark:bg-white/10 font-semibold text-ink dark:text-[#f5f2ea]">
+            <span key={key} className="inline-flex items-center gap-1 h-7 pl-2.5 pr-1 rounded-full bg-ink/10 dark:bg-white/10 font-semibold text-foreground">
               {moreFilterLabel(key)}
               <button type="button" onClick={() => applyMoreFilters(withoutMoreFilter(filters, key))} aria-label={t`Remove the filter ${moreFilterLabel(key)}`}
                 className="inline-flex items-center justify-center w-5 h-5 rounded-full hover:bg-ink/10 dark:hover:bg-white/15"><X className="w-3 h-3" /></button>
             </span>
           ))}
           <button type="button" onClick={() => applyMoreFilters({ ...DEFAULT_TASK_FILTERS, lab: labFilter, family: familyFilter, query })}
-            className="px-1.5 font-semibold text-muted dark:text-[#8f897c] underline underline-offset-2 hover:text-ink dark:hover:text-[#f5f2ea]"><Trans>Clear the filters</Trans></button>
+            className="px-1.5 font-semibold text-muted-foreground underline underline-offset-2 hover:text-foreground"><Trans>Clear the filters</Trans></button>
         </div>
       )}
       {familyFilter === 'departures' && canBatchDepartures && (
@@ -369,32 +369,32 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
         </div>
       )}
       {(detectError || (detect && !detect.running && !detect.error)) && (
-        <p className={`text-[12px] font-semibold ${detectError ? 'text-[#b23b3b] dark:text-[#f08c8c]' : 'text-muted dark:text-[#8f897c]'}`}>
+        <p className={`text-[12px] font-semibold ${detectError ? 'text-destructive' : 'text-muted-foreground'}`}>
           {detectError || t`Detection done: ${detect?.created ?? 0} created, ${detect?.verified ?? 0} verified, ${detect?.resolved ?? 0} resolved automatically, ${detect?.reopened ?? 0} reopened`}
         </p>
       )}
 
-        {error && <p className="text-[13px] font-semibold text-[#b23b3b] dark:text-[#f08c8c]">{error}</p>}
+        {error && <p className="text-[13px] font-semibold text-destructive">{error}</p>}
         {!tasks ? (
           <div className="flex flex-col items-center justify-center py-24 text-muted-faint gap-3">
             <RefreshCw className="w-8 h-8 animate-spin" />
-            <p className="text-[13px] font-semibold text-muted dark:text-[#8f897c]">{t`Loading the tasks…`}</p>
+            <p className="text-[13px] font-semibold text-muted-foreground">{t`Loading the tasks…`}</p>
           </div>
         ) : (
           <>
             {notice && (
-              <p role="status" className="flex items-center gap-2 rounded-2xl bg-[rgba(31,122,77,.12)] px-3 py-2 text-[12px] font-semibold text-[#1f7a4d] dark:text-[#5fd39a]">
+              <p role="status" className="flex items-center gap-2 rounded-2xl bg-[rgba(31,122,77,.12)] px-3 py-2 text-[12px] font-semibold text-success">
                 <span className="flex-1">{notice}</span>
                 <button type="button" onClick={() => setNotice('')} aria-label={t`Close`} className="inline-flex items-center justify-center w-6 h-6 rounded-full hover:bg-ink/10 dark:hover:bg-white/10"><X className="w-3.5 h-3.5" /></button>
               </p>
             )}
             <div className={openTask ? 'grid gap-4 items-start xl:grid-cols-[minmax(0,1fr)_minmax(380px,42%)]' : ''}>
             {rows.length === 0 ? (
-              <p className="text-[13px] text-muted dark:text-[#8f897c] py-8 text-center"><Trans>No task matches these filters.</Trans></p>
+              <p className="text-[13px] text-muted-foreground py-8 text-center"><Trans>No task matches these filters.</Trans></p>
             ) : (
-              <div className="min-w-0 rounded-2xl border border-ink/10 dark:border-white/10 overflow-hidden bg-white/40 dark:bg-white/[.04]">
+              <div className="min-w-0 rounded-2xl border border-border overflow-hidden bg-white/40 dark:bg-white/[.04]">
                 <table className="w-full text-[13px]">
-                  <thead className="text-[11px] uppercase tracking-wide text-muted-lighter dark:text-[#8f897c] bg-white/60 dark:bg-white/5">
+                  <thead className="text-[11px] uppercase tracking-wide text-muted-foreground bg-white/60 dark:bg-white/5">
                     <tr>
                       <th className="text-left px-3 py-2"><Trans>Task</Trans></th>
                       <th className="text-left px-3 py-2 w-[26%]"><Trans>Person</Trans></th>
@@ -411,30 +411,30 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
                           className={`border-t border-ink/5 dark:border-white/5 cursor-pointer ${selected ? 'bg-accent/20' : 'hover:bg-white/60 dark:hover:bg-white/5'}`}>
                           <td className="px-3 py-2.5 align-top min-w-0">
                             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                              <span className="font-semibold text-ink dark:text-[#f5f2ea]">{taskHeadline(x)}</span>
+                              <span className="font-semibold text-foreground">{taskHeadline(x)}</span>
                               {showStatus && <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold whitespace-nowrap ${STATUS_TONE[x.statut]}`}>{i18n._(STATUS_LABELS[x.statut])}</span>}
-                              {!light && isHandedOver(x) && isOpenStatus(x.statut) && <span className="px-1.5 py-0.5 rounded-full bg-ink/10 dark:bg-white/10 text-[11px] text-ink dark:text-[#f5f2ea] font-bold" title={t`The lab did not know: the task waits for the central team`}><Trans>sent back by the lab</Trans></span>}
+                              {!light && isHandedOver(x) && isOpenStatus(x.statut) && <span className="px-1.5 py-0.5 rounded-full bg-ink/10 dark:bg-white/10 text-[11px] text-foreground font-bold" title={t`The lab did not know: the task waits for the central team`}><Trans>sent back by the lab</Trans></span>}
                             </div>
-                            <div className="mt-0.5 text-[12px] text-muted dark:text-[#8f897c] line-clamp-1" title={clue}>{clue}</div>
+                            <div className="mt-0.5 text-[12px] text-muted-foreground line-clamp-1" title={clue}>{clue}</div>
                             {others > 0 && (
-                              <div className="mt-0.5 text-[11px] font-semibold text-muted dark:text-[#8f897c]">
+                              <div className="mt-0.5 text-[11px] font-semibold text-muted-foreground">
                                 <Plural value={others} one="+ # other task on this record" other="+ # other tasks on this record" />
                               </div>
                             )}
                           </td>
                           <td className="px-3 py-2.5 align-top">
                             {x.chercheur || x.uid_dyna ? (
-                              <button type="button" onClick={(e) => { e.stopPropagation(); onOpenResearcher(x); }} className="inline-flex items-center gap-1 text-left font-semibold text-ink dark:text-[#f5f2ea] hover:underline">
+                              <button type="button" onClick={(e) => { e.stopPropagation(); onOpenResearcher(x); }} className="inline-flex items-center gap-1 text-left font-semibold text-foreground hover:underline">
                                 <User className="w-3.5 h-3.5 shrink-0" /> {x.nom || x.uid_dyna}
                               </button>
                             ) : (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#9a6a12] dark:text-[#f0c266]" title={t`No Directory record linked to this task`}>
+                              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-warning" title={t`No Directory record linked to this task`}>
                                 <AlertTriangle className="w-3.5 h-3.5" /> <Trans>To complete</Trans>
                               </span>
                             )}
-                            {x.labo && <div className="text-[12px] text-muted dark:text-[#8f897c]">{x.labo}</div>}
+                            {x.labo && <div className="text-[12px] text-muted-foreground">{x.labo}</div>}
                           </td>
-                          <td className="px-3 py-2.5 align-top text-muted dark:text-[#8f897c] whitespace-nowrap" title={fmtDateTime(x.cree_le, SHORT_DATE_TIME)}>{fmtAge(x.cree_le)}</td>
+                          <td className="px-3 py-2.5 align-top text-muted-foreground whitespace-nowrap" title={fmtDateTime(x.cree_le, SHORT_DATE_TIME)}>{fmtAge(x.cree_le)}</td>
                         </tr>
                       );
                     })}
@@ -445,7 +445,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
             {openTask && (
               // Beside the list on a wide screen, kept in sight while the list scrolls; above it on a narrow one.
               <div ref={panelRef} style={{ '--task-panel-max-h': scrollHeight ? `${scrollHeight - 16}px` : '70vh' } as React.CSSProperties}
-                className="order-first xl:order-none xl:sticky xl:top-2 xl:max-h-[var(--task-panel-max-h)] xl:overflow-auto rounded-2xl border border-ink/10 dark:border-white/10 bg-white/70 dark:bg-white/[.05] shadow-soft p-4">
+                className="order-first xl:order-none xl:sticky xl:top-2 xl:max-h-[var(--task-panel-max-h)] xl:overflow-auto rounded-2xl border border-border bg-white/70 dark:bg-white/[.05] shadow-soft p-4">
                 <TaskPanel key={openTask.id} task={openTask} position={openIndex >= 0 ? { index: openIndex, total: rows.length } : null}
                   onStep={step} onClose={() => setOpenId(null)} me={me} light={light} researcher={resolveResearcher(openTask)}
                   onTransition={panelTransition} onPatch={patch} onHandOver={panelHandOver} onOpenResearcher={() => onOpenResearcher(openTask)}
@@ -455,7 +455,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
               </div>
             )}
             </div>
-            {researchers.length === 0 && <p className="text-[11px] text-muted-light dark:text-[#8f897c]"><Trans>Directory not loaded yet: researcher links open once the list is available.</Trans></p>}
+            {researchers.length === 0 && <p className="text-[11px] text-muted-foreground"><Trans>Directory not loaded yet: researcher links open once the list is available.</Trans></p>}
           </>
         )}
       </div>
@@ -467,12 +467,12 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
   );
 };
 
-const toolbarBtnCls = 'inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full font-disp font-semibold text-[13px] shadow-soft transition-colors bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15';
-const menuItemCls = 'w-full text-left px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-ink dark:text-[#f5f2ea] hover:bg-accent/10 disabled:opacity-50 flex items-center gap-2 transition-colors';
-const batchBannerCls = 'flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-accent-strong/60 bg-accent/20 px-4 py-3 text-[13px] text-ink dark:text-[#f5f2ea]';
+const toolbarBtnCls = 'inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full font-disp font-semibold text-[13px] shadow-soft transition-colors bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15';
+const menuItemCls = 'w-full text-left px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-foreground hover:bg-accent/10 disabled:opacity-50 flex items-center gap-2 transition-colors';
+const batchBannerCls = 'flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-accent-strong/60 bg-accent/20 px-4 py-3 text-[13px] text-foreground';
 const familyPillCls = (active: boolean): string => `inline-flex items-center gap-1.5 h-8 px-3 rounded-full border font-disp text-[13px] font-semibold transition-colors ${active
   ? 'bg-accent border-accent-strong text-ink'
-  : 'bg-white/70 dark:bg-white/10 border-ink/10 dark:border-white/15 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15'}`;
+  : 'bg-white/70 dark:bg-white/10 border-ink/10 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15'}`;
 
 /** Toolbar button and the panel it opens below it (« More filters », « Tools »): closes on an outside click and on Escape. */
 const ToolbarPopover: React.FC<{

@@ -32,7 +32,7 @@ const call = async (url: string, body?: unknown) => {
 const unfollowedLabs = (labs: FollowableLab[]): FollowableLab[] =>
   labs.filter((l) => l.members > 0 && ROLES.every((r) => l.followers[r.key].length === 0));
 
-const chipClass = 'pill inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-accent/20 dark:bg-accent/15 text-ink dark:text-[#f5f2ea]';
+const chipClass = 'pill inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-accent/20 dark:bg-accent/15 text-foreground';
 
 const RemoveButton: React.FC<{ label: string; disabled: boolean; onClick: () => void }> = ({ label, disabled, onClick }) => (
   <button type="button" className="hover:text-red-500 disabled:opacity-40" title={label} aria-label={label} disabled={disabled} onClick={onClick}>
@@ -99,29 +99,29 @@ export const FollowUpAdmin: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-muted-light dark:text-[#8f897c] leading-snug">
+      <p className="text-sm text-muted-foreground leading-snug">
         <Trans>
           Name the correspondents who follow each lab on the « Mon suivi » page. The labs join their scope at their next login. The lab right derived from one's own directory record never names a correspondent.
         </Trans>
       </p>
-      <ul className="text-xs text-muted-light dark:text-[#8f897c] flex flex-col gap-0.5">
+      <ul className="text-xs text-muted-foreground flex flex-col gap-0.5">
         {ROLES.map((r) => <li key={r.key}><span className="font-semibold">{t(r.label)}</span> — {t(r.hint)}</li>)}
       </ul>
 
       <div className="glass-card p-3 flex flex-wrap items-end gap-2">
-        <label className="flex flex-col gap-1 text-xs text-muted-light dark:text-[#8f897c]">
+        <label className="flex flex-col gap-1 text-xs text-muted-foreground">
           <Trans>Login</Trans>
           <input className="input-soft !w-44 py-1.5 text-sm font-normal" value={username} onChange={(e) => setUsername(e.target.value)}
             placeholder={t`directory uid`} onKeyDown={(e) => { if (e.key === 'Enter') void add(); }} />
         </label>
-        <label className="flex flex-col gap-1 text-xs text-muted-light dark:text-[#8f897c]">
+        <label className="flex flex-col gap-1 text-xs text-muted-foreground">
           <Trans>Lab</Trans>
           <select className="input-soft !w-64 py-1.5 pr-7 text-sm font-normal cursor-pointer" value={structureId} onChange={(e) => setStructureId(e.target.value)}>
             <option value="">{t`Choose a lab`}</option>
             {(data?.labs ?? []).map((l) => <option key={l.structureId} value={l.structureId}>{l.name ? `${l.lab} — ${l.name}` : l.lab}</option>)}
           </select>
         </label>
-        <label className="flex flex-col gap-1 text-xs text-muted-light dark:text-[#8f897c]">
+        <label className="flex flex-col gap-1 text-xs text-muted-foreground">
           <Trans>Role</Trans>
           <select className="input-soft !w-auto py-1.5 pr-7 text-sm font-normal cursor-pointer" value={role} onChange={(e) => setRole(e.target.value as FollowerRole)}>
             {ROLES.map((r) => <option key={r.key} value={r.key}>{t(r.label)}</option>)}
@@ -138,7 +138,7 @@ export const FollowUpAdmin: React.FC = () => {
           <AlertCircle className="w-4 h-4 shrink-0" /> {error}
         </div>
       )}
-      {!data && !error && <p className="text-sm text-muted-light dark:text-[#8f897c]"><Trans>Loading…</Trans></p>}
+      {!data && !error && <p className="text-sm text-muted-foreground"><Trans>Loading…</Trans></p>}
 
       {data && (
         <>
@@ -151,11 +151,11 @@ export const FollowUpAdmin: React.FC = () => {
               className={`btn-pill px-3 py-1.5 text-[13px] ${view === 'people' ? 'bg-ink text-white dark:bg-accent dark:text-ink' : ''}`}>
               <Trans>By person</Trans>
             </button>
-            <span className={`text-sm ${missing ? 'text-amber-600 dark:text-amber-400' : 'text-muted-light dark:text-[#8f897c]'}`}>
+            <span className={`text-sm ${missing ? 'text-amber-600 dark:text-amber-400' : 'text-muted-foreground'}`}>
               <Plural value={missing} _0="Every lab with staff has a correspondent." one="# lab with staff has no correspondent." other="# labs with staff have no correspondent." />
             </span>
             {view === 'labs' && (
-              <label className="flex items-center gap-1.5 text-sm text-ink dark:text-[#f5f2ea]">
+              <label className="flex items-center gap-1.5 text-sm text-foreground">
                 <input type="checkbox" checked={onlyUnfollowed} onChange={(e) => setOnlyUnfollowed(e.target.checked)} />
                 <Trans>Only labs without a correspondent</Trans>
               </label>
@@ -166,7 +166,7 @@ export const FollowUpAdmin: React.FC = () => {
             <div className="glass-card p-3 overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-xs text-muted-light dark:text-[#8f897c]">
+                  <tr className="text-left text-xs text-muted-foreground">
                     <th className="py-1 pr-3"><Trans>Lab</Trans></th>
                     <th className="py-1 pr-3 text-right"><Trans>Staff</Trans></th>
                     {ROLES.map((r) => <th key={r.key} className="py-1 pr-3">{t(r.label)}</th>)}
@@ -176,14 +176,14 @@ export const FollowUpAdmin: React.FC = () => {
                   {shownLabs.map((l) => (
                     <tr key={l.structureId} className="border-t border-black/5 dark:border-white/10 align-top">
                       <td className="py-1.5 pr-3">
-                        <span className="font-semibold text-ink dark:text-[#f5f2ea]">{l.lab}</span>
-                        {l.name && <span className="block text-xs text-muted-light dark:text-[#8f897c]">{l.name}</span>}
+                        <span className="font-semibold text-foreground">{l.lab}</span>
+                        {l.name && <span className="block text-xs text-muted-foreground">{l.name}</span>}
                       </td>
                       <td className="py-1.5 pr-3 text-right tabular-nums">{l.members}</td>
                       {ROLES.map((r) => (
                         <td key={r.key} className="py-1.5 pr-3">
                           {l.followers[r.key].length === 0 ? (
-                            <span className="text-muted-light dark:text-[#8f897c]">—</span>
+                            <span className="text-muted-foreground">—</span>
                           ) : (
                             <div className="flex flex-wrap gap-1">
                               {l.followers[r.key].map((u) => (
@@ -205,18 +205,18 @@ export const FollowUpAdmin: React.FC = () => {
           ) : (
             <div className="flex flex-col gap-2">
               {people.length === 0 && (
-                <p className="text-sm text-muted-light dark:text-[#8f897c]"><Trans>Nobody follows a lab yet.</Trans></p>
+                <p className="text-sm text-muted-foreground"><Trans>Nobody follows a lab yet.</Trans></p>
               )}
               {people.map(([u, rows]) => (
                 <div key={u} className="glass-card p-3 flex flex-col gap-1.5">
                   <div className="flex items-baseline gap-2 flex-wrap">
-                    <span className="font-semibold text-sm text-ink dark:text-[#f5f2ea]">{rows[0].personName || u}</span>
-                    {rows[0].personName && <span className="text-xs text-muted-light dark:text-[#8f897c]">{u}</span>}
+                    <span className="font-semibold text-sm text-foreground">{rows[0].personName || u}</span>
+                    {rows[0].personName && <span className="text-xs text-muted-foreground">{u}</span>}
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {rows.map((f) => (
                       <span key={`${f.structureId}-${f.role}`} className={chipClass} title={t`Named by ${f.addedBy}`}>
-                        {f.lab ?? f.structureId} <span className="text-muted-light dark:text-[#8f897c]">·</span> {roleLabel(f.role)}
+                        {f.lab ?? f.structureId} <span className="text-muted-foreground">·</span> {roleLabel(f.role)}
                         <RemoveButton label={t`Withdraw`} disabled={busy} onClick={() => void remove(f)} />
                       </span>
                     ))}

@@ -87,14 +87,14 @@ export const DashboardBuildBar: React.FC<{ overview: StructureAlignOverview; onT
   const pct = Math.max(job?.status === 'running' ? 3 : 0, Math.min(100, Number(p.pct ?? 0)));
 
   return (
-    <div className="mx-4 md:mx-7 mb-4 px-4 py-3 rounded-card bg-white/60 dark:bg-white/5 border border-ink/10 dark:border-white/10 text-[13px]">
+    <div className="mx-4 md:mx-7 mb-4 px-4 py-3 rounded-card bg-white/60 dark:bg-white/5 border border-border text-[13px]">
     <div className="flex flex-wrap items-center gap-3">
-      <BarChart3 className="w-4 h-4 shrink-0 text-muted dark:text-[#8f897c]" />
+      <BarChart3 className="w-4 h-4 shrink-0 text-muted-foreground" />
       <div className="flex-1 min-w-[220px]">
-        <div className="font-semibold text-ink dark:text-[#f5f2ea]">
+        <div className="font-semibold text-foreground">
           {t`Dashboards: ${ready} of ${total} lab(s) ready`}
         </div>
-        <div className="text-[12px] text-muted dark:text-[#8f897c]">
+        <div className="text-[12px] text-muted-foreground">
           {ready === 0
             ? t`Accept at least one OpenAlex identifier or HAL collection (strong candidates below) before building the dashboards: the bibliometric ETL harvests the confirmed values only.`
             : t`A lab is ready when its OpenAlex identifier or HAL collection is confirmed; the others are left out until then.`}
@@ -113,8 +113,8 @@ export const DashboardBuildBar: React.FC<{ overview: StructureAlignOverview; onT
       </PixelBtn>
     </div>
       {running && job && (
-        <div className="mt-3 pt-3 border-t border-ink/10 dark:border-white/10" role="status" aria-live="polite">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 font-semibold text-ink dark:text-[#f5f2ea]">
+        <div className="mt-3 pt-3 border-t border-border" role="status" aria-live="polite">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 font-semibold text-foreground">
             <span className="inline-flex items-center gap-2">
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
               {job.status === 'queued'
@@ -124,7 +124,7 @@ export const DashboardBuildBar: React.FC<{ overview: StructureAlignOverview; onT
                   : t`Preparing the labs…`}
             </span>
             {job.status === 'running' && (
-              <span className="text-[12px] text-muted dark:text-[#8f897c]">
+              <span className="text-[12px] text-muted-foreground">
                 {t`${p.built ?? 0} built · ${p.failed ?? 0} failed · ${minutes} min`}
               </span>
             )}
@@ -133,7 +133,7 @@ export const DashboardBuildBar: React.FC<{ overview: StructureAlignOverview; onT
             <div className={`h-full rounded-full bg-accent-strong transition-all duration-700 ${job.status === 'queued' ? 'w-1/12 animate-pulse' : ''}`} style={job.status === 'queued' ? undefined : { width: `${pct}%` }} />
           </div>
           {p.detail && <div className="mt-1.5 text-[11.5px] font-mono text-muted-faint truncate" title={p.detail}>{p.detail}</div>}
-          <div className="mt-1 text-[11.5px] text-muted dark:text-[#8f897c]">{t`Several minutes per lab; you can leave this page, the build goes on.`}</div>
+          <div className="mt-1 text-[11.5px] text-muted-foreground">{t`Several minutes per lab; you can leave this page, the build goes on.`}</div>
         </div>
       )}
     </div>

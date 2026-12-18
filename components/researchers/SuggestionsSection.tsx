@@ -15,7 +15,7 @@ import { getUserInfo } from '../../lib/auth';
 // task / Hide »; the researcher reading their own record sees the same suggestions in the second person,
 // without those buttons; never an email sent by Druid.
 
-const labelCls = 'text-[11px] uppercase tracking-[.06em] text-muted-lighter dark:text-[#8f897c]';
+const labelCls = 'text-[11px] uppercase tracking-[.06em] text-muted-foreground';
 
 /** Title (the action), why (second person for the researcher, third for the team) and how. */
 const SuggestionText: React.FC<{ s: Suggestion; self: boolean }> = ({ s, self }) => {
@@ -91,8 +91,8 @@ const SuggestionText: React.FC<{ s: Suggestion; self: boolean }> = ({ s, self })
   }
   return (
     <div className="flex flex-col gap-0.5">
-      <span className="font-semibold text-[13px] text-ink dark:text-[#f5f2ea]">{title}</span>
-      <span className="text-[12px] text-muted dark:text-[#c3beb0]">{why}</span>
+      <span className="font-semibold text-[13px] text-foreground">{title}</span>
+      <span className="text-[12px] text-foreground-secondary">{why}</span>
       <span className="text-[12px] text-ink/80 dark:text-[#e8e4d8]">{how}</span>
     </div>
   );
@@ -134,10 +134,10 @@ export const SuggestionsSection: React.FC<{ researcher: Researcher }> = ({ resea
   return (
     <div className="glass-card p-5 flex flex-col gap-3">
       <div className="flex flex-col gap-0.5">
-        <h4 className="font-disp font-semibold text-[14px] text-ink dark:text-[#f5f2ea] flex items-center gap-2">
+        <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
           <Lightbulb className="w-4 h-4" /> {self ? <Trans>Suggestions of the institution for you</Trans> : <Trans>Suggestions of the institution</Trans>}
         </h4>
-        <p className="text-[11px] text-muted-lighter dark:text-[#8f897c]">
+        <p className="text-[11px] text-muted-foreground">
           {self
             ? <Trans>A few actions on your researcher identifiers, so that your publications are attached to you and to your lab.</Trans>
             : <Trans>Actions to suggest to the researcher on their identifiers, from the career path and the alignments.</Trans>}
@@ -194,7 +194,7 @@ export const SuggestionsSection: React.FC<{ researcher: Researcher }> = ({ resea
           );
         })}
       </ul>
-      {hidden > 0 && <p className="text-[11px] text-muted-lighter dark:text-[#8f897c]"><Trans>{hidden} more suggestions will show once these are done.</Trans></p>}
+      {hidden > 0 && <p className="text-[11px] text-muted-foreground"><Trans>{hidden} more suggestions will show once these are done.</Trans></p>}
     </div>
   );
 };
@@ -207,7 +207,7 @@ const EmailDraft: React.FC<{ to: string; subject: string; body: string }> = ({ t
   const [copied, setCopied] = useState(false);
   const email = useMemo(() => ({ subject, body }), [subject, body]);
   return (
-    <div className="ml-5 rounded-2xl border border-ink/10 dark:border-white/10 bg-white/60 dark:bg-white/5 p-3 flex flex-col gap-2">
+    <div className="ml-5 rounded-2xl border border-border bg-white/60 dark:bg-white/5 p-3 flex flex-col gap-2">
       <input type="text" value={subject} onChange={(e) => setSubject(e.target.value)} className="input-soft !h-8 !py-1 text-[12px]" aria-label={t`Subject`} />
       <textarea value={body} onChange={(e) => setBody(e.target.value)} rows={9} className="input-soft text-[12px] font-mono leading-snug" />
       <div className="flex flex-wrap items-center gap-2">
@@ -216,7 +216,7 @@ const EmailDraft: React.FC<{ to: string; subject: string; body: string }> = ({ t
         </button>
         {to
           ? <a href={mailtoUrl(to, email)} className="btn-pill h-8 text-[12px]"><ExternalLink className="w-3.5 h-3.5" /> <Trans>Open in the mail client</Trans></a>
-          : <span className="text-[11px] font-bold text-[#9a6a12] dark:text-[#f0c266]"><Trans>no email in the Directory</Trans></span>}
+          : <span className="text-[11px] font-bold text-warning"><Trans>no email in the Directory</Trans></span>}
       </div>
     </div>
   );

@@ -260,7 +260,7 @@ export const FundersTab: React.FC<{ dataset: DashboardDataset; range: YearRange 
 
   if (agg.fundedPubs === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-light dark:text-[#8f897c]">
+      <div className="glass-card p-6 text-sm text-muted-foreground">
         <Trans>
           No funding data in the selection. Funders come from OpenAlex (funders/awards) and ANR/European projects declared in HAL — they may be missing from an old export or a poorly covered corpus.
         </Trans>
@@ -272,7 +272,7 @@ export const FundersTab: React.FC<{ dataset: DashboardDataset; range: YearRange 
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-muted dark:text-[#c3beb0] px-1">
+      <p className="text-sm text-foreground-secondary px-1">
         <Trans>
           Funders and research projects <strong>acknowledged</strong> by the publications, according to OpenAlex (<em>funders / awards</em>) and ANR / European projects declared in HAL. ⚠️ A funder associated with a publication means the publication<strong> acknowledges</strong> it — it is <em>neither</em> “this funder paid Nantes Université” <em>nor</em> “a Nantes researcher holds the grant”. Declarative view (acknowledgements), not to be read as a budget. Coverage depends on the quality of funding metadata (variable across disciplines).
         </Trans>
@@ -317,10 +317,10 @@ export const FundersTab: React.FC<{ dataset: DashboardDataset; range: YearRange 
       <div className="glass-card flex flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
           <div>
-            <h3 className="font-disp font-semibold text-[15px] text-ink dark:text-[#f5f2ea]">
+            <h3 className="font-disp font-semibold text-[15px] text-foreground">
               <Trans>Most frequent projects and grants</Trans>
             </h3>
-            <p className="text-xs text-muted-light dark:text-[#8f897c] mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               <Plural value={agg.distinctProjects} one="# identified project" other="# identified projects" /> — <Trans>top {projects.length} by number of publications</Trans>
             </p>
           </div>
@@ -336,7 +336,7 @@ export const FundersTab: React.FC<{ dataset: DashboardDataset; range: YearRange 
         <div className="overflow-x-auto px-2 pb-2">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-light dark:text-[#8f897c]">
+              <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
                 <th className="px-3 py-2 w-40"><Trans>Reference</Trans></th>
                 <th className="px-3 py-2"><Trans>Project title</Trans></th>
                 <th className="px-3 py-2 w-56"><Trans>Funder</Trans></th>
@@ -350,11 +350,11 @@ export const FundersTab: React.FC<{ dataset: DashboardDataset; range: YearRange 
                   key={`${p.projectId ?? p.projectName}-${i}`}
                   className="border-t border-ink/5 dark:border-white/5 align-top"
                 >
-                  <td className="px-3 py-2 font-mono text-[12px] text-ink dark:text-[#f5f2ea] whitespace-nowrap">
+                  <td className="px-3 py-2 font-mono text-[12px] text-foreground whitespace-nowrap">
                     {p.projectId ?? '—'}
                   </td>
-                  <td className="px-3 py-2 text-ink dark:text-[#f5f2ea]">{p.projectName ?? '—'}</td>
-                  <td className="px-3 py-2 text-muted dark:text-[#c3beb0]">{p.funderName}</td>
+                  <td className="px-3 py-2 text-foreground">{p.projectName ?? '—'}</td>
+                  <td className="px-3 py-2 text-foreground-secondary">{p.funderName}</td>
                   <td className="px-3 py-2">
                     <span
                       className="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold"
@@ -366,7 +366,7 @@ export const FundersTab: React.FC<{ dataset: DashboardDataset; range: YearRange 
                       {CATEGORY_LABELS[p.category] ? tr(CATEGORY_LABELS[p.category]) : p.category}
                     </span>
                   </td>
-                  <td className="px-3 py-2 text-right font-semibold text-ink dark:text-[#f5f2ea]">
+                  <td className="px-3 py-2 text-right font-semibold text-foreground">
                     {fmtNumber(p.count)}
                   </td>
                 </tr>

@@ -72,7 +72,7 @@ export const EmbedPage: React.FC = () => {
   }, [data, params]);
 
   const message = (text: string) => (
-    <div className="p-6 text-sm text-muted-light dark:text-[#8f897c]">{text}</div>
+    <div className="p-6 text-sm text-muted-foreground">{text}</div>
   );
 
   let body: React.ReactNode;
@@ -86,7 +86,7 @@ export const EmbedPage: React.FC = () => {
     );
   } else if (loading || !themeReady) {
     body = (
-      <div className="h-[320px] flex items-center justify-center text-sm text-muted-light dark:text-[#8f897c]">
+      <div className="h-[320px] flex items-center justify-center text-sm text-muted-foreground">
         <RefreshCw className="w-4 h-4 animate-spin mr-2" /> <Trans>Loading…</Trans>
       </div>
     );
@@ -106,7 +106,7 @@ export const EmbedPage: React.FC = () => {
       <div className="min-h-screen p-3 flex flex-col gap-2">
         {body}
         {data && (
-          <p className="px-2 text-[11px] text-muted-lighter dark:text-[#8f897c]">
+          <p className="px-2 text-[11px] text-muted-foreground">
             {data.name} — {range.start}–{range.end}
             {effectifs && <> · <Trans>staff scope</Trans></>}
             {filterCaption && <> · <Trans>filters:</Trans> {filterCaption}</>} · <Trans>Source: Druid / druid-biblio (CRISalid, OpenAlex, HAL, BSO)</Trans>

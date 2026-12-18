@@ -366,9 +366,9 @@ export const ChatWidget: React.FC = () => {
   const lastIdx = messages.length - 1;
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 w-[380px] max-w-[calc(100vw-2.5rem)] h-[600px] max-h-[calc(100vh-7rem)] flex flex-col rounded-3xl overflow-hidden bg-[#fbf8ef]/95 dark:bg-[#26241e]/95 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft-lg text-ink dark:text-[#f5f2ea]">
+    <div className="fixed bottom-5 right-5 z-40 w-[380px] max-w-[calc(100vw-2.5rem)] h-[600px] max-h-[calc(100vh-7rem)] flex flex-col rounded-3xl overflow-hidden bg-[#fbf8ef]/95 dark:bg-[#26241e]/95 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft-lg text-foreground">
       {/* Header */}
-      <div className="flex items-center gap-3 px-4 py-3 border-b border-ink/10 dark:border-white/10">
+      <div className="flex items-center gap-3 px-4 py-3 border-b border-border">
         <span className="w-9 h-9 shrink-0 rounded-full bg-accent text-ink flex items-center justify-center">
           {mode === 'help' ? <CircleHelp size={18} /> : mode === 'calls' ? <Lightbulb size={18} /> : <Sparkles size={18} />}
         </span>
@@ -376,7 +376,7 @@ export const ChatWidget: React.FC = () => {
           <p className="text-sm font-bold leading-tight font-disp">
             {mode === 'help' ? <Trans>Druid help assistant</Trans> : mode === 'calls' ? <Trans>Calls for my project</Trans> : <Trans>CRISalid Research Assistant</Trans>}
           </p>
-          <p className="text-[11px] text-muted-light dark:text-[#8f897c] truncate">
+          <p className="text-[11px] text-muted-foreground truncate">
             {mode === 'help'
               ? <Trans>how to use Druid, answers from the help centre</Trans>
               : mode === 'calls'
@@ -387,14 +387,14 @@ export const ChatWidget: React.FC = () => {
         <button
           onClick={reset}
           title={t`New conversation`}
-          className="w-8 h-8 rounded-full flex items-center justify-center text-muted dark:text-[#c9c4b6] hover:bg-ink/5 dark:hover:bg-white/10 transition-colors"
+          className="w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground dark:text-[#c9c4b6] hover:bg-ink/5 dark:hover:bg-white/10 transition-colors"
         >
           <RotateCcw size={15} />
         </button>
         <button
           onClick={() => setOpen(false)}
           title={t`Minimise`}
-          className="w-8 h-8 rounded-full flex items-center justify-center text-muted dark:text-[#c9c4b6] hover:bg-ink/5 dark:hover:bg-white/10 transition-colors"
+          className="w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground dark:text-[#c9c4b6] hover:bg-ink/5 dark:hover:bg-white/10 transition-colors"
         >
           <X size={17} />
         </button>
@@ -412,7 +412,7 @@ export const ChatWidget: React.FC = () => {
               className={`flex-1 h-8 rounded-full text-[12px] font-semibold transition-colors ${
                 mode === m
                   ? 'bg-ink text-white dark:bg-accent dark:text-ink'
-                  : 'bg-white/60 dark:bg-white/10 text-ink dark:text-[#f5f2ea] hover:bg-white dark:hover:bg-white/15'
+                  : 'bg-white/60 dark:bg-white/10 text-foreground hover:bg-white dark:hover:bg-white/15'
               }`}
             >
               {m === 'help' ? <Trans>Druid help</Trans> : m === 'calls' ? <Trans>My project</Trans> : <Trans>CRISalid data</Trans>}
@@ -429,7 +429,7 @@ export const ChatWidget: React.FC = () => {
       >
         {messages.length === 0 && (
           <div className="h-full flex flex-col justify-end gap-3">
-            <p className="text-muted dark:text-[#b3ad9f]">
+            <p className="text-muted-foreground dark:text-[#b3ad9f]">
               {mode === 'help' ? (
                 <Trans>
                   Ask how to do something in Druid: the answer comes from the help centre, with links to the pages used.
@@ -475,7 +475,7 @@ export const ChatWidget: React.FC = () => {
                       {parsed.tools.map((t, j) => (
                         <span
                           key={j}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-ink/5 dark:bg-white/10 text-muted dark:text-[#b3ad9f] border border-ink/10 dark:border-white/10"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-ink/5 dark:bg-white/10 text-muted-foreground dark:text-[#b3ad9f] border border-border"
                         >
                           {t.done ? (
                             <Check size={10} className="text-pixel-teal" />
@@ -490,14 +490,14 @@ export const ChatWidget: React.FC = () => {
                   {parsed.text ? (
                     renderMarkdown(parsed.text)
                   ) : streaming && i === lastIdx ? (
-                    <span className="inline-flex items-center gap-2 text-muted-light dark:text-[#8f897c]">
+                    <span className="inline-flex items-center gap-2 text-muted-foreground">
                       <span className="w-3.5 h-3.5 border-2 border-ink dark:border-accent border-t-transparent rounded-full animate-spin" />
                       {mode === 'help'
                         ? <Trans>Searching the help centre…</Trans>
                         : mode === 'calls' ? <Trans>Searching the open calls…</Trans> : <Trans>The assistant is querying the graph…</Trans>}
                     </span>
                   ) : parsed.tools.length === 0 ? null : (
-                    <span className="text-muted-light dark:text-[#8f897c]"><Trans>(no text answer)</Trans></span>
+                    <span className="text-muted-foreground"><Trans>(no text answer)</Trans></span>
                   )}
                 </div>
               );
@@ -509,7 +509,7 @@ export const ChatWidget: React.FC = () => {
       {/* Input */}
       <form
         onSubmit={(e) => { e.preventDefault(); send(input); }}
-        className="p-3 border-t border-ink/10 dark:border-white/10"
+        className="p-3 border-t border-border"
       >
         <div className="flex items-end gap-2">
           <textarea
