@@ -7,6 +7,8 @@ import { i18n } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { translateApiError } from '../../lib/apiErrors';
 import { Tooltip } from '../ui/tooltip';
+import { Card } from '../ui/card';
+import { Button } from '../ui/button';
 
 /** Progress tracking of the LDAP search (/api/sync-ldap-candidates-progress endpoint). */
 export interface LdapCandProgress {
@@ -124,22 +126,14 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
           </div>
         )}
         <div className="flex gap-3">
-          <button
-            onClick={onRerun}
-            disabled={running}
-            className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full font-disp font-semibold text-sm bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15 shadow-soft transition-colors disabled:opacity-50"
-          >
+          <Button size="lg" onClick={onRerun} disabled={running}>
             {running ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ScanSearch className="w-4 h-4" />}
             {running ? t`Searching…` : t`Run LDAP search`}
-          </button>
-          <button
-            onClick={() => onApply(entries)}
-            disabled={applying || running || entries.length === 0}
-            className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full font-disp font-semibold text-sm bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong shadow-soft transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
+          </Button>
+          <Button variant="primary" size="lg" className="px-6" onClick={() => onApply(entries)} disabled={applying || running || entries.length === 0}>
             {applying ? <RefreshCw className="w-4 h-4 animate-spin" /> : <UserCheck className="w-4 h-4" />}
             <Trans>Link selection ({entryCount})</Trans>
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -155,17 +149,17 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
           </div>
         )}
         {diff && diff.alreadyLinked > 0 && (
-          <div className="text-[13px] text-muted-faint -mt-6">
+          <div className="text-[13px] text-muted-foreground -mt-6">
             <Plural value={diff.alreadyLinked} one="# cache entry already linked in the meantime — ignored." other="# cache entries already linked in the meantime — ignored." />
           </div>
         )}
 
         {proposals.length === 0 && ambiguous.length === 0 ? (
-          <div className="glass-card p-10 text-center">
+          <Card className="p-10 text-center">
             <p className="text-[15px] text-muted-foreground">
               {running ? t`LDAP search in progress…` : t`No suggestion. Run the LDAP search to match records without identifier.`}
             </p>
-          </div>
+          </Card>
         ) : (
           <>
             {/* Section 1: sure candidates (only 1) */}
@@ -174,7 +168,7 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
                 <h3 className="font-disp text-lg font-bold tracking-tight text-foreground mb-3">
                   <Trans>Candidates ({proposals.length}) — <Plural value={selectedCount} one="# selected" other="# selected" /></Trans>
                 </h3>
-                <div className="glass-card overflow-hidden">
+                <Card className="overflow-hidden">
                   <table className="w-full text-sm">
                     <thead className="border-b border-ink/5 dark:border-white/5">
                       <tr className="text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-foreground">
@@ -209,25 +203,23 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
                               <div className="font-sans font-normal text-[12px] text-muted-foreground">{p.email || t`(no email)`}</div>
                             </td>
                             <td className="px-4 py-3">
-                              <span className={`inline-flex items-center h-6 px-2.5 rounded-full text-[11px] font-semibold ${p.matchedBy === 'email' ? 'bg-[rgba(46,160,102,.16)] text-success dark:bg-[rgba(46,160,102,.22)]' : 'bg-[rgba(224,158,42,.18)] text-warning dark:bg-[rgba(224,158,42,.22)]'}`}>
+                              <span className={`inline-flex items-center h-6 px-2.5 rounded-full text-[11px] font-semibold ${p.matchedBy === 'email' ? 'bg-success/15 text-success' : 'bg-warning/15 text-warning'}`}>
                                 {p.matchedBy === 'email' ? t`email` : t`name`}
                               </span>
                             </td>
                             <td className="px-4 py-3 text-[13px] text-muted-foreground">{p.labo}</td>
-                            <td className="px-4 py-3 text-[13.5px] font-medium text-ink dark:text-[#e7e2d6]">{p.ldap.displayName}</td>
+                            <td className="px-4 py-3 text-[13.5px] font-medium text-foreground">{p.ldap.displayName}</td>
                             <td className="px-4 py-3 font-mono text-[12px] font-bold text-ink dark:text-accent">{p.ldap.uid}</td>
-                            <td className="px-4 py-3 text-[12px] text-muted-faint">
+                            <td className="px-4 py-3 text-[12px] text-muted-foreground">
                               {p.duplicateOf ? (
                                 <span className="inline-flex flex-wrap items-center gap-1.5">
                                   <span title={dupLab
                                     ? t`This uid is already carried by a record of another lab (${dupLab}): this row is a duplicate of that person. Add this membership to that record, then remove this one.`
-                                    : t`This uid is already carried by another row of the same lab: linking would create a duplicate.`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[rgba(231,111,154,.2)] text-destructive text-[11px] font-bold">
+                                    : t`This uid is already carried by another row of the same lab: linking would create a duplicate.`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-destructive/15 text-destructive text-[11px] font-bold">
                                     <Copy className="w-3 h-3" /> <Trans>duplicate of {p.duplicateOf.name}</Trans>
                                   </span>
                                   {onMerge && !dupLab && (
-                                    <button type="button" onClick={() => onMerge([p.gristRowId, p.duplicateOf!.gristRowId])} className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-ink text-white dark:bg-accent dark:text-ink text-[11px] font-semibold hover:bg-black dark:hover:bg-accent-strong">
-                                      <GitMerge className="w-3 h-3" /> <Trans>Merge</Trans>
-                                    </button>
+                                    <Button variant="primary" size="xs" className="py-0.5 text-[11px]" onClick={() => onMerge([p.gristRowId, p.duplicateOf!.gristRowId])}><GitMerge className="w-3 h-3" /> <Trans>Merge</Trans></Button>
                                   )}
                                 </span>
                               ) : complementsOf(p.ldap)}
@@ -237,7 +229,7 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
                       })}
                     </tbody>
                   </table>
-                </div>
+                </Card>
                 <p className="text-[12.5px] text-muted-foreground mt-2">
                   <Trans>Matches by <b>name</b> are unchecked by default (less reliable than email) — check them after verification.</Trans>
                 </p>
@@ -252,13 +244,13 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
                 </h3>
                 <div className="space-y-3">
                   {ambiguous.map((a) => (
-                    <div key={a.gristRowId} className="glass-card p-5">
+                    <Card key={a.gristRowId} className="p-5">
                       <div className="flex items-baseline justify-between mb-3">
                         <div className="font-disp font-semibold text-[15px] text-foreground">
                           {String(a.nom).toUpperCase()} {a.prenom}
                           <span className="ml-2 font-sans font-normal text-[12px] text-muted-foreground">{a.email || t`(no email)`} · {a.labo}</span>
                         </div>
-                        <span className="text-[12px] text-muted-faint"><Plural value={a.candidates.length} one="# candidate" other="# candidates" /></span>
+                        <span className="text-[12px] text-muted-foreground"><Plural value={a.candidates.length} one="# candidate" other="# candidates" /></span>
                       </div>
                       <div className="flex flex-col gap-1">
                         <label className="flex items-center gap-2 px-2 py-1.5 rounded-xl text-[13px] text-muted-foreground cursor-pointer hover:bg-accent/10 transition-colors">
@@ -267,26 +259,26 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
                             name={`ambig-${a.gristRowId}`}
                             checked={(arbitrated[a.gristRowId] ?? -1) === -1}
                             onChange={() => setArbitrated((m) => ({ ...m, [a.gristRowId]: -1 }))}
-                            className="accent-[#1c1b19] dark:accent-[#f4d24a]"
+                            className="accent-ink dark:accent-accent"
                           />
                           <Trans>None (do not link)</Trans>
                         </label>
                         {a.candidates.map((c, idx) => (
-                          <label key={c.uid} className="flex items-center gap-2 px-2 py-1.5 rounded-xl text-[13px] text-ink dark:text-[#e7e2d6] cursor-pointer hover:bg-accent/10 transition-colors">
+                          <label key={c.uid} className="flex items-center gap-2 px-2 py-1.5 rounded-xl text-[13px] text-foreground cursor-pointer hover:bg-accent/10 transition-colors">
                             <input
                               type="radio"
                               name={`ambig-${a.gristRowId}`}
                               checked={arbitrated[a.gristRowId] === idx}
                               onChange={() => setArbitrated((m) => ({ ...m, [a.gristRowId]: idx }))}
-                              className="accent-[#1c1b19] dark:accent-[#f4d24a]"
+                              className="accent-ink dark:accent-accent"
                             />
                             <span className="font-mono text-[12px] font-bold text-ink dark:text-accent">{c.uid}</span>
-                            <span className="text-ink dark:text-[#e7e2d6]">{c.displayName}</span>
-                            <span className="text-muted-faint">· {stateLabel(c.etat)} · {complementsOf(c)}</span>
+                            <span className="text-foreground">{c.displayName}</span>
+                            <span className="text-muted-foreground">· {stateLabel(c.etat)} · {complementsOf(c)}</span>
                           </label>
                         ))}
                       </div>
-                    </div>
+                    </Card>
                   ))}
                 </div>
               </section>

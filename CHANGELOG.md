@@ -38,6 +38,10 @@ données à exécuter au déploiement).
   l'historique de la fiche les marquent « par l'assistant ».
 
 ### Modifié
+- **Pages d'alignement : boutons, champs et couleurs du design system.** Alignement unifié des identifiants, fenêtre
+  de lancement, sources des identifiants, rapprochement LDAP (candidats, arrivées et départs, vérification), import
+  d'une liste fiable et import depuis le site d'un labo reprennent les composants partagés. Les pastilles de
+  candidats, de conflits et d'écarts suivent les couleurs du thème ; les boutons de fermeture gagnent une infobulle.
 - **Structures : boutons, champs, cartes et couleurs du design system.** Liste des structures, fiche (identification,
   gouvernance, classification, identifiants, cycle de vie, filiation), revue de l'import LDAP et onglet Structures de
   l'alignement reprennent les composants partagés. Les messages d'erreur, d'alerte et de succès suivent les couleurs

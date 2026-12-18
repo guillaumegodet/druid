@@ -37,15 +37,15 @@ const SectionTitle: React.FC<{ icon: React.ReactNode; children: React.ReactNode 
 export const IdrefCandidateLine: React.FC<{ c: IdrefCandidate }> = ({ c }) => (
   <div className="text-[12.5px] text-muted-foreground">
     <div className="flex flex-wrap items-center gap-2">
-      <a href={`https://www.idref.fr/${c.ppn}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11.5px] font-bold text-ink dark:text-[#e7e2d6] hover:border-accent-strong hover:underline">
+      <a href={`https://www.idref.fr/${c.ppn}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11.5px] font-bold text-foreground hover:border-accent-strong hover:underline">
         <Link2 className="w-3 h-3" /> {c.ppn}
       </a>
       <span className="font-semibold text-foreground">{c.fullName || '—'}</span>
       {c.job && <span className="text-muted-foreground">· {c.job}</span>}
-      {(c.birth || c.death) && <span className="text-muted-faint">({c.birth || '?'}{c.death ? `–${c.death}` : ''})</span>}
-      {c.gender && <span className="text-muted-faint">{c.gender}</span>}
-      {c.orcid && <span className="px-2 py-0.5 rounded-full bg-orcid/25 text-[11px] font-semibold text-ink dark:text-[#e7e2d6]">ORCID {c.orcid}</span>}
-      {c.idhal && <span className="px-2 py-0.5 rounded-full bg-cream-300/70 dark:bg-white/10 text-[11px] font-semibold text-ink dark:text-[#e7e2d6]">IdHAL {c.idhal}</span>}
+      {(c.birth || c.death) && <span className="text-muted-foreground">({c.birth || '?'}{c.death ? `–${c.death}` : ''})</span>}
+      {c.gender && <span className="text-muted-foreground">{c.gender}</span>}
+      {c.orcid && <span className="px-2 py-0.5 rounded-full bg-orcid/25 text-[11px] font-semibold text-foreground">ORCID {c.orcid}</span>}
+      {c.idhal && <span className="px-2 py-0.5 rounded-full bg-cream-300/70 dark:bg-white/10 text-[11px] font-semibold text-foreground">IdHAL {c.idhal}</span>}
     </div>
     {c.description && <div className="mt-1 text-muted-foreground line-clamp-2">{c.description}</div>}
   </div>
@@ -55,9 +55,9 @@ export const IdrefCandidateLine: React.FC<{ c: IdrefCandidate }> = ({ c }) => (
 export const ProposalRow: React.FC<{ label: string; after: string }> = ({ label, after }) => (
   <div className="flex flex-wrap items-center gap-2 text-[12px]">
     <span className="text-[10.5px] font-bold uppercase tracking-[.06em] text-muted-foreground w-16 shrink-0">{label}</span>
-    <span className="px-2 py-0.5 rounded-full bg-[rgba(214,69,69,.12)] text-destructive dark:bg-[rgba(214,69,69,.2)] line-through">∅</span>
+    <span className="px-2 py-0.5 rounded-full bg-destructive/10 text-destructive line-through">∅</span>
     <ArrowRight className="w-3 h-3 text-muted-faint" />
-    <span className="px-2 py-0.5 rounded-full bg-[rgba(46,160,102,.16)] text-success dark:bg-[rgba(46,160,102,.22)] font-semibold">{after}</span>
+    <span className="px-2 py-0.5 rounded-full bg-success/15 text-success font-semibold">{after}</span>
   </div>
 );
 
@@ -81,7 +81,7 @@ export const MixedBtn: React.FC<{ onClick: () => void; compact?: boolean }> = ({
   return (
   <Button variant="ghost" size="xs" onClick={onClick}
     title={t`Mixed identity: this profile merges several people — neither validated nor rejected, a ticket to untangle at the source (review table)`}
-    className={`hover:border-[rgba(112,72,232,.35)] hover:bg-[rgba(112,72,232,.08)] hover:text-[#6b3fbf] dark:hover:text-[#b9a1f0] ${compact ? 'px-2 text-[11px] [&_svg]:size-3' : ''}`}>
+    className={`hover:border-violet/35 hover:bg-violet/10 hover:text-violet dark:hover:text-violet-light ${compact ? 'px-2 text-[11px] [&_svg]:size-3' : ''}`}>
     <Shuffle /> <Trans>Mixed identity</Trans>
   </Button>
   );
@@ -95,20 +95,20 @@ export const MixedSection: React.FC<{ items: ReviewMixedItem[] }> = ({ items }) 
     <section>
       <SectionTitle icon={<Shuffle className="w-4 h-4" />}>{t`Mixed identities — to untangle at the source (${n})`}</SectionTitle>
       {n === 0 ? (
-        <p className="text-[13px] text-muted-faint"><Trans>No mixed profile reported.</Trans></p>
+        <p className="text-[13px] text-muted-foreground"><Trans>No mixed profile reported.</Trans></p>
       ) : (
         <div className="space-y-2">
           <p className="text-[12px] text-muted-foreground"><Trans>These profiles merge several people: they are neither validated nor rejected, and are never exported. The fix happens at the source (IdRef by the library, HAL by the author, OpenAlex via support) — record the request in the review table (Note, Signale_le).</Trans></p>
           {items.map((m) => (
-            <div key={`${m.uid}-${m.candidateId}`} className="rounded-card border border-[rgba(112,72,232,.35)] bg-[rgba(112,72,232,.08)] dark:bg-[rgba(112,72,232,.12)] px-4 py-3 text-[12.5px]">
+            <div key={`${m.uid}-${m.candidateId}`} className="rounded-card border border-violet/35 bg-violet/10 px-4 py-3 text-[12.5px]">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-disp font-semibold text-foreground">{m.displayName || m.uid}</span>
                 {m.labo && <span className="text-muted-foreground">· {m.labo}</span>}
-                <a href={m.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11px] font-bold text-ink dark:text-[#e7e2d6] hover:underline">
+                <a href={m.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11px] font-bold text-foreground hover:underline">
                   <Link2 className="w-3 h-3" /> {m.candidateId}
                 </a>
                 {m.fullName && <span className="text-muted-foreground">{m.fullName}</span>}
-                {m.signaleLe && <span className="ml-auto text-[11px] text-muted-faint">{t`reported on ${m.signaleLe}`}</span>}
+                {m.signaleLe && <span className="ml-auto text-[11px] text-muted-foreground">{t`reported on ${m.signaleLe}`}</span>}
               </div>
               {m.note && <div className="text-muted-foreground mt-1">{m.note}</div>}
             </div>
@@ -143,9 +143,9 @@ export const ArbitrageCard: React.FC<{ a: IdrefDiff['aArbitrer'][number]; dec?: 
   return (
     <div className={`rounded-card p-4 ${a.suspect ? 'border border-[rgba(231,111,154,.35)] bg-[rgba(231,111,154,.08)] dark:bg-[rgba(231,111,154,.1)]' : 'bg-white/70 dark:bg-white/10 backdrop-blur-xl border border-white/70 dark:border-white/10 shadow-soft'} ${dec === 'ignore' ? 'opacity-50' : ''}`}>
       <div className="flex items-center gap-2 mb-2">
-        {a.suspect && <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[rgba(214,69,69,.14)] text-destructive dark:bg-[rgba(214,69,69,.22)] text-[11px] font-semibold"><Trans>Probable error</Trans></span>}
+        {a.suspect && <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-destructive/15 text-destructive text-[11px] font-semibold"><Trans>Probable error</Trans></span>}
         <span className="font-disp text-[14px] font-semibold text-foreground">{a.displayName || '—'}</span>
-        <span className="text-[11px] font-mono text-muted-faint">{a.uid} · {a.id}</span>
+        <span className="text-[11px] font-mono text-muted-foreground">{a.uid} · {a.id}</span>
       </div>
       <div className={`grid grid-cols-1 ${large ? 'sm:grid-cols-2' : 'sm:grid-cols-2'} gap-3`}>
         <div className="rounded-xl bg-white/60 dark:bg-white/5 border border-ink/5 dark:border-white/10 p-3">
@@ -156,7 +156,7 @@ export const ArbitrageCard: React.FC<{ a: IdrefDiff['aArbitrer'][number]; dec?: 
         <div className="rounded-xl bg-white/60 dark:bg-white/5 border border-ink/5 dark:border-white/10 p-3">
           <div className="text-[10.5px] font-bold uppercase tracking-[.09em] text-muted-foreground mb-1 flex items-center gap-1">
             <Trans>IdRef record</Trans>
-            <a href={`https://www.idref.fr/${a.ppn}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-mono normal-case tracking-normal text-ink dark:text-[#e7e2d6] hover:underline"><Link2 className="w-3 h-3" />{a.ppn}</a>
+            <a href={`https://www.idref.fr/${a.ppn}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-mono normal-case tracking-normal text-foreground hover:underline"><Link2 className="w-3 h-3" />{a.ppn}</a>
           </div>
           <div className="font-disp text-[14px] font-semibold text-foreground">{a.notice.fullName || '—'}</div>
           <div className="text-[12px] text-muted-foreground mt-1">
@@ -164,13 +164,13 @@ export const ArbitrageCard: React.FC<{ a: IdrefDiff['aArbitrer'][number]; dec?: 
             {(a.notice.birth || a.notice.death) && <>({a.notice.birth || '?'}{a.notice.death ? `–${a.notice.death}` : ''})</>}<br />
             <Trans>ORCID: {a.notice.orcid || '∅'}</Trans>{a.notice.idhal ? <>{' · '}<Trans>IdHAL: {a.notice.idhal}</Trans></> : ''}
           </div>
-          {a.notice.description && <div className="text-[12px] text-muted-faint mt-1 line-clamp-3">{a.notice.description}</div>}
+          {a.notice.description && <div className="text-[12px] text-muted-foreground mt-1 line-clamp-3">{a.notice.description}</div>}
         </div>
       </div>
       {dec === 'confirm' && a.proposals.length > 0 && (
         <div className="mt-2 flex flex-wrap items-center gap-2 text-[12px]">
           <span className="text-[10.5px] font-bold uppercase tracking-[.06em] text-muted-foreground"><Trans>+ on save:</Trans></span>
-          {a.proposals.map((p, i) => <span key={i} className="px-2 py-0.5 rounded-full bg-[rgba(46,160,102,.16)] text-success dark:bg-[rgba(46,160,102,.22)] font-semibold">{p.label} {p.after}</span>)}
+          {a.proposals.map((p, i) => <span key={i} className="px-2 py-0.5 rounded-full bg-success/15 text-success font-semibold">{p.label} {p.after}</span>)}
         </div>
       )}
       <div className="mt-3 flex items-center gap-2">
@@ -187,9 +187,9 @@ const ScoreBadge: React.FC<{ score?: AlignCandidate['score'] }> = ({ score }) =>
   const { t } = useLingui();
   if (!score) return null;
   const cls = score === 'fort'
-    ? 'bg-[rgba(46,160,102,.16)] text-success dark:bg-[rgba(46,160,102,.22)]'
+    ? 'bg-success/15 text-success'
     : score === 'moyen'
-      ? 'bg-accent/30 text-ink dark:bg-accent/20 dark:text-[#f0c266]'
+      ? 'bg-accent/30 text-ink dark:bg-accent/20 dark:text-warning'
       : 'bg-cream-300/70 text-muted-foreground dark:bg-white/10';
   const label = score === 'fort' ? t`strong` : score === 'moyen' ? t`medium` : t`weak`;
   const title = score === 'fort'
@@ -203,7 +203,7 @@ const SuspectBadge: React.FC<{ reasons?: string[] }> = ({ reasons }) => {
   const { t } = useLingui();
   if (!reasons || !reasons.length) return null;
   return (
-    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[rgba(112,72,232,.14)] text-[#6b3fbf] dark:bg-[rgba(112,72,232,.22)] dark:text-[#b9a1f0]" title={`${t`Suspected mixed identity`} : ${reasons.join(' ; ')}`}>
+    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-violet/15 text-violet dark:text-violet-light" title={`${t`Suspected mixed identity`} : ${reasons.join(' ; ')}`}>
       <Shuffle className="w-3 h-3" /> <Trans>suspected mixed identity</Trans>
     </span>
   );
@@ -224,11 +224,11 @@ const EmptyRecordBadge: React.FC<{ empty?: boolean }> = ({ empty }) => {
 export const AlignCandidateLine: React.FC<{ c: AlignCandidate }> = ({ c }) => (
   <div className="text-[12.5px] text-muted-foreground">
     <div className="flex flex-wrap items-center gap-2">
-      <a href={c.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11.5px] font-bold text-ink dark:text-[#e7e2d6] hover:border-accent-strong hover:underline">
+      <a href={c.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11.5px] font-bold text-foreground hover:border-accent-strong hover:underline">
         <Link2 className="w-3 h-3" /> {c.id}
       </a>
       {/* HAL person: its IdHAL when it has one (the id shown is the idHal_i). */}
-      {!!c.ids?.idhal && c.ids.idhalI === c.id && <span className="px-2 py-0.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11px] text-ink dark:text-[#e7e2d6]">{c.ids.idhal}</span>}
+      {!!c.ids?.idhal && c.ids.idhalI === c.id && <span className="px-2 py-0.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11px] text-foreground">{c.ids.idhal}</span>}
       <span className="font-semibold text-foreground">{c.fullName || '—'}</span>
       <ScoreBadge score={c.score} />
       <EmptyRecordBadge empty={c.emptyRecord} />
@@ -237,7 +237,7 @@ export const AlignCandidateLine: React.FC<{ c: AlignCandidate }> = ({ c }) => (
         <span key={i} className="px-2 py-0.5 rounded-full bg-white/60 dark:bg-white/5 border border-ink/5 dark:border-white/10 text-[11px] text-muted-foreground">{e}</span>
       ))}
     </div>
-    {(c.forms || []).length > 1 && <div className="mt-1 text-[11.5px] text-muted-faint">{c.forms!.join(' · ')}</div>}
+    {(c.forms || []).length > 1 && <div className="mt-1 text-[11.5px] text-muted-foreground">{c.forms!.join(' · ')}</div>}
     {(c.details || []).length > 0 && <div className="mt-1 text-muted-foreground line-clamp-2">{c.details!.join(' ; ')}</div>}
   </div>
 );
@@ -247,7 +247,7 @@ export const ExistingPill: React.FC<{ ids?: string[] }> = ({ ids }) => {
   const { t } = useLingui();
   if (!ids || !ids.length) return null;
   return (
-    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[rgba(46,160,102,.12)] dark:bg-[rgba(46,160,102,.18)] border border-[rgba(46,160,102,.3)] text-[11px] font-mono text-success" title={t`Profiles already in the directory — the candidate will be added to this list`}>
+    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success/10 border border-success/30 text-[11px] font-mono text-success" title={t`Profiles already in the directory — the candidate will be added to this list`}>
       <Check className="w-3 h-3" /> {ids.join(' | ')}
     </span>
   );

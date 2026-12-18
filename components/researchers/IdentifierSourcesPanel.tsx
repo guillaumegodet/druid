@@ -6,6 +6,8 @@ import { mixedIdentityLabel, setAsideLabel, sourceName as fieldSourceName } from
 import { isSovisuplusAuthor, sovisuplusMarks, type SovisuplusMark } from '../../lib/identifierMarks';
 import type { IdentifierSourceDetail } from '../../types';
 import { Dialog, DialogContent } from '../ui/dialog';
+import { Button } from '../ui/button';
+import { Tooltip } from '../ui/tooltip';
 
 const SCHEME_LABELS: Record<string, string> = {
   orcid: 'ORCID', idref: 'IdRef', idhal: 'IdHAL', idhal_i: 'IdHAL_i', scopus: 'Scopus', openalex: 'OpenAlex',
@@ -17,10 +19,10 @@ const SourcesDialog: React.FC<{ onClose: () => void; children: React.ReactNode }
   const { t } = useLingui();
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent variant="bare" className="glass-card-strong max-w-xl max-h-[80vh] p-5 flex flex-col gap-3 bg-white/95 dark:bg-[#33312c] text-[12px]" aria-label={t`Sources of the identifiers`}>
+      <DialogContent className="max-w-xl max-h-[80vh] p-5 flex flex-col gap-3 text-[12px]" aria-label={t`Sources of the identifiers`}>
         <div className="flex items-start justify-between gap-3">
           <h4 className="font-disp font-semibold text-[15px] text-foreground"><Trans>Sources of the identifiers</Trans></h4>
-          <button type="button" onClick={onClose} title={t`Close`} aria-label={t`Close`} className="p-1.5 rounded-lg text-muted-foreground hover:bg-ink/5 dark:hover:bg-white/10"><X className="w-4 h-4" /></button>
+          <Tooltip label={t`Close`}><Button variant="ghost" size="icon-sm" onClick={onClose} aria-label={t`Close`}><X className="size-4" /></Button></Tooltip>
         </div>
         <div className="flex flex-col gap-3 overflow-y-auto">{children}</div>
       </DialogContent>
@@ -56,9 +58,9 @@ export const IdentifierSourcesButton: React.FC<{ recordId?: number }> = ({ recor
   };
   return (
     <>
-      <button type="button" onClick={toggle} aria-expanded={open} className="btn-pill h-7 text-[11px]" title={t`Where each identifier comes from`}>
+      <Button size="xs" onClick={toggle} aria-expanded={open} className="h-7 text-[11px]" title={t`Where each identifier comes from`}>
         <History className="w-3 h-3" /> <Trans>Sources</Trans>
-      </button>
+      </Button>
       {/* Portal + modal: an absolute pop-up anchored in the 300px identifiers column overflowed it, was clipped by the
           record's scroll container, stacked under the next cards (the glass card's backdrop-filter) and inherited the
           uppercase letter-spacing of the section label. */}
@@ -85,7 +87,7 @@ export const IdentifierSourcesButton: React.FC<{ recordId?: number }> = ({ recor
                         </span>
                       )}
                       {v.setAside && (
-                        <div className="text-[11px] italic text-amber-800 dark:text-amber-300">
+                        <div className="text-[11px] italic text-warning">
                           {v.setAside.decision === 'Rejeté'
                             ? <Trans>{setAside}: no longer proposed nor written back</Trans>
                             : mixed}
@@ -134,7 +136,7 @@ export const SovisuplusPill: React.FC<{ mark?: SovisuplusMark }> = ({ mark }) =>
   const label = mark.kind === 'authenticated' ? t`authenticated in SoVisu+` : mark.kind === 'added' ? t`from SoVisu+` : t`removed in SoVisu+`;
   return (
     <span title={title} className={`ml-1.5 inline-flex items-center gap-0.5 rounded-full px-1.5 py-px text-[10px] font-semibold ${
-      mark.kind === 'removed' ? 'bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300' : 'bg-[rgba(122,154,36,.15)] text-[#5d761b] dark:text-[#b9d36a]'}`}>
+      mark.kind === 'removed' ? 'bg-warning/15 text-warning' : 'bg-[rgba(122,154,36,.15)] text-[#5d761b] dark:text-[#b9d36a]'}`}>
       {mark.kind === 'authenticated' && <BadgeCheck className="w-3 h-3" />}{label}
     </span>
   );

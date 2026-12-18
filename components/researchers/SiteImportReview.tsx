@@ -9,6 +9,8 @@ import type { SiteField, SiteImportPlan, SiteImportResult, SiteImportSelection }
 import { MEMBERSHIP_LABELS } from '../../lib/researcherLabels';
 import type { MembershipType } from '../../types';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { Button } from '../ui/button';
+import { Tooltip } from '../ui/tooltip';
 
 const FIELD_LABELS: Record<SiteField, MessageDescriptor> = {
   email: msg`Email`, team: msg`Team`, profileUrl: msg`Profile page`, directoryUrl: msg`Directory page`,
@@ -25,7 +27,7 @@ const fieldKey = (index: number, field: SiteField) => `${index}:${field}`;
 const panel = 'rounded-card bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/70 dark:border-white/10 shadow-soft overflow-hidden';
 const panelHead = 'px-4 py-2 text-[12px] font-semibold flex items-center gap-1.5 border-b border-ink/5 dark:border-white/5';
 const row = 'px-4 py-2 flex items-start gap-2.5 text-[13px] text-foreground';
-const box = 'mt-0.5 accent-[#1c1b19] dark:accent-[#f4d24a]';
+const box = 'mt-0.5 accent-ink dark:accent-accent';
 
 /**
  * Import of a lab website directory (docs/decisions/0001-postgresql-seul-stockage.md): file exported by
@@ -117,9 +119,7 @@ export const SiteImportReview: React.FC<SiteImportReviewProps> = ({ onClose, onA
           <DialogTitle className="flex items-center gap-2 text-xl">
             <Globe className="w-5 h-5" /> <Trans>Import a lab website directory</Trans>
           </DialogTitle>
-          <button onClick={onClose} aria-label={t`Close`} className="w-9 h-9 rounded-full bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 flex items-center justify-center text-foreground hover:bg-white dark:hover:bg-white/15 transition-colors">
-            <X className="w-4 h-4" />
-          </button>
+          <Tooltip label={t`Close`}><Button size="icon-sm" className="size-9" onClick={onClose} aria-label={t`Close`}><X className="w-4 h-4" /></Button></Tooltip>
         </div>
 
         <div className="p-6 overflow-auto space-y-5">
@@ -159,7 +159,7 @@ export const SiteImportReview: React.FC<SiteImportReviewProps> = ({ onClose, onA
 
               {plan.teams.toCreate.length > 0 && (
                 <div className={panel}>
-                  <div className={`${panelHead} text-success bg-[rgba(46,160,102,.12)]`}>
+                  <div className={`${panelHead} text-success bg-success/10`}>
                     <Users className="w-3.5 h-3.5" /> <Plural value={plan.teams.toCreate.length} one="# team to create" other="# teams to create" /> · {plan.lab}
                   </div>
                   <div className="max-h-48 overflow-auto divide-y divide-ink/5 dark:divide-white/5">
@@ -188,7 +188,7 @@ export const SiteImportReview: React.FC<SiteImportReviewProps> = ({ onClose, onA
 
               {plan.creations.length > 0 && (
                 <div className={panel}>
-                  <div className={`${panelHead} text-success bg-[rgba(46,160,102,.12)]`}>
+                  <div className={`${panelHead} text-success bg-success/10`}>
                     <UserPlus className="w-3.5 h-3.5" /> <Plural value={plan.creations.length} one="# person to create (not validated)" other="# people to create (not validated)" />
                   </div>
                   <div className="max-h-56 overflow-auto divide-y divide-ink/5 dark:divide-white/5">
@@ -237,7 +237,7 @@ export const SiteImportReview: React.FC<SiteImportReviewProps> = ({ onClose, onA
 
               {withDifferences.length > 0 && (
                 <div className={panel}>
-                  <div className={`${panelHead} text-warning bg-[rgba(224,158,42,.14)] flex-wrap`}>
+                  <div className={`${panelHead} text-warning bg-warning/15 flex-wrap`}>
                     <AlertTriangle className="w-3.5 h-3.5" /> <Plural value={withDifferences.length} one="# record differs from the site — tick where the site is right" other="# records differ from the site — tick where the site is right" />
                     <span className="flex-1" />
                     {differenceFields.map((f) => (
@@ -323,12 +323,11 @@ export const SiteImportReview: React.FC<SiteImportReviewProps> = ({ onClose, onA
         </div>
 
         <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-ink/5 dark:border-white/5">
-          <button onClick={onClose} className="btn-pill">{result ? <Trans>Close</Trans> : <Trans>Cancel</Trans>}</button>
+          <Button size="lg" onClick={onClose}>{result ? <Trans>Close</Trans> : <Trans>Cancel</Trans>}</Button>
           {plan && !result && (
-            <button onClick={() => void apply()} disabled={busy || total === 0}
-              className="inline-flex items-center justify-center h-10 px-5 rounded-full font-disp font-semibold text-sm bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong shadow-soft transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+            <Button variant="primary" size="lg" onClick={() => void apply()} disabled={busy || total === 0}>
               <Plural value={total} one="Apply (# record)" other="Apply (# records)" />
-            </button>
+            </Button>
           )}
         </div>
       </DialogContent>

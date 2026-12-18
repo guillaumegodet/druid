@@ -40,6 +40,7 @@ import { Spinner } from '../ui/spinner';
 import { askConfirm } from '../../lib/confirm';
 import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
 import { Tooltip } from '../ui/tooltip';
+import { NativeSelect } from '../ui/native-select';
 
 /**
  * Unified alignment view (docs/domaines/alignements.md): one row per Annuaire record with
@@ -74,7 +75,7 @@ const CandidateView: React.FC<{ src: UnifiedAlignSource; c: Candidate }> = ({ sr
   (src === 'idref' ? <IdrefCandidateLine c={c as IdrefCandidate} /> : <AlignCandidateLine c={c as AlignCandidate} />);
 
 const CandidateLink: React.FC<{ src: UnifiedAlignSource; c: Candidate }> = ({ src, c }) => (
-  <a href={candidateUrl(src, c)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11px] font-bold text-ink dark:text-[#e7e2d6] hover:underline">
+  <a href={candidateUrl(src, c)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11px] font-bold text-foreground hover:underline">
     <Link2 className="w-3 h-3" /> {unifiedCandidateId(src, c)}
   </a>
 );
@@ -84,7 +85,7 @@ const HalRolePill: React.FC<{ role: 'primary' | 'secondary' | null }> = ({ role 
   const { t } = useLingui();
   if (!role) return null;
   return role === 'primary'
-    ? <span className="self-center shrink-0 px-2 py-0.5 rounded-full bg-ink text-white dark:bg-[#f5f2ea] dark:text-ink text-[10.5px] font-bold" title={t`Primary IdHAL_i: the one harvested by CRISalid`}><Trans>primary</Trans></span>
+    ? <span className="self-center shrink-0 px-2 py-0.5 rounded-full bg-foreground text-background text-[10.5px] font-bold" title={t`Primary IdHAL_i: the one harvested by CRISalid`}><Trans>primary</Trans></span>
     : <span className="self-center shrink-0 px-2 py-0.5 rounded-full border border-ink/20 dark:border-white/20 text-[10.5px] font-bold text-muted-foreground" title={t`Secondary IdHAL_i: kept in the record, not harvested`}><Trans>secondary</Trans></span>;
 };
 
@@ -128,19 +129,19 @@ const SourcePastille: React.FC<{
   );
   const count = (n: number) => <span className="font-mono text-[11.5px]">{n}</span>;
 
-  if (!cell) return <span className="block w-full text-center text-muted-faint text-[12px]">—</span>;
+  if (!cell) return <span className="block w-full text-center text-muted-foreground text-[12px]">—</span>;
   if (cell.status === 'strong') {
     const fill = cell.fill || [];
     const strong = fill.some(isStrongScore);
     const tone = strong
-      ? 'bg-[rgba(46,160,102,.14)] text-success dark:bg-[rgba(46,160,102,.18)] border border-transparent'
+      ? 'bg-success/15 text-success border border-transparent'
       : 'bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15';
     if (fill.length === 1) {
       const key = unifiedFillKey(rowId, src, unifiedCandidateId(src, fill[0].candidate));
       const title = t`${label}: one candidate to check — tick to fill in, click to see it`;
       return (
         <span className={`${base} ${tone} cursor-pointer hover:border-accent-strong ${selected.has(key) ? '!bg-accent/25 !border-accent-strong' : ''}`}>
-          <input type="checkbox" checked={selected.has(key)} onChange={() => onToggleSelect(key)} className="accent-[#1c1b19] dark:accent-[#f4d24a]" onClick={(e) => e.stopPropagation()} aria-label={title} />
+          <input type="checkbox" checked={selected.has(key)} onChange={() => onToggleSelect(key)} className="accent-ink dark:accent-accent" onClick={(e) => e.stopPropagation()} aria-label={title} />
           <span onClick={onToggleOpen} className="flex-1 inline-flex items-center justify-center gap-1" title={title}>
             {both(strong ? t`strong candidate` : t`candidate`, strong ? <Sparkles className="w-3.5 h-3.5" /> : <CircleDashed className="w-3.5 h-3.5" />)}{warn}
           </span>
@@ -157,44 +158,44 @@ const SourcePastille: React.FC<{
   }
   if (cell.status === 'arbitrate') {
     const title = t`Name mismatch between the record and its IdRef entry — confirm or detach`;
-    return <button onClick={onToggleOpen} title={title} aria-label={title} className={`${base} ${cell.arbitrate?.suspect ? 'bg-[rgba(214,69,69,.14)] text-destructive' : 'bg-[rgba(231,111,154,.15)] text-[#a3436a] dark:bg-[rgba(231,111,154,.2)] dark:text-[#e88fb0]'}`}><GitCompare className="w-3.5 h-3.5 shrink-0" /><span className="ua-text">{t`name mismatch`}</span>{warn}</button>;
+    return <button onClick={onToggleOpen} title={title} aria-label={title} className={`${base} ${cell.arbitrate?.suspect ? 'bg-destructive/15 text-destructive' : 'bg-[rgba(231,111,154,.15)] text-[#a3436a] dark:bg-[rgba(231,111,154,.2)] dark:text-[#e88fb0]'}`}><GitCompare className="w-3.5 h-3.5 shrink-0" /><span className="ua-text">{t`name mismatch`}</span>{warn}</button>;
   }
   if (cell.status === 'redirect') {
     const title = t`IdRef entry merged/replaced by ABES — update the PPN`;
-    return <button onClick={onToggleOpen} title={title} aria-label={title} className={`${base} bg-[rgba(112,72,232,.14)] text-[#6b3fbf] dark:bg-[rgba(112,72,232,.22)] dark:text-[#b9a1f0]`}><Shuffle className="w-3.5 h-3.5 shrink-0" /><span className="ua-text">{t`replaced entry`}</span></button>;
+    return <button onClick={onToggleOpen} title={title} aria-label={title} className={`${base} bg-violet/15 text-violet dark:text-violet-light`}><Shuffle className="w-3.5 h-3.5 shrink-0" /><span className="ua-text">{t`replaced entry`}</span></button>;
   }
   if (cell.status === 'conflict') {
     const title = t`${label}: conflict to review`;
-    return <button onClick={onToggleOpen} title={title} aria-label={title} className={`${base} bg-[rgba(224,158,42,.18)] text-[#8a6113] dark:bg-[rgba(224,158,42,.16)] dark:text-[#f0c266]`}><AlertTriangle className="w-3.5 h-3.5 shrink-0" />{both(<Plural value={nbConflicts} one="conflict" other="# conflicts" />, count(nbConflicts))}</button>;
+    return <button onClick={onToggleOpen} title={title} aria-label={title} className={`${base} bg-warning/15 text-warning`}><AlertTriangle className="w-3.5 h-3.5 shrink-0" />{both(<Plural value={nbConflicts} one="conflict" other="# conflicts" />, count(nbConflicts))}</button>;
   }
   if (cell.status === 'present') {
     const title = t`Already filled in: ${(cell.existing || []).join(', ')}`;
     return (
       <button onClick={onToggleOpen} title={title} aria-label={title}
-        className={`${base} bg-[rgba(46,160,102,.10)] text-success/80`}>
+        className={`${base} bg-success/10 text-success/80`}>
         <Check className="w-3.5 h-3.5 shrink-0" /><span className="ua-text">{t`filled in`}</span>
       </button>
     );
   }
   if (cell.status === 'not_found') {
     const title = t`No candidate found during the last ${label} run.`;
-    return <span className="flex w-full items-center justify-center text-muted-faint text-[12px]" title={title} aria-label={title}>{both(t`not found`, <SearchX className="w-3.5 h-3.5" />)}</span>;
+    return <span className="flex w-full items-center justify-center text-muted-foreground text-[12px]" title={title} aria-label={title}>{both(t`not found`, <SearchX className="w-3.5 h-3.5" />)}</span>;
   }
-  return <span className="block w-full text-center text-muted-faint text-[12px]" title={t`Never searched on this source`}>·</span>;
+  return <span className="block w-full text-center text-muted-foreground text-[12px]" title={t`Never searched on this source`}>·</span>;
 };
 
 /** Merged/replaced IdRef record — same card as IdrefAlignPage (« Notices IdRef remplacées » section). */
 const RedirectionCard: React.FC<{ r: Redirection; applying: boolean; onUpdatePpn?: (r: Redirection) => void }> = ({ r, applying, onUpdatePpn }) => {
   const { t } = useLingui();
   return (
-    <div className={`rounded-card border px-4 py-3 text-[12.5px] ${r.nameMismatch ? 'border-[rgba(224,158,42,.4)] bg-[rgba(224,158,42,.12)] dark:bg-[rgba(224,158,42,.1)]' : 'border-ink/10 dark:border-white/15 bg-white/70 dark:bg-white/5'}`}>
+    <div className={`rounded-card border px-4 py-3 text-[12.5px] ${r.nameMismatch ? 'border-warning/40 bg-warning/10' : 'border-ink/10 dark:border-white/15 bg-white/70 dark:bg-white/5'}`}>
       <p className="text-muted-foreground mb-2"><Trans>The directory's IdRef points to a record merged or removed by ABES: IdRef redirects to the record replacing it. “Update” replaces the old PPN with the new one.</Trans></p>
       <div className="flex flex-wrap items-center gap-2">
         <a href={`https://www.idref.fr/${r.ppn}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11px] font-bold text-muted-foreground line-through hover:underline">
           <Link2 className="w-3 h-3" /> {r.ppn}
         </a>
         <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
-        <a href={`https://www.idref.fr/${r.newPpn}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11px] font-bold text-ink dark:text-[#e7e2d6] hover:underline">
+        <a href={`https://www.idref.fr/${r.newPpn}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11px] font-bold text-foreground hover:underline">
           <Link2 className="w-3 h-3" /> {r.newPpn}
         </a>
         <div className="flex-1" />
@@ -207,7 +208,7 @@ const RedirectionCard: React.FC<{ r: Redirection; applying: boolean; onUpdatePpn
       </div>
       {r.candidate && <div className="mt-2 pl-1"><IdrefCandidateLine c={r.candidate} /></div>}
       {r.nameMismatch && (
-        <div className="mt-1 flex items-center gap-1.5 text-[12px] font-semibold text-[#8a5a00] dark:text-[#f0c266]">
+        <div className="mt-1 flex items-center gap-1.5 text-[12px] font-semibold text-warning">
           <AlertTriangle className="w-3.5 h-3.5" /> <Trans>Name mismatch: the replacement record does not carry the directory name — check that it is the same person.</Trans>
         </div>
       )}
@@ -270,7 +271,7 @@ const SourceDrawer: React.FC<DrawerProps> = ({ src, row, cell, selected, onToggl
       {!!cell.existing?.length && !cell.arbitrate && !cell.redirection && (
         <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-muted-foreground">
           <Trans>Already in the Directory:</Trans>
-          {isMulti ? <ExistingPill ids={cell.existing} /> : <span className="font-mono text-ink dark:text-[#e7e2d6]">{cell.existing.join(' | ')}</span>}
+          {isMulti ? <ExistingPill ids={cell.existing} /> : <span className="font-mono text-foreground">{cell.existing.join(' | ')}</span>}
         </div>
       )}
 
@@ -282,7 +283,7 @@ const SourceDrawer: React.FC<DrawerProps> = ({ src, row, cell, selected, onToggl
               <div key={key} className={`rounded-xl p-2 transition-colors ${selected.has(key) ? 'bg-white/70 dark:bg-white/10' : 'hover:bg-accent/10'}`}>
                 <div className="flex items-start gap-2">
                   <label className="flex items-start gap-2 cursor-pointer flex-1 min-w-0">
-                    <input type="checkbox" checked={selected.has(key)} onChange={() => onToggleSelect(key)} className="mt-0.5 accent-[#1c1b19] dark:accent-[#f4d24a]" />
+                    <input type="checkbox" checked={selected.has(key)} onChange={() => onToggleSelect(key)} className="mt-0.5 accent-ink dark:accent-accent" />
                     <div className="flex-1 min-w-0">
                       {src === 'idref' && !!f.matchedIds?.length && <div className="mb-1 flex flex-wrap gap-1"><MatchedBadge ids={f.matchedIds} /></div>}
                       <CandidateView src={src} c={f.candidate} />
@@ -312,8 +313,8 @@ const SourceDrawer: React.FC<DrawerProps> = ({ src, row, cell, selected, onToggl
               <div key={candId} className="flex items-start gap-2 p-2 rounded-xl hover:bg-accent/10 transition-colors">
                 <label className="flex items-start gap-2 cursor-pointer flex-1 min-w-0">
                   {isMulti
-                    ? <input type="checkbox" checked={isChosen} onChange={() => onChoose(ambKey, candId, true)} className="mt-0.5 accent-[#1c1b19] dark:accent-[#f4d24a]" />
-                    : <input type="radio" name={`amb-${ambKey}`} checked={isChosen} onChange={() => onChoose(ambKey, candId, false)} className="mt-0.5 accent-[#1c1b19] dark:accent-[#f4d24a]" />}
+                    ? <input type="checkbox" checked={isChosen} onChange={() => onChoose(ambKey, candId, true)} className="mt-0.5 accent-ink dark:accent-accent" />
+                    : <input type="radio" name={`amb-${ambKey}`} checked={isChosen} onChange={() => onChoose(ambKey, candId, false)} className="mt-0.5 accent-ink dark:accent-accent" />}
                   <CandidateView src={src} c={c} />
                 </label>
                 <HalRolePill role={halRole(candId)} />
@@ -323,7 +324,7 @@ const SourceDrawer: React.FC<DrawerProps> = ({ src, row, cell, selected, onToggl
           })}
           {!isMulti && (
             <label className="flex items-center gap-2 cursor-pointer p-2 rounded-xl text-[12px] font-semibold text-muted-foreground hover:bg-accent/10 transition-colors">
-              <input type="radio" name={`amb-${ambKey}`} checked={!chosenIds.length} onChange={() => onClearChoice(ambKey)} className="accent-[#1c1b19] dark:accent-[#f4d24a]" />
+              <input type="radio" name={`amb-${ambKey}`} checked={!chosenIds.length} onChange={() => onClearChoice(ambKey)} className="accent-ink dark:accent-accent" />
               <Trans>Ignore (write nothing)</Trans>
             </label>
           )}
@@ -339,9 +340,9 @@ const SourceDrawer: React.FC<DrawerProps> = ({ src, row, cell, selected, onToggl
       {!!cell.conflicts?.length && (
         <div className="space-y-2">
           {cell.conflicts.map((c, i) => (
-            <div key={i} className="rounded-card border border-[rgba(224,158,42,.4)] bg-[rgba(224,158,42,.12)] dark:bg-[rgba(224,158,42,.1)] px-3 py-2 text-[12.5px]">
+            <div key={i} className="rounded-card border border-warning/40 bg-warning/10 px-3 py-2 text-[12.5px]">
               <div className="flex flex-wrap items-center gap-2">
-                <AlertTriangle className="w-3.5 h-3.5 text-[#8a6113] dark:text-[#f0c266]" />
+                <AlertTriangle className="w-3.5 h-3.5 text-warning" />
                 <span className="font-semibold text-foreground">{c.reason}</span>
                 {c.candidate && <CandidateLink src={src} c={c.candidate} />}
               </div>
@@ -351,16 +352,14 @@ const SourceDrawer: React.FC<DrawerProps> = ({ src, row, cell, selected, onToggl
         </div>
       )}
 
-      {cell.status === 'not_found' && <p className="text-[12.5px] text-muted-faint">{t`No candidate found during the last ${SOURCE_LABEL[src]} run.`}</p>}
-      {cell.status === 'none' && <p className="text-[12.5px] text-muted-faint"><Trans>Never searched on this source for this record.</Trans></p>}
+      {cell.status === 'not_found' && <p className="text-[12.5px] text-muted-foreground">{t`No candidate found during the last ${SOURCE_LABEL[src]} run.`}</p>}
+      {cell.status === 'none' && <p className="text-[12.5px] text-muted-foreground"><Trans>Never searched on this source for this record.</Trans></p>}
       {onSearchRecord && (
         <div className="flex items-center gap-2">
-          <button type="button" onClick={onSearchRecord} disabled={sourceBusy}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-ink/15 dark:border-white/15 text-[12px] font-semibold hover:bg-white/70 dark:hover:bg-white/10 disabled:opacity-50"
-            title={sourceBusy ? t`A ${SOURCE_LABEL[src]} search is already running — wait for it to finish` : t`Runs ${SOURCE_LABEL[src]} on this record only, even if it was already searched (after a name correction, for instance)`}>
+          <Button size="xs" onClick={onSearchRecord} disabled={sourceBusy} title={sourceBusy ? t`A ${SOURCE_LABEL[src]} search is already running — wait for it to finish` : t`Runs ${SOURCE_LABEL[src]} on this record only, even if it was already searched (after a name correction, for instance)`}>
             <RotateCw className="w-3.5 h-3.5" />
             {mode === 'verify' ? t`Check this record again on ${SOURCE_LABEL[src]}` : cell.status === 'none' ? t`Search this record on ${SOURCE_LABEL[src]}` : t`Search this record again on ${SOURCE_LABEL[src]}`}
-          </button>
+          </Button>
         </div>
       )}
     </div>
@@ -646,7 +645,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
       <header className="page-header px-4 md:px-7 pt-6 pb-4" data-compact={compact || undefined}>
         <div className="page-header-top flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-3">
-            <Sparkles className="page-header-icon w-7 h-7 text-[#7048e8] dark:text-[#9a7bff]" />
+            <Sparkles className="page-header-icon w-7 h-7 text-violet dark:text-violet-light" />
             <div>
               <h1 className="font-disp text-3xl md:text-[38px] font-bold tracking-tight text-foreground leading-none">{structuresTab ? <Trans>Structure identifier alignment</Trans> : <Trans>Researcher identifier alignment</Trans>}</h1>
               <p className="page-header-sub text-[15px] text-muted-foreground mt-1.5">{structuresTab ? <Trans>RNSR · ROR · HAL · OpenAlex · IdRef · Wikidata — one row per lab, one column per identifier</Trans> : <Trans>IdRef · ORCID · HAL · OpenAlex · Scopus — one row per person, one column per identifier</Trans>}</p>
@@ -672,12 +671,12 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
             </button>
           ))}
           {laboOptions.length > 0 && (
-            <select value={labo} onChange={(e) => setLabo(e.target.value)} disabled={anyRunning}
+            <NativeSelect value={labo} onChange={(e) => setLabo(e.target.value)} disabled={anyRunning}
               title={t`Restricts both the display AND the run to one structure`}
-              className="input-soft !w-auto h-10 py-1.5 pr-7 text-[13px] font-semibold cursor-pointer disabled:opacity-50">
+              className="w-auto h-10 py-1.5 pr-7 text-[13px] cursor-pointer">
               <option value="">{restricted ? t`All my labs` : t`All structures`}</option>
               {laboOptions.map((l) => <option key={l} value={l}>{l}</option>)}
-            </select>
+            </NativeSelect>
           )}
           <div className="flex flex-wrap items-center gap-1 rounded-3xl bg-white/70 dark:bg-white/10 backdrop-blur-xl border border-white/70 dark:border-white/15 p-1 shadow-soft">
             {groupBtn('personnel', <Users className="w-3.5 h-3.5" />, <Trans>Research staff ({groupCounts.personnel})</Trans>)}
@@ -702,7 +701,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
               // shared with the SoVisu+ harvester, which keeps its share).
               const q = p.quota?.search;
               return (
-                <span key={s} className={`inline-flex items-center gap-1.5 ${p.error ? 'text-[#b3441f] dark:text-[#e08a6a]' : ''}`}>
+                <span key={s} className={`inline-flex items-center gap-1.5 ${p.error ? 'text-destructive' : ''}`}>
                   {SOURCE_LABEL[s]} {p.running ? `${p.done ?? 0}/${p.total ?? '?'}` : p.error ? t`error` : p.stopped ? t`stopped at ${p.done ?? 0}/${p.total ?? '?'}` : t`done`}
                   {q && (
                     <span className="font-normal" title={t`Remaining weekly quota of the Elsevier Author Search API (reset ${q.reset})`}>
@@ -710,11 +709,9 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
                     </span>
                   )}
                   {p.running && onStop && (
-                    <button type="button" onClick={() => stopSource(s)} disabled={stopping.has(s)}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-ink/15 dark:border-white/15 hover:bg-white/70 dark:hover:bg-white/10 disabled:opacity-60"
-                      title={t`Stops this source: the records in progress finish, what was found is kept; the next run resumes with the records not searched yet`}>
+                    <Button size="xs" className="px-2 py-0.5 text-[11px]" onClick={() => stopSource(s)} disabled={stopping.has(s)} title={t`Stops this source: the records in progress finish, what was found is kept; the next run resumes with the records not searched yet`}>
                       <CircleStop className="w-3 h-3" /> {stopping.has(s) ? t`Stopping…` : t`Stop`}
-                    </button>
+                    </Button>
                   )}
                 </span>
               );
@@ -731,7 +728,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
       <>
       <div className="flex-1 md:overflow-auto px-4 md:px-7 py-4" data-page-scroll>
         {!diff ? (
-          <div className="flex flex-col items-center justify-center py-24 text-muted-faint gap-3">
+          <div className="flex flex-col items-center justify-center py-24 text-muted-foreground gap-3">
             <Spinner className="size-8" />
             <p className="text-[13px] font-semibold text-muted-foreground">{t`Loading the unified view…`}</p>
           </div>
@@ -740,10 +737,10 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
               <StatCard label={t`Records to process`} value={filteredRows.length} />
               {([
-                ['strong', t`Candidates to check`, counts.strong, 'bg-[rgba(46,160,102,.16)] dark:bg-[rgba(46,160,102,.14)]'],
+                ['strong', t`Candidates to check`, counts.strong, 'bg-success/15'],
                 ['ambiguous', t`Ambiguous`, counts.ambiguous, 'bg-[rgba(231,111,154,.15)] dark:bg-[rgba(231,111,154,.12)]'],
-                ['arbitrate', t`Name mismatches / replaced entries`, counts.arbitrate, 'bg-[rgba(112,72,232,.14)] dark:bg-[rgba(112,72,232,.12)]'],
-                ['conflict', t`Conflicts`, counts.conflicts, 'bg-[rgba(224,158,42,.18)] dark:bg-[rgba(224,158,42,.12)]'],
+                ['arbitrate', t`Name mismatches / replaced entries`, counts.arbitrate, 'bg-violet/15'],
+                ['conflict', t`Conflicts`, counts.conflicts, 'bg-warning/15'],
               ] as [CellKind, string, number, string][]).map(([kind, label, value, tone]) => (
                 <Tooltip key={kind} label={kindFilter === kind ? t`Remove this filter` : t`Show only this kind of work`}><button  type="button" onClick={() => setKindFilter((k) => (k === kind ? '' : kind))}
                   aria-label={kindFilter === kind ? t`Remove this filter` : t`Show only this kind of work`}
@@ -760,7 +757,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
             )}
 
             <div className="w-full space-y-4">
-              <div className="flex items-center gap-3 px-4 py-3 rounded-card bg-accent/20 dark:bg-accent/10 border border-accent-strong/40 dark:border-accent/20 text-[13px] font-semibold text-ink dark:text-[#f0c266]">
+              <div className="flex items-center gap-3 px-4 py-3 rounded-card bg-accent/20 dark:bg-accent/10 border border-accent-strong/40 dark:border-accent/20 text-[13px] font-semibold text-ink dark:text-warning">
                 <AlertTriangle className="w-4 h-4 shrink-0" />
                 <Trans>Only empty cells are filled in; no existing value is overwritten (OpenAlex: checked profiles are added to the list, nothing is removed). Conflicts are listed for manual review.</Trans>
               </div>
@@ -773,7 +770,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
               )}
 
               {filteredRows.length === 0 ? (
-                <p className="text-[13px] text-muted-faint py-8"><Trans>No records to show for this filter.</Trans></p>
+                <p className="text-[13px] text-muted-foreground py-8"><Trans>No records to show for this filter.</Trans></p>
               ) : (
                 <div className="unified-table rounded-card border border-ink/8 dark:border-white/8 bg-white/40 dark:bg-white/[.03]">
                   {/* One column per source: the header names the source, the badges say the state. No
@@ -786,7 +783,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
                     {sources.map((s) => (
                       <button key={s} type="button" onClick={() => setSrcFilter((f) => (f === s ? '' : s))} title={srcFilter === s ? t`Remove the source filter` : t`Only records with something to do on ${SOURCE_LABEL[s]}`}
                         className={`text-center rounded-full py-0.5 transition-colors ${srcFilter === s ? 'bg-ink text-white dark:bg-accent dark:text-ink' : srcFilter ? 'opacity-40 hover:opacity-100' : 'hover:text-foreground'}`}>
-                        <span className="ua-text">{SOURCE_LABEL[s]}</span><span className="ua-icon justify-center">{SOURCE_SHORT[s]}</span> <span className={`ua-text font-mono normal-case tracking-normal ${srcFilter === s ? 'opacity-80' : 'text-muted-faint'}`}>{sourceCounts[s]}</span>
+                        <span className="ua-text">{SOURCE_LABEL[s]}</span><span className="ua-icon justify-center">{SOURCE_SHORT[s]}</span> <span className={`ua-text font-mono normal-case tracking-normal ${srcFilter === s ? 'opacity-80' : 'text-muted-foreground'}`}>{sourceCounts[s]}</span>
                       </button>
                     ))}
                   </div>
@@ -814,9 +811,9 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
                                 <span className="truncate">{row.displayName || '—'}</span>
                                 <ExternalLink className="w-3.5 h-3.5 shrink-0 text-muted-faint opacity-0 group-hover/name:opacity-100 transition-opacity" />
                               </a>
-                              {row.labo && <span className="inline-flex shrink-0 items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-[11px] font-semibold text-ink dark:text-[#e7e2d6]"><span className="w-1.5 h-1.5 rounded-full bg-[#7048e8] dark:bg-[#9a7bff]" />{row.labo}</span>}
+                              {row.labo && <span className="inline-flex shrink-0 items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-[11px] font-semibold text-foreground"><span className="w-1.5 h-1.5 rounded-full bg-violet dark:bg-violet-light" />{row.labo}</span>}
                             </div>
-                            <div className="text-[11px] font-mono text-muted-faint mt-0.5 truncate">{row.uid} · {row.id}</div>
+                            <div className="text-[11px] font-mono text-muted-foreground mt-0.5 truncate">{row.uid} · {row.id}</div>
                           </div>
                           {sources.map((s) => (
                             <div key={s} className={`px-1 ${srcFilter && srcFilter !== s ? 'opacity-40' : ''}`}>
@@ -854,7 +851,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
       </div>
 
       <footer className="max-md:sticky max-md:bottom-0 max-md:z-20 px-4 md:px-7 py-4 border-t border-ink/5 dark:border-white/5 bg-white/60 dark:bg-white/5 backdrop-blur-xl flex flex-wrap items-center justify-between gap-3">
-        <span className="text-[12px] text-muted-faint">{diff ? t`Generated on ${generatedAt}` : ''}</span>
+        <span className="text-[12px] text-muted-foreground">{diff ? t`Generated on ${generatedAt}` : ''}</span>
         {onApply && (
           <Button onClick={handleApply} disabled={applying || updates.length === 0} variant="primary">
             {applying ? <Spinner /> : <Save className="w-4 h-4" />}
@@ -867,7 +864,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
 
       {toast && (
         <div className="fixed bottom-4 right-4 z-50 flex items-center gap-2 px-5 py-3 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft text-[13px] font-semibold text-foreground">
-          <Check className="w-4 h-4 text-[#2ea066] dark:text-[#5fd39a]" /> {toast}
+          <Check className="w-4 h-4 text-success" /> {toast}
         </div>
       )}
     </div>

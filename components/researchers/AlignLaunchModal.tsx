@@ -11,6 +11,8 @@ import { Button } from '../ui/button';
 import { fmtNumber } from '../../lib/format';
 import { Spinner } from '../ui/spinner';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { Input } from '../ui/input';
+import { Tooltip } from '../ui/tooltip';
 
 /** What the window launches: runUnifiedAlign options. */
 export interface AlignLaunchChoice {
@@ -105,11 +107,11 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
               {labo ? t`Scope: ${labo}` : t`Scope: all structures`} · {group === 'doctorants' ? t`PhD students` : group === 'hors_recherche' ? t`No research duty` : t`Research staff`}
             </p>
           </div>
-          <button type="button" onClick={onClose} className="p-1.5 rounded-full hover:bg-white/70 dark:hover:bg-white/10" aria-label={t`Close`}><X className="w-4 h-4" /></button>
+          <Tooltip label={t`Close`}><Button variant="ghost" size="icon-sm" onClick={onClose} aria-label={t`Close`}><X className="w-4 h-4" /></Button></Tooltip>
         </div>
 
         <div className="flex-1 overflow-auto px-4 sm:px-6 py-4 space-y-4 text-[13px]">
-          {error && <p className="text-[#b3441f] dark:text-[#e08a6a] font-semibold">{error}</p>}
+          {error && <p className="text-destructive font-semibold">{error}</p>}
           {!estimate && !error && (
             <p className="flex items-center gap-2 text-muted-foreground"><Spinner /> <Trans>Counting the records to process…</Trans></p>
           )}
@@ -159,15 +161,15 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
                         </td>
                         {!restricted && (
                           <td className="py-2 text-right">
-                            <input type="number" min={0} step={50} value={limits[s] ?? ''} placeholder={t`none`}
+                            <Input type="number" min={0} step={50} value={limits[s] ?? ''} placeholder={t`none`}
                               onChange={(ev) => setLimits((prev) => ({ ...prev, [s]: ev.target.value }))}
-                              className="input-soft !h-8 !py-0 w-24 text-right" aria-label={t`Maximum number of records for ${sourceLabel[s]}`} />
+                              className="h-8 py-0 w-24 text-right" aria-label={t`Maximum number of records for ${sourceLabel[s]}`} />
                           </td>
                         )}
                         <td className="py-2 pl-4">
                           {n > 0 ? costText(s) : '—'}
                           {overBudget(s) && (
-                            <div className="flex items-center gap-1 text-[11.5px] font-semibold text-[#b3441f] dark:text-[#e08a6a]">
+                            <div className="flex items-center gap-1 text-[11.5px] font-semibold text-destructive">
                               <AlertTriangle className="w-3.5 h-3.5" /> {restricted ? <Trans>Beyond the Elsevier calls available this week</Trans> : <Trans>Beyond the Elsevier calls available this week — lower the cap</Trans>}
                             </div>
                           )}
@@ -179,7 +181,7 @@ export const AlignLaunchModal: React.FC<Props> = ({ mode, labo, group, sources, 
               </table>
               </div>
               {pools && shown.includes('scopus') && (
-                <div className="rounded-2xl bg-white/60 dark:bg-white/5 border border-ink/5 dark:border-white/10 px-4 py-3 text-[12.5px] text-muted-foreground dark:text-[#b8b1a3] space-y-1">
+                <div className="rounded-2xl bg-white/60 dark:bg-white/5 border border-ink/5 dark:border-white/10 px-4 py-3 text-[12.5px] text-foreground-secondary space-y-1">
                   <p className="font-semibold text-foreground"><Trans>Scopus — weekly Elsevier quota</Trans></p>
                   <p>{t`Available for the alignment: ${fmtNumber(pools.search?.available ?? 0)} Author Search, ${fmtNumber(pools.author?.available ?? 0)} Author Retrieval — about ${fmtNumber(estimate.scopus.affordable ?? 0)} records.`}</p>
                   <p>
