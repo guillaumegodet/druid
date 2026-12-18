@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { UserCheck, X } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { Structure } from '../../types';
@@ -13,6 +12,7 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { todayIso } from '../../lib/dates';
 import { Button } from '../ui/button';
 import { ArrivalFields } from './ArrivalFields';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 interface Props {
   arrival: LdapArrival;
@@ -74,14 +74,14 @@ export const ArrivalAttachModal: React.FC<Props> = ({ arrival, labs, structures,
 
   const name = `${arrival.lastName.toUpperCase()} ${arrival.firstName}`.trim();
   // Portal: opened from the LDAP panel, inside glass cards whose backdrop-filter would contain a `fixed` overlay.
-  return createPortal(
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-xs p-4" onClick={busy ? undefined : onClose}>
-      <div className="w-full max-w-lg max-h-[90vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden" onClick={(e) => e.stopPropagation()}>
+  return (
+    <Dialog open onOpenChange={(open) => { if (!open && !busy) onClose(); }}>
+      <DialogContent className="max-w-lg max-h-[90vh] flex flex-col">
         <header className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
           <div>
-            <h3 className="font-disp text-lg font-bold text-foreground flex items-center gap-2">
+            <DialogTitle className="flex items-center gap-2">
               <UserCheck className="w-5 h-5 text-success" /> <Trans>Attach the arrival</Trans>
-            </h3>
+            </DialogTitle>
             <p className="text-[12px] text-muted-foreground">{name} · <span className="font-mono">{arrival.uid}</span>{arrival.categorie ? ` · ${arrival.categorie}` : ''}</p>
           </div>
           <button onClick={onClose} disabled={busy} aria-label={t`Close`}
@@ -107,8 +107,7 @@ export const ArrivalAttachModal: React.FC<Props> = ({ arrival, labs, structures,
             <UserCheck className="w-4 h-4" /> <Trans>Attach</Trans>
           </Button>
         </footer>
-      </div>
-    </div>,
-    document.body,
+      </DialogContent>
+    </Dialog>
   );
 };

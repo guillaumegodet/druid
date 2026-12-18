@@ -5,6 +5,7 @@ import { GristService, AnnuaireColumnMeta, gristDateToIso } from '../../lib/gris
 import { buildMergeProposal, pickDefaultKeep, resolveMergeFields, MergeProposal, MergeField, MergeChoice, MergeRow } from '../../lib/mergeProposal';
 import { getUserInfo } from '../../lib/auth';
 import { apiErrorText } from '../../lib/apiErrors';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 interface MergeResearchersModalProps {
   /** The two Annuaire rows (Grist row numbers) to merge. */
@@ -139,16 +140,16 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
   const canMerge = !!effective && !saving && (effective.sameUid || confirmDifferentPerson);
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-      <div className="w-full max-w-5xl max-h-[90vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden">
+    <Dialog open onOpenChange={(open) => { if (!open && !saving) onClose(); }} dismissible={false}>
+      <DialogContent className="max-w-5xl max-h-[90vh] flex flex-col">
         <header className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
           <div className="flex items-center gap-3">
             <GitMerge className="w-5 h-5 text-ink dark:text-accent" />
             <div>
-              <h2 className="font-disp text-lg font-bold tracking-tight text-foreground">
+              <DialogTitle>
                 <Trans>Merge two records</Trans>
                 {series && <span className="ml-2 text-[13px] font-semibold text-muted-foreground"><Trans>pair {series.position} of {series.total}</Trans></span>}
-              </h2>
+              </DialogTitle>
               <p className="text-[12px] text-muted-foreground"><Trans>The kept row is completed, then the other one is deleted. The operation is logged in the merge log and can be restored.</Trans></p>
             </div>
           </div>
@@ -306,7 +307,7 @@ export const MergeResearchersModal: React.FC<MergeResearchersModalProps> = ({ ro
             </button>
           </div>
         </footer>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

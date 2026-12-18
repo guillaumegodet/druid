@@ -5,7 +5,7 @@ import { DashboardDataset } from './types';
 import { YearRange } from './overviewAggregates';
 import { PubFilters } from './publicationFilters';
 import { PublicationsListTab } from './PublicationsListTab';
-import { useEscapeKey } from '../../hooks/useEscapeKey';
+import { Dialog, DialogContent } from '../ui/dialog';
 
 /**
  * Drill-down from a chart (onOpenList): the pre-filtered publication list opens over the
@@ -23,20 +23,10 @@ export const PublicationsListModal: React.FC<{
   const [filters, setFilters] = useState<PubFilters>(initialFilters);
 
   // Escape closes the modal only, not the full-screen chart underneath (EChartCard listens to Escape too).
-  useEscapeKey(onClose, true, { exclusive: true });
 
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs"
-      onClick={onClose}
-    >
-      <div
-        className="glass-card-strong w-full max-w-6xl max-h-[90vh] overflow-y-auto bg-white/95 dark:bg-[#33312c]"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-        aria-label={t`Publication list`}
-      >
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent variant="bare" className="glass-card-strong max-w-6xl max-h-[90vh] overflow-y-auto bg-white/95 dark:bg-[#33312c]" aria-label={t`Publication list`}>
         <PublicationsListTab
           dataset={dataset}
           range={range}
@@ -64,7 +54,7 @@ export const PublicationsListModal: React.FC<{
             </>
           }
         />
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

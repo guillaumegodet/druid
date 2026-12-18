@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { RefreshCw, Trash2, X } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { Researcher } from '../../types';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 interface DeleteRecordModalProps {
   researcher: Researcher;
@@ -35,17 +36,12 @@ export const DeleteRecordModal: React.FC<DeleteRecordModalProps> = ({ researcher
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4" onClick={() => !busy && onClose()}>
-      <div
-        role="dialog"
-        aria-modal="true"
-        className="w-full max-w-md rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <Dialog open onOpenChange={(open) => { if (!open && !busy) onClose(); }}>
+      <DialogContent className="max-w-md">
         <div className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
-          <h3 className="font-disp text-lg font-bold text-foreground flex items-center gap-2">
+          <DialogTitle className="flex items-center gap-2">
             <Trash2 className="w-5 h-5 text-destructive" /> <Trans>Delete the record</Trans>
-          </h3>
+          </DialogTitle>
           <button onClick={onClose} disabled={busy} className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:bg-ink/5 dark:hover:bg-white/10 transition-colors"><X className="w-5 h-5" /></button>
         </div>
 
@@ -90,7 +86,7 @@ export const DeleteRecordModal: React.FC<DeleteRecordModalProps> = ({ researcher
             {busy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />} <Trans>Delete</Trans>
           </button>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

@@ -1,8 +1,8 @@
 {
-  "hexColor": 496,
+  "hexColor": 478,
   "rgbaColor": 172,
   "pixelFontSize": 1217,
-  "hardcodedOverlay": 33,
+  "hardcodedOverlay": 3,
   "nativeDialog": 25,
   "gluedInterpolation": 0
 }

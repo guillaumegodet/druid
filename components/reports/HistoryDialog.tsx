@@ -10,7 +10,7 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { numberLocale } from '../../lib/i18n';
 import { parseReportDefinition, type ReportDefinition } from '../dashboard/report/definition';
 import type { GenerationHistory, ReportGeneration, ReportsBackend } from '../dashboard/report/reportsApi';
-import { useEscapeKey } from '../../hooks/useEscapeKey';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 const periodOf = (g: ReportGeneration): string => {
   const p = (g.definitionSnapshot as { context?: { period?: { start?: number; end?: number } } } | null)?.context?.period;
@@ -34,7 +34,6 @@ export const HistoryDialog: React.FC<{
   useEffect(() => {
     backend.listGenerations(reportId).then(setHistory).catch((e) => setError(apiErrorText(e)));
   }, [backend, reportId]);
-  useEscapeKey(onClose);
 
   const toggleShared = async (g: ReportGeneration) => {
     try {
@@ -57,15 +56,10 @@ export const HistoryDialog: React.FC<{
     new Date(iso).toLocaleString(numberLocale(), { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
-      <div
-        className="glass-card-strong w-full max-w-3xl max-h-[85vh] overflow-auto p-5 flex flex-col gap-3 bg-white/95 dark:bg-[#33312c]"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-      >
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent variant="bare" className="glass-card-strong max-w-3xl max-h-[85vh] overflow-auto p-5 flex flex-col gap-3 bg-white/95 dark:bg-[#33312c]">
         <div className="flex items-center justify-between">
-          <h2 className="font-disp font-bold text-xl text-foreground"><Trans>History of the report</Trans></h2>
+          <DialogTitle className="text-xl"><Trans>History of the report</Trans></DialogTitle>
           <button type="button" onClick={onClose} aria-label={t`Close`} className="p-1.5 rounded-lg hover:bg-ink/5 dark:hover:bg-white/10">
             <X className="w-4 h-4" />
           </button>
@@ -146,7 +140,7 @@ export const HistoryDialog: React.FC<{
             </tbody>
           </table>
         )}
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

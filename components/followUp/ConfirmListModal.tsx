@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, LogOut, ShieldCheck, X } from 'lucide-react';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import type { UnconfirmedItem } from '../../lib/followUpQuality';
@@ -10,6 +9,7 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { formatFuzzyDate, normalizeFuzzyDate, todayIso } from '../../lib/dates';
 import { fmtDate, fmtNumber } from '../../lib/format';
 import { Button } from '../ui/button';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 interface Props {
   lab: string;
@@ -110,14 +110,14 @@ export const ConfirmListModal: React.FC<Props> = ({ lab, onClose, onWritten }) =
   const pickedCount = rows.filter((x) => picked.has(x.membershipId)).length;
   const [neverCount, staleCount] = [fmtNumber(never.length), fmtNumber(stale.length)];
 
-  return createPortal(
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-      <div className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden">
+  return (
+    <Dialog open onOpenChange={(open) => { if (!open && !busy) onClose(); }} dismissible={false}>
+      <DialogContent className="max-w-4xl max-h-[90vh] flex flex-col">
         <header className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
           <div className="flex items-center gap-3">
             <ShieldCheck className="w-5 h-5 text-success" />
             <div>
-              <h2 className="font-disp text-lg font-bold tracking-tight text-foreground"><Trans>{lab} · Memberships to confirm</Trans></h2>
+              <DialogTitle><Trans>{lab} · Memberships to confirm</Trans></DialogTitle>
               <p className="text-[12px] text-muted-foreground">
                 <Trans>Tick the people who still belong to the lab and confirm them. The confirmation bounds the headcount of the bibliometric reports; it never changes the presence. Someone has left: declare the departure, with its date.</Trans>
               </p>
@@ -215,8 +215,7 @@ export const ConfirmListModal: React.FC<Props> = ({ lab, onClose, onWritten }) =
             </Button>
           </footer>
         )}
-      </div>
-    </div>,
-    document.body,
+      </DialogContent>
+    </Dialog>
   );
 };

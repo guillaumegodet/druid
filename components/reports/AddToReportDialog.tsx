@@ -17,7 +17,7 @@ import {
 import { REPORT_LIMITS } from '../dashboard/report/definition';
 import { resolvePeriod } from '../dashboard/report/restrictDataset';
 import { reportsBackend, type ReportSummary, type StoredReport } from '../dashboard/report/reportsApi';
-import { useEscapeKey } from '../../hooks/useEscapeKey';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 const NEW = -1;
 
@@ -37,8 +37,6 @@ export const AddToReportDialog: React.FC<{
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<{ id: number; name: string } | null>(null);
-
-  useEscapeKey(onClose);
 
   // Reports the user may edit: their own and those shared with them as editor.
   useEffect(() => {
@@ -104,16 +102,11 @@ export const AddToReportDialog: React.FC<{
   const canSubmit = !busy && targets != null && (targetId === NEW ? !!newName.trim() : !!target?.definition && !full);
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
-      <div
-        className="glass-card-strong w-full max-w-lg p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-      >
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent variant="bare" className="glass-card-strong max-w-lg p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="font-disp font-bold text-xl text-foreground"><Trans>Add to a report</Trans></h2>
+            <DialogTitle className="text-xl"><Trans>Add to a report</Trans></DialogTitle>
             <p className="text-sm text-foreground-secondary">{chartTitle} — {viewLabel}</p>
           </div>
           <button type="button" onClick={onClose} aria-label={t`Close`} className="p-1.5 rounded-lg hover:bg-ink/5 dark:hover:bg-white/10">
@@ -197,7 +190,7 @@ export const AddToReportDialog: React.FC<{
             </div>
           </>
         )}
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

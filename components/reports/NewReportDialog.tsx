@@ -28,7 +28,7 @@ import { affiliatedPartners } from '../dashboard/report/rorAffiliates';
 import { FUNDER_CATEGORIES, FUNDER_CATEGORY_LABELS } from '../dashboard/fundersAggregates';
 import { loadDashboardDataset } from '../dashboard/useDashboardData';
 import { PerimetreSelect, PeriodInput, selectCls, StructureSelect, useStructureSlugs } from './ReportControls';
-import { useEscapeKey } from '../../hooks/useEscapeKey';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 const ALL_YEARS = { start: -Infinity, end: Infinity };
 
@@ -72,7 +72,6 @@ export const NewReportDialog: React.FC<{
   useEffect(() => {
     if (!slug && slugs.length) setSlug(slugs.includes('univ-nantes') ? 'univ-nantes' : slugs[0]);
   }, [slug, slugs]);
-  useEscapeKey(onClose);
 
   // The structure's data: a template picks the charts it can show (and the partner countries).
   useEffect(() => {
@@ -164,15 +163,10 @@ export const NewReportDialog: React.FC<{
   const label = 'w-24 font-semibold text-foreground';
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
-      <div
-        className="glass-card-strong w-full max-w-2xl max-h-[90vh] overflow-auto p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-      >
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent variant="bare" className="glass-card-strong max-w-2xl max-h-[90vh] overflow-auto p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]">
         <div className="flex items-center justify-between">
-          <h2 className="font-disp font-bold text-xl text-foreground"><Trans>New report</Trans></h2>
+          <DialogTitle className="text-xl"><Trans>New report</Trans></DialogTitle>
           <button type="button" onClick={onClose} aria-label={t`Close`} className="p-1.5 rounded-lg hover:bg-ink/5 dark:hover:bg-white/10">
             <X className="w-4 h-4" />
           </button>
@@ -333,7 +327,7 @@ export const NewReportDialog: React.FC<{
             <Trans>Create</Trans>
           </button>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

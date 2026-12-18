@@ -11,7 +11,7 @@ import { hasCapability } from '../../lib/auth';
 import { CHART_META, missingFeatures, type DatasetFeature } from '../dashboard/chartMeta';
 import { REPORT_SECTIONS } from '../dashboard/report/reportCatalog';
 import { hasReportChart, reportChartLabel } from '../dashboard/report/reportCharts';
-import { useEscapeKey } from '../../hooks/useEscapeKey';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 export const FEATURE_LABELS: Record<DatasetFeature, MessageDescriptor> = {
   composite: msg`needs a structure with member labs`,
@@ -35,8 +35,6 @@ export const ChartPicker: React.FC<{
   const { t } = useLingui();
   const [query, setQuery] = useState('');
 
-  useEscapeKey(onClose);
-
   const groups = useMemo(() => {
     const q = query.trim().toLowerCase();
     // The researcher pairs come from the university network route (HAS_NETWORK_API).
@@ -51,15 +49,10 @@ export const ChartPicker: React.FC<{
   }, [query, features, t]);
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
-      <div
-        className="glass-card-strong w-full max-w-2xl max-h-[85vh] p-5 flex flex-col gap-3 bg-white/95 dark:bg-[#33312c]"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-      >
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent variant="bare" className="glass-card-strong max-w-2xl max-h-[85vh] p-5 flex flex-col gap-3 bg-white/95 dark:bg-[#33312c]">
         <div className="flex items-center justify-between">
-          <h2 className="font-disp font-bold text-xl text-foreground"><Trans>Add a chart</Trans></h2>
+          <DialogTitle className="text-xl"><Trans>Add a chart</Trans></DialogTitle>
           <button type="button" onClick={onClose} aria-label={t`Close`} className="p-1.5 rounded-lg hover:bg-ink/5 dark:hover:bg-white/10">
             <X className="w-4 h-4" />
           </button>
@@ -103,7 +96,7 @@ export const ChartPicker: React.FC<{
             <p className="text-sm text-muted-foreground"><Trans>No chart matches.</Trans></p>
           )}
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

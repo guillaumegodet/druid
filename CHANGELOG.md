@@ -13,6 +13,11 @@ données à exécuter au déploiement).
 ## [Non publié]
 
 ### Modifié
+- **Fenêtres (modales) uniformes au clavier.** Les fenêtres de l'application (fusion, suppression, export
+  ABES, import, rapports, tâches, « Mon suivi », liste des publications…) se ferment toutes avec Échap, gardent le
+  focus en elles tant qu'elles sont ouvertes et le rendent à l'élément d'origine à la fermeture ; les lecteurs
+  d'écran les annoncent par leur titre. Celles qui ne se fermaient pas d'un clic à côté ne le font toujours pas, et
+  une fenêtre en cours d'enregistrement ignore Échap.
 - **Premiers composants communs** (boutons, pastilles, cartes, champs, case à cocher) dans les pages d'alignement,
   « À traiter », le formulaire de tâche, les listes du personnel et des structures et le menu « Mon compte ».
   Apparence inchangée, à trois détails près : les boutons des pages d'alignement et des tâches perdent leur légère
@@ -30,6 +35,8 @@ données à exécuter au déploiement).
   sombre). Le clic à la souris ne change pas.
 
 ### Corrigé
+- **Graphiques : la fiche « À propos » et la fenêtre de partage étaient enfermées dans leur carte**, coupées par ses
+  bords au lieu de s'afficher par-dessus la page.
 - **Liste du personnel : « Aucun identifiant » s'affichait en français dans l'interface anglaise.**
 - **Mentions dans les médias : couleur ambre manquante.** Dans Tableau de bord › Veille, la mention sélectionnée
   n'était pas encadrée et le badge « en attente » n'avait pas de fond ; dans Administration › Sources médias, la

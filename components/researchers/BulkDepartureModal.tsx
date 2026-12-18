@@ -7,6 +7,7 @@ import type { TasksState } from '../../hooks/useTasks';
 import { AffiliationHistoryApi, affiliationHistoryKey, suggestedEndDate } from '../../lib/affiliationHistory';
 import { GristService } from '../../lib/gristService';
 import { apiErrorText } from '../../lib/apiErrors';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 /** Career-path entries read at once (one request per record). */
 const CONCURRENCY = 4;
@@ -105,13 +106,13 @@ export const BulkDepartureModal: React.FC<Props> = ({ tasks, resolveResearcher, 
 
   const doneCount = Object.values(outcomes).filter((o) => o.kind === 'done').length;
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-      <div className="w-full max-w-5xl max-h-[90vh] flex flex-col rounded-hero bg-cream-100 dark:bg-[#201e1a] shadow-soft-lg border border-white/50 dark:border-white/10 overflow-hidden">
+    <Dialog open onOpenChange={(open) => { if (!open && !applying) onClose(); }} dismissible={false}>
+      <DialogContent className="max-w-5xl max-h-[90vh] flex flex-col">
         <header className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
           <div className="flex items-center gap-3">
             <CalendarCheck className="w-5 h-5 text-ink dark:text-accent" />
             <div>
-              <h2 className="font-disp text-lg font-bold tracking-tight text-foreground"><Trans>Report the departures in batch</Trans></h2>
+              <DialogTitle><Trans>Report the departures in batch</Trans></DialogTitle>
               <p className="text-[12px] text-muted-foreground"><Trans>End date proposed by the career path of each record (same date as the button of the record). It is written as the end of the record's open memberships, and the task is closed as done.</Trans></p>
             </div>
           </div>
@@ -176,7 +177,7 @@ export const BulkDepartureModal: React.FC<Props> = ({ tasks, resolveResearcher, 
             </button>
           </div>
         </footer>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

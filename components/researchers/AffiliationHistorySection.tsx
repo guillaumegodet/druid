@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { History, RefreshCw, AlertTriangle, Info, ExternalLink, X, CalendarCheck } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { Researcher } from '../../types';
@@ -10,7 +9,7 @@ import {
 } from '../../lib/affiliationHistory';
 import { AffiliationTimelineChart } from './AffiliationTimelineChart';
 import { fmtDate } from '../../lib/format';
-import { useEscapeKey } from '../../hooks/useEscapeKey';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 // « Parcours » block of the researcher record (docs/domaines/binomes-reseau.md): affiliations
 // observed in the publications (CRISalid graph, OpenAlex, Scopus), positions declared in ORCID and the
@@ -87,14 +86,13 @@ const PublicationsModal: React.FC<{ entry: AhEntry; row: TimelineRow; onClose: (
   const { t } = useLingui();
   const pubs = row.estIndex === null ? [] : publicationsOf(entry, row.mergedIndexes?.length ? row.mergedIndexes : row.estIndex);
   const truncated = entry.totals.pubs > entry.pubs.length;
-  useEscapeKey(onClose, true, { exclusive: true });
   const name = row.name;
   // Portal: the block's glass card has a backdrop-filter, which would make `fixed` relative to the card.
-  return createPortal(
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs" onClick={onClose}>
-      <div className="glass-card-strong w-full max-w-3xl p-5 flex flex-col gap-3 bg-white/95 dark:bg-[#33312c] max-h-[80vh]" onClick={(e) => e.stopPropagation()}>
+  return (
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogContent variant="bare" className="glass-card-strong max-w-3xl p-5 flex flex-col gap-3 bg-white/95 dark:bg-[#33312c] max-h-[80vh]">
         <div className="flex items-start justify-between gap-3">
-          <h4 className="font-disp font-semibold text-[15px] text-foreground"><Trans>Publications affiliated to {name}</Trans></h4>
+          <DialogTitle className="font-semibold text-[15px] tracking-[-0.02em]"><Trans>Publications affiliated to {name}</Trans></DialogTitle>
           <button type="button" onClick={onClose} title={t`Close`} className="p-1.5 rounded-lg text-muted-foreground hover:bg-ink/5 dark:hover:bg-white/10"><X className="w-4 h-4" /></button>
         </div>
         {truncated && <p className="text-[11px] text-muted-foreground"><Trans>Only the most recent publications of the record are kept for this list.</Trans></p>}
@@ -113,9 +111,8 @@ const PublicationsModal: React.FC<{ entry: AhEntry; row: TimelineRow; onClose: (
           ))}
           {!pubs.length && <li className="py-2 text-[13px] text-foreground-secondary"><Trans>No publication: this establishment only comes from ORCID.</Trans></li>}
         </ul>
-      </div>
-    </div>,
-    document.body,
+      </DialogContent>
+    </Dialog>
   );
 };
 

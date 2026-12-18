@@ -11,6 +11,7 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { DirectoryApi } from '../../lib/directoryApi';
 import type { NewsletterItem, NewsletterStatus } from '../../lib/publications/newsletter';
 import type { NewsletterEditableField } from '../../lib/publications/store';
+import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 
 // Editorial workflow of the general-public newsletter: news items are generated
 // by /api/newsletter/generate (ILAAS LLM, OpenAlex articles ≤ 30 days) and
@@ -412,15 +413,12 @@ export const NewsletterPanel: React.FC<{
       )}
 
       {preview && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" onClick={() => setPreview(false)}>
-          <div
-            className="bg-white dark:bg-[#22201b] rounded-2xl shadow-xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
+        <Dialog open onOpenChange={(open) => { if (!open) setPreview(false); }}>
+          <DialogContent variant="bare" className="bg-white dark:bg-[#22201b] rounded-2xl shadow-xl max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-2 p-3 border-b border-black/10 dark:border-white/10">
-              <span className="font-disp font-semibold text-sm text-foreground">
+              <DialogTitle className="font-semibold text-sm tracking-normal">
                 <Trans>Preview</Trans> — <Plural value={valides.length} one="# validated brief" other="# validated briefs" /> · {numero}
-              </span>
+              </DialogTitle>
               <div className="flex flex-wrap items-center gap-2">
                 <button type="button" onClick={download} className="btn-pill px-3 py-1 text-xs">
                   <Download className="w-3.5 h-3.5" /> <Trans>Download the HTML</Trans>
@@ -437,8 +435,8 @@ export const NewsletterPanel: React.FC<{
               </div>
             </div>
             <iframe title={t`Newsletter preview`} className="w-full flex-1 min-h-[60vh] bg-white" srcDoc={newsletterHtml()} />
-          </div>
-        </div>
+          </DialogContent>
+        </Dialog>
       )}
     </div>
   );
