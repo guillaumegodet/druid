@@ -17,6 +17,7 @@ import { DirectoryApi } from '../lib/directoryApi';
 import { manualResearchDutyProvenance } from '../lib/researchDutyFilter';
 import { fetchAffiliationSignals, isProbableDeparture, withCurrentKeys, type AhSignalsByKey } from '../lib/affiliationHistory';
 import { showNotice } from '../lib/confirm';
+import { Card } from './ui/card';
 
 /**
  * Props of the ResearcherList component
@@ -271,7 +272,7 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
           onSetNoResearchDuty={canWrite() ? handleSetNoResearchDuty : undefined}
         />
 
-        <div className="glass-card overflow-hidden">
+        <Card className="overflow-hidden">
           <ResearcherTable
             researchers={filters.paginatedResearchers}
             selectedIds={selectedIds}
@@ -288,7 +289,7 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
             onPageChange={filters.setCurrentPage}
             departureKeys={departureKeys}
           />
-        </div>
+        </Card>
       </div>
     </div>
   );

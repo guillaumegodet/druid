@@ -19642,3 +19642,11 @@ msgstr "Open a structure's record"
 #: lib/globalPageActions.ts:126
 msgid "Find the help page"
 msgstr "Find the help page"
+
+#: components/researchers/ResearcherTable.tsx:84
+msgid "Select all the records on this page"
+msgstr "Select all the records on this page"
+
+#: components/researchers/ResearcherTable.tsx:105
+msgid "Select {0}"
+msgstr "Select {0}"
