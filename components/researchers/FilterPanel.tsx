@@ -12,6 +12,7 @@ import { RESEARCH_DUTY_CHECKED, RESEARCH_DUTY_UNCHECKED, RESEARCH_DUTY_UNVERIFIE
 import type { IdFilters } from '../../hooks/useResearcherFilters';
 import { canWrite, hasCapability } from '../../lib/auth';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../ui/dropdown-menu';
+import { Button, buttonVariants } from '../ui/button';
 
 interface FilterPanelProps {
   searchTerm: string;
@@ -86,7 +87,7 @@ const ToggleChip: React.FC<{ active: boolean; onClick: () => void; children: Rea
     className={`inline-flex items-center h-7 px-3 rounded-full font-disp font-semibold text-[12px] transition-colors ${
       active
         ? 'bg-accent border border-accent-strong text-ink'
-        : 'bg-white/60 dark:bg-white/5 border border-white/70 dark:border-white/10 text-muted-foreground dark:text-[#c9c3b5] hover:bg-white/90 dark:hover:bg-white/10'
+        : 'bg-white/60 dark:bg-white/5 border border-white/70 dark:border-white/10 text-foreground-secondary hover:bg-white/90 dark:hover:bg-white/10'
     }`}
   >
     {children}
@@ -235,20 +236,19 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
       {/* Bulk actions write to Grist (groups, merge): none on a read-only instance. */}
       {selectedCount > 0 && canWrite() && (
         <div className="flex items-center gap-2.5">
-          <button onClick={onOpenGroupModal} className="btn-pill h-10">
+          <Button onClick={onOpenGroupModal}>
             <Users className="w-3.5 h-3.5" /> <Trans>Group</Trans>
-          </button>
-          <button
+          </Button>
+          <Button
             disabled={!mergeRowIds}
             onClick={() => mergeRowIds && onMergeResearchers?.(mergeRowIds)}
             title={mergeRowIds ? t`Merge the two selected records` : t`Select exactly two records to merge`}
-            className={`btn-pill h-10 ${mergeRowIds ? '' : 'opacity-50 cursor-not-allowed'}`}
           >
             <Merge className="w-3.5 h-3.5" /> <Trans context="noun">Merge</Trans>
-          </button>
+          </Button>
           {onSetNoResearchDuty && (
             <DropdownMenu>
-              <DropdownMenuTrigger className="btn-pill h-10" title={t`Tick or untick « No research duty » on the selected records`}>
+              <DropdownMenuTrigger className={buttonVariants()} title={t`Tick or untick « No research duty » on the selected records`}>
                 <FlaskConicalOff className="w-3.5 h-3.5" /> <Trans>No research duty</Trans>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" sideOffset={4} className="w-72">
@@ -328,7 +328,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
         aria-expanded={moreOpen}
         className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-full font-disp font-semibold text-[12.5px] transition-colors border ${
           moreOpen
-            ? 'bg-ink text-white border-ink dark:bg-[#f5f2ea] dark:text-ink dark:border-[#f5f2ea]'
+            ? 'bg-foreground text-background border-foreground'
             : 'bg-transparent border-ink/15 dark:border-white/20 text-foreground hover:bg-white/60 dark:hover:bg-white/10'
         }`}
       >
@@ -342,7 +342,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
       {/* Active values of the closed panel, removable one by one. */}
       {!moreOpen && hiddenActive.map((f) => (
         <span key={f.key} className="inline-flex items-center gap-1 h-7 pl-3 pr-1 rounded-full bg-accent/25 border border-accent-strong/40 text-[12px] font-semibold text-foreground" title={`${f.label} · ${f.value}`}>
-          <span className="text-ink/60 dark:text-[#c9c3b5]">{f.label}</span>
+          <span className="text-foreground-secondary">{f.label}</span>
           <span className="truncate max-w-[180px]">· {f.value}</span>
           <button type="button" onClick={f.clear} aria-label={t`Remove the filter ${f.label}`} className="w-5 h-5 rounded-full inline-flex items-center justify-center hover:bg-ink/10 dark:hover:bg-white/10">
             <X className="w-3 h-3" />
@@ -376,7 +376,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
           <div className="text-[10.5px] font-bold uppercase tracking-[.07em] text-muted-foreground mb-1.5"><Trans>Employment period</Trans></div>
           <div className="flex flex-wrap items-center gap-1.5">
             <input type="date" aria-label={t`Start of the period`} value={filterDateStart} onChange={e => onDateStartChange(e.target.value)} className={dateInput} />
-            <span className="text-muted-faint dark:text-[#8f897c]">→</span>
+            <span className="text-muted-foreground">→</span>
             <input type="date" aria-label={t`End of the period`} value={filterDateEnd} onChange={e => onDateEndChange(e.target.value)} className={dateInput} />
           </div>
         </div>

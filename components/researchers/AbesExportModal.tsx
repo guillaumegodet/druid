@@ -10,6 +10,7 @@ import { TasksApi } from '../../lib/tasks';
 import { apiErrorText } from '../../lib/apiErrors';
 import { helpUrl } from '../../lib/helpLinks';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { Button } from '../ui/button';
 
 /**
  * @component AbesExportModal
@@ -30,7 +31,7 @@ interface Props {
 const today = () => new Date().toISOString().slice(0, 10);
 
 const ActionPill: React.FC<{ action: AbesAction }> = ({ action }) => {
-  if (!action) return <span className="text-muted-foreground dark:text-[#6f6a60]">—</span>;
+  if (!action) return <span className="text-muted-foreground">—</span>;
   const cls =
     action === 'AJOUT' ? 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200'
     : action === 'MAJ_DATES' ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200'
@@ -186,9 +187,9 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
             <label className={checkbox}><input type="checkbox" checked={includeSansNotice} onChange={(e) => setIncludeSansNotice(e.target.checked)} /> <Trans>“No record” sheet (people without IdRef)</Trans></label>
             <label className={checkbox}><input type="checkbox" checked={includeAlreadySent} onChange={(e) => setIncludeAlreadySent(e.target.checked)} /> <Trans>Include rows already sent</Trans></label>
             {onApplyPreset && (
-              <button onClick={onApplyPreset} className="btn-pill text-[13px]" title={t`Employer Nantes Université, status INTERNE, confirmed memberships`}>
+              <Button onClick={onApplyPreset} title={t`Employer Nantes Université, status INTERNE, confirmed memberships`}>
                 <Trans>Preset “Nantes U confirmed”</Trans>
-              </button>
+              </Button>
             )}
           </div>
 
@@ -281,12 +282,12 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
                 </>}
           </div>
           <div className="flex items-center gap-2">
-            <button onClick={downloadCsv} disabled={!diff || diff.enrichissements.length === 0} className="btn-pill disabled:opacity-40"><FileDown className="w-4 h-4" /> CSV</button>
-            <button onClick={downloadXlsx} disabled={!diff} className="btn-pill disabled:opacity-40"><FileDown className="w-4 h-4" /> <Trans>XLSX workbook</Trans></button>
+            <Button size="lg" onClick={downloadCsv} disabled={!diff || diff.enrichissements.length === 0} ><FileDown className="w-4 h-4" /> CSV</Button>
+            <Button size="lg" onClick={downloadXlsx} disabled={!diff} ><FileDown className="w-4 h-4" /> <Trans>XLSX workbook</Trans></Button>
             {hasRole('admin') && (
-              <button onClick={markSent} disabled={!diff || marking || diff.enrichissements.length === 0} className="btn-pill bg-ink text-white dark:bg-accent dark:text-ink disabled:opacity-40">
+              <Button variant="primary" size="lg" onClick={markSent} disabled={!diff || marking || diff.enrichissements.length === 0}>
                 {marking ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />} <Trans>Mark as sent</Trans>
-              </button>
+              </Button>
             )}
           </div>
         </footer>

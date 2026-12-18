@@ -81,6 +81,7 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
                 className="w-4 h-4 rounded-sm accent-ink dark:accent-accent"
                 checked={isAllSelected}
                 onChange={onToggleSelectAll}
+                aria-label={t`Select all the records on this page`}
               />
             </th>
             <SortableHeader label={t`Identity`} sortKey="displayName" sortConfig={sortConfig} onSort={onSort} />
@@ -101,17 +102,24 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
               onClick={() => onSelectResearcher(person)}
             >
               <td className="px-5 py-4" onClick={e => { e.stopPropagation(); onToggleSelect(person.id); }}>
-                <input type="checkbox" className="w-4 h-4 rounded-sm accent-ink dark:accent-accent" checked={selectedIds.has(person.id)} readOnly />
+                <input type="checkbox" className="w-4 h-4 rounded-sm accent-ink dark:accent-accent" checked={selectedIds.has(person.id)} readOnly aria-label={t`Select ${person.displayName}`} />
               </td>
               <td className="px-5 py-4 whitespace-nowrap">
                 <div className="flex items-center">
                   <ListAvatar person={person} />
                   <div className="ml-3.5">
                     <div className="font-disp font-semibold text-[15px] text-foreground flex items-center gap-1.5">
-                      {person.displayName}
+                      {/* The whole row opens the record on click; the name is its keyboard entry point */}
+                      <button
+                        type="button"
+                        onClick={(e) => { e.stopPropagation(); onSelectResearcher(person); }}
+                        className="text-left rounded-sm hover:underline underline-offset-2"
+                      >
+                        {person.displayName}
+                      </button>
                       {departureKeys?.has(affiliationHistoryKey(person) || '') && (
                         <span title={t`Probable departure (career path)`} aria-label={t`Probable departure (career path)`} className="inline-flex">
-                          <PlaneTakeoff className="w-3.5 h-3.5 text-[#ab7f10] dark:text-[#e0b04a]" aria-hidden />
+                          <PlaneTakeoff className="w-3.5 h-3.5 text-warning" aria-hidden />
                         </span>
                       )}
                     </div>
@@ -119,7 +127,7 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
                       <span>{person.employment.grade || '—'}</span>
                       {person.employment.noResearchDuty && (
                         <span title={t`Support staff: set apart from the research staff`}
-                          className="inline-flex items-center px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase bg-ink/5 text-muted-foreground dark:bg-white/10 dark:text-[#c9c3b5]">
+                          className="inline-flex items-center px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase bg-ink/5 text-foreground-secondary dark:bg-white/10">
                           <Trans>No research duty</Trans>
                         </span>
                       )}
@@ -130,32 +138,32 @@ export const ResearcherTable: React.FC<ResearcherTableProps> = ({
               <td className="px-5 py-4">
                 {person.affiliations.find(a => a.isPrimary)?.structureName ? (
                   <div className="inline-flex items-center gap-1.5 flex-wrap">
-                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-[13px] font-semibold text-ink dark:text-[#e7e2d6]">
-                      <span className="w-2 h-2 rounded-full bg-[#7048e8] dark:bg-[#9a7bff] shrink-0"></span>
+                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-[13px] font-semibold text-foreground">
+                      <span className="w-2 h-2 rounded-full bg-violet dark:bg-violet-light shrink-0"></span>
                       {person.affiliations.find(a => a.isPrimary)?.structureName}
                     </span>
                     {/* Several teams possible (« A|B » in Grist) → one badge per team. */}
                     {String(person.affiliations.find(a => a.isPrimary)?.team || '').split('|').map((tm) => tm.trim()).filter(Boolean).map((tm) => (
-                      <span key={tm} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-[13px] font-medium text-[#4b473e] dark:text-[#c9c4b6]">
+                      <span key={tm} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-[13px] font-medium text-foreground-secondary">
                         <span className="w-2 h-2 rounded-full bg-[#0ca678] dark:bg-[#63e6be] shrink-0"></span>
                         {tm}
                       </span>
                     ))}
                   </div>
                 ) : (
-                  <span className="text-[13px] text-muted-faint dark:text-[#8f897c]">—</span>
+                  <span className="text-[13px] text-muted-foreground">—</span>
                 )}
               </td>
-              <td className="px-5 py-4 text-[13.5px] font-medium text-[#4b473e] dark:text-[#e7e2d6]">
+              <td className="px-5 py-4 text-[13.5px] font-medium text-foreground">
                 {person.employment.employer && !/^non renseign/i.test(person.employment.employer)
                   ? person.employment.employer
-                  : <span className="text-muted-faint dark:text-[#8f897c] font-normal" title={t`Employer not specified`}>—</span>}
+                  : <span className="text-muted-foreground font-normal" title={t`Employer not specified`}>—</span>}
               </td>
               <td className="px-5 py-4"><ResearcherIcons identifiers={person.identifiers} /></td>
               {hasCapability('HAS_PRESENCE') && <td className="px-5 py-4"><PresenceBadge presence={person.presence} ldapAccount={person.ldapAccount} affiliations={person.affiliations} /></td>}
               <td className="px-5 py-4 text-right">
                 {/* Decorative: the whole row opens the record */}
-                <span aria-hidden="true" className="text-muted-faint group-hover:text-foreground dark:text-[#8f897c] transition-colors">
+                <span aria-hidden="true" className="text-muted-foreground group-hover:text-foreground transition-colors">
                   <MoreHorizontal className="w-5 h-5" />
                 </span>
               </td>

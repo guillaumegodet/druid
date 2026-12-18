@@ -4,6 +4,8 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import type { Researcher } from '../../types';
 import { directoryKpis } from '../../lib/staffDirectoryAggregates';
 import { fmtNumber, pctLabel } from '../../lib/format';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
 
 
 /**
@@ -26,7 +28,7 @@ export const KeyFiguresStrip: React.FC<{
     { label: t`ORCID`, value: pctLabel(k.orcidRate), hint: t`${fmtNumber(k.orcid)} records`, Icon: IdCard },
   ];
   return (
-    <div className="glass-card px-4 py-3 mb-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+    <Card className="px-4 py-3 mb-4 flex flex-wrap items-center gap-x-6 gap-y-3">
       {tiles.map(({ label, value, hint, Icon }) => (
         <div key={label} className="flex items-center gap-2.5 min-w-[140px]">
           <span className="shrink-0 w-8 h-8 rounded-xl grid place-items-center bg-accent/20 text-foreground dark:bg-accent/25">
@@ -40,15 +42,13 @@ export const KeyFiguresStrip: React.FC<{
         </div>
       ))}
       {onOpenDashboard && (
-        <button
-          type="button"
+        <Button size="sm"
           onClick={onOpenDashboard}
           title={t`Presence, employers, grades, gender balance, identifier coverage — in the dashboard`}
-          className="btn-pill !h-9 px-3 text-xs ml-auto"
-        >
+          className="ml-auto">
           <BarChart3 className="w-4 h-4" /> <Trans>All the headcount analyses</Trans>
-        </button>
+        </Button>
       )}
-    </div>
+    </Card>
   );
 };

@@ -21,6 +21,10 @@ données à exécuter au déploiement).
   stade.
 
 ### Modifié
+- **Liste du personnel : boutons, cartes et couleurs du design system, et ouverture d'une fiche au clavier.** Le nom
+  de chaque ligne est désormais un bouton (Tab puis Entrée ouvre la fiche), et les cases de sélection sont nommées
+  pour les lecteurs d'écran. L'en-tête, les actions groupées, les chiffres clés, la création d'un groupe et l'export
+  ABES reprennent les composants partagés ; libellés gris et pastilles suivent les couleurs du thème.
 - **Fiche chercheur : boutons, champs et cartes du design system.** Les actions de l'en-tête, les champs de saisie et
   les blocs de la fiche (identifiants, appartenances, suggestions, binômes, appels, suppression) reprennent les
   composants partagés ; les rouges, verts et orangés suivent les couleurs sémantiques en clair comme en sombre, et les

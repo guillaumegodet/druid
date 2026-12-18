@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { Button } from '../ui/button';
+import { Input } from '../ui/input';
 
 interface GroupModalProps {
   isOpen: boolean;
@@ -45,15 +47,12 @@ export const GroupModal: React.FC<GroupModalProps> = ({ isOpen, onClose, onConfi
         </div>
         <div className="px-6 py-5 space-y-4">
           <label className="block text-xs text-muted-foreground"><Trans>Group name</Trans></label>
-          <input
-            type="text"
+          <Input
             value={groupInput}
             onChange={(e) => setGroupInput(e.target.value)}
             list="existing-groups"
-            className="input-soft"
             placeholder={t`Select or create…`}
-            autoFocus
-          />
+            autoFocus />
           <datalist id="existing-groups">
             {allGroups.map(g => <option key={g} value={g} />)}
           </datalist>
@@ -62,8 +61,8 @@ export const GroupModal: React.FC<GroupModalProps> = ({ isOpen, onClose, onConfi
           </div>
         </div>
         <div className="px-6 py-4 border-t border-ink/5 dark:border-white/5 flex justify-end gap-2.5">
-          <button onClick={handleClose} className="btn-pill h-10"><Trans>Cancel</Trans></button>
-          <button onClick={handleConfirm} disabled={!groupInput.trim()} className="btn-pill-dark h-10 disabled:opacity-50"><Trans>Validate</Trans></button>
+          <Button onClick={handleClose}><Trans>Cancel</Trans></Button>
+          <Button variant="primary" onClick={handleConfirm} disabled={!groupInput.trim()}><Trans>Validate</Trans></Button>
         </div>
       </DialogContent>
     </Dialog>

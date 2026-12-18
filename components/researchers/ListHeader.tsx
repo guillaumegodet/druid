@@ -9,6 +9,7 @@ import { canUseEstablishmentTools, hasRole, isSuperAdmin } from '../../lib/auth'
 import { HelpButton } from '../HelpButton';
 import { VIEW_HELP } from '../../lib/helpLinks';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '../ui/dropdown-menu';
+import { Button, buttonVariants } from '../ui/button';
 
 interface ListHeaderProps {
   count: number;
@@ -69,7 +70,7 @@ export const ListHeader: React.FC<ListHeaderProps> = ({
 
       <div className="flex flex-wrap items-center gap-2.5">
         <DropdownMenu>
-          <DropdownMenuTrigger className="btn-pill">
+          <DropdownMenuTrigger className={buttonVariants({ size: 'lg' })}>
             <FileDown className="w-4 h-4" /> <Trans>Export</Trans>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-48">
@@ -86,7 +87,7 @@ export const ListHeader: React.FC<ListHeaderProps> = ({
             admin role AND institution right (hidden for a lab director/manager). */}
         {canSynchronize && (
           <DropdownMenu>
-            <DropdownMenuTrigger className="btn-pill">
+            <DropdownMenuTrigger className={buttonVariants({ size: 'lg' })}>
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} /> <Trans>Synchronise</Trans>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-72">
@@ -120,16 +121,16 @@ export const ListHeader: React.FC<ListHeaderProps> = ({
         )}
         {/* « À traiter » section: the caller passes the handler to super admins only. */}
         {onOpenDuplicates && (
-          <button onClick={onOpenDuplicates} className="btn-pill" title={t`Duplicates to merge or qualify, and tasks to carry out outside Druid (IdRef, ORCID, HAL…)`}>
+          <Button size="lg" onClick={onOpenDuplicates} title={t`Duplicates to merge or qualify, and tasks to carry out outside Druid (IdRef, ORCID, HAL…)`}>
             <ClipboardList className={`w-4 h-4 ${duplicatesCount > 0 ? 'text-destructive' : 'text-muted-foreground'}`} />
             <Trans>To process</Trans>
-            {duplicatesCount > 0 && <span className="ml-1 px-1.5 py-0.5 rounded-full bg-[rgba(231,111,154,.2)] text-destructive text-[11px] font-bold">{duplicatesCount}</span>}
-          </button>
+            {duplicatesCount > 0 && <span className="ml-1 px-1.5 py-0.5 rounded-full bg-destructive/15 text-destructive text-[11px] font-bold">{duplicatesCount}</span>}
+          </Button>
         )}
         {onNewResearcher && canCreate && (
-          <button onClick={onNewResearcher} className="btn-pill-dark">
+          <Button variant="primary" size="lg" onClick={onNewResearcher}>
             <Plus className="w-4 h-4" /> <Trans>New</Trans>
-          </button>
+          </Button>
         )}
       </div>
     </header>
