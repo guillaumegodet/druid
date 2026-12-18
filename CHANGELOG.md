@@ -21,6 +21,9 @@ données à exécuter au déploiement).
   stade.
 
 ### Modifié
+- **« Mon suivi » : boutons, champs, cartes et couleurs du design system.** Cartes du tableau de bord du correspondant,
+  confirmation de la liste, rattachement d'une arrivée et campagne qualité reprennent les composants partagés ; les
+  messages d'erreur et les jauges complètes suivent les couleurs du thème.
 - **« À traiter » : boutons, champs et couleurs du design system.** Tâches (fiche d'une tâche, suivi, courriel,
   réaffectation), doublons, journal des fusions, conflits d'import et de valeurs reprennent les composants partagés ;
   les pastilles de statut et les encadrés d'alerte suivent les couleurs du thème, et les textes secondaires gris clair

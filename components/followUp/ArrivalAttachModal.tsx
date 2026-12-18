@@ -13,6 +13,7 @@ import { todayIso } from '../../lib/dates';
 import { Button } from '../ui/button';
 import { ArrivalFields } from './ArrivalFields';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { NativeSelect } from '../ui/native-select';
 
 interface Props {
   arrival: LdapArrival;
@@ -93,13 +94,13 @@ export const ArrivalAttachModal: React.FC<Props> = ({ arrival, labs, structures,
           </p>
           <label className="flex flex-col gap-1">
             <span className="text-[12px] font-semibold text-foreground"><Trans>Lab</Trans></span>
-            <select className="input-soft" value={lab} disabled={busy || labs.length < 2}
+            <NativeSelect value={lab} disabled={busy || labs.length < 2}
               onChange={(e) => { setLab(e.target.value); setDraft((d) => ({ ...d, team: '', unknown: d.unknown.filter((f) => f !== 'team') })); }}>
               {labs.map((l) => <option key={l} value={l}>{l}</option>)}
-            </select>
+            </NativeSelect>
           </label>
           <ArrivalFields draft={draft} onChange={setDraft} fields={fields} teams={teams} disabled={busy} />
-          {error && <p className="text-[12px] text-[#b4412c] dark:text-[#ff9b85]">{error}</p>}
+          {error && <p className="text-[12px] text-destructive">{error}</p>}
         </div>
         <footer className="flex justify-end gap-2 px-6 py-4 border-t border-ink/5 dark:border-white/5">
           <Button disabled={busy} onClick={onClose}><Trans>Cancel</Trans></Button>

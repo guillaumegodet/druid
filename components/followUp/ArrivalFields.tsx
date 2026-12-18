@@ -4,6 +4,8 @@ import { MEMBERSHIP_TYPES, type MembershipType } from '../../types';
 import { MEMBERSHIP_LABELS } from '../../lib/researcherLabels';
 import { isAnswered, typedDate, type ArrivalDraft } from '../../lib/followUpActions';
 import type { UnknownField } from '../../lib/followUpQuality';
+import { Input } from '../ui/input';
+import { NativeSelect } from '../ui/native-select';
 
 interface Props {
   draft: ArrivalDraft;
@@ -45,27 +47,27 @@ export const ArrivalFields: React.FC<Props> = ({ draft, onChange, fields, teams,
       {fields.map((f) => {
         if (f === 'membership_type') {
           return row(f, <Trans>Membership type</Trans>,
-            <select value={draft.membershipType} disabled={disabled || unknown(f)} aria-invalid={missing(f)}
-              onChange={(e) => onChange({ ...draft, membershipType: e.target.value as MembershipType | '' })} className="input-soft !h-9 !w-56">
+            <NativeSelect value={draft.membershipType} disabled={disabled || unknown(f)} aria-invalid={missing(f)}
+              onChange={(e) => onChange({ ...draft, membershipType: e.target.value as MembershipType | '' })} className="h-9 w-56">
               <option value="">{t`— Choose —`}</option>
               {MEMBERSHIP_TYPES.map((m) => <option key={m} value={m}>{t(MEMBERSHIP_LABELS[m])}</option>)}
-            </select>);
+            </NativeSelect>);
         }
         if (f === 'arrival_date') {
           const value = typedDate(draft.arrivalDate);
           return row(f, <Trans>Arrival date</Trans>,
-            <input type="text" value={draft.arrivalDate} disabled={disabled || unknown(f)} placeholder={t`YYYY-MM or YYYY-MM-DD`}
-              onChange={(e) => onChange({ ...draft, arrivalDate: e.target.value })} className="input-soft !h-9 w-48" aria-invalid={missing(f)} />,
+            <Input value={draft.arrivalDate} disabled={disabled || unknown(f)} placeholder={t`YYYY-MM or YYYY-MM-DD`}
+              onChange={(e) => onChange({ ...draft, arrivalDate: e.target.value })} className="h-9 w-48" aria-invalid={missing(f)} />,
             !unknown(f) && draft.arrivalDate && missing(f)
               ? (value ? <Trans>The month is needed for an arrival since 2020.</Trans> : <Trans>Not a date.</Trans>)
               : <Trans>The month is enough; the year alone before 2020.</Trans>);
         }
         return row(f, <Trans>Team</Trans>,
-          <select value={draft.team} disabled={disabled || unknown(f)} aria-invalid={missing(f)}
-            onChange={(e) => onChange({ ...draft, team: e.target.value })} className="input-soft !h-9 !w-56">
+          <NativeSelect value={draft.team} disabled={disabled || unknown(f)} aria-invalid={missing(f)}
+            onChange={(e) => onChange({ ...draft, team: e.target.value })} className="h-9 w-56">
             <option value="">{t`— Choose —`}</option>
             {teams.map((team) => <option key={team} value={team}>{team}</option>)}
-          </select>);
+          </NativeSelect>);
       })}
     </div>
   );
