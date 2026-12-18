@@ -12,6 +12,14 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Ajouté
+- **L'assistant agit sur l'écran** : onglet « Cette page » de l'assistant, quand le modèle de langue ILaaS est configuré.
+  Sur le tableau de bord, il change d'onglet, de période, de structure ou de périmètre et filtre la liste des
+  publications. Partout, il ouvre une rubrique, ou la fiche d'un chercheur ou d'une structure trouvée par son nom ; s'il
+  y a plusieurs noms possibles, il demande lequel. Chaque action s'affiche dans la conversation, l'écran souligne ce qui
+  a changé et un bandeau permet d'annuler. Le panneau se cale à droite sur grand écran. Aucune écriture en base à ce
+  stade.
+
 ### Modifié
 - **Filtres de la liste du personnel et choix du pays : recherche dans la liste.** Les filtres à choix multiple
   (Labo, Équipe, Appartenance, Employeur, Corps-grade…) proposent un champ de recherche au-delà de huit valeurs

@@ -41,7 +41,9 @@ import { NewReportDialog } from './reports/NewReportDialog';
 import { reportsBackend } from './dashboard/report/reportsApi';
 import { restrictDataset } from './dashboard/report/restrictDataset';
 import { hasStaffAttributes } from './dashboard/staffAggregates';
-import { getRoles, isLockedByPlan } from '../lib/auth';
+import { getRoles, hasCapability, isLockedByPlan } from '../lib/auth';
+import { usePageAgent } from '../hooks/usePageAgent';
+import { buildDashboardAgent, type DashboardLiveState } from './dashboard/dashboardAgent';
 import { instanceLabel } from '../lib/instanceRuntime';
 import { withDerivedParents } from '../lib/structureHierarchy';
 import { Researcher, Structure, ViewState } from '../types';
@@ -194,7 +196,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     if (struct) setSlug(struct);
   }, [struct]);
 
-  const { data, loading, error } = useDashboardData(slug);
+  const { data, loading, error, forSlug } = useDashboardData(slug);
 
   // ── Corpus scope (like the Streamlit sidebar) ─────────────────────────────
   // « Affiliation » = all publications harvested for the structure;
@@ -340,6 +342,32 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     window.history.replaceState(null, '', `${window.location.pathname}?${p.toString()}`);
   }, [data, slug, tab, range, scope]);
 
+  // The dashboard as seen by the assistant (« This page » mode, components/dashboard/dashboardAgent.ts).
+  const liveRef = useRef<DashboardLiveState>({ loadedSlug: null, loading: true });
+  liveRef.current = { loadedSlug: forSlug, loading };
+  usePageAgent(hasCapability('HAS_PAGE_CHAT') ? buildDashboardAgent({
+    slug,
+    slugs,
+    groupSlugs,
+    structures: structures ?? [],
+    institution: slugs.includes(DEFAULT_STRUCT) ? { slug: DEFAULT_STRUCT, label: instanceLabel() || DEFAULT_STRUCT } : null,
+    structureLabel: data?.lab ?? null,
+    loading,
+    tab,
+    visibleTabs: families.flatMap((f) => f.tabs.filter((x) => !lockedTabs.has(x.key)).map((x) => ({ key: x.key, label: t(x.label) }))),
+    goTo,
+    range,
+    bounds,
+    setRange,
+    scope,
+    canScopeHeadcount,
+    setScope,
+    setSlug,
+    listFilters,
+    setListFilters,
+    live: () => liveRef.current,
+  }) : null);
+
   // Headline figures of the « Explore » cards (overview): one pass over the period.
   const exploreFigures = useMemo(() => {
     if (!scopedData) return {};
@@ -401,7 +429,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             <p className="text-sm text-muted-foreground truncate">{data.name}</p>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3" data-agent-target="dashboard-controls">
           {slugs.length > 1 && (
             <select
               className="input-soft !w-auto py-1.5 pr-7 text-sm font-semibold cursor-pointer"
@@ -493,7 +521,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       </div>
 
       {/* Navigation: families, then the views of the active family */}
-      <nav aria-label={t`Analyses`} className="flex flex-col gap-2">
+      <nav aria-label={t`Analyses`} className="flex flex-col gap-2" data-agent-target="dashboard-nav">
         <div className="flex flex-wrap items-center gap-1.5">
           {families.map((f) => {
             const Icon = FAMILY_ICONS[f.key];

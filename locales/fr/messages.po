@@ -19556,3 +19556,89 @@ msgstr "Que dois-je faire sur cet écran ?"
 #: components/chat/PageChat.tsx:207
 msgid "Request to the assistant"
 msgstr "Demande à l’assistant"
+
+#: components/dashboard/dashboardAgent.ts:93
+msgid "Open a dashboard tab"
+msgstr "Ouvrir un onglet du tableau de bord"
+
+#: components/dashboard/dashboardAgent.ts:102
+msgid "tab « {label} » opened"
+msgstr "onglet « {label} » ouvert"
+
+#: components/dashboard/dashboardAgent.ts:109
+msgid "Change the period"
+msgstr "Changer la période"
+
+#. placeholder {0}: range.start
+#. placeholder {1}: range.end
+#: components/dashboard/dashboardAgent.ts:124
+msgid "period {0}–{1}"
+msgstr "période {0}–{1}"
+
+#: components/dashboard/dashboardAgent.ts:133
+msgid "Change the structure"
+msgstr "Changer de structure"
+
+#: components/dashboard/dashboardAgent.ts:148
+#: components/dashboard/dashboardAgent.ts:150
+msgid "dashboard of {target}"
+msgstr "tableau de bord de {target}"
+
+#: components/dashboard/dashboardAgent.ts:158
+msgid "Change the scope of the corpus"
+msgstr "Changer le périmètre du corpus"
+
+#: components/dashboard/dashboardAgent.ts:167
+msgid "scope: headcount"
+msgstr "périmètre : effectifs"
+
+#: components/dashboard/dashboardAgent.ts:167
+msgid "scope: affiliation"
+msgstr "périmètre : affiliation"
+
+#: components/dashboard/dashboardAgent.ts:175
+msgid "Filter the publication list"
+msgstr "Filtrer la liste des publications"
+
+#: components/dashboard/dashboardAgent.ts:200
+msgid "publication list filtered"
+msgstr "liste des publications filtrée"
+
+#: components/dashboard/dashboardAgent.ts:224
+msgid "Show the impact since 2020"
+msgstr "Montre l’impact depuis 2020"
+
+#: components/dashboard/dashboardAgent.ts:225
+msgid "Open the international collaborations"
+msgstr "Ouvre les collaborations internationales"
+
+#: components/dashboard/dashboardAgent.ts:226
+msgid "Open-access publications of the last year"
+msgstr "Publications en accès ouvert de l’an dernier"
+
+#: lib/globalPageActions.ts:77
+msgid "Open a section"
+msgstr "Ouvrir une rubrique"
+
+#: lib/globalPageActions.ts:84
+msgid "section opened"
+msgstr "rubrique ouverte"
+
+#: lib/globalPageActions.ts:90
+msgid "Open a researcher's record"
+msgstr "Ouvrir la fiche d’un chercheur"
+
+#. placeholder {0}: found[0].acronym
+#. placeholder {0}: researcherLabel(found[0])
+#: lib/globalPageActions.ts:102
+#: lib/globalPageActions.ts:120
+msgid "record of {0} opened"
+msgstr "fiche de {0} ouverte"
+
+#: lib/globalPageActions.ts:108
+msgid "Open a structure's record"
+msgstr "Ouvrir la fiche d’une structure"
+
+#: lib/globalPageActions.ts:126
+msgid "Find the help page"
+msgstr "Trouver la page d’aide"
