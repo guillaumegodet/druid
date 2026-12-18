@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLingui } from '@lingui/react/macro';
 import { KeyFiguresStrip } from './researchers/KeyFiguresStrip';
 import { Researcher, type Structure } from '../types';
@@ -18,6 +18,9 @@ import { manualResearchDutyProvenance } from '../lib/researchDutyFilter';
 import { fetchAffiliationSignals, isProbableDeparture, withCurrentKeys, type AhSignalsByKey } from '../lib/affiliationHistory';
 import { showNotice } from '../lib/confirm';
 import { Card } from './ui/card';
+import { usePageAgent } from '../hooks/usePageAgent';
+import { buildResearcherListAgent, type ListRow, type ResearcherListLive } from './researchers/researcherListAgent';
+import { primaryTeams } from '../lib/teamFilter';
 
 /**
  * Props of the ResearcherList component
@@ -176,6 +179,34 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
     }
   };
 
+  // The list as seen by the assistant (« This page » mode): filters and sort, read again after the next render.
+  const rowOf = (r: Researcher): ListRow => ({
+    name: r.displayName,
+    lab: r.affiliations.find((a) => a.isPrimary)?.structureName || '',
+    presence: r.presence ?? '',
+  });
+  const liveRef = useRef<ResearcherListLive>({ filters: filters.filterState, count: 0, rows: [] });
+  liveRef.current = { filters: filters.filterState, count: filters.sortedResearchers.length, rows: filters.sortedResearchers.slice(0, 10).map(rowOf) };
+  usePageAgent(hasCapability('HAS_PAGE_CHAT') && !loading ? buildResearcherListAgent({
+    filters: filters.filterState,
+    applyFilters: filters.applyFilters,
+    sort: filters.sortConfig,
+    setSort: filters.setSortConfig,
+    count: filters.sortedResearchers.length,
+    page: filters.currentPage,
+    totalPages: filters.totalPages,
+    rows: liveRef.current.rows,
+    labs: filters.labs,
+    employers: filters.employers,
+    grades: filters.grades,
+    teamsOf: (labs) => Array.from(new Set(researchers
+      .filter((r) => !labs.length || labs.includes(r.affiliations.find((a) => a.isPrimary)?.structureName || ''))
+      .flatMap((r) => primaryTeams(r)))).sort((a, b) => a.localeCompare(b)),
+    hasPresence: hasCapability('HAS_PRESENCE'),
+    hasCareerPath: !!filters.parcoursCount,
+    live: () => liveRef.current,
+  }) : null);
+
   const { compact, onScrollCapture } = useCompactHeader();
   return (
     <div className="flex flex-col h-full relative" onScrollCapture={onScrollCapture}>
@@ -222,6 +253,7 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
           onOpenDashboard={onOpenStaffDashboard ? () => onOpenStaffDashboard(filters.filterLabs.length === 1 ? filters.filterLabs[0] : null) : undefined}
         />
 
+        <div data-agent-target="researcher-filters">
         <FilterPanel
           searchTerm={filters.searchTerm}
           onSearchChange={filters.updateSearch}
@@ -271,8 +303,9 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
           onMergeResearchers={onMergeResearchers}
           onSetNoResearchDuty={canWrite() ? handleSetNoResearchDuty : undefined}
         />
+        </div>
 
-        <Card className="overflow-hidden">
+        <Card className="overflow-hidden" data-agent-target="researcher-table">
           <ResearcherTable
             researchers={filters.paginatedResearchers}
             selectedIds={selectedIds}
