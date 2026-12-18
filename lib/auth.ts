@@ -44,6 +44,9 @@ interface DruidCapabilities {
   /** « Aide Druid » tab of the assistant: answers from the help centre pages through ILAAS
    * (/api/help-chat, help/README.md). */
   HAS_HELP_CHAT: boolean;
+  /** « Cette page » mode of the assistant: it acts on the screen on display (/api/page-chat, ILAAS with tool
+   * calls; components/chat/PageChat.tsx). */
+  HAS_PAGE_CHAT: boolean;
   /** Export to the SoVisu+/cdb directory bridge (structures.csv, people.csv). */
   HAS_SOVISU_EXPORT: boolean;
   /** The server runtime can start long-running child scripts
@@ -129,6 +132,7 @@ const EMPTY_CAPABILITIES: DruidCapabilities = {
   HAS_ETL_API: false,
   HAS_PIPELINES_CHAT: false,
   HAS_HELP_CHAT: false,
+  HAS_PAGE_CHAT: false,
   HAS_SOVISU_EXPORT: false,
   HAS_SERVER_JOBS: false,
   HAS_BENCHMARK: false,

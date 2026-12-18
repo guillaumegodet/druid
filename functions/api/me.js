@@ -43,6 +43,7 @@ export const CAPABILITIES = {
   HAS_ETL_API: false,
   HAS_PIPELINES_CHAT: false,
   HAS_HELP_CHAT: false,
+  HAS_PAGE_CHAT: false,
   HAS_SOVISU_EXPORT: false,
   HAS_SERVER_JOBS: false,
   HAS_BENCHMARK: false,

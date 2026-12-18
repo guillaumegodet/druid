@@ -8,6 +8,8 @@ interface State {
   data: DashboardDataset | null;
   loading: boolean;
   error: string | null;
+  /** Structure the state belongs to: until the effect has run for a new slug, the state is still the former one's. */
+  forSlug: string | null;
 }
 
 // Bounded to avoid unlimited growth in a session that visits many structures
@@ -49,35 +51,35 @@ export function useDashboardData(
   slug: string | null,
   { isPublic = false }: { isPublic?: boolean } = {},
 ): State {
-  const [state, setState] = useState<State>({ data: null, loading: !!slug, error: null });
+  const [state, setState] = useState<State>({ data: null, loading: !!slug, error: null, forSlug: null });
 
   useEffect(() => {
     if (!slug) {
-      setState({ data: null, loading: false, error: null });
+      setState({ data: null, loading: false, error: null, forSlug: null });
       return;
     }
     const cached = cache.get(slug);
     if (cached) {
       cacheSet(slug, cached); // refreshes the LRU position
-      setState({ data: cached, loading: false, error: null });
+      setState({ data: cached, loading: false, error: null, forSlug: slug });
       return;
     }
     let cancelled = false;
-    setState({ data: null, loading: true, error: null });
+    setState({ data: null, loading: true, error: null, forSlug: slug });
     // druid-biblio API first, then the static asset embedded in the build (Cloudflare instances).
     fetchDashboardData<DashboardDataset>(slug, isPublic)
       .then((json) => {
         if (cancelled) return;
         if (!json) {
-          setState({ data: null, loading: false, error: 'no-data' });
+          setState({ data: null, loading: false, error: 'no-data', forSlug: slug });
           return;
         }
         const dataset = neutralizeEditorialEntries(json);
         cacheSet(slug, dataset);
-        setState({ data: dataset, loading: false, error: null });
+        setState({ data: dataset, loading: false, error: null, forSlug: slug });
       })
       .catch((err: Error) => {
-        if (!cancelled) setState({ data: null, loading: false, error: apiErrorText(err) });
+        if (!cancelled) setState({ data: null, loading: false, error: apiErrorText(err), forSlug: slug });
       });
     return () => {
       cancelled = true;

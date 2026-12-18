@@ -60,6 +60,9 @@ import { StructuresLdapReview } from './components/structures/StructuresLdapRevi
 import { ReliableListReview } from './components/researchers/ReliableListReview';
 import { SiteImportReview } from './components/researchers/SiteImportReview';
 import { PeopleFileImport } from './components/researchers/PeopleFileImport';
+import { useGlobalPageActions } from './hooks/usePageAgent';
+import { buildGlobalActions, type ViewKey } from './lib/globalPageActions';
+import { helpUrl, VIEW_HELP } from './lib/helpLinks';
 import { toMembershipEntries, type ReliableListDiff } from './lib/reliableList';
 import { fetchDashboardStructures } from './lib/dashboardSource';
 import { findResearcherByUrlId } from './lib/researcherUrlId';
@@ -70,7 +73,7 @@ import { showNotice } from './lib/confirm';
  * @description Main entry point of the Druid application.
  */
 function App() {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
   const [currentView, setCurrentView] = useState<ViewState>(ViewState.RESEARCHERS_LIST);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   
@@ -1122,6 +1125,27 @@ function App() {
         return <div><Trans>View not found</Trans></div>;
     }
   };
+
+  // Actions of the assistant on every screen (lib/globalPageActions.ts): the sections of the menu, the records in
+  // the loaded scope. Rebuilt at each render; the hook keeps the registration and reads the latest functions.
+  const assistantViews: ViewKey[] = [
+    ...(canSeeFollowUp() ? (['follow_up'] as const) : []),
+    'people',
+    ...(tasksListEnabled ? (['tasks'] as const) : []),
+    ...(canUseEstablishmentTools() ? (['structures', 'alignment'] as const) : []),
+    ...(isSuperAdmin() ? (['groups'] as const) : []),
+    'dashboard',
+    ...(isLockedByPlan('reports') ? [] : (['reports'] as const)),
+  ];
+  useGlobalPageActions(hasCapability('HAS_PAGE_CHAT') ? buildGlobalActions({
+    views: assistantViews,
+    openView: (view) => setViewAndUrl(view),
+    researchers,
+    openResearcher: (r) => handleResearcherSelect(r),
+    structures: canUseEstablishmentTools() ? structures : [],
+    openStructure: handleStructureSelect,
+    helpUrl: (view) => helpUrl(VIEW_HELP[view], i18n.locale),
+  }) : null);
 
   return (
     <MainLayout
