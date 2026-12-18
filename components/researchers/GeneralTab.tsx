@@ -472,7 +472,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
                 onChange={(d) => onUpdateField('birthDate', d)}
                 disabled={researcher.ldapFields?.includes('birthDate')}
                 title={t`Date of birth: YYYY-MM-DD, or YYYY-MM / YYYY when only the month or the year is known.`}
-                className={`input-soft${researcher.ldapFields?.includes('birthDate') ? ' opacity-60 cursor-not-allowed' : ''}`}
+                className={`input-soft ${researcher.ldapFields?.includes('birthDate') ? 'opacity-60 cursor-not-allowed' : ''}`}
                 wrapperClassName="w-full"
               />
             </div>

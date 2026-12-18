@@ -199,7 +199,7 @@ export const AffiliationHistorySection: React.FC<Props> = ({ researcher, onUpdat
         </div>
         {key && (
           <button type="button" onClick={refresh} disabled={refreshing} className="btn-pill text-[13px] disabled:opacity-50" title={t`Recompute now from the identifiers of the record (about ten seconds)`}>
-            <RefreshCw className={`w-4 h-4${refreshing ? ' animate-spin' : ''}`} /> {refreshing ? t`Computing…` : t`Refresh`}
+            <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} /> {refreshing ? t`Computing…` : t`Refresh`}
           </button>
         )}
       </div>

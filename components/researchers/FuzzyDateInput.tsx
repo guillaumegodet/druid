@@ -78,7 +78,7 @@ export const FuzzyDateInput: React.FC<FuzzyDateInputProps> = ({
         onFocus={() => { focused.current = true; }}
         onBlur={() => { focused.current = false; commit(text); }}
         onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); commit(text); } }}
-        className={`${className} w-full pr-8${invalid ? ' !border-[#e05a5a] !text-[#e05a5a]' : ''}`}
+        className={`${className} w-full pr-8 ${invalid ? ' !border-[#e05a5a] !text-[#e05a5a]' : ''}`}
       />
       <button
         type="button"

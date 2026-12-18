@@ -340,7 +340,7 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
               <button
                 type="button"
                 onClick={downloadCsv}
-                className={`${canExportFeedback ? '' : 'ml-auto '}inline-flex items-center gap-1 text-xs text-muted dark:text-[#c3beb0] hover:underline cursor-pointer`}
+                className={`${canExportFeedback ? '' : 'ml-auto'} inline-flex items-center gap-1 text-xs text-muted dark:text-[#c3beb0] hover:underline cursor-pointer`}
               >
                 <Download className="w-3.5 h-3.5" /> <Trans>Suggestions (CSV)</Trans>
               </button>
