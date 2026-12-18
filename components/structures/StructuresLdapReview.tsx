@@ -74,7 +74,7 @@ export const StructuresLdapReview: React.FC<Props> = ({ diff, applying = false, 
                 {diff.aMettreAJour.map((r) => (
                   <div key={r.id} className={`rounded-card p-4 transition-colors ${selUpd.has(r.id) ? 'bg-white/70 dark:bg-white/10 backdrop-blur-xl border border-white/70 dark:border-white/10 shadow-soft' : 'bg-white/30 dark:bg-white/[.03] border border-ink/5 dark:border-white/5 opacity-60'}`}>
                     <div className="flex items-baseline gap-2 mb-2">
-                      <button onClick={() => toggle(selUpd, setSelUpd, r.id)} className="self-center text-muted-foreground hover:text-foreground">{selUpd.has(r.id) ? <CheckSquare className="w-4 h-4" /> : <Square className="w-4 h-4" />}</button>
+                      <button onClick={() => toggle(selUpd, setSelUpd, r.id)} role="checkbox" aria-checked={selUpd.has(r.id)} aria-label={t`Select`} className="self-center text-muted-foreground hover:text-foreground">{selUpd.has(r.id) ? <CheckSquare className="w-4 h-4" /> : <Square className="w-4 h-4" />}</button>
                       <span className="font-disp text-[15px] font-semibold text-foreground">{r.displayName || '—'}</span>
                       {r.rattachement && <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-[11px] font-semibold text-ink dark:text-[#e7e2d6]"><span className="w-1.5 h-1.5 rounded-full bg-[#20a4a4]" />{r.rattachement}</span>}
                       <span className="text-[11px] font-mono text-muted-faint">{r.local_id} · {r.id}</span>

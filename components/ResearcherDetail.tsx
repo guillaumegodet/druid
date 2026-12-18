@@ -25,6 +25,7 @@ import { VIEW_HELP } from '../lib/helpLinks';
 import { fetchLdapPerson, prefillFromLdap } from '../lib/ldapPerson';
 import type { LdapLookupOutcome } from './researchers/LdapUidLookup';
 import { Dialog, DialogContent, DialogTitle } from './ui/dialog';
+import { Tooltip } from './ui/tooltip';
 
 
 /** Status badge overlaid on the hero photo (photo background → opaque pills). */
@@ -231,13 +232,13 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
         {/* Top row: round back button + breadcrumb + pill actions */}
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-5">
           <div className="flex items-center gap-4 min-w-0">
-            <button
+            <Tooltip label={t`Back to the list`}><button
               onClick={onBack}
-              title={t`Back to the list`}
+              aria-label={t`Back to the list`}
               className="w-11 h-11 shrink-0 rounded-full bg-white/80 dark:bg-white/10 border border-white/90 dark:border-white/15 flex items-center justify-center text-foreground hover:bg-white dark:hover:bg-white/15 transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
-            </button>
+            </button></Tooltip>
             <div className="text-sm text-muted-foreground truncate">
               <Trans>People</Trans> <span className="text-muted-faint">/</span>{' '}
               <span className="text-foreground font-semibold">{researcher.lastName} {researcher.firstName}</span>
@@ -324,15 +325,15 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
             {/* Readability veil + overlaid content */}
             <div className="absolute inset-0 bg-linear-to-b/srgb from-transparent via-transparent to-[rgba(20,16,6,.82)] pointer-events-none"></div>
             {/* « modifier » icon → photo URL input */}
-            <button
+            <Tooltip label={t`Edit photo (URL)`}><button
               type="button"
               onClick={openPhotoEdit}
-              title={t`Edit photo (URL)`}
+
               aria-label={t`Edit photo (URL)`}
               className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 text-white border border-white/30 backdrop-blur-xs flex items-center justify-center transition-colors"
             >
               <Pencil className="w-4 h-4" />
-            </button>
+            </button></Tooltip>
             {localResearcher.photoUrl && photoError && (
               <span className="absolute top-3 left-3 inline-flex items-center gap-1 h-7 px-2.5 rounded-full text-[11px] font-semibold text-white bg-[rgba(214,69,69,.85)] border border-white/25" title={localResearcher.photoUrl}>
                 <ImageOff className="w-3.5 h-3.5" /> <Trans>Photo unavailable</Trans>

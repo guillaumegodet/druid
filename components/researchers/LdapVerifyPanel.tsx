@@ -3,6 +3,7 @@ import { ArrowRight, RefreshCw, AlertTriangle, UserMinus, Save, CheckSquare, Squ
 import type { LdapDiff } from '../../lib/gristService';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { fmtDateTime } from '../../lib/format';
+import { Tooltip } from '../ui/tooltip';
 
 /**
  * « Vérifier les existants » tab of the LDAP alignment (docs/domaines/ldap.md): « À mettre à jour » sections
@@ -107,9 +108,9 @@ export const LdapVerifyPanel: React.FC<Props> = ({ diff, progress, applying = fa
                       : 'bg-white/30 dark:bg-white/[.03] border border-ink/5 dark:border-white/5 opacity-60'
                 }`}>
                   <div className="flex items-baseline gap-2 mb-2">
-                    <button onClick={() => toggle(r.id)} className="self-center text-muted-foreground hover:text-foreground" title={t`Include / exclude`}>
+                    <Tooltip label={t`Include / exclude`}><button onClick={() => toggle(r.id)} className="self-center text-muted-foreground hover:text-foreground" aria-label={t`Include / exclude`}>
                       {selected.has(r.id) ? <CheckSquare className="w-4 h-4" /> : <Square className="w-4 h-4" />}
-                    </button>
+                    </button></Tooltip>
                     <span className="font-disp text-[15px] font-semibold text-foreground">{r.displayName || '—'}</span>
                     {r.labo !== undefined && (
                       <span title={t`Person present on several directory rows: row for this lab`} className="px-2 py-0.5 rounded-full bg-white/60 dark:bg-white/5 border border-border text-[11px] font-semibold text-muted-foreground">{r.labo || '∅'}</span>

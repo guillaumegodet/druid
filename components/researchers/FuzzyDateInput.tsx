@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { CalendarDays } from 'lucide-react';
 import { useLingui } from '@lingui/react/macro';
 import { normalizeFuzzyDate } from '../../lib/dates';
+import { Tooltip } from '../ui/tooltip';
 
 interface FuzzyDateInputProps {
   /** Canonical fuzzy date (`YYYY`, `YYYY-MM`, `YYYY-MM-DD`) or `''`. */
@@ -80,16 +81,16 @@ export const FuzzyDateInput: React.FC<FuzzyDateInputProps> = ({
         onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); commit(text); } }}
         className={`${className} w-full pr-8 ${invalid ? ' !border-[#e05a5a] !text-[#e05a5a]' : ''}`}
       />
-      <button
+      <Tooltip label={t`Pick a full date from the calendar`}><button
         type="button"
         tabIndex={-1}
         disabled={disabled}
         onClick={openPicker}
-        title={t`Pick a full date from the calendar`}
+        aria-label={t`Pick a full date from the calendar`}
         className={`absolute right-1.5 p-0.5 rounded-sm transition-colors ${dark ? 'text-white/45 hover:text-accent' : 'text-muted-faint hover:text-foreground dark:text-[#8f897c]'} disabled:opacity-40`}
       >
         <CalendarDays className="w-3.5 h-3.5" />
-      </button>
+      </button></Tooltip>
       {/* Native picker, kept rendered (zero size) so showPicker() is allowed. */}
       <input
         ref={pickerRef}

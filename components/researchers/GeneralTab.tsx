@@ -16,6 +16,7 @@ import { halIdNumSearchUrl, promoteHalIdNum, secondaryHalIdNums } from '../../li
 import { isResearchDutyUnverified, manualResearchDutyProvenance } from '../../lib/researchDutyFilter';
 import { getUserInfo } from '../../lib/auth';
 import { Trans, useLingui } from '@lingui/react/macro';
+import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
 
 /**
  * Source of a field merged by source (docs/decisions/0010-provenance-par-champ.md): where the shown value comes from,
@@ -72,19 +73,18 @@ const ProvenanceBadge: React.FC<{
       : k === 'overridden' ? t`less trusted` : '');
   return (
     <span className="relative inline-flex items-center gap-1">
-      <button type="button" onClick={toggle} title={title} aria-expanded={open}
+      <Popover open={open} onOpenChange={(next) => { if (next !== open) void toggle(); }}>
+      <PopoverTrigger title={title}
         className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase bg-violet/10 text-violet dark:bg-violet-light/15 dark:text-violet-light hover:bg-violet/20">
         {label}
-      </button>
+      </PopoverTrigger>
       {provenance.conflicts > 0 && (
         <span title={t`A source changed its value since the correction: to review in To do › Source conflicts.`}
           className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
           <AlertTriangle className="w-2.5 h-2.5" />{t({ message: 'To review', context: 'needs rework' })}
         </span>
       )}
-      {open && (
-        <div role="dialog" aria-label={t`Sources of the value`}
-          className="absolute left-0 top-full mt-1 z-20 w-72 rounded-xl border border-ink/10 dark:border-white/15 bg-white dark:bg-[#24221f] shadow-lg p-3 text-[12px] normal-case font-normal">
+      <PopoverContent aria-label={t`Sources of the value`} sideOffset={4} className="w-72 p-3 text-[12px] normal-case font-normal">
           <div className="flex items-center justify-between mb-2">
             <span className="font-semibold text-foreground"><Trans>Sources of the value</Trans></span>
             <button type="button" onClick={() => setOpen(false)} aria-label={t`Close`} className="text-muted-foreground hover:text-ink"><X className="w-3.5 h-3.5" /></button>
@@ -110,8 +110,8 @@ const ProvenanceBadge: React.FC<{
               <Undo2 className="w-3 h-3" /> <Trans>Back to the sources</Trans>
             </button>
           )}
-        </div>
-      )}
+      </PopoverContent>
+      </Popover>
     </span>
   );
 };

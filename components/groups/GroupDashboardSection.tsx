@@ -12,6 +12,7 @@ import {
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { apiErrorText, translateApiError } from '../../lib/apiErrors';
 import { askConfirm } from '../../lib/confirm';
+import { Tooltip } from '../ui/tooltip';
 
 const POLL_MS = 4000;
 const currentYear = new Date().getFullYear();
@@ -181,14 +182,14 @@ export const GroupDashboardSection: React.FC<{
               <button type="button" className="btn-pill" onClick={() => onOpenDashboard(slug)}>
                 <BarChart3 className="w-4 h-4" /> <Trans>View the dashboard</Trans>
               </button>
-              <button
+              <Tooltip label={t`Delete the dashboard`}><button
                 type="button"
                 onClick={() => void remove()}
-                title={t`Delete the dashboard`}
+                aria-label={t`Delete the dashboard`}
                 className="text-muted-faint hover:text-[#d64545] transition-colors"
               >
                 <Trash2 className="w-4 h-4" />
-              </button>
+              </button></Tooltip>
             </>
           )}
         </div>

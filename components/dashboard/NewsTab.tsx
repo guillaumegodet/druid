@@ -30,6 +30,7 @@ import { fetchStaticNews } from '../../lib/dashboardSource';
 import { saveCsv } from '../../lib/download';
 import { fmtDate } from '../../lib/format';
 import { Pager, paginate } from './Pager';
+import { Tooltip } from '../ui/tooltip';
 
 // « Publications » / « Médias » toggle of the « Veille » tab (live OpenAlex monitoring
 // on one side, media_watch media mentions on the other).
@@ -733,14 +734,14 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
                           <ExternalLink className="w-4 h-4" />
                         </a>
                       )}
-                      <button
+                      <Tooltip label={tr`Generate a LinkedIn / X post draft`}><button
                         type="button"
                         onClick={() => openPost(it)}
-                        title={tr`Generate a LinkedIn / X post draft`}
+                        aria-label={tr`Generate a LinkedIn / X post draft`}
                         className="inline-flex p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-ink/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
                       >
                         <Megaphone className="w-4 h-4" />
-                      </button>
+                      </button></Tooltip>
                     </td>
                   </tr>
                 );

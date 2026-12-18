@@ -6,6 +6,7 @@ import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { i18n } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { translateApiError } from '../../lib/apiErrors';
+import { Tooltip } from '../ui/tooltip';
 
 /** Progress tracking of the LDAP search (/api/sync-ldap-candidates-progress endpoint). */
 export interface LdapCandProgress {
@@ -178,9 +179,9 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
                     <thead className="border-b border-ink/5 dark:border-white/5">
                       <tr className="text-left text-[11.5px] font-bold uppercase tracking-[.09em] text-muted-foreground">
                         <th className="px-4 py-3 w-10">
-                          <button onClick={toggleAll} title={t`Check / uncheck all`} className="text-muted-foreground hover:text-foreground">
+                          <Tooltip label={t`Check / uncheck all`}><button onClick={toggleAll} aria-label={t`Check / uncheck all`} className="text-muted-foreground hover:text-foreground">
                             {allSelected ? <CheckSquare className="w-4 h-4" /> : <Square className="w-4 h-4" />}
-                          </button>
+                          </button></Tooltip>
                         </th>
                         <th className="px-4 py-3"><Trans>Record (no uid)</Trans></th>
                         <th className="px-4 py-3"><Trans>Match</Trans></th>
@@ -199,7 +200,7 @@ export const LdapCandidatesPage: React.FC<Props> = ({ diff, progress, applying, 
                         return (
                           <tr key={p.gristRowId} className="border-b border-ink/5 dark:border-white/5 hover:bg-accent/10 transition-colors">
                             <td className="px-4 py-3">
-                              <button onClick={() => toggle(p.gristRowId)}>
+                              <button onClick={() => toggle(p.gristRowId)} role="checkbox" aria-checked={checked} aria-label={t`Select`}>
                                 {checked ? <CheckSquare className="w-4 h-4 text-ink dark:text-accent" /> : <Square className="w-4 h-4 text-muted-faint" />}
                               </button>
                             </td>

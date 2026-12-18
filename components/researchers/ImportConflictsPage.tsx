@@ -9,6 +9,7 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { StatCard } from './alignAtoms';
 import { Button } from '../ui/button';
 import { Spinner } from '../ui/spinner';
+import { Tooltip } from '../ui/tooltip';
 
 interface Props {
   tables: ConflictTable[];
@@ -218,14 +219,14 @@ export const ImportConflictsPage: React.FC<Props> = ({ tables, onResolved }) => 
                                     placeholder={isDateField(c.field) ? t`dd/mm/yyyy, mm/yyyy or yyyy` : ''}
                                     className="input-soft !h-8 !py-1 text-[12px] w-44"
                                   />
-                                  <button type="button" disabled={busy} onClick={() => resolve([{ id: c.id, choice: 'other', value: other[c.id] ?? c.imported }])} className="btn-pill h-8 text-[12px]"><Check className="w-3.5 h-3.5" /></button>
+                                  <Tooltip label={t`Apply`}><button type="button" disabled={busy} onClick={() => resolve([{ id: c.id, choice: 'other', value: other[c.id] ?? c.imported }])} aria-label={t`Apply`} className="btn-pill h-8 text-[12px]"><Check className="w-3.5 h-3.5" /></button></Tooltip>
                                   <button type="button" onClick={() => setEditing(null)} className="btn-pill h-8 text-[12px]" title={t`Cancel`}>×</button>
                                 </span>
                               ) : (
                                 <span className="inline-flex flex-wrap justify-end gap-1.5">
                                   <button type="button" disabled={busy} onClick={() => resolve([{ id: c.id, choice: 'current' }])} className="btn-pill h-8 text-[12px]" title={t`Keep the current value`}><Undo2 className="w-3.5 h-3.5" /> <Trans>Keep</Trans></button>
                                   <button type="button" disabled={busy} onClick={() => resolve([{ id: c.id, choice: 'import' }])} className="btn-pill h-8 text-[12px]" title={t`Write the ${source} value in the record`}><Check className="w-3.5 h-3.5" /> <Trans>Take {source}</Trans></button>
-                                  <button type="button" disabled={busy} onClick={() => setEditing(c.id)} className="btn-pill h-8 text-[12px]" title={t`Type another value`}><PenLine className="w-3.5 h-3.5" /></button>
+                                  <Tooltip label={t`Type another value`}><button type="button" disabled={busy} onClick={() => setEditing(c.id)} className="btn-pill h-8 text-[12px]" aria-label={t`Type another value`}><PenLine className="w-3.5 h-3.5" /></button></Tooltip>
                                 </span>
                               )}
                             </td>

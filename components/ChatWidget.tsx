@@ -5,6 +5,7 @@ import { i18n } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { hasCapability } from '../lib/auth';
 import { Tabs, TabsList, TabsTrigger } from './ui/tabs';
+import { Tooltip } from './ui/tooltip';
 
 /**
  * « Assistant CRISalid » chat widget — floating button at the bottom right,
@@ -353,14 +354,14 @@ export const ChatWidget: React.FC = () => {
 
   if (!open) {
     return (
-      <button
+      <Tooltip label={t`CRISalid assistant`}><button
         onClick={() => setOpen(true)}
-        title={t`CRISalid assistant`}
+
         aria-label={t`Open the CRISalid assistant`}
         className="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-accent hover:bg-accent-strong text-ink border border-white/60 shadow-soft-lg flex items-center justify-center transition-transform hover:scale-105"
       >
         <MessageCircle size={24} strokeWidth={2.2} />
-      </button>
+      </button></Tooltip>
     );
   }
 
@@ -385,13 +386,13 @@ export const ChatWidget: React.FC = () => {
                 : <Trans>publications, laboratories, areas of expertise</Trans>}
           </p>
         </div>
-        <button
+        <Tooltip label={t`New conversation`}><button
           onClick={reset}
-          title={t`New conversation`}
+          aria-label={t`New conversation`}
           className="w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground dark:text-[#c9c4b6] hover:bg-ink/5 dark:hover:bg-white/10 transition-colors"
         >
           <RotateCcw size={15} />
-        </button>
+        </button></Tooltip>
         <button
           onClick={() => setOpen(false)}
           title={t`Minimise`}
@@ -527,23 +528,23 @@ export const ChatWidget: React.FC = () => {
             className="flex-1 resize-none max-h-28 rounded-xl bg-white dark:bg-white/10 border border-ink/10 dark:border-white/15 px-3 py-2 text-[13px] font-semibold outline-hidden focus:border-accent-strong placeholder:text-muted-faint"
           />
           {streaming ? (
-            <button
+            <Tooltip label={t`Stop the answer`}><button
               type="button"
               onClick={stop}
-              title={t`Stop the answer`}
+              aria-label={t`Stop the answer`}
               className="w-10 h-10 shrink-0 rounded-full bg-ink text-white dark:bg-white/15 dark:text-[#f5f2ea] flex items-center justify-center hover:opacity-85 transition-opacity"
             >
               <Square size={15} />
-            </button>
+            </button></Tooltip>
           ) : (
-            <button
+            <Tooltip label={t`Send`}><button
               type="submit"
               disabled={!input.trim()}
-              title={t`Send`}
+              aria-label={t`Send`}
               className="w-10 h-10 shrink-0 rounded-full bg-accent text-ink flex items-center justify-center hover:bg-accent-strong transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <Send size={16} />
-            </button>
+            </button></Tooltip>
           )}
         </div>
       </form>

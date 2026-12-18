@@ -39,6 +39,7 @@ import { Button } from '../ui/button';
 import { Spinner } from '../ui/spinner';
 import { askConfirm } from '../../lib/confirm';
 import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
+import { Tooltip } from '../ui/tooltip';
 
 /**
  * Unified alignment view (docs/domaines/alignements.md): one row per Annuaire record with
@@ -744,11 +745,11 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
                 ['arbitrate', t`Name mismatches / replaced entries`, counts.arbitrate, 'bg-[rgba(112,72,232,.14)] dark:bg-[rgba(112,72,232,.12)]'],
                 ['conflict', t`Conflicts`, counts.conflicts, 'bg-[rgba(224,158,42,.18)] dark:bg-[rgba(224,158,42,.12)]'],
               ] as [CellKind, string, number, string][]).map(([kind, label, value, tone]) => (
-                <button key={kind} type="button" onClick={() => setKindFilter((k) => (k === kind ? '' : kind))}
-                  title={kindFilter === kind ? t`Remove this filter` : t`Show only this kind of work`}
+                <Tooltip key={kind} label={kindFilter === kind ? t`Remove this filter` : t`Show only this kind of work`}><button  type="button" onClick={() => setKindFilter((k) => (k === kind ? '' : kind))}
+                  aria-label={kindFilter === kind ? t`Remove this filter` : t`Show only this kind of work`}
                   className={`text-left rounded-card transition-shadow ${kindFilter === kind ? 'ring-2 ring-ink dark:ring-accent' : 'hover:ring-2 hover:ring-ink/30 dark:hover:ring-white/30'}`}>
                   <StatCard label={label} value={value} tone={tone} />
-                </button>
+                </button></Tooltip>
               ))}
             </div>
             {(srcFilter || kindFilter || familyFilter) && (
@@ -798,10 +799,10 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
                       <div key={row.id} className={`border-b border-ink/5 dark:border-white/5 last:border-b-0 ${rowTone}`}>
                         <div className="grid unified-grid items-center px-3 py-2 hover:bg-white/70 dark:hover:bg-white/[.06] transition-colors"
                           style={{ '--src-count': sources.length } as React.CSSProperties}>
-                          <button type="button" onClick={() => setOpenKey((k) => (k && k.startsWith(`${row.id}::`) ? null : rowSourceKey(row.id, sources.find((s) => isActionableCell(row.sources[s])) || sources[0])))}
-                            title={rowOpenSrc ? t`Close` : t`Open the detail`} className="flex items-center justify-center w-7 h-7 rounded-full text-muted-faint hover:bg-ink/5 dark:hover:bg-white/10">
+                          <Tooltip label={rowOpenSrc ? t`Close` : t`Open the detail`}><button type="button" onClick={() => setOpenKey((k) => (k && k.startsWith(`${row.id}::`) ? null : rowSourceKey(row.id, sources.find((s) => isActionableCell(row.sources[s])) || sources[0])))}
+                            aria-label={rowOpenSrc ? t`Close` : t`Open the detail`} className="flex items-center justify-center w-7 h-7 rounded-full text-muted-faint hover:bg-ink/5 dark:hover:bg-white/10">
                             {rowOpenSrc ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-                          </button>
+                          </button></Tooltip>
                           <div className="min-w-0 pr-3">
                             <div className="flex items-center gap-2 min-w-0">
                               {quick && <span className="inline-flex shrink-0" title={t`Identifier already shared by the record and the profile — near certainty`}><Zap className="w-4 h-4 text-success" /></span>}

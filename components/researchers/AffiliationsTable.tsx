@@ -5,6 +5,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { FuzzyDateInput } from './FuzzyDateInput';
 import { formatFuzzyDate } from '../../lib/dates';
 import { MEMBERSHIP_LABELS } from '../../lib/researcherLabels';
+import { Tooltip } from '../ui/tooltip';
 
 /** « Confirmed on … » of a membership (lib/confirmation.ts), list and author in the tooltip. */
 const MembershipConfirmed: React.FC<{ confirmation: MembershipConfirmation }> = ({ confirmation }) => {
@@ -158,21 +159,21 @@ export const AffiliationsTable: React.FC<AffiliationsTableProps> = ({
                 ))}
               </select>
               {aff.structureId && onNavigateToStructure && (
-                <button
+                <Tooltip label={t`Show this structure's detailed record`}><button
                   onClick={() => onNavigateToStructure(aff.structureId!)}
-                  title={t`Show this structure's detailed record`}
+                  aria-label={t`Show this structure's detailed record`}
                   className="p-1.5 rounded-full text-white/50 hover:text-accent hover:bg-white/10 transition-colors shrink-0"
                 >
                   <ExternalLink className="w-4 h-4" />
-                </button>
+                </button></Tooltip>
               )}
-              <button
+              <Tooltip label={t`Remove this affiliation`}><button
                 onClick={() => onRemove(idx)}
-                title={t`Remove this affiliation`}
+                aria-label={t`Remove this affiliation`}
                 className="p-1.5 rounded-full text-white/40 hover:text-[#f08c8c] hover:bg-white/10 transition-colors shrink-0"
               >
                 <Trash2 className="w-4 h-4" />
-              </button>
+              </button></Tooltip>
             </div>
             {/* Row 2 — membership IN THE LAB: type + period (Grist columns membership_type,
                 affiliation_start/end_date). Distinct from the employment dates (Employment card). */}

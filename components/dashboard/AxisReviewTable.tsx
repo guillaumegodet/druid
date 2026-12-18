@@ -15,6 +15,7 @@ import { numberLocale } from '../../lib/i18n';
 import { inRangePubs } from './yearRange';
 import { Pager, paginate } from './Pager';
 import { DoiTitle } from './DoiTitle';
+import { Tooltip } from '../ui/tooltip';
 
 const PAGE_SIZE = 25;
 type StatusFilter = 'all' | 'todo' | 'reviewed' | 'sample' | AxisReviewDecision;
@@ -283,9 +284,9 @@ export const AxisReviewTable: React.FC<{
                           </button>
                         )}
                         {r && (
-                          <button type="button" className="btn-pill px-2.5 py-1 text-[12px] inline-flex items-center gap-1" disabled={busy} onClick={() => act(p, () => reviews.remove(p))} title={t`Remove the decision`}>
+                          <Tooltip label={t`Remove the decision`}><button type="button" className="btn-pill px-2.5 py-1 text-[12px] inline-flex items-center gap-1" disabled={busy} onClick={() => act(p, () => reviews.remove(p))} aria-label={t`Remove the decision`}>
                             <Undo2 className="w-3.5 h-3.5" />
-                          </button>
+                          </button></Tooltip>
                         )}
                       </div>
                     )}

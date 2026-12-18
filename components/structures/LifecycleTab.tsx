@@ -3,6 +3,7 @@ import { Network, Trash2, History, AlertTriangle } from 'lucide-react';
 import { Structure, StructureStatus, LineageType, LineageLink } from '../../types';
 import { LineageGraph } from './LineageGraph';
 import { Trans, useLingui } from '@lingui/react/macro';
+import { Tooltip } from '../ui/tooltip';
 
 const labelClass = "block text-[11px] font-semibold text-muted-foreground mb-1";
 
@@ -153,9 +154,9 @@ export const LifecycleTab: React.FC<LifecycleTabProps> = ({
                             />
                          </td>
                          <td className="px-4 py-4 text-center">
-                            <button onClick={() => handleRemoveLink(idx)} className="text-muted-faint hover:text-[#d64545] transition-colors">
+                            <Tooltip label={t`Remove`}><button onClick={() => handleRemoveLink(idx)} aria-label={t`Remove`} className="text-muted-faint hover:text-[#d64545] transition-colors">
                                <Trash2 className="w-4 h-4" />
-                            </button>
+                            </button></Tooltip>
                          </td>
                       </tr>
                    ))}

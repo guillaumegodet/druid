@@ -16,6 +16,7 @@ import {
   type ResearcherPair,
   type ResearcherPairsResponse,
 } from '../dashboard/pairsApi';
+import { Tooltip } from '../ui/tooltip';
 
 // « Pairs » block of the researcher record (docs/domaines/binomes-reseau.md): the researcher's most
 // frequent co-authors as photo cards, and the suggested connections of the last five years as a deck of cards to
@@ -407,24 +408,24 @@ export const ResearcherPairsSection: React.FC<{
                     <button type="button" className={`${roundBtn} bg-white dark:bg-[#2b2822] border-rose-200 text-rose-500`} onClick={() => swipe('left')} title={t`Not relevant`} aria-label={t`Not relevant`}>
                       <X className="w-6 h-6" />
                     </button>
-                    <button type="button" className={`${roundBtn} w-10 h-10 bg-white dark:bg-[#2b2822] border-sky-200 text-sky-600`} onClick={() => swipe('right', 'already_in_contact')} title={t`Already in contact`} aria-label={t`Already in contact`}>
+                    <Tooltip label={t`Already in contact`}><button type="button" className={`${roundBtn} w-10 h-10 bg-white dark:bg-[#2b2822] border-sky-200 text-sky-600`} onClick={() => swipe('right', 'already_in_contact')} aria-label={t`Already in contact`}>
                       <Handshake className="w-5 h-5" />
-                    </button>
-                    <button type="button" className={`${roundBtn} bg-white dark:bg-[#2b2822] border-emerald-200 text-emerald-500`} onClick={() => swipe('right')} title={t`Relevant`} aria-label={t`Relevant`}>
+                    </button></Tooltip>
+                    <Tooltip label={t`Relevant`}><button type="button" className={`${roundBtn} bg-white dark:bg-[#2b2822] border-emerald-200 text-emerald-500`} onClick={() => swipe('right')} aria-label={t`Relevant`}>
                       <Heart className="w-6 h-6 fill-current" />
-                    </button>
-                    <button type="button" className={`${roundBtn} w-9 h-9 bg-white/70 dark:bg-white/10 border-ink/10 text-muted-foreground`} onClick={undo} disabled={!history.length} title={t`Undo the last opinion`} aria-label={t`Undo the last opinion`}>
+                    </button></Tooltip>
+                    <Tooltip label={t`Undo the last opinion`}><button type="button" className={`${roundBtn} w-9 h-9 bg-white/70 dark:bg-white/10 border-ink/10 text-muted-foreground`} onClick={undo} disabled={!history.length} aria-label={t`Undo the last opinion`}>
                       <Undo2 className="w-4 h-4" />
-                    </button>
+                    </button></Tooltip>
                   </>
                 ) : (
                   <>
-                    <button type="button" className={`${roundBtn} bg-white dark:bg-[#2b2822] border-ink/10 text-muted-foreground`} onClick={() => setPos((p) => Math.max(0, p - 1))} disabled={pos === 0} aria-label={t`Previous`}>
+                    <Tooltip label={t`Previous`}><button type="button" className={`${roundBtn} bg-white dark:bg-[#2b2822] border-ink/10 text-muted-foreground`} onClick={() => setPos((p) => Math.max(0, p - 1))} disabled={pos === 0} aria-label={t`Previous`}>
                       <ChevronLeft className="w-6 h-6" />
-                    </button>
-                    <button type="button" className={`${roundBtn} bg-white dark:bg-[#2b2822] border-ink/10 text-muted-foreground`} onClick={() => swipe('right')} aria-label={t`Next`}>
+                    </button></Tooltip>
+                    <Tooltip label={t`Next`}><button type="button" className={`${roundBtn} bg-white dark:bg-[#2b2822] border-ink/10 text-muted-foreground`} onClick={() => swipe('right')} aria-label={t`Next`}>
                       <ChevronRight className="w-6 h-6" />
-                    </button>
+                    </button></Tooltip>
                   </>
                 )}
               </div>

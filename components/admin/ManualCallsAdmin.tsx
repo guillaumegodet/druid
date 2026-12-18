@@ -11,6 +11,7 @@ import { isResearchConnectText, parseResearchConnect, researchConnectRow, RESEAR
 import { rtfToText } from '../../lib/calls/rtfText';
 import { FUNDER_CATEGORY_LABELS } from '../dashboard/fundersAggregates';
 import { fmtDate } from '../../lib/format';
+import { Tooltip } from '../ui/tooltip';
 
 const inputCls = 'input-soft py-1.5 text-sm font-normal w-full';
 const labelCls = 'flex flex-col gap-1 text-xs font-semibold text-foreground-secondary';
@@ -643,7 +644,7 @@ export const ManualCallsAdmin: React.FC = () => {
                             <Trash2 className="w-3.5 h-3.5" /> <Trans>Confirm the deletion</Trans>
                           </button>
                         ) : (
-                          <button type="button" className={secondaryBtn} disabled={busy === c.callId} onClick={() => setConfirmDelete(c.callId)} aria-label={t`Delete`}><Trash2 className="w-3.5 h-3.5" /></button>
+                          <Tooltip label={t`Delete`}><button type="button" className={secondaryBtn} disabled={busy === c.callId} onClick={() => setConfirmDelete(c.callId)} aria-label={t`Delete`}><Trash2 className="w-3.5 h-3.5" /></button></Tooltip>
                         ))}
                       </div>
                     </td>

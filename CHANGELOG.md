@@ -13,6 +13,12 @@ données à exécuter au déploiement).
 ## [Non publié]
 
 ### Modifié
+- **Infobulles sur les boutons-icônes**, visibles aussi au clavier (le libellé du navigateur ne l'était pas) :
+  barre d'outils des graphiques, partage, binômes, assistant, alignements, appartenances… Six boutons n'avaient aucun
+  nom pour les lecteurs d'écran (suppression d'un groupe, retrait d'un membre ou d'un lien, retour depuis une fiche
+  structure, validation d'un conflit d'import) et deux cases de sélection n'étaient pas annoncées comme telles.
+- **« Mon compte », « Plus de filtres » (À traiter) et le détail des sources d'une valeur** s'ouvrent dans un panneau
+  qui se place seul, se ferme avec Échap ou un clic à côté et rend le focus au bouton.
 - **Menus et onglets utilisables au clavier.** Les menus « Exporter » (personnel, structures), « Synchroniser »,
   « Outils d'alignement », « Outils » (À traiter), « Sans obligation de recherche » et le téléchargement des
   graphiques s'ouvrent avec Entrée, se parcourent aux flèches et se ferment avec Échap ou un clic à côté. Les menus
