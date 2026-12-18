@@ -8,6 +8,10 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { fmtDate } from '../../lib/format';
 import { askConfirm } from '../../lib/confirm';
 import { Tooltip } from '../ui/tooltip';
+import { Card } from '../ui/card';
+import { fieldClass } from '../ui/fieldStyles';
+import { cn } from '../../lib/utils';
+import { buttonVariants } from '../ui/button';
 
 /**
  * « My institution » tab of the Administration page on a tenant (docs/domaines/saas.md):
@@ -31,8 +35,8 @@ interface TenantView {
 }
 
 const ROLES: Role[] = ['owner', 'admin', 'viewer', 'lab'];
-const inputCls = 'input-soft py-1.5 text-sm font-normal';
-const btnDark = 'inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-semibold bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14] disabled:opacity-50';
+const inputCls = cn(fieldClass, 'py-1.5 text-sm font-normal');
+const btnDark = buttonVariants({ variant: 'primary', size: 'sm' });
 const btnLight = 'inline-flex items-center gap-1 h-7 px-3 rounded-full text-[11.5px] font-semibold bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15 disabled:opacity-50';
 
 const send = async (method: string, path: string, body?: unknown) => {
@@ -84,7 +88,7 @@ export const EstablishmentAdmin: React.FC = () => {
   if (!data) {
     return (
       <div className="flex items-center gap-2 text-[13px] text-foreground-secondary py-10 justify-center">
-        {error ? <><AlertCircle className="w-4 h-4 text-[#b23b3b]" /> {error}</> : <><RefreshCw className="w-4 h-4 animate-spin" /> <Trans>Loading…</Trans></>}
+        {error ? <><AlertCircle className="w-4 h-4 text-destructive" /> {error}</> : <><RefreshCw className="w-4 h-4 animate-spin" /> <Trans>Loading…</Trans></>}
       </div>
     );
   }
@@ -95,14 +99,14 @@ export const EstablishmentAdmin: React.FC = () => {
   return (
     <div className="flex flex-col gap-6 max-w-5xl">
       {/* ── Plan and seats ─────────────────────────────────────────────── */}
-      <div className="glass-card p-4 flex flex-wrap items-center gap-x-8 gap-y-3">
+      <Card className="p-4 flex flex-wrap items-center gap-x-8 gap-y-3">
         <div>
           <div className="text-[11px] font-semibold uppercase tracking-wide text-foreground-secondary"><Trans>Plan</Trans></div>
           <div className="font-disp font-bold text-lg text-foreground">{data.plan?.label ?? '—'}</div>
         </div>
         <div>
           <div className="text-[11px] font-semibold uppercase tracking-wide text-foreground-secondary"><Trans>Accounts</Trans></div>
-          <div className={`font-disp font-bold text-lg ${full ? 'text-[#b3441f] dark:text-[#e08a6a]' : 'text-foreground'}`}>
+          <div className={`font-disp font-bold text-lg ${full ? 'text-destructive' : 'text-foreground'}`}>
             {data.seats.allowed === null ? t`${data.seats.used} (unlimited)` : `${data.seats.used} / ${data.seats.allowed}`}
           </div>
         </div>
@@ -121,14 +125,14 @@ export const EstablishmentAdmin: React.FC = () => {
           </p>
         )}
         {data.deletion ? (
-          <p className="basis-full text-[12px] font-semibold text-[#b3441f] dark:text-[#e08a6a]"><Trans>This Druid will be deleted on {fmtDate(data.deletion.deleteAfter)}: until then it can be read, nothing can be changed.</Trans></p>
+          <p className="basis-full text-[12px] font-semibold text-destructive"><Trans>This Druid will be deleted on {fmtDate(data.deletion.deleteAfter)}: until then it can be read, nothing can be changed.</Trans></p>
         ) : data.status !== 'active' && (
-          <p className="basis-full text-[12px] font-semibold text-[#8a6113] dark:text-[#f0c266]"><Trans>This Druid is suspended: it can be read, nothing can be changed.</Trans></p>
+          <p className="basis-full text-[12px] font-semibold text-warning"><Trans>This Druid is suspended: it can be read, nothing can be changed.</Trans></p>
         )}
-      </div>
+      </Card>
 
       {(error || notice) && (
-        <div className={`flex items-start gap-2 text-[13px] ${error ? 'text-destructive' : 'text-emerald-700 dark:text-emerald-300'}`}>
+        <div className={`flex items-start gap-2 text-[13px] ${error ? 'text-destructive' : 'text-success'}`}>
           {error ? <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" /> : <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />}
           <span className="break-all">{error || notice}</span>
         </div>
@@ -136,7 +140,7 @@ export const EstablishmentAdmin: React.FC = () => {
 
       {/* ── Access requests ────────────────────────────────────────────── */}
       {data.accessRequests.length > 0 && (
-        <div className="glass-card p-4 flex flex-col gap-3">
+        <Card className="p-4 flex flex-col gap-3">
           <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
             <Inbox className="w-4 h-4" /> <Trans>Access requests ({data.accessRequests.length})</Trans>
           </h4>
@@ -158,11 +162,11 @@ export const EstablishmentAdmin: React.FC = () => {
               )}
             </div>
           ))}
-        </div>
+        </Card>
       )}
 
       {/* ── Members ────────────────────────────────────────────────────── */}
-      <div className="glass-card p-4 flex flex-col gap-3">
+      <Card className="p-4 flex flex-col gap-3">
         <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
           <Users className="w-4 h-4" /> <Trans>Members ({data.members.length})</Trans>
         </h4>
@@ -197,7 +201,7 @@ export const EstablishmentAdmin: React.FC = () => {
                       ) : roleLabel[m.role]}
                     </td>
                     <td className="py-1.5 pr-3 text-foreground-secondary">{m.role === 'lab' ? m.labScope.join(', ') : '—'}</td>
-                    <td className="py-1.5 pr-3 text-foreground-secondary">{m.pending ? <span className="font-semibold text-[#8a6113] dark:text-[#f0c266]"><Trans>Invited, never signed in</Trans></span> : fmtDate(m.lastLoginAt)}</td>
+                    <td className="py-1.5 pr-3 text-foreground-secondary">{m.pending ? <span className="font-semibold text-warning"><Trans>Invited, never signed in</Trans></span> : fmtDate(m.lastLoginAt)}</td>
                     <td className="py-1.5 text-right whitespace-nowrap">
                       {owner && m.pending && (
                         <button type="button" className={btnLight} disabled={busy} onClick={() => act(() => send('POST', `/members/${m.id}/resend`), invited(m.email))}>
@@ -244,7 +248,7 @@ export const EstablishmentAdmin: React.FC = () => {
               {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Mail className="w-3.5 h-3.5" />} <Trans>Invite</Trans>
             </button>
             {full ? (
-              <p className="basis-full flex flex-wrap items-center gap-2 text-[12px] font-semibold text-[#8a6113] dark:text-[#f0c266]">
+              <p className="basis-full flex flex-wrap items-center gap-2 text-[12px] font-semibold text-warning">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <Plural value={data.seats.allowed ?? 0} one="Your plan includes # account, already used: no colleague can be invited." other="Your plan includes # accounts, all used: no colleague can be invited." />
                 {data.plan?.code !== 'complete' && (
@@ -258,12 +262,12 @@ export const EstablishmentAdmin: React.FC = () => {
             )}
           </form>
         )}
-      </div>
+      </Card>
 
       {quoteOpen && <QuoteDialog onClose={() => setQuoteOpen(false)} plan={data.plan?.code === 'trial' ? 'team' : 'complete'} />}
 
       {/* ── Mail domains ───────────────────────────────────────────────── */}
-      <div className="glass-card p-4 flex flex-col gap-3">
+      <Card className="p-4 flex flex-col gap-3">
         <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
           <Globe className="w-4 h-4" /> <Trans>Mail domains of the institution</Trans>
         </h4>
@@ -278,7 +282,7 @@ export const EstablishmentAdmin: React.FC = () => {
         ) : (
           <p className="text-[13px] text-foreground">{data.mailDomains.join(', ') || '—'}</p>
         )}
-      </div>
+      </Card>
 
       {/* ── API keys of the institution (lot 6 a-2) ────────────────────── */}
       <ClientKeys owner={owner} />

@@ -27,6 +27,10 @@ données à exécuter au déploiement).
   intouchables.
 
 ### Modifié
+- **Administration : boutons, champs, cartes et couleurs du design system.** Établissements, institutions, appels
+  manuels, priorités des sources, clés clientes, cycle de vie des données, actions du graphe, console ETL, droits et
+  correspondants de « Mon suivi » reprennent les composants partagés. Les messages d'erreur, d'alerte et de succès
+  suivent les couleurs du thème ; en mode sombre, les petits boutons principaux passent au jaune comme partout ailleurs.
 - **Tableau de bord : boutons, champs, cartes et titres de bloc du design system.** Tous les onglets (vue d'ensemble,
   publications, revues, APC, binômes, collaborations, international, actualités, lettre d'information, axes, ODD,
   appels…) reprennent les composants partagés ; les fenêtres « Méthode », « Partager » et la liste des publications

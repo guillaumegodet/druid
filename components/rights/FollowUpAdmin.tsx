@@ -9,6 +9,10 @@ import type { MessageDescriptor } from '@lingui/core';
 import { apiErrorText, translateApiError } from '../../lib/apiErrors';
 import type { FollowableLab, FollowerRole, LabFollowerRow } from '../../lib/labFollowers';
 import { Checkbox } from '../ui/checkbox';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
+import { Input } from '../ui/input';
+import { NativeSelect } from '../ui/native-select';
 
 const ROLES: { key: FollowerRole; label: MessageDescriptor; hint: MessageDescriptor }[] = [
   { key: 'management', label: msg`Management`, hint: msg`Arrivals, departures and records of the lab (administrative manager).` },
@@ -36,7 +40,7 @@ const unfollowedLabs = (labs: FollowableLab[]): FollowableLab[] =>
 const chipClass = 'pill inline-flex items-center gap-1 px-2.5 py-1 text-xs bg-accent/20 dark:bg-accent/15 text-foreground';
 
 const RemoveButton: React.FC<{ label: string; disabled: boolean; onClick: () => void }> = ({ label, disabled, onClick }) => (
-  <button type="button" className="hover:text-red-500 disabled:opacity-40" title={label} aria-label={label} disabled={disabled} onClick={onClick}>
+  <button type="button" className="hover:text-destructive disabled:opacity-40" title={label} aria-label={label} disabled={disabled} onClick={onClick}>
     <X className="w-3 h-3" />
   </button>
 );
@@ -109,50 +113,50 @@ export const FollowUpAdmin: React.FC = () => {
         {ROLES.map((r) => <li key={r.key}><span className="font-semibold">{t(r.label)}</span> — {t(r.hint)}</li>)}
       </ul>
 
-      <div className="glass-card p-3 flex flex-wrap items-end gap-2">
+      <Card className="p-3 flex flex-wrap items-end gap-2">
         <label className="flex flex-col gap-1 text-xs text-muted-foreground">
           <Trans>Login</Trans>
-          <input className="input-soft !w-44 py-1.5 text-sm font-normal" value={username} onChange={(e) => setUsername(e.target.value)}
+          <Input className="w-44 py-1.5 text-sm font-normal" value={username} onChange={(e) => setUsername(e.target.value)}
             placeholder={t`directory uid`} onKeyDown={(e) => { if (e.key === 'Enter') void add(); }} />
         </label>
         <label className="flex flex-col gap-1 text-xs text-muted-foreground">
           <Trans>Lab</Trans>
-          <select className="input-soft !w-64 py-1.5 pr-7 text-sm font-normal cursor-pointer" value={structureId} onChange={(e) => setStructureId(e.target.value)}>
+          <NativeSelect className="w-64 py-1.5 pr-7 text-sm font-normal cursor-pointer" value={structureId} onChange={(e) => setStructureId(e.target.value)}>
             <option value="">{t`Choose a lab`}</option>
             {(data?.labs ?? []).map((l) => <option key={l.structureId} value={l.structureId}>{l.name ? `${l.lab} — ${l.name}` : l.lab}</option>)}
-          </select>
+          </NativeSelect>
         </label>
         <label className="flex flex-col gap-1 text-xs text-muted-foreground">
           <Trans>Role</Trans>
-          <select className="input-soft !w-auto py-1.5 pr-7 text-sm font-normal cursor-pointer" value={role} onChange={(e) => setRole(e.target.value as FollowerRole)}>
+          <NativeSelect className="w-auto py-1.5 pr-7 text-sm font-normal cursor-pointer" value={role} onChange={(e) => setRole(e.target.value as FollowerRole)}>
             {ROLES.map((r) => <option key={r.key} value={r.key}>{t(r.label)}</option>)}
-          </select>
+          </NativeSelect>
         </label>
-        <button type="button" className="btn-pill px-3 py-1.5 text-[13px] flex items-center gap-1.5"
+        <Button size="lg" className="px-3 text-[13px] gap-1.5"
           disabled={busy || !username.trim() || !structureId} onClick={() => void add()}>
           <Plus className="w-4 h-4" /> <Trans>Add</Trans>
-        </button>
-      </div>
+        </Button>
+      </Card>
 
       {error && (
-        <div className="glass-card p-3 flex items-center gap-2 text-sm text-red-500">
+        <Card className="p-3 flex items-center gap-2 text-sm text-destructive">
           <AlertCircle className="w-4 h-4 shrink-0" /> {error}
-        </div>
+        </Card>
       )}
       {!data && !error && <p className="text-sm text-muted-foreground"><Trans>Loading…</Trans></p>}
 
       {data && (
         <>
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button" onClick={() => setView('labs')}
-              className={`btn-pill px-3 py-1.5 text-[13px] ${view === 'labs' ? 'bg-ink text-white dark:bg-accent dark:text-ink' : ''}`}>
+            <Button size="lg" variant={view === 'labs' ? 'primary' : 'default'} aria-pressed={view === 'labs'} onClick={() => setView('labs')}
+              className="px-3 text-[13px]">
               <Trans>By lab</Trans>
-            </button>
-            <button type="button" onClick={() => setView('people')}
-              className={`btn-pill px-3 py-1.5 text-[13px] ${view === 'people' ? 'bg-ink text-white dark:bg-accent dark:text-ink' : ''}`}>
+            </Button>
+            <Button size="lg" variant={view === 'people' ? 'primary' : 'default'} aria-pressed={view === 'people'} onClick={() => setView('people')}
+              className="px-3 text-[13px]">
               <Trans>By person</Trans>
-            </button>
-            <span className={`text-sm ${missing ? 'text-amber-600 dark:text-amber-400' : 'text-muted-foreground'}`}>
+            </Button>
+            <span className={`text-sm ${missing ? 'text-warning' : 'text-muted-foreground'}`}>
               <Plural value={missing} _0="Every lab with staff has a correspondent." one="# lab with staff has no correspondent." other="# labs with staff have no correspondent." />
             </span>
             {view === 'labs' && (
@@ -164,7 +168,7 @@ export const FollowUpAdmin: React.FC = () => {
           </div>
 
           {view === 'labs' ? (
-            <div className="glass-card p-3 overflow-x-auto">
+            <Card className="p-3 overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="text-left text-xs text-muted-foreground">
@@ -202,14 +206,14 @@ export const FollowUpAdmin: React.FC = () => {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </Card>
           ) : (
             <div className="flex flex-col gap-2">
               {people.length === 0 && (
                 <p className="text-sm text-muted-foreground"><Trans>Nobody follows a lab yet.</Trans></p>
               )}
               {people.map(([u, rows]) => (
-                <div key={u} className="glass-card p-3 flex flex-col gap-1.5">
+                <Card key={u} className="p-3 flex flex-col gap-1.5">
                   <div className="flex items-baseline gap-2 flex-wrap">
                     <span className="font-semibold text-sm text-foreground">{rows[0].personName || u}</span>
                     {rows[0].personName && <span className="text-xs text-muted-foreground">{u}</span>}
@@ -222,7 +226,7 @@ export const FollowUpAdmin: React.FC = () => {
                       </span>
                     ))}
                   </div>
-                </div>
+                </Card>
               ))}
             </div>
           )}

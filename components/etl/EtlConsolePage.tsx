@@ -10,6 +10,11 @@ import {
 import { EffectifsPanel } from './EtlMaintenancePanels';
 import { apiErrorText, translateApiError } from '../../lib/apiErrors';
 import { fmtDateTime } from '../../lib/format';
+import { Button } from '../ui/button';
+import { NativeSelect } from '../ui/native-select';
+import { fieldClass } from '../ui/fieldStyles';
+import { cn } from '../../lib/utils';
+import { SectionLabel } from '../ui/section-label';
 
 const POLL_MS = 3000;
 const LOG_LINES = 25;
@@ -93,7 +98,7 @@ const toPayload = (f: FormState): StructureConfigPayload => ({
 });
 
 const labelCls = 'flex flex-col gap-1 text-xs font-semibold text-foreground-secondary';
-const inputCls = 'input-soft py-1.5 text-sm';
+const inputCls = cn(fieldClass, 'py-1.5 text-sm');
 const cardCls = 'rounded-panel bg-white/70 dark:bg-white/[.06] border border-white/80 dark:border-white/10 shadow-soft p-4 flex flex-col gap-3';
 
 const NewStructureIcon = Plus;
@@ -306,20 +311,19 @@ export const EtlConsolePage: React.FC<{
       {/* Bar: structure choice, state, actions */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <select
-            className="input-soft !w-auto py-1.5 pr-7 text-sm font-semibold cursor-pointer"
+          <NativeSelect
+            className="w-auto py-1.5 pr-7 text-sm font-semibold cursor-pointer"
             value={selected ?? '__new__'}
             onChange={(e) => setSelected(e.target.value === '__new__' ? null : e.target.value)}
             disabled={busy && !isNew}
-            title={t`Structure to configure`}
-          >
+            title={t`Structure to configure`}>
             <option value="__new__">{t`➕ New structure`}</option>
             {structures.map((s) => (
               <option key={s.slug} value={s.slug}>
                 {`${s.acronym || s.slug} — ${s.name || ''}`}
               </option>
             ))}
-          </select>
+          </NativeSelect>
           {!isNew && detail && (
             <span className="text-[12.5px] text-muted-foreground">
               {files?.dashboard.exists
@@ -328,9 +332,9 @@ export const EtlConsolePage: React.FC<{
             </span>
           )}
           {!isNew && selected && files?.dashboard.exists && onOpenDashboard && (
-            <button type="button" className="btn-pill !h-8 px-3 text-xs" onClick={() => onOpenDashboard(selected)}>
+            <Button size="sm" onClick={() => onOpenDashboard(selected)}>
               <BarChart3 className="w-3.5 h-3.5" /> <Trans>View the dashboard</Trans>
-            </button>
+            </Button>
           )}
         </div>
         {loading && <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />}
@@ -346,7 +350,7 @@ export const EtlConsolePage: React.FC<{
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
         {/* Identity */}
         <section className={cardCls}>
-          <h4 className="section-label"><Trans>1. Structure identity</Trans></h4>
+          <SectionLabel as="h4"><Trans>1. Structure identity</Trans></SectionLabel>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <label className={labelCls}>
               <Trans>Full name</Trans>
@@ -395,7 +399,7 @@ export const EtlConsolePage: React.FC<{
 
         {/* Sources */}
         <section className={cardCls}>
-          <h4 className="section-label"><Trans>2. Data sources</Trans></h4>
+          <SectionLabel as="h4"><Trans>2. Data sources</Trans></SectionLabel>
           <label className={labelCls}>
             <Trans>BSO dump URL (downloaded automatically at generation)</Trans>
             <input className={inputCls} value={form.bso_url} onChange={(e) => update('bso_url', e.target.value)}
@@ -433,7 +437,7 @@ export const EtlConsolePage: React.FC<{
 
         {/* Directory */}
         <section className={cardCls}>
-          <h4 className="section-label"><Trans>3. Directory</Trans></h4>
+          <SectionLabel as="h4"><Trans>3. Directory</Trans></SectionLabel>
           <label className={labelCls}>
             <Trans>Acronym in the Directory (LABO field)</Trans>
             <input className={inputCls} value={form.directory_labo_acronyme}
@@ -464,7 +468,7 @@ export const EtlConsolePage: React.FC<{
 
         {/* Sub-structures + display */}
         <section className={cardCls}>
-          <h4 className="section-label"><Trans>4. Sub-structures and display</Trans></h4>
+          <SectionLabel as="h4"><Trans>4. Sub-structures and display</Trans></SectionLabel>
           <div>
             <p className="text-[12px] text-muted-foreground mb-1.5">
               <Trans>Composite institution: one row per laboratory (OpenAlex ID starting with I) for the per-lab breakdown.</Trans>
@@ -474,16 +478,16 @@ export const EtlConsolePage: React.FC<{
                 <input className={inputCls} value={ss.id} placeholder="I4210117005" onChange={(e) => setSousStructure(i, 'id', e.target.value)} disabled={busy} />
                 <input className={inputCls} value={ss.acronym} placeholder="LS2N" onChange={(e) => setSousStructure(i, 'acronym', e.target.value)} disabled={busy} />
                 <input className={inputCls} value={ss.name} placeholder={t`Full name`} onChange={(e) => setSousStructure(i, 'name', e.target.value)} disabled={busy} />
-                <button type="button" className="text-muted-faint hover:text-[#d64545] text-lg leading-none px-1" title={t`Remove`}
+                <button type="button" className="text-muted-foreground hover:text-destructive text-lg leading-none px-1" title={t`Remove`}
                   onClick={() => update('sous_structures', form.sous_structures.filter((_, j) => j !== i))} disabled={busy}>
                   ×
                 </button>
               </div>
             ))}
-            <button type="button" className="btn-pill !h-8 px-3 text-xs" disabled={busy}
+            <Button size="sm" disabled={busy}
               onClick={() => update('sous_structures', [...form.sous_structures, { id: '', acronym: '', name: '' }])}>
               <NewStructureIcon className="w-3.5 h-3.5" /> <Trans>Add a sub-structure</Trans>
-            </button>
+            </Button>
           </div>
           <div>
             <p className="text-xs font-semibold text-foreground-secondary mb-1.5">
@@ -517,14 +521,14 @@ export const EtlConsolePage: React.FC<{
 
       {/* Actions */}
       <div className="flex flex-wrap items-center gap-3">
-        <button type="button" className="btn-pill" onClick={() => void save()} disabled={busy || (!dirty && !isNew)}>
+        <Button size="lg" onClick={() => void save()} disabled={busy || (!dirty && !isNew)}>
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           {isNew ? t`Create the structure` : t`Save the configuration`}
-        </button>
-        <button type="button" className="btn-pill-dark" onClick={() => void saveAndGenerate()} disabled={busy || Boolean(otherJob)}>
+        </Button>
+        <Button variant="primary" size="lg" onClick={() => void saveAndGenerate()} disabled={busy || Boolean(otherJob)}>
           {running || launching ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
           <Trans>Save and regenerate the data</Trans>
-        </button>
+        </Button>
         <label className="flex items-center gap-1.5 text-[12.5px] text-foreground-secondary">
           <input type="checkbox" checked={redownloadBso} onChange={(e) => setRedownloadBso(e.target.checked)} disabled={busy || !form.bso_url} />
           <Trans>Re-download the BSO dump</Trans>
@@ -535,7 +539,7 @@ export const EtlConsolePage: React.FC<{
       </div>
 
       {error && (
-        <p className="flex items-start gap-2 text-[13px] text-[#d64545]"><AlertCircle className="w-4 h-4 shrink-0 mt-0.5" /> {error}</p>
+        <p className="flex items-start gap-2 text-[13px] text-destructive"><AlertCircle className="w-4 h-4 shrink-0 mt-0.5" /> {error}</p>
       )}
       {notice && (
         <p className="flex items-start gap-2 text-[13px] text-success"><CheckCircle className="w-4 h-4 shrink-0 mt-0.5" /> {notice}</p>
@@ -546,26 +550,26 @@ export const EtlConsolePage: React.FC<{
         <div className="grid grid-cols-1 xl:grid-cols-[2fr_1fr] gap-4">
           <section className={cardCls}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h4 className="section-label"><Trans>Log of the last generation</Trans></h4>
+              <SectionLabel as="h4"><Trans>Log of the last generation</Trans></SectionLabel>
               <span className="text-[12px] text-muted-foreground">
                 {running && <span className="inline-flex items-center gap-1.5"><Loader2 className="w-3.5 h-3.5 animate-spin" /> <Trans>Running since {fmtDateTime(status?.startedAt, undefined, '—')}</Trans></span>}
                 {!running && status?.state === 'done' && <span className="inline-flex items-center gap-1.5 text-success"><CheckCircle className="w-3.5 h-3.5" /> <Trans>Finished on {fmtDateTime(status?.endedAt, undefined, '—')}</Trans></span>}
-                {!running && status?.state === 'error' && <span className="inline-flex items-center gap-1.5 text-[#d64545]"><AlertCircle className="w-3.5 h-3.5" /> <Trans>Failed on {fmtDateTime(status?.endedAt, undefined, '—')}</Trans></span>}
+                {!running && status?.state === 'error' && <span className="inline-flex items-center gap-1.5 text-destructive"><AlertCircle className="w-3.5 h-3.5" /> <Trans>Failed on {fmtDateTime(status?.endedAt, undefined, '—')}</Trans></span>}
                 {!running && (!status || status.state === 'never-run') && <Trans>Never run from this console</Trans>}
               </span>
             </div>
-            {status?.error && !running && <p className="text-[13px] text-[#d64545]">{translateApiError(status.error)}</p>}
+            {status?.error && !running && <p className="text-[13px] text-destructive">{translateApiError(status.error)}</p>}
             {(status?.warnings?.length ?? 0) > 0 && !running && (
               <p className="text-[12px] text-warning">
                 <Trans>{status?.warnings?.length} warning(s) — see the log.</Trans>
               </p>
             )}
-            <pre ref={logRef} className="text-[12px] leading-relaxed font-mono whitespace-pre-wrap max-h-72 overflow-y-auto rounded-xl bg-ink/[.04] dark:bg-black/30 p-3 text-ink dark:text-[#e8e3d6]">
+            <pre ref={logRef} className="text-[12px] leading-relaxed font-mono whitespace-pre-wrap max-h-72 overflow-y-auto rounded-xl bg-ink/[.04] dark:bg-black/30 p-3 text-foreground">
               {logTail.length ? logTail.join('\n') : t`— no log —`}
             </pre>
           </section>
           <section className={cardCls}>
-            <h4 className="section-label"><Trans>Structure files</Trans></h4>
+            <SectionLabel as="h4"><Trans>Structure files</Trans></SectionLabel>
             <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[12.5px]">
               <dt className="font-semibold text-foreground-secondary">dashboard.json</dt>
               <dd className="text-foreground">{files?.dashboard.exists ? fmtDateTime(files.dashboard.updatedAt, undefined, '—') : t`missing`}</dd>

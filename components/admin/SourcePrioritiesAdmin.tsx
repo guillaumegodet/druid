@@ -5,6 +5,7 @@ import { DirectoryApi } from '../../lib/directoryApi';
 import { MERGED_FIELD_LABELS, sourceName } from '../../lib/fieldConflicts';
 import type { SourceOrderEffectView, SourceOrders } from '../../lib/directory/ports';
 import { Tooltip } from '../ui/tooltip';
+import { Button } from '../ui/button';
 
 /**
  * Administration › Record sources (docs/decisions/0010-provenance-par-champ.md): the order in which the
@@ -90,10 +91,10 @@ export const SourcePrioritiesAdmin: React.FC = () => {
       </p>
       <div className="flex flex-wrap items-center gap-2 text-[13px]">
         <span className="text-muted-foreground"><Trans>Starting profile:</Trans></span>
-        <button type="button" onClick={() => applyProfile(data.profiles.ldap)} className="btn-pill h-8 text-[12px]"><Trans>University with an LDAP directory</Trans></button>
-        <button type="button" onClick={() => applyProfile(data.profiles.no_ldap)} className="btn-pill h-8 text-[12px]"><Trans>Without LDAP (HR export first)</Trans></button>
+        <Button size="sm" onClick={() => applyProfile(data.profiles.ldap)}><Trans>University with an LDAP directory</Trans></Button>
+        <Button size="sm" onClick={() => applyProfile(data.profiles.no_ldap)}><Trans>Without LDAP (HR export first)</Trans></Button>
         <span className="flex-1" />
-        <button type="button" onClick={exportJson} className="btn-pill h-8 text-[12px]"><Download className="w-3.5 h-3.5" /> <Trans>Export (JSON)</Trans></button>
+        <Button size="sm" onClick={exportJson}><Download className="w-3.5 h-3.5" /> <Trans>Export (JSON)</Trans></Button>
       </div>
       {error && <p className="text-[13px] font-semibold text-destructive">{error}</p>}
       <div className="grid gap-4 md:grid-cols-2">
@@ -123,17 +124,17 @@ export const SourcePrioritiesAdmin: React.FC = () => {
                 <div className="mt-2 flex flex-wrap items-center gap-1 text-[12px] text-muted-foreground">
                   <Trans>Not ranked (come last):</Trans>
                   {unranked.map((s) => (
-                    <button key={s} type="button" onClick={() => setDraft(f.field, [...order, s])} className="btn-pill h-6 text-[11px]"><Plus className="w-3 h-3" /> {nameOfSource(s)}</button>
+                    <Button size="xs" key={s} onClick={() => setDraft(f.field, [...order, s])}><Plus className="w-3 h-3" /> {nameOfSource(s)}</Button>
                   ))}
                 </div>
               )}
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                <button type="button" disabled={!changedOrder || busy === f.field} onClick={() => run(f.field, false)} className="btn-pill h-8 text-[12px]">
+                <Button size="sm" disabled={!changedOrder || busy === f.field} onClick={() => run(f.field, false)}>
                   {busy === f.field && !effect ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Eye className="w-3.5 h-3.5" />} <Trans>Preview</Trans>
-                </button>
-                <button type="button" disabled={!changedOrder || !effect || busy === f.field} onClick={() => run(f.field, true)} className="btn-pill h-8 text-[12px]">
+                </Button>
+                <Button size="sm" disabled={!changedOrder || !effect || busy === f.field} onClick={() => run(f.field, true)}>
                   <Check className="w-3.5 h-3.5" /> <Trans>Save and recompute</Trans>
-                </button>
+                </Button>
                 {changedOrder && <button type="button" onClick={() => setDraft(f.field, f.sources.map((s) => s.source))} className="text-[12px] underline text-muted-foreground"><Trans>Cancel</Trans></button>}
               </div>
               {effect && (

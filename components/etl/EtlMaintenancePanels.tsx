@@ -4,6 +4,8 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { EffectifRow, EffectifsResponse, EffectifsSyncStats, EtlConsoleApi } from './etlConsoleApi';
 import { fmtDateTime } from '../../lib/format';
+import { Button } from '../ui/button';
+import { SectionLabel } from '../ui/section-label';
 
 const cardCls = 'rounded-panel bg-white/70 dark:bg-white/[.06] border border-white/80 dark:border-white/10 shadow-soft p-4 flex flex-col gap-3';
 const PREVIEW_ROWS = 40;
@@ -69,12 +71,12 @@ export const EffectifsPanel: React.FC<{ slug: string; laboAcronym: string; disab
   return (
     <section className={cardCls}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="section-label flex items-center gap-2"><Users className="w-4 h-4" /> <Trans>Staff (Directory)</Trans></h4>
-        <button type="button" className="btn-pill !h-8 px-3 text-xs" onClick={() => void sync()} disabled={disabled || syncing || !laboAcronym}
+        <SectionLabel as="h4" className="flex items-center gap-2"><Users className="w-4 h-4" /> <Trans>Staff (Directory)</Trans></SectionLabel>
+        <Button size="sm" onClick={() => void sync()} disabled={disabled || syncing || !laboAcronym}
           title={laboAcronym ? t`Filter LABO = “${laboAcronym}”, validated researchers excluding departures` : t`Fill in the Directory acronym (section 3) and save`}>
           {syncing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}
           <Trans>Resynchronise from the Directory</Trans>
-        </button>
+        </Button>
       </div>
       <p className="text-[12.5px] text-muted-foreground">
         {data?.count
@@ -88,12 +90,12 @@ export const EffectifsPanel: React.FC<{ slug: string; laboAcronym: string; disab
           </Trans>
         </p>
       )}
-      {error && <p className="flex items-start gap-2 text-[13px] text-[#d64545]"><AlertCircle className="w-4 h-4 shrink-0 mt-0.5" /> {error}</p>}
+      {error && <p className="flex items-start gap-2 text-[13px] text-destructive"><AlertCircle className="w-4 h-4 shrink-0 mt-0.5" /> {error}</p>}
       {notice && <p className="flex items-start gap-2 text-[13px] text-success"><CheckCircle className="w-4 h-4 shrink-0 mt-0.5" /> {notice}</p>}
       {rows.length > 0 && (
         <div className="overflow-x-auto max-h-72 overflow-y-auto rounded-xl border border-border">
           <table className="w-full text-[12px]">
-            <thead className="sticky top-0 bg-white/90 dark:bg-[#2a2823]">
+            <thead className="sticky top-0 bg-white/90 dark:bg-popover">
               <tr>{columns.map((c) => <th key={c} className="text-left font-semibold px-2 py-1.5 text-foreground-secondary">{c}</th>)}</tr>
             </thead>
             <tbody>

@@ -5,6 +5,10 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { numberLocale } from '../../lib/i18n';
 import { SHORT_DATE_TIME, fmtDate, fmtDateTime } from '../../lib/format';
 import { askConfirm } from '../../lib/confirm';
+import { Card } from '../ui/card';
+import { fieldClass } from '../ui/fieldStyles';
+import { cn } from '../../lib/utils';
+import { buttonVariants } from '../ui/button';
 
 /**
  * « Data of the institution » card of « My institution » on a tenant (docs/domaines/saas.md),
@@ -19,10 +23,10 @@ interface ExportView {
   createdBy: string | null; fileName: string | null; size: number | null; expiresAt: string | null; available: boolean; error: string | null;
 }
 
-const inputCls = 'input-soft py-1.5 text-sm font-normal';
-const btnDark = 'inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-semibold bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14] disabled:opacity-50';
+const inputCls = cn(fieldClass, 'py-1.5 text-sm font-normal');
+const btnDark = buttonVariants({ variant: 'primary', size: 'sm' });
 const btnLight = 'inline-flex items-center gap-1 h-7 px-3 rounded-full text-[11.5px] font-semibold bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15 disabled:opacity-50';
-const btnDanger = 'inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-semibold bg-[#b23b3b] text-white disabled:opacity-40';
+const btnDanger = 'inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-semibold bg-destructive text-white disabled:opacity-40';
 
 const call = async (method: string, path: string, body?: unknown) => {
   const r = await fetch(`/api/tenant${path}`, { method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined });
@@ -78,7 +82,7 @@ export const DataLifecycle: React.FC<{ slug: string; deletion: DeletionView | nu
   };
 
   return (
-    <div className="glass-card p-4 flex flex-col gap-4">
+    <Card className="p-4 flex flex-col gap-4">
       <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
         <Archive className="w-4 h-4" /> <Trans>Data of the institution</Trans>
       </h4>
@@ -100,7 +104,7 @@ export const DataLifecycle: React.FC<{ slug: string; deletion: DeletionView | nu
             {exports.map((e) => (
               <li key={e.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px]">
                 <span className="text-muted-foreground">{fmtDateTime(e.createdAt, SHORT_DATE_TIME)}</span>
-                <span className={e.status === 'failed' ? 'text-[#b3441f] dark:text-[#e08a6a]' : 'text-foreground'}>{statusText(e)}</span>
+                <span className={e.status === 'failed' ? 'text-destructive' : 'text-foreground'}>{statusText(e)}</span>
                 {e.available && (
                   <a className={btnLight} href={`/api/tenant/exports/${e.id}/download`} download={e.fileName ?? undefined}>
                     <Download className="w-3.5 h-3.5" /> <Trans>Download</Trans>
@@ -117,7 +121,7 @@ export const DataLifecycle: React.FC<{ slug: string; deletion: DeletionView | nu
         <span className="font-semibold text-[13px] text-foreground"><Trans>Delete this Druid</Trans></span>
         {deletion ? (
           <>
-            <p className="flex items-start gap-2 text-[12.5px] font-semibold text-[#b3441f] dark:text-[#e08a6a]">
+            <p className="flex items-start gap-2 text-[12.5px] font-semibold text-destructive">
               <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
               <span><Trans>Deletion planned on {date(deletion.deleteAfter)} (asked by {deletion.requestedBy ?? '—'} on {date(deletion.requestedAt)}). Until then the Druid is read-only; export its data now if you need them.</Trans></span>
             </p>
@@ -147,6 +151,6 @@ export const DataLifecycle: React.FC<{ slug: string; deletion: DeletionView | nu
           </details>
         )}
       </div>
-    </div>
+    </Card>
   );
 };

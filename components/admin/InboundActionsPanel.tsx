@@ -65,18 +65,18 @@ export const InboundActionsPanel: React.FC<{
 
   return (
     <details className={`group rounded-card bg-white/40 dark:bg-white/5 border overflow-hidden ${
-      alert ? 'border-red-300 dark:border-red-400/40' : 'border-ink/5 dark:border-white/10'}`}>
+      alert ? 'border-destructive/40' : 'border-ink/5 dark:border-white/10'}`}>
       <summary className="list-none [&::-webkit-details-marker]:hidden px-4 py-2 text-[12px] font-semibold text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 cursor-pointer hover:bg-accent/10 transition-colors">
         <span className="inline-flex items-center gap-1.5 text-foreground">
           <ChevronRight className="w-3.5 h-3.5 transition-transform group-open:rotate-90" />
           <Inbox className="w-3.5 h-3.5 text-[#7a9a24]" /> <Trans>Identifiers changed in SoVisu+</Trans>
         </span>
         {status.counts.planned > 0 && (
-          <span className="pill px-2 py-0.5 bg-[rgba(224,158,42,.15)] text-[#a86f12]"><Trans>dry run: {status.counts.planned} read, nothing applied</Trans></span>
+          <span className="pill px-2 py-0.5 bg-warning/15 text-warning"><Trans>dry run: {status.counts.planned} read, nothing applied</Trans></span>
         )}
         <span><Trans>{status.counts.applied} applied</Trans></span>
         <span><Trans>{status.openTasks} tasks to do</Trans></span>
-        <span className={status.failed.length ? 'text-red-600 dark:text-red-400' : ''}><Trans>{status.failed.length} failed</Trans></span>
+        <span className={status.failed.length ? 'text-destructive' : ''}><Trans>{status.failed.length} failed</Trans></span>
         <span><Trans>last received {formatDate(status.lastReceivedAt)}</Trans></span>
         <span className="ml-auto underline decoration-dotted underline-offset-2 group-open:hidden"><Trans>Details</Trans></span>
         <span className="ml-auto underline decoration-dotted underline-offset-2 hidden group-open:inline"><Trans>Hide</Trans></span>
@@ -99,7 +99,7 @@ export const InboundActionsPanel: React.FC<{
         {section(<Trans>Failed ({status.failed.length})</Trans>, status.failed.map((f) => (
           <li key={f.id}>
             {person(f.uid)} <span className="text-muted-foreground">· {TYPE_LABELS[f.type ?? ''] ?? f.type ?? '—'} ·</span>{' '}
-            <span className="text-red-600 dark:text-red-400">{f.lastError}</span>{' '}
+            <span className="text-destructive">{f.lastError}</span>{' '}
             <Trans>({f.attempts} attempts, last on {formatDate(f.updatedAt)})</Trans>
           </li>
         )), <Trans>Tried again by the night reconciliation.</Trans>)}
@@ -110,7 +110,7 @@ export const InboundActionsPanel: React.FC<{
               · {r.action === 'ADD' ? t`added` : r.action === 'REMOVE' ? t`removed` : r.action ?? '—'} {TYPE_LABELS[r.type ?? ''] ?? r.type ?? ''}
             </span>{' '}
             {r.value && <span className="font-mono">{r.value}</span>}{' '}
-            · <span className={r.status === 'failed' ? 'text-red-600 dark:text-red-400' : r.status === 'task' ? 'text-[#a86f12]' : ''}>{statusLabel[r.status] ?? r.status}</span>
+            · <span className={r.status === 'failed' ? 'text-destructive' : r.status === 'task' ? 'text-warning' : ''}>{statusLabel[r.status] ?? r.status}</span>
             {r.reason && <span className="text-muted-foreground"> ({r.reason})</span>}
             {r.channel === 'reconcile' && <span className="text-muted-foreground"> · <Trans>replayed at night</Trans></span>}
           </li>

@@ -72,22 +72,22 @@ export const GraphActionsPanel: React.FC<{
 
   return (
     <details className={`group rounded-card bg-white/40 dark:bg-white/5 border overflow-hidden ${
-      alert ? 'border-red-300 dark:border-red-400/40' : 'border-ink/5 dark:border-white/10'}`}>
+      alert ? 'border-destructive/40' : 'border-ink/5 dark:border-white/10'}`}>
       {/* A flex summary loses the native disclosure triangle: chevron and « Details » show that it opens. */}
       <summary className="list-none [&::-webkit-details-marker]:hidden px-4 py-2 text-[12px] font-semibold text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 cursor-pointer hover:bg-accent/10 transition-colors">
         <span className="inline-flex items-center gap-1.5 text-foreground">
           <ChevronRight className="w-3.5 h-3.5 transition-transform group-open:rotate-90" />
-          <Share2 className="w-3.5 h-3.5 text-[#e09e2a]" /> <Trans>Identifier removals sent to the CRISalid graph</Trans>
+          <Share2 className="w-3.5 h-3.5 text-warning" /> <Trans>Identifier removals sent to the CRISalid graph</Trans>
         </span>
         {status.mode === 'dry-run' && (
-          <span className="pill px-2 py-0.5 bg-[rgba(224,158,42,.15)] text-[#a86f12]"><Trans>dry run: nothing is sent</Trans></span>
+          <span className="pill px-2 py-0.5 bg-warning/15 text-warning"><Trans>dry run: nothing is sent</Trans></span>
         )}
         <span><Trans>{status.counts.sent} sent</Trans></span>
         <span><Trans>{toSend} to send</Trans></span>
         <span><Trans>{status.counts.blocked} blocked</Trans></span>
-        <span className={status.failed.length ? 'text-red-600 dark:text-red-400' : ''}><Trans>{status.failed.length} failed</Trans></span>
+        <span className={status.failed.length ? 'text-destructive' : ''}><Trans>{status.failed.length} failed</Trans></span>
         {status.unreadable.length > 0 && (
-          <span className="text-red-600 dark:text-red-400"><Trans>{status.unreadable.length} values to correct</Trans></span>
+          <span className="text-destructive"><Trans>{status.unreadable.length} values to correct</Trans></span>
         )}
         <span className="ml-auto underline decoration-dotted underline-offset-2 group-open:hidden"><Trans>Details</Trans></span>
         <span className="ml-auto underline decoration-dotted underline-offset-2 hidden group-open:inline"><Trans>Hide</Trans></span>
@@ -110,7 +110,7 @@ export const GraphActionsPanel: React.FC<{
         </p>
         {section(<Trans>Failed ({status.failed.length})</Trans>, status.failed.map((a) => (
           <li key={`${a.uid}|${a.type}|${a.value}`}>
-            {identifier(a)} — <span className="text-red-600 dark:text-red-400">{a.last_error}</span>{' '}
+            {identifier(a)} — <span className="text-destructive">{a.last_error}</span>{' '}
             <Trans>({a.attempts} attempts, last on {formatDate(a.updated_at)})</Trans>
           </li>
         )), <Trans>Sent again at the next pass.</Trans>)}

@@ -12,10 +12,14 @@ import { rtfToText } from '../../lib/calls/rtfText';
 import { FUNDER_CATEGORY_LABELS } from '../dashboard/fundersAggregates';
 import { fmtDate } from '../../lib/format';
 import { Tooltip } from '../ui/tooltip';
+import { Card } from '../ui/card';
+import { fieldClass } from '../ui/fieldStyles';
+import { cn } from '../../lib/utils';
+import { buttonVariants } from '../ui/button';
 
-const inputCls = 'input-soft py-1.5 text-sm font-normal w-full';
+const inputCls = cn(fieldClass, 'py-1.5 text-sm font-normal w-full');
 const labelCls = 'flex flex-col gap-1 text-xs font-semibold text-foreground-secondary';
-const primaryBtn = 'inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-semibold bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14] disabled:opacity-50';
+const primaryBtn = buttonVariants({ variant: 'primary', size: 'sm' });
 const secondaryBtn = 'pill px-3 py-1.5 text-[12px] inline-flex items-center gap-1.5 bg-white/60 dark:bg-white/10 text-foreground hover:bg-white dark:hover:bg-white/15 disabled:opacity-50';
 const sameName = (a: string, b: string) => slugOf(a, 200) === slugOf(b, 200);
 const categoryLabel = (c: string) => (FUNDER_CATEGORY_LABELS[c] ? i18n._(FUNDER_CATEGORY_LABELS[c]) : c);
@@ -90,7 +94,7 @@ const readJson = async (res: Response) => {
 type Duplicate = { callId: string; title: string; programmeId: string };
 
 const Duplicates: React.FC<{ items: Duplicate[] }> = ({ items }) => (
-  <div className="flex items-start gap-2 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-900/20 text-amber-900 dark:text-amber-200 text-[12px]">
+  <div className="flex items-start gap-2 px-3 py-2 rounded-xl bg-warning/10 text-warning text-[12px]">
     <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
     <div>
       <Trans>A call with this URL is already known:</Trans>
@@ -168,7 +172,7 @@ const CallEditor: React.FC<{
   const forceable = duplicates.length > 0 && !form?.callId;
 
   return (
-    <div className="glass-card p-4 flex flex-col gap-3">
+    <Card className="p-4 flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
         <h4 className="font-disp font-semibold text-[14px] text-foreground">
           {form?.callId ? <Trans>Edit a call</Trans> : <Trans>Add a call</Trans>}
@@ -331,7 +335,7 @@ const CallEditor: React.FC<{
           </div>
         );
       })()}
-    </div>
+    </Card>
   );
 };
 
@@ -403,7 +407,7 @@ const CatalogueImport: React.FC<{ onClose: () => void; onImported: () => void }>
   const actionLabel = { new: t`new`, update: t`update`, error: t`error` };
 
   return (
-    <div className="glass-card p-4 flex flex-col gap-3">
+    <Card className="p-4 flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
         <h4 className="font-disp font-semibold text-[14px] text-foreground"><Trans>Import a catalogue of calls</Trans></h4>
         <button type="button" onClick={onClose} className="text-foreground-secondary hover:text-ink" aria-label={t`Close`}><X className="w-4 h-4" /></button>
@@ -453,7 +457,7 @@ const CatalogueImport: React.FC<{ onClose: () => void; onImported: () => void }>
                     <td className="px-3 py-1.5 tabular-nums text-foreground-secondary">{l.line}</td>
                     <td className="px-3 py-1.5 text-foreground">{l.title}</td>
                     <td className="px-3 py-1.5 text-foreground-secondary">{l.programme}</td>
-                    <td className={`px-3 py-1.5 ${l.action === 'error' || l.errors.length ? 'text-destructive' : 'text-emerald-700 dark:text-emerald-300'}`}>
+                    <td className={`px-3 py-1.5 ${l.action === 'error' || l.errors.length ? 'text-destructive' : 'text-success'}`}>
                       {actionLabel[l.action]}{l.errors.length > 0 && <> — {l.errors.map(translateApiError).join(' · ')}</>}
                     </td>
                   </tr>
@@ -462,7 +466,7 @@ const CatalogueImport: React.FC<{ onClose: () => void; onImported: () => void }>
             </table>
           </div>
           {report.applied ? (
-            <p className="text-[12px] text-emerald-700 dark:text-emerald-300 inline-flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5" />
+            <p className="text-[12px] text-success inline-flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5" />
               <Plural value={report.lines.filter((l) => l.callId && !l.errors.length).length} one="# call imported" other="# calls imported" />
             </p>
           ) : (
@@ -472,7 +476,7 @@ const CatalogueImport: React.FC<{ onClose: () => void; onImported: () => void }>
           )}
         </div>
       )}
-    </div>
+    </Card>
   );
 };
 
@@ -548,8 +552,8 @@ export const ManualCallsAdmin: React.FC = () => {
 
   const statusLabel: Record<ReviewStatus, string> = { to_validate: t`to validate`, validated: t`validated`, rejected: t`rejected` };
   const statusStyle: Record<ReviewStatus, string> = {
-    to_validate: 'bg-amber-100 text-amber-900 dark:bg-amber-900/30 dark:text-amber-200',
-    validated: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/30 dark:text-emerald-200',
+    to_validate: 'bg-warning/15 text-warning',
+    validated: 'bg-success/15 text-success',
     rejected: 'bg-white/60 text-foreground-secondary dark:bg-white/10',
   };
   const filters: [ReviewStatus | 'all', string][] = [
@@ -576,7 +580,7 @@ export const ManualCallsAdmin: React.FC = () => {
         </div>
       </div>
       {error && (
-        <div className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-red-50 dark:bg-red-900/20 text-red-800 dark:text-red-200 text-[13px]"><AlertCircle className="w-4 h-4" /> {error}</div>
+        <div className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-destructive/10 text-destructive text-[13px]"><AlertCircle className="w-4 h-4" /> {error}</div>
       )}
       {editor && (
         <CallEditor key={editor.key} initial={editor.form} funders={funders} programmes={programmes} canExtract={canExtract}
@@ -593,7 +597,7 @@ export const ManualCallsAdmin: React.FC = () => {
           <div className="flex flex-wrap gap-1.5">
             {filters.map(([key, label]) => (
               <button key={key} type="button" onClick={() => setFilter(key)}
-                className={`pill px-3 py-1 text-[12px] ${filter === key ? 'bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14]' : 'bg-white/60 dark:bg-white/10 text-foreground'}`}>
+                className={`pill px-3 py-1 text-[12px] ${filter === key ? 'bg-foreground text-background' : 'bg-white/60 dark:bg-white/10 text-foreground'}`}>
                 {label}
               </button>
             ))}
