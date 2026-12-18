@@ -89,26 +89,26 @@ export const RecordHistorySection: React.FC<{ recordId: number }> = ({ recordId 
   return (
     <Card className="p-5 flex flex-col gap-3" data-agent-target="researcher-history">
       <button type="button" onClick={toggle} aria-expanded={open}
-        className="flex items-center gap-2 text-left font-disp font-semibold text-[14px] text-foreground">
+        className="flex items-center gap-2 text-left font-disp font-semibold text-sm text-foreground">
         {open ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
         <History className="w-4 h-4" /> <Trans>Changes</Trans>
       </button>
       {open && (
         <>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             <Trans>The latest changes of the record, its identifiers, memberships and tasks: who made them and when. The values themselves are not shown.</Trans>
           </p>
           {error && (
-            <p className="text-[12px] text-destructive">
+            <p className="text-xs text-destructive">
               {error} <Button variant="link" size="sm" onClick={() => void load()}><Trans>Try again</Trans></Button>
             </p>
           )}
-          {loading && <p className="text-[12px] text-muted-foreground"><Trans>Loading…</Trans></p>}
-          {entries && entries.length === 0 && <p className="text-[12px] text-muted-foreground"><Trans>No change recorded.</Trans></p>}
+          {loading && <p className="text-xs text-muted-foreground"><Trans>Loading…</Trans></p>}
+          {entries && entries.length === 0 && <p className="text-xs text-muted-foreground"><Trans>No change recorded.</Trans></p>}
           {entries && entries.length > 0 && (
             <ul className="flex flex-col divide-y divide-ink/5 dark:divide-white/10">
               {entries.map((e, i) => (
-                <li key={`${e.at}-${i}`} className="py-2 flex flex-col gap-0.5 text-[12px]">
+                <li key={`${e.at}-${i}`} className="py-2 flex flex-col gap-0.5 text-xs">
                   <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className="text-muted-foreground tabular-nums">{fmtDateTime(e.at, SHORT_DATE_TIME)}</span>
                     <b className="text-foreground">{e.actor || t`unnamed author`}</b>
