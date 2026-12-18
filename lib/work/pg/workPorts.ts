@@ -16,6 +16,7 @@ import type { CommandContext } from '../../directory/ports';
 import { RECORD_FIELDS } from '../../directory/pg/commands';
 import { pgWriting, writeRecordPatches } from '../../directory/pg/alignCommands';
 import { readRecords } from '../../directory/pg/recordFields';
+import type { AuditOrigin } from '../../auditOrigin';
 
 type Row = { id: number; fields: Record<string, any> };
 type Conn = Db | Transaction<DB>;
@@ -24,6 +25,8 @@ interface PgWorkPortsOptions {
   db: Db;
   /** Author of the writes in the audit log (Keycloak / Access user, or the name of a job). */
   actor?: string;
+  /** Origin of the writes (audit_log.origin): `assistant` for the page assistant. */
+  origin?: AuditOrigin;
   /** Clock of the dates the ports write themselves (peer lists); tests. */
   now?: () => Date;
 }
@@ -136,8 +139,8 @@ const ARBITRATION: Mapping = [
 const batchTable = (b: { legacy_table: string | null; source: string; label: string | null }) =>
   b.legacy_table || `Arbitrage_${b.source}${b.label ? `_${b.label.replace(/-/g, '_')}` : ''}`;
 
-export const createPgWorkPorts = ({ db, actor = '', now = () => new Date() }: PgWorkPortsOptions) => {
-  const ctx = { actor, scope: { all: true, labAnchors: [] }, audit: () => {} } as CommandContext;
+export const createPgWorkPorts = ({ db, actor = '', origin, now = () => new Date() }: PgWorkPortsOptions) => {
+  const ctx = { actor, origin, scope: { all: true, labAnchors: [] }, audit: () => {} } as CommandContext;
   const writing = <T>(fn: (trx: Transaction<DB>) => Promise<T>) => pgWriting(db, ctx, fn, () => {});
 
   const tasks = {

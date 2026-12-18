@@ -2437,8 +2437,8 @@ const workServices = require('./scripts/lib/work_services.cjs');
 const tasksSchema = require('./scripts/lib/tasks_schema.cjs');
 const importConflicts = require('./scripts/lib/import_conflicts.cjs');
 const taskAuthor = (req) => req.session.user.preferred_username || req.session.user.email || req.session.user.name || 'druid';
-/** Ports of the request: PostgreSQL, writes audited under the user. */
-const workPorts = (req) => storage().workPorts(taskAuthor(req));
+/** Ports of the request: PostgreSQL, writes audited under the user and the origin its header names (page assistant). */
+const workPorts = (req) => storage().workPorts(taskAuthor(req), require('./server-api.cjs').originOfHeader(req.get('x-druid-origin')));
 /** Task routes: the service of the request's ports; errors answered with their status (input → 400, storage → 502). */
 const withTasks = (handler) => async (req, res) => {
   try {

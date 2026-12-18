@@ -95,6 +95,10 @@ export interface AuditLog {
   before: Json | null;
   id: ColumnType<string, never, never>;
   /**
+   * Origin of the change: assistant (page assistant, after approval); NULL otherwise. Copied from the setting druid.origin of the transaction.
+   */
+  origin: string | null;
+  /**
    * id of the row changed.
    */
   row_id: string | null;

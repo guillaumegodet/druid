@@ -18,6 +18,8 @@ import type { PeopleImportInput, PeopleImportPlan, PeopleImportResult, PeopleImp
 import type { StructureIdType, StructureIdentifier } from './structures/identifiers';
 import type { StructureAlignOverview } from './structures/alignView';
 import type { LabQuality, MissingItem, ProposalField, ProposalGroup, UnconfirmedItem, UnknownField } from './followUpQuality';
+import { originHeaders, type AuditOrigin } from './auditOrigin';
+import type { HistoryEntry } from './recordHistory';
 
 const DIRECTORY_API_BASE = '/api/v1';
 
@@ -38,11 +40,14 @@ async function fetchJson<T>(path: string): Promise<T> {
   return resp.json();
 }
 
-/** Write request (JSON body); an error answer throws its `error` text, translated by apiErrorText. */
-async function send<T>(method: 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, body?: unknown): Promise<T> {
+/**
+ * Write request (JSON body); an error answer throws its `error` text, translated by apiErrorText. `origin`: who makes
+ * the write when it is not the person's own form (the page assistant), recorded in the audit log.
+ */
+async function send<T>(method: 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, body?: unknown, origin?: AuditOrigin): Promise<T> {
   const resp = await fetch(`${DIRECTORY_API_BASE}/${path}`, {
     method,
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...originHeaders(origin) },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
   const payload = await resp.json().catch(() => null);
@@ -103,6 +108,8 @@ export const DirectoryApi = {
   /** Identifiers of a record and the sources that brought them (PostgreSQL, lot 4 b). */
   identifierSources: (recordId: number) =>
     fetchJson<{ identifiers: Record<string, IdentifierSourceDetail[]> }>(`people/${recordId}/identifier-sources`),
+  /** Changes of a record, newest first (PostgreSQL audit log); the page assistant's ones are marked. */
+  history: (recordId: number) => fetchJson<{ entries: HistoryEntry[] }>(`people/${recordId}/history`).then((d) => d.entries),
   /** « Back to the sources »: removes the manual correction of a merged field (birth_date, corps_grade). */
   dropFieldCorrection: (recordId: number, field: string) =>
     send<{ value: string | null; provenance: FieldProvenance }>('POST', `people/${recordId}/field-sources/${encodeURIComponent(field)}/drop`),

@@ -34,6 +34,7 @@ import { embedderFromEnv } from '../lib/calls/embeddings';
 import { createCallPassageStore } from '../lib/calls/passageStore';
 import { createProjectChat } from '../lib/calls/projectChat';
 import type { GraphIdentifier, GraphIdentifierType } from '../lib/graph/identifierActions';
+import { ORIGIN_HEADER, originOfHeader, type AuditOrigin } from '../lib/auditOrigin';
 
 /** The parts of an Express request / response used here (no dependency on the Express typings). */
 interface NodeRequest {
@@ -83,6 +84,8 @@ export {
   checkStorageEnv, jobStorageFromEnv, jobContext, tablesFromEnv, closeDatabases,
 } from '../lib/directory/jobStorage';
 export { acceptedTypesFromEnv, graphActionsModeFromEnv } from '../lib/graph/publisher';
+/** Origin of a write request (header X-Druid-Origin), for the routes of server.cjs (tasks). */
+export { originOfHeader } from '../lib/auditOrigin';
 
 /**
  * Session access (server.cjs parseDruidAccess) → scope; null without an authenticated user. A service token reads the
@@ -218,7 +221,7 @@ export const createServerStorage = (options: ApiV1Options) => {
     align: align!,
     structureAlign,
     /** Ports of the work routes (tasks, arbitrations, peer lists, reports), writes audited under `actor`. */
-    workPorts: (actor: string) => createPgWorkPorts({ db, actor }),
+    workPorts: (actor: string, origin?: AuditOrigin) => createPgWorkPorts({ db, actor, origin }),
     /** Removals sent before the people.csv export and state update after it, while the graph publisher is on (lot 11 d). */
     graph: options.graphActions === 'on' ? {
       prepareGraphForPeopleCsv: () => prepareGraphForPeopleCsv({
@@ -272,6 +275,8 @@ export const createApiV1Handler = (storage: ServerStorage) => {
     const response = await api.fetch(toWebRequest(req), {
       ...storage, scope: scopeOfSession(req),
       actor: req.service?.name ? `service:${req.service.name}` : req.session?.user?.preferred_username, writeRefusal: null,
+      // A machine client has no assistant: only a signed-in person's request may name the origin of its writes.
+      origin: req.service ? undefined : originOfHeader(req.headers?.[ORIGIN_HEADER.toLowerCase()]),
     });
     res.status(response.status);
     const audit = response.headers.get(AUDIT_HEADER);

@@ -10,6 +10,7 @@
 // ALLOW_ANONYMOUS_WRITES=true locally). The audit of the writes goes to the Functions log.
 import { AUDIT_HEADER, createDirectoryApi } from '../../../lib/directory/api.ts';
 import { accessForMember } from '../../../lib/saas/controlPlane.ts';
+import { ORIGIN_HEADER, originOfHeader } from '../../../lib/auditOrigin.ts';
 import { identityOf, memberOf } from '../../_lib/identity.js';
 import { storageOf } from '../../_lib/storage.js';
 
@@ -53,7 +54,8 @@ export async function onRequest(context) {
 
   let response;
   try {
-    response = await api.fetch(context.request, { ...store, scope, actor: identity || undefined, writeRefusal });
+    const origin = originOfHeader(context.request.headers.get(ORIGIN_HEADER));
+    response = await api.fetch(context.request, { ...store, scope, actor: identity || undefined, origin, writeRefusal });
   } finally {
     // The responses of the domain API are built in memory: the database client of the request can go.
     await release();

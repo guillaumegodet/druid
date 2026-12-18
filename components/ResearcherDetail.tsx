@@ -10,6 +10,7 @@ import { PRESENCE_LABELS } from '../lib/researcherLabels';
 
 // Sub-components
 import { GeneralTab } from './researchers/GeneralTab';
+import { RecordHistorySection } from './researchers/RecordHistorySection';
 import { DigitalIdentitySection } from './researchers/DigitalIdentitySection';
 import { AffiliationHistorySection } from './researchers/AffiliationHistorySection';
 import { SuggestionsSection } from './researchers/SuggestionsSection';
@@ -412,6 +413,12 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
           {hasCapability('HAS_SERVER_JOBS') && !researcher.id.startsWith('NEW-') && (
             <div className="mt-4 lg:col-span-2 lg:col-start-1">
               <AffiliationHistorySection researcher={localResearcher} onUpdateField={onSave ? updateField : undefined} />
+            </div>
+          )}
+          {/* Changes of the record (PostgreSQL audit log), the page assistant's ones marked: read on demand. */}
+          {researcher.fieldProvenance && researcher.gristRowId && !researcher.id.startsWith('NEW-') && (
+            <div className="mt-4 lg:col-span-2 lg:col-start-1">
+              <RecordHistorySection recordId={researcher.gristRowId} />
             </div>
           )}
           {/* Media monitoring: social networks + editable profiles/CV + lab mentions

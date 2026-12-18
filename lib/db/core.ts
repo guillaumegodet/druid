@@ -7,6 +7,7 @@ import { Kysely, PostgresDialect, sql, Transaction } from 'kysely';
 import type pg from 'pg';
 import type { DB } from './schema.gen';
 import { isRetryableTransactionError } from './retryable.ts';
+import type { AuditOrigin } from '../auditOrigin';
 
 export type { DB };
 export type Db = Kysely<DB>;
@@ -55,12 +56,21 @@ export const createDbWith = <T = DB>(driver: PgDriver, { connectionString, max =
 };
 
 /**
- * Runs `fn` in a transaction whose writes the audit log attributes to `actor` (Keycloak / Access user, or the name of
- * a job): the audit_row trigger reads `druid.actor`, set for this transaction only.
+ * Names the author (`druid.actor`) and the origin (`druid.origin`, e.g. the page assistant) of the writes of the current
+ * transaction, which the audit_row trigger copies into audit_log. Both are set each time: a savepoint of a shared
+ * transaction never inherits the origin of a previous command.
  */
-export const withActor = <T>(db: Db, actor: string, fn: (trx: Transaction<DB>) => Promise<T>): Promise<T> =>
+export const setAuditAuthor = async (trx: Kysely<DB> | Transaction<DB>, actor: string, origin?: AuditOrigin): Promise<void> => {
+  await sql`SELECT set_config('druid.actor', ${actor}, true), set_config('druid.origin', ${origin ?? ''}, true)`.execute(trx);
+};
+
+/**
+ * Runs `fn` in a transaction whose writes the audit log attributes to `actor` (Keycloak / Access user, or the name of
+ * a job) and to `origin` when given: the audit_row trigger reads them, set for this transaction only.
+ */
+export const withActor = <T>(db: Db, actor: string, fn: (trx: Transaction<DB>) => Promise<T>, origin?: AuditOrigin): Promise<T> =>
   db.transaction().execute(async (trx) => {
-    await sql`SELECT set_config('druid.actor', ${actor}, true)`.execute(trx);
+    await setAuditAuthor(trx, actor, origin);
     return fn(trx);
   });
 
