@@ -140,7 +140,10 @@ export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
                   action it takes; nothing is written to the database without your approval.
                 </Trans>
               ) : (
-                <Trans>No screen is connected to the assistant here.</Trans>
+                <Trans>
+                  This screen has no actions of its own yet: the assistant can open a section, or the record of a
+                  researcher or a structure.
+                </Trans>
               )}
             </p>
             {agent?.suggestions && agent.suggestions.length > 0 && (
@@ -219,7 +222,7 @@ export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
           ) : (
             <Tooltip label={t`Send`}><button
               type="submit"
-              disabled={!input.trim() || !agent}
+              disabled={!input.trim()}
               aria-label={t`Send`}
               className="w-10 h-10 shrink-0 rounded-full bg-accent text-ink flex items-center justify-center hover:bg-accent-strong transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >

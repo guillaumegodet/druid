@@ -19480,9 +19480,9 @@ msgstr "Assistant on this page"
 msgid "acts on: {0}"
 msgstr "acts on: {0}"
 
-#: components/ChatWidget.tsx:323
-msgid "no screen connected"
-msgstr "no screen connected"
+#: components/ChatWidget.tsx:325
+msgid "opens sections and records"
+msgstr "opens sections and records"
 
 #: components/ChatWidget.tsx:360
 msgid "This page"
@@ -19538,8 +19538,8 @@ msgid "Ask the assistant to act on this screen ({screen}): open a tab, filter, f
 msgstr "Ask the assistant to act on this screen ({screen}): open a tab, filter, fill in a form. It shows each action it takes; nothing is written to the database without your approval."
 
 #: components/chat/PageChat.tsx:143
-msgid "No screen is connected to the assistant here."
-msgstr "No screen is connected to the assistant here."
+msgid "This screen has no actions of its own yet: the assistant can open a section, or the record of a researcher or a structure."
+msgstr "This screen has no actions of its own yet: the assistant can open a section, or the record of a researcher or a structure."
 
 #: components/chat/PageChat.tsx:182
 msgid "The assistant is looking at the screen…"

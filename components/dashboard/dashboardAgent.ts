@@ -174,7 +174,8 @@ export function buildDashboardAgent(deps: DashboardAgentDeps): PageAgent {
       name: 'filter_publications',
       label: t`Filter the publication list`,
       description: 'Opens the publication list with filters (they replace the current ones): free text, year, open access ' +
-        'status, quartile of the journal, team.',
+        'status, quartile of the journal, team. The list takes one open access status at a time: for « open access » ' +
+        'in general, choose none and point to the open access chart of the overview, or ask which status.',
       kind: 'read',
       params: z.object({
         search: z.string().max(200).optional(),
