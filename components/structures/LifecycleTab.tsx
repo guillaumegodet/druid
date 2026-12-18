@@ -4,6 +4,11 @@ import { Structure, StructureStatus, LineageType, LineageLink } from '../../type
 import { LineageGraph } from './LineageGraph';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Tooltip } from '../ui/tooltip';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
+import { Input } from '../ui/input';
+import { NativeSelect } from '../ui/native-select';
+import { SectionLabel } from '../ui/section-label';
 
 const labelClass = "block text-[11px] font-semibold text-muted-foreground mb-1";
 
@@ -51,7 +56,7 @@ export const LifecycleTab: React.FC<LifecycleTabProps> = ({
 
   return (
     <div className="space-y-10 animate-in fade-in duration-300">
-       <div className="flex items-start gap-3 p-4 rounded-panel border border-[#e09e2a]/40 bg-[#e09e2a]/10 text-[#8a5a00] dark:text-[#f0c674]">
+       <div className="flex items-start gap-3 p-4 rounded-panel border border-warning/40 bg-warning/10 text-warning">
           <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
           <p className="text-[13px] leading-relaxed">
             <Trans>
@@ -61,47 +66,44 @@ export const LifecycleTab: React.FC<LifecycleTabProps> = ({
        </div>
 
        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-1 glass-card p-6 h-fit">
-             <h3 className="section-label mb-6 border-b border-border pb-3"><Trans>Current state</Trans></h3>
+          <Card className="lg:col-span-1 p-6 h-fit">
+             <SectionLabel as="h3" className="mb-6 border-b border-border pb-3"><Trans>Current state</Trans></SectionLabel>
              <div className="space-y-6">
                 <div>
                    <label className={labelClass}><Trans>Unit status</Trans></label>
-                   <select
+                   <NativeSelect
                      value={structure.status}
                      onChange={(e) => onUpdateField('status', e.target.value)}
-                     className="input-soft cursor-pointer mt-1"
-                   >
+                     className="cursor-pointer mt-1">
                      <option value={StructureStatus.PROJET}>{t`Planned`}</option>
                      <option value={StructureStatus.ACTIVE}>{t`Active`}</option>
                      <option value={StructureStatus.EN_FERMETURE}>{t`Closing`}</option>
                      <option value={StructureStatus.FERMEE}>{t({ message: `Closed`, context: "feminine" })}</option>
-                   </select>
+                   </NativeSelect>
                 </div>
                 <div>
                    <label className={labelClass}><Trans>Creation date</Trans></label>
-                   <input
+                   <Input
                      type="date"
                      value={structure.creationDate || ''}
                      onChange={(e) => onUpdateField('creationDate', e.target.value)}
-                     className="input-soft mt-1 dark:[color-scheme:dark]"
-                   />
+                     className="mt-1 dark:[color-scheme:dark]" />
                 </div>
                 <div>
                    <label className={labelClass}><Trans>Closure date</Trans></label>
-                   <input
+                   <Input
                      type="date"
                      value={structure.closeDate || ''}
                      onChange={(e) => onUpdateField('closeDate', e.target.value)}
-                     className="input-soft mt-1 dark:[color-scheme:dark]"
-                   />
+                     className="mt-1 dark:[color-scheme:dark]" />
                 </div>
              </div>
-          </div>
+          </Card>
 
           <div className="lg:col-span-2 space-y-6">
              <div className="flex items-center gap-3 pb-3 border-b border-border">
                <History className="w-5 h-5 text-muted-foreground" />
-               <h3 className="section-label"><Trans>Lineage view</Trans></h3>
+               <SectionLabel as="h3"><Trans>Lineage view</Trans></SectionLabel>
              </div>
              <LineageGraph currentStructure={structure} />
           </div>
@@ -110,9 +112,9 @@ export const LifecycleTab: React.FC<LifecycleTabProps> = ({
        <div className="space-y-6">
            <div className="flex items-center gap-3 pb-3 border-b border-border">
              <Network className="w-5 h-5 text-muted-foreground" />
-             <h3 className="section-label"><Trans>Lineage management</Trans></h3>
+             <SectionLabel as="h3"><Trans>Lineage management</Trans></SectionLabel>
            </div>
-           <div className="glass-card overflow-hidden">
+           <Card className="overflow-hidden">
               <table className="min-w-full">
                 <thead>
                    <tr>
@@ -126,35 +128,31 @@ export const LifecycleTab: React.FC<LifecycleTabProps> = ({
                    {(structure.historyLinks || []).map((link, idx) => (
                       <tr key={idx} className="border-b border-ink/5 dark:border-white/5 hover:bg-accent/10 transition-colors">
                          <td className="px-6 py-4">
-                            <select
+                            <NativeSelect
                               value={link.type}
                               onChange={(e) => handleLinkChange(idx, 'type', e.target.value as LineageType)}
-                              className="input-soft cursor-pointer text-[13px]"
-                            >
+                              className="cursor-pointer text-[13px]">
                                 <option value={LineageType.SUCCESSION}>{t`Succeeds`}</option>
                                 <option value={LineageType.INTEGRATION}>{t`Integration`}</option>
                                 <option value={LineageType.FUSION}>{t({ message: `Merge`, context: "noun" })}</option>
                                 <option value={LineageType.SCISSION}>{t`Split`}</option>
-                            </select>
+                            </NativeSelect>
                          </td>
                          <td className="px-6 py-4">
-                            <input
-                              type="text"
+                            <Input
                               value={link.relatedStructureName}
                               onChange={(e) => handleLinkChange(idx, 'relatedStructureName', e.target.value)}
-                              className="input-soft text-[13px]"
-                            />
+                              className="text-[13px]" />
                          </td>
                          <td className="px-6 py-4">
-                            <input
+                            <Input
                               type="date"
                               value={link.date}
                               onChange={(e) => handleLinkChange(idx, 'date', e.target.value)}
-                              className="input-soft text-[13px] dark:[color-scheme:dark]"
-                            />
+                              className="text-[13px] dark:[color-scheme:dark]" />
                          </td>
                          <td className="px-4 py-4 text-center">
-                            <Tooltip label={t`Remove`}><button onClick={() => handleRemoveLink(idx)} aria-label={t`Remove`} className="text-muted-faint hover:text-[#d64545] transition-colors">
+                            <Tooltip label={t`Remove`}><button onClick={() => handleRemoveLink(idx)} aria-label={t`Remove`} className="text-muted-faint hover:text-destructive transition-colors">
                                <Trash2 className="w-4 h-4" />
                             </button></Tooltip>
                          </td>
@@ -163,14 +161,11 @@ export const LifecycleTab: React.FC<LifecycleTabProps> = ({
                 </tbody>
               </table>
               <div className="p-4 border-t border-ink/5 dark:border-white/5 text-right">
-                 <button
-                  onClick={handleAddLink}
-                  className="btn-pill h-10"
-                 >
+                 <Button onClick={handleAddLink}>
                    <Trans>+ Add a link</Trans>
-                 </button>
+                 </Button>
               </div>
-           </div>
+           </Card>
        </div>
     </div>
   );

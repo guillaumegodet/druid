@@ -1,6 +1,7 @@
 import React from 'react';
 import { History } from 'lucide-react';
 import { Structure, LineageType } from '../../types';
+import { Card } from '../ui/card';
 
 interface LineageGraphProps {
   currentStructure: Structure;
@@ -41,7 +42,7 @@ export const LineageGraph: React.FC<LineageGraphProps> = ({ currentStructure }) 
   };
 
   return (
-    <div className="relative p-8 glass-card overflow-x-auto min-h-[300px] flex items-center justify-center">
+    <Card className="relative p-8 overflow-x-auto min-h-[300px] flex items-center justify-center">
       <div className="flex items-center gap-16 min-w-max">
 
         {/* Ancestor columns */}
@@ -104,6 +105,6 @@ export const LineageGraph: React.FC<LineageGraphProps> = ({ currentStructure }) 
         </div>
 
       </div>
-    </div>
+    </Card>
   );
 };

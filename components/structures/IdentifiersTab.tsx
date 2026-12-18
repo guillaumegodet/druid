@@ -8,6 +8,11 @@ import { hasCapability, canWrite } from '../../lib/auth';
 import { numberLocale } from '../../lib/i18n';
 import { STRUCTURE_ID_META, type StructureIdType, type StructureIdentifier } from '../../lib/structures/identifiers';
 import { askConfirm } from '../../lib/confirm';
+import { Input } from '../ui/input';
+import { Textarea } from '../ui/textarea';
+import { SectionLabel } from '../ui/section-label';
+import { Button } from '../ui/button';
+import { Tooltip } from '../ui/tooltip';
 
 interface IdentifiersTabProps {
   structure: Structure;
@@ -16,7 +21,6 @@ interface IdentifiersTabProps {
   isNew?: boolean;
 }
 
-const inputClass = "input-soft font-mono";
 const labelClass = "block text-[11px] font-semibold text-muted-foreground mb-1";
 
 /** Types shown on the record by level (decision of 2026-10-21): a lab carries the harvesting identifiers, an
@@ -49,12 +53,12 @@ const IdentifierList: React.FC<{ recordId: number; writable: boolean; types: Str
     setBusy(true);
     try { setItems(await fn()); setError(null); } catch (e) { setError(apiErrorText(e) || String(e)); } finally { setBusy(false); }
   };
-  if (error && !items) return <p className="text-[13px] font-semibold text-[#b3441f] dark:text-[#e08a6a]">{error}</p>;
-  if (!items) return <div className="flex items-center gap-2 text-muted-faint text-[13px]"><RefreshCw className="w-4 h-4 animate-spin" /> {t`Loading…`}</div>;
+  if (error && !items) return <p className="text-[13px] font-semibold text-destructive">{error}</p>;
+  if (!items) return <div className="flex items-center gap-2 text-muted-foreground text-[13px]"><RefreshCw className="w-4 h-4 animate-spin" /> {t`Loading…`}</div>;
   const confirmed = items.filter((i) => i.status === 'confirmed');
   return (
     <div className="space-y-3">
-      {error && <p className="text-[12.5px] font-semibold text-[#b3441f] dark:text-[#e08a6a]">{error}</p>}
+      {error && <p className="text-[12.5px] font-semibold text-destructive">{error}</p>}
       {types.map((type) => {
         const meta = STRUCTURE_ID_META[type];
         const values = confirmed.filter((i) => i.type === type);
@@ -63,19 +67,19 @@ const IdentifierList: React.FC<{ recordId: number; writable: boolean; types: Str
           <div key={type} className="flex flex-wrap items-start gap-x-3 gap-y-1 py-1.5 border-b border-ink/5 dark:border-white/5 last:border-b-0">
             <span className="w-36 shrink-0 text-[11px] font-bold uppercase tracking-[.06em] text-muted-foreground pt-1">{meta.label}</span>
             <div className="flex-1 min-w-0 space-y-1">
-              {values.length === 0 && <span className="text-[12px] text-muted-faint">—</span>}
+              {values.length === 0 && <span className="text-[12px] text-muted-foreground">—</span>}
               {values.map((i) => {
                 const bad = i.checkResult && (i.checkResult as any).ok === false;
                 return (
                   <div key={i.value} className="flex flex-wrap items-center gap-2 text-[12.5px]">
-                    <a href={i.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11.5px] font-bold text-ink dark:text-[#e7e2d6] hover:underline"><Link2 className="w-3 h-3" /> {i.value}</a>
-                    {meta.multi && i.isPrimary && values.length > 1 && <span className="px-2 py-0.5 rounded-full bg-ink text-white dark:bg-[#f5f2ea] dark:text-ink text-[10.5px] font-bold"><Trans>primary</Trans></span>}
-                    <span className="text-muted-faint text-[11.5px]" title={t`Source of the value`}>{i.source}{i.checkedAt ? ` · ${t`checked on`} ${new Date(i.checkedAt).toLocaleDateString(numberLocale())}` : ''}</span>
-                    {bad && <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#8a6113] dark:text-[#f0c266]"><AlertTriangle className="w-3 h-3" /> {(i.checkResult as any).exists === false ? t`record not found` : (i.checkResult as any).closed ? t`closed record` : t`record names something else`}</span>}
+                    <a href={i.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11.5px] font-bold text-foreground hover:underline"><Link2 className="w-3 h-3" /> {i.value}</a>
+                    {meta.multi && i.isPrimary && values.length > 1 && <span className="px-2 py-0.5 rounded-full bg-foreground text-background text-[10.5px] font-bold"><Trans>primary</Trans></span>}
+                    <span className="text-muted-foreground text-[11.5px]" title={t`Source of the value`}>{i.source}{i.checkedAt ? ` · ${t`checked on`} ${new Date(i.checkedAt).toLocaleDateString(numberLocale())}` : ''}</span>
+                    {bad && <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-warning"><AlertTriangle className="w-3 h-3" /> {(i.checkResult as any).exists === false ? t`record not found` : (i.checkResult as any).closed ? t`closed record` : t`record names something else`}</span>}
                     {writable && (
                       <span className="flex items-center gap-2">
                         {meta.multi && !i.isPrimary && <button type="button" disabled={busy} onClick={() => act(() => DirectoryApi.setPrimaryStructureIdentifier(recordId, type, i.value))} className="text-[11.5px] font-semibold underline text-muted-foreground hover:text-foreground disabled:opacity-50"><Trans>make primary</Trans></button>}
-                        <button type="button" disabled={busy} onClick={async () => { if (await askConfirm({ title: t`Remove ${i.value}? It will not be suggested again by the alignment.`, confirmLabel: t`Remove`, destructive: true })) act(() => DirectoryApi.removeStructureIdentifier(recordId, type, i.value)); }} className="text-[11.5px] font-semibold underline text-muted-foreground hover:text-[#b23b3b] disabled:opacity-50"><Trans>remove</Trans></button>
+                        <button type="button" disabled={busy} onClick={async () => { if (await askConfirm({ title: t`Remove ${i.value}? It will not be suggested again by the alignment.`, confirmLabel: t`Remove`, destructive: true })) act(() => DirectoryApi.removeStructureIdentifier(recordId, type, i.value)); }} className="text-[11.5px] font-semibold underline text-muted-foreground hover:text-destructive disabled:opacity-50"><Trans>remove</Trans></button>
                       </span>
                     )}
                   </div>
@@ -83,22 +87,22 @@ const IdentifierList: React.FC<{ recordId: number; writable: boolean; types: Str
               })}
               {writable && adding === type && (
                 <form className="flex items-center gap-2 pt-1" onSubmit={(e) => { e.preventDefault(); if (!value.trim()) return; act(() => DirectoryApi.addStructureIdentifier(recordId, type, value.trim())).then(() => { setValue(''); setAdding(null); }); }}>
-                  <input autoFocus value={value} onChange={(e) => setValue(e.target.value)} placeholder={t`Identifier or URL`} className="input-soft !w-72 h-9 py-1 font-mono text-[12.5px]" />
-                  <button type="submit" disabled={busy || !value.trim()} className="inline-flex items-center gap-1 h-9 px-3 rounded-full bg-ink text-white dark:bg-accent dark:text-ink text-[12px] font-semibold disabled:opacity-50"><Check className="w-3.5 h-3.5" /> <Trans>Add</Trans></button>
-                  <button type="button" onClick={() => { setAdding(null); setValue(''); }} className="inline-flex items-center h-9 px-2 rounded-full border border-ink/15 dark:border-white/15 text-[12px]"><X className="w-3.5 h-3.5" /></button>
+                  <Input autoFocus value={value} onChange={(e) => setValue(e.target.value)} placeholder={t`Identifier or URL`} className="w-72 h-9 py-1 font-mono text-[12.5px]" />
+                  <Button type="submit" variant="primary" size="sm" disabled={busy || !value.trim()} className="h-9 px-3"><Check /> <Trans>Add</Trans></Button>
+                  <Tooltip label={t`Cancel`}><Button size="icon-sm" onClick={() => { setAdding(null); setValue(''); }} aria-label={t`Cancel`} className="size-9"><X /></Button></Tooltip>
                 </form>
               )}
             </div>
             {writable && adding !== type && (values.length === 0 || meta.multi) && (
-              <button type="button" disabled={busy} onClick={() => { setAdding(type); setValue(''); }} title={t`Add a ${meta.label} identifier`}
-                className="shrink-0 inline-flex items-center gap-1 h-8 px-2.5 rounded-full border border-ink/15 dark:border-white/15 text-[11.5px] font-semibold text-muted-foreground hover:text-foreground hover:bg-white/70 dark:hover:bg-white/10 disabled:opacity-50">
-                <Plus className="w-3.5 h-3.5" /> <Trans>Add</Trans>
-              </button>
+              <Button size="sm" disabled={busy} onClick={() => { setAdding(type); setValue(''); }} title={t`Add a ${meta.label} identifier`}
+                className="gap-1 px-2.5 text-muted-foreground hover:text-foreground">
+                <Plus /> <Trans>Add</Trans>
+              </Button>
             )}
           </div>
         );
       })}
-      <p className="text-[12px] text-muted-faint pt-1"><Trans>Candidates found by the alignment are reviewed on the Alignment page, Structures tab.</Trans></p>
+      <p className="text-[12px] text-muted-foreground pt-1"><Trans>Candidates found by the alignment are reviewed on the Alignment page, Structures tab.</Trans></p>
     </div>
   );
 };
@@ -121,7 +125,7 @@ export const IdentifiersTab: React.FC<IdentifiersTabProps> = ({
           <div className="space-y-6">
              <div className="flex items-center gap-3 pb-3 border-b border-border">
                 <Fingerprint className="w-5 h-5 text-muted-foreground" />
-                <h3 className="section-label"><Trans>Third-party identifiers</Trans></h3>
+                <SectionLabel as="h3"><Trans>Third-party identifiers</Trans></SectionLabel>
              </div>
              {useList && String(structure.level) === StructureLevel.EQUIPE ? (
                <p className="text-[13px] text-muted-foreground"><Trans>A team carries no identifier of its own: the publications are harvested through the identifiers of its lab.</Trans></p>
@@ -130,31 +134,31 @@ export const IdentifiersTab: React.FC<IdentifiersTabProps> = ({
                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                      <label className={labelClass}><Trans>ROR ID (global)</Trans></label>
-                     <input type="text" value={structure.rorId || ''} onChange={(e) => onUpdateField('rorId', e.target.value)} className={inputClass} placeholder={t`e.g. 04z8jg214`} />
+                     <Input value={structure.rorId || ''} onChange={(e) => onUpdateField('rorId', e.target.value)} className="font-mono" placeholder={t`e.g. 04z8jg214`} />
                   </div>
                   <div>
                      <label className={labelClass}><Trans>Scopus ID</Trans></label>
-                     <input type="text" value={ids.scopusId || ''} onChange={(e) => updateId('scopusId', e.target.value)} className={inputClass} placeholder={t`e.g. 60028048`} />
+                     <Input value={ids.scopusId || ''} onChange={(e) => updateId('scopusId', e.target.value)} className="font-mono" placeholder={t`e.g. 60028048`} />
                   </div>
                </div>
                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                      <label className={labelClass}><Trans>UAI code</Trans></label>
-                     <input type="text" value={ids.uai || ''} onChange={(e) => updateId('uai', e.target.value)} className={inputClass} placeholder={t`e.g. 0442953W`} />
+                     <Input value={ids.uai || ''} onChange={(e) => updateId('uai', e.target.value)} className="font-mono" placeholder={t`e.g. 0442953W`} />
                   </div>
                   <div>
                      <label className={labelClass}>ISNI</label>
-                     <input type="text" value={ids.isni || ''} onChange={(e) => updateId('isni', e.target.value)} className={inputClass} placeholder={t`e.g. 0000 0001 …`} />
+                     <Input value={ids.isni || ''} onChange={(e) => updateId('isni', e.target.value)} className="font-mono" placeholder={t`e.g. 0000 0001 …`} />
                   </div>
                </div>
                <div>
                   <label className={labelClass}>Wikidata</label>
-                  <input type="text" value={ids.wikidata || ''} onChange={(e) => updateId('wikidata', e.target.value)} className={inputClass} placeholder={t`e.g. Q123456`} />
+                  <Input value={ids.wikidata || ''} onChange={(e) => updateId('wikidata', e.target.value)} className="font-mono" placeholder={t`e.g. Q123456`} />
                </div>
                {!useList && (
                <div>
                   <label className={labelClass}><Trans>HAL collection</Trans></label>
-                  <input type="text" value={structure.halCollectionUrl || ''} onChange={(e) => onUpdateField('halCollectionUrl', e.target.value)} className={inputClass} placeholder="https://hal.science/..." />
+                  <Input value={structure.halCollectionUrl || ''} onChange={(e) => onUpdateField('halCollectionUrl', e.target.value)} className="font-mono" placeholder="https://hal.science/..." />
                </div>
                )}
              </div>
@@ -164,16 +168,16 @@ export const IdentifiersTab: React.FC<IdentifiersTabProps> = ({
           <div className="space-y-6">
              <div className="flex items-center gap-3 pb-3 border-b border-border">
                 <Link2 className="w-5 h-5 text-muted-foreground" />
-                <h3 className="section-label"><Trans>Links & signature</Trans></h3>
+                <SectionLabel as="h3"><Trans>Links & signature</Trans></SectionLabel>
              </div>
              <div className="space-y-4">
                <div>
                   <label className={labelClass}><Trans>Website</Trans></label>
-                  <input type="text" value={structure.website || ''} onChange={(e) => onUpdateField('website', e.target.value)} className={inputClass} placeholder="https://..." />
+                  <Input value={structure.website || ''} onChange={(e) => onUpdateField('website', e.target.value)} className="font-mono" placeholder="https://..." />
                </div>
                <div>
                   <label className={labelClass}><Trans>Bibliographic signature</Trans></label>
-                  <textarea value={structure.signature || ''} onChange={(e) => onUpdateField('signature', e.target.value)} rows={3} className="input-soft" placeholder={t`Nantes Université, …`} />
+                  <Textarea value={structure.signature || ''} onChange={(e) => onUpdateField('signature', e.target.value)} rows={3}  placeholder={t`Nantes Université, …`} />
                </div>
              </div>
           </div>

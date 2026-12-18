@@ -17,6 +17,7 @@ import { fmtDateTime } from '../../lib/format';
 import { Spinner } from '../ui/spinner';
 import { askConfirm } from '../../lib/confirm';
 import { Tooltip } from '../ui/tooltip';
+import { Input } from '../ui/input';
 
 /**
  * « Structures » tab of the alignment page (docs/domaines/saas.md): one row per lab (the only
@@ -45,8 +46,8 @@ const ReasonPills: React.FC<{ c: StructureCandidateView }> = ({ c }) => {
   const pills = c.evidence.reasons.filter((r) => label[r]).map((r) => label[r]);
   return (
     <span className="flex flex-wrap gap-1">
-      {pills.map((p) => <span key={p} className="px-1.5 py-0.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-[10.5px] font-semibold text-muted-foreground dark:text-[#cfc9bb]">{p}</span>)}
-      {c.evidence.reasons.filter((r) => /%$/.test(r)).map((r) => <span key={r} className="px-1.5 py-0.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-[10.5px] font-mono text-muted-foreground dark:text-[#cfc9bb]">{r}</span>)}
+      {pills.map((p) => <span key={p} className="px-1.5 py-0.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-[10.5px] font-semibold text-foreground-secondary">{p}</span>)}
+      {c.evidence.reasons.filter((r) => /%$/.test(r)).map((r) => <span key={r} className="px-1.5 py-0.5 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-[10.5px] font-mono text-foreground-secondary">{r}</span>)}
     </span>
   );
 };
@@ -58,17 +59,17 @@ const CandidateLine: React.FC<{ type: StructureIdType; c: StructureCandidateView
   return (
     <div className="flex-1 min-w-0">
       <div className="flex flex-wrap items-center gap-2">
-        <a href={e.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11px] font-bold text-ink dark:text-[#e7e2d6] hover:underline">
+        <a href={e.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11px] font-bold text-foreground hover:underline">
           <Link2 className="w-3 h-3" /> {c.candidateId}
         </a>
         <span className="font-semibold text-[13px] text-foreground">{e.label}</span>
-        {e.closed && <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8a6113] dark:text-[#f0c266]"><AlertTriangle className="w-3 h-3" /> <Trans>closed</Trans></span>}
-        <span className="font-mono text-[11px] text-muted-faint" title={t`Score of the candidate`}>{Math.round(c.score * 100)}</span>
+        {e.closed && <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-warning"><AlertTriangle className="w-3 h-3" /> <Trans>closed</Trans></span>}
+        <span className="font-mono text-[11px] text-muted-foreground" title={t`Score of the candidate`}>{Math.round(c.score * 100)}</span>
       </div>
       {details.length > 0 && <div className="text-[12px] text-muted-foreground mt-0.5">{details.join(' · ')}</div>}
-      {e.tutelles.length > 0 && <div className="text-[11.5px] text-muted-faint mt-0.5 truncate" title={e.tutelles.join(', ')}>{e.tutelles.join(', ')}</div>}
-      {e.paths.length > 0 && <div className="text-[11px] font-mono text-muted-faint mt-0.5 truncate" title={e.paths.join('\n')}>{e.paths.join(' ; ')}</div>}
-      {e.conflictWith && <div className="mt-1 text-[12px] font-semibold text-[#8a6113] dark:text-[#f0c266]"><Trans>Contradicts the confirmed value {e.conflictWith} ({STRUCTURE_ID_META[type].label}) — accepting it replaces the primary value.</Trans></div>}
+      {e.tutelles.length > 0 && <div className="text-[11.5px] text-muted-foreground mt-0.5 truncate" title={e.tutelles.join(', ')}>{e.tutelles.join(', ')}</div>}
+      {e.paths.length > 0 && <div className="text-[11px] font-mono text-muted-foreground mt-0.5 truncate" title={e.paths.join('\n')}>{e.paths.join(' ; ')}</div>}
+      {e.conflictWith && <div className="mt-1 text-[12px] font-semibold text-warning"><Trans>Contradicts the confirmed value {e.conflictWith} ({STRUCTURE_ID_META[type].label}) — accepting it replaces the primary value.</Trans></div>}
       <div className="mt-1"><ReasonPills c={c} /></div>
     </div>
   );
@@ -80,7 +81,7 @@ const Pastille: React.FC<{ type: StructureIdType; cell?: StructureAlignCell; row
     const label = STRUCTURE_ID_META[type].label;
     const base = `inline-flex w-full min-h-[32px] items-center justify-center gap-1.5 px-1.5 py-1 rounded-full text-[12.5px] font-semibold transition-colors ${isOpen ? 'ring-2 ring-accent-strong' : ''}`;
     const both = (text: React.ReactNode, icon: React.ReactNode) => <><span className="ua-text">{text}</span><span className="ua-icon items-center gap-0.5">{icon}</span></>;
-    if (!cell) return <span className="block w-full text-center text-muted-faint text-[12px]">—</span>;
+    if (!cell) return <span className="block w-full text-center text-muted-foreground text-[12px]">—</span>;
     const strong = cell.candidates.filter((c) => c.strength === 'strong');
     if (cell.status === 'strong') {
       // One checkbox ticks every strong candidate of the cell: on a multi-valued type (HAL records before and after a
@@ -90,8 +91,8 @@ const Pastille: React.FC<{ type: StructureIdType; cell?: StructureAlignCell; row
       const toggle = () => { for (const k of keys) if (all === selected.has(k)) onToggleSelect(k); };
       const title = strong.length === 1 ? t`${label}: one strong candidate — tick to accept, click to see it` : t`${label}: ${strong.length} strong candidates, all to accept — tick to accept them, click to see them`;
       return (
-        <span className={`${base} bg-[rgba(46,160,102,.14)] text-success dark:bg-[rgba(46,160,102,.18)] border border-transparent cursor-pointer hover:border-accent-strong ${all ? '!bg-accent/25 !border-accent-strong' : ''}`}>
-          <input type="checkbox" checked={all} onChange={toggle} className="accent-[#1c1b19] dark:accent-[#f4d24a]" onClick={(e) => e.stopPropagation()} aria-label={title} />
+        <span className={`${base} bg-success/15 text-success border border-transparent cursor-pointer hover:border-accent-strong ${all ? '!bg-accent/25 !border-accent-strong' : ''}`}>
+          <input type="checkbox" checked={all} onChange={toggle} className="accent-ink dark:accent-accent" onClick={(e) => e.stopPropagation()} aria-label={title} />
           <span onClick={onToggleOpen} className="flex-1 inline-flex items-center justify-center gap-1" title={title}>
             {both(strong.length > 1 ? t`${strong.length} strong` : cell.existing.length ? t`+1 strong` : t`strong candidate`, <><Sparkles className="w-3.5 h-3.5" />{strong.length > 1 && <span className="font-mono text-[11.5px]">{strong.length}</span>}</>)}
           </span>
@@ -109,17 +110,17 @@ const Pastille: React.FC<{ type: StructureIdType; cell?: StructureAlignCell; row
     }
     if (cell.status === 'conflict') {
       const title = t`${label}: the confirmed value is contradicted or its record is unreadable`;
-      return <button onClick={onToggleOpen} title={title} aria-label={title} className={`${base} bg-[rgba(224,158,42,.18)] text-[#8a6113] dark:bg-[rgba(224,158,42,.16)] dark:text-[#f0c266]`}><AlertTriangle className="w-3.5 h-3.5 shrink-0" />{both(t`conflict`, null)}</button>;
+      return <button onClick={onToggleOpen} title={title} aria-label={title} className={`${base} bg-warning/15 text-warning`}><AlertTriangle className="w-3.5 h-3.5 shrink-0" />{both(t`conflict`, null)}</button>;
     }
     if (cell.status === 'present') {
       const title = t`Confirmed: ${cell.existing.map((i) => i.value).join(', ')}`;
-      return <button onClick={onToggleOpen} title={title} aria-label={title} className={`${base} bg-[rgba(46,160,102,.10)] text-success/80`}><Check className="w-3.5 h-3.5 shrink-0" /><span className="ua-text">{cell.existing.length > 1 ? t`${cell.existing.length} values` : t`confirmed`}</span></button>;
+      return <button onClick={onToggleOpen} title={title} aria-label={title} className={`${base} bg-success/10 text-success/80`}><Check className="w-3.5 h-3.5 shrink-0" /><span className="ua-text">{cell.existing.length > 1 ? t`${cell.existing.length} values` : t`confirmed`}</span></button>;
     }
     if (cell.status === 'absent') {
       const title = cell.error ? t`Search failed: ${cell.error}` : t`Searched, nothing found`;
-      return <button onClick={onToggleOpen} title={title} aria-label={title} className="flex w-full items-center justify-center gap-1 text-muted-faint text-[12px]">{cell.error ? <AlertTriangle className="w-3.5 h-3.5 text-[#8a6113]" /> : null}{both(t`not found`, <SearchX className="w-3.5 h-3.5" />)}</button>;
+      return <button onClick={onToggleOpen} title={title} aria-label={title} className="flex w-full items-center justify-center gap-1 text-muted-foreground text-[12px]">{cell.error ? <AlertTriangle className="w-3.5 h-3.5 text-warning" /> : null}{both(t`not found`, <SearchX className="w-3.5 h-3.5" />)}</button>;
     }
-    return <button onClick={onToggleOpen} className="block w-full text-center text-muted-faint text-[12px]" title={t`Never searched`}>·</button>;
+    return <button onClick={onToggleOpen} className="block w-full text-center text-muted-foreground text-[12px]" title={t`Never searched`}>·</button>;
   };
 
 interface DrawerProps {
@@ -150,13 +151,13 @@ const CellDrawer: React.FC<DrawerProps> = ({ type, row, cell, selected, onToggle
         const key = candKey(row, type, c.candidateId);
         return (
           <div key={c.candidateId} className={`flex items-start gap-2 p-2 rounded-xl transition-colors ${selected.has(key) ? 'bg-white/70 dark:bg-white/10' : 'hover:bg-accent/10'}`}>
-            {writable && <input type="checkbox" checked={selected.has(key)} onChange={() => onToggleSelect(key)} className="mt-1 accent-[#1c1b19] dark:accent-[#f4d24a]" aria-label={t`Accept ${c.candidateId}`} />}
+            {writable && <input type="checkbox" checked={selected.has(key)} onChange={() => onToggleSelect(key)} className="mt-1 accent-ink dark:accent-accent" aria-label={t`Accept ${c.candidateId}`} />}
             <CandidateLine type={type} c={c} />
             {writable && (
-              <button type="button" onClick={() => onReject(c)} disabled={busy} title={t`Wrong candidate: never suggested again`}
-                className="self-center shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-full border border-ink/15 dark:border-white/15 text-[11.5px] font-semibold text-muted-foreground hover:bg-[rgba(214,69,69,.12)] hover:text-[#b23b3b] disabled:opacity-50">
-                <X className="w-3.5 h-3.5" /> <span className="ua-text"><Trans>Refuse</Trans></span>
-              </button>
+              <Button variant="ghost-destructive" size="xs" onClick={() => onReject(c)} disabled={busy} title={t`Wrong candidate: never suggested again`}
+                className="self-center px-2 text-[11.5px]">
+                <X /> <span className="ua-text"><Trans>Refuse</Trans></span>
+              </Button>
             )}
           </div>
         );
@@ -170,18 +171,18 @@ const CellDrawer: React.FC<DrawerProps> = ({ type, row, cell, selected, onToggle
           <p className="text-[11px] font-bold uppercase tracking-[.09em] text-muted-foreground"><Trans>Confirmed</Trans></p>
           {cell.existing.map((i) => (
             <div key={i.value} className="flex flex-wrap items-center gap-2 text-[12.5px]">
-              <a href={i.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11px] font-bold text-ink dark:text-[#e7e2d6] hover:underline"><Link2 className="w-3 h-3" /> {i.value}</a>
-              {i.isPrimary && meta.multi && <span className="px-2 py-0.5 rounded-full bg-ink text-white dark:bg-[#f5f2ea] dark:text-ink text-[10.5px] font-bold"><Trans>primary</Trans></span>}
-              <span className="text-muted-faint text-[11.5px]">{i.source}{i.checkedAt ? ` · ${t`checked on`} ${new Date(i.checkedAt).toLocaleDateString(numberLocale())}` : ''}</span>
+              <a href={i.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 font-mono text-[11px] font-bold text-foreground hover:underline"><Link2 className="w-3 h-3" /> {i.value}</a>
+              {i.isPrimary && meta.multi && <span className="px-2 py-0.5 rounded-full bg-foreground text-background text-[10.5px] font-bold"><Trans>primary</Trans></span>}
+              <span className="text-muted-foreground text-[11.5px]">{i.source}{i.checkedAt ? ` · ${t`checked on`} ${new Date(i.checkedAt).toLocaleDateString(numberLocale())}` : ''}</span>
               {i.checkResult && (i.checkResult as any).ok === false && (
-                <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#8a6113] dark:text-[#f0c266]"><AlertTriangle className="w-3 h-3" />
+                <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-warning"><AlertTriangle className="w-3 h-3" />
                   {(i.checkResult as any).exists === false ? t`record not found` : (i.checkResult as any).closed ? t`closed record` : t`record names something else: ${String((i.checkResult as any).label || '')}`}
                 </span>
               )}
               {writable && (
                 <span className="flex items-center gap-1">
                   {meta.multi && !i.isPrimary && <button type="button" onClick={() => onPrimary(i.value)} disabled={busy} className="text-[11.5px] font-semibold underline text-muted-foreground hover:text-foreground disabled:opacity-50"><Trans>make primary</Trans></button>}
-                  <button type="button" onClick={() => onRemove(i.value)} disabled={busy} className="text-[11.5px] font-semibold underline text-muted-foreground hover:text-[#b23b3b] disabled:opacity-50"><Trans>remove</Trans></button>
+                  <button type="button" onClick={() => onRemove(i.value)} disabled={busy} className="text-[11.5px] font-semibold underline text-muted-foreground hover:text-destructive disabled:opacity-50"><Trans>remove</Trans></button>
                 </span>
               )}
             </div>
@@ -192,20 +193,20 @@ const CellDrawer: React.FC<DrawerProps> = ({ type, row, cell, selected, onToggle
       {section(<Trans>Strong candidates</Trans>, byStrength('strong'))}
       {section(<Trans>To review</Trans>, byStrength('medium'))}
       {section(<Trans>Weak</Trans>, byStrength('weak'))}
-      {cell.status === 'absent' && <p className="text-[12.5px] text-muted-faint">{cell.error ? t`The last search failed: ${cell.error}` : t`Nothing found during the last search.`}</p>}
-      {cell.status === 'none' && <p className="text-[12.5px] text-muted-faint"><Trans>Never searched for this structure.</Trans></p>}
+      {cell.status === 'absent' && <p className="text-[12.5px] text-muted-foreground">{cell.error ? t`The last search failed: ${cell.error}` : t`Nothing found during the last search.`}</p>}
+      {cell.status === 'none' && <p className="text-[12.5px] text-muted-foreground"><Trans>Never searched for this structure.</Trans></p>}
       <div className="flex flex-wrap items-center gap-2">
         {writable && (
           <form className="flex items-center gap-2" onSubmit={async (e) => { e.preventDefault(); if (!manual.trim()) return; await onAdd(manual.trim()); setManual(''); }}>
-            <input value={manual} onChange={(e) => setManual(e.target.value)} placeholder={t`Type a ${meta.label} identifier or URL`} className="input-soft !w-64 h-9 py-1 font-mono text-[12.5px]" />
-            <button type="submit" disabled={busy || !manual.trim()} className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-ink/15 dark:border-white/15 text-[12px] font-semibold hover:bg-white/70 dark:hover:bg-white/10 disabled:opacity-50"><Check className="w-3.5 h-3.5" /> <Trans>Add</Trans></button>
+            <Input value={manual} onChange={(e) => setManual(e.target.value)} placeholder={t`Type a ${meta.label} identifier or URL`} className="w-64 h-9 py-1 font-mono text-[12.5px]" />
+            <Button type="submit" size="sm" disabled={busy || !manual.trim()} className="h-9 px-3"><Check /> <Trans>Add</Trans></Button>
           </form>
         )}
         {onSearchRow && (
-          <button type="button" onClick={onSearchRow} disabled={running} className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-ink/15 dark:border-white/15 text-[12px] font-semibold hover:bg-white/70 dark:hover:bg-white/10 disabled:opacity-50"
+          <Button size="sm" onClick={onSearchRow} disabled={running} className="h-9 px-3"
             title={t`Searches every registry again for this structure, even the types already searched`}>
-            <RotateCw className="w-3.5 h-3.5" /> <Trans>Search this structure again</Trans>
-          </button>
+            <RotateCw /> <Trans>Search this structure again</Trans>
+          </Button>
         )}
       </div>
     </div>
@@ -335,7 +336,7 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
   return (
     <>
       <div className="flex flex-wrap items-center gap-2 px-4 md:px-7 pb-4">
-        <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t`Find a lab…`} className="input-soft !w-56 h-10 py-1.5 text-[13px]" />
+        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t`Find a lab…`} className="w-56 h-10 py-1.5 text-[13px]" />
         <div className="flex-1" />
         {canRun && (
           <>
@@ -354,15 +355,15 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
       {canRun && overview && getTenantInfo() && <DashboardBuildBar overview={overview} onToast={onToast} />}
       {progress && (
         <div className="flex flex-wrap items-center gap-3 px-4 md:px-7 pb-3 text-[11px] font-semibold text-muted-foreground">
-          <span className={progress.error ? 'text-[#b3441f] dark:text-[#e08a6a]' : ''}>
+          <span className={progress.error ? 'text-destructive' : ''}>
             <Trans>Structures</Trans> {progress.running ? `${progress.done ?? 0}/${progress.total ?? '?'}` : progress.error ? t`error: ${progress.error}` : progress.stopped ? t`stopped at ${progress.done ?? 0}/${progress.total ?? '?'}` : t`done`}
             {!progress.running && !progress.error && progress.candidates !== undefined ? ` · ${t`${progress.candidates} candidate(s), ${progress.conflicts ?? 0} conflict(s)`}` : ''}
           </span>
-          {progress.running && <button type="button" onClick={stop} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-ink/15 dark:border-white/15 hover:bg-white/70 dark:hover:bg-white/10"><CircleStop className="w-3 h-3" /> {t`Stop`}</button>}
+          {progress.running && <Button size="xs" onClick={stop} className="px-2 py-0.5 text-[11px]"><CircleStop className="size-3" /> {t`Stop`}</Button>}
         </div>
       )}
       <div className="flex-1 md:overflow-auto px-4 md:px-7 py-4" data-page-scroll>
-        {error && <p className="text-[13px] font-semibold text-[#b3441f] dark:text-[#e08a6a] mb-4">{error}</p>}
+        {error && <p className="text-[13px] font-semibold text-destructive mb-4">{error}</p>}
         {!overview && !error ? (
           <div className="flex flex-col items-center justify-center py-24 text-muted-faint gap-3"><Spinner className="size-8" /><p className="text-[13px] font-semibold text-muted-foreground">{t`Loading the structures…`}</p></div>
         ) : overview && (
@@ -370,10 +371,10 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
               <StatCard label={t`Labs to process`} value={rows.length} />
               {([
-                ['strong', t`Strong candidates`, counts.strong, 'bg-[rgba(46,160,102,.16)] dark:bg-[rgba(46,160,102,.14)]'],
-                ['ambiguous', t`Ambiguous`, counts.ambiguous, 'bg-[rgba(231,111,154,.15)] dark:bg-[rgba(231,111,154,.12)]'],
+                ['strong', t`Strong candidates`, counts.strong, 'bg-success/15'],
+                ['ambiguous', t`Ambiguous`, counts.ambiguous, 'bg-[rgba(231,111,154,.15)]'],
                 ['arbitrate', t`To review`, counts.arbitrate, 'bg-white/60 dark:bg-white/5'],
-                ['conflict', t`Conflicts`, counts.conflict, 'bg-[rgba(224,158,42,.18)] dark:bg-[rgba(224,158,42,.12)]'],
+                ['conflict', t`Conflicts`, counts.conflict, 'bg-warning/15'],
               ] as [KindFilter, string, number, string][]).map(([k, label, value, tone]) => (
                 <Tooltip key={k} label={kind === k ? t`Remove this filter` : t`Show only this kind of work`}><button  type="button" onClick={() => setKind((cur) => (cur === k ? '' : k))} aria-label={kind === k ? t`Remove this filter` : t`Show only this kind of work`}
                   className={`text-left rounded-card transition-shadow ${kind === k ? 'ring-2 ring-ink dark:ring-accent' : 'hover:ring-2 hover:ring-ink/30 dark:hover:ring-white/30'}`}>
@@ -382,7 +383,7 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
               ))}
             </div>
             <div className="w-full space-y-4">
-              <div className="flex items-center gap-3 px-4 py-3 rounded-card bg-accent/20 dark:bg-accent/10 border border-accent-strong/40 dark:border-accent/20 text-[13px] font-semibold text-ink dark:text-[#f0c266]">
+              <div className="flex items-center gap-3 px-4 py-3 rounded-card bg-accent/20 dark:bg-accent/10 border border-accent-strong/40 dark:border-accent/20 text-[13px] font-semibold text-ink dark:text-warning">
                 <AlertTriangle className="w-4 h-4 shrink-0" />
                 <Trans>A candidate is strong when two registries point to it independently or when the record carries the acronym or the unit number. Accepting a candidate confirms the identifier; the exports and the bibliometric ETL read the confirmed values.</Trans>
               </div>
@@ -393,7 +394,7 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
                 </button>
               )}
               {rows.length === 0 ? (
-                <p className="text-[13px] text-muted-faint py-8">{overview.stats.structures === 0 ? t`No structure in the directory yet.` : query || kind ? t`No lab to show for this filter.` : canRun ? t`Nothing to do: run a search to find the missing identifiers.` : t`Nothing to do.`}</p>
+                <p className="text-[13px] text-muted-foreground py-8">{overview.stats.structures === 0 ? t`No structure in the directory yet.` : query || kind ? t`No lab to show for this filter.` : canRun ? t`Nothing to do: run a search to find the missing identifiers.` : t`Nothing to do.`}</p>
               ) : (
                 <div className="unified-table rounded-card border border-ink/8 dark:border-white/8 bg-white/40 dark:bg-white/[.03]">
                   <div>
@@ -403,7 +404,7 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
                       {types.map((ty) => (
                         <button key={ty} type="button" onClick={() => setTypeFilter((f) => (f === ty ? '' : ty))} title={typeFilter === ty ? t`Remove the type filter` : t`Only structures with something to do on ${STRUCTURE_ID_META[ty].label}`}
                           className={`text-center rounded-full py-0.5 transition-colors ${typeFilter === ty ? 'bg-ink text-white dark:bg-accent dark:text-ink' : typeFilter ? 'opacity-40 hover:opacity-100' : 'hover:text-foreground'}`}>
-                          <span className="ua-text">{STRUCTURE_ID_META[ty].label}</span><span className="ua-icon justify-center">{TYPE_SHORT[ty]}</span> <span className={`ua-text font-mono normal-case tracking-normal ${typeFilter === ty ? 'opacity-80' : 'text-muted-faint'}`}>{typeCounts[ty]}</span>
+                          <span className="ua-text">{STRUCTURE_ID_META[ty].label}</span><span className="ua-icon justify-center">{TYPE_SHORT[ty]}</span> <span className={`ua-text font-mono normal-case tracking-normal ${typeFilter === ty ? 'opacity-80' : 'text-muted-foreground'}`}>{typeCounts[ty]}</span>
                         </button>
                       ))}
                     </div>
@@ -424,7 +425,7 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
                                   <ExternalLink className="w-3.5 h-3.5 shrink-0 text-muted-faint opacity-0 group-hover/name:opacity-100 transition-opacity" />
                                 </a>
                               </div>
-                              <div className="text-[11px] text-muted-faint mt-0.5 truncate">{row.name}</div>
+                              <div className="text-[11px] text-muted-foreground mt-0.5 truncate">{row.name}</div>
                             </div>
                             {types.map((ty) => (
                               <div key={ty} className={`px-1 ${typeFilter && typeFilter !== ty ? 'opacity-40' : ''}`}>
@@ -451,7 +452,7 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
         )}
       </div>
       <footer className="max-md:sticky max-md:bottom-0 max-md:z-20 px-4 md:px-7 py-4 border-t border-ink/5 dark:border-white/5 bg-white/60 dark:bg-white/5 backdrop-blur-xl flex flex-wrap items-center justify-between gap-3">
-        <span className="text-[12px] text-muted-faint">{generatedAt ? t`Last search on ${generatedAt}` : overview ? t`No search run yet` : ''}</span>
+        <span className="text-[12px] text-muted-foreground">{generatedAt ? t`Last search on ${generatedAt}` : overview ? t`No search run yet` : ''}</span>
         {writable && (
           <Button onClick={apply} disabled={busy || selected.size === 0} variant="primary">
             {busy ? <Spinner /> : <Save className="w-4 h-4" />}

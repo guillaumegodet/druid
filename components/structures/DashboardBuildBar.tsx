@@ -99,13 +99,13 @@ export const DashboardBuildBar: React.FC<{ overview: StructureAlignOverview; onT
           {ready === 0
             ? t`Accept at least one OpenAlex identifier or HAL collection (strong candidates below) before building the dashboards: the bibliometric ETL harvests the confirmed values only.`
             : t`A lab is ready when its OpenAlex identifier or HAL collection is confirmed; the others are left out until then.`}
-          {state && <> · <span className={job?.status === 'failed' ? 'text-[#b3441f] dark:text-[#e08a6a] font-semibold' : 'font-semibold'}>{state}</span></>}
+          {state && <> · <span className={job?.status === 'failed' ? 'text-destructive font-semibold' : 'font-semibold'}>{state}</span></>}
         </div>
       </div>
       {running && (
-        <button type="button" onClick={stop} disabled={!!job?.cancelRequested} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-ink/15 dark:border-white/15 text-[11px] font-semibold hover:bg-white/70 dark:hover:bg-white/10">
-          <CircleStop className="w-3 h-3" /> {t`Stop`}
-        </button>
+        <Button size="xs" onClick={stop} disabled={!!job?.cancelRequested} className="px-2 py-0.5 text-[11px]">
+          <CircleStop className="size-3" /> {t`Stop`}
+        </Button>
       )}
       <Button onClick={start} disabled={busy || running || ready === 0} variant="primary"
         title={t`Harvests the publications of the ready labs (OpenAlex, HAL, BSO) and builds their dashboards; several minutes per lab`}>
@@ -133,7 +133,7 @@ export const DashboardBuildBar: React.FC<{ overview: StructureAlignOverview; onT
           <div className="mt-2 h-2 rounded-full bg-ink/10 dark:bg-white/10 overflow-hidden">
             <div className={`h-full rounded-full bg-accent-strong transition-all duration-700 ${job.status === 'queued' ? 'w-1/12 animate-pulse' : ''}`} style={job.status === 'queued' ? undefined : { width: `${pct}%` }} />
           </div>
-          {p.detail && <div className="mt-1.5 text-[11.5px] font-mono text-muted-faint truncate" title={p.detail}>{p.detail}</div>}
+          {p.detail && <div className="mt-1.5 text-[11.5px] font-mono text-muted-foreground truncate" title={p.detail}>{p.detail}</div>}
           <div className="mt-1 text-[11.5px] text-muted-foreground">{t`Several minutes per lab; you can leave this page, the build goes on.`}</div>
         </div>
       )}

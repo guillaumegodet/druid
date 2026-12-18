@@ -4,6 +4,10 @@ import { Structure, StructureLevel } from '../../types';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { LEVEL_LONG_LABELS, LEVEL_LABELS } from '../../lib/structureLabels';
 import { GristService } from '../../lib/gristService';
+import { Input } from '../ui/input';
+import { NativeSelect } from '../ui/native-select';
+import { Textarea } from '../ui/textarea';
+import { SectionLabel } from '../ui/section-label';
 
 interface IdentificationTabProps {
   structure: Structure;
@@ -14,7 +18,7 @@ interface IdentificationTabProps {
   onOpenMemberships?: () => void;
 }
 
-const readOnlyClass = "input-soft bg-cream-300/60 dark:bg-white/5 text-muted-foreground cursor-not-allowed";
+const readOnlyClass = "bg-cream-300/60 dark:bg-white/5 text-muted-foreground";
 const labelClass = "block text-[11px] font-semibold text-muted-foreground mb-1";
 
 export const IdentificationTab: React.FC<IdentificationTabProps> = ({
@@ -32,35 +36,27 @@ export const IdentificationTab: React.FC<IdentificationTabProps> = ({
           <div className="space-y-6">
              <div className="flex items-center gap-3 pb-3 border-b border-border">
                 <Building className="w-5 h-5 text-muted-foreground" />
-                <h3 className="section-label"><Trans>Names</Trans></h3>
+                <SectionLabel as="h3"><Trans>Names</Trans></SectionLabel>
              </div>
              <div className="space-y-4">
                <div>
                   <label className={labelClass}><Trans>Official name (full)</Trans></label>
-                  <input
-                    type="text"
+                  <Input
                     value={structure.officialName}
-                    onChange={(e) => onUpdateField('officialName', e.target.value)}
-                    className="input-soft"
-                  />
+                    onChange={(e) => onUpdateField('officialName', e.target.value)} />
                </div>
                <div>
                   <label className={labelClass}><Trans>Short name / acronym</Trans></label>
-                  <input
-                    type="text"
+                  <Input
                     value={structure.acronym}
-                    onChange={(e) => onUpdateField('acronym', e.target.value)}
-                    className="input-soft"
-                  />
+                    onChange={(e) => onUpdateField('acronym', e.target.value)} />
                </div>
                <div>
                   <label className={labelClass}><Trans>Description</Trans></label>
-                  <textarea
+                  <Textarea
                     value={structure.description || ''}
                     onChange={(e) => onUpdateField('description', e.target.value)}
-                    rows={3}
-                    className="input-soft"
-                  />
+                    rows={3} />
                </div>
                <div>
                   {isNew ? (
@@ -68,13 +64,11 @@ export const IdentificationTab: React.FC<IdentificationTabProps> = ({
                       <label className={labelClass}><Trans>Entity code (supannCodeEntite / local_id)</Trans></label>
                       {/* Known institutional code (e.g. supannCodeEntite 1485) → pivot of the structure in cdb / the
                           CRISalid graph (uid local-<code>). Left empty, a D-/T- id is generated on creation (preview). */}
-                      <input
-                        type="text"
+                      <Input
                         value={structure.localId || ''}
                         onChange={(e) => onUpdateField('localId', e.target.value.trim())}
                         placeholder={structure.acronym ? GristService.makeLocalId(structure) : ''}
-                        className="input-soft font-mono"
-                      />
+                        className="font-mono" />
                       <p className="mt-1 text-[11px] text-muted-foreground">
                         <Trans>Enter the institution's entity code if it exists (LDAP supannCodeEntite). It cannot be changed afterwards. Left empty, the identifier shown is generated.</Trans>
                       </p>
@@ -82,8 +76,7 @@ export const IdentificationTab: React.FC<IdentificationTabProps> = ({
                   ) : (
                     <>
                       <label className={labelClass}><Trans>local_id (supannCodeEntite) — read only</Trans></label>
-                      <input
-                        type="text"
+                      <Input
                         value={structure.localId || ''}
                         readOnly disabled
                         className={`${readOnlyClass} font-mono`}
@@ -97,7 +90,7 @@ export const IdentificationTab: React.FC<IdentificationTabProps> = ({
           <div className="space-y-6">
              <div className="flex items-center gap-3 pb-3 border-b border-border">
                 <Layers className="w-5 h-5 text-muted-foreground" />
-                <h3 className="section-label"><Trans>Typology & codes</Trans></h3>
+                <SectionLabel as="h3"><Trans>Typology & codes</Trans></SectionLabel>
              </div>
              <div className="space-y-4">
                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -105,21 +98,18 @@ export const IdentificationTab: React.FC<IdentificationTabProps> = ({
                       {isNew ? (
                         <>
                           <label className={labelClass}><Trans>Level</Trans></label>
-                          <select
+                          <NativeSelect
                             value={String(structure.level)}
-                            onChange={(e) => onUpdateField('level', e.target.value as StructureLevel)}
-                            className="input-soft"
-                          >
+                            onChange={(e) => onUpdateField('level', e.target.value as StructureLevel)}>
                             {[StructureLevel.EQUIPE, StructureLevel.ENTITE, StructureLevel.INTERMEDIAIRE, StructureLevel.ETABLISSEMENT].map((lv) => (
                               <option key={lv} value={lv}>{t(LEVEL_LONG_LABELS[lv] || LEVEL_LABELS[lv])}</option>
                             ))}
-                          </select>
+                          </NativeSelect>
                         </>
                       ) : (
                         <>
                           <label className={labelClass}><Trans>Level (derived — read only)</Trans></label>
-                          <input
-                            type="text"
+                          <Input
                             value={levelLabel ? t(levelLabel) : String(structure.level)}
                             readOnly disabled
                             className={readOnlyClass}
@@ -129,13 +119,11 @@ export const IdentificationTab: React.FC<IdentificationTabProps> = ({
                    </div>
                    <div>
                       <label className={labelClass}><Trans>Type</Trans></label>
-                      <input
-                        type="text"
+                      <Input
                         value={structure.type}
                         onChange={(e) => onUpdateField('type', e.target.value)}
-                        className="input-soft"
-                        placeholder={t`e.g. UMR, UR, EPE`}
-                      />
+                        
+                        placeholder={t`e.g. UMR, UR, EPE`} />
                    </div>
                </div>
 
@@ -147,15 +135,14 @@ export const IdentificationTab: React.FC<IdentificationTabProps> = ({
                     <label className={labelClass}>
                       {String(structure.level) === StructureLevel.EQUIPE ? t`Parent lab (derived from memberships — read only)` : t`Parent faculty (derived from memberships — read only)`}
                     </label>
-                    <input
-                      type="text"
+                    <Input
                       value={structure.parentStructure || ''}
                       readOnly disabled
                       className={readOnlyClass}
                       placeholder="—"
                     />
                     {onOpenMemberships && (
-                      <button type="button" onClick={onOpenMemberships} className="mt-1 text-[11px] font-semibold text-[#3b5bdb] dark:text-[#8fa3ff] hover:underline">
+                      <button type="button" onClick={onOpenMemberships} className="mt-1 text-[11px] font-semibold text-link hover:underline">
                         <Trans>Edit in the Memberships tab →</Trans>
                       </button>
                     )}
@@ -165,18 +152,15 @@ export const IdentificationTab: React.FC<IdentificationTabProps> = ({
                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                      <label className={labelClass}><Trans>RNSR / NNS ID (national)</Trans></label>
-                     <input
-                       type="text"
+                     <Input
                        value={structure.rnsrId || ''}
                        onChange={(e) => onUpdateField('rnsrId', e.target.value)}
-                       className="input-soft font-mono"
-                       placeholder={t`e.g. 201822446V`}
-                     />
+                       className="font-mono"
+                       placeholder={t`e.g. 201822446V`} />
                   </div>
                   <div>
                      <label className={labelClass}><Trans>Cluster (derived — read only)</Trans></label>
-                     <input
-                       type="text"
+                     <Input
                        value={structure.cluster || ''}
                        readOnly disabled
                        className={readOnlyClass}

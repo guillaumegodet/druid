@@ -3,13 +3,16 @@ import { Activity, Hash } from 'lucide-react';
 import { Structure, StructureMission } from '../../types';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { MISSION_LABELS } from '../../lib/structureLabels';
+import { Input } from '../ui/input';
+import { NativeSelect } from '../ui/native-select';
+import { Textarea } from '../ui/textarea';
+import { SectionLabel } from '../ui/section-label';
 
 interface ClassificationTabProps {
   structure: Structure;
   onUpdateField: (field: keyof Structure, value: any) => void;
 }
 
-const inputClass = "input-soft";
 const labelClass = "block text-[11px] font-semibold text-muted-foreground mb-1";
 
 export const ClassificationTab: React.FC<ClassificationTabProps> = ({
@@ -26,37 +29,33 @@ export const ClassificationTab: React.FC<ClassificationTabProps> = ({
           <div className="space-y-6">
              <div className="flex items-center gap-3 pb-3 border-b border-border">
                <Activity className="w-5 h-5 text-muted-foreground" />
-               <h3 className="section-label"><Trans>Missions</Trans></h3>
+               <SectionLabel as="h3"><Trans>Missions</Trans></SectionLabel>
              </div>
              <div className="space-y-4">
                <div>
                  <label className={labelClass}><Trans>Primary mission</Trans></label>
-                 <select
+                 <NativeSelect
                     value={structure.primaryMission}
                     onChange={(e) => onUpdateField('primaryMission', e.target.value)}
-                    className={inputClass}
                  >
                     {missionOptions}
-                 </select>
+                 </NativeSelect>
                </div>
                <div>
                  <label className={labelClass}><Trans>Secondary mission</Trans></label>
-                 <select
+                 <NativeSelect
                     value={structure.secondaryMission || ''}
                     onChange={(e) => onUpdateField('secondaryMission', e.target.value || null)}
-                    className={inputClass}
                  >
                     <option value="">{t({ message: `— None —`, context: "feminine" })}</option>
                     {missionOptions}
-                 </select>
+                 </NativeSelect>
                </div>
                <div>
                  <label className={labelClass}><Trans>Campus</Trans></label>
-                 <input
-                    type="text"
+                 <Input
                     value={structure.campus || ''}
                     onChange={(e) => onUpdateField('campus', e.target.value)}
-                    className={inputClass}
                     placeholder={t`e.g. Lombarderie campus`}
                  />
                </div>
@@ -66,26 +65,23 @@ export const ClassificationTab: React.FC<ClassificationTabProps> = ({
           <div className="space-y-6">
              <div className="flex items-center gap-3 pb-3 border-b border-border">
                <Hash className="w-5 h-5 text-muted-foreground" />
-               <h3 className="section-label"><Trans>Topics</Trans></h3>
+               <SectionLabel as="h3"><Trans>Topics</Trans></SectionLabel>
              </div>
              <div className="space-y-4">
                <div>
                  <label className={labelClass}><Trans>ERC panel</Trans></label>
-                 <input
-                    type="text"
+                 <Input
                     value={structure.ercField || ''}
                     onChange={(e) => onUpdateField('ercField', e.target.value)}
-                    className={inputClass}
                     placeholder={t`e.g. PE6`}
                  />
                </div>
                <div>
                  <label className={labelClass}><Trans>HCÉRES research areas</Trans></label>
-                 <textarea
+                 <Textarea
                     value={structure.hceresAreas || ''}
                     onChange={(e) => onUpdateField('hceresAreas', e.target.value)}
                     rows={3}
-                    className={inputClass}
                     placeholder={t`e.g. ST6 | SHS5`}
                  />
                </div>

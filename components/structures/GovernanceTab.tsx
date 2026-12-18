@@ -5,6 +5,10 @@ import { getTutelleName } from '../../lib/uaiMapping';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { LEVEL_LABELS, SUPERVISION_LABELS } from '../../lib/structureLabels';
 import { Tooltip } from '../ui/tooltip';
+import { NativeSelect } from '../ui/native-select';
+import { Input } from '../ui/input';
+import { SectionLabel } from '../ui/section-label';
+import { Button } from '../ui/button';
 
 interface GovernanceTabProps {
   structure: Structure;
@@ -17,11 +21,6 @@ type Kind = 'inclusion' | 'participation';
 
 const SUPERVISION_CODES: SupervisionCode[] = ['main_supervision', 'associated_supervision', 'participating_supervision'];
 
-const selectCls = 'input-soft';
-const dateCls = 'input-soft text-[13px]';
-const textCls = 'input-soft font-mono';
-const addBtnCls =
-  'w-10 h-10 shrink-0 rounded-full bg-accent border border-accent-strong text-ink hover:bg-accent-strong transition-colors flex items-center justify-center';
 const labelCls = 'block text-[11px] font-semibold text-muted-foreground mb-1';
 
 /** Input of an external institution by UAI or ROR code. */
@@ -36,15 +35,15 @@ const AddExternal: React.FC<{ onAdd: (m: Membership) => void }> = ({ onAdd }) =>
       <div>
         <label className={labelCls}><Trans>Add by UAI code (external institution)</Trans></label>
         <div className="flex items-center gap-2">
-          <input value={uai} onChange={(e) => setUai(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && pushUai()} placeholder={t`e.g. 0753639Y`} className={textCls} />
-          <Tooltip label={t`Add this UAI institution`}><button type="button" onClick={pushUai} aria-label={t`Add this UAI institution`} className={addBtnCls}><Plus className="w-4 h-4" /></button></Tooltip>
+          <Input value={uai} onChange={(e) => setUai(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && pushUai()} placeholder={t`e.g. 0753639Y`} className="font-mono" />
+          <Tooltip label={t`Add this UAI institution`}><Button variant="accent" size="icon" onClick={pushUai} aria-label={t`Add this UAI institution`}><Plus /></Button></Tooltip>
         </div>
       </div>
       <div>
         <label className={labelCls}><Trans>Add by ROR identifier (external institution)</Trans></label>
         <div className="flex items-center gap-2">
-          <input value={ror} onChange={(e) => setRor(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && pushRor()} placeholder={t`e.g. 05hz99a17`} className={textCls} />
-          <Tooltip label={t`Add this ROR institution`}><button type="button" onClick={pushRor} aria-label={t`Add this ROR institution`} className={addBtnCls}><Plus className="w-4 h-4" /></button></Tooltip>
+          <Input value={ror} onChange={(e) => setRor(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && pushRor()} placeholder={t`e.g. 05hz99a17`} className="font-mono" />
+          <Tooltip label={t`Add this ROR institution`}><Button variant="accent" size="icon" onClick={pushRor} aria-label={t`Add this ROR institution`}><Plus /></Button></Tooltip>
         </div>
       </div>
     </div>
@@ -138,27 +137,27 @@ export const GovernanceTab: React.FC<GovernanceTabProps> = ({ structure, allStru
             </div>
             <div className="text-[11px] text-muted-foreground mt-0.5 truncate">{subLabelFor(m)}</div>
           </div>
-          <button onClick={() => removeEntry(kind, idx)} className="text-muted-faint hover:text-[#d64545] transition-colors shrink-0" title={t`Remove this affiliation`}>
-            <X className="w-4 h-4" />
-          </button>
+          <Tooltip label={t`Remove this affiliation`}><Button variant="ghost-destructive" size="icon-sm" onClick={() => removeEntry(kind, idx)} aria-label={t`Remove this affiliation`}>
+            <X className="size-4" />
+          </Button></Tooltip>
         </div>
         <div className="flex flex-wrap items-end gap-3 px-4 py-3">
           {kind === 'participation' && (
             <div>
               <label className={labelCls}><Trans>Participation type</Trans></label>
-              <select value={m.supervision || ''} onChange={(e) => patchEntry(kind, idx, { supervision: e.target.value as SupervisionCode | '' })} className="input-soft text-[13px]">
+              <NativeSelect value={m.supervision || ''} onChange={(e) => patchEntry(kind, idx, { supervision: e.target.value as SupervisionCode | '' })} className="text-[13px]">
                 <option value="">—</option>
                 {SUPERVISION_CODES.map((c) => <option key={c} value={c}>{t(SUPERVISION_LABELS[c])}</option>)}
-              </select>
+              </NativeSelect>
             </div>
           )}
           <div>
             <label className={labelCls}><Trans>Start date</Trans></label>
-            <input type="date" value={m.startDate || ''} onChange={(e) => patchEntry(kind, idx, { startDate: e.target.value })} className={dateCls} />
+            <Input type="date" value={m.startDate || ''} onChange={(e) => patchEntry(kind, idx, { startDate: e.target.value })} className="text-[13px]" />
           </div>
           <div>
             <label className={labelCls}><Trans>End date</Trans></label>
-            <input type="date" value={m.endDate || ''} onChange={(e) => patchEntry(kind, idx, { endDate: e.target.value })} className={dateCls} />
+            <Input type="date" value={m.endDate || ''} onChange={(e) => patchEntry(kind, idx, { endDate: e.target.value })} className="text-[13px]" />
           </div>
         </div>
       </div>
@@ -174,7 +173,7 @@ export const GovernanceTab: React.FC<GovernanceTabProps> = ({ structure, allStru
       <div className="space-y-5">
         <div className="flex items-center gap-3 pb-3 border-b border-border">
           <Icon className="w-5 h-5 text-muted-foreground" />
-          <h3 className="section-label">{title}</h3>
+          <SectionLabel as="h3">{title}</SectionLabel>
           <span className="count-badge h-6 px-2.5 text-xs">{list.length}</span>
         </div>
         <p className="text-[13px] text-muted-foreground -mt-2">{desc}</p>
@@ -189,10 +188,9 @@ export const GovernanceTab: React.FC<GovernanceTabProps> = ({ structure, allStru
           {opts.length > 0 && (
             <div className="max-w-md">
               <label className={labelCls}><Trans>Add a structure from the database</Trans></label>
-              <select
+              <NativeSelect
                 value=""
                 onChange={(e) => { if (e.target.value) addEntry(kind, { refType: 'local', ref: e.target.value, supervision: '', startDate: '', endDate: '' }); }}
-                className={selectCls}
               >
                 <option value="">{t`+ Choose a structure…`}</option>
                 {opts.map((s) => (
@@ -200,7 +198,7 @@ export const GovernanceTab: React.FC<GovernanceTabProps> = ({ structure, allStru
                     {(s.acronym || s.localId)}{s.type ? ` — ${s.type}` : ''}{levelLabel(s.level) ? ` (${levelLabel(s.level)})` : ''}
                   </option>
                 ))}
-              </select>
+              </NativeSelect>
             </div>
           )}
           {canExternal && <AddExternal onAdd={(m) => addEntry(kind, m)} />}
