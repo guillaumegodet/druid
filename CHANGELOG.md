@@ -12,6 +12,12 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Modifié
+- **Interface construite avec Tailwind 4** (au lieu de Tailwind 3). Aucun changement visible attendu : la palette, les
+  hauteurs de ligne, les bordures et le comportement du mode sombre de Tailwind 3 sont conservés. La configuration
+  du thème est passée de `tailwind.config.js` à `index.css` ; `postcss`, `autoprefixer` et `postcss.config.js` sont
+  retirés. Navigateurs requis : Safari 16.4, Chrome 111, Firefox 128 ou plus récents.
+
 ### Corrigé
 - **Tableau de bord, périmètre « Effectifs » : seuls les membres comptent comme auteurs internes.** Les co-auteurs
   rattachés à la structure par le corpus sans figurer dans ses effectifs (membres d'un laboratoire partagé, pour une
