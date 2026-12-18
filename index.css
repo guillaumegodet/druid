@@ -1,6 +1,6 @@
-/* Tailwind 4 (docs/plan-design-system.md, lot 1 — druid-internal). Sources listed explicitly: automatic
-   detection would also scan help/, docs-site/ and the JSON caches at the root, the memory peak of the
-   Docker build that endangered Neo4j on 2026-09-30 (the former tailwind.config.js "content" list). */
+/* Tailwind 4. Sources listed explicitly: automatic detection would also scan help/, docs-site/ and the
+   JSON caches at the root, the memory peak of the Docker build that endangered Neo4j on 2026-09-30 (the
+   former tailwind.config.js "content" list). */
 @import "tailwindcss" source(none);
 @source "./index.html";
 @source "./*.{ts,tsx}";
