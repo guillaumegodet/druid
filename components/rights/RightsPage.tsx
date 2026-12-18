@@ -22,6 +22,9 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { hasCapability } from '../../lib/auth';
 import { FollowUpAdmin } from './FollowUpAdmin';
 import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
+import { Card } from '../ui/card';
+import { buttonVariants } from '../ui/button';
+import { cn } from '../../lib/utils';
 
 type RightsTab = 'users' | 'groups' | 'roles' | 'followUp';
 
@@ -173,7 +176,7 @@ const UsersTab: React.FC<{ users: RightsUser[] }> = ({ users }) => (
       <p className="text-sm text-muted-foreground"><Trans>No user with a right recognised by Druid.</Trans></p>
     )}
     {users.map((u) => (
-      <div key={u.id} className="glass-card p-3 flex flex-col gap-1.5">
+      <Card key={u.id} className="p-3 flex flex-col gap-1.5">
         <div className="flex items-baseline gap-2 flex-wrap">
           <span className="font-semibold text-sm text-foreground">
             {u.firstName || u.lastName ? `${u.firstName ?? ''} ${u.lastName ?? ''}`.trim() : u.username}
@@ -185,7 +188,7 @@ const UsersTab: React.FC<{ users: RightsUser[] }> = ({ users }) => (
         <div className="flex flex-wrap gap-1.5">
           {u.groups.map((g) => <RoleChip key={g} groupPath={g} />)}
         </div>
-      </div>
+      </Card>
     ))}
   </div>
 );
@@ -214,7 +217,7 @@ const GroupNodeRow: React.FC<{ node: GroupNode; depth: number }> = ({ node, dept
 );
 
 const GroupsTab: React.FC<{ tree: GroupTree }> = ({ tree }) => (
-  <div className="glass-card p-4">
+  <Card className="p-4">
     <div className="flex items-center gap-1.5 text-sm font-semibold text-foreground mb-2">
       <FolderTree className="w-4 h-4" /> {tree.name}
     </div>
@@ -223,7 +226,7 @@ const GroupsTab: React.FC<{ tree: GroupTree }> = ({ tree }) => (
     ) : (
       tree.children.map((c) => <GroupNodeRow key={c.id} node={c} depth={1} />)
     )}
-  </div>
+  </Card>
 );
 
 const RolesTab: React.FC = () => {
@@ -231,7 +234,7 @@ const RolesTab: React.FC = () => {
   return (
   <div className="flex flex-col gap-2">
     {ROLES.map((r) => (
-      <div key={r.key} className="glass-card p-3 flex flex-col gap-1">
+      <Card key={r.key} className="p-3 flex flex-col gap-1">
         <div className="flex items-center gap-2">
           <span className="font-mono text-xs px-1.5 py-0.5 rounded-sm bg-accent/20 dark:bg-accent/15">{r.key}</span>
           <span className="font-semibold text-sm text-foreground">{t(r.label)}</span>
@@ -246,7 +249,7 @@ const RolesTab: React.FC = () => {
           </span>
         </div>
         <p className="text-sm text-muted-foreground">{t(r.description)}</p>
-      </div>
+      </Card>
     ))}
   </div>
   );
@@ -287,7 +290,7 @@ export const RightsPage: React.FC = () => {
             <TabsTrigger
               key={key}
               value={key}
-              className={`btn-pill px-3 py-1.5 text-[13px] flex items-center gap-1.5 ${tab === key ? 'bg-ink text-white dark:bg-accent dark:text-ink' : ''}`}
+              className={cn(buttonVariants({ size: 'lg', variant: tab === key ? 'primary' : 'default' }), 'px-3 text-[13px] gap-1.5')}
             >
               <Icon className="w-4 h-4" /> {label}
             </TabsTrigger>
@@ -305,12 +308,12 @@ export const RightsPage: React.FC = () => {
             <p className="text-sm text-muted-foreground"><Trans>Querying Keycloak…</Trans></p>
           )}
           {(tab === 'users' ? users.error : groups.error) && (
-            <div className="glass-card p-4 flex items-center gap-2 text-sm text-red-500">
+            <Card className="p-4 flex items-center gap-2 text-sm text-destructive">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <Trans>
                 Keycloak unavailable ({tab === 'users' ? users.error : groups.error}) — check the KEYCLOAK_ADMIN_CLIENT_ID/SECRET config and that the institution group exists.
               </Trans>
-            </div>
+            </Card>
           )}
           {tab === 'users' && users.data && <UsersTab users={users.data.users} />}
           {tab === 'groups' && groups.data && <GroupsTab tree={groups.data} />}

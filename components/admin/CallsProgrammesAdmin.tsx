@@ -87,7 +87,7 @@ export const CallsProgrammesAdmin: React.FC = () => {
         </button>
       </div>
       {error && (
-        <div className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-red-50 dark:bg-red-900/20 text-red-800 dark:text-red-200 text-[13px]">
+        <div className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-destructive/10 text-destructive text-[13px]">
           <AlertCircle className="w-4 h-4" /> {error}
         </div>
       )}
@@ -173,8 +173,8 @@ export const CallsProgrammesAdmin: React.FC = () => {
                     <td className="px-3 py-2 text-right tabular-nums">{fmtNumber(c.detailsFetched)}</td>
                     <td className="px-3 py-2">
                       {c.status === 'running' ? <span className="text-foreground-secondary"><Trans>running</Trans></span>
-                        : c.status === 'failed' ? <span className="text-red-700 dark:text-red-300" title={c.error}><Trans>failed</Trans></span>
-                        : <span className="text-emerald-700 dark:text-emerald-300" title={c.error}><Trans>done</Trans>{c.error && <> · <Plural value={c.error.split('\n').length} one="# error" other="# errors" /></>}</span>}
+                        : c.status === 'failed' ? <span className="text-destructive" title={c.error}><Trans>failed</Trans></span>
+                        : <span className="text-success" title={c.error}><Trans>done</Trans>{c.error && <> · <Plural value={c.error.split('\n').length} one="# error" other="# errors" /></>}</span>}
                     </td>
                   </tr>
                 ))}

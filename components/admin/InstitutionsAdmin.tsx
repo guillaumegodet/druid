@@ -8,13 +8,18 @@ import { DirectoryApi } from '../../lib/directoryApi';
 import { GristService } from '../../lib/gristService';
 import { apiErrorText } from '../../lib/apiErrors';
 import { numberLocale } from '../../lib/i18n';
+import { Card } from '../ui/card';
+import { Input } from '../ui/input';
+import { fieldClass } from '../ui/fieldStyles';
+import { cn } from '../../lib/utils';
+import { buttonVariants } from '../ui/button';
 
 /** Form fields of an institution (the five columns of the Etablissements table). */
 type InstitutionForm = Required<InstitutionInput>;
 const EMPTY_FORM: InstitutionForm = { name: '', label: '', uai: '', ror: '', idref: '' };
 const formOf = (e: Institution): InstitutionForm => ({ name: e.name, label: e.label === e.name ? '' : e.label, uai: e.uai, ror: e.ror, idref: e.idref });
 
-const inputCls = 'input-soft py-1.5 text-sm font-normal w-full';
+const inputCls = cn(fieldClass, 'py-1.5 text-sm font-normal w-full');
 const labelCls = 'flex flex-col gap-1 text-xs font-semibold text-foreground-secondary';
 const linkCls = 'inline-flex items-center gap-1 text-foreground hover:underline';
 
@@ -149,19 +154,19 @@ export const InstitutionsAdmin: React.FC<{
           </div>
         )}
         {formOk && (
-          <div className="flex items-start gap-2 text-xs text-emerald-700 dark:text-emerald-300">
+          <div className="flex items-start gap-2 text-xs text-success">
             <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5" /> {formOk}
           </div>
         )}
         <button type="submit" disabled={busy || !form.name.trim()}
-          className="self-start inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-semibold bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14] disabled:opacity-50">
+          className={cn(buttonVariants({ variant: 'primary', size: 'sm' }), 'self-start')}>
           {busy && !editing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
           <Trans>Add</Trans>
         </button>
       </form>
 
       {/* ── List ────────────────────────────────────────────────────────── */}
-      <div className="glass-card p-4 flex flex-col gap-3">
+      <Card className="p-4 flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
             <Building2 className="w-4 h-4" /> <Trans>Employing institutions ({items?.length ?? '…'})</Trans>
@@ -169,7 +174,7 @@ export const InstitutionsAdmin: React.FC<{
           <div className="flex items-center gap-3">
             <label className="relative">
               <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-foreground-secondary" />
-              <input className="input-soft py-1 pl-8 text-sm font-normal w-56" value={query} placeholder={t`Filter…`}
+              <Input className="py-1 pl-8 text-sm font-normal w-56" value={query} placeholder={t`Filter…`}
                 onChange={(e) => setQuery(e.target.value)} aria-label={t`Filter the institutions`} />
             </label>
             <button type="button" onClick={load}
@@ -214,7 +219,7 @@ export const InstitutionsAdmin: React.FC<{
                         )}
                         <div className="flex items-center gap-2">
                           <button type="submit" disabled={busy || !editing.draft.name.trim()}
-                            className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-semibold bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14] disabled:opacity-50">
+                            className={buttonVariants({ variant: 'primary', size: 'sm' })}>
                             {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                             <Trans>Save</Trans>
                           </button>
@@ -266,7 +271,7 @@ export const InstitutionsAdmin: React.FC<{
         <p className="text-[11px] text-foreground-secondary">
           <Trans>Institutions are never deleted from here: directory records refer to them. « Records » counts the loaded records whose employer is this institution.</Trans>
         </p>
-      </div>
+      </Card>
     </div>
   );
 };

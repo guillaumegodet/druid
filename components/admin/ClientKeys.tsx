@@ -4,6 +4,10 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { SHORT_DATE_TIME, fmtDateTime } from '../../lib/format';
 import { askConfirm } from '../../lib/confirm';
+import { Card } from '../ui/card';
+import { fieldClass } from '../ui/fieldStyles';
+import { cn } from '../../lib/utils';
+import { buttonVariants } from '../ui/button';
 
 /**
  * « API keys » card of « My institution » on a tenant (docs/domaines/saas.md):
@@ -17,8 +21,8 @@ interface Check { ok: boolean; code: string; detail: string | null; checkedAt?: 
 interface GroupView { set: Record<string, boolean>; values: Record<string, string>; check: Check | null }
 interface KeysView { available: boolean; groups: Record<Group, GroupView> }
 
-const inputCls = 'input-soft py-1.5 text-sm font-normal';
-const btnDark = 'inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-semibold bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14] disabled:opacity-50';
+const inputCls = cn(fieldClass, 'py-1.5 text-sm font-normal');
+const btnDark = buttonVariants({ variant: 'primary', size: 'sm' });
 const btnLight = 'inline-flex items-center gap-1 h-7 px-3 rounded-full text-[11.5px] font-semibold bg-white/70 dark:bg-white/10 border border-ink/10 dark:border-white/15 text-foreground hover:bg-white dark:hover:bg-white/15 disabled:opacity-50';
 const labelCls = 'flex flex-col gap-1 text-[11.5px] font-semibold text-foreground-secondary';
 
@@ -80,7 +84,7 @@ export const ClientKeys: React.FC<{ owner: boolean }> = ({ owner }) => {
 
   if (!data) {
     return error ? (
-      <div className="glass-card p-4 flex items-center gap-2 text-[13px] text-destructive"><AlertCircle className="w-4 h-4" /> {error}</div>
+      <Card className="p-4 flex items-center gap-2 text-[13px] text-destructive"><AlertCircle className="w-4 h-4" /> {error}</Card>
     ) : null;
   }
   const canWrite = owner && data.available;
@@ -91,7 +95,7 @@ export const ClientKeys: React.FC<{ owner: boolean }> = ({ owner }) => {
     if (!main) return <span className="text-[12px] text-muted-foreground"><Trans>Not configured</Trans></span>;
     if (!g.check) return <span className="text-[12px] text-muted-foreground"><Trans>Configured, not tested</Trans></span>;
     return (
-      <span className={`inline-flex items-start gap-1 text-[12px] ${g.check.ok ? 'text-emerald-700 dark:text-emerald-300' : 'text-[#b3441f] dark:text-[#e08a6a]'}`}>
+      <span className={`inline-flex items-start gap-1 text-[12px] ${g.check.ok ? 'text-success' : 'text-destructive'}`}>
         {g.check.ok ? <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5" /> : <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />}
         <span>
           {codeText[g.check.code] ?? g.check.code}
@@ -124,7 +128,7 @@ export const ClientKeys: React.FC<{ owner: boolean }> = ({ owner }) => {
           </button>
         )}
         {f && (
-          <div className="basis-full flex flex-wrap items-center gap-2 text-[12px] text-[#b3441f] dark:text-[#e08a6a]">
+          <div className="basis-full flex flex-wrap items-center gap-2 text-[12px] text-destructive">
             <AlertCircle className="w-3.5 h-3.5" />
             <span><Trans>Test failed, nothing was saved:</Trans> {codeText[f.code] ?? f.code}{f.detail ? ` — ${f.detail}` : ''}</span>
             <button type="button" className={btnLight} disabled={!!busy} onClick={() => save(group, true)}><Trans>Save anyway</Trans></button>
@@ -137,7 +141,7 @@ export const ClientKeys: React.FC<{ owner: boolean }> = ({ owner }) => {
   const keyPlaceholder = (stored: boolean) => (stored ? t`•••• stored — leave empty to keep it` : '');
 
   return (
-    <div className="glass-card p-4 flex flex-col gap-4">
+    <Card className="p-4 flex flex-col gap-4">
       <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
         <KeyRound className="w-4 h-4" /> <Trans>API keys of the institution</Trans>
       </h4>
@@ -145,7 +149,7 @@ export const ClientKeys: React.FC<{ owner: boolean }> = ({ owner }) => {
         <Trans>Druid uses your institution's own services: the language model writes the AI texts of the reports and runs the thematic search of the collaborations; the Elsevier key opens the Scopus alignment. The keys are tested when you save them, stored encrypted and never shown again.</Trans>
       </p>
       {!data.available && (
-        <p className="text-[12px] font-semibold text-[#8a6113] dark:text-[#f0c266]"><Trans>Key storage is not enabled on this server yet: contact the host of your Druid.</Trans></p>
+        <p className="text-[12px] font-semibold text-warning"><Trans>Key storage is not enabled on this server yet: contact the host of your Druid.</Trans></p>
       )}
       {error && <div className="flex items-start gap-2 text-[13px] text-destructive"><AlertCircle className="w-4 h-4 shrink-0 mt-0.5" /> {error}</div>}
 
@@ -209,6 +213,6 @@ export const ClientKeys: React.FC<{ owner: boolean }> = ({ owner }) => {
           </form>
         )}
       </div>
-    </div>
+    </Card>
   );
 };
