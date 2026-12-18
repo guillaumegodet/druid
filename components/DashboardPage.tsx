@@ -55,6 +55,7 @@ import { visibleTabKeys } from './dashboard/tabAvailability';
 import { DASHBOARD_TAB_HELP } from '../lib/helpLinks';
 import { fmtNumber } from '../lib/format';
 import { subTabClass } from './dashboard/subTabClass';
+import { Tabs, TabsList, TabsTrigger } from './ui/tabs';
 
 interface DashboardPageProps {
   /** druid-biblio slug to preselect (e.g. from a Structure record); null = default. */
@@ -513,21 +514,20 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           })}
         </div>
         {activeFamily && activeFamily.tabs.length > 1 && (
-          <div className="flex flex-wrap items-center gap-1.5 px-1" role="tablist">
-            {activeFamily.tabs.map((x) => (
-              <button
-                key={x.key}
-                type="button"
-                role="tab"
-                aria-selected={tab === x.key}
-                className={subTabClass(tab === x.key)}
-                title={t(x.hint)}
-                onClick={() => goTo(x.key)}
-              >
-                <span className="inline-flex items-center gap-1">{lockedTabs.has(x.key) && <Lock className="w-3 h-3 opacity-70" aria-hidden />}{t(x.label)}</span>
-              </button>
-            ))}
-          </div>
+          <Tabs value={tab} onValueChange={(v) => goTo(v as DashboardTab)}>
+            <TabsList className="flex flex-wrap items-center gap-1.5 px-1" aria-label={t(activeFamily.label)}>
+              {activeFamily.tabs.map((x) => (
+                <TabsTrigger
+                  key={x.key}
+                  value={x.key}
+                  className={subTabClass(tab === x.key)}
+                  title={t(x.hint)}
+                >
+                  <span className="inline-flex items-center gap-1">{lockedTabs.has(x.key) && <Lock className="w-3 h-3 opacity-70" aria-hidden />}{t(x.label)}</span>
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
         )}
       </nav>
 

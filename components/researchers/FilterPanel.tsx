@@ -11,6 +11,7 @@ import { TEAM_NONE } from '../../lib/teamFilter';
 import { RESEARCH_DUTY_CHECKED, RESEARCH_DUTY_UNCHECKED, RESEARCH_DUTY_UNVERIFIED } from '../../lib/researchDutyFilter';
 import type { IdFilters } from '../../hooks/useResearcherFilters';
 import { canWrite, hasCapability } from '../../lib/auth';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../ui/dropdown-menu';
 
 interface FilterPanelProps {
   searchTerm: string;
@@ -146,7 +147,6 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
 }) => {
   const { t } = useLingui();
   const [moreOpen, setMoreOpen] = useState(false);
-  const [dutyMenuOpen, setDutyMenuOpen] = useState(false);
   const { depart: nDepart = 0, depart_confirme: nConfirmed = 0, statut_incoherent: nIncoherent = 0, identifiant_suspect: nSuspect = 0 } = parcoursCount || {};
   const hasPresence = hasCapability('HAS_PRESENCE');
   const showParcours = !!parcoursCount && !!onParcoursChange;
@@ -247,26 +247,21 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
             <Merge className="w-3.5 h-3.5" /> <Trans context="noun">Merge</Trans>
           </button>
           {onSetNoResearchDuty && (
-            <div className="relative">
-              <button type="button" onClick={() => setDutyMenuOpen((v) => !v)} aria-expanded={dutyMenuOpen} className="btn-pill h-10"
-                title={t`Tick or untick « No research duty » on the selected records`}>
+            <DropdownMenu>
+              <DropdownMenuTrigger className="btn-pill h-10" title={t`Tick or untick « No research duty » on the selected records`}>
                 <FlaskConicalOff className="w-3.5 h-3.5" /> <Trans>No research duty</Trans>
-              </button>
-              {dutyMenuOpen && (
-                <div role="menu" className="absolute right-0 top-full mt-1 z-20 w-72 rounded-xl border border-ink/10 dark:border-white/15 bg-white dark:bg-[#24221f] shadow-lg p-1.5 text-[13px]">
-                  {[true, false].map((value) => (
-                    <button key={String(value)} type="button" role="menuitem"
-                      onClick={() => { setDutyMenuOpen(false); onSetNoResearchDuty(value); }}
-                      className="w-full text-left px-3 py-2 rounded-lg hover:bg-accent/15 text-foreground">
-                      {value ? t`Tick for the ${selectedCount} selected records` : t`Untick for the ${selectedCount} selected records (research staff)`}
-                    </button>
-                  ))}
-                  <p className="px-3 pt-1 pb-1.5 text-[11.5px] text-muted-foreground">
-                    <Trans>Recorded as checked by you: the imports no longer change it.</Trans>
-                  </p>
-                </div>
-              )}
-            </div>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" sideOffset={4} className="w-72">
+                {[true, false].map((value) => (
+                  <DropdownMenuItem key={String(value)} onClick={() => onSetNoResearchDuty(value)} className="px-3 py-2 font-normal">
+                    {value ? t`Tick for the ${selectedCount} selected records` : t`Untick for the ${selectedCount} selected records (research staff)`}
+                  </DropdownMenuItem>
+                ))}
+                <p className="px-3 pt-1 pb-1.5 text-[11.5px] text-muted-foreground">
+                  <Trans>Recorded as checked by you: the imports no longer change it.</Trans>
+                </p>
+              </DropdownMenuContent>
+            </DropdownMenu>
           )}
         </div>
       )}

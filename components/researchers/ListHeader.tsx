@@ -8,10 +8,7 @@ import { ExportService } from '../../lib/exportService';
 import { canUseEstablishmentTools, hasRole, isSuperAdmin } from '../../lib/auth';
 import { HelpButton } from '../HelpButton';
 import { VIEW_HELP } from '../../lib/helpLinks';
-
-/** Item of the dropdown menus (export / synchronization). */
-const menuItem =
-  'w-full text-left px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-foreground hover:bg-accent/10 flex items-center gap-2 transition-colors';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '../ui/dropdown-menu';
 
 interface ListHeaderProps {
   count: number;
@@ -28,9 +25,6 @@ interface ListHeaderProps {
   onImportSite?: () => void;
   onImportFile?: () => void;
   onNewResearcher?: () => void;
-  showSyncMenu: boolean;
-  onToggleSyncMenu: () => void;
-  onCloseSyncMenu: () => void;
   sortedResearchers: Researcher[];
   onOpenAbesExport: () => void;
 }
@@ -40,7 +34,7 @@ interface ListHeaderProps {
  * ResearcherList). */
 export const ListHeader: React.FC<ListHeaderProps> = ({
   count, compact, loading, onManualSync, onImportReliableList, onImportSite, onImportFile, onOpenDuplicates, duplicatesCount = 0,
-  onNewResearcher, showSyncMenu, onToggleSyncMenu, onCloseSyncMenu, sortedResearchers, onOpenAbesExport,
+  onNewResearcher, sortedResearchers, onOpenAbesExport,
 }) => {
   const { t } = useLingui();
   const canSynchronize = hasRole('admin') && canUseEstablishmentTools();
@@ -74,67 +68,55 @@ export const ListHeader: React.FC<ListHeaderProps> = ({
       </div>
 
       <div className="flex flex-wrap items-center gap-2.5">
-        <div className="relative group/export">
-          <button className="btn-pill">
+        <DropdownMenu>
+          <DropdownMenuTrigger className="btn-pill">
             <FileDown className="w-4 h-4" /> <Trans>Export</Trans>
-          </button>
-          <div className="absolute right-0 mt-2 w-48 rounded-2xl bg-cream-100 dark:bg-[#201e1a] border border-white/60 dark:border-white/10 shadow-soft-lg z-20 p-1.5 opacity-0 invisible group-hover/export:opacity-100 group-hover/export:visible transition-all">
-             <button onClick={() => ExportService.exportToCSV(exportRows(), 'chercheurs_druid')} className={menuItem}>
-               CSV
-             </button>
-             <button onClick={() => ExportService.exportToExcel(exportRows(), 'chercheurs_druid')} className={menuItem}>
-               Excel (.xlsx)
-             </button>
-             <button onClick={() => ExportService.exportResearchersPDF(sortedResearchers)} className={menuItem}>
-               PDF
-             </button>
-             <div className="my-1 border-t border-border" />
-             <button
-              onClick={onOpenAbesExport}
-              className={menuItem}
-              title={t`Identifiers, affiliations and notes missing from IdRef records, for ABES`}
-             >
-               <Trans>ABES export (IdRef)</Trans>
-             </button>
-          </div>
-        </div>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-48">
+            <DropdownMenuItem onClick={() => ExportService.exportToCSV(exportRows(), 'chercheurs_druid')}>CSV</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => ExportService.exportToExcel(exportRows(), 'chercheurs_druid')}>Excel (.xlsx)</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => ExportService.exportResearchersPDF(sortedResearchers)}>PDF</DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={onOpenAbesExport} title={t`Identifiers, affiliations and notes missing from IdRef records, for ABES`}>
+              <Trans>ABES export (IdRef)</Trans>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
         {/* Synchronize menu: institution-wide operations (Grist, LDAP, alignments) —
             admin role AND institution right (hidden for a lab director/manager). */}
         {canSynchronize && (
-          <div className="relative">
-            <button onClick={onToggleSyncMenu} className="btn-pill">
+          <DropdownMenu>
+            <DropdownMenuTrigger className="btn-pill">
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} /> <Trans>Synchronise</Trans>
-            </button>
-            {showSyncMenu && (
-              <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-cream-100 dark:bg-[#201e1a] border border-white/60 dark:border-white/10 shadow-soft-lg z-20 p-1.5">
-                <button onClick={() => { onCloseSyncMenu(); onManualSync?.(); }} className={menuItem}>
-                  <RefreshCw className={`w-4 h-4 text-muted-foreground ${loading ? 'animate-spin' : ''}`} />
-                  <Trans>Force directory refresh</Trans>
-                </button>
-                {/* Two entries only (docs/domaines/ldap.md): alignments
-                    are in « Outils d'alignement », duplicates and tasks in the « À traiter » section (pill
-                    below), the SoVisu+ export in Administration. */}
-                {onImportReliableList && (
-                  <button onClick={() => { onCloseSyncMenu(); onImportReliableList(); }} className={menuItem}>
-                    <CheckCircle className="w-4 h-4 text-success" />
-                    <Trans>Import a reliable list</Trans>
-                  </button>
-                )}
-                {onImportFile && (
-                  <button onClick={() => { onCloseSyncMenu(); onImportFile(); }} className={menuItem}>
-                    <FileSpreadsheet className="w-4 h-4 text-muted-foreground" />
-                    <Trans>Import researchers from a file</Trans>
-                  </button>
-                )}
-                {onImportSite && (
-                  <button onClick={() => { onCloseSyncMenu(); onImportSite(); }} className={menuItem}>
-                    <Globe className="w-4 h-4 text-muted-foreground" />
-                    <Trans>Import a lab website directory</Trans>
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-72">
+              <DropdownMenuItem onClick={() => onManualSync?.()}>
+                <RefreshCw className={`w-4 h-4 text-muted-foreground ${loading ? 'animate-spin' : ''}`} />
+                <Trans>Force directory refresh</Trans>
+              </DropdownMenuItem>
+              {/* Two entries only (docs/domaines/ldap.md): alignments
+                  are in « Outils d'alignement », duplicates and tasks in the « À traiter » section (pill
+                  below), the SoVisu+ export in Administration. */}
+              {onImportReliableList && (
+                <DropdownMenuItem onClick={onImportReliableList}>
+                  <CheckCircle className="w-4 h-4 text-success" />
+                  <Trans>Import a reliable list</Trans>
+                </DropdownMenuItem>
+              )}
+              {onImportFile && (
+                <DropdownMenuItem onClick={onImportFile}>
+                  <FileSpreadsheet className="w-4 h-4 text-muted-foreground" />
+                  <Trans>Import researchers from a file</Trans>
+                </DropdownMenuItem>
+              )}
+              {onImportSite && (
+                <DropdownMenuItem onClick={onImportSite}>
+                  <Globe className="w-4 h-4 text-muted-foreground" />
+                  <Trans>Import a lab website directory</Trans>
+                </DropdownMenuItem>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
         )}
         {/* « À traiter » section: the caller passes the handler to super admins only. */}
         {onOpenDuplicates && (

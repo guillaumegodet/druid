@@ -4,6 +4,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { i18n } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { hasCapability } from '../lib/auth';
+import { Tabs, TabsList, TabsTrigger } from './ui/tabs';
 
 /**
  * « Assistant CRISalid » chat widget — floating button at the bottom right,
@@ -401,14 +402,12 @@ export const ChatWidget: React.FC = () => {
       </div>
 
       {modes.length > 1 && (
-        <div className="flex gap-1 px-3 pt-2" role="tablist">
+        <Tabs value={mode} onValueChange={(v) => switchMode(v as typeof mode)}>
+        <TabsList className="flex gap-1 px-3 pt-2">
           {modes.map((m) => (
-            <button
+            <TabsTrigger
               key={m}
-              type="button"
-              role="tab"
-              aria-selected={mode === m}
-              onClick={() => switchMode(m)}
+              value={m}
               className={`flex-1 h-8 rounded-full text-[12px] font-semibold transition-colors ${
                 mode === m
                   ? 'bg-ink text-white dark:bg-accent dark:text-ink'
@@ -416,9 +415,10 @@ export const ChatWidget: React.FC = () => {
               }`}
             >
               {m === 'help' ? <Trans>Druid help</Trans> : m === 'calls' ? <Trans>My project</Trans> : <Trans>CRISalid data</Trans>}
-            </button>
+            </TabsTrigger>
           ))}
-        </div>
+        </TabsList>
+        </Tabs>
       )}
 
       {/* Message thread */}

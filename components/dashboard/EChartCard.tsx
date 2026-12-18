@@ -41,6 +41,7 @@ import { chartTables, type DataTable } from '../../lib/chartExport';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '../ui/dropdown-menu';
 
 echarts.use([
   BarChart, PieChart, LineChart, MapChart, LinesChart, ScatterChart, EffectScatterChart,
@@ -458,8 +459,10 @@ export const EChartCard: React.FC<EChartCardProps> = ({
     return () => window.clearTimeout(id);
   }, [fullscreen]);
 
-  // A dialog opened over the full-screen view (method sheet, publication list) closes first on Escape
-  useEscapeKey(() => { if (!document.querySelector('[data-slot="dialog-content"]')) setFullscreen(false); }, fullscreen);
+  // A dialog or the export menu opened over the full-screen view closes first on Escape
+  useEscapeKey(() => {
+    if (!document.querySelector('[data-slot="dialog-content"], [data-slot="dropdown-menu-content"]')) setFullscreen(false);
+  }, fullscreen);
 
   const [exportOpen, setExportOpen] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
@@ -468,8 +471,6 @@ export const EChartCard: React.FC<EChartCardProps> = ({
     () => (exportOpen ? (exportTables ?? (() => chartTables(option)))() : []),
     [exportOpen, exportTables, option],
   );
-
-  useEscapeKey(() => setExportOpen(false), exportOpen);
 
   const runExport = async (format: 'png' | 'svg' | 'pdf' | 'csv') => {
     setExportOpen(false);
@@ -503,8 +504,7 @@ export const EChartCard: React.FC<EChartCardProps> = ({
     }
   };
 
-  const menuItem =
-    'w-full text-left px-3.5 py-2 rounded-xl text-[13px] font-semibold text-foreground hover:bg-accent/10 transition-colors';
+  const menuItem = 'py-2';
   const toolbarBtn =
     'p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-ink/5 dark:hover:bg-white/10 transition-colors';
 
@@ -550,52 +550,29 @@ export const EChartCard: React.FC<EChartCardProps> = ({
               <Share2 className="w-4 h-4" />
             </button>
           )}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setExportOpen((o) => !o)}
-              title={t`Download (image or data)`}
-              aria-haspopup="menu"
-              aria-expanded={exportOpen}
-              className={`${toolbarBtn} flex items-center`}
-            >
+          <DropdownMenu open={exportOpen} onOpenChange={setExportOpen}>
+            <DropdownMenuTrigger title={t`Download (image or data)`} className={`${toolbarBtn} flex items-center`}>
               <Download className="w-4 h-4" />
               <ChevronDown className="w-3 h-3 -ml-0.5" />
-            </button>
-            {exportOpen && (
-              <>
-                <div className="fixed inset-0 z-30" onClick={() => setExportOpen(false)} />
-                <div
-                  role="menu"
-                  className="absolute right-0 top-full mt-1 w-60 rounded-2xl bg-cream-100 dark:bg-[#201e1a] border border-white/60 dark:border-white/10 shadow-soft-lg z-40 p-1.5"
-                >
-                  <button type="button" role="menuitem" onClick={() => runExport('png')} className={menuItem}>
-                    <Trans>PNG image</Trans>
-                  </button>
-                  <button type="button" role="menuitem" onClick={() => runExport('svg')} className={menuItem}>
-                    <Trans>SVG image (vector)</Trans>
-                  </button>
-                  <button type="button" role="menuitem" onClick={() => runExport('pdf')} className={menuItem}>
-                    <Trans>PDF (vector)</Trans>
-                  </button>
-                  {tables.length > 0 && (
-                    <>
-                      <div className="my-1 border-t border-border" />
-                      <button
-                        type="button"
-                        role="menuitem"
-                        onClick={() => runExport('csv')}
-                        className={menuItem}
-                        title={tables.length > 1 ? t`One file per table: ${tables.map((tb) => tb.name).join(', ')}` : undefined}
-                      >
-                        {tables.length > 1 ? <Trans>Data (CSV, {tables.length} files)</Trans> : <Trans>Data (CSV)</Trans>}
-                      </button>
-                    </>
-                  )}
-                </div>
-              </>
-            )}
-          </div>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" sideOffset={4} className="w-60">
+              <DropdownMenuItem onClick={() => runExport('png')} className={menuItem}><Trans>PNG image</Trans></DropdownMenuItem>
+              <DropdownMenuItem onClick={() => runExport('svg')} className={menuItem}><Trans>SVG image (vector)</Trans></DropdownMenuItem>
+              <DropdownMenuItem onClick={() => runExport('pdf')} className={menuItem}><Trans>PDF (vector)</Trans></DropdownMenuItem>
+              {tables.length > 0 && (
+                <>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    onClick={() => runExport('csv')}
+                    className={menuItem}
+                    title={tables.length > 1 ? t`One file per table: ${tables.map((tb) => tb.name).join(', ')}` : undefined}
+                  >
+                    {tables.length > 1 ? <Trans>Data (CSV, {tables.length} files)</Trans> : <Trans>Data (CSV)</Trans>}
+                  </DropdownMenuItem>
+                </>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
           <button
             type="button"
             onClick={() => setFullscreen((f) => !f)}

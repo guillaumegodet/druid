@@ -14,6 +14,7 @@ import { indexByLocalId, parentFromInclusions } from '../lib/structureHierarchy'
 import { LifecycleTab } from './structures/LifecycleTab';
 import { HelpButton } from './HelpButton';
 import { VIEW_HELP } from '../lib/helpLinks';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 
 interface StructureDetailProps {
   structure: Structure;
@@ -143,25 +144,27 @@ export const StructureDetail: React.FC<StructureDetailProps> = ({ structure, all
       </header>
 
       <div className="px-4 md:px-7 py-4 flex-1 overflow-auto">
-         <div className="inline-flex max-w-full items-center gap-1 p-1.5 rounded-full bg-white/70 dark:bg-white/5 backdrop-blur-xl border border-white/70 dark:border-white/10 shadow-soft mb-5 overflow-x-auto">
-           {Object.values(Tab).map((tab) => (
-             <button
-               key={tab}
-               onClick={() => setActiveTab(tab)}
-               className={`px-5 py-2 rounded-full font-disp font-semibold text-sm whitespace-nowrap transition-colors ${
-                 activeTab === tab
-                 ? 'bg-ink text-white dark:bg-accent dark:text-ink shadow-nav-active'
-                 : 'text-muted-foreground hover:text-foreground'
-               }`}
-             >
-               {t(TAB_LABELS[tab])}
-             </button>
-           ))}
-        </div>
+        <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as Tab)}>
+          <TabsList className="inline-flex max-w-full items-center gap-1 p-1.5 rounded-full bg-white/70 dark:bg-white/5 backdrop-blur-xl border border-white/70 dark:border-white/10 shadow-soft mb-5 overflow-x-auto">
+            {Object.values(Tab).map((tab) => (
+              <TabsTrigger
+                key={tab}
+                value={tab}
+                className={`px-5 py-2 rounded-full font-disp font-semibold text-sm whitespace-nowrap transition-colors ${
+                  activeTab === tab
+                  ? 'bg-ink text-white dark:bg-accent dark:text-ink shadow-nav-active'
+                  : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                {t(TAB_LABELS[tab])}
+              </TabsTrigger>
+            ))}
+          </TabsList>
 
-        <div className="glass-card min-h-[500px] p-6 md:p-9">
-           {renderTabContent()}
-        </div>
+          <TabsContent value={activeTab} className="glass-card min-h-[500px] p-6 md:p-9">
+            {renderTabContent()}
+          </TabsContent>
+        </Tabs>
       </div>
     </div>
   );

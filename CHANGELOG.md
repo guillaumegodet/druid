@@ -13,6 +13,12 @@ données à exécuter au déploiement).
 ## [Non publié]
 
 ### Modifié
+- **Menus et onglets utilisables au clavier.** Les menus « Exporter » (personnel, structures), « Synchroniser »,
+  « Outils d'alignement », « Outils » (À traiter), « Sans obligation de recherche » et le téléchargement des
+  graphiques s'ouvrent avec Entrée, se parcourent aux flèches et se ferment avec Échap ou un clic à côté. Les menus
+  « Exporter » ne s'ouvraient qu'au survol de la souris ; « Synchroniser » ne se fermait pas d'un clic à côté. Les
+  onglets (fiche structure, tableau de bord, administration, droits, rapports, alignement, binômes, assistant) se
+  parcourent aux flèches et sont annoncés comme onglets par les lecteurs d'écran.
 - **Confirmations et messages dans une fenêtre de Druid** au lieu des boîtes du navigateur : suppression d'un groupe,
   d'un tableau de bord de groupe ou d'un identifiant de structure, retrait de clés ou d'un membre, restauration
   d'une fusion, relance d'un alignement avec des choix non appliqués, envoi d'une demande de validation (newsletter),

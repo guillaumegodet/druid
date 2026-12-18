@@ -146,8 +146,8 @@ textuelles (pastilles, séparateurs) : son contraste est trop faible pour du tex
 baisser : une PR qui remplace des couleurs en dur le régénère (`node scripts/tests/check_design_tokens.cjs --update`).
 
 Les composants génériques sont dans `components/ui/` : `Button`, `Badge`, `Card`, `Input`, `Textarea`,
-`NativeSelect`, `Checkbox`, `Separator`, `Spinner`, `SectionLabel`, `Dialog` (fenêtre modale) et `AlertDialog`
-(confirmation). Ils sont adaptés à la main des sources de
+`NativeSelect`, `Checkbox`, `Separator`, `Spinner`, `SectionLabel`, `Dialog` (fenêtre modale), `AlertDialog`
+(confirmation), `DropdownMenu` (menu ouvert par un bouton) et `Tabs` (onglets, navigation aux flèches). Ils sont adaptés à la main des sources de
 [shadcn/ui](https://ui.shadcn.com) (style `base-vega`, sur [Base UI](https://base-ui.com), jamais Radix) puis remis au
 style de Druid ; le CLI `shadcn` n'est pas utilisé, il réécrirait `index.css`. Un className passé à un composant
 affine le sien (`cn()` de `lib/utils.ts`, le dernier l'emporte). `components/ui/` n'importe aucun module métier (règle

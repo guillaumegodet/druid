@@ -38,6 +38,7 @@ import {
 import { Button } from '../ui/button';
 import { Spinner } from '../ui/spinner';
 import { askConfirm } from '../../lib/confirm';
+import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
 
 /**
  * Unified alignment view (docs/domaines/alignements.md): one row per Annuaire record with
@@ -652,11 +653,13 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
             <HelpButton path={structuresTab ? '/guides/identifiants/aligner-les-structures/' : VIEW_HELP[ViewState.UNIFIED_ALIGN]} />
           </div>
           {structuresWritable !== null && (
-            <div className="flex items-center gap-1 rounded-3xl bg-white/70 dark:bg-white/10 backdrop-blur-xl border border-white/70 dark:border-white/15 p-1 shadow-soft">
-              {([['people', <Users key="p" className="w-3.5 h-3.5" />, t`People`], ['structures', <Building2 key="s" className="w-3.5 h-3.5" />, t`Structures`]] as ['people' | 'structures', React.ReactNode, string][]).map(([k, icon, label]) => (
-                <button key={k} onClick={() => setTab(k)} className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-disp text-[13px] font-semibold transition-colors ${tab === k ? 'bg-ink text-white dark:bg-accent dark:text-ink shadow-nav-active' : 'text-muted-foreground hover:text-foreground'}`}>{icon} {label}</button>
-              ))}
-            </div>
+            <Tabs value={tab} onValueChange={(v) => setTab(v as 'people' | 'structures')}>
+              <TabsList className="flex items-center gap-1 rounded-3xl bg-white/70 dark:bg-white/10 backdrop-blur-xl border border-white/70 dark:border-white/15 p-1 shadow-soft">
+                {([['people', <Users key="p" className="w-3.5 h-3.5" />, t`People`], ['structures', <Building2 key="s" className="w-3.5 h-3.5" />, t`Structures`]] as ['people' | 'structures', React.ReactNode, string][]).map(([k, icon, label]) => (
+                  <TabsTrigger key={k} value={k} className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-disp text-[13px] font-semibold transition-colors ${tab === k ? 'bg-ink text-white dark:bg-accent dark:text-ink shadow-nav-active' : 'text-muted-foreground hover:text-foreground'}`}>{icon} {label}</TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
           )}
         </div>
         {!structuresTab && (

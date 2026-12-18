@@ -16,6 +16,7 @@ import { EstablishmentAdmin } from './EstablishmentAdmin';
 import { CallsProgrammesAdmin } from './CallsProgrammesAdmin';
 import { ManualCallsAdmin } from './ManualCallsAdmin';
 import { SourcePrioritiesAdmin } from './SourcePrioritiesAdmin';
+import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
 
 
 /** Last generation of a cdb file (GET /api/sovisu-export-status); null = file absent. */
@@ -115,11 +116,15 @@ export const AdminPage: React.FC<{
           {ADMIN_TAB_HELP[tab] && <HelpButton path={ADMIN_TAB_HELP[tab]!} />}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {tabs.map((k) => (
-            <button key={k} type="button" className={tabBtn(tab === k)} onClick={() => setTab(k)}>
-              {labels[k]}
-            </button>
-          ))}
+          <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)}>
+            <TabsList className="flex flex-wrap items-center gap-2">
+              {tabs.map((k) => (
+                <TabsTrigger key={k} value={k} className={tabBtn(tab === k)}>
+                  {labels[k]}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
           {onSyncToSovisu && (
             <button type="button" onClick={onSyncToSovisu} disabled={syncingSovisu}
               title={t`Regenerates structures.csv (from the Directory) then people.csv for cdb / SoVisu+ — outbound flow, nothing written to the Directory`}
