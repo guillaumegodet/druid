@@ -316,12 +316,12 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
                 className="absolute inset-0 w-full h-full object-cover"
               />
             ) : (
-              <div className="absolute inset-0 bg-linear-to-br from-[#3b5bdb] to-[#7048e8] flex items-center justify-center">
+              <div className="absolute inset-0 bg-linear-to-br/srgb from-[#3b5bdb] to-[#7048e8] flex items-center justify-center">
                 <span className="font-disp font-bold text-white/90 text-7xl tracking-tight select-none">{initials || '?'}</span>
               </div>
             )}
             {/* Readability veil + overlaid content */}
-            <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-[rgba(20,16,6,.82)] pointer-events-none"></div>
+            <div className="absolute inset-0 bg-linear-to-b/srgb from-transparent via-transparent to-[rgba(20,16,6,.82)] pointer-events-none"></div>
             {/* « modifier » icon → photo URL input */}
             <button
               type="button"
@@ -427,7 +427,7 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
 
             <div className="px-6 py-5 space-y-4">
               <div className="flex items-center gap-4">
-                <div className="w-20 h-20 rounded-2xl overflow-hidden shrink-0 bg-linear-to-br from-[#3b5bdb] to-[#7048e8] flex items-center justify-center">
+                <div className="w-20 h-20 rounded-2xl overflow-hidden shrink-0 bg-linear-to-br/srgb from-[#3b5bdb] to-[#7048e8] flex items-center justify-center">
                   {photoDraftTrimmed && photoDraftValid ? (
                     <img key={photoDraftTrimmed} src={photoDraftTrimmed} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
                   ) : (

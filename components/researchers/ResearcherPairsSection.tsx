@@ -44,7 +44,7 @@ const Portrait: React.FC<{ label: string; photo?: string; className?: string; te
     return <img src={photo} alt="" loading="lazy" draggable={false} onError={() => setBroken(true)} className={`${className} object-cover`} />;
   }
   return (
-    <div className={`${className} bg-linear-to-br ${GRADIENTS[Math.abs(hashOf(label)) % GRADIENTS.length]} flex items-center justify-center`}>
+    <div className={`${className} bg-linear-to-br/srgb ${GRADIENTS[Math.abs(hashOf(label)) % GRADIENTS.length]} flex items-center justify-center`}>
       <span className={`font-disp font-bold text-white/90 tracking-tight select-none ${textClass}`}>{initialsOf(label) || '?'}</span>
     </div>
   );
@@ -100,7 +100,7 @@ const CoauthorCard: React.FC<{ pair: ResearcherPair; partner: PairAuthor; links:
   <div className="snap-start shrink-0 w-40 sm:w-44 flex flex-col rounded-2xl overflow-hidden bg-white/70 dark:bg-white/5 border border-ink/5 dark:border-white/10 shadow-soft transition-transform hover:-translate-y-0.5">
     <div className="relative aspect-[4/5]">
       <Portrait label={partner.label} photo={links.photoOf(partner)} className="absolute inset-0 w-full h-full" />
-      <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/15 to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-t/srgb from-black/80 via-black/15 to-transparent" />
       <span className="absolute top-2 left-2 pill bg-white/90 text-ink text-[11px] font-bold px-2 py-0.5 shadow-xs">
         <Plural value={pair.shared} one="# joint pub." other="# joint pubs" />
       </span>
@@ -160,7 +160,7 @@ const SuggestionCard: React.FC<{
     >
       <div className="relative flex-1 min-h-0">
         <Portrait label={partner.label} photo={links.photoOf(partner)} className="absolute inset-0 w-full h-full" textClass="text-7xl" />
-        <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t/srgb from-black/85 via-black/20 to-transparent" />
         {/* Stamps while dragging. */}
         <span
           className="absolute top-6 left-5 -rotate-12 rounded-lg border-[3px] border-emerald-400 text-emerald-300 font-disp font-extrabold text-xl px-2 tracking-wider"

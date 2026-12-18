@@ -305,7 +305,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                                 {getGroupMembers(group.name).map(m => (
                                   <div key={m.id} className="rounded-card bg-white/80 dark:bg-white/5 border border-ink/5 dark:border-white/10 shadow-soft p-3 flex justify-between items-center gap-2 group/member">
                                     <div className="flex items-center gap-2.5 min-w-0">
-                                      <div className="w-7 h-7 rounded-full bg-linear-to-br from-[#f0a8c0] to-[#e76f9a] text-white font-disp font-bold flex items-center justify-center text-xs shrink-0">
+                                      <div className="w-7 h-7 rounded-full bg-linear-to-br/srgb from-[#f0a8c0] to-[#e76f9a] text-white font-disp font-bold flex items-center justify-center text-xs shrink-0">
                                         {m.displayName.charAt(0)}
                                       </div>
                                       <div className="min-w-0">

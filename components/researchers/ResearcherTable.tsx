@@ -37,7 +37,7 @@ const ListAvatar: React.FC<{ person: Researcher }> = ({ person }) => {
     );
   }
   return (
-    <div className={`h-11 w-11 rounded-full bg-linear-to-br ${avatarGradient(person.displayName)} flex items-center justify-center font-disp font-bold text-base shrink-0`}>
+    <div className={`h-11 w-11 rounded-full bg-linear-to-br/srgb ${avatarGradient(person.displayName)} flex items-center justify-center font-disp font-bold text-base shrink-0`}>
       {person.displayName.charAt(0)}
     </div>
   );
