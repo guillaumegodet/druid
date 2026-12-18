@@ -24,6 +24,7 @@ import { LockedFeature, TrialBanner } from './components/saas/PlanOffer';
 import { ImpersonationBanner } from './components/saas/ImpersonationBanner';
 import { ViewState, Researcher, Structure, StructureLevel, type MembershipListEntry } from './types';
 import { GristService, NEW_STRUCTURE_ID, LdapDiff, StructuresLdapDiff, IdrefCandidate, AlignMode, AlignCandidate, DECISION_MIXED, ReviewDecision, AlignGroup, UnifiedAlignDiff, UnifiedAlignSource, UNIFIED_ALIGN_SOURCES, unifiedCandidateId } from './lib/gristService';
+import type { AuditOrigin } from './lib/auditOrigin';
 import { runUnifiedAlign, stopUnifiedRun, UnifiedRunProgress } from './lib/unifiedAlignRuns';
 import { useDruidData } from './hooks/useDruidData';
 import { isSuperAdmin, hasFullAccess, canUseEstablishmentTools, canSeeFollowUp, followsEveryLab, followsRole, isLabViewer, hasCapability, canWrite, isLockedByPlan } from './lib/auth';
@@ -794,10 +795,10 @@ function App() {
    *  reload the diff: a unified row can mix several sources, so a surgical removal
    *  would be much more complex for an uncertain gain (lot 5, to revisit if the
    *  reload turns out to be too slow in practice). */
-  const handleApplyUnified = async (selection: UnifiedSelection): Promise<number> => {
+  const handleApplyUnified = async (selection: UnifiedSelection, origin?: AuditOrigin): Promise<number> => {
     try {
       setUnifiedApplying(true);
-      const { updated } = await GristService.applyUnifiedSelection({ mode: unifiedMode, ...selection });
+      const { updated } = await GristService.applyUnifiedSelection({ mode: unifiedMode, ...selection }, origin);
       setError('');
       unifiedDirtyRef.current = true;
       await loadUnifiedDiff(unifiedMode);
@@ -830,11 +831,11 @@ function App() {
    *  IN MEMORY (no reload: the selections in progress would be lost). */
   const handleRejectUnifiedCandidate = async (
     src: UnifiedAlignSource, row: { id: string; uid: string; displayName: string; labo?: string },
-    candidate: AlignCandidate | IdrefCandidate, candidateCount = 1, decision: ReviewDecision = 'Rejeté', note = '',
+    candidate: AlignCandidate | IdrefCandidate, candidateCount = 1, decision: ReviewDecision = 'Rejeté', note = '', origin?: AuditOrigin,
   ): Promise<boolean> => {
     try {
       setUnifiedApplying(true);
-      await GristService.rejectUnifiedCandidate(src, row, candidate, candidateCount, decision, note);
+      await GristService.rejectUnifiedCandidate(src, row, candidate, candidateCount, decision, note, origin);
       setError('');
       const candId = unifiedCandidateId(src, candidate);
       setUnifiedDiff((prev) => {
@@ -956,7 +957,9 @@ function App() {
             onStop={stopUnifiedRun}
             onApply={writable ? handleApplyUnified : undefined}
             onApplyRedirection={writable ? handleApplyIdrefRedirection : undefined}
-            onRejectCandidate={writable ? handleRejectUnifiedCandidate : undefined}
+            onRejectCandidate={writable ? (src, row, cand, count) => handleRejectUnifiedCandidate(src, row, cand, count) : undefined}
+            onAssistantReject={writable ? (src, row, cand, count, mixed, note) =>
+              handleRejectUnifiedCandidate(src, row, cand, count, mixed ? DECISION_MIXED : 'Rejeté', note, 'assistant') : undefined}
             onMixedCandidate={writable ? handleMixedUnifiedCandidate : undefined}
             structuresWritable={hasCapability('HAS_STRUCTURE_IDS') && !restricted ? writable : null}
             restricted={restricted}

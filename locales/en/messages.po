@@ -20030,3 +20030,54 @@ msgstr "Explain the open task"
 #: components/researchers/tasksAgent.ts:262
 msgid "Show the tasks of the LS2N on hold"
 msgstr "Show the tasks of the LS2N on hold"
+
+#: components/researchers/unifiedAlignAgent.ts:161
+msgid "Filter the alignment"
+msgstr "Filter the alignment"
+
+#. placeholder {0}: shown.rows.length
+#: components/researchers/unifiedAlignAgent.ts:178
+msgid "alignment filtered: {0} records"
+msgstr "alignment filtered: {0} records"
+
+#: components/researchers/unifiedAlignAgent.ts:185
+msgid "Explain a record"
+msgstr "Explain a record"
+
+#. placeholder {0}: row.displayName
+#: components/researchers/unifiedAlignAgent.ts:208
+msgid "{0}: {src} opened"
+msgstr "{0}: {src} opened"
+
+#: components/researchers/unifiedAlignAgent.ts:219
+msgid "Accept candidates"
+msgstr "Accept candidates"
+
+#: components/researchers/unifiedAlignAgent.ts:229
+msgid "{written} record(s) written to the directory"
+msgstr "{written} record(s) written to the directory"
+
+#: components/researchers/unifiedAlignAgent.ts:242
+msgid "Reject a candidate"
+msgstr "Reject a candidate"
+
+#: components/researchers/unifiedAlignAgent.ts:253
+msgid "{id} flagged as mixed identity"
+msgstr "{id} flagged as mixed identity"
+
+#. placeholder {0}: row.displayName
+#: components/researchers/unifiedAlignAgent.ts:253
+msgid "{id} rejected for {0}"
+msgstr "{id} rejected for {0}"
+
+#: components/researchers/unifiedAlignAgent.ts:271
+msgid "Which records have a strong ORCID candidate?"
+msgstr "Which records have a strong ORCID candidate?"
+
+#: components/researchers/unifiedAlignAgent.ts:272
+msgid "Explain the first record"
+msgstr "Explain the first record"
+
+#: components/researchers/unifiedAlignAgent.ts:273
+msgid "Why is this candidate proposed?"
+msgstr "Why is this candidate proposed?"

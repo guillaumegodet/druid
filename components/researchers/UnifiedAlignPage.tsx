@@ -13,6 +13,9 @@ import type {
   ReviewMixedItem, UnifiedAlignDiff, UnifiedAlignSource, UnifiedArbitrateDecision,
 } from '../../lib/gristService';
 import type { UnifiedRunProgress } from '../../lib/unifiedAlignRuns';
+import type { AuditOrigin } from '../../lib/auditOrigin';
+import { usePageAgent } from '../../hooks/usePageAgent';
+import { buildUnifiedAlignAgent, type AlignAgentFilters } from './unifiedAlignAgent';
 import { AlignLaunchModal, type AlignLaunchChoice } from './AlignLaunchModal';
 import { numberLocale } from '../../lib/i18n';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
@@ -382,13 +385,16 @@ interface UnifiedAlignPageProps {
   /** Receives the selection (checked candidates, arbitrations, decisions): the server rebuilds the updates from its own
    * diff with buildUnifiedUpdates (domain API, migration plan lot 2 e). Absent on a read-only instance (READ_ONLY):
    * the Apply and Update buttons are hidden. */
-  onApply?: (selection: UnifiedSelection) => Promise<number | void>;
+  onApply?: (selection: UnifiedSelection, origin?: AuditOrigin) => Promise<number | void>;
   /** « Mettre à jour » of a replaced IdRef record: the server writes the new PPN found by the verify run. */
   onApplyRedirection?: (rowId: string, ppn: string) => Promise<number | void>;
   /** « Mauvais candidat »: blacklist of the source's review table → never proposed again. */
   onRejectCandidate?: (src: UnifiedAlignSource, row: RowRef, candidate: Candidate, candidateCount?: number) => Promise<boolean>;
   /** « Identité mêlée »: ticket in the source's review table (neither validated nor rejected). */
   onMixedCandidate?: (src: UnifiedAlignSource, row: RowRef, candidate: Candidate, candidateCount?: number) => Promise<boolean>;
+  /** Rejection or mixed identity decided by the page assistant after approval: the note comes with it (no prompt),
+   * and the write is audited as the assistant's. */
+  onAssistantReject?: (src: UnifiedAlignSource, row: RowRef, candidate: Candidate, candidateCount: number, mixed: boolean, note: string) => Promise<boolean>;
   /** The « Structures » tab (identifiers of the labs and teams, docs/domaines/saas.md) may
    * write: a user allowed to write. Absent = tab hidden (instance without the structure identifiers). */
   structuresWritable?: boolean | null;
@@ -407,7 +413,7 @@ export interface UnifiedSelection {
   decisions: Record<string, UnifiedArbitrateDecision>;
 }
 
-export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, onModeChange, progress, applying = false, onRerunAll, onStop, onApply, onApplyRedirection, onRejectCandidate, onMixedCandidate, structuresWritable = null, restricted = false }) => {
+export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, onModeChange, progress, applying = false, onRerunAll, onStop, onApply, onApplyRedirection, onRejectCandidate, onMixedCandidate, onAssistantReject, structuresWritable = null, restricted = false }) => {
   const { t } = useLingui();
   const [toast, setToast] = useState<string | null>(null);
   // « People » (the five authority sources, one row per person) or « Structures » (identifiers of the labs and teams).
@@ -624,6 +630,35 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
     setToast(t`Profile ${unifiedCandidateId(src, cand)} flagged as “Mixed identity” — ticket opened in the review table.`);
   };
 
+  // The assistant (« This page » mode, People tab): filters and explains the records; accepts candidates or rejects one
+  // after approval, through the same routes as « Apply » and « Wrong candidate », audited as its writes. Its
+  // acceptances are sent on their own: the user's ticks in progress stay as they are.
+  const agentFilters: AlignAgentFilters = { lab: labo, group, source: srcFilter, family: familyFilter };
+  const liveRef = React.useRef({ filters: agentFilters, rows: filteredRows });
+  liveRef.current = { filters: agentFilters, rows: filteredRows };
+  usePageAgent(hasCapability('HAS_PAGE_CHAT') && diff && !structuresTab ? buildUnifiedAlignAgent({
+    filters: agentFilters,
+    applyFilters: (f) => { setLabo(f.lab); setGroup(f.group); setSrcFilter(f.source); setFamilyFilter(f.family); setKindFilter(''); },
+    labs: laboOptions,
+    sources,
+    rows: filteredRows,
+    counts,
+    openCell: setOpenKey,
+    openKey,
+    apply: onApply ? async (selection) => {
+      const n = await onApply({ ...selection, decisions: {} }, 'assistant');
+      const count = typeof n === 'number' ? n : selection.selected.length + Object.keys(selection.chosen).length;
+      setToast(t`${count} record(s) written to the directory.`);
+      return count;
+    } : undefined,
+    reject: onAssistantReject ? async (src, row, cand, nb, mixed, note) => {
+      if (!(await onAssistantReject(src, row, cand, nb, mixed, note))) return false;
+      forgetCandidate(row, src, cand);
+      return true;
+    } : undefined,
+    live: () => liveRef.current,
+  }) : null);
+
   // Runs and their estimate are server.cjs routes: without server jobs (Cloudflare instances) the
   // page only reviews the already computed candidates — a click would reach the SPA fallback.
   const canRun = hasCapability('HAS_SERVER_JOBS');
@@ -664,7 +699,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
           )}
         </div>
         {!structuresTab && (
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2" data-agent-target="align-filters">
           {(['search', 'verify'] as AlignMode[]).map((m) => (
             <button key={m} onClick={() => onModeChange(m)} disabled={anyRunning}
               className={`inline-flex items-center h-10 px-4 rounded-full font-disp text-[13px] font-semibold transition-colors disabled:opacity-50 ${mode === m ? 'bg-accent border border-accent-strong text-ink' : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted-foreground hover:bg-white dark:hover:bg-white/15'}`}>
@@ -775,7 +810,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
               {filteredRows.length === 0 ? (
                 <p className="text-[13px] text-muted-faint py-8"><Trans>No records to show for this filter.</Trans></p>
               ) : (
-                <div className="unified-table rounded-card border border-ink/8 dark:border-white/8 bg-white/40 dark:bg-white/[.03]">
+                <div data-agent-target="align-table" className="unified-table rounded-card border border-ink/8 dark:border-white/8 bg-white/40 dark:bg-white/[.03]">
                   {/* One column per source: the header names the source, the badges say the state. No
                       overflow wrapper here: it would break the sticky header (own scroll context). */}
                   <div>
