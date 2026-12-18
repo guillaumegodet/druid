@@ -31,11 +31,19 @@ export function usePageAgent(agent: PageAgent | null): void {
       get title() { return latest.current?.title ?? current.title; },
       get suggestions() { return latest.current?.suggestions; },
       getContext: () => (latest.current ?? current).getContext(),
-      actions: current.actions.map((a) => ({
-        ...a,
-        get label() { return latest.current?.actions.find((x) => x.name === a.name)?.label ?? a.label; },
-        run: (args: never) => (latest.current?.actions.find((x) => x.name === a.name) ?? a).run(args),
-      })) as PageAction[],
+      // Label, description, parameters and function are read from the latest render: an enum of parameters may
+      // follow the state of the screen (the tabs it shows, for instance).
+      actions: current.actions.map((a) => {
+        const now = () => latest.current?.actions.find((x) => x.name === a.name) ?? a;
+        return {
+          name: a.name,
+          kind: a.kind,
+          get label() { return now().label; },
+          get description() { return now().description; },
+          get params() { return now().params; },
+          run: (args: never) => now().run(args),
+        };
+      }) as PageAction[],
     };
     return registerPageAgent(proxy);
   }, [key]);
@@ -53,9 +61,16 @@ export function useGlobalPageActions(actions: PageAction[] | null): void {
   useEffect(() => {
     const current = latest.current;
     if (!key || !current) return undefined;
-    return registerGlobalActions(current.map((a) => ({
-      ...a,
-      run: (args: never) => (latest.current?.find((x) => x.name === a.name) ?? a).run(args),
-    })) as PageAction[]);
+    return registerGlobalActions(current.map((a) => {
+      const now = () => latest.current?.find((x) => x.name === a.name) ?? a;
+      return {
+        name: a.name,
+        kind: a.kind,
+        get label() { return now().label; },
+        get description() { return now().description; },
+        get params() { return now().params; },
+        run: (args: never) => now().run(args),
+      };
+    }) as PageAction[]);
   }, [key]);
 }
