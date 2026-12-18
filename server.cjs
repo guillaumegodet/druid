@@ -101,6 +101,9 @@ const CAPABILITIES = {
   HAS_PIPELINES_CHAT: !!process.env.CRISALID_CHAT_API_URL,
   // « Aide Druid » tab of the assistant: ILAAS answers from the help centre pages.
   HAS_HELP_CHAT: !!process.env.ILAAS_API_KEY && fs.existsSync(HELP_DOCS_DIR),
+  // « Cette page » tab of the assistant: it acts on the screen on display through ILAAS tool calls (/api/page-chat,
+  // scripts/lib/page_chat.cjs). PAGE_CHAT=off turns it off.
+  HAS_PAGE_CHAT: !!process.env.ILAAS_API_KEY && process.env.PAGE_CHAT !== 'off',
   HAS_SOVISU_EXPORT: fs.existsSync(path.dirname(process.env.CDB_STRUCT_PATH || '/cdb-data/structures.csv')),
   HAS_SERVER_JOBS: true,
   HAS_BENCHMARK: false,
@@ -1679,6 +1682,91 @@ app.post('/api/help-chat', async (req, res) => {
   } catch (err) {
     if (!res.headersSent) return res.status(502).json({ error: `Assistant unavailable: ${err.message}` });
     res.write(`data: ${JSON.stringify({ choices: [{ delta: { content: '\n\n⚠️ Réponse interrompue — réessayez.' } }] })}\n\n`);
+    res.write('data: [DONE]\n\n');
+    res.end();
+  } finally {
+    clearTimeout(killer);
+  }
+});
+
+// ── « Cette page » assistant (scripts/lib/page_chat.cjs) ─────────────────
+// The browser sends the history, a summary of the screen and the actions it offers (OpenAI tools); ILAAS answers
+// with text and tool calls, relayed as they come (OpenAI-format SSE, `delta.tool_calls`). The browser runs the calls
+// (lib/pageChat.ts) with the rights of the screen and sends their results back in a new request: this route runs
+// nothing and keeps no state. The log keeps the user, the screen, the actions called and the duration — never the
+// content of the messages. PAGE_CHAT_MODEL picks the model (gemma-4-31b by default: fastest and most exact in our
+// tests with tool calls).
+const pageChat = require('./scripts/lib/page_chat.cjs');
+const PAGE_CHAT_MODEL = process.env.PAGE_CHAT_MODEL || 'gemma-4-31b';
+const pageChatAllowed = pageChat.createRateLimiter();
+
+app.post('/api/page-chat', async (req, res) => {
+  if (!CAPABILITIES.HAS_PAGE_CHAT) return res.status(503).json({ error: 'Page assistant not configured' });
+  const user = req.session?.user?.preferred_username || 'anonymous';
+  if (!pageChatAllowed(user)) return res.status(429).json({ error: 'Too many requests to the assistant — wait a minute.' });
+  const parsed = pageChat.parsePageChatRequest(req.body);
+  if (parsed.error) return res.status(400).json({ error: parsed.error });
+  const { messages, context, tools, lang } = parsed.value;
+  const screen = typeof context.screen === 'string' ? context.screen.slice(0, 40) : '-';
+
+  const started = Date.now();
+  const called = [];
+  const controller = new AbortController();
+  const killer = setTimeout(() => controller.abort(), 120000);
+  res.on('close', () => { if (!res.writableEnded) controller.abort(); });
+  try {
+    const upstream = await fetch(`${ILAAS_API_BASE}/chat/completions`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${ILAAS_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: PAGE_CHAT_MODEL,
+        stream: true,
+        temperature: 0,
+        messages: [{ role: 'system', content: pageChat.buildPageSystemPrompt(context, lang) }, ...messages],
+        ...(tools.length ? { tools, tool_choice: 'auto' } : {}),
+      }),
+      signal: controller.signal,
+    });
+    if (!upstream.ok || !upstream.body) {
+      console.error(`[PageChat] ILAAS HTTP ${upstream.status} (user=${user}, screen=${screen})`);
+      return res.status(502).json({ error: `Assistant unavailable: upstream ${upstream.status}` });
+    }
+    res.status(200).set({
+      'Content-Type': 'text/event-stream; charset=utf-8',
+      'Cache-Control': 'no-cache',
+      Connection: 'keep-alive',
+      'X-Accel-Buffering': 'no',
+    });
+    res.flushHeaders();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    const relay = (line) => {
+      const payload = line.trim().startsWith('data:') ? line.trim().slice(5).trim() : '';
+      if (payload === '[DONE]') return; // sent once, at the end
+      if (payload) {
+        try {
+          for (const tc of JSON.parse(payload)?.choices?.[0]?.delta?.tool_calls ?? []) {
+            if (tc?.function?.name) called.push(tc.function.name);
+          }
+        } catch { /* relayed as is */ }
+      }
+      res.write(`${line}\n`);
+    };
+    for await (const chunk of upstream.body) {
+      buffer += decoder.decode(chunk, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop() ?? '';
+      lines.forEach(relay);
+    }
+    if (buffer.trim()) relay(buffer);
+    res.write('\ndata: [DONE]\n\n');
+    res.end();
+    console.log(`[PageChat] user=${user} screen=${screen} tools=${tools.length} called=${called.join(',') || '-'} ${Date.now() - started} ms`);
+  } catch (err) {
+    console.error(`[PageChat] ${err.name === 'AbortError' ? 'aborted' : err.message} (user=${user}, screen=${screen})`);
+    if (!res.headersSent) return res.status(502).json({ error: `Assistant unavailable: ${err.message}` });
+    const notice = lang === 'en' ? '\n\n⚠️ Answer interrupted — try again.' : '\n\n⚠️ Réponse interrompue — réessayez.';
+    res.write(`data: ${JSON.stringify({ choices: [{ delta: { content: notice } }] })}\n\n`);
     res.write('data: [DONE]\n\n');
     res.end();
   } finally {
