@@ -21,6 +21,7 @@ import { EXCEL_FR } from '../../lib/csv';
 import { saveCsv } from '../../lib/download';
 import { helpUrl } from '../../lib/helpLinks';
 import { WorkTitle, fetchWorkTitle, openAlexWorkUrl } from '../../lib/pairs/openalexTitles';
+import { Card } from '../ui/card';
 
 const PAGE = 50;
 
@@ -160,7 +161,7 @@ const FeedbackButtons: React.FC<{ s: PairSuggestion; busy: boolean; onFeedback: 
             title={t`Your opinion on this suggestion (one per person, the last one wins; click again to withdraw it)`}
             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap transition-colors disabled:opacity-50 ${
               mine
-                ? 'bg-ink text-white border-ink dark:bg-[#f5f2ea] dark:text-[#1c1a14] dark:border-[#f5f2ea]'
+                ? 'bg-foreground text-background border-foreground'
                 : 'bg-white/70 dark:bg-white/10 border-white/80 dark:border-white/15 text-foreground-secondary hover:text-foreground'
             }`}
           >
@@ -267,7 +268,7 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="glass-card p-4 flex flex-col gap-2.5 text-xs">
+      <Card className="p-4 flex flex-col gap-2.5 text-xs">
         <div className="flex flex-wrap items-center gap-2">
           <PairBaseFilters
             poles={loaded?.poles}
@@ -303,17 +304,17 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
             <Trans>Exclude large collaborations (more than {LARGE_COLLAB_MAX_AUTHORS} authors)</Trans>
           </label>
         </div>
-      </div>
+      </Card>
 
       {data === 'error' && (
-        <div className="glass-card p-6 text-sm text-muted-foreground">
+        <Card className="p-6 text-sm text-muted-foreground">
           <Trans>The suggested connections could not be loaded.</Trans>
-        </div>
+        </Card>
       )}
       {data === null && (
-        <div className="glass-card p-6 text-sm text-muted-foreground">
+        <Card className="p-6 text-sm text-muted-foreground">
           <Trans>Loading the university network…</Trans>
-        </div>
+        </Card>
       )}
 
       {loaded && (
@@ -351,11 +352,11 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
             <p className="text-xs text-destructive px-1">{feedbackError}</p>
           )}
           {rows.length === 0 ? (
-            <div className="glass-card p-6 text-sm text-muted-foreground">
+            <Card className="p-6 text-sm text-muted-foreground">
               <Trans>No suggested connection matches these filters over the period.</Trans>
-            </div>
+            </Card>
           ) : (
-            <div className="glass-card overflow-x-auto px-2 pb-2">
+            <Card className="overflow-x-auto px-2 pb-2">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
@@ -386,7 +387,7 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
                 </tbody>
               </table>
               <ShowMore remaining={rows.length - shown} onMore={() => setShown(shown + PAGE)} />
-            </div>
+            </Card>
           )}
 
           <p className="text-xs text-muted-foreground leading-relaxed px-1">

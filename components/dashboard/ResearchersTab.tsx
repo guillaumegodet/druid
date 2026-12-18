@@ -20,6 +20,7 @@ import {
 } from './EChartCard';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { subTabClass } from './subTabClass';
+import { Card } from '../ui/card';
 
 /** Coloring dimension of the ranking (like the Streamlit « Par chercheur »:
  *  bars colored and grouped by category). */
@@ -240,9 +241,9 @@ export const ResearchersTab: React.FC<{
     return (
       <div className="flex flex-col gap-4">
         {staffPart}
-        <div className="glass-card p-6 text-sm text-muted-foreground">
+        <Card className="p-6 text-sm text-muted-foreground">
           <Trans>No internal author identified over the period.</Trans>
-        </div>
+        </Card>
       </div>
     );
   }

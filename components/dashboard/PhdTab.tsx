@@ -5,6 +5,7 @@ import { aggregatePhd, hasTeams, TEAM_OTHER } from './structureAggregates';
 import { PubFilters } from './publicationFilters';
 import { TeamDonutChart, StackedAreaChart, RankBarChart } from './charts/TeamCharts';
 import { Trans, useLingui } from '@lingui/react/macro';
+import { Card } from '../ui/card';
 
 /** « Doctorants » tab (ported from the SoVisu+ mockups). */
 export const PhdTab: React.FC<{
@@ -23,11 +24,11 @@ export const PhdTab: React.FC<{
 
   if (!hasTeams(publications) || agg.totalPhdPubs === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-foreground">
+      <Card className="p-6 text-sm text-muted-foreground">
         <Trans>
           No PhD student publication identified: this tab requires a staff file (with the “doctorant” type) matched to authors in druid-biblio.
         </Trans>
-      </div>
+      </Card>
     );
   }
 

@@ -14,6 +14,11 @@ import type { NewsletterEditableField } from '../../lib/publications/store';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 import { askConfirm } from '../../lib/confirm';
 import { Tooltip } from '../ui/tooltip';
+import { Button, buttonVariants } from '../ui/button';
+import { Card } from '../ui/card';
+import { Input } from '../ui/input';
+import { NativeSelect } from '../ui/native-select';
+import { Textarea } from '../ui/textarea';
 
 // Editorial workflow of the general-public newsletter: news items are generated
 // by /api/newsletter/generate (ILAAS LLM, OpenAlex articles ≤ 30 days) and
@@ -212,9 +217,9 @@ export const NewsletterPanel: React.FC<{
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <Tooltip label={t`Back to the watch`}><button type="button" onClick={onClose} className="btn-pill px-3 py-1.5 text-[13px]" aria-label={t`Back to the watch`}>
+          <Tooltip label={t`Back to the watch`}><Button size="lg" onClick={onClose} className="px-3 text-[13px]" aria-label={t`Back to the watch`}>
             <ArrowLeft className="w-4 h-4" />
-          </button></Tooltip>
+          </Button></Tooltip>
           <div className="min-w-0">
             <h3 className="font-disp font-semibold text-[15px] text-foreground">
               <Trans>Public newsletter — {structName}</Trans>
@@ -225,14 +230,13 @@ export const NewsletterPanel: React.FC<{
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <select
-            className="input-soft !w-auto py-1.5 pr-7 text-sm font-semibold cursor-pointer"
+          <NativeSelect
+            className="w-auto py-1.5 pr-7 text-sm font-semibold cursor-pointer"
             value={numero}
             onChange={(e) => setNumero(e.target.value)}
-            title={t`Newsletter issue (month)`}
-          >
+            title={t`Newsletter issue (month)`}>
             {numeros.map((n) => <option key={n} value={n}>{n}</option>)}
-          </select>
+          </NativeSelect>
           <label
             className="flex items-center gap-2 text-[12px] text-muted-foreground"
             title={t`Target length of the generated brief (only affects new briefs)`}
@@ -249,39 +253,35 @@ export const NewsletterPanel: React.FC<{
               className="w-24 accent-amber-500 cursor-pointer"
             />
           </label>
-          <button
-            type="button"
+          <Button size="lg"
             onClick={generate}
             disabled={!!generating}
-            className="btn-pill px-3 py-1.5 text-[13px] disabled:opacity-60"
-            title={t`Generates a public brief (LLM) for each new OpenAlex article ≤ 30 days old`}
-          >
+            className="px-3 py-1.5 text-[13px] disabled:opacity-60"
+            title={t`Generates a public brief (LLM) for each new OpenAlex article ≤ 30 days old`}>
             {generating
               ? <><RefreshCw className="w-4 h-4 animate-spin" /> <Trans>{generating.done} brief(s)… ({generating.remaining} remaining)</Trans></>
               : <><Sparkles className="w-4 h-4" /> <Trans>Generate briefs</Trans></>}
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button size="lg"
             onClick={() => setPreview(true)}
             disabled={valides.length === 0}
-            className="btn-pill px-3 py-1.5 text-[13px] disabled:opacity-60"
-            title={valides.length ? t`Newsletter preview (validated briefs)` : t`No validated brief for this issue`}
-          >
+            className="px-3 py-1.5 text-[13px] disabled:opacity-60"
+            title={valides.length ? t`Newsletter preview (validated briefs)` : t`No validated brief for this issue`}>
             <Eye className="w-4 h-4" /> <Trans>Preview ({valides.length})</Trans>
-          </button>
+          </Button>
         </div>
       </div>
 
       {error && (
-        <div className="glass-card p-3 text-sm text-rose-700 dark:text-rose-300">{error}</div>
+        <Card className="p-3 text-sm text-rose-700 dark:text-rose-300">{error}</Card>
       )}
 
       {loading ? (
-        <div className="glass-card p-6 text-sm text-muted-foreground"><Trans>Loading…</Trans></div>
+        <Card className="p-6 text-sm text-muted-foreground"><Trans>Loading…</Trans></Card>
       ) : visible.length === 0 ? (
-        <div className="glass-card p-6 text-sm text-muted-foreground">
+        <Card className="p-6 text-sm text-muted-foreground">
           <Trans>No brief for issue {numero}. Click “Generate briefs” to popularise the articles published in the last 30 days.</Trans>
-        </div>
+        </Card>
       ) : (
         visible.map((item) => {
           const focused = focusWorkId === item.work_id;
@@ -325,19 +325,17 @@ export const NewsletterPanel: React.FC<{
                   </span>
                 </div>
               )}
-              <input
-                className="input-soft w-full py-1.5 text-sm font-semibold"
+              <Input
+                className="w-full py-1.5 text-sm font-semibold"
                 value={item.accroche}
                 placeholder={t`Hook (emoji + question or concrete sentence)`}
-                onChange={(e) => setItems((prev) => prev.map((i) => (i.id === item.id ? { ...i, accroche: e.target.value } : i)))}
-              />
-              <textarea
-                className="input-soft w-full py-2 text-sm leading-relaxed"
+                onChange={(e) => setItems((prev) => prev.map((i) => (i.id === item.id ? { ...i, accroche: e.target.value } : i)))} />
+              <Textarea
+                className="w-full py-2 text-sm leading-relaxed"
                 rows={3}
                 value={item.resume}
                 placeholder={t`Public brief (2-3 sentences)`}
-                onChange={(e) => setItems((prev) => prev.map((i) => (i.id === item.id ? { ...i, resume: e.target.value } : i)))}
-              />
+                onChange={(e) => setItems((prev) => prev.map((i) => (i.id === item.id ? { ...i, resume: e.target.value } : i)))} />
               <p className="text-[11px] italic text-muted-foreground">
                 <Trans>Original title: {item.titre}</Trans>
                 {item.doi && (
@@ -345,14 +343,12 @@ export const NewsletterPanel: React.FC<{
                 )}
               </p>
               <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
+                <Button size="lg"
                   onClick={() => patchItem(item.id, { accroche: item.accroche, resume: item.resume })}
                   disabled={savingId === item.id}
-                  className="btn-pill px-3 py-1 text-xs disabled:opacity-60"
-                >
+                  className="px-3 py-1 text-xs disabled:opacity-60">
                   <Save className="w-3.5 h-3.5" /> <Trans>Save</Trans>
-                </button>
+                </Button>
                 {item.chercheur_email ? (
                   <a
                     href={validationMailto(item)}
@@ -366,7 +362,7 @@ export const NewsletterPanel: React.FC<{
                         patchItem(item.id, { statut: 'envoye' });
                       }
                     }}
-                    className="btn-pill px-3 py-1 text-xs"
+                    className={buttonVariants({ size: 'sm' })}
                     title={t`Request validation from ${item.chercheur_nom || item.chercheur_email}`}
                   >
                     <Mail className="w-3.5 h-3.5" /> <Trans>Request validation ({item.chercheur_nom || item.chercheur_email})</Trans>
@@ -377,8 +373,7 @@ export const NewsletterPanel: React.FC<{
                   </span>
                 )}
                 {item.statut !== 'valide' && item.statut !== 'publie' && (
-                  <button
-                    type="button"
+                  <Button size="lg"
                     onClick={() => patchItem(item.id, {
                       statut: 'valide',
                       accroche: item.accroche,
@@ -386,27 +381,22 @@ export const NewsletterPanel: React.FC<{
                       valide_le: new Date().toISOString(),
                       valide_par: me,
                     })}
-                    className="btn-pill px-3 py-1 text-xs"
-                  >
+                    className="px-3 py-1 text-xs">
                     <CheckCircle2 className="w-3.5 h-3.5" /> <Trans>Validate</Trans>
-                  </button>
+                  </Button>
                 )}
                 {item.statut !== 'rejete' ? (
-                  <button
-                    type="button"
+                  <Button size="lg"
                     onClick={() => patchItem(item.id, { statut: 'rejete' })}
-                    className="btn-pill px-3 py-1 text-xs"
-                  >
+                    className="px-3 py-1 text-xs">
                     <XCircle className="w-3.5 h-3.5" /> <Trans>Discard</Trans>
-                  </button>
+                  </Button>
                 ) : (
-                  <button
-                    type="button"
+                  <Button size="lg"
                     onClick={() => patchItem(item.id, { statut: 'genere' })}
-                    className="btn-pill px-3 py-1 text-xs"
-                  >
+                    className="px-3 py-1 text-xs">
                     <RotateCcw className="w-3.5 h-3.5" /> <Trans>Reopen</Trans>
-                  </button>
+                  </Button>
                 )}
               </div>
             </div>
@@ -416,24 +406,24 @@ export const NewsletterPanel: React.FC<{
 
       {preview && (
         <Dialog open onOpenChange={(open) => { if (!open) setPreview(false); }}>
-          <DialogContent variant="bare" className="bg-white dark:bg-[#22201b] rounded-2xl shadow-xl max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
+          <DialogContent variant="bare" className="bg-popover rounded-2xl shadow-xl max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-2 p-3 border-b border-black/10 dark:border-white/10">
               <DialogTitle className="font-semibold text-sm tracking-normal">
                 <Trans>Preview</Trans> — <Plural value={valides.length} one="# validated brief" other="# validated briefs" /> · {numero}
               </DialogTitle>
               <div className="flex flex-wrap items-center gap-2">
-                <button type="button" onClick={download} className="btn-pill px-3 py-1 text-xs">
+                <Button size="lg" onClick={download} className="px-3 text-xs">
                   <Download className="w-3.5 h-3.5" /> <Trans>Download the HTML</Trans>
-                </button>
-                <button type="button" onClick={copyRecipients} className="btn-pill px-3 py-1 text-xs">
+                </Button>
+                <Button size="lg" onClick={copyRecipients} className="px-3 text-xs">
                   <Users className="w-3.5 h-3.5" /> {copied ? t`Recipients copied ✓` : t`Copy recipients`}
-                </button>
-                <button type="button" onClick={markPublished} className="btn-pill px-3 py-1 text-xs">
+                </Button>
+                <Button size="lg" onClick={markPublished} className="px-3 text-xs">
                   <CheckCircle2 className="w-3.5 h-3.5" /> <Trans>Mark as published</Trans>
-                </button>
-                <button type="button" onClick={() => setPreview(false)} className="btn-pill px-3 py-1 text-xs">
+                </Button>
+                <Button size="lg" onClick={() => setPreview(false)} className="px-3 text-xs">
                   <Trans>Close</Trans>
-                </button>
+                </Button>
               </div>
             </div>
             <iframe title={t`Newsletter preview`} className="w-full flex-1 min-h-[60vh] bg-white" srcDoc={newsletterHtml()} />

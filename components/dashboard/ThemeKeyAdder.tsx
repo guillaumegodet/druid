@@ -1,6 +1,8 @@
 // Search field that adds a subject (subfield or topic) to a theme selection: up to 8 matches from 2 letters typed.
 import React, { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
+import { Card } from '../ui/card';
+import { Input } from '../ui/input';
 
 export const ThemeKeyAdder: React.FC<{
   candidates: readonly string[];
@@ -19,14 +21,13 @@ export const ThemeKeyAdder: React.FC<{
   return (
     <div className="relative w-full max-w-sm">
       <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
-      <input
-        className="input-soft !w-full !pl-7 py-1 text-xs"
+      <Input
+        className="w-full pl-7 py-1 text-xs"
         placeholder={placeholder}
         value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
+        onChange={(e) => setQuery(e.target.value)} />
       {matches.length > 0 && (
-        <div className="absolute z-10 mt-1 w-full glass-card-strong p-1 flex flex-col gap-0.5 max-h-48 overflow-y-auto">
+        <Card variant="strong" className="absolute z-10 mt-1 w-full p-1 flex flex-col gap-0.5 max-h-48 overflow-y-auto">
           {matches.map((k) => (
             <button
               key={k}
@@ -40,7 +41,7 @@ export const ThemeKeyAdder: React.FC<{
               {k}
             </button>
           ))}
-        </div>
+        </Card>
       )}
     </div>
   );

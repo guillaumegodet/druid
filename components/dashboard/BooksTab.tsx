@@ -6,6 +6,7 @@ import { PubFilters } from './publicationFilters';
 import { PublicationTypesChart } from './charts/PublicationTypesChart';
 import { BooksByYearChart } from './charts/BooksByYearChart';
 import { Trans, useLingui } from '@lingui/react/macro';
+import { Card } from '../ui/card';
 
 /** « Ouvrages » tab — chapters & monographs (ported from the SoVisu+ mockups). */
 export const BooksTab: React.FC<{
@@ -18,9 +19,9 @@ export const BooksTab: React.FC<{
 
   if (agg.total === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-foreground">
+      <Card className="p-6 text-sm text-muted-foreground">
         <Trans>No chapter, monograph or edited book over the period.</Trans>
-      </div>
+      </Card>
     );
   }
 

@@ -11,6 +11,8 @@ import { PublicationTypesChart } from './charts/PublicationTypesChart';
 import { OpenAccessDonutChart } from './charts/OpenAccessDonutChart';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { numberLocale } from '../../lib/i18n';
+import { Card } from '../ui/card';
+import { SectionLabel } from '../ui/section-label';
 
 interface Props {
   publications: DashboardPublication[];
@@ -32,7 +34,7 @@ const EtprSection: React.FC<{ kpis: OverviewKpis; etpr: number }> = ({ kpis, etp
   const ricl = kpis.ricl / etpr / kpis.nbYears;
   const conf = kpis.conf / etpr / kpis.nbYears;
   const cell = (label: string, value: number, detail: React.ReactNode) => (
-    <div className="glass-card-strong p-4 flex flex-col gap-1.5">
+    <Card variant="strong" className="p-4 flex flex-col gap-1.5">
       <div className="flex items-start justify-between gap-2">
         <span className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
           {label}
@@ -43,11 +45,11 @@ const EtprSection: React.FC<{ kpis: OverviewKpis; etpr: number }> = ({ kpis, etp
         {value.toLocaleString(numberLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
       </div>
       <div className="text-xs text-muted-foreground">{detail}</div>
-    </div>
+    </Card>
   );
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="section-label px-1"><Trans>Output per research FTE per year</Trans></h3>
+      <SectionLabel as="h3" className="px-1"><Trans>Output per research FTE per year</Trans></SectionLabel>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {cell(
           t`RICL / research FTE / year`,

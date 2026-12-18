@@ -21,6 +21,11 @@ données à exécuter au déploiement).
   stade.
 
 ### Modifié
+- **Tableau de bord : boutons, champs, cartes et titres de bloc du design system.** Tous les onglets (vue d'ensemble,
+  publications, revues, APC, binômes, collaborations, international, actualités, lettre d'information, axes, ODD,
+  appels…) reprennent les composants partagés ; les fenêtres « Méthode », « Partager » et la liste des publications
+  prennent le panneau commun, et les pastilles actives suivent les couleurs du thème. Les couleurs des graphiques ne
+  changent pas.
 - **« Mon suivi » : boutons, champs, cartes et couleurs du design system.** Cartes du tableau de bord du correspondant,
   confirmation de la liste, rattachement d'une arrivée et campagne qualité reprennent les composants partagés ; les
   messages d'erreur et les jauges complètes suivent les couleurs du thème.

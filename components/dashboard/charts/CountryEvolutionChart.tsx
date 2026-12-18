@@ -11,6 +11,7 @@ import { useLingui } from '@lingui/react/macro';
 import { CountryName, DashboardPublication } from '../types';
 import { YearRange } from '../overviewAggregates';
 import { aggregateCountryEvolution } from '../internationalAggregates';
+import { NativeSelect } from '../../ui/native-select';
 
 /**
  * Evolution of the main partner countries — one line per country (number of
@@ -69,17 +70,16 @@ export const CountryEvolutionChart: React.FC<{
   const selector = (
     <label className="flex items-center gap-1.5 text-xs text-foreground-secondary mr-2">
       {tr`Countries:`}
-      <select
-        className="input-soft !w-auto !py-1 !px-2 text-xs font-semibold cursor-pointer"
+      <NativeSelect
+        className="w-auto py-1 px-2 text-xs font-semibold cursor-pointer"
         value={topN}
-        onChange={(e) => setTopN(Number(e.target.value))}
-      >
+        onChange={(e) => setTopN(Number(e.target.value))}>
         {[3, 4, 5, 6, 7, 8].map((n) => (
           <option key={n} value={n}>
             {n}
           </option>
         ))}
-      </select>
+      </NativeSelect>
     </label>
   );
 

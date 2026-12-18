@@ -13,6 +13,7 @@ import { RankBarChart, StackedAreaChart } from './charts/TeamCharts';
 import { doiUrl } from '../../lib/doi';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { fmtNumber } from '../../lib/format';
+import { Card } from '../ui/card';
 
 /** « grande collaboration » threshold (ALICE/CMS hyper-authorship…) — cf. plan §4, to be tuned with use. */
 const HYPER_AUTHORED_THRESHOLD = 50;
@@ -82,7 +83,7 @@ export const PartnerBreakdownSection: React.FC<{
 
 
   return (
-    <div className="glass-card p-4 flex flex-col gap-4">
+    <Card className="p-4 flex flex-col gap-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="font-disp font-semibold text-[15px] text-foreground flex items-center gap-1.5">
@@ -166,7 +167,7 @@ export const PartnerBreakdownSection: React.FC<{
 
       {current && (
         <div className="flex flex-col gap-4">
-          <div className="glass-card-strong p-4 flex flex-wrap items-center justify-between gap-3">
+          <Card variant="strong" className="p-4 flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-foreground-secondary">
               <strong className="text-foreground">{current.name}</strong> —{' '}
               <strong className="text-foreground">{fmtNumber(current.total)}</strong>{' '}
@@ -182,7 +183,7 @@ export const PartnerBreakdownSection: React.FC<{
                 <Trans>View the {fmtNumber(current.total)} publications</Trans>
               </button>
             )}
-          </div>
+          </Card>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <RankBarChart
@@ -213,7 +214,7 @@ export const PartnerBreakdownSection: React.FC<{
                   : undefined
               }
             />
-            <div className="glass-card-strong p-4 flex flex-col gap-2 min-w-0">
+            <Card variant="strong" className="p-4 flex flex-col gap-2 min-w-0">
               <h4 className="font-disp font-semibold text-[14px] text-foreground">
                 <Trans>Recent publications</Trans>
               </h4>
@@ -258,10 +259,10 @@ export const PartnerBreakdownSection: React.FC<{
                   />
                 </p>
               )}
-            </div>
+            </Card>
           </div>
         </div>
       )}
-    </div>
+    </Card>
   );
 };

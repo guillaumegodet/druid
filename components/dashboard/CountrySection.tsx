@@ -19,6 +19,7 @@ import {
   CountryRegions, CountryThirdCountries, CountryUnits, type CountryChartProps,
 } from './CountryCharts';
 import { fmtNumber, pctLabel, ratioPct } from '../../lib/format';
+import { Card } from '../ui/card';
 
 // URL parameters of the sub-tab (shareable link, docs/domaines/tableau-de-bord.md).
 const readUrlState = () => {
@@ -93,9 +94,9 @@ export const CountrySection: React.FC<{
 
   if (!options.length || !cc || !focus || !impact) {
     return (
-      <div className="glass-card p-6 text-sm text-muted-foreground">
+      <Card className="p-6 text-sm text-muted-foreground">
         <Trans>No international co-publication over the period.</Trans>
-      </div>
+      </Card>
     );
   }
 
@@ -112,7 +113,7 @@ export const CountrySection: React.FC<{
   return (
     <div className="flex flex-col gap-4">
       {/* relative z-10: the country list opens over the cards below (each glass card is its own stacking context). */}
-      <div className="glass-card p-4 flex flex-wrap items-center gap-x-5 gap-y-3 relative z-10">
+      <Card className="p-4 flex flex-wrap items-center gap-x-5 gap-y-3 relative z-10">
         <div className="flex items-center gap-2 text-[13px] text-foreground">
           <Globe2 className="w-4 h-4" />
           <span className="font-semibold"><Trans>Partner country</Trans></span>
@@ -155,12 +156,12 @@ export const CountrySection: React.FC<{
             <Trans>View the {fmtNumber(focus.total)} publications</Trans>
           </button>
         )}
-      </div>
+      </Card>
 
       {focus.total === 0 ? (
-        <div className="glass-card p-6 text-sm text-muted-foreground">
+        <Card className="p-6 text-sm text-muted-foreground">
           <Trans>No co-publication with {country} over the period.</Trans>
-        </div>
+        </Card>
       ) : (
         <ChartStateContext.Provider value={chartState}>
           <KpiGrid

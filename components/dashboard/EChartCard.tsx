@@ -43,6 +43,9 @@ import { useEscapeKey } from '../../hooks/useEscapeKey';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '../ui/dropdown-menu';
 import { Tooltip } from '../ui/tooltip';
+import { SectionLabel } from '../ui/section-label';
+import { fieldClass } from '../ui/fieldStyles';
+import { cn } from '../../lib/utils';
 
 echarts.use([
   BarChart, PieChart, LineChart, MapChart, LinesChart, ScatterChart, EffectScatterChart,
@@ -251,7 +254,7 @@ const MethodDialog: React.FC<{
   const { t } = useLingui();
   return (
   <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
-    <DialogContent variant="bare" className="glass-card-strong max-w-xl p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c] max-h-[80vh] overflow-y-auto">
+    <DialogContent className="max-w-xl p-5 flex flex-col gap-4 max-h-[80vh] overflow-y-auto">
       <div className="flex items-start justify-between gap-3">
         <DialogTitle className="font-semibold text-[15px] tracking-[-0.02em]">
           <Trans>About “{title}”</Trans>
@@ -265,18 +268,18 @@ const MethodDialog: React.FC<{
           <X className="w-4 h-4" />
         </button>
       </div>
-      <div className="flex flex-col gap-3 text-[13px] leading-relaxed text-ink dark:text-[#e8e4d8]">
+      <div className="flex flex-col gap-3 text-[13px] leading-relaxed text-foreground">
         <div>
-          <span className="section-label"><Trans>Description</Trans></span>
+          <SectionLabel as="span"><Trans>Description</Trans></SectionLabel>
           <p className="mt-1">{doc.description}</p>
         </div>
         <div>
-          <span className="section-label"><Trans>Method</Trans></span>
+          <SectionLabel as="span"><Trans>Method</Trans></SectionLabel>
           <p className="mt-1">{doc.methode}</p>
         </div>
         {doc.limites && (
           <div>
-            <span className="section-label"><Trans>Limitations</Trans></span>
+            <SectionLabel as="span"><Trans>Limitations</Trans></SectionLabel>
             <p className="mt-1">{doc.limites}</p>
           </div>
         )}
@@ -306,13 +309,13 @@ const ShareDialog: React.FC<{ url: string; title: string; onClose: () => void }>
 
   const rowClass = 'flex items-center gap-2';
   const inputClass =
-    'input-soft flex-1 !py-1.5 text-xs font-mono truncate';
+    cn(fieldClass, 'flex-1 py-1.5 text-xs font-mono truncate');
   const btnClass =
     'shrink-0 p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-ink/5 dark:hover:bg-white/10 transition-colors';
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent variant="bare" className="glass-card-strong max-w-xl p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]">
+      <DialogContent className="max-w-xl p-5 flex flex-col gap-4">
         <div className="flex items-start justify-between gap-3">
           <div>
             <DialogTitle className="font-semibold text-[15px] tracking-[-0.02em]">
@@ -328,7 +331,7 @@ const ShareDialog: React.FC<{ url: string; title: string; onClose: () => void }>
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <span className="section-label"><Trans>Direct link</Trans></span>
+          <SectionLabel as="span"><Trans>Direct link</Trans></SectionLabel>
           <div className={rowClass}>
             <input className={inputClass} readOnly value={url} onFocus={(e) => e.target.select()} />
             <Tooltip label={t`Copy link`}><button type="button" className={btnClass} aria-label={t`Copy link`} onClick={() => copy('url', url)}>
@@ -341,7 +344,7 @@ const ShareDialog: React.FC<{ url: string; title: string; onClose: () => void }>
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <span className="section-label"><Trans>Iframe embed</Trans></span>
+          <SectionLabel as="span"><Trans>Iframe embed</Trans></SectionLabel>
           <div className={rowClass}>
             <input
               className={inputClass}

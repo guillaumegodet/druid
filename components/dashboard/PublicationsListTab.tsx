@@ -18,6 +18,9 @@ import { saveCsv } from '../../lib/download';
 import { inYear } from './yearRange';
 import { Pager, paginate } from './Pager';
 import { DoiTitle } from './DoiTitle';
+import { Button } from '../ui/button';
+import { Input } from '../ui/input';
+import { NativeSelect } from '../ui/native-select';
 
 const PAGE_SIZE = 50;
 const JOURNAL_DATALIST_MAX = 400;
@@ -34,18 +37,17 @@ const FilterSelect: React.FC<{
   return (
     <label className="flex flex-col gap-1 text-xs font-semibold text-foreground-secondary">
       {label}
-      <select
-        className="input-soft py-1.5 text-sm font-normal cursor-pointer"
+      <NativeSelect
+        className="py-1.5 text-sm font-normal cursor-pointer"
         value={value}
-        onChange={(e) => onChange(e.target.value)}
-      >
+        onChange={(e) => onChange(e.target.value)}>
         <option value="">{t({ message: `All`, context: "feminine" })}</option>
         {options.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label}
           </option>
         ))}
-      </select>
+      </NativeSelect>
     </label>
   );
 };
@@ -211,18 +213,19 @@ export const PublicationsListTab: React.FC<{
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative">
             <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
-            <input
-              className="input-soft !w-64 !pl-8 py-1.5 text-sm"
+            <Input
+              className="w-64 pl-8 py-1.5 text-sm"
               placeholder={t`Title, journal or DOI…`}
               value={filters.q ?? ''}
-              onChange={(e) => patch({ q: e.target.value })}
-            />
+              onChange={(e) => patch({ q: e.target.value })} />
           </div>
-          <button
-            type="button"
+          <Button
+            size="lg"
+            variant={panelOpen ? 'primary' : 'default'}
             onClick={() => setPanelOpen((o) => !o)}
+            aria-expanded={panelOpen}
             title={t`Show filters`}
-            className={`btn-pill px-3 py-1.5 text-[13px] ${panelOpen ? '!bg-ink !text-white dark:!bg-accent dark:!text-ink' : ''}`}
+            className="px-3 text-[13px]"
           >
             <SlidersHorizontal className="w-4 h-4" /> <Trans>Filters</Trans>
             {activeCount > 0 && (
@@ -230,15 +233,13 @@ export const PublicationsListTab: React.FC<{
                 {activeCount}
               </span>
             )}
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button size="lg"
             onClick={downloadCsv}
             title={t`Export as CSV (filtered results)`}
-            className="btn-pill px-3 py-1.5 text-[13px]"
-          >
+            className="px-3 py-1.5 text-[13px]">
             <Download className="w-4 h-4" /> CSV
-          </button>
+          </Button>
           {headerActions}
         </div>
       </div>
@@ -297,13 +298,12 @@ export const PublicationsListTab: React.FC<{
             {options.journals.length > 0 && (
               <label className="flex flex-col gap-1 text-xs font-semibold text-foreground-secondary">
                 <Trans>Journal (exact name)</Trans>
-                <input
-                  className="input-soft py-1.5 text-sm font-normal"
+                <Input
+                  className="py-1.5 text-sm font-normal"
                   list="pubfilter-journals"
                   placeholder={t({ message: `All`, context: "feminine" })}
                   value={filters.journal ?? ''}
-                  onChange={(e) => patch({ journal: e.target.value || undefined })}
-                />
+                  onChange={(e) => patch({ journal: e.target.value || undefined })} />
                 <datalist id="pubfilter-journals">
                   {options.journals.slice(0, JOURNAL_DATALIST_MAX).map((j) => (
                     <option key={j} value={j} />

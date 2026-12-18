@@ -23,6 +23,9 @@ import { KpiGrid } from './KpiCards';
 import { PairMatrixChart } from './charts/PairMatrixChart';
 import { helpUrl } from '../../lib/helpLinks';
 import { fmtNumber, pctLabel } from '../../lib/format';
+import { Card } from '../ui/card';
+import { fieldClass } from '../ui/fieldStyles';
+import { cn } from '../../lib/utils';
 
 type SortKey = 'shared' | 'distance' | 'last';
 const PAGE = 100;
@@ -30,7 +33,7 @@ const PAGE = 100;
 const pct = (v: number | null) => pctLabel(v == null ? null : Math.round(v * 100));
 
 /** Classes of the filter menus and check boxes of the two pair views (pairs, suggestions). */
-export const PAIR_SELECT = 'input-soft !w-auto py-1 pr-7 text-xs cursor-pointer';
+export const PAIR_SELECT = cn(fieldClass, 'w-auto py-1 pr-7 text-xs cursor-pointer');
 export const PAIR_CHECK = 'inline-flex items-center gap-1.5 cursor-pointer';
 
 /** « Which pairs », « Scope » (when the structure has labs) and « Lab membership » menus of the two pair views. */
@@ -78,9 +81,9 @@ export const PairBaseFilters: React.FC<{
 
 /** What the two pair views show for a structure outside the university co-authorship network. */
 export const NotInNetwork: React.FC = () => (
-  <div className="glass-card p-6 text-sm text-muted-foreground">
+  <Card className="p-6 text-sm text-muted-foreground">
     <Trans>This structure is not part of the university co-authorship network.</Trans>
-  </div>
+  </Card>
 );
 
 /** « Show more » under a pair table cut after its first rows; nothing when every row is shown. */
@@ -252,7 +255,7 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="glass-card p-4 flex flex-col gap-2.5 text-xs">
+      <Card className="p-4 flex flex-col gap-2.5 text-xs">
         <div className="flex flex-wrap items-center gap-2">
           <PairBaseFilters
             poles={loaded?.poles}
@@ -285,17 +288,17 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
             <Trans>Exclude large collaborations (more than {LARGE_COLLAB_MAX_AUTHORS} authors)</Trans>
           </label>
         </div>
-      </div>
+      </Card>
 
       {data === 'error' && (
-        <div className="glass-card p-6 text-sm text-muted-foreground">
+        <Card className="p-6 text-sm text-muted-foreground">
           <Trans>The researcher pairs could not be loaded.</Trans>
-        </div>
+        </Card>
       )}
       {data === null && (
-        <div className="glass-card p-6 text-sm text-muted-foreground">
+        <Card className="p-6 text-sm text-muted-foreground">
           <Trans>Loading the university network…</Trans>
-        </div>
+        </Card>
       )}
 
       {loaded && (
@@ -375,15 +378,15 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
           )}
 
           {labPair && !cellData ? (
-            <div className="glass-card p-6 text-sm text-muted-foreground">
+            <Card className="p-6 text-sm text-muted-foreground">
               <Trans>Loading…</Trans>
-            </div>
+            </Card>
           ) : rows.length === 0 ? (
-            <div className="glass-card p-6 text-sm text-muted-foreground">
+            <Card className="p-6 text-sm text-muted-foreground">
               <Trans>No pair of researchers matches these filters over the period.</Trans>
-            </div>
+            </Card>
           ) : (
-            <div className="glass-card overflow-x-auto px-2 pb-2">
+            <Card className="overflow-x-auto px-2 pb-2">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
@@ -424,7 +427,7 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
                 </tbody>
               </table>
               <ShowMore remaining={rows.length - shown} onMore={() => setShown(shown + PAGE)} />
-            </div>
+            </Card>
           )}
 
           <p className="text-xs text-muted-foreground leading-relaxed px-1">

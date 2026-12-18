@@ -15,6 +15,8 @@ import type { MessageDescriptor } from '@lingui/core';
 import { fetchJsonWithFallback, STATIC_MENTIONS_URL } from '../../lib/dashboardSource';
 import { apiErrorText } from '../../lib/apiErrors';
 import { showNotice } from '../../lib/confirm';
+import { Card } from '../ui/card';
+import { NativeSelect } from '../ui/native-select';
 
 // Contract of /api/mentions (server.cjs → druid-etl-api → media_watch).
 // Phase 1: read only (auto + validated); the validation queue will come in
@@ -204,10 +206,10 @@ const ReviewQueue: React.FC<{ onDecided: () => void; onCountChange?: (n: number)
 
   if (error) {
     return (
-      <div className="glass-card p-6 flex items-start gap-3 text-sm text-foreground-secondary">
+      <Card className="p-6 flex items-start gap-3 text-sm text-foreground-secondary">
         <AlertCircle className="w-5 h-5 shrink-0 text-status-external" />
         <div><Trans>The review queue could not be loaded: {error}</Trans></div>
-      </div>
+      </Card>
     );
   }
   if (!items) {
@@ -219,9 +221,9 @@ const ReviewQueue: React.FC<{ onDecided: () => void; onCountChange?: (n: number)
   }
   if (items.length === 0) {
     return (
-      <div className="glass-card p-6 text-sm text-foreground-secondary">
+      <Card className="p-6 text-sm text-foreground-secondary">
         <Trans>Nothing to review — the queue is empty. 🎉</Trans>
-      </div>
+      </Card>
     );
   }
 
@@ -302,15 +304,14 @@ const ReviewQueue: React.FC<{ onDecided: () => void; onCountChange?: (n: number)
                 </>
               ) : (
                 <>
-                  <select
-                    className="input-soft py-1 text-xs font-normal cursor-pointer"
+                  <NativeSelect
+                    className="py-1 text-xs font-normal cursor-pointer"
                     value={types[m.id] ?? m.intervention_type ?? ''}
-                    onChange={(e) => setTypes((p) => ({ ...p, [m.id]: e.target.value }))}
-                  >
+                    onChange={(e) => setTypes((p) => ({ ...p, [m.id]: e.target.value }))}>
                     {INTERVENTION_TYPES.map(([v, label]) => (
                       <option key={v} value={v}>{t(label)}</option>
                     ))}
-                  </select>
+                  </NativeSelect>
                   <button
                     onClick={() => decide(m, 'validee')}
                     className="inline-flex items-center gap-1 h-8 px-3 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/25 transition-colors"
@@ -445,10 +446,10 @@ export const MediaMentionsPanel: React.FC<{ slug: string }> = ({ slug }) => {
   }
   if (error) {
     return (
-      <div className="glass-card p-6 flex items-start gap-3 text-sm text-foreground-secondary">
+      <Card className="p-6 flex items-start gap-3 text-sm text-foreground-secondary">
         <AlertCircle className="w-5 h-5 shrink-0 text-status-external" />
         <div><Trans>The media watch could not be loaded: {error}</Trans></div>
-      </div>
+      </Card>
     );
   }
 
@@ -476,7 +477,7 @@ export const MediaMentionsPanel: React.FC<{ slug: string }> = ({ slug }) => {
                 onClick={() => setView(k)}
                 className={`px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-colors ${
                   view === k
-                    ? 'bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14]'
+                    ? 'bg-foreground text-background'
                     : 'text-foreground-secondary hover:text-foreground'
                 }`}
               >
@@ -489,28 +490,26 @@ export const MediaMentionsPanel: React.FC<{ slug: string }> = ({ slug }) => {
             <>
               <label className="flex flex-col gap-1 text-xs font-semibold text-foreground-secondary">
                 <Trans>Period</Trans>
-                <select
-                  className="input-soft py-1.5 text-sm font-normal cursor-pointer"
+                <NativeSelect
+                  className="py-1.5 text-sm font-normal cursor-pointer"
                   value={days}
-                  onChange={(e) => setDays(Number(e.target.value))}
-                >
+                  onChange={(e) => setDays(Number(e.target.value))}>
                   {PERIODS.map((d) => (
                     <option key={d} value={d}>{t`${d} days`}</option>
                   ))}
-                </select>
+                </NativeSelect>
               </label>
               <label className="flex flex-col gap-1 text-xs font-semibold text-foreground-secondary">
                 <Trans>Media type</Trans>
-                <select
-                  className="input-soft py-1.5 text-sm font-normal cursor-pointer"
+                <NativeSelect
+                  className="py-1.5 text-sm font-normal cursor-pointer"
                   value={typeFilter}
-                  onChange={(e) => setTypeFilter(e.target.value)}
-                >
+                  onChange={(e) => setTypeFilter(e.target.value)}>
                   <option value="">{t`All`}</option>
                   {typeOptions.map((t) => (
                     <option key={t} value={t}>{t}</option>
                   ))}
-                </select>
+                </NativeSelect>
               </label>
             </>
           )}
@@ -520,9 +519,9 @@ export const MediaMentionsPanel: React.FC<{ slug: string }> = ({ slug }) => {
       {view === 'valider' ? (
         <ReviewQueue onDecided={() => setRefreshTick((t) => t + 1)} onCountChange={setPendingCount} />
       ) : items.length === 0 ? (
-        <div className="glass-card p-6 text-sm text-foreground-secondary">
+        <Card className="p-6 text-sm text-foreground-secondary">
           <Trans>No mention over the period. Collection is recent: the volume builds up night after night (and the review queue comes in phase 2).</Trans>
-        </div>
+        </Card>
       ) : (
         <div className="flex flex-col gap-2">
           {items.map((m) => (

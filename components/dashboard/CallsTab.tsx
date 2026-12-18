@@ -96,7 +96,7 @@ const ViewSwitch: React.FC<{ view: View; onChange: (v: View) => void; withCandid
           type="button"
           onClick={() => onChange(k)}
           className={`px-4 py-1.5 rounded-full text-[13px] font-semibold transition-colors ${
-            view === k ? 'bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14]' : 'text-foreground-secondary hover:text-foreground'
+            view === k ? 'bg-foreground text-background' : 'text-foreground-secondary hover:text-foreground'
           }`}
         >
           {label}
@@ -136,7 +136,7 @@ const ProjectView: React.FC = () => {
         type="button"
         onClick={submit}
         disabled={!text.trim()}
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold bg-ink text-white dark:bg-[#f5f2ea] dark:text-[#1c1a14] disabled:opacity-40"
+        className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold bg-foreground text-background disabled:opacity-40"
       >
         <Lightbulb className="w-4 h-4" /> <Trans>Find calls for this project</Trans>
       </button>

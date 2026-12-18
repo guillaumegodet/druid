@@ -36,8 +36,8 @@ export const localized = (en: string, fr?: string): string => (i18n.locale === '
 const OVERALL_STYLE: Record<MatchOverall, string> = {
   strong: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200',
   plausible: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200',
-  weak: 'bg-stone-200 text-stone-700 dark:bg-white/10 dark:text-[#c3beb0]',
-  none: 'bg-stone-200 text-stone-700 dark:bg-white/10 dark:text-[#c3beb0]',
+  weak: 'bg-stone-200 text-stone-700 dark:bg-white/10 dark:text-foreground-secondary',
+  none: 'bg-stone-200 text-stone-700 dark:bg-white/10 dark:text-foreground-secondary',
 };
 
 /** Strength assessed by the model (the badge), and beside it the relative score within the call as a thin bar: the
@@ -77,7 +77,7 @@ const FeedbackButtons: React.FC<{ match: CallMatch; onFeedback: (pairId: string,
             onClick={() => onFeedback(match.pairId, o.verdict)}
             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[12px] font-semibold border transition-colors ${
               mine
-                ? 'bg-ink text-white border-ink dark:bg-[#f5f2ea] dark:text-[#1c1a14] dark:border-[#f5f2ea]'
+                ? 'bg-foreground text-background border-foreground'
                 : 'bg-white/70 dark:bg-white/10 border-white/80 dark:border-white/15 text-foreground-secondary hover:text-foreground'
             }`}
             title={t`Your opinion on this match (one per person, the last one wins)`}

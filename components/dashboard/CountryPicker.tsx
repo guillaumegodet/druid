@@ -5,6 +5,8 @@ import { byCountryName, searchCountryOptions, type CountryOption } from './count
 import type { CountryName } from './types';
 import { fmtNumber } from '../../lib/format';
 import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger } from '../ui/combobox';
+import { fieldClass } from '../ui/fieldStyles';
+import { cn } from '../../lib/utils';
 
 /**
  * Partner country selector of the « Pays » sub-tab: the countries in alphabetical order, with a
@@ -42,7 +44,7 @@ export const CountryPicker: React.FC<{
       }}
       disabled={disabled}
     >
-      <ComboboxTrigger ref={triggerRef} className="input-soft !w-auto py-1.5 pl-3 pr-2 text-sm cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-default">
+      <ComboboxTrigger ref={triggerRef} className={cn(fieldClass, 'w-auto py-1.5 pl-3 pr-2 text-sm cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-default')}>
         {current ? `${current.label} (${fmtNumber(current.count)})` : value ? `${valueLabel ?? value} (0)` : placeholder}
         <ChevronDown className="w-4 h-4 opacity-60" />
       </ComboboxTrigger>
