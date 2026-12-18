@@ -19470,3 +19470,89 @@ msgstr "Rechercher…"
 #: components/researchers/MultiSelectFilter.tsx:53
 msgid "Search in {label}"
 msgstr "Rechercher dans {label}"
+
+#: components/ChatWidget.tsx:319
+msgid "Assistant on this page"
+msgstr "Assistant de cette page"
+
+#. placeholder {0}: agent.title
+#: components/ChatWidget.tsx:323
+msgid "acts on: {0}"
+msgstr "agit sur : {0}"
+
+#: components/ChatWidget.tsx:323
+msgid "no screen connected"
+msgstr "aucun écran branché"
+
+#: components/ChatWidget.tsx:360
+msgid "This page"
+msgstr "Cette page"
+
+#: components/chat/PageActionCard.tsx:33
+msgid "writes to the database"
+msgstr "écrit dans la base"
+
+#: components/chat/PageActionCard.tsx:33
+msgid "fills in the form"
+msgstr "remplit le formulaire"
+
+#: components/chat/PageActionCard.tsx:33
+msgid "display"
+msgstr "affichage"
+
+#: components/chat/PageActionCard.tsx:44
+msgid "Running"
+msgstr "En cours"
+
+#: components/chat/PageActionCard.tsx:46
+msgid "Awaiting your approval"
+msgstr "En attente de votre accord"
+
+#: components/chat/PageActionCard.tsx:47
+msgid "Not applied"
+msgstr "Non appliquée"
+
+#: components/chat/PageActionCard.tsx:48
+msgid "Interrupted, not applied"
+msgstr "Interrompue, non appliquée"
+
+#: components/chat/PageActionCard.tsx:49
+msgid "Failed"
+msgstr "Échec"
+
+#: components/chat/PageActionCard.tsx:70
+msgid "Do not apply"
+msgstr "Ne pas appliquer"
+
+#. placeholder {0}: change.text
+#: components/chat/PageChangeBanner.tsx:36
+msgid "Assistant: {0}"
+msgstr "Assistant : {0}"
+
+#: components/chat/PageChangeBanner.tsx:39
+msgid "Undo"
+msgstr "Annuler"
+
+#: components/chat/PageChat.tsx:138
+msgid "Ask the assistant to act on this screen ({screen}): open a tab, filter, fill in a form. It shows each action it takes; nothing is written to the database without your approval."
+msgstr "Demandez à l’assistant d’agir sur cet écran ({screen}) : ouvrir un onglet, filtrer, remplir un formulaire. Il montre chaque action qu’il fait ; rien n’est écrit dans la base sans votre accord."
+
+#: components/chat/PageChat.tsx:143
+msgid "No screen is connected to the assistant here."
+msgstr "Aucun écran n’est branché sur l’assistant ici."
+
+#: components/chat/PageChat.tsx:182
+msgid "The assistant is looking at the screen…"
+msgstr "L’assistant regarde l’écran…"
+
+#: components/chat/PageChat.tsx:186
+msgid "(stopped after several steps — say what to do next)"
+msgstr "(arrêt après plusieurs étapes — dites quoi faire ensuite)"
+
+#: components/chat/PageChat.tsx:206
+msgid "What should I do on this screen?"
+msgstr "Que dois-je faire sur cet écran ?"
+
+#: components/chat/PageChat.tsx:207
+msgid "Request to the assistant"
+msgstr "Demande à l’assistant"

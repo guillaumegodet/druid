@@ -1,11 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, CircleHelp, Lightbulb, MessageCircle, RotateCcw, Send, Sparkles, Square, Wrench, X } from 'lucide-react';
+import { Check, CircleHelp, Lightbulb, MessageCircle, PanelRight, RotateCcw, Send, Sparkles, Square, Wrench, X } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { i18n } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { hasCapability } from '../lib/auth';
 import { Tabs, TabsList, TabsTrigger } from './ui/tabs';
 import { Tooltip } from './ui/tooltip';
+import { renderMarkdown } from './chat/markdown';
+import { PageChat } from './chat/PageChat';
+import { PageChangeBanner } from './chat/PageChangeBanner';
+import { setChatDocked } from '../lib/pageAgent';
+import { usePageAgentState } from '../hooks/usePageAgent';
 
 /**
  * « Assistant CRISalid » chat widget — floating button at the bottom right,
@@ -16,6 +21,9 @@ import { Tooltip } from './ui/tooltip';
  *   /api/help-chat (help/README.md);
  * - « Mon projet » (HAS_CALLS_CHAT): the open calls for proposals that fit a project described by the user,
  *   /api/calls/project-chat (docs/domaines/appels-financement.md); opened with a project by openChat() from the tab.
+ * - « Cette page » (HAS_PAGE_CHAT, only while a screen is connected through usePageAgent()): the assistant acts on
+ *   the screen on display (components/chat/PageChat.tsx, lib/pageChat.ts); chosen when the widget is opened from such
+ *   a screen, and docked on the right of large screens instead of floating.
  * All stream OpenAI-format SSE. Each mode keeps its own conversation in sessionStorage:
  * kept across navigation and reloads, forgotten when the tab is closed.
  */
@@ -25,12 +33,12 @@ interface ChatMessage {
   content: string;
 }
 
-type ChatMode = 'data' | 'help' | 'calls';
+type ChatMode = 'page' | 'data' | 'help' | 'calls';
 
 const STORAGE_KEY = 'druid-chat-messages';
 /** The data mode keeps the historical key, so ongoing conversations survive the update. */
 const storageKey = (mode: ChatMode) => (mode === 'data' ? STORAGE_KEY : `${STORAGE_KEY}-${mode}`);
-const ENDPOINT: Record<ChatMode, string> = { data: '/api/chat', help: '/api/help-chat', calls: '/api/calls/project-chat' };
+const ENDPOINT: Record<Exclude<ChatMode, 'page'>, string> = { data: '/api/chat', help: '/api/help-chat', calls: '/api/calls/project-chat' };
 
 const OPEN_EVENT = 'druid:open-chat';
 /** Opens the assistant on `mode` and, with a `message`, sends it (a project described in the « Calls » tab). */
@@ -93,99 +101,10 @@ function parseAssistant(raw: string): { tools: ToolChip[]; text: string } {
   return { tools, text: text.trim() };
 }
 
-// ── Minimal markdown rendering (bold, italic, code, links, lists, headings) ──
-// Deliberately dependency-free: the agent only produces a simple subset
-// of markdown. Builds React elements (never innerHTML).
-
-const INLINE_RE = /(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g;
-
-function renderInline(text: string): React.ReactNode[] {
-  return text.split(INLINE_RE).filter(Boolean).map((part, i) => {
-    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
-      return <strong key={i}>{part.slice(2, -2)}</strong>;
-    }
-    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
-      return (
-        <code key={i} className="px-1 py-0.5 rounded-sm bg-ink/10 dark:bg-white/10 text-[12px]">
-          {part.slice(1, -1)}
-        </code>
-      );
-    }
-    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
-      return <em key={i}>{part.slice(1, -1)}</em>;
-    }
-    const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
-    if (link) {
-      return (
-        <a
-          key={i}
-          href={link[2]}
-          target="_blank"
-          rel="noreferrer"
-          className="font-semibold underline decoration-accent decoration-2 underline-offset-2 hover:text-accent-strong"
-        >
-          {link[1]}
-        </a>
-      );
-    }
-    return <React.Fragment key={i}>{part}</React.Fragment>;
-  });
-}
-
-const isFence = (l: string) => l.trim().startsWith('```');
-const isListItem = (l: string) => /^\s*([-*•]|\d+[.)])\s+/.test(l);
-const isHeading = (l: string) => /^#{1,4}\s+/.test(l);
-
-function renderMarkdown(text: string): React.ReactNode {
-  const blocks: React.ReactNode[] = [];
-  const lines = text.split('\n');
-  let i = 0;
-  let key = 0;
-  while (i < lines.length) {
-    const line = lines[i];
-    if (isFence(line)) {
-      const code: string[] = [];
-      i++;
-      while (i < lines.length && !isFence(lines[i])) code.push(lines[i++]);
-      i++; // closing fence (or end of text if the stream is in progress)
-      blocks.push(
-        <pre key={key++} className="my-1.5 p-2.5 rounded-xl bg-ink/90 text-[#f5f2ea] text-[12px] overflow-x-auto">
-          <code>{code.join('\n')}</code>
-        </pre>
-      );
-      continue;
-    }
-    if (isListItem(line)) {
-      const items: string[] = [];
-      while (i < lines.length && isListItem(lines[i])) {
-        items.push(lines[i++].replace(/^\s*([-*•]|\d+[.)])\s+/, ''));
-      }
-      blocks.push(
-        <ul key={key++} className="my-1 pl-4 list-disc space-y-0.5">
-          {items.map((it, j) => <li key={j}>{renderInline(it)}</li>)}
-        </ul>
-      );
-      continue;
-    }
-    const heading = line.match(/^#{1,4}\s+(.*)$/);
-    if (heading) {
-      blocks.push(<p key={key++} className="mt-2 mb-1 font-bold">{renderInline(heading[1])}</p>);
-      i++;
-      continue;
-    }
-    if (!line.trim()) { i++; continue; }
-    const para: string[] = [];
-    while (i < lines.length && lines[i].trim() && !isListItem(lines[i]) && !isHeading(lines[i]) && !isFence(lines[i])) {
-      para.push(lines[i++]);
-    }
-    blocks.push(<p key={key++} className="my-1">{renderInline(para.join(' '))}</p>);
-  }
-  return <>{blocks}</>;
-}
-
 // ── Component ────────────────────────────────────────────────────────────────
 
 function loadMessages(mode: ChatMode): ChatMessage[] {
+  if (mode === 'page') return []; // kept by components/chat/PageChat.tsx
   try {
     const parsed = JSON.parse(sessionStorage.getItem(storageKey(mode)) || '[]');
     if (!Array.isArray(parsed)) return [];
@@ -198,15 +117,22 @@ function loadMessages(mode: ChatMode): ChatMessage[] {
   }
 }
 
-export const ChatWidget: React.FC = () => {
+const ChatPanel: React.FC = () => {
   const { t, i18n } = useLingui();
+  const { agent } = usePageAgentState();
+  const [pageResetKey, setPageResetKey] = useState(0);
   // Modes offered by this instance; no mode at all ⇒ no widget.
+  const pageAvailable = hasCapability('HAS_PAGE_CHAT') && !!agent;
   const modes: ChatMode[] = [
+    ...(pageAvailable ? (['page'] as const) : []),
     ...(hasCapability('HAS_PIPELINES_CHAT') ? (['data'] as const) : []),
     ...(hasCapability('HAS_HELP_CHAT') ? (['help'] as const) : []),
     ...(hasCapability('HAS_CALLS_CHAT') ? (['calls'] as const) : []),
   ];
-  const [mode, setMode] = useState<ChatMode>(modes[0] ?? 'data');
+  const [mode, setMode] = useState<ChatMode>(modes.find((m) => m !== 'page') ?? 'data');
+  // A screen that disconnects (navigation) leaves its tab until another mode is chosen: the next screen often
+  // connects in the same render.
+  if (mode === 'page' && !modes.includes('page') && hasCapability('HAS_PAGE_CHAT')) modes.unshift('page');
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>(() => loadMessages(modes[0] ?? 'data'));
   const [input, setInput] = useState('');
@@ -219,7 +145,12 @@ export const ChatWidget: React.FC = () => {
   // Message sent by openChat(), once the widget shows its mode.
   const [pending, setPending] = useState<{ mode: ChatMode; message: string } | null>(null);
 
+  const docked = open && mode === 'page';
+  useEffect(() => { setChatDocked(docked); }, [docked]);
+  useEffect(() => () => setChatDocked(false), []);
+
   useEffect(() => {
+    if (mode === 'page') return;
     try {
       sessionStorage.setItem(storageKey(mode), JSON.stringify(messages.slice(-40)));
     } catch { /* quota full: the conversation stays in memory */ }
@@ -240,7 +171,7 @@ export const ChatWidget: React.FC = () => {
 
   const send = async (text: string) => {
     const content = text.trim();
-    if (!content || streaming) return;
+    if (!content || streaming || mode === 'page') return;
     const history: ChatMessage[] = [...messages, { role: 'user', content }];
     setMessages([...history, { role: 'assistant', content: '' }]);
     setInput('');
@@ -312,6 +243,7 @@ export const ChatWidget: React.FC = () => {
   const stop = () => abortRef.current?.abort();
 
   const reset = () => {
+    if (mode === 'page') { setPageResetKey((k) => k + 1); return; }
     stop();
     setMessages([]);
     inputRef.current?.focus();
@@ -352,10 +284,16 @@ export const ChatWidget: React.FC = () => {
 
   if (modes.length === 0) return null;
 
+  // Opened from a connected screen: the « This page » mode is chosen (decision D3 of the assistant).
+  const openPanel = () => {
+    if (pageAvailable) switchMode('page');
+    setOpen(true);
+  };
+
   if (!open) {
     return (
       <Tooltip label={t`CRISalid assistant`}><button
-        onClick={() => setOpen(true)}
+        onClick={openPanel}
 
         aria-label={t`Open the CRISalid assistant`}
         className="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-accent hover:bg-accent-strong text-ink border border-white/60 shadow-soft-lg flex items-center justify-center transition-transform hover:scale-105"
@@ -368,18 +306,22 @@ export const ChatWidget: React.FC = () => {
   const lastIdx = messages.length - 1;
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 w-[380px] max-w-[calc(100vw-2.5rem)] h-[600px] max-h-[calc(100vh-7rem)] flex flex-col rounded-3xl overflow-hidden bg-[#fbf8ef]/95 dark:bg-[#26241e]/95 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft-lg text-foreground">
+    <div className={`fixed bottom-5 right-5 z-40 w-[380px] max-w-[calc(100vw-2.5rem)] h-[600px] max-h-[calc(100vh-7rem)] flex flex-col rounded-3xl overflow-hidden bg-[#fbf8ef]/95 dark:bg-[#26241e]/95 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft-lg text-foreground ${
+      docked ? 'xl:inset-y-0 xl:right-0 xl:w-[400px] xl:h-auto xl:max-h-none xl:rounded-none xl:border-y-0 xl:border-r-0' : ''
+    }`}>
       {/* Header */}
       <div className="flex items-center gap-3 px-4 py-3 border-b border-border">
         <span className="w-9 h-9 shrink-0 rounded-full bg-accent text-ink flex items-center justify-center">
-          {mode === 'help' ? <CircleHelp size={18} /> : mode === 'calls' ? <Lightbulb size={18} /> : <Sparkles size={18} />}
+          {mode === 'page' ? <PanelRight size={18} /> : mode === 'help' ? <CircleHelp size={18} /> : mode === 'calls' ? <Lightbulb size={18} /> : <Sparkles size={18} />}
         </span>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-bold leading-tight font-disp">
-            {mode === 'help' ? <Trans>Druid help assistant</Trans> : mode === 'calls' ? <Trans>Calls for my project</Trans> : <Trans>CRISalid Research Assistant</Trans>}
+            {mode === 'page' ? <Trans>Assistant on this page</Trans> : mode === 'help' ? <Trans>Druid help assistant</Trans> : mode === 'calls' ? <Trans>Calls for my project</Trans> : <Trans>CRISalid Research Assistant</Trans>}
           </p>
           <p className="text-[11px] text-muted-foreground truncate">
-            {mode === 'help'
+            {mode === 'page'
+              ? (agent ? <Trans>acts on: {agent.title}</Trans> : <Trans>no screen connected</Trans>)
+              : mode === 'help'
               ? <Trans>how to use Druid, answers from the help centre</Trans>
               : mode === 'calls'
                 ? <Trans>open calls for proposals that fit a project</Trans>
@@ -415,13 +357,14 @@ export const ChatWidget: React.FC = () => {
                   : 'bg-white/60 dark:bg-white/10 text-foreground hover:bg-white dark:hover:bg-white/15'
               }`}
             >
-              {m === 'help' ? <Trans>Druid help</Trans> : m === 'calls' ? <Trans>My project</Trans> : <Trans>CRISalid data</Trans>}
+              {m === 'page' ? <Trans>This page</Trans> : m === 'help' ? <Trans>Druid help</Trans> : m === 'calls' ? <Trans>My project</Trans> : <Trans>CRISalid data</Trans>}
             </TabsTrigger>
           ))}
         </TabsList>
         </Tabs>
       )}
 
+      {mode === 'page' ? <PageChat resetKey={pageResetKey} /> : (<>
       {/* Message thread */}
       <div
         ref={scrollRef}
@@ -548,6 +491,15 @@ export const ChatWidget: React.FC = () => {
           )}
         </div>
       </form>
+      </>)}
     </div>
   );
 };
+
+/** The assistant: its panel, and the banner of the changes it makes on the screen. */
+export const ChatWidget: React.FC = () => (
+  <>
+    <ChatPanel />
+    <PageChangeBanner />
+  </>
+);
