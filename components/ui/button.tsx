@@ -62,4 +62,4 @@ function Button({ className, variant, size, type = 'button', ...props }: ButtonP
   );
 }
 
-export { Button };
+export { Button, buttonVariants };

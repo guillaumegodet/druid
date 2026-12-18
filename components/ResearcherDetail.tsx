@@ -26,6 +26,8 @@ import { fetchLdapPerson, prefillFromLdap } from '../lib/ldapPerson';
 import type { LdapLookupOutcome } from './researchers/LdapUidLookup';
 import { Dialog, DialogContent, DialogTitle } from './ui/dialog';
 import { Tooltip } from './ui/tooltip';
+import { Button, buttonVariants } from './ui/button';
+import { Input } from './ui/input';
 
 
 /** Status badge overlaid on the hero photo (photo background → opaque pills). */
@@ -250,54 +252,49 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
                 href={researcher.annuaireUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-pill"
+                className={buttonVariants({ size: 'lg' })}
               >
                 <ExternalLink className="w-4 h-4" /> <Trans>Directory</Trans>
               </a>
             )}
             {canConfirm && (
-              <button
+              <Button
+                size="lg"
+                variant={confirmation ? 'accent' : 'default'}
                 onClick={() => setMembershipOpen(true)}
                 title={confirmation ? t`Membership confirmed on ${confirmation.date} — click to confirm again or declare a departure` : t`Confirm the membership or declare a departure`}
-                className={confirmation ? 'btn-pill-accent' : 'btn-pill'}
               >
                 <ShieldCheck className="w-4 h-4" /> {confirmation ? t`Membership confirmed` : t`Confirm the membership`}
-              </button>
+              </Button>
             )}
             {onReportTask && !researcher.id.startsWith('NEW-') && (
-              <button
+              <Button size="lg"
                 onClick={() => onReportTask(localResearcher)}
-                title={t`Create a task to carry out outside Druid for this researcher (IdRef, ORCID, HAL…)`}
-                className="btn-pill"
-              >
+                title={t`Create a task to carry out outside Druid for this researcher (IdRef, ORCID, HAL…)`}>
                 <ClipboardList className="w-4 h-4" /> <Trans>Report a correction</Trans>
-              </button>
+              </Button>
             )}
             <HelpButton path={VIEW_HELP[ViewState.RESEARCHER_DETAIL]} pill />
-            <button
-              onClick={() => ExportService.exportSingleResearcherPDF(localResearcher)}
-              className="btn-pill"
-            >
+            <Button size="lg"
+              onClick={() => ExportService.exportSingleResearcherPDF(localResearcher)}>
               <FileDown className="w-4 h-4" /> <Trans>Export PDF</Trans>
-            </button>
+            </Button>
             {onDelete && !researcher.id.startsWith('NEW-') && !!researcher.gristRowId && (
-              <button
+              <Button variant="destructive" size="lg"
                 onClick={() => setDeleteOpen(true)}
                 disabled={isSaving}
-                title={t`Delete this record and all its memberships (restorable from the merge log)`}
-                className="btn-pill text-destructive disabled:opacity-50"
-              >
+                title={t`Delete this record and all its memberships (restorable from the merge log)`}>
                 <Trash2 className="w-4 h-4" /> <Trans>Delete</Trans>
-              </button>
+              </Button>
             )}
-            <button onClick={onBack} disabled={isSaving} className="btn-pill disabled:opacity-50">
+            <Button size="lg" onClick={onBack} disabled={isSaving}>
                <Trans>Cancel</Trans>
-            </button>
+            </Button>
             {onSave && (
-              <button onClick={handleSave} disabled={isSaving} className="btn-pill-dark disabled:opacity-50">
+              <Button variant="primary" size="lg" onClick={handleSave} disabled={isSaving}>
                 {isSaving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 {researcher.id.startsWith('NEW-') ? t`Create the record` : t`Save`}
-              </button>
+              </Button>
             )}
           </div>
         </div>
@@ -440,15 +437,13 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
 
               <label className="block">
                 <span className="block text-xs text-muted-foreground mb-1"><Trans>Photo URL</Trans></span>
-                <input
+                <Input
                   type="url"
                   autoFocus
                   value={photoDraft}
                   onChange={(e) => setPhotoDraft(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter' && photoDraftValid) applyPhoto(photoDraft); }}
-                  placeholder="https://…"
-                  className="input-soft"
-                />
+                  placeholder="https://…" />
                 {!photoDraftValid && (
                   <span className="block mt-1 text-xs text-destructive"><Trans>The URL must start with http:// or https://.</Trans></span>
                 )}
@@ -462,16 +457,16 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
               {localResearcher.photoUrl ? (
                 <button
                   onClick={() => applyPhoto('')}
-                  className="inline-flex items-center justify-center h-10 px-4 rounded-full font-disp font-semibold text-sm bg-[rgba(214,69,69,.14)] text-destructive hover:bg-[rgba(214,69,69,.22)] transition-colors"
+                  className="inline-flex items-center justify-center h-10 px-4 rounded-full font-disp font-semibold text-sm bg-destructive/15 text-destructive hover:bg-destructive/25 transition-colors"
                 >
                   <Trans>Remove photo</Trans>
                 </button>
               ) : <span />}
               <div className="flex gap-2.5">
-                <button onClick={() => setPhotoEditOpen(false)} className="btn-pill h-10"><Trans>Cancel</Trans></button>
-                <button onClick={() => applyPhoto(photoDraft)} disabled={!photoDraftValid} className="btn-pill-dark h-10 disabled:opacity-50">
+                <Button size="lg" onClick={() => setPhotoEditOpen(false)} className="h-10"><Trans>Cancel</Trans></Button>
+                <Button variant="primary" size="lg" onClick={() => applyPhoto(photoDraft)} disabled={!photoDraftValid} className="h-10">
                   <Trans>Apply</Trans>
-                </button>
+                </Button>
               </div>
             </div>
           </DialogContent>

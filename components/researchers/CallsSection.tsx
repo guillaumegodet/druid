@@ -10,6 +10,7 @@ import type { EligibilityReason, EligibilityVerdict } from '../../lib/calls/elig
 import { CallMeta, MatchCard, localized, today, type PublicationLinks } from '../dashboard/CallMatchCard';
 import { useEligibilityReasonLabel } from '../dashboard/CallCandidates';
 import { fmtDate } from '../../lib/format';
+import { Card } from '../ui/card';
 
 // « Calls for proposals » block of the researcher record (docs/domaines/appels-financement.md): the calls
 // where the engines retained the person, with the same opinion buttons as the dashboard tab, and — institution right
@@ -46,7 +47,7 @@ const NO_LINKS: PublicationLinks = new Map();
 const VERDICT_STYLE: Record<EligibilityVerdict, string> = {
   eligible: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200',
   check: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200',
-  ineligible: 'bg-stone-200 text-stone-700 dark:bg-white/10 dark:text-[#c3beb0]',
+  ineligible: 'bg-stone-200 text-stone-700 dark:bg-white/10 dark:text-foreground-secondary',
 };
 
 export const CallsSection: React.FC<{ researcher: Researcher }> = ({ researcher }) => {
@@ -94,7 +95,7 @@ export const CallsSection: React.FC<{ researcher: Researcher }> = ({ researcher 
   const self = !!researcher.uid && getUserInfo().preferred_username === researcher.uid;
 
   return (
-    <div className="glass-card p-5 flex flex-col gap-4">
+    <Card className="p-5 flex flex-col gap-4">
       <div className="flex flex-col gap-0.5">
         <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
           <Target className="w-4 h-4" /> {self ? <Trans>Calls for proposals for you</Trans> : <Trans>Calls for proposals</Trans>}
@@ -103,7 +104,7 @@ export const CallsSection: React.FC<{ researcher: Researcher }> = ({ researcher 
           <Trans>Calls of the funding programmes where the matching retained this researcher from their publications known to the CRISalid graph. Your opinion on each match helps improve the matching.</Trans>
         </p>
       </div>
-      {error && <p className="text-[12px] text-[#b23b3b] dark:text-[#e57373]">{error}</p>}
+      {error && <p className="text-[12px] text-destructive">{error}</p>}
 
       {allCalls.length > 0 && (
         <div className="flex flex-col gap-3">
@@ -188,6 +189,6 @@ export const CallsSection: React.FC<{ researcher: Researcher }> = ({ researcher 
           </ul>
         </div>
       )}
-    </div>
+    </Card>
   );
 };

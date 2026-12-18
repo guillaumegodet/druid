@@ -4,6 +4,8 @@ import { Researcher } from '../../types';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
+import { Card } from '../ui/card';
+import { Input } from '../ui/input';
 
 // « Digital identity » block of the Personnel record (formerly « Media presence »): the public accounts and
 // profiles the researcher declares. In-place editing of the social media accounts (fields Bluesky/Mastodon/
@@ -54,13 +56,12 @@ const LinkField: React.FC<{
   <label className="flex flex-col gap-1">
     <span className={labelCls}>{label}</span>
     <div className="flex items-center gap-1.5">
-      <input
+      <Input
         type="url"
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="input-soft flex-1 min-w-0"
-      />
+        className="flex-1 min-w-0" />
       {value.trim() && (
         <a
           href={toHref(value.trim())}
@@ -96,7 +97,7 @@ export const DigitalIdentitySection: React.FC<{
   ].filter((a) => a.url);
 
   return (
-    <div className="glass-card p-5 flex flex-col gap-5">
+    <Card className="p-5 flex flex-col gap-5">
       <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
         <IdCard className="w-4 h-4" />
         <Trans>Digital identity</Trans>
@@ -173,6 +174,6 @@ export const DigitalIdentitySection: React.FC<{
           )}
         </div>
       )}
-    </div>
+    </Card>
   );
 };

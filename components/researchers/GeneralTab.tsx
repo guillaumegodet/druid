@@ -17,6 +17,13 @@ import { isResearchDutyUnverified, manualResearchDutyProvenance } from '../../li
 import { getUserInfo } from '../../lib/auth';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
+import { Input } from '../ui/input';
+import { NativeSelect } from '../ui/native-select';
+import { SectionLabel } from '../ui/section-label';
+import { fieldClass } from '../ui/fieldStyles';
+import { cn } from '../../lib/utils';
 
 /**
  * Source of a field merged by source (docs/decisions/0010-provenance-par-champ.md): where the shown value comes from,
@@ -105,10 +112,10 @@ const ProvenanceBadge: React.FC<{
             </ul>
           )}
           {provenance.source === 'manual' && canCorrect && recordId && (
-            <button type="button" disabled={busy} onClick={drop} className="btn-pill h-7 text-[11px] mt-3"
+            <Button size="lg" disabled={busy} onClick={drop} className="h-7 text-[11px] mt-3"
               title={t`The correction is removed: the most trusted source gives the value.`}>
               <Undo2 className="w-3 h-3" /> <Trans>Back to the sources</Trans>
-            </button>
+            </Button>
           )}
       </PopoverContent>
       </Popover>
@@ -153,7 +160,7 @@ const NoResearchDutyField: React.FC<{
           title={t`Support staff who take no part in research (project setup, administration…). Ticked: set apart from the research staff in the alignment pages and, on request, in the exports.`}>
           <input type="checkbox" checked={checked} onChange={(e) => onUpdateField('noResearchDuty', e.target.checked, 'employment')}
             className="w-4 h-4 rounded-sm accent-ink dark:accent-accent" />
-          <span className="text-[13px] font-semibold text-[#4b473e] dark:text-[#e7e2d6]"><Trans>No research duty</Trans></span>
+          <span className="text-[13px] font-semibold text-foreground"><Trans>No research duty</Trans></span>
         </label>
         {provenance && !edited && (
           <ProvenanceBadge provenance={provenance} field="no_research_duty" recordId={recordId} canCorrect={canCorrect}
@@ -170,10 +177,10 @@ const NoResearchDutyField: React.FC<{
           </span>
         )}
         {unverified && canCorrect && recordId && (
-          <button type="button" disabled={busy} onClick={confirm} className="btn-pill h-7 text-[11px]"
+          <Button size="lg" disabled={busy} onClick={confirm} className="h-7 text-[11px]"
             title={checked ? t`Record that this person has no research duty` : t`Record that this person is research staff`}>
             <Check className="w-3 h-3" /> <Trans context="research duty">Confirm</Trans>
-          </button>
+          </Button>
         )}
       </div>
       {error && <p className="text-[12px] text-destructive mt-1">{error}</p>}
@@ -205,9 +212,9 @@ const SHOW_NU_BLOCK = false;
 const fieldLabel = 'block text-xs text-muted-foreground mb-1';
 /** Field of the secondary sections « Emploi & contrat » / « Nantes Université » (muted tints). */
 const secInput =
-  'w-full box-border h-9 px-3 rounded-xl bg-white/65 dark:bg-white/5 border border-border text-sm font-medium text-[#4b473e] dark:text-[#e7e2d6] outline-hidden focus:border-accent-strong focus:ring-2 focus:ring-accent/30 transition-colors';
+  'w-full box-border h-9 px-3 rounded-xl bg-white/65 dark:bg-white/5 border border-border text-sm font-medium text-foreground outline-hidden focus:border-accent-strong focus:ring-2 focus:ring-accent/30 transition-colors';
 /** Label of the secondary sections. */
-const secLabel = 'block text-xs text-muted-faint dark:text-[#8f897c] mb-1';
+const secLabel = 'block text-xs text-muted-foreground mb-1';
 /** Researcher identifier field. */
 const idInput =
   'w-full box-border rounded-lg bg-cream-50/80 dark:bg-white/10 border border-ink/10 dark:border-white/15 px-2 py-1 text-[13px] font-semibold text-foreground outline-hidden focus:border-accent-strong transition-colors';
@@ -269,11 +276,11 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
     // memberships, then civil status + employment stacked; other sections full width below).
     <div className="contents">
        {/* Researcher identifiers — left column, stretches under the photo */}
-       <div className="glass-card p-5 flex flex-col lg:col-start-1 lg:row-start-2">
-          <div className="section-label mb-4 flex items-center justify-between gap-2">
+       <Card className="p-5 flex flex-col lg:col-start-1 lg:row-start-2">
+          <SectionLabel className="mb-4 flex items-center justify-between gap-2">
             <span><Trans>Researcher identifiers</Trans></span>
             <IdentifierSourcesButton recordId={researcher.fieldProvenance ? researcher.gristRowId : undefined} />
-          </div>
+          </SectionLabel>
           <div className="flex-1 flex flex-col gap-2.5">
              {/* ORCID */}
              <div className="flex items-center gap-3 p-3 rounded-2xl bg-white dark:bg-white/5 border border-ink/5 dark:border-white/10">
@@ -292,7 +299,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
              </div>
              {/* IdRef */}
              <div className="flex items-center gap-3 p-3 rounded-2xl bg-white dark:bg-white/5 border border-ink/5 dark:border-white/10">
-                <span className="w-9 h-9 rounded-xl bg-cream-300 text-ink dark:bg-white/10 dark:text-[#e7e2d6] flex items-center justify-center text-[11px] font-extrabold shrink-0">IdR</span>
+                <span className="w-9 h-9 rounded-xl bg-cream-300 text-ink dark:bg-white/10 dark:text-foreground flex items-center justify-center text-[11px] font-extrabold shrink-0">IdR</span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-0.5">
                     <span className="text-[11px] text-muted-foreground">IdRef<SovisuplusPill mark={svpMarks.idref} /></span>
@@ -307,7 +314,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
              </div>
              {/* IdHAL */}
              <div className="flex items-center gap-3 p-3 rounded-2xl bg-white dark:bg-white/5 border border-ink/5 dark:border-white/10">
-                <span className="w-9 h-9 rounded-xl bg-ink text-white dark:bg-[#f5f2ea] dark:text-ink flex items-center justify-center text-[10px] font-extrabold shrink-0">HAL</span>
+                <span className="w-9 h-9 rounded-xl bg-foreground text-background flex items-center justify-center text-[10px] font-extrabold shrink-0">HAL</span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-0.5">
                     <span className="text-[11px] text-muted-foreground">IdHAL<SovisuplusPill mark={svpMarks.idhal} /></span>
@@ -322,7 +329,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
              </div>
              {/* IdHAL_i (numeric HAL identifier → `idhali` of people.csv for CRISalid) */}
              <div className="flex items-center gap-3 p-3 rounded-2xl bg-white dark:bg-white/5 border border-ink/5 dark:border-white/10">
-                <span className="w-9 h-9 rounded-xl bg-ink/80 text-white dark:bg-[#f5f2ea]/80 dark:text-ink flex items-center justify-center text-[9px] font-extrabold shrink-0">HAL<sub className="text-[8px]">i</sub></span>
+                <span className="w-9 h-9 rounded-xl bg-foreground/80 text-background flex items-center justify-center text-[9px] font-extrabold shrink-0">HAL<sub className="text-[8px]">i</sub></span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-0.5">
                     <span className="text-[11px] text-muted-foreground" title={t`HAL numeric identifier (idHal_i)`}>IdHAL_i<SovisuplusPill mark={svpMarks.idhal_i} /></span>
@@ -356,7 +363,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
                     {secondaryHalIds.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 mt-1.5">
                         {secondaryHalIds.map((id) => (
-                          <span key={id} className="inline-flex items-center gap-1 rounded-lg bg-cream-100 dark:bg-white/10 px-1.5 py-0.5 text-[11px] font-semibold text-ink dark:text-[#e7e2d6]">
+                          <span key={id} className="inline-flex items-center gap-1 rounded-lg bg-cream-100 dark:bg-white/10 px-1.5 py-0.5 text-[11px] font-semibold text-foreground">
                             <a href={halIdNumSearchUrl(id)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-0.5 hover:underline">
                               <ExternalLink className="w-3 h-3" /> {id}
                             </a>
@@ -406,7 +413,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
                 </div>
              </div>
           </div>
-       </div>
+       </Card>
 
        {/* Memberships & history — dark card, right column (top) */}
        <div className="lg:col-start-2 lg:row-start-1 min-w-0">
@@ -428,8 +435,8 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
            identifiers card (the identifiers alone are taller than the civil status). */}
        <div className="flex flex-col gap-5 lg:col-start-2 lg:row-start-2 min-w-0">
        {/* Civil status */}
-       <div className="glass-card p-5 md:p-6 min-w-0">
-         <div className="section-label mb-4"><Trans>Personal details</Trans></div>
+       <Card className="p-5 md:p-6 min-w-0">
+         <SectionLabel className="mb-4"><Trans>Personal details</Trans></SectionLabel>
          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {onLdapLookup && (
               <LdapUidLookup uid={researcher.uid || ''} onUidChange={(v) => onUpdateField('uid', v)} onLookup={onLdapLookup} autoRun={ldapAutoRun} />
@@ -441,23 +448,23 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
                   onUpdateField('civility', value ?? '');
                   onUpdateField('fieldProvenance', { ...researcher.fieldProvenance, civility: provenance });
                 }} />
-              <select value={researcher.civility} onChange={(e) => onUpdateField('civility', e.target.value)} className="input-soft">
+              <NativeSelect value={researcher.civility} onChange={(e) => onUpdateField('civility', e.target.value)}>
                 <option value="">-</option>
                 <option value="F">F</option>
                 <option value="M">M</option>
-              </select>
+              </NativeSelect>
             </div>
             <div>
               <label className={fieldLabel}><Trans>Last name</Trans></label>
-              <input type="text" value={researcher.lastName} onChange={(e) => onUpdateField('lastName', e.target.value)} className="input-soft" />
+              <Input value={researcher.lastName} onChange={(e) => onUpdateField('lastName', e.target.value)} />
             </div>
             <div>
               <label className={fieldLabel}><Trans>First name</Trans></label>
-              <input type="text" value={researcher.firstName} onChange={(e) => onUpdateField('firstName', e.target.value)} className="input-soft" />
+              <Input value={researcher.firstName} onChange={(e) => onUpdateField('firstName', e.target.value)} />
             </div>
             <div>
               <label className={fieldLabel}><Trans>Nationality</Trans></label>
-              <input type="text" value={researcher.nationality || ''} onChange={(e) => onUpdateField('nationality', e.target.value)} className="input-soft" />
+              <Input value={researcher.nationality || ''} onChange={(e) => onUpdateField('nationality', e.target.value)} />
             </div>
             <div>
               <LdapFieldLabel label={t`Date of birth`} fromLdap={researcher.ldapFields?.includes('birthDate')} provenance={researcher.fieldProvenance?.birthDate}
@@ -472,35 +479,33 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
                 onChange={(d) => onUpdateField('birthDate', d)}
                 disabled={researcher.ldapFields?.includes('birthDate')}
                 title={t`Date of birth: YYYY-MM-DD, or YYYY-MM / YYYY when only the month or the year is known.`}
-                className={`input-soft ${researcher.ldapFields?.includes('birthDate') ? 'opacity-60 cursor-not-allowed' : ''}`}
+                className={cn(fieldClass, researcher.ldapFields?.includes('birthDate') && 'opacity-60 cursor-not-allowed')}
                 wrapperClassName="w-full"
               />
             </div>
             {!onLdapLookup && (
             <div>
               <label className={fieldLabel}><Trans>UID (Dyna)</Trans></label>
-              <input
-                type="text"
+              <Input
                 value={researcher.uid || ''}
                 onChange={(e) => onUpdateField('uid', e.target.value)}
-                className={`input-soft font-mono ${researcher.id.startsWith('NEW-') ? '' : 'opacity-60'}`}
-                readOnly={!researcher.id.startsWith('NEW-')}
-              />
+                className={`font-mono ${researcher.id.startsWith('NEW-') ? '' : 'opacity-60'}`}
+                readOnly={!researcher.id.startsWith('NEW-')} />
             </div>
             )}
             {/* HR staff number (lib/hrId.ts): filled by the LDAP sync or the HR list imports, never typed. */}
             {researcher.hrId && (
             <div>
               <label className={fieldLabel} title={t`HR staff number (Mangue), from LDAP or the HR lists — read-only`}><Trans>Staff number</Trans></label>
-              <input type="text" value={researcher.hrId} readOnly className="input-soft font-mono opacity-60" />
+              <Input value={researcher.hrId} readOnly className="font-mono opacity-60" />
             </div>
             )}
          </div>
-       </div>
+       </Card>
 
        {/* Employment & contract — under the civil status, secondary style; stretches when the identifiers are taller */}
        <div className="flex-1 rounded-panel bg-white/40 dark:bg-white/[.03] border border-dashed border-ink/15 dark:border-white/15 p-5 md:p-6 min-w-0">
-          <div className="text-xs font-bold uppercase tracking-[.09em] text-muted-faint dark:text-[#8f897c] mb-4"><Trans>Employment & contract</Trans></div>
+          <div className="text-xs font-bold uppercase tracking-[.09em] text-muted-foreground mb-4"><Trans>Employment & contract</Trans></div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
              <div>
                <div className="flex items-center gap-2">
@@ -627,7 +632,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
                        onChange={(e) => onUpdateField('hdr', e.target.checked, 'nuFields')}
                        className="w-4 h-4 rounded-sm accent-ink dark:accent-accent"
                      />
-                     <span className="text-[13px] font-semibold text-[#4b473e] dark:text-[#e7e2d6]"><Trans>Accredited to supervise research (HDR)</Trans></span>
+                     <span className="text-[13px] font-semibold text-foreground"><Trans>Accredited to supervise research (HDR)</Trans></span>
                   </label>
                </div>
                {researcher.nuFields?.hdr && (
@@ -647,7 +652,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
            the nuFields data stays loaded and saved. */}
        {SHOW_NU_BLOCK && (
        <div className="rounded-panel bg-white/40 dark:bg-white/[.03] border border-dashed border-ink/15 dark:border-white/15 p-5 md:p-6 lg:col-span-2 lg:col-start-1 lg:row-start-3">
-          <div className="text-xs font-bold uppercase tracking-[.09em] text-muted-faint dark:text-[#8f897c] mb-4">Nantes Université</div>
+          <div className="text-xs font-bold uppercase tracking-[.09em] text-muted-foreground mb-4">Nantes Université</div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
              <div>
                 <label className={secLabel}><Trans>Cluster</Trans></label>
