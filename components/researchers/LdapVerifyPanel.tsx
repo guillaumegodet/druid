@@ -4,6 +4,7 @@ import type { LdapDiff } from '../../lib/gristService';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { fmtDateTime } from '../../lib/format';
 import { Tooltip } from '../ui/tooltip';
+import { Button } from '../ui/button';
 
 /**
  * « Vérifier les existants » tab of the LDAP alignment (docs/domaines/ldap.md): « À mettre à jour » sections
@@ -61,7 +62,7 @@ export const LdapVerifyPanel: React.FC<Props> = ({ diff, progress, applying = fa
 
   if (!diff) {
     return (
-      <div className="flex flex-col items-center justify-center py-24 text-muted-faint gap-3">
+      <div className="flex flex-col items-center justify-center py-24 text-muted-foreground gap-3">
         <RefreshCw className="w-8 h-8 animate-spin" />
         <p className="text-[13px] font-semibold text-muted-foreground">{running ? (progress?.phase === 'fields' ? t`Storing the LDAP values in the records…` : t`LDAP sync in progress… ${progress?.done ?? 0}/${progress?.total ?? '?'}`) : t`Loading the LDAP comparison…`}</p>
       </div>
@@ -71,12 +72,12 @@ export const LdapVerifyPanel: React.FC<Props> = ({ diff, progress, applying = fa
   return (
     <div className="flex flex-col h-full">
       <div className="flex-1 overflow-auto px-4 md:px-7 py-4 space-y-8" data-page-scroll>
-        <div className="flex items-center gap-3 px-4 py-3 rounded-card bg-accent/20 dark:bg-accent/10 border border-accent-strong/40 dark:border-accent/20 text-[13px] font-semibold text-ink dark:text-[#f0c266]">
+        <div className="flex items-center gap-3 px-4 py-3 rounded-card bg-accent/20 dark:bg-accent/10 border border-accent-strong/40 dark:border-accent/20 text-[13px] font-semibold text-ink dark:text-warning">
           <AlertTriangle className="w-4 h-4 shrink-0" />
           <Trans>Only the checked records under “To update” will be written to the directory. No record is created (update only).</Trans>
         </div>
         {hrIdConflictCount > 0 && (
-          <div className="flex items-center gap-3 px-4 py-3 rounded-card bg-[rgba(224,158,42,.18)] dark:bg-[rgba(224,158,42,.14)] border border-[rgba(224,158,42,.45)] text-[13px] font-semibold text-warning">
+          <div className="flex items-center gap-3 px-4 py-3 rounded-card bg-warning/15 border border-warning/40 text-[13px] font-semibold text-warning">
             <ShieldAlert className="w-4 h-4 shrink-0" />
             <Plural value={hrIdConflictCount} one="# record holds another HR staff number than LDAP (two people mixed up, or a wrong uid?) — unchecked by default." other="# records hold another HR staff number than LDAP (two people mixed up, or a wrong uid?) — unchecked by default." />
           </div>
@@ -96,13 +97,13 @@ export const LdapVerifyPanel: React.FC<Props> = ({ diff, progress, applying = fa
             )}
           </div>
           {aMettreAJour.length === 0 ? (
-            <p className="text-[13px] text-muted-faint"><Trans>No record to update.</Trans></p>
+            <p className="text-[13px] text-muted-foreground"><Trans>No record to update.</Trans></p>
           ) : (
             <div className="space-y-3 max-w-5xl">
               {aMettreAJour.map((r) => (
                 <div key={r.id} className={`rounded-card p-4 transition-colors ${
                   r.hrIdConflict
-                    ? 'bg-[rgba(224,158,42,.18)] dark:bg-[rgba(224,158,42,.1)] border border-[rgba(224,158,42,.45)]'
+                    ? 'bg-warning/15 border border-warning/40'
                     : selected.has(r.id)
                       ? 'bg-white/70 dark:bg-white/10 backdrop-blur-xl border border-white/70 dark:border-white/10 shadow-soft'
                       : 'bg-white/30 dark:bg-white/[.03] border border-ink/5 dark:border-white/5 opacity-60'
@@ -115,9 +116,9 @@ export const LdapVerifyPanel: React.FC<Props> = ({ diff, progress, applying = fa
                     {r.labo !== undefined && (
                       <span title={t`Person present on several directory rows: row for this lab`} className="px-2 py-0.5 rounded-full bg-white/60 dark:bg-white/5 border border-border text-[11px] font-semibold text-muted-foreground">{r.labo || '∅'}</span>
                     )}
-                    <span className="text-[11px] font-mono text-muted-faint">{r.uid} · {r.id}</span>
+                    <span className="text-[11px] font-mono text-muted-foreground">{r.uid} · {r.id}</span>
                     {r.hrIdConflict ? (
-                      <span title={t`The record holds another HR staff number than LDAP. Unchecked by default: check that the uid is the right person before overwriting.`} className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[rgba(224,158,42,.25)] text-warning dark:bg-[rgba(224,158,42,.22)] text-[11px] font-semibold">
+                      <span title={t`The record holds another HR staff number than LDAP. Unchecked by default: check that the uid is the right person before overwriting.`} className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning/25 text-warning text-[11px] font-semibold">
                         <ShieldAlert className="w-3 h-3" /> <Trans>Different staff number</Trans>
                       </span>
                     ) : null}
@@ -126,9 +127,9 @@ export const LdapVerifyPanel: React.FC<Props> = ({ diff, progress, applying = fa
                     {r.changes.map((c, i) => (
                       <div key={i} className="flex flex-wrap items-center gap-2 text-[12px]">
                         <span className="text-[10.5px] font-bold uppercase tracking-[.06em] text-muted-foreground w-32 shrink-0">{c.label}</span>
-                        <span className="px-2 py-0.5 rounded-full bg-[rgba(214,69,69,.12)] text-destructive dark:bg-[rgba(214,69,69,.2)] line-through">{c.before || '∅'}</span>
+                        <span className="px-2 py-0.5 rounded-full bg-destructive/10 text-destructive line-through">{c.before || '∅'}</span>
                         <ArrowRight className="w-3 h-3 text-muted-faint" />
-                        <span className="px-2 py-0.5 rounded-full bg-[rgba(46,160,102,.16)] text-success dark:bg-[rgba(46,160,102,.22)] font-semibold">{c.after}</span>
+                        <span className="px-2 py-0.5 rounded-full bg-success/15 text-success font-semibold">{c.after}</span>
                       </div>
                     ))}
                   </div>
@@ -142,12 +143,12 @@ export const LdapVerifyPanel: React.FC<Props> = ({ diff, progress, applying = fa
           <SectionTitle icon={<UserMinus className="w-4 h-4" />}><Trans>Orphans — record without LDAP uid ({orphelins.length})</Trans></SectionTitle>
           <p className="text-[12.5px] text-muted-foreground mb-2"><Trans>The uid of these records no longer exists in LDAP: probable departure, to check on the record (status, end of employment).</Trans></p>
           {orphelins.length === 0 ? (
-            <p className="text-[13px] text-muted-faint"><Trans>No orphan.</Trans></p>
+            <p className="text-[13px] text-muted-foreground"><Trans>No orphan.</Trans></p>
           ) : (
             <div className="flex flex-wrap gap-2">
               {orphelins.map((o) => (
-                <span key={o.id} className="px-3 py-1 rounded-full bg-white/60 dark:bg-white/5 border border-ink/5 dark:border-white/10 text-[12px] font-semibold text-ink dark:text-[#e7e2d6]">
-                  {o.displayName || '—'} <span className="font-mono font-normal text-muted-faint">({o.uid})</span>
+                <span key={o.id} className="px-3 py-1 rounded-full bg-white/60 dark:bg-white/5 border border-ink/5 dark:border-white/10 text-[12px] font-semibold text-foreground">
+                  {o.displayName || '—'} <span className="font-mono font-normal text-muted-foreground">({o.uid})</span>
                 </span>
               ))}
             </div>
@@ -156,12 +157,11 @@ export const LdapVerifyPanel: React.FC<Props> = ({ diff, progress, applying = fa
       </div>
 
       <footer className="px-4 md:px-7 py-4 border-t border-ink/5 dark:border-white/5 bg-white/60 dark:bg-white/5 backdrop-blur-xl flex flex-wrap items-center justify-between gap-3">
-        <span className="text-[12px] text-muted-faint">{t`Generated on ${generatedAt}`}</span>
-        <button onClick={() => onApply(Array.from(selected))} disabled={applying || running || selected.size === 0}
-          className="inline-flex items-center justify-center gap-2 h-10 px-6 rounded-full font-disp font-semibold text-[13px] bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong shadow-soft transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+        <span className="text-[12px] text-muted-foreground">{t`Generated on ${generatedAt}`}</span>
+        <Button variant="primary" className="px-6" onClick={() => onApply(Array.from(selected))} disabled={applying || running || selected.size === 0}>
           {applying ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           {applying ? t`Writing…` : t`Apply (${selected.size})`}
-        </button>
+        </Button>
       </footer>
     </div>
   );
