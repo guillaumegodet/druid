@@ -15,7 +15,7 @@ import { TASK_GUIDANCE, familyLabel } from '../../lib/followUp';
 import { familyOfTaskType } from '../../lib/followUpFamilies';
 import { taskHeadline } from '../../lib/taskFilters';
 import { PRIMARY_ACTION as PRIMARY, primaryActionOf, secondaryStatusesOf } from '../../lib/taskPanel';
-import { PixelBtn } from './alignAtoms';
+import { Button } from '../ui/button';
 import { AssigneeSelect } from './AssigneeSelect';
 import { DuplicateQualifyPanel, type QualifyMode } from './DuplicateQualifyPanel';
 import { TaskEmailPanel } from './TaskEmailPanel';
@@ -213,18 +213,18 @@ export const TaskPanel: React.FC<Props> = ({
       {primary === 'merge' && onMerge && (
         <div className="flex flex-wrap gap-2">
           {mergePairs.map((p, i) => (
-            <PixelBtn key={p.uids.join('+')} onClick={() => onMerge(p.rowIds)} {...(i === 0 ? PRIMARY : {})}
-              tone={i === 0 ? 'bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong' : undefined}
+            <Button key={p.uids.join('+')} onClick={() => onMerge(p.rowIds)} {...(i === 0 ? PRIMARY : {})}
+              variant={i === 0 ? 'primary' : 'default'}
               title={t`The task closes itself at the next detection, once the records are merged`}>
               <GitMerge className="w-4 h-4" /> {mergePairs.length > 1 ? t`Merge ${p.uids[0]} + ${p.uids[1]}` : t`Open the merge assistant`}
-            </PixelBtn>
+            </Button>
           ))}
         </div>
       )}
       {primary === 'uid_switch' && (!confirmSwitch ? (
-        <PixelBtn onClick={() => setConfirmSwitch(true)} disabled={busy} {...PRIMARY} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong">
+        <Button onClick={() => setConfirmSwitch(true)} disabled={busy} {...PRIMARY} variant="primary">
           <ArrowRightLeft className="w-4 h-4" /> <Trans>Switch to the LDAP uid</Trans>
-        </PixelBtn>
+        </Button>
       ) : (
         <div className="flex flex-col gap-2 rounded-2xl border border-border p-3 bg-white/60 dark:bg-white/5">
           <p className="text-[12px] text-foreground">
@@ -247,9 +247,9 @@ export const TaskPanel: React.FC<Props> = ({
         })} />
       )}
       {primary === 'mark_done' && !pending && (
-        <PixelBtn disabled={busy} onClick={() => changeStatus('fait')} {...PRIMARY} tone="bg-[#1f7a4d] text-white hover:bg-[#186540]">
+        <Button disabled={busy} onClick={() => changeStatus('fait')} {...PRIMARY} variant="success">
           <Trans>Mark as done</Trans>
-        </PixelBtn>
+        </Button>
       )}
 
       {pending && (

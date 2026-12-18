@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { useCompactHeader } from '../../hooks/useCompactHeader';
 import {
-  RefreshCw, RotateCw, Check, Link2, Users, GraduationCap, Briefcase, Save, CheckSquare, Square,
+  RotateCw, Check, Link2, Users, GraduationCap, Briefcase, Save, CheckSquare, Square,
   ChevronDown, ChevronRight, Sparkles, AlertTriangle, Zap, ArrowRight, GitCompare, Shuffle, ExternalLink, CircleStop,
   CircleDashed, CircleHelp, SearchX, UsersRound,
 } from 'lucide-react';
@@ -32,9 +32,11 @@ import type { AlignFamily } from '../../lib/followUpFamilies';
 import { familyLabel } from '../../lib/followUp';
 import { fmtDateTime } from '../../lib/format';
 import {
-  StatCard, ProposalRow, PixelBtn, MatchedBadge, MixedBtn, RejectBtn, MixedSection, ArbitrageCard,
+  StatCard, ProposalRow, MatchedBadge, MixedBtn, RejectBtn, MixedSection, ArbitrageCard,
   IdrefCandidateLine, AlignCandidateLine, ExistingPill,
 } from './alignAtoms';
+import { Button } from '../ui/button';
+import { Spinner } from '../ui/spinner';
 
 /**
  * Unified alignment view (docs/domaines/alignements.md): one row per Annuaire record with
@@ -194,10 +196,10 @@ const RedirectionCard: React.FC<{ r: Redirection; applying: boolean; onUpdatePpn
         </a>
         <div className="flex-1" />
         {onUpdatePpn && (
-          <PixelBtn onClick={() => onUpdatePpn(r)} disabled={applying} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong"
+          <Button onClick={() => onUpdatePpn(r)} disabled={applying} variant="primary"
             title={r.nameMismatch ? t`The replacement record's name differs from the directory — check before updating` : t`Replaces ${r.ppn} with ${r.newPpn} in the IdRef column`}>
             <Save className="w-4 h-4" /> {t`Update`}
-          </PixelBtn>
+          </Button>
         )}
       </div>
       {r.candidate && <div className="mt-2 pl-1"><IdrefCandidateLine c={r.candidate} /></div>}
@@ -674,11 +676,11 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
               t`Records with the « No research duty » box ticked (support staff) — they may hold researcher identifiers, but aligning them is a low priority, as for PhD students`)}
           </div>
           <div className="flex-1" />
-          {canRun && <PixelBtn onClick={confirmRerun} disabled={anyRunning || runNeedsLab} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong"
+          {canRun && <Button onClick={confirmRerun} disabled={anyRunning || runNeedsLab} variant="primary"
             title={runNeedsLab ? t`Choose one of your labs to start a search` : t`Choose the sources, see the number of records and the cost, then start the search on the filtered lab and group`}>
-            {anyRunning ? <RefreshCw className="w-4 h-4 animate-spin" /> : <RotateCw className="w-4 h-4" />}
+            {anyRunning ? <Spinner /> : <RotateCw className="w-4 h-4" />}
             {anyRunning ? t`Search running…` : t`Search everywhere…`}
-          </PixelBtn>}
+          </Button>}
         </div>
         )}
         {!structuresTab && progress && (
@@ -720,7 +722,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
       <div className="flex-1 md:overflow-auto px-4 md:px-7 py-4" data-page-scroll>
         {!diff ? (
           <div className="flex flex-col items-center justify-center py-24 text-muted-faint gap-3">
-            <RefreshCw className="w-8 h-8 animate-spin" />
+            <Spinner className="size-8" />
             <p className="text-[13px] font-semibold text-muted-foreground">{t`Loading the unified view…`}</p>
           </div>
         ) : (
@@ -844,10 +846,10 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
       <footer className="max-md:sticky max-md:bottom-0 max-md:z-20 px-4 md:px-7 py-4 border-t border-ink/5 dark:border-white/5 bg-white/60 dark:bg-white/5 backdrop-blur-xl flex flex-wrap items-center justify-between gap-3">
         <span className="text-[12px] text-muted-faint">{diff ? t`Generated on ${generatedAt}` : ''}</span>
         {onApply && (
-          <PixelBtn onClick={handleApply} disabled={applying || updates.length === 0} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong">
-            {applying ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+          <Button onClick={handleApply} disabled={applying || updates.length === 0} variant="primary">
+            {applying ? <Spinner /> : <Save className="w-4 h-4" />}
             {applying ? t`Writing…` : t`Apply (${updates.length})`}
-          </PixelBtn>
+          </Button>
         )}
       </footer>
       </>

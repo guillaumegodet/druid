@@ -9,7 +9,7 @@ import { DirectoryApi } from '../../lib/directoryApi';
 import { apiErrorText } from '../../lib/apiErrors';
 import { formatFuzzyDate, normalizeFuzzyDate, todayIso } from '../../lib/dates';
 import { fmtDate, fmtNumber } from '../../lib/format';
-import { PixelBtn } from '../researchers/alignAtoms';
+import { Button } from '../ui/button';
 
 interface Props {
   lab: string;
@@ -178,9 +178,9 @@ export const ConfirmListModal: React.FC<Props> = ({ lab, onClose, onWritten }) =
                                   placeholder={t`YYYY, YYYY-MM or YYYY-MM-DD`} aria-label={t`End of membership`} aria-invalid={!!endDate && !end}
                                   className="input-soft !h-9 w-full" />
                                 <div className="flex items-center gap-1.5">
-                                  <PixelBtn disabled={busy || !end} onClick={() => declareDeparture(x)} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink">
+                                  <Button disabled={busy || !end} onClick={() => declareDeparture(x)} variant="primary">
                                     <Trans>Record</Trans>
-                                  </PixelBtn>
+                                  </Button>
                                   <button className="text-[12px] text-muted-foreground hover:underline" disabled={busy}
                                     onClick={() => { setDeparting(null); setEndDate(''); }}><Trans>Cancel</Trans></button>
                                 </div>
@@ -210,9 +210,9 @@ export const ConfirmListModal: React.FC<Props> = ({ lab, onClose, onWritten }) =
               <button disabled={busy || page >= pages - 1} onClick={() => setPage(page + 1)} aria-label={t`Next page`} className="p-1 rounded-full hover:bg-ink/5 disabled:opacity-40"><ChevronRight className="w-4 h-4" /></button>
               <span><Plural value={rows.length} one="# membership" other="# memberships" /></span>
             </div>
-            <PixelBtn disabled={busy || pickedCount === 0} onClick={confirmPicked} tone="bg-[#1f7a4d] text-white hover:bg-[#186540]">
+            <Button disabled={busy || pickedCount === 0} onClick={confirmPicked} variant="success">
               <ShieldCheck className="w-4 h-4" /> <Plural value={pickedCount} _0="Confirm the ticked rows" one="Confirm the ticked row" other="Confirm the # ticked rows" />
-            </PixelBtn>
+            </Button>
           </footer>
         )}
       </div>

@@ -52,10 +52,13 @@
     "build:seed": "mkdir -p scripts/.build && esbuild scripts/seed_demo_pg.ts --bundle --platform=node --format=cjs --external:pg-native --log-override:empty-import-meta=silent --outfile=scripts/.build/seed_demo_pg.cjs --log-level=warning"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
     "@lingui/core": "^6.12.0",
     "@lingui/message-utils": "^6.12.0",
     "@lingui/react": "^6.12.0",
     "amqplib": "^2.4.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "dbmate": "^2.38.2",
     "dotenv": "^18.0.10",
     "echarts": "^6.0.0",
@@ -72,6 +75,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "svg2pdf.js": "^2.9.0",
+    "tailwind-merge": "^3.7.3",
     "unpdf": "2.2.3",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
     "zod": "^4.6.7"

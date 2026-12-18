@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AlertTriangle, Check, CheckSquare, ChevronDown, ChevronRight, CircleHelp, CircleStop, ExternalLink, Link2, RefreshCw, RotateCw,
+  AlertTriangle, Check, CheckSquare, ChevronDown, ChevronRight, CircleHelp, CircleStop, ExternalLink, Link2, RotateCw,
   Save, SearchX, Sparkles, Square, UsersRound, X,
 } from 'lucide-react';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
@@ -10,9 +10,11 @@ import { numberLocale } from '../../lib/i18n';
 import { getTenantInfo, hasCapability } from '../../lib/auth';
 import { STRUCTURE_ID_META, type StructureIdType } from '../../lib/structures/identifiers';
 import { isActionable, type StructureAlignCell, type StructureAlignOverview, type StructureAlignRow, type StructureCandidateView, type StructureCellStatus } from '../../lib/structures/alignView';
-import { PixelBtn, StatCard } from '../researchers/alignAtoms';
+import { StatCard } from '../researchers/alignAtoms';
+import { Button } from '../ui/button';
 import { DashboardBuildBar } from './DashboardBuildBar';
 import { fmtDateTime } from '../../lib/format';
+import { Spinner } from '../ui/spinner';
 
 /**
  * « Structures » tab of the alignment page (docs/domaines/saas.md): one row per lab (the only
@@ -335,14 +337,14 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
         <div className="flex-1" />
         {canRun && (
           <>
-            <PixelBtn onClick={() => run({ mode: 'search' })} disabled={running} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong"
+            <Button onClick={() => run({ mode: 'search' })} disabled={running} variant="primary"
               title={t`Reads RNSR, ROR, HAL, OpenAlex, IdRef and Wikidata for the structures not searched yet (bridges from the known identifiers first, then a search by name)`}>
-              {running ? <RefreshCw className="w-4 h-4 animate-spin" /> : <RotateCw className="w-4 h-4" />}
+              {running ? <Spinner /> : <RotateCw className="w-4 h-4" />}
               {running ? t`Search running…` : t`Find missing identifiers`}
-            </PixelBtn>
-            <PixelBtn onClick={() => run({ mode: 'verify', force: '1' })} disabled={running} title={t`Reads the records of every confirmed identifier: missing, closed or contradicted records become conflicts`}>
+            </Button>
+            <Button onClick={() => run({ mode: 'verify', force: '1' })} disabled={running} title={t`Reads the records of every confirmed identifier: missing, closed or contradicted records become conflicts`}>
               <Check className="w-4 h-4" /> {t`Check existing ones`}
-            </PixelBtn>
+            </Button>
           </>
         )}
       </div>
@@ -360,7 +362,7 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
       <div className="flex-1 md:overflow-auto px-4 md:px-7 py-4" data-page-scroll>
         {error && <p className="text-[13px] font-semibold text-[#b3441f] dark:text-[#e08a6a] mb-4">{error}</p>}
         {!overview && !error ? (
-          <div className="flex flex-col items-center justify-center py-24 text-muted-faint gap-3"><RefreshCw className="w-8 h-8 animate-spin" /><p className="text-[13px] font-semibold text-muted-foreground">{t`Loading the structures…`}</p></div>
+          <div className="flex flex-col items-center justify-center py-24 text-muted-faint gap-3"><Spinner className="size-8" /><p className="text-[13px] font-semibold text-muted-foreground">{t`Loading the structures…`}</p></div>
         ) : overview && (
           <>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
@@ -449,10 +451,10 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
       <footer className="max-md:sticky max-md:bottom-0 max-md:z-20 px-4 md:px-7 py-4 border-t border-ink/5 dark:border-white/5 bg-white/60 dark:bg-white/5 backdrop-blur-xl flex flex-wrap items-center justify-between gap-3">
         <span className="text-[12px] text-muted-faint">{generatedAt ? t`Last search on ${generatedAt}` : overview ? t`No search run yet` : ''}</span>
         {writable && (
-          <PixelBtn onClick={apply} disabled={busy || selected.size === 0} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong">
-            {busy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+          <Button onClick={apply} disabled={busy || selected.size === 0} variant="primary">
+            {busy ? <Spinner /> : <Save className="w-4 h-4" />}
             {busy ? t`Writing…` : t`Confirm (${selected.size})`}
-          </PixelBtn>
+          </Button>
         )}
       </footer>
     </>

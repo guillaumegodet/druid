@@ -19446,3 +19446,7 @@ msgstr "identité mêlée, signalée le {on}"
 #: lib/fieldConflicts.ts
 msgid "mixed identity"
 msgstr "identité mêlée"
+
+#: components/researchers/ResearcherIcons.tsx:14
+msgid "No identifier"
+msgstr "Aucun identifiant"

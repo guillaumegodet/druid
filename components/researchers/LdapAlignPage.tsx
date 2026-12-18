@@ -1,6 +1,6 @@
 import React from 'react';
 import { useCompactHeader } from '../../hooks/useCompactHeader';
-import { UserSearch, RefreshCw, RotateCw, UserPlus } from 'lucide-react';
+import { UserSearch, RotateCw, UserPlus } from 'lucide-react';
 import type { LdapCandidatesDiff, LdapDiff, LdapResolved } from '../../lib/gristService';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { msg } from '@lingui/core/macro';
@@ -9,10 +9,11 @@ import { LdapCandidatesPage, LdapCandProgress } from './LdapCandidatesPage';
 import { LdapVerifyPanel, LdapRunProgress } from './LdapVerifyPanel';
 import { LdapMovesPanel } from './LdapMovesPanel';
 import type { LdapDeparture } from '../../lib/ldapMoves';
-import { PixelBtn } from './alignAtoms';
+import { Button } from '../ui/button';
 import { HelpButton } from '../HelpButton';
 import { VIEW_HELP } from '../../lib/helpLinks';
 import { ViewState, Researcher, Structure } from '../../types';
+import { Spinner } from '../ui/spinner';
 
 /**
  * Two-tab LDAP alignment (docs/domaines/ldap.md), same template as
@@ -110,11 +111,11 @@ export const LdapAlignPage: React.FC<Props> = ({ mode, onModeChange, candDiff, c
           ))}
           <div className="flex-1" />
           {mode === 'verify' && (
-            <PixelBtn onClick={onRerunLdap} disabled={running} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong"
+            <Button onClick={onRerunLdap} disabled={running} variant="primary"
               title={t`Re-reads LDAP (~93,000 accounts, in the background) then recomputes the comparison with the Directory`}>
-              {running ? <RefreshCw className="w-4 h-4 animate-spin" /> : <RotateCw className="w-4 h-4" />}
+              {running ? <Spinner /> : <RotateCw className="w-4 h-4" />}
               {running ? (ldapProgress?.phase === 'fields' ? t`Storing the LDAP values in the records…` : t`Syncing… ${ldapProgress?.done ?? 0}/${ldapProgress?.total ?? '?'}`) : t`Re-run the LDAP sync`}
-            </PixelBtn>
+            </Button>
           )}
         </div>
       </header>

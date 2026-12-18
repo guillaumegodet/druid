@@ -9,6 +9,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { LEVEL_LABELS, LEVEL_LONG_LABELS, STRUCTURE_STATUS_LABELS } from '../lib/structureLabels';
 import { HelpButton } from './HelpButton';
 import { VIEW_HELP } from '../lib/helpLinks';
+import { Badge } from './ui/badge';
 
 /** Props of the StructureList component */
 interface StructureListProps {
@@ -183,12 +184,10 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
     const isActive = status === 'ACTIVE' || status === StructureStatus.ACTIVE;
     const label = STRUCTURE_STATUS_LABELS[status as StructureStatus];
     return (
-      <span className={isActive
-        ? 'status-pill-internal'
-        : 'inline-flex items-center gap-1.5 h-7 px-3 rounded-full text-xs font-semibold bg-[rgba(59,91,219,.12)] text-[#3b5bdb] dark:bg-[rgba(59,91,219,.25)] dark:text-[#9db1f2]'}>
-        {isActive ? <CheckCircle className="w-3 h-3" /> : ''}
+      <Badge variant={isActive ? 'success' : 'info'}>
+        {isActive ? <CheckCircle /> : ''}
         {label ? t(label) : status}
-      </span>
+      </Badge>
     );
   };
 

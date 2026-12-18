@@ -12,7 +12,7 @@ import { DirectoryApi } from '../../lib/directoryApi';
 import { apiErrorText } from '../../lib/apiErrors';
 import { formatFuzzyDate } from '../../lib/dates';
 import { fmtNumber } from '../../lib/format';
-import { PixelBtn } from '../researchers/alignAtoms';
+import { Button } from '../ui/button';
 
 /** Rows saved at once in the table entry. */
 const PAGE_SIZE = 8;
@@ -194,9 +194,9 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
             </div>
             <div className="flex items-center gap-2">
               {invalid && <span className="text-[12px] text-[#b4412c] dark:text-[#ff9b85]"><Trans>A value is not valid: correct it or empty it.</Trans></span>}
-              <PixelBtn disabled={busy || invalid || !toSave.length} onClick={savePage} tone="bg-[#1f7a4d] text-white hover:bg-[#186540]">
+              <Button disabled={busy || invalid || !toSave.length} onClick={savePage} variant="success">
                 <Check className="w-4 h-4" /> <Trans>Save this page</Trans>
-              </PixelBtn>
+              </Button>
             </div>
           </footer>
         )}
@@ -228,9 +228,9 @@ const ProposalGroupRow: React.FC<{
         <button className="text-[12px] text-muted-foreground hover:underline" onClick={() => setOpen(!open)}>
           {open ? <Trans>Hide the list</Trans> : <Trans>See the list</Trans>}
         </button>
-        <PixelBtn disabled={busy || !ids.length} onClick={() => onConfirm(ids)} tone="bg-[#1f7a4d] text-white hover:bg-[#186540]">
+        <Button disabled={busy || !ids.length} onClick={() => onConfirm(ids)} variant="success">
           <Trans>Confirm the {count}</Trans>
-        </PixelBtn>
+        </Button>
       </div>
       {open && (
         <ul className="mt-2 max-h-56 overflow-auto grid sm:grid-cols-2 gap-x-4 gap-y-0.5 text-[12.5px]">

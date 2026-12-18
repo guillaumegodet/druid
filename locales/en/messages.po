@@ -19446,3 +19446,7 @@ msgstr "mixed identity, reported on {on}"
 #: lib/fieldConflicts.ts
 msgid "mixed identity"
 msgstr "mixed identity"
+
+#: components/researchers/ResearcherIcons.tsx:14
+msgid "No identifier"
+msgstr "No identifier"

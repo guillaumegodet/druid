@@ -14,7 +14,7 @@ import { ArrivalFields } from '../followUp/ArrivalFields';
 import { GristService } from '../../lib/gristService';
 import { apiErrorText } from '../../lib/apiErrors';
 import { SHORT_DATE_TIME, fmtDateTime } from '../../lib/format';
-import { PixelBtn } from './alignAtoms';
+import { Button } from '../ui/button';
 import { PRIMARY_ACTION } from '../../lib/taskPanel';
 
 interface Props {
@@ -140,13 +140,13 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
           {dateField(<Trans>Departure date</Trans>, confirmDeparture)}
           {noRow}
           <div className="flex flex-wrap gap-2">
-            <PixelBtn disabled={busy || !value || !canWriteEnd} onClick={confirmDeparture} {...PRIMARY_ACTION}
-              tone="bg-[#1f7a4d] text-white hover:bg-[#186540]">
+            <Button disabled={busy || !value || !canWriteEnd} onClick={confirmDeparture} {...PRIMARY_ACTION}
+              variant="success">
               <CalendarCheck className="w-4 h-4" /> <Trans>Confirm the departure</Trans>
-            </PixelBtn>
-            <PixelBtn disabled={busy} onClick={() => run(() => onTransition(task.id, 'abandonnee', { resolution: t`Still in the lab` }))}>
+            </Button>
+            <Button disabled={busy} onClick={() => run(() => onTransition(task.id, 'abandonnee', { resolution: t`Still in the lab` }))}>
               <Trans>Still in the lab</Trans>
-            </PixelBtn>
+            </Button>
           </div>
         </>
       )}
@@ -155,52 +155,51 @@ export const TaskFollowUpActions: React.FC<Props> = ({ task, researcher, onTrans
           {dateField(<Trans>Leaves the lab on</Trans>, doctorLeaves)}
           {noRow}
           <div className="flex flex-wrap gap-2">
-            <PixelBtn disabled={busy || !value || !canWriteEnd} onClick={doctorLeaves} {...PRIMARY_ACTION}
-              tone="bg-[#1f7a4d] text-white hover:bg-[#186540]">
+            <Button disabled={busy || !value || !canWriteEnd} onClick={doctorLeaves} {...PRIMARY_ACTION}
+              variant="success">
               <CalendarCheck className="w-4 h-4" /> <Trans>Leaves the lab</Trans>
-            </PixelBtn>
-            <PixelBtn disabled={busy} onClick={onOpenResearcher}
+            </Button>
+            <Button disabled={busy} onClick={onOpenResearcher}
               title={t`Post-doc, ATER, lecturer…: change the employment type and the grade on the record; the task closes itself once the record no longer says PhD student`}>
               <UserRound className="w-4 h-4" /> <Trans>Stays: change the status on the record</Trans>
-            </PixelBtn>
+            </Button>
           </div>
         </>
       )}
       {action === 'still_here' && onWritten && (
         <div className="flex flex-wrap gap-2">
-          <PixelBtn disabled={busy} onClick={() => run(() => onTransition(task.id, 'fait', { resolution: t`Gone: the end date is right` }))} {...PRIMARY_ACTION}
-            tone="bg-[#1f7a4d] text-white hover:bg-[#186540]">
+          <Button disabled={busy} onClick={() => run(() => onTransition(task.id, 'fait', { resolution: t`Gone: the end date is right` }))} {...PRIMARY_ACTION} variant="success">
             <Trans>Gone: the end date is right</Trans>
-          </PixelBtn>
-          <PixelBtn disabled={busy} onClick={onOpenResearcher}
+          </Button>
+          <Button disabled={busy} onClick={onOpenResearcher}
             title={t`Back in the lab, or end entered too early: correct the membership on the record (new membership with its arrival date, or end date)`}>
             <UserRound className="w-4 h-4" /> <Trans>Still here or back: correct the record</Trans>
-          </PixelBtn>
+          </Button>
         </div>
       )}
       {action === 'arrival' && onWritten && (!membership || !draft ? (
         <div className="flex flex-wrap items-center gap-2">
           <p className="text-[12px] text-muted-foreground"><Trans>Membership not found among the loaded records: complete it on the record.</Trans></p>
-          <PixelBtn disabled={busy} onClick={onOpenResearcher}><UserRound className="w-4 h-4" /> <Trans>Open the record</Trans></PixelBtn>
+          <Button disabled={busy} onClick={onOpenResearcher}><UserRound className="w-4 h-4" /> <Trans>Open the record</Trans></Button>
         </div>
       ) : gaps.length ? (
         <>
           <ArrivalFields draft={draft} onChange={setDraft} fields={gaps} teams={teams} disabled={busy} />
           <div>
-            <PixelBtn disabled={busy || !completionOf(draft, gaps, teams)} {...PRIMARY_ACTION} tone="bg-[#1f7a4d] text-white hover:bg-[#186540]"
+            <Button disabled={busy || !completionOf(draft, gaps, teams)} {...PRIMARY_ACTION} variant="success"
               onClick={() => run(async () => {
                 await DirectoryApi.completeMembership({ membershipId, ...completionOf(draft, gaps, teams)! });
                 await onTransition(task.id, 'fait', { resolution: t`Arrival completed` });
                 onWritten();
               })}>
               <UserCheck className="w-4 h-4" /> <Trans>Save the arrival</Trans>
-            </PixelBtn>
+            </Button>
           </div>
         </>
       ) : (
         <div className="flex flex-wrap items-center gap-2">
           <p className="text-[12px] text-muted-foreground"><Trans>Nothing left to complete on this membership.</Trans></p>
-          <PixelBtn disabled={busy} onClick={() => run(() => onTransition(task.id, 'fait', { resolution: t`Arrival completed` }))} {...PRIMARY_ACTION}><Trans>Close the task</Trans></PixelBtn>
+          <Button disabled={busy} onClick={() => run(() => onTransition(task.id, 'fait', { resolution: t`Arrival completed` }))} {...PRIMARY_ACTION}><Trans>Close the task</Trans></Button>
         </div>
       ))}
       {correspondent && (unknown === null ? (

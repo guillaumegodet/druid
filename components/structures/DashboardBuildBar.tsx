@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { BarChart3, CircleStop, RefreshCw } from 'lucide-react';
+import { BarChart3, CircleStop } from 'lucide-react';
 import { useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import type { StructureAlignOverview, StructureAlignRow } from '../../lib/structures/alignView';
-import { PixelBtn } from '../researchers/alignAtoms';
+import { Button } from '../ui/button';
 import { fmtDateTime } from '../../lib/format';
+import { Spinner } from '../ui/spinner';
 
 /**
  * First build of the dashboards of a tenant (docs/domaines/saas.md): the provisioning no
@@ -106,17 +107,17 @@ export const DashboardBuildBar: React.FC<{ overview: StructureAlignOverview; onT
           <CircleStop className="w-3 h-3" /> {t`Stop`}
         </button>
       )}
-      <PixelBtn onClick={start} disabled={busy || running || ready === 0} tone="bg-ink text-white hover:bg-black dark:bg-accent dark:text-ink dark:hover:bg-accent-strong"
+      <Button onClick={start} disabled={busy || running || ready === 0} variant="primary"
         title={t`Harvests the publications of the ready labs (OpenAlex, HAL, BSO) and builds their dashboards; several minutes per lab`}>
-        {running || busy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <BarChart3 className="w-4 h-4" />}
+        {running || busy ? <Spinner /> : <BarChart3 className="w-4 h-4" />}
         {job?.status === 'done' ? t`Rebuild the dashboards` : t`Build the dashboards`}
-      </PixelBtn>
+      </Button>
     </div>
       {running && job && (
         <div className="mt-3 pt-3 border-t border-border" role="status" aria-live="polite">
           <div className="flex flex-wrap items-baseline justify-between gap-2 font-semibold text-foreground">
             <span className="inline-flex items-center gap-2">
-              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+              <Spinner className="size-3.5" />
               {job.status === 'queued'
                 ? t`Queued: the computing server picks it up within a few seconds.`
                 : p.total

@@ -4,6 +4,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { canSeeAdmin, getUserInfo, logout } from '../lib/auth';
 import { currentLocale, setLocale, type Locale } from '../lib/i18n';
 import { helpUrl } from '../lib/helpLinks';
+import { Separator } from './ui/separator';
 
 // « My account » menu: the account-level functions (Administration, help centre, language, theme,
 // logout) gathered behind one button. Same content in two shapes: a dropdown anchored to the
@@ -88,7 +89,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ isAdminActive, onOpe
         </div>
       </div>
 
-      <div className="my-1 border-t border-ink/5 dark:border-white/10" />
+      <Separator className="my-1" />
 
       {canSeeAdmin() && (
         <button
@@ -140,7 +141,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ isAdminActive, onOpe
       {/* Anonymous visitor (public read-only instance): no session to close. */}
       {!userInfo?.anonymous && (
         <>
-          <div className="my-1 border-t border-ink/5 dark:border-white/10" />
+          <Separator className="my-1" />
           <button onClick={() => logout()} className={`${rowCls} font-medium text-destructive hover:bg-[rgba(214,69,69,.1)]`}>
             <LogOut className="w-5 h-5" />
             <span><Trans>Log out</Trans></span>

@@ -13,6 +13,11 @@ données à exécuter au déploiement).
 ## [Non publié]
 
 ### Modifié
+- **Premiers composants communs** (boutons, pastilles, cartes, champs, case à cocher) dans les pages d'alignement,
+  « À traiter », le formulaire de tâche, les listes du personnel et des structures et le menu « Mon compte ».
+  Apparence inchangée, à trois détails près : les boutons des pages d'alignement et des tâches perdent leur légère
+  ombre, la case « Seulement les laboratoires sans correspondant » (Administration › Gestion des droits) est
+  dessinée aux couleurs de Druid, et « Aucun statut » est plus lisible.
 - **Interface construite avec Tailwind 4** (au lieu de Tailwind 3). Aucun changement visible attendu : la palette, les
   hauteurs de ligne, les bordures et le comportement du mode sombre de Tailwind 3 sont conservés. La configuration
   du thème est passée de `tailwind.config.js` à `index.css` ; `postcss`, `autoprefixer` et `postcss.config.js` sont
@@ -25,6 +30,7 @@ données à exécuter au déploiement).
   sombre). Le clic à la souris ne change pas.
 
 ### Corrigé
+- **Liste du personnel : « Aucun identifiant » s'affichait en français dans l'interface anglaise.**
 - **Mentions dans les médias : couleur ambre manquante.** Dans Tableau de bord › Veille, la mention sélectionnée
   n'était pas encadrée et le badge « en attente » n'avait pas de fond ; dans Administration › Sources médias, la
   pastille « à surveiller » était invisible. La couleur `pixel-amber`, utilisée mais jamais définie, est remplacée

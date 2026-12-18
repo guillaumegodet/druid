@@ -11,7 +11,7 @@ import { DirectoryApi } from '../../lib/directoryApi';
 import { GristService } from '../../lib/gristService';
 import { apiErrorText } from '../../lib/apiErrors';
 import { todayIso } from '../../lib/dates';
-import { PixelBtn } from '../researchers/alignAtoms';
+import { Button } from '../ui/button';
 import { ArrivalFields } from './ArrivalFields';
 
 interface Props {
@@ -102,10 +102,10 @@ export const ArrivalAttachModal: React.FC<Props> = ({ arrival, labs, structures,
           {error && <p className="text-[12px] text-[#b4412c] dark:text-[#ff9b85]">{error}</p>}
         </div>
         <footer className="flex justify-end gap-2 px-6 py-4 border-t border-ink/5 dark:border-white/5">
-          <PixelBtn disabled={busy} onClick={onClose}><Trans>Cancel</Trans></PixelBtn>
-          <PixelBtn disabled={busy || !completion} onClick={attach} tone="bg-[#1f7a4d] text-white hover:bg-[#186540]">
+          <Button disabled={busy} onClick={onClose}><Trans>Cancel</Trans></Button>
+          <Button disabled={busy || !completion} onClick={attach} variant="success">
             <UserCheck className="w-4 h-4" /> <Trans>Attach</Trans>
-          </PixelBtn>
+          </Button>
         </footer>
       </div>
     </div>,
