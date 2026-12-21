@@ -20122,10 +20122,6 @@ msgstr "The voice recognition stopped: try again."
 msgid "Listening… the text appears in the field, which you can correct before sending. Nothing leaves this computer."
 msgstr "Listening… the text appears in the field, which you can correct before sending. Nothing leaves this computer."
 
-#: components/chat/MicButton.tsx:52
-msgid "Preparing voice recognition for this language (one-time download)…"
-msgstr "Preparing voice recognition for this language (one-time download)…"
-
 #: components/design/DesignPage.tsx:122
 #: components/design/DesignPage.tsx:152
 msgid "Druid design system"
@@ -20372,3 +20368,19 @@ msgstr "Delete the group?"
 #: components/design/DesignPage.tsx:405
 msgid "The user has to answer: a click outside does not close this window."
 msgstr "The user has to answer: a click outside does not close this window."
+
+#: components/chat/MicButton.tsx:20
+msgid "Transcribing…"
+msgstr "Transcribing…"
+
+#: components/chat/MicButton.tsx:55
+msgid "Preparing voice recognition on this computer (a download the first time)…"
+msgstr "Preparing voice recognition on this computer (a download the first time)…"
+
+#: components/chat/MicButton.tsx:56
+msgid "Downloading voice recognition: {percent} %"
+msgstr "Downloading voice recognition: {percent} %"
+
+#: components/chat/MicButton.tsx:58
+msgid "Transcribing on this computer…"
+msgstr "Transcribing on this computer…"

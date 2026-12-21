@@ -1,6 +1,6 @@
 import path from 'path';
 import { createRequire } from 'module';
-import { defineConfig } from 'vite';
+import { defaultClientConditions, defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { lingui } from '@lingui/vite-plugin';
 import tailwindcss from '@tailwindcss/vite';
@@ -56,7 +56,11 @@ export default defineConfig(() => {
       resolve: {
         alias: {
           '@': path.resolve(__dirname, '.'),
-        }
+        },
+        // onnxruntime-web (Whisper of the voice input, lib/voice/whisper.worker.ts) without its 27 MB WebAssembly file
+        // in the bundle: the worker loads it from /voice-models/ (scripts/voice/fetch_voice_models.cjs), and Cloudflare
+        // Pages refuses files over 25 MiB.
+        conditions: ['onnxruntime-web-use-extern-wasm', ...defaultClientConditions],
       }
     };
 });

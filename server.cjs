@@ -4261,6 +4261,17 @@ for (const cacheFile of ['ldap_status_cache.json', 'ldap_candidates_cache.json',
     }
   });
 }
+// Voice input through Whisper in the browser (lib/voice/whisperSpeech.ts): the models and the WebAssembly runtime,
+// downloaded once by scripts/voice/fetch_voice_models.cjs, served only when HAS_VOICE is on. A missing file answers 404,
+// never the application page.
+const VOICE_MODELS_DIR = path.resolve(process.env.VOICE_MODELS_DIR || path.join(__dirname, 'voice-models'));
+app.use('/voice-models', CAPABILITIES.HAS_VOICE && fs.existsSync(VOICE_MODELS_DIR)
+  ? express.static(VOICE_MODELS_DIR, {
+    maxAge: '30d',
+    fallthrough: false,
+    setHeaders: (res, file) => { if (path.basename(file) === 'manifest.json') res.set('Cache-Control', 'no-cache'); },
+  })
+  : (req, res) => res.sendStatus(404));
 app.use(express.static(path.join(__dirname, 'dist')));
 
 app.get('/{*splat}', (req, res) => {

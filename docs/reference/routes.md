@@ -389,7 +389,7 @@ qui précède la route, quand il y en a un.
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
 | GET | `/${cacheFile}` |  | `server.cjs:4245` |
-| GET | `/{*splat}` |  | `server.cjs:4266` |
+| GET | `/{*splat}` |  | `server.cjs:4277` |
 
 ## Pages Functions (cible Cloudflare)
 
