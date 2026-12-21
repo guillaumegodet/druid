@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.13.0] — 2026-12-21
+
 ### Ajouté
 - **Page `/design`** : couleurs, typographie et composants partagés de l'interface, dans leurs variantes, en clair
   et en sombre, pour vérifier le design system sur une instance ou la démo. Le site technique gagne une page
