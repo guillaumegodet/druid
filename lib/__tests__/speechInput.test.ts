@@ -25,10 +25,12 @@ function setup(availability: SpeechAvailability, initial = '', installs = true) 
   const fake = fakeEngine(availability, installs);
   let text = initial;
   const states: SpeechInputState[] = [];
+  const done: string[] = [];
   const input = createSpeechInput({
     engine: fake.engine, lang: 'fr-FR', getText: () => text, setText: (t) => { text = t; }, onState: (s) => states.push(s),
+    onDone: (t) => done.push(t),
   });
-  return { ...fake, input, states, text: () => text };
+  return { ...fake, input, states, done, text: () => text };
 }
 
 describe('voice input', () => {
@@ -98,6 +100,37 @@ describe('voice input', () => {
     expect(t.text()).toBe('ouvre la fiche');
     expect(t.calls.abort).toBe(1);
     expect(t.states.at(-1)).toEqual({ phase: 'idle' });
+  });
+
+  it('sends the whole field once the phrase is over, by itself or by a click', async () => {
+    const t = setup('available', 'Filtre');
+    await t.input.toggle();
+    t.speak().onFinal('les tâches du LS2N');
+    t.speak().onEnd();
+    expect(t.done).toEqual(['Filtre les tâches du LS2N']);
+    const clicked = setup('available');
+    await clicked.input.toggle();
+    clicked.speak().onFinal('ouvre la fiche');
+    await clicked.input.toggle();
+    expect(clicked.done).toEqual(['ouvre la fiche']);
+  });
+
+  it('sends nothing when nothing was heard, after an error or when cancelled', async () => {
+    const silent = setup('available', 'texte tapé');
+    await silent.input.toggle();
+    silent.speak().onEnd();
+    expect(silent.done).toEqual([]);
+    const failed = setup('available');
+    await failed.input.toggle();
+    failed.speak().onFinal('ouvre');
+    failed.speak().onError('audio-capture');
+    failed.speak().onEnd();
+    expect(failed.done).toEqual([]);
+    const cancelled = setup('available');
+    await cancelled.input.toggle();
+    cancelled.speak().onFinal('ouvre la fiche');
+    cancelled.input.cancel();
+    expect(cancelled.done).toEqual([]);
   });
 
   it('maps the language and the error codes', () => {

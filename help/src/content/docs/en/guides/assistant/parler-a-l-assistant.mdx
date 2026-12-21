@@ -15,7 +15,7 @@ import QuiOu from '../../../../../components/QuiOu.astro';
 
 On the **This page** tab of the assistant, you can **dictate** a request instead of typing it, and **listen** to the
 answers. Everything happens on your computer: the sound is sent to no service and nothing is recorded. The dictated
-text becomes an ordinary message, which you read again before sending it (see
+text is sent like a typed message (see
 [Ask the assistant to act on the screen](/en/guides/assistant/agir-sur-l-ecran/)).
 
 ## Dictate a request
@@ -24,10 +24,12 @@ text becomes an ordinary message, which you read again before sending it (see
 2. The first time, the browser asks to use the microphone: allow it for this site.
 3. Speak. The text shows in the field. Listening stops at the end of the sentence, or when you click the microphone
    again.
-4. Correct the text if needed, then send it.
+4. The message is sent at once, as if you had pressed **Enter**. What you had already typed in the field is sent
+   with it.
 
-A dictated proper name or identifier is sometimes misheard: read it before sending. A write to the database is
-always confirmed **by a click** on **Apply**, never by voice.
+A dictated proper name or identifier is sometimes misheard: check it in the message sent, and rephrase if the
+assistant picked the wrong person. A write to the database is always confirmed **by a click** on **Apply**, never by
+voice.
 
 ### Depending on the browser
 

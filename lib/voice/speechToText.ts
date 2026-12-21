@@ -4,8 +4,8 @@
  * recognition built into the browser on the device (lib/voice/onDeviceSpeech.ts) and Whisper in a worker
  * (lib/voice/whisperSpeech.ts) for the other browsers.
  * Whatever the engine, the speech stays on the device: an engine that would send it to a service (the classic Web
- * Speech API of Chrome or Edge) is never used. The transcript lands in the input field, which the person can edit
- * before sending; nothing is recorded.
+ * Speech API of Chrome or Edge) is never used. The transcript lands in the input field and, once the phrase is over,
+ * is sent like a typed message (`onDone`); nothing is recorded. A write still waits for a click on « Apply ».
  *
  * `createSpeechInput` is the controller of the microphone button, free of React and of the browser so it is tested
  * with a simulated engine (lib/__tests__/speechInput.test.ts).
@@ -71,6 +71,9 @@ export interface SpeechInputOptions {
   getText: () => string;
   setText: (text: string) => void;
   onState: (state: SpeechInputState) => void;
+  /** Listening is over by itself or by a click and something was heard: the whole text of the field, to send.
+   * Not called after a cancel or an error. */
+  onDone?: (text: string) => void;
 }
 
 export interface SpeechInput {
@@ -82,7 +85,7 @@ export interface SpeechInput {
   cancel: () => void;
 }
 
-export function createSpeechInput({ engine, lang, getText, setText, onState }: SpeechInputOptions): SpeechInput {
+export function createSpeechInput({ engine, lang, getText, setText, onState, onDone }: SpeechInputOptions): SpeechInput {
   let availability: SpeechAvailability | null = null;
   let state: SpeechInputState = { phase: 'idle' };
   let session: SpeechSession | null = null;
@@ -118,8 +121,11 @@ export function createSpeechInput({ engine, lang, getText, setText, onState }: S
       },
       onTranscribing: () => { if (session) set({ phase: 'transcribing' }); },
       onEnd: () => {
+        const ended = state.phase === 'listening' || state.phase === 'transcribing';
+        const done = ended && session !== null && heard !== '';
         session = null;
-        if (state.phase === 'listening' || state.phase === 'transcribing') set({ phase: 'idle' });
+        if (ended) set({ phase: 'idle' });
+        if (done) onDone?.(joinText(base, heard));
       },
     };
     try {
