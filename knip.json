@@ -9,6 +9,7 @@
   ],
   "project": ["**/*.{ts,tsx,js,cjs,mjs,css}"],
   "ignore": ["help/**", "docs-site/**", "instances/**"],
+  "ignoreBinaries": ["espeak-ng"],
   "ignoreExportsUsedInFile": { "interface": true, "type": true },
   "rules": { "enumMembers": "off" }
 }

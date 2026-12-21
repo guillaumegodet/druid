@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-// Downloads the files of the voice input that runs Whisper in the browser (lib/voice/whisperSpeech.ts) into
-// VOICE_MODELS_DIR (default ./voice-models), which server.cjs serves at /voice-models/ when HAS_VOICE is on:
-//   - the Whisper models, from Hugging Face at pinned revisions: whisper-base for WebGPU (encoder fp16, decoder q4)
-//     and whisper-tiny for WebAssembly (q8), about 210 MB together;
+// Downloads the files of the voice of the assistant into VOICE_MODELS_DIR (default ./voice-models), which server.cjs
+// serves at /voice-models/ when HAS_VOICE is on:
+//   - the Whisper models of the voice input (lib/voice/whisperSpeech.ts), from Hugging Face at pinned revisions:
+//     whisper-base for WebGPU (encoder fp16, decoder q4) and whisper-tiny for WebAssembly (q8), about 210 MB together;
+//   - the Piper voice that reads the answers aloud (lib/voice/piperSpeech.ts), French « siwis » (about 63 MB): model,
+//     configuration and model card (licence of the recordings: CC BY 4.0);
 //   - the WebAssembly runtime of onnxruntime-web, at the version of package-lock.json (about 27 MB): too big for
 //     dist/ (Cloudflare Pages refuses files over 25 MiB), and never loaded from a CDN by the browser;
 //   - manifest.json, which tells the browser what is there.
@@ -36,6 +38,13 @@ const CONFIG_FILES = [
   'config.json', 'generation_config.json', 'preprocessor_config.json', 'tokenizer.json', 'tokenizer_config.json',
   'added_tokens.json', 'normalizer.json', 'special_tokens_map.json',
 ];
+/** Piper voices by language, each at a pinned commit of rhasspy/piper-voices, as the path of its files there. */
+const VOICES = {
+  fr: {
+    commit: 'https://huggingface.co/rhasspy/piper-voices/commit/496a42ec36e99a5b544de784a102fbbb35b9967d',
+    path: 'fr/fr_FR/siwis/medium/fr_FR-siwis-medium',
+  },
+};
 const ORT_FILES = ['ort-wasm-simd-threaded.asyncify.mjs', 'ort-wasm-simd-threaded.asyncify.wasm'];
 
 const argDir = process.argv.indexOf('--dir');
@@ -74,6 +83,13 @@ async function main() {
       jobs.push([`${base}/${file}`, path.join(DIR, id, file)]);
     }
   }
+  for (const voice of Object.values(VOICES)) {
+    const { id, revision } = repoOf(voice.commit);
+    const base = `https://huggingface.co/${id}/resolve/${revision}`;
+    for (const file of [`${voice.path}.onnx`, `${voice.path}.onnx.json`, `${path.posix.dirname(voice.path)}/MODEL_CARD`]) {
+      jobs.push([`${base}/${file}`, path.join(DIR, id, file)]);
+    }
+  }
   let fetched = 0;
   for (const [url, target] of jobs) {
     if (await download(url, target)) {
@@ -84,6 +100,10 @@ async function main() {
   const manifest = {
     ort,
     models: Object.fromEntries(Object.entries(MODELS).map(([device, m]) => [device, { id: repoOf(m.commit).id, dtype: m.dtype }])),
+    voices: Object.fromEntries(Object.entries(VOICES).map(([lang, v]) => {
+      const model = `${repoOf(v.commit).id}/${v.path}.onnx`;
+      return [lang, { model, config: `${model}.json` }];
+    })),
   };
   fs.writeFileSync(path.join(DIR, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
   console.log(`${fetched} file(s) downloaded, ${jobs.length - fetched} already there; manifest written in ${DIR}`);

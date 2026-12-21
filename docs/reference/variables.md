@@ -140,4 +140,4 @@ Côté Functions, la liste mêle variables et liaisons du projet Pages (`ASSETS`
 | `TRUST_PROXY` | serveur |  | [oui](../exploitation/configuration.md) | `server.cjs:51` |
 | `VITE_HELP_URL` | bibliothèque |  |  | `lib/helpLinks.ts:20` |
 | `VOICE` | serveur |  |  | `server.cjs:109` |
-| `VOICE_MODELS_DIR` | scripts, serveur | `voice-models` | [oui](../exploitation/configuration.md) | `scripts/voice/fetch_voice_models.cjs:42`, `server.cjs:4267` |
+| `VOICE_MODELS_DIR` | scripts, serveur | `voice-models` | [oui](../exploitation/configuration.md) | `scripts/voice/fetch_voice_models.cjs:51`, `server.cjs:4267` |

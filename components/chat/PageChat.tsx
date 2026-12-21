@@ -44,6 +44,7 @@ export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
   const [input, setInput] = useState('');
   const speech = useSpeechInput(input, setInput);
   const voice = useSpeechOutput();
+  const voicePercent = voice.preparing?.ratio == null ? null : Math.round(voice.preparing.ratio * 100);
   const readAloud = (index: number, content: string) =>
     voice.speak(String(index), spokenText(content, { more: t`The details are on screen.` }));
   const [streaming, setStreaming] = useState(false);
@@ -283,6 +284,13 @@ export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
             {voice.autoRead ? <Volume2 size={13} /> : <VolumeX size={13} />}
             {voice.autoRead ? <Trans>Read answers aloud: on</Trans> : <Trans>Read answers aloud: off</Trans>}
           </button>
+        )}
+        {voice.available && (
+          <p aria-live="polite" className={`mt-1 text-xs text-muted-foreground ${voice.preparing ? '' : 'sr-only'}`}>
+            {voice.preparing && (voicePercent === null
+              ? <Trans>Downloading the voice to this computer (the first time only)…</Trans>
+              : <Trans>Downloading the voice: {voicePercent} %</Trans>)}
+          </p>
         )}
       </form>
     </>

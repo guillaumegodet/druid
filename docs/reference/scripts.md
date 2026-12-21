@@ -118,4 +118,4 @@ lire alors l’en-tête.
 
 | Script | Rôle | Options | Effet | Lancement |
 |---|---|---|---|---|
-| `scripts/voice/fetch_voice_models.cjs` | Downloads the files of the voice input that runs Whisper in the browser (lib/voice/whisperSpeech.ts) into VOICE_MODELS_DIR (default ./voice-models), which server.cjs serves at /voice-models/ when HAS_VOICE is on. | `--dir` |  | `node scripts/voice/fetch_voice_models.cjs` |
+| `scripts/voice/fetch_voice_models.cjs` | Downloads the files of the voice of the assistant into VOICE_MODELS_DIR (default ./voice-models), which server.cjs serves at /voice-models/ when HAS_VOICE is on. | `--dir` |  | `node scripts/voice/fetch_voice_models.cjs` |

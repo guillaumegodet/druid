@@ -4272,6 +4272,23 @@ app.use('/voice-models', CAPABILITIES.HAS_VOICE && fs.existsSync(VOICE_MODELS_DI
     setHeaders: (res, file) => { if (path.basename(file) === 'manifest.json') res.set('Cache-Control', 'no-cache'); },
   })
   : (req, res) => res.sendStatus(404));
+// Phonemes of an answer read aloud by the Piper voice (lib/voice/piperSpeech.ts): the browser cannot run espeak-ng,
+// whose phonemes the voices were trained on; it turns them into sound on the device. The text, an answer this server
+// already relayed, is neither kept nor logged. Answers 400 on a bad request, 503 without espeak-ng.
+const voicePhonemes = require('./scripts/lib/voice_phonemes.cjs');
+const voicePhonemesAllowed = pageChat.createRateLimiter({ limit: 60 });
+app.post('/api/voice/phonemes', async (req, res) => {
+  if (!CAPABILITIES.HAS_VOICE) return res.sendStatus(404);
+  if (!voicePhonemesAllowed(req.session?.user?.preferred_username || 'anonymous')) return res.sendStatus(429);
+  const parsed = voicePhonemes.parsePhonemesRequest(req.body);
+  if (parsed.error) return res.sendStatus(400);
+  try {
+    res.json({ sentences: await voicePhonemes.phonemize(parsed.value) });
+  } catch (err) {
+    console.error(`[Voice] phonemes: ${err.message}`);
+    res.sendStatus(503);
+  }
+});
 app.use(express.static(path.join(__dirname, 'dist')));
 
 app.get('/{*splat}', (req, res) => {

@@ -12,6 +12,16 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Ajouté
+- **Une voix plus naturelle pour lire les réponses de l'assistant** (instances avec `VOICE=on`) : en français, la
+  voix Piper « siwis » remplace la voix du système. Le serveur donne les phonèmes du texte (espeak-ng, ajouté à
+  l'image) ; le son est calculé dans le navigateur, avec le modèle servi par Druid (63 Mo, téléchargé une fois, avec
+  sa progression). Sans ce modèle, ou s'il ne se charge pas, la lecture reprend la voix installée sur l'ordinateur.
+
+### Migration
+- **Voix Piper** : relancer `node scripts/voice/fetch_voice_models.cjs --dir <VOICE_MODELS_DIR>` pour ajouter la voix
+  au dossier des modèles (63 Mo) et à son `manifest.json`.
+
 ### Corrigé
 - **Finitions de l'interface.** Les champs de date d'une appartenance sont assez larges pour leur indication
   (« AAAA-MM-JJ, AAAA-MM ou AAAA » était coupée). La liste des groupes fonctionnels dit qu'elle est vide, ou

@@ -20412,3 +20412,11 @@ msgstr "Lire les réponses : oui"
 #: components/chat/PageChat.tsx:284
 msgid "Read answers aloud: off"
 msgstr "Lire les réponses : non"
+
+#: components/chat/PageChat.tsx:291
+msgid "Downloading the voice to this computer (the first time only)…"
+msgstr "Téléchargement de la voix sur cet ordinateur (la première fois seulement)…"
+
+#: components/chat/PageChat.tsx:292
+msgid "Downloading the voice: {voicePercent} %"
+msgstr "Téléchargement de la voix : {voicePercent} %"

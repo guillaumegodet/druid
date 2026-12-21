@@ -98,6 +98,7 @@
     "jscpd": "^5.4.3",
     "knip": "^6.55.0",
     "kysely-codegen": "^0.20.0",
+    "onnxruntime-web": "1.31.0-dev.20260914-8d85527a0",
     "pofile": "^1.1.4",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",

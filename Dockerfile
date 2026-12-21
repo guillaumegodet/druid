@@ -32,9 +32,10 @@ LABEL org.opencontainers.image.title="Druid" \
       org.opencontainers.image.created="$BUILD_DATE"
 
 # python3 (stdlib only) required by scripts/structures-viz/visualize_structures.py
-# (structures hierarchy dataviz — endpoint /api/structures-hierarchy.html)
+# (structures hierarchy dataviz — endpoint /api/structures-hierarchy.html);
+# espeak-ng: phonemes of the answers read aloud by the Piper voice (/api/voice/phonemes)
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends python3 \
+    && apt-get install -y --no-install-recommends python3 espeak-ng \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
