@@ -64,6 +64,10 @@ données à exécuter au déploiement).
   d'un message ou à l'ouverture du micro.
 
 ### Modifié
+- **Design system : les mêmes composants sur tous les écrans.** Boutons, champs, cartes, fenêtres, menus, onglets,
+  infobulles et listes à recherche viennent d'une seule bibliothèque (`components/ui/`, sur Base UI), et les couleurs
+  d'un seul fichier (`styles/tokens.css`), en clair comme en sombre. L'apparence reste celle de Druid ; le clavier, les
+  lecteurs d'écran et les contrastes y gagnent. Le détail par écran suit ; la page `/design` montre l'ensemble.
 - **Une seule source pour les couleurs de Druid.** La palette (encres, crèmes, nuit, jaune, violet, statuts) est
   écrite une fois, dans `styles/tokens.css`, et reprise par l'application, le centre d'aide et le site de la
   documentation technique, qui en tenaient chacun une copie. Les textes, axes et grilles des graphiques du tableau
