@@ -16,11 +16,12 @@ async function pickEngine(lang: string): Promise<SpeechToText | null> {
 }
 
 /**
- * Microphone of an input field (lib/voice/speechToText.ts): what is heard is added to the field, which stays editable.
+ * Microphone of an input field (lib/voice/speechToText.ts): what is heard is added to the field, then `onDone` gets
+ * the text of the field once the phrase is over (the caller sends it).
  * `available` is false when the instance has no voice input (HAS_VOICE) or the browser cannot transcribe on the
  * device: the button is then not shown.
  */
-export function useSpeechInput(text: string, setText: (value: string) => void) {
+export function useSpeechInput(text: string, setText: (value: string) => void, onDone?: (text: string) => void) {
   const { i18n } = useLingui();
   const lang = speechLang(i18n.locale);
   const [state, setState] = useState<SpeechInputState>({ phase: 'idle' });
@@ -29,6 +30,8 @@ export function useSpeechInput(text: string, setText: (value: string) => void) {
   textRef.current = text;
   const setTextRef = useRef(setText);
   setTextRef.current = setText;
+  const onDoneRef = useRef(onDone);
+  onDoneRef.current = onDone;
 
   useEffect(() => {
     if (!hasCapability('HAS_VOICE')) return undefined;
@@ -42,6 +45,7 @@ export function useSpeechInput(text: string, setText: (value: string) => void) {
         getText: () => textRef.current,
         setText: (value) => setTextRef.current(value),
         onState: setState,
+        onDone: (value) => onDoneRef.current?.(value),
       });
       setInput(created);
     });
