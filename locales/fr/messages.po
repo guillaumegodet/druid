@@ -20384,3 +20384,23 @@ msgstr "Téléchargement de la reconnaissance vocale : {percent} %"
 #: components/chat/MicButton.tsx:58
 msgid "Transcribing on this computer…"
 msgstr "Transcription sur cet ordinateur…"
+
+#: components/chat/PageChat.tsx:48
+msgid "The details are on screen."
+msgstr "Le détail est à l’écran."
+
+#: components/chat/PageChat.tsx:209
+msgid "Stop reading"
+msgstr "Arrêter la lecture"
+
+#: components/chat/PageChat.tsx:209
+msgid "Read aloud"
+msgstr "Lire à voix haute"
+
+#: components/chat/PageChat.tsx:284
+msgid "Read answers aloud: on"
+msgstr "Lire les réponses : oui"
+
+#: components/chat/PageChat.tsx:284
+msgid "Read answers aloud: off"
+msgstr "Lire les réponses : non"

@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Send, Square } from 'lucide-react';
+import { Send, Square, Volume2, VolumeX } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { ActionRecord } from '../../lib/pageAgent';
 import { closeInterruptedApprovals, PageChatError, runPageTurn, type PageChatMessage } from '../../lib/pageChat';
 import { usePageAgentState } from '../../hooks/usePageAgent';
 import { useSpeechInput } from '../../hooks/useSpeechInput';
+import { useSpeechOutput } from '../../hooks/useSpeechOutput';
+import { spokenText } from '../../lib/voice/speechOutput';
 import { renderMarkdown } from './markdown';
 import { PageActionCard } from './PageActionCard';
 import { MicButton, MicStatus } from './MicButton';
@@ -41,6 +43,9 @@ export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
   const [messages, setMessages] = useState<PageChatMessage[]>(loadMessages);
   const [input, setInput] = useState('');
   const speech = useSpeechInput(input, setInput);
+  const voice = useSpeechOutput();
+  const readAloud = (index: number, content: string) =>
+    voice.speak(String(index), spokenText(content, { more: t`The details are on screen.` }));
   const [streaming, setStreaming] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   /** Approvals waiting for a click, by id of the call. */
@@ -65,11 +70,23 @@ export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
     if (stickToBottom.current) scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
   }, [messages]);
 
+  // « Read answers aloud »: the answer of a turn the person started, once it is complete.
+  const wasStreaming = useRef(false);
+  useEffect(() => {
+    const ended = wasStreaming.current && !streaming;
+    wasStreaming.current = streaming;
+    if (!ended || !voice.autoRead) return;
+    const last = messages[messages.length - 1];
+    if (last?.role === 'assistant' && last.content.trim()) readAloud(messages.length - 1, last.content);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on the end of a turn
+  }, [streaming]);
+
   const lastReset = useRef(resetKey);
   useEffect(() => {
     if (lastReset.current === resetKey) return;
     lastReset.current = resetKey;
     stop();
+    voice.stop();
     setMessages([]);
     inputRef.current?.focus();
   }, [resetKey]);
@@ -89,6 +106,7 @@ export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
     const content = text.trim();
     if (!content || streaming) return;
     speech.cancel();
+    voice.stop();
     const history: PageChatMessage[] = [...messages, { role: 'user', content }];
     setMessages(history);
     setInput('');
@@ -182,7 +200,20 @@ export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
                 />
               ))}
               {m.content.trim() ? (
-                renderMarkdown(m.content)
+                <>
+                  {renderMarkdown(m.content)}
+                  {voice.available && !(streaming && i === lastIdx) && (
+                    <button
+                      type="button"
+                      onClick={() => (voice.speakingKey === String(i) ? voice.stop() : readAloud(i, m.content))}
+                      aria-label={voice.speakingKey === String(i) ? t`Stop reading` : t`Read aloud`}
+                      className="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+                    >
+                      {voice.speakingKey === String(i) ? <Square size={12} /> : <Volume2 size={12} />}
+                      {voice.speakingKey === String(i) ? <Trans>Stop</Trans> : <Trans>Read</Trans>}
+                    </button>
+                  )}
+                </>
               ) : streaming && i === lastIdx && !m.actions?.length ? (
                 <span className="inline-flex items-center gap-2 text-muted-foreground">
                   <span className="w-3.5 h-3.5 border-2 border-ink dark:border-accent border-t-transparent rounded-full animate-spin" />
@@ -210,6 +241,7 @@ export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
                 send(input);
               } else if (speech.available && e.altKey && e.code === 'KeyM') {
                 e.preventDefault();
+                voice.stop();
                 speech.toggle();
               }
             }}
@@ -217,7 +249,9 @@ export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
             aria-label={t`Request to the assistant`}
             className="flex-1 resize-none max-h-28 rounded-xl bg-white dark:bg-white/10 border border-ink/10 dark:border-white/15 px-3 py-2 text-sm font-semibold outline-hidden focus:border-accent-strong placeholder:text-muted-faint"
           />
-          {speech.available && <MicButton state={speech.state} onToggle={speech.toggle} disabled={streaming} />}
+          {speech.available && (
+            <MicButton state={speech.state} onToggle={() => { voice.stop(); speech.toggle(); }} disabled={streaming} />
+          )}
           {streaming ? (
             <Tooltip label={t`Stop the answer`}><button
               type="button"
@@ -239,6 +273,17 @@ export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
           )}
         </div>
         {speech.available && <MicStatus state={speech.state} />}
+        {voice.available && (
+          <button
+            type="button"
+            onClick={() => voice.setAutoRead(!voice.autoRead)}
+            aria-pressed={voice.autoRead}
+            className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+          >
+            {voice.autoRead ? <Volume2 size={13} /> : <VolumeX size={13} />}
+            {voice.autoRead ? <Trans>Read answers aloud: on</Trans> : <Trans>Read answers aloud: off</Trans>}
+          </button>
+        )}
       </form>
     </>
   );
