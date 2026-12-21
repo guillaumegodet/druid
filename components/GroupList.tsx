@@ -60,6 +60,8 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
     return Array.from(allNames).map(name => ({ name })).sort((a, b) => a.name.localeCompare(b.name));
   }, [researchers, draftGroups]);
 
+  const visibleGroups = groups.filter(g => g.name.toLowerCase().includes(searchTerm.toLowerCase()));
+
   /** Real-time head count of each group */
   const groupCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -227,7 +229,16 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                 </tr>
               </thead>
               <tbody>
-                {groups.filter(g => g.name.toLowerCase().includes(searchTerm.toLowerCase())).map((group) => {
+                {visibleGroups.length === 0 && (
+                  <tr>
+                    <td colSpan={4} className="px-6 py-10 text-center text-sm text-muted-foreground">
+                      {groups.length === 0
+                        ? <Trans>No group yet. “New” creates one, then add researchers to it.</Trans>
+                        : <Trans>No group matches “{searchTerm}”.</Trans>}
+                    </td>
+                  </tr>
+                )}
+                {visibleGroups.map((group) => {
                   const isExpanded = expandedGroup === group.name;
                   return (
                     <React.Fragment key={group.name}>

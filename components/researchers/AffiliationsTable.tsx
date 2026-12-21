@@ -198,7 +198,7 @@ export const AffiliationsTable: React.FC<AffiliationsTableProps> = ({
                     onChange={(d) => onChange(idx, 'startDate', d)}
                     title={t`Date of entry into the structure (not the hiring date) — YYYY, YYYY-MM or YYYY-MM-DD`}
                     className={`${darkInput} [color-scheme:dark]`}
-                    wrapperClassName="w-40"
+                    wrapperClassName="w-64"
                     dark
                   />
                 </label>
@@ -209,7 +209,7 @@ export const AffiliationsTable: React.FC<AffiliationsTableProps> = ({
                     onChange={(d) => onChange(idx, 'endDate', d)}
                     title={t`Date of leaving the structure — empty while the membership is ongoing — YYYY, YYYY-MM or YYYY-MM-DD`}
                     className={`${darkInput} [color-scheme:dark]`}
-                    wrapperClassName="w-40"
+                    wrapperClassName="w-64"
                     dark
                   />
                 </label>
