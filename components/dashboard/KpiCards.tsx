@@ -35,6 +35,7 @@ import { useLingui } from '@lingui/react';
 import { KPI_SETS, impactKpiItems, overviewKpiItems } from './kpiItems';
 import type { KpiItem } from './kpiItem';
 import { DashboardDataset } from './types';
+import { cardVariants } from '../ui/card';
 
 interface KpiCardData {
   label: string;
@@ -58,9 +59,9 @@ export const KpiCard: React.FC<KpiCardData & { onClick?: () => void }> = ({
   return (
   <Tag
     {...(onClick ? { type: 'button' as const, onClick } : {})}
-    className={`relative glass-card-strong overflow-hidden p-4 flex flex-col gap-1.5 min-h-[104px] text-left w-full ${
+    className={cardVariants({ variant: 'strong', className: `relative overflow-hidden p-4 flex flex-col gap-1.5 min-h-[104px] text-left w-full ${
       onClick ? 'cursor-pointer transition-transform hover:-translate-y-0.5 hover:shadow-nav-active' : ''
-    }`}
+    }` })}
   >
     <span className="absolute inset-y-0 left-0 w-1" style={{ backgroundColor: color, opacity: 0.85 }} />
     <div className="flex items-start justify-between gap-2">

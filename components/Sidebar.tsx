@@ -7,6 +7,7 @@ import { fmtNumber } from '../lib/format';
 import { AccountMenuButton, AccountPanel } from './AccountMenu';
 import { versionDetails, versionLabel } from '../lib/buildInfo';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './ui/dropdown-menu';
+import { cardVariants } from './ui/card';
 
 // 2026 redesign (variant 1A « barre supérieure soft glass »): this component now
 // renders the horizontal navigation bar. The `Sidebar` name is kept
@@ -204,7 +205,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentView, onChangeView, isO
 
       {/* Menu of narrow screens: the sections, the alignment tools, then the « My account » section. */}
       {menuOpen && (
-        <nav id="druid-nav-menu" className="min-[1280px]:hidden absolute left-4 right-4 md:left-auto md:right-7 md:w-96 top-full mt-1 max-h-[calc(100vh-6rem)] overflow-auto glass-card-strong rounded-3xl shadow-soft-lg p-2 z-50">
+        <nav id="druid-nav-menu" className={cardVariants({ variant: 'strong', className: 'min-[1280px]:hidden absolute left-4 right-4 md:left-auto md:right-7 md:w-96 top-full mt-1 max-h-[calc(100vh-6rem)] overflow-auto rounded-3xl shadow-soft-lg p-2 z-50' })}>
           {entries.map((e) => <MenuItem key={e.view} active={e.active} onClick={() => handleNavClick(e.view)} label={e.label} icon={e.icon} badge={e.badge} />)}
           {alignTools.length > 0 && (
             <>

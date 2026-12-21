@@ -46,6 +46,7 @@ import { Tooltip } from '../ui/tooltip';
 import { SectionLabel } from '../ui/section-label';
 import { fieldClass } from '../ui/fieldStyles';
 import { cn } from '../../lib/utils';
+import { cardVariants } from '../ui/card';
 
 echarts.use([
   BarChart, PieChart, LineChart, MapChart, LinesChart, ScatterChart, EffectScatterChart,
@@ -368,7 +369,7 @@ const ShareDialog: React.FC<{ url: string; title: string; onClose: () => void }>
 };
 
 /**
- * Shared chart card of the dashboard: « glass-card » chrome of the
+ * Shared chart card of the dashboard: frosted glass card (cardVariants) of the
  * 2026 redesign, display title, toolbar (PNG / SVG / PDF / CSV export, full screen).
  * Druid equivalent of the EChart wrapper of the SoVisu+ mockups (without the iframe
  * sharing, which assumes a public route — see phase 4).
@@ -514,7 +515,7 @@ export const EChartCard: React.FC<EChartCardProps> = ({
 
   const wrapperClass = fullscreen
     ? 'fixed inset-0 z-50 flex flex-col p-6 bg-[#f4f0e6] dark:bg-[#201e1a]'
-    : 'glass-card flex flex-col';
+    : cardVariants({ className: 'flex flex-col' });
 
   return (
     <div className={wrapperClass}>

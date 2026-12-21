@@ -21,6 +21,7 @@ import { DoiTitle } from './DoiTitle';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { NativeSelect } from '../ui/native-select';
+import { cardVariants } from '../ui/card';
 
 const PAGE_SIZE = 50;
 const JOURNAL_DATALIST_MAX = 400;
@@ -199,7 +200,7 @@ export const PublicationsListTab: React.FC<{
   };
 
   return (
-    <div className={embedded ? 'flex flex-col' : 'glass-card flex flex-col'}>
+    <div className={embedded ? 'flex flex-col' : cardVariants({ className: 'flex flex-col' })}>
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
         <div>
           <h3 className="font-disp font-semibold text-[15px] text-foreground">

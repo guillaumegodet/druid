@@ -19,6 +19,7 @@ import { Card } from '../ui/card';
 import { Input } from '../ui/input';
 import { NativeSelect } from '../ui/native-select';
 import { Textarea } from '../ui/textarea';
+import { cardVariants } from '../ui/card';
 
 // Editorial workflow of the general-public newsletter: news items are generated
 // by /api/newsletter/generate (ILAAS LLM, OpenAlex articles ≤ 30 days) and
@@ -289,7 +290,7 @@ export const NewsletterPanel: React.FC<{
             <div
               key={item.id}
               ref={focused ? focusRef : undefined}
-              className={`glass-card p-4 flex flex-col gap-2 ${focused ? 'ring-2 ring-amber-400' : ''}`}
+              className={cardVariants({ className: `p-4 flex flex-col gap-2 ${focused ? 'ring-2 ring-warning/70' : ''}` })}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${STATUT_META[item.statut]?.cls || ''}`}>

@@ -68,6 +68,7 @@ import { toMembershipEntries, type ReliableListDiff } from './lib/reliableList';
 import { fetchDashboardStructures } from './lib/dashboardSource';
 import { findResearcherByUrlId } from './lib/researcherUrlId';
 import { showNotice } from './lib/confirm';
+import { cardVariants } from './components/ui/card';
 
 /**
  * @component App
@@ -1169,7 +1170,7 @@ function App() {
       }
     >
       {!loading && !hasFullAccess() && structures.length === 0 && researchers.length === 0 && (
-        <div className="glass-card p-4 mb-4 text-sm text-foreground">
+        <div className={cardVariants({ className: 'p-4 mb-4 text-sm text-foreground' })}>
           {isLabViewer() ? (
             <Trans>
               Your account has a “lab” right, but no directory record carries your identifier with a current laboratory — contact an administrator to have your record updated.

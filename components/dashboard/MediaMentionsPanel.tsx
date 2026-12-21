@@ -17,6 +17,7 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { showNotice } from '../../lib/confirm';
 import { Card } from '../ui/card';
 import { NativeSelect } from '../ui/native-select';
+import { cardVariants } from '../ui/card';
 
 // Contract of /api/mentions (server.cjs → druid-etl-api → media_watch).
 // Phase 1: read only (auto + validated); the validation queue will come in
@@ -246,9 +247,9 @@ const ReviewQueue: React.FC<{ onDecided: () => void; onCountChange?: (n: number)
             key={m.id}
             data-idx={idx}
             onClick={() => setFocus(idx)}
-            className={`glass-card p-4 flex flex-col gap-2 transition-all ${
+            className={cardVariants({ className: `p-4 flex flex-col gap-2 transition-all ${
               idx === focus ? 'ring-2 ring-warning/70' : ''
-            } ${done ? 'opacity-45' : ''}`}
+            } ${done ? 'opacity-45' : ''}` })}
           >
             <div className="flex flex-wrap items-center gap-2 text-[11px]">
               <span
@@ -530,7 +531,7 @@ export const MediaMentionsPanel: React.FC<{ slug: string }> = ({ slug }) => {
               href={m.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-card p-4 flex flex-col gap-1.5 hover:shadow-lg transition-shadow group"
+              className={cardVariants({ className: 'p-4 flex flex-col gap-1.5 hover:shadow-lg transition-shadow group' })}
             >
               <div className="flex flex-wrap items-center gap-2 text-[11px]">
                 <span className="px-2 py-0.5 rounded-full bg-warning/20 text-foreground font-semibold">

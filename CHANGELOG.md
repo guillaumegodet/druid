@@ -44,6 +44,10 @@ données à exécuter au déploiement).
   la personne restent en l'état.
 
 ### Modifié
+- **Fin de la migration des écrans vers le design system.** Bouton d'aide, menu des écrans étroits, offre et
+  demande de devis, médias, lettre d'information, chiffres clés et cartes de graphiques reprennent les composants
+  partagés ; les anciennes classes de style (boutons « pill », champs, cartes vitrées, titres de bloc) sont retirées
+  de la feuille de style.
 - **Groupes : boutons, champs, cartes et couleurs du design system.** Liste des groupes, fenêtre de création,
   tableau de bord d'un groupe et rapprochement des auteurs reprennent les composants partagés ; les croix de
   fermeture qui n'avaient pas de nom en gagnent un, avec une infobulle.
