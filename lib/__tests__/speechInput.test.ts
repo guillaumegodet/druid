@@ -12,7 +12,7 @@ function fakeEngine(availability: SpeechAvailability, installs = true) {
   const engine: SpeechToText = {
     id: 'fake',
     availability: async () => availability,
-    install: async () => { calls.install++; return installs; },
+    install: async (_lang, onProgress) => { calls.install++; onProgress?.(null); onProgress?.(0.5); return installs; },
     start: (_lang, h) => {
       handlers = h;
       return { stop: () => { calls.stop++; h.onEnd(); }, abort: () => { calls.abort++; h.onError('aborted'); h.onEnd(); } };
@@ -49,7 +49,7 @@ describe('voice input', () => {
     const t = setup('downloadable');
     await t.input.toggle();
     expect(t.calls.install).toBe(1);
-    expect(t.states.map((s) => s.phase)).toEqual(['preparing', 'listening']);
+    expect(t.states).toEqual([{ phase: 'preparing' }, { phase: 'preparing' }, { phase: 'preparing', progress: 0.5 }, { phase: 'listening' }]);
   });
 
   it('says so when the pack cannot be installed or the language is not supported', async () => {
@@ -70,6 +70,23 @@ describe('voice input', () => {
     await t.input.toggle();
     t.speak().onError('not-allowed');
     expect(t.states.at(-1)).toEqual({ phase: 'error', error: 'not-allowed' });
+  });
+
+  it('shows the transcription of a whole recording, then its text', async () => {
+    const t = setup('available', 'Ouvre');
+    await t.input.toggle();
+    await t.input.toggle();
+    expect(t.calls.stop).toBe(1);
+    const again = setup('available', 'Ouvre');
+    await again.input.toggle();
+    again.speak().onTranscribing?.();
+    expect(again.states.at(-1)).toEqual({ phase: 'transcribing' });
+    await again.input.toggle();
+    expect(again.calls.stop).toBe(0);
+    again.speak().onFinal('la fiche de Martin');
+    again.speak().onEnd();
+    expect(again.text()).toBe('Ouvre la fiche de Martin');
+    expect(again.states.at(-1)).toEqual({ phase: 'idle' });
   });
 
   it('keeps the settled phrases and drops the partial one when cancelled', async () => {

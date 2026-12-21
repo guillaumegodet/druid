@@ -1,8 +1,19 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLingui } from '@lingui/react/macro';
 import { hasCapability } from '../lib/auth';
 import { onDeviceSpeech } from '../lib/voice/onDeviceSpeech';
-import { createSpeechInput, speechLang, type SpeechInputState } from '../lib/voice/speechToText';
+import { createSpeechInput, speechLang, type SpeechInput, type SpeechInputState, type SpeechToText } from '../lib/voice/speechToText';
+
+/** The engine for this browser: its own recognition on the device if it has one for the language, else Whisper when
+ * the server serves the models; null when neither can listen. */
+async function pickEngine(lang: string): Promise<SpeechToText | null> {
+  const local = onDeviceSpeech();
+  if (local && (await local.availability(lang).catch(() => 'unavailable')) !== 'unavailable') return local;
+  const { whisperSpeech } = await import('../lib/voice/whisperSpeech');
+  const whisper = whisperSpeech();
+  if (whisper && (await whisper.availability(lang)) !== 'unavailable') return whisper;
+  return null;
+}
 
 /**
  * Microphone of an input field (lib/voice/speechToText.ts): what is heard is added to the field, which stays editable.
@@ -13,36 +24,36 @@ export function useSpeechInput(text: string, setText: (value: string) => void) {
   const { i18n } = useLingui();
   const lang = speechLang(i18n.locale);
   const [state, setState] = useState<SpeechInputState>({ phase: 'idle' });
-  const [available, setAvailable] = useState(false);
+  const [input, setInput] = useState<SpeechInput | null>(null);
   const textRef = useRef(text);
   textRef.current = text;
   const setTextRef = useRef(setText);
   setTextRef.current = setText;
 
-  const input = useMemo(() => {
-    const engine = hasCapability('HAS_VOICE') ? onDeviceSpeech() : null;
-    if (!engine) return null;
-    return createSpeechInput({
-      engine,
-      lang,
-      getText: () => textRef.current,
-      setText: (value) => setTextRef.current(value),
-      onState: setState,
+  useEffect(() => {
+    if (!hasCapability('HAS_VOICE')) return undefined;
+    let live = true;
+    let created: SpeechInput | null = null;
+    void pickEngine(lang).then((engine) => {
+      if (!live || !engine) return;
+      created = createSpeechInput({
+        engine,
+        lang,
+        getText: () => textRef.current,
+        setText: (value) => setTextRef.current(value),
+        onState: setState,
+      });
+      setInput(created);
     });
+    return () => {
+      live = false;
+      created?.cancel();
+      setInput(null);
+    };
   }, [lang]);
 
-  useEffect(() => {
-    if (!input) {
-      setAvailable(false);
-      return undefined;
-    }
-    let live = true;
-    input.probe().then((a) => { if (live) setAvailable(a !== 'unavailable'); });
-    return () => { live = false; input.cancel(); };
-  }, [input]);
-
   return {
-    available: !!input && available,
+    available: !!input,
     state,
     toggle: () => { void input?.toggle(); },
     cancel: () => input?.cancel(),

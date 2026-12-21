@@ -113,3 +113,9 @@ lire alors l’en-tête.
 | Script | Rôle | Options | Effet | Lancement |
 |---|---|---|---|---|
 | `scripts/structures-viz/visualize_structures.py` | Generate an interactive HTML visualisation of a CRISalid structures CSV file. |  |  | `python3 scripts/structures-viz/visualize_structures.py` |
+
+## scripts/voice/
+
+| Script | Rôle | Options | Effet | Lancement |
+|---|---|---|---|---|
+| `scripts/voice/fetch_voice_models.cjs` | Downloads the files of the voice input that runs Whisper in the browser (lib/voice/whisperSpeech.ts) into VOICE_MODELS_DIR (default ./voice-models), which server.cjs serves at /voice-models/ when HAS_VOICE is on. | `--dir` |  | `node scripts/voice/fetch_voice_models.cjs` |

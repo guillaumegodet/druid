@@ -50,6 +50,11 @@ données à exécuter au déploiement).
   pack de langue téléchargé une fois), jamais envoyée à un service ; le texte s'affiche dans le champ et se corrige
   avant l'envoi. Le bouton n'apparaît que si le navigateur sait transcrire sur le poste. L'en-tête
   `Permissions-Policy` autorise alors le micro pour le site (`microphone=(self)`) ; il reste refusé sinon.
+- **Micro pour les autres navigateurs (Firefox, Edge, Chrome sans pack de langue)** : Whisper tourne dans le
+  navigateur (transformers.js, WebGPU ou WebAssembly) sur les fichiers que sert Druid à `/voice-models/` ; rien n'est
+  chargé depuis Hugging Face ni d'un CDN. L'écoute s'arrête d'elle-même après la phrase (ou au second clic), puis le
+  texte est transcrit sur l'ordinateur. Le premier usage télécharge le modèle (whisper-base avec WebGPU, whisper-tiny
+  sinon), avec sa progression.
 
 ### Modifié
 - **Une seule source pour les couleurs de Druid.** La palette (encres, crèmes, nuit, jaune, violet, statuts) est
@@ -169,6 +174,9 @@ données à exécuter au déploiement).
   jusqu'au rechargement de la page : la liste se relit maintenant après l'écriture.
 
 ### Migration
+- **Micro de l'assistant (`VOICE=on`)** : télécharger une fois les modèles avec `node scripts/voice/fetch_voice_models.cjs`
+  (~230 Mo dans `VOICE_MODELS_DIR`, à monter dans le conteneur) ; à refaire après une mise à jour de
+  `@huggingface/transformers`.
 - **Origine des modifications dans le journal d'audit** (`20261218090000_audit_log_origin.sql`, appliquée par
   `dbmate up`) : colonne `audit_log.origin` (`assistant` ou vide), recopiée par le déclencheur depuis le réglage
   `druid.origin` de la transaction, que le serveur pose d'après l'en-tête `X-Druid-Origin`. Deux index sur les
