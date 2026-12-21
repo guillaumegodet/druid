@@ -18,6 +18,9 @@ import { REPORT_LIMITS } from '../dashboard/report/definition';
 import { resolvePeriod } from '../dashboard/report/restrictDataset';
 import { reportsBackend, type ReportSummary, type StoredReport } from '../dashboard/report/reportsApi';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { Button } from '../ui/button';
+import { Input } from '../ui/input';
+import { Tooltip } from '../ui/tooltip';
 
 const NEW = -1;
 
@@ -103,15 +106,15 @@ export const AddToReportDialog: React.FC<{
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent variant="bare" className="glass-card-strong max-w-lg p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]">
+      <DialogContent className="max-w-lg p-5 flex flex-col gap-4">
         <div className="flex items-start justify-between gap-3">
           <div>
             <DialogTitle className="text-xl"><Trans>Add to a report</Trans></DialogTitle>
             <p className="text-sm text-foreground-secondary">{chartTitle} — {viewLabel}</p>
           </div>
-          <button type="button" onClick={onClose} aria-label={t`Close`} className="p-1.5 rounded-lg hover:bg-ink/5 dark:hover:bg-white/10">
-            <X className="w-4 h-4" />
-          </button>
+          <Tooltip label={t`Close`}><Button variant="ghost" size="icon-sm" onClick={onClose} aria-label={t`Close`}>
+            <X className="size-4" />
+          </Button></Tooltip>
         </div>
 
         {done ? (
@@ -120,11 +123,11 @@ export const AddToReportDialog: React.FC<{
               <Check className="w-4 h-4 text-pixel-teal" /> <Trans>Added to « {done.name} ».</Trans>
             </p>
             <div className="flex justify-end gap-2">
-              <button type="button" onClick={onClose} className="btn-pill h-9 px-4 text-[13px]"><Trans>Back to the dashboard</Trans></button>
+              <Button onClick={onClose} className="h-9 px-4"><Trans>Back to the dashboard</Trans></Button>
               {onOpenReport && (
-                <button type="button" onClick={() => onOpenReport(done.id)} className="btn-pill-dark h-9 px-4 text-[13px]">
+                <Button variant="primary" onClick={() => onOpenReport(done.id)} className="h-9 px-4">
                   <Trans>Open the report</Trans>
-                </button>
+                </Button>
               )}
             </div>
           </>
@@ -151,13 +154,11 @@ export const AddToReportDialog: React.FC<{
             )}
 
             {targetId === NEW && (
-              <input
-                className="input-soft"
+              <Input
                 value={newName}
                 maxLength={200}
                 onChange={(e) => setNewName(e.target.value)}
-                aria-label={t`Report name`}
-              />
+                aria-label={t`Report name`} />
             )}
 
             {targetId !== NEW && differs && (
@@ -182,11 +183,11 @@ export const AddToReportDialog: React.FC<{
             {error && <p className="text-sm text-destructive">{error}</p>}
 
             <div className="flex justify-end gap-2">
-              <button type="button" onClick={onClose} className="btn-pill h-9 px-4 text-[13px]"><Trans>Cancel</Trans></button>
-              <button type="button" onClick={() => void submit()} disabled={!canSubmit} className="btn-pill-dark h-9 px-4 text-[13px] disabled:opacity-40">
+              <Button onClick={onClose} className="h-9 px-4"><Trans>Cancel</Trans></Button>
+              <Button variant="primary" onClick={() => void submit()} disabled={!canSubmit} className="h-9 px-4">
                 {busy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <FilePlus2 className="w-4 h-4" />}
                 <Trans>Add</Trans>
-              </button>
+              </Button>
             </div>
           </>
         )}

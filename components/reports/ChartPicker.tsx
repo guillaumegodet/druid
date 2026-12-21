@@ -12,6 +12,10 @@ import { CHART_META, missingFeatures, type DatasetFeature } from '../dashboard/c
 import { REPORT_SECTIONS } from '../dashboard/report/reportCatalog';
 import { hasReportChart, reportChartLabel } from '../dashboard/report/reportCharts';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { Input } from '../ui/input';
+import { Button } from '../ui/button';
+import { Tooltip } from '../ui/tooltip';
+import { SectionLabel } from '../ui/section-label';
 
 export const FEATURE_LABELS: Record<DatasetFeature, MessageDescriptor> = {
   composite: msg`needs a structure with member labs`,
@@ -50,27 +54,26 @@ export const ChartPicker: React.FC<{
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent variant="bare" className="glass-card-strong max-w-2xl max-h-[85vh] p-5 flex flex-col gap-3 bg-white/95 dark:bg-[#33312c]">
+      <DialogContent className="max-w-2xl max-h-[85vh] p-5 flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <DialogTitle className="text-xl"><Trans>Add a chart</Trans></DialogTitle>
-          <button type="button" onClick={onClose} aria-label={t`Close`} className="p-1.5 rounded-lg hover:bg-ink/5 dark:hover:bg-white/10">
-            <X className="w-4 h-4" />
-          </button>
+          <Tooltip label={t`Close`}><Button variant="ghost" size="icon-sm" onClick={onClose} aria-label={t`Close`}>
+            <X className="size-4" />
+          </Button></Tooltip>
         </div>
         <label className="relative">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-          <input
-            className="input-soft !pl-9"
+          <Input
+            className="!pl-9"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={t`Search a chart…`}
-          />
+            placeholder={t`Search a chart…`} />
         </label>
         <div className="overflow-auto flex flex-col gap-3 pr-1">
           {groups.map((g) => (
             <section key={g.title}>
-              <h3 className="section-label mb-1">{g.title}</h3>
+              <SectionLabel as="h3" className="mb-1">{g.title}</SectionLabel>
               <ul className="flex flex-col">
                 {g.charts.map((c) => (
                   <li key={c.id}>

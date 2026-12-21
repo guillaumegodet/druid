@@ -44,6 +44,10 @@ données à exécuter au déploiement).
   la personne restent en l'état.
 
 ### Modifié
+- **Mes rapports : boutons, champs, cartes et fenêtres du design system.** Liste des rapports, éditeur, aperçu et
+  fenêtres (nouveau rapport, ajout d'un graphique, choix d'un graphique, partage, historique des PDF) reprennent les
+  composants partagés ; les fenêtres prennent le panneau commun et leur bouton de fermeture une infobulle. Les
+  mentions « à relire » passent à la couleur d'alerte du thème.
 - **Pages d'alignement : boutons, champs et couleurs du design system.** Alignement unifié des identifiants, fenêtre
   de lancement, sources des identifiants, rapprochement LDAP (candidats, arrivées et départs, vérification), import
   d'une liste fiable et import depuis le site d'un labo reprennent les composants partagés. Les pastilles de

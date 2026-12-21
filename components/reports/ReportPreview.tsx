@@ -14,6 +14,8 @@ import { DEFAULT_TABLE_LIMIT, REPORT_TABLES, tableLabel } from '../dashboard/rep
 import { ReportChart } from '../dashboard/report/reportCharts';
 import { hasActiveFilter } from '../dashboard/report/restrictDataset';
 import { FEATURE_LABELS } from './ChartPicker';
+import { Card } from '../ui/card';
+import { SectionLabel } from '../ui/section-label';
 
 const Inline: React.FC<{ runs: MdInline[] }> = ({ runs }) => (
   <>
@@ -27,7 +29,7 @@ const Inline: React.FC<{ runs: MdInline[] }> = ({ runs }) => (
 );
 
 const MarkdownView: React.FC<{ md: string }> = ({ md }) => (
-  <div className="flex flex-col gap-2 text-[15px] leading-relaxed text-ink dark:text-[#e8e4d8]">
+  <div className="flex flex-col gap-2 text-[15px] leading-relaxed text-foreground">
     {parseMarkdownLite(md).map((n, i) =>
       n.kind === 'heading' ? (
         <h4 key={i} className={`font-disp font-semibold ${n.level === 1 ? 'text-lg' : 'text-base'}`}><Inline runs={n.inline} /></h4>
@@ -43,10 +45,10 @@ const MarkdownView: React.FC<{ md: string }> = ({ md }) => (
 );
 
 const Placeholder: React.FC<{ children: React.ReactNode; spin?: boolean }> = ({ children, spin }) => (
-  <div className="glass-card p-5 flex items-center gap-2 text-sm text-muted-foreground">
+  <Card className="p-5 flex items-center gap-2 text-sm text-muted-foreground">
     {spin ? <RefreshCw className="w-4 h-4 animate-spin" /> : <AlertTriangle className="w-4 h-4" />}
     {children}
-  </div>
+  </Card>
 );
 
 /** Rows shown in the preview (the PDF prints up to the block limit). */
@@ -64,7 +66,7 @@ const TableBlock: React.FC<{ tableId: string; rb: ResolvedBlock; limit?: number 
   if (!data) return null;
   const rest = data.rows.length - PREVIEW_ROWS;
   return (
-    <div className="glass-card p-4 flex flex-col gap-2">
+    <Card className="p-4 flex flex-col gap-2">
       <h4 className="font-disp font-semibold text-[15px] text-foreground">{tableLabel(tableId)}</h4>
       <div className="overflow-auto">
         <table className="w-full text-xs">
@@ -93,7 +95,7 @@ const TableBlock: React.FC<{ tableId: string; rb: ResolvedBlock; limit?: number 
           <Trans>Preview limited to {PREVIEW_ROWS} rows; the PDF prints {data.rows.length} of {data.rows.length + data.omitted}.</Trans>
         </p>
       )}
-    </div>
+    </Card>
   );
 };
 
@@ -105,7 +107,7 @@ const BlockBody: React.FC<{ rb: ResolvedBlock }> = ({ rb }) => {
   }
   if (b.kind === 'text') {
     return b.markdown.trim()
-      ? <div className="glass-card p-5"><MarkdownView md={b.markdown} /></div>
+      ? <Card className="p-5"><MarkdownView md={b.markdown} /></Card>
       : <Placeholder><Trans>Empty text block</Trans></Placeholder>;
   }
   if (b.kind === 'ai') {
@@ -117,12 +119,12 @@ const BlockBody: React.FC<{ rb: ResolvedBlock }> = ({ rb }) => {
       );
     }
     return (
-      <div className="glass-card p-5 border-l-4 border-accent flex flex-col gap-2">
-        <p className={`text-xs font-semibold flex items-center gap-1.5 ${b.reviewedBy ? 'text-muted-foreground' : 'text-[#9a6b00] dark:text-[#f4d24a]'}`}>
+      <Card className="p-5 border-l-4 border-accent flex flex-col gap-2">
+        <p className={`text-xs font-semibold flex items-center gap-1.5 ${b.reviewedBy ? 'text-muted-foreground' : 'text-warning'}`}>
           <Sparkles className="w-3.5 h-3.5" /> {aiFrameLabel(b)}
         </p>
         <MarkdownView md={b.text} />
-      </div>
+      </Card>
     );
   }
   const slug = rb.scope?.slug ?? '';
@@ -145,7 +147,7 @@ const BlockBody: React.FC<{ rb: ResolvedBlock }> = ({ rb }) => {
     const set = KPI_SETS[b.setId];
     return (
       <div className="flex flex-col gap-2">
-        {set && <h4 className="section-label">{t(set.label)}</h4>}
+        {set && <SectionLabel as="h4">{t(set.label)}</SectionLabel>}
         {filtersIgnored}
         <KpiSetCards
           setId={b.setId}
@@ -162,7 +164,7 @@ const BlockBody: React.FC<{ rb: ResolvedBlock }> = ({ rb }) => {
     <div className="flex flex-col gap-1.5">
       {b.title?.trim() && <h4 className="font-disp font-semibold text-[15px] text-foreground px-1">{b.title}</h4>}
       {rb.trivial.length > 0 && (
-        <p className="text-xs text-[#9a6b00] dark:text-[#f4d24a] px-1 flex items-center gap-1">
+        <p className="text-xs text-warning px-1 flex items-center gap-1">
           <AlertTriangle className="w-3.5 h-3.5" /> <Trans>This chart says little under the current filters.</Trans>
         </p>
       )}
@@ -176,7 +178,7 @@ const BlockBody: React.FC<{ rb: ResolvedBlock }> = ({ rb }) => {
         source={rb.source}
         remote={rb.remote}
       />
-      {b.note?.trim() && <p className="text-sm text-ink dark:text-[#e8e4d8] px-1 whitespace-pre-line">{b.note}</p>}
+      {b.note?.trim() && <p className="text-sm text-foreground px-1 whitespace-pre-line">{b.note}</p>}
     </div>
   );
 };
@@ -188,9 +190,9 @@ export const ReportPreview: React.FC<{
 }> = ({ resolved, selectedId, onSelect }) => {
   if (resolved.blocks.length === 0) {
     return (
-      <div className="glass-card p-8 text-center text-sm text-foreground-secondary">
+      <Card className="p-8 text-center text-sm text-foreground-secondary">
         <Trans>This report is empty. Add a section, a chart, key figures or text from the left-hand column.</Trans>
-      </div>
+      </Card>
     );
   }
   return (
