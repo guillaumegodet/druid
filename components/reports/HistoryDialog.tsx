@@ -11,6 +11,9 @@ import { numberLocale } from '../../lib/i18n';
 import { parseReportDefinition, type ReportDefinition } from '../dashboard/report/definition';
 import type { GenerationHistory, ReportGeneration, ReportsBackend } from '../dashboard/report/reportsApi';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { Button, buttonVariants } from '../ui/button';
+import { Tooltip } from '../ui/tooltip';
+import { cn } from '../../lib/utils';
 
 const periodOf = (g: ReportGeneration): string => {
   const p = (g.definitionSnapshot as { context?: { period?: { start?: number; end?: number } } } | null)?.context?.period;
@@ -57,12 +60,12 @@ export const HistoryDialog: React.FC<{
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent variant="bare" className="glass-card-strong max-w-3xl max-h-[85vh] overflow-auto p-5 flex flex-col gap-3 bg-white/95 dark:bg-[#33312c]">
+      <DialogContent className="max-w-3xl max-h-[85vh] overflow-auto p-5 flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <DialogTitle className="text-xl"><Trans>History of the report</Trans></DialogTitle>
-          <button type="button" onClick={onClose} aria-label={t`Close`} className="p-1.5 rounded-lg hover:bg-ink/5 dark:hover:bg-white/10">
-            <X className="w-4 h-4" />
-          </button>
+          <Tooltip label={t`Close`}><Button variant="ghost" size="icon-sm" onClick={onClose} aria-label={t`Close`}>
+            <X className="size-4" />
+          </Button></Tooltip>
         </div>
         {!history && !error && (
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -108,7 +111,7 @@ export const HistoryDialog: React.FC<{
                   <td className="py-1.5">
                     <div className="flex flex-wrap items-center justify-end gap-1.5">
                       {g.hasPdf && (
-                        <a href={backend.pdfUrl(reportId, g.id)} className="btn-pill h-7 px-2.5 text-[11px]" download>
+                        <a href={backend.pdfUrl(reportId, g.id)} className={cn(buttonVariants({ size: 'xs' }), 'h-7 px-2.5 text-[11px]')} download>
                           <Download className="w-3.5 h-3.5" /> PDF
                         </a>
                       )}
@@ -120,18 +123,18 @@ export const HistoryDialog: React.FC<{
                       )}
                       {canEdit && g.definitionSnapshot != null && (confirmRestore === g.id ? (
                         <>
-                          <button type="button" className="btn-pill h-7 px-2.5 text-[11px] text-destructive" onClick={() => restore(g)}>
+                          <Button variant="destructive" size="xs" className="h-7 px-2.5 text-[11px]" onClick={() => restore(g)}>
                             <Trans>Replace the current content</Trans>
-                          </button>
-                          <button type="button" className="btn-pill h-7 px-2.5 text-[11px]" onClick={() => setConfirmRestore(null)}>
+                          </Button>
+                          <Button size="xs" className="h-7 px-2.5 text-[11px]" onClick={() => setConfirmRestore(null)}>
                             <Trans>Cancel</Trans>
-                          </button>
+                          </Button>
                         </>
                       ) : (
-                        <button type="button" className="btn-pill h-7 px-2.5 text-[11px]" onClick={() => setConfirmRestore(g.id)}
+                        <Button size="xs" className="h-7 px-2.5 text-[11px]" onClick={() => setConfirmRestore(g.id)}
                           title={t`Restore the blocks, texts and scope of this version (period fixed as generated)`}>
                           <RotateCcw className="w-3.5 h-3.5" /> <Trans>Restore</Trans>
-                        </button>
+                        </Button>
                       ))}
                     </div>
                   </td>

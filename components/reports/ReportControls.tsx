@@ -5,8 +5,9 @@ import React, { useEffect, useState } from 'react';
 import { useLingui } from '@lingui/react/macro';
 import { fetchDashboardStructures } from '../../lib/dashboardSource';
 import type { ReportPeriod } from '../dashboard/report/definition';
+import { NativeSelect } from '../ui/native-select';
 
-export const selectCls = 'input-soft !w-auto py-1.5 pr-7 text-sm font-semibold cursor-pointer disabled:cursor-default';
+export const selectCls = 'w-auto py-1.5 pr-7 text-sm cursor-pointer disabled:cursor-default';
 
 interface StructureList {
   slugs: string[];
@@ -36,7 +37,7 @@ export const StructureSelect: React.FC<{
   const structures = slugs.filter((s) => !groups.includes(s));
   const known = slugs.includes(value);
   return (
-    <select
+    <NativeSelect
       className={selectCls}
       value={value}
       disabled={disabled}
@@ -52,7 +53,7 @@ export const StructureSelect: React.FC<{
           {groups.map((s) => <option key={s} value={s}>{s.replace(/^groupe-/, '')}</option>)}
         </optgroup>
       )}
-    </select>
+    </NativeSelect>
   );
 };
 
@@ -69,7 +70,7 @@ export const PeriodInput: React.FC<{
   for (let y = THIS_YEAR; y >= 1990; y--) years.push(y);
   return (
     <span className="inline-flex flex-wrap items-center gap-1.5">
-      <select
+      <NativeSelect
         className={selectCls}
         value={value.kind}
         disabled={disabled}
@@ -84,17 +85,17 @@ export const PeriodInput: React.FC<{
       >
         <option value="relative">{t`Last years`}</option>
         <option value="fixed">{t`Fixed years`}</option>
-      </select>
+      </NativeSelect>
       {value.kind === 'relative' ? (
         <>
-          <select
+          <NativeSelect
             className={selectCls}
             value={value.lastYears}
             disabled={disabled}
             onChange={(e) => onChange({ ...value, lastYears: Number(e.target.value) })}
           >
             {RELATIVE_YEARS.map((n) => <option key={n} value={n}>{t`${n} years`}</option>)}
-          </select>
+          </NativeSelect>
           <label className="inline-flex items-center gap-1 text-xs text-foreground-secondary">
             <input
               type="checkbox"
@@ -107,7 +108,7 @@ export const PeriodInput: React.FC<{
         </>
       ) : (
         <>
-          <select
+          <NativeSelect
             className={selectCls}
             value={value.start}
             disabled={disabled}
@@ -117,9 +118,9 @@ export const PeriodInput: React.FC<{
             }}
           >
             {years.map((y) => <option key={y} value={y}>{y}</option>)}
-          </select>
+          </NativeSelect>
           <span className="text-muted-foreground">→</span>
-          <select
+          <NativeSelect
             className={selectCls}
             value={value.end}
             disabled={disabled}
@@ -129,7 +130,7 @@ export const PeriodInput: React.FC<{
             }}
           >
             {years.map((y) => <option key={y} value={y}>{y}</option>)}
-          </select>
+          </NativeSelect>
         </>
       )}
     </span>
@@ -143,7 +144,7 @@ export const PerimetreSelect: React.FC<{
 }> = ({ value, onChange, disabled }) => {
   const { t } = useLingui();
   return (
-    <select
+    <NativeSelect
       className={selectCls}
       value={value}
       disabled={disabled}
@@ -152,6 +153,6 @@ export const PerimetreSelect: React.FC<{
     >
       <option value="affiliation">{t`Affiliation`}</option>
       <option value="effectifs">{t`Headcount`}</option>
-    </select>
+    </NativeSelect>
   );
 };

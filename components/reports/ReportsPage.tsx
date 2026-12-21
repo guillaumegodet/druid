@@ -17,6 +17,8 @@ import { NewReportDialog } from './NewReportDialog';
 import type { ShareCandidate } from './ShareDialog';
 import { fmtDate } from '../../lib/format';
 import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
 
 type ListTab = 'mine' | 'shared' | 'instance';
 
@@ -106,9 +108,9 @@ export const ReportsPage: React.FC<{
               </p>
             </div>
           </div>
-          <button type="button" onClick={() => setCreating(true)} className="btn-pill-dark h-10 px-4 text-[13px]">
+          <Button variant="primary" onClick={() => setCreating(true)} className="px-4">
             <FilePlus2 className="w-4 h-4" /> <Trans>New report</Trans>
-          </button>
+          </Button>
         </div>
         {backend.kind === 'server' && (
           <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)}>
@@ -129,7 +131,7 @@ export const ReportsPage: React.FC<{
 
       <div className="flex-1 overflow-auto px-4 md:px-7 pb-8">
         {error && (
-          <div className="glass-card p-4 mb-3 text-sm text-destructive">{error}</div>
+          <Card className="p-4 mb-3 text-sm text-destructive">{error}</Card>
         )}
         {!lists && !error && (
           <div className="flex items-center gap-2 p-6 text-sm text-muted-foreground">
@@ -137,7 +139,7 @@ export const ReportsPage: React.FC<{
           </div>
         )}
         {lists && rows.length === 0 && (
-          <div className="glass-card p-6 text-sm text-foreground-secondary">
+          <Card className="p-6 text-sm text-foreground-secondary">
             {tab === 'mine' ? (
               <Trans>No report yet. Create one, then add charts, key figures and text; its PDF is generated in one click.</Trans>
             ) : tab === 'shared' ? (
@@ -145,12 +147,13 @@ export const ReportsPage: React.FC<{
             ) : (
               <Trans>No report is visible to everyone on this instance.</Trans>
             )}
-          </div>
+          </Card>
         )}
         {rows.length > 0 && (
           <ul className="flex flex-col gap-2">
             {rows.map((r) => (
-              <li key={r.id} className="glass-card p-4 flex flex-wrap items-center gap-3">
+              <li key={r.id}>
+                <Card className="p-4 flex flex-wrap items-center gap-3">
                 <button type="button" onClick={() => onOpenReport(r.id)} className="flex-1 min-w-[240px] text-left cursor-pointer">
                   <div className="font-disp font-semibold text-[15px] text-foreground">{r.name}</div>
                   {r.description && (
@@ -167,42 +170,37 @@ export const ReportsPage: React.FC<{
                   </div>
                 </button>
                 <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
+                  <Button size="sm"
                     onClick={() => void duplicate(r)}
                     disabled={busy === r.id}
                     title={t`Duplicate`}
-                    className="btn-pill h-8 px-3 text-[12px] disabled:opacity-40"
                   >
                     <Copy className="w-3.5 h-3.5" /> <Trans>Duplicate</Trans>
-                  </button>
+                  </Button>
                   {r.role === 'owner' && (confirmDelete === r.id ? (
                     <>
-                      <button
-                        type="button"
+                      <Button variant="destructive" size="sm"
                         onClick={() => void remove(r.id)}
                         disabled={busy === r.id}
-                        className="btn-pill h-8 px-3 text-[12px] text-destructive"
                       >
                         <Trans>Confirm deletion</Trans>
-                      </button>
-                      <button type="button" onClick={() => setConfirmDelete(null)} className="btn-pill h-8 px-3 text-[12px]">
+                      </Button>
+                      <Button size="sm" onClick={() => setConfirmDelete(null)}>
                         <Trans>Cancel</Trans>
-                      </button>
+                      </Button>
                     </>
                   ) : (
-                    <button
-                      type="button"
+                    <Button variant="destructive" size="sm"
                       onClick={() => setConfirmDelete(r.id)}
                       title={t`Delete`}
                       // Labelled, like « Duplicate »: a fixed w-8 left no room for the icon inside the
-                      // px-5 padding of btn-pill (invisible button, 2026-09-28).
-                      className="btn-pill h-8 px-3 text-[12px] text-destructive"
+                      // px-5 padding of the pill (invisible button, 2026-09-28).
                     >
                       <Trash2 className="w-3.5 h-3.5" /> <Trans>Delete</Trans>
-                    </button>
+                    </Button>
                   ))}
                 </div>
+              </Card>
               </li>
             ))}
           </ul>

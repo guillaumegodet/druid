@@ -29,6 +29,11 @@ import { FUNDER_CATEGORIES, FUNDER_CATEGORY_LABELS } from '../dashboard/fundersA
 import { loadDashboardDataset } from '../dashboard/useDashboardData';
 import { PerimetreSelect, PeriodInput, selectCls, StructureSelect, useStructureSlugs } from './ReportControls';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { Button } from '../ui/button';
+import { Input } from '../ui/input';
+import { NativeSelect } from '../ui/native-select';
+import { Tooltip } from '../ui/tooltip';
+import { SectionLabel } from '../ui/section-label';
 
 const ALL_YEARS = { start: -Infinity, end: Infinity };
 
@@ -164,12 +169,12 @@ export const NewReportDialog: React.FC<{
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent variant="bare" className="glass-card-strong max-w-2xl max-h-[90vh] overflow-auto p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]">
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-auto p-5 flex flex-col gap-4">
         <div className="flex items-center justify-between">
           <DialogTitle className="text-xl"><Trans>New report</Trans></DialogTitle>
-          <button type="button" onClick={onClose} aria-label={t`Close`} className="p-1.5 rounded-lg hover:bg-ink/5 dark:hover:bg-white/10">
-            <X className="w-4 h-4" />
-          </button>
+          <Tooltip label={t`Close`}><Button variant="ghost" size="icon-sm" onClick={onClose} aria-label={t`Close`}>
+            <X className="size-4" />
+          </Button></Tooltip>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" role="radiogroup" aria-label={t`Template`}>
@@ -195,7 +200,7 @@ export const NewReportDialog: React.FC<{
 
         {instanceTemplates.length > 0 && (
           <div className="flex flex-col gap-1.5">
-            <h3 className="section-label"><Trans>Templates of the institution</Trans></h3>
+            <SectionLabel as="h3"><Trans>Templates of the institution</Trans></SectionLabel>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {instanceTemplates.map((r) => {
                 const active = `report:${r.id}` === templateId;
@@ -235,19 +240,19 @@ export const NewReportDialog: React.FC<{
           {template.params.includes('funderCategory') && (
             <div className={row}>
               <span className={label}><Trans>Funders</Trans></span>
-              <select className={selectCls} value={funderCat} onChange={(e) => setFunderCat(e.target.value)}>
+              <NativeSelect className={selectCls} value={funderCat} onChange={(e) => setFunderCat(e.target.value)}>
                 <option value="">{t`All funders`}</option>
                 {FUNDER_CATEGORIES.map((c) => <option key={c} value={c}>{t(FUNDER_CATEGORY_LABELS[c])}</option>)}
-              </select>
+              </NativeSelect>
             </div>
           )}
           {template.params.includes('publisher') && (
             <div className={row}>
               <span className={label}><Trans>Publisher</Trans></span>
-              <select className={selectCls} value={publisher} onChange={(e) => setPublisher(e.target.value)} disabled={!dataset}>
+              <NativeSelect className={selectCls} value={publisher} onChange={(e) => setPublisher(e.target.value)} disabled={!dataset}>
                 <option value="">{t`All publishers`}</option>
                 {publishers.map((name) => <option key={name} value={name}>{name}</option>)}
-              </select>
+              </NativeSelect>
             </div>
           )}
           {template.params.includes('country') && (
@@ -277,26 +282,23 @@ export const NewReportDialog: React.FC<{
                     <Trans>Affiliated institutions (ROR) that also co-signed:</Trans>{' '}
                     {affiliates.map((a) => a.name).join(', ')}
                   </span>
-                  <button
-                    type="button"
-                    className="btn-pill h-7 px-2.5 text-[11px]"
-                    onClick={() => setPartners((cur) => [...cur, ...affiliates.map((a) => a.key)])}
-                  >
+                  <Button size="xs"
+                    className="h-7 px-2.5 text-[11px]"
+                    onClick={() => setPartners((cur) => [...cur, ...affiliates.map((a) => a.key)])}>
                     <Trans>Add them</Trans>
-                  </button>
+                  </Button>
                 </div>
               )}
             </div>
           )}
           <label className={row}>
             <span className={label}><Trans>Name</Trans></span>
-            <input
-              className="input-soft flex-1 min-w-[220px]"
+            <Input
+              className="flex-1 min-w-[220px]"
               value={name}
               maxLength={200}
               onChange={(e) => { setName(e.target.value); setNameTouched(true); }}
-              placeholder={t`e.g. Collaborations with the University of Ottawa`}
-            />
+              placeholder={t`e.g. Collaborations with the University of Ottawa`} />
           </label>
         </div>
 
@@ -306,26 +308,24 @@ export const NewReportDialog: React.FC<{
           </p>
         )}
         {template.needsDataset && dataset === null && (
-          <p className="text-xs text-[#9a6b00] dark:text-[#f4d24a]">
+          <p className="text-xs text-warning">
             <Trans>No data for this structure: the report will list every chart of the template.</Trans>
           </p>
         )}
         {error && <div className="text-sm text-destructive">{error}</div>}
         <div className="flex justify-end gap-2">
-          <button type="button" onClick={onClose} className="btn-pill h-9 px-4 text-[13px]"><Trans>Cancel</Trans></button>
-          <button
-            type="button"
+          <Button onClick={onClose} className="h-9 px-4"><Trans>Cancel</Trans></Button>
+          <Button variant="primary"
             onClick={() => void create()}
             disabled={
-              saving || waitingData || !name.trim() || !slug
-              || (template.params.includes('partners') && partners.length === 0)
-              || (template.params.includes('country') && !country)
+            saving || waitingData || !name.trim() || !slug
+            || (template.params.includes('partners') && partners.length === 0)
+            || (template.params.includes('country') && !country)
             }
-            className="btn-pill-dark h-9 px-4 text-[13px] disabled:opacity-40"
-          >
+            className="h-9 px-4">
             {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : null}
             <Trans>Create</Trans>
-          </button>
+          </Button>
         </div>
       </DialogContent>
     </Dialog>

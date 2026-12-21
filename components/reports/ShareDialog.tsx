@@ -15,6 +15,10 @@ import type { ReportsBackend, ShareRole, StoredReport } from '../dashboard/repor
 import { selectCls } from './ReportControls';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 import { Tooltip } from '../ui/tooltip';
+import { Button } from '../ui/button';
+import { Input } from '../ui/input';
+import { NativeSelect } from '../ui/native-select';
+import { SectionLabel } from '../ui/section-label';
 
 /** A person the report can be shared with (suggestion list). */
 export interface ShareCandidate {
@@ -76,28 +80,28 @@ export const ShareDialog: React.FC<{
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent variant="bare" className="glass-card-strong max-w-lg max-h-[90vh] overflow-auto p-5 flex flex-col gap-4 bg-white/95 dark:bg-[#33312c]">
+      <DialogContent className="max-w-lg max-h-[90vh] overflow-auto p-5 flex flex-col gap-4">
         <div className="flex items-start justify-between gap-3">
           <div>
             <DialogTitle className="text-xl"><Trans>Share the report</Trans></DialogTitle>
             <p className="text-sm text-foreground-secondary">{report.name}</p>
           </div>
-          <button type="button" onClick={onClose} aria-label={t`Close`} className="p-1.5 rounded-lg hover:bg-ink/5 dark:hover:bg-white/10">
-            <X className="w-4 h-4" />
-          </button>
+          <Tooltip label={t`Close`}><Button variant="ghost" size="icon-sm" onClick={onClose} aria-label={t`Close`}>
+            <X className="size-4" />
+          </Button></Tooltip>
         </div>
 
         <p className="text-xs text-foreground-secondary">
           <Trans>Each reader sees the report computed with their own access to the data: a chart on a structure they cannot open shows as unavailable.</Trans>
         </p>
         {nominative && (
-          <p className="text-xs text-[#9a6b00] dark:text-[#f4d24a]">
+          <p className="text-xs text-warning">
             <Trans>This report names people (researcher rankings, co-authorship network…): share it with care.</Trans>
           </p>
         )}
 
         <section className="flex flex-col gap-2">
-          <h3 className="section-label"><Trans>People</Trans></h3>
+          <SectionLabel as="h3"><Trans>People</Trans></SectionLabel>
           {shares.length === 0 && (
             <p className="text-sm text-muted-foreground"><Trans>Not shared with anyone yet.</Trans></p>
           )}
@@ -108,14 +112,14 @@ export const ShareDialog: React.FC<{
                   {labelOf.get(s.grantee) ?? s.grantee}
                   {labelOf.has(s.grantee) && <span className="text-xs text-muted-foreground"> · {s.grantee}</span>}
                 </span>
-                <select
+                <NativeSelect
                   className={selectCls}
                   value={s.role}
                   onChange={(e) => setShares((cur) => cur.map((x) => (x.grantee === s.grantee ? { ...x, role: e.target.value as ShareRole } : x)))}
                 >
                   <option value="viewer">{t`Can view`}</option>
                   <option value="editor">{t`Can edit`}</option>
-                </select>
+                </NativeSelect>
                 <Tooltip label={t`Remove`}><button
                   type="button"
                   onClick={() => setShares((cur) => cur.filter((x) => x.grantee !== s.grantee))}
@@ -128,25 +132,24 @@ export const ShareDialog: React.FC<{
             ))}
           </ul>
           <div className="flex flex-wrap items-center gap-2">
-            <input
-              className="input-soft flex-1 min-w-[200px]"
+            <Input
+              className="flex-1 min-w-[200px]"
               list="report-share-candidates"
               value={grantee}
               onChange={(e) => setGrantee(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter') add(); }}
               placeholder={me.includes('@') ? t`E-mail address` : t`Login (uid)`}
-              aria-label={t`Person to add`}
-            />
+              aria-label={t`Person to add`} />
             <datalist id="report-share-candidates">
               {candidates.slice(0, 2000).map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
             </datalist>
-            <select className={selectCls} value={role} onChange={(e) => setRole(e.target.value as ShareRole)}>
+            <NativeSelect className={selectCls} value={role} onChange={(e) => setRole(e.target.value as ShareRole)}>
               <option value="viewer">{t`Can view`}</option>
               <option value="editor">{t`Can edit`}</option>
-            </select>
-            <button type="button" onClick={add} disabled={!grantee.trim()} className="btn-pill h-9 px-3 text-[13px] disabled:opacity-40">
+            </NativeSelect>
+            <Button onClick={add} disabled={!grantee.trim()} className="h-9 px-3">
               <UserPlus className="w-4 h-4" /> <Trans>Add</Trans>
-            </button>
+            </Button>
           </div>
         </section>
 
@@ -171,22 +174,18 @@ export const ShareDialog: React.FC<{
 
         <div className="flex items-center gap-2 text-xs">
           <code className="flex-1 truncate px-2 py-1.5 rounded-sm bg-ink/5 dark:bg-white/10">{link}</code>
-          <button
-            type="button"
-            className="btn-pill h-8 px-3 text-[12px]"
-            onClick={() => void copyToClipboard(link).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 1600); })}
-          >
+          <Button size="sm" onClick={() => void copyToClipboard(link).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 1600); })}>
             {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />} {copied ? t`Copied!` : t`Copy link`}
-          </button>
+          </Button>
         </div>
 
         {error && <p className="text-sm text-destructive">{error}</p>}
         <div className="flex justify-end gap-2">
-          <button type="button" onClick={onClose} className="btn-pill h-9 px-4 text-[13px]"><Trans>Cancel</Trans></button>
-          <button type="button" onClick={() => void save()} disabled={saving} className="btn-pill-dark h-9 px-4 text-[13px] disabled:opacity-40">
+          <Button onClick={onClose} className="h-9 px-4"><Trans>Cancel</Trans></Button>
+          <Button variant="primary" onClick={() => void save()} disabled={saving} className="h-9 px-4">
             {saving && <RefreshCw className="w-4 h-4 animate-spin" />}
             <Trans>Save</Trans>
-          </button>
+          </Button>
         </div>
       </DialogContent>
     </Dialog>

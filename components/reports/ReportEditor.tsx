@@ -34,6 +34,11 @@ import { PerimetreSelect, PeriodInput, selectCls, StructureSelect } from './Repo
 import { ReportPreview } from './ReportPreview';
 import { ShareDialog, type ShareCandidate } from './ShareDialog';
 import { HistoryDialog } from './HistoryDialog';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
+import { Input } from '../ui/input';
+import { Textarea } from '../ui/textarea';
+import { NativeSelect } from '../ui/native-select';
 
 type SaveState = 'saved' | 'pending' | 'saving' | 'error' | 'conflict';
 
@@ -264,8 +269,8 @@ export const ReportEditor: React.FC<{
   if (loadError) {
     return (
       <div className="p-6 flex flex-col gap-3">
-        <button type="button" onClick={onBack} className="btn-pill h-9 px-3 text-[13px] self-start"><ArrowLeft className="w-4 h-4" /> <Trans>My reports</Trans></button>
-        <div className="glass-card p-5 text-sm text-destructive">{loadError}</div>
+        <Button onClick={onBack} className="h-9 px-3 self-start"><ArrowLeft className="w-4 h-4" /> <Trans>My reports</Trans></Button>
+        <Card className="p-5 text-sm text-destructive">{loadError}</Card>
       </div>
     );
   }
@@ -279,10 +284,10 @@ export const ReportEditor: React.FC<{
   if (!draft) {
     return (
       <div className="p-6 flex flex-col gap-3">
-        <button type="button" onClick={onBack} className="btn-pill h-9 px-3 text-[13px] self-start"><ArrowLeft className="w-4 h-4" /> <Trans>My reports</Trans></button>
-        <div className="glass-card p-5 text-sm text-destructive">
+        <Button onClick={onBack} className="h-9 px-3 self-start"><ArrowLeft className="w-4 h-4" /> <Trans>My reports</Trans></Button>
+        <Card className="p-5 text-sm text-destructive">
           <Trans>This report can no longer be opened: its definition does not match the current format ({stored.definitionError}).</Trans>
-        </div>
+        </Card>
       </div>
     );
   }
@@ -308,9 +313,9 @@ export const ReportEditor: React.FC<{
     <div className="flex flex-col h-full">
       <header className="px-4 md:px-7 pt-5 pb-3 flex flex-col gap-3 border-b border-ink/5 dark:border-white/10">
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={() => void back()} className="btn-pill h-9 px-3 text-[13px]">
+          <Button onClick={() => void back()} className="h-9 px-3">
             <ArrowLeft className="w-4 h-4" /> <Trans>My reports</Trans>
-          </button>
+          </Button>
           <input
             className="flex-1 min-w-[220px] bg-transparent font-disp font-bold text-2xl md:text-[28px] text-foreground outline-hidden border-b border-transparent focus:border-accent disabled:opacity-100"
             value={draft.name}
@@ -323,49 +328,45 @@ export const ReportEditor: React.FC<{
             {canEdit ? saveLabel[saveState] : t`Read only`}
           </span>
           {canShare && (
-            <button type="button" onClick={() => setSharing(true)} className="btn-pill h-9 px-3 text-[13px]" title={t`Share the report`}>
+            <Button onClick={() => setSharing(true)} className="h-9 px-3" title={t`Share the report`}>
               <Share2 className="w-4 h-4" /> <Trans>Share</Trans>
               {shareSummary && <span className="text-xs text-muted-foreground">· {shareSummary}</span>}
-            </button>
+            </Button>
           )}
           {backend.kind === 'server' && (
-            <button type="button" onClick={() => setHistoryOpen(true)} className="btn-pill h-9 px-3 text-[13px]" title={t`PDFs generated from this report`}>
+            <Button onClick={() => setHistoryOpen(true)} className="h-9 px-3" title={t`PDFs generated from this report`}>
               <History className="w-4 h-4" /> <Trans>History</Trans>
-            </button>
+            </Button>
           )}
-          <button type="button" onClick={() => void duplicate()} className="btn-pill h-9 px-3 text-[13px]" title={t`Make your own copy`}>
+          <Button onClick={() => void duplicate()} className="h-9 px-3" title={t`Make your own copy`}>
             <Copy className="w-4 h-4" /> <Trans>Duplicate</Trans>
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button variant="primary"
             onClick={startPdf}
             disabled={pdfBusy || loadingData || draft.blocks.length === 0}
-            className="btn-pill-dark h-9 px-4 text-[13px] disabled:opacity-40"
-          >
+            className="h-9 px-4">
             {pdfBusy ? <RefreshCw className="w-4 h-4 animate-spin" /> : <FileDown className="w-4 h-4" />}
             {pdfBusy
               ? t`Rendering charts ${Math.min(pdfRun!.index + 1, pdfRun!.batches.length)}/${Math.max(1, pdfRun!.batches.length)}…`
               : t`Generate the PDF`}
-          </button>
+          </Button>
         </div>
-        <textarea
-          className="input-soft text-sm resize-y min-h-[2.5rem]"
+        <Textarea
+          className="text-sm resize-y min-h-[2.5rem]"
           rows={1}
           value={draft.description}
           maxLength={2000}
           disabled={!canEdit}
           placeholder={canEdit ? t`Description (printed on the cover page)` : ''}
-          onChange={(e) => edit((d) => ({ ...d, description: e.target.value }))}
-        />
-        <input
-          className="input-soft text-xs"
+          onChange={(e) => edit((d) => ({ ...d, description: e.target.value }))} />
+        <Input
+          className="text-xs"
           value={draft.footerNote ?? ''}
           maxLength={200}
           disabled={!canEdit}
           placeholder={canEdit ? t`Footer note on every PDF page (e.g. Internal working document)` : ''}
           onChange={(e) => edit((d) => ({ ...d, footerNote: e.target.value || undefined }))}
-          aria-label={t`Footer note`}
-        />
+          aria-label={t`Footer note`} />
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <StructureSelect
             value={draft.context.slug}
@@ -399,10 +400,10 @@ export const ReportEditor: React.FC<{
           )}
         </div>
         {saveState === 'conflict' && (
-          <div className="glass-card p-3 text-sm flex flex-wrap items-center gap-3 text-destructive">
+          <Card className="p-3 text-sm flex flex-wrap items-center gap-3 text-destructive">
             <Trans>This report was changed elsewhere since you opened it; your latest changes are not saved.</Trans>
-            <button type="button" onClick={load} className="btn-pill h-8 px-3 text-[12px]"><Trans>Reload the saved version</Trans></button>
-          </div>
+            <Button size="sm" onClick={load}><Trans>Reload the saved version</Trans></Button>
+          </Card>
         )}
         {saveState === 'error' && saveError && (
           <div className="text-sm text-destructive">{saveError}</div>
@@ -414,44 +415,24 @@ export const ReportEditor: React.FC<{
         <aside className="overflow-auto p-4 md:pl-7 flex flex-col gap-3 border-r border-ink/5 dark:border-white/10">
           {canEdit && (
             <div className="grid grid-cols-2 gap-1.5">
-              <button type="button" className="btn-pill h-8 text-[12px] justify-center" onClick={() => setPicker(true)}>
+              <Button size="sm" onClick={() => setPicker(true)}>
                 <BarChart3 className="w-3.5 h-3.5" /> <Trans>Chart</Trans>
-              </button>
-              <button
-                type="button"
-                className="btn-pill h-8 text-[12px] justify-center"
-                onClick={() => addBlock({ id: newBlockId(), kind: 'kpis', setId: 'overview' })}
-              >
+              </Button>
+              <Button size="sm" onClick={() => addBlock({ id: newBlockId(), kind: 'kpis', setId: 'overview' })}>
                 <Gauge className="w-3.5 h-3.5" /> <Trans>Key figures</Trans>
-              </button>
-              <button
-                type="button"
-                className="btn-pill h-8 text-[12px] justify-center"
-                onClick={() => addBlock({ id: newBlockId(), kind: 'section', title: t`New section` })}
-              >
+              </Button>
+              <Button size="sm" onClick={() => addBlock({ id: newBlockId(), kind: 'section', title: t`New section` })}>
                 <Heading className="w-3.5 h-3.5" /> <Trans>Section</Trans>
-              </button>
-              <button
-                type="button"
-                className="btn-pill h-8 text-[12px] justify-center"
-                onClick={() => addBlock({ id: newBlockId(), kind: 'text', markdown: '' })}
-              >
+              </Button>
+              <Button size="sm" onClick={() => addBlock({ id: newBlockId(), kind: 'text', markdown: '' })}>
                 <Type className="w-3.5 h-3.5" /> <Trans>Text</Trans>
-              </button>
-              <button
-                type="button"
-                className="btn-pill h-8 text-[12px] justify-center"
-                onClick={() => addBlock({ id: newBlockId(), kind: 'table', tableId: 'publications' })}
-              >
+              </Button>
+              <Button size="sm" onClick={() => addBlock({ id: newBlockId(), kind: 'table', tableId: 'publications' })}>
                 <Table2 className="w-3.5 h-3.5" /> <Trans>Publication list</Trans>
-              </button>
-              <button
-                type="button"
-                className="btn-pill h-8 text-[12px] justify-center"
-                onClick={() => addBlock({ id: newBlockId(), kind: 'ai', task: 'executive' })}
-              >
+              </Button>
+              <Button size="sm" onClick={() => addBlock({ id: newBlockId(), kind: 'ai', task: 'executive' })}>
                 <Sparkles className="w-3.5 h-3.5" /> <Trans>AI text</Trans>
-              </button>
+              </Button>
             </div>
           )}
           <ol className="flex flex-col gap-1">
@@ -606,29 +587,29 @@ const BlockSettings: React.FC<{
     const reviewed = !!block.reviewedBy;
     return (
       <div className={box}>
-        <select className={selectCls} value={block.task} disabled={!canEdit || ai.busy}
+        <NativeSelect className={selectCls} value={block.task} disabled={!canEdit || ai.busy}
           onChange={(e) => onPatch({ task: e.target.value as 'executive' | 'domains' })}>
           <option value="executive">{t(AI_TASK_LABELS.executive)}</option>
           <option value="domains">{t(AI_TASK_LABELS.domains)}</option>
-        </select>
+        </NativeSelect>
         <p className="text-[11px] text-muted-foreground">
           {block.task === 'domains'
             ? <Trans>Groups the topics of the corpus into major themes, then writes a synthesis per theme; the figures are computed by Druid.</Trans>
             : <Trans>Summary, key points and cooperation leads written from the key figures and the analysis by theme of this report (generate it first).</Trans>}
         </p>
         {canEdit && (
-          <button type="button" onClick={ai.onGenerate} disabled={!ai.available || ai.busy}
-            className="btn-pill h-8 px-3 text-[12px] self-start disabled:opacity-40">
+          <Button size="sm" onClick={ai.onGenerate} disabled={!ai.available || ai.busy}
+            className="self-start">
             {ai.running ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
             {ai.running
               ? t`Writing… ${ai.running.done}/${ai.running.total}`
               : block.text ? t`Regenerate` : t`Generate`}
-          </button>
+          </Button>
         )}
         {ai.error && <p className="text-xs text-destructive">{ai.error}</p>}
         {block.text !== undefined && (
           <>
-            <textarea className="input-soft text-[13px]" rows={10} value={block.text} maxLength={20000} disabled={!canEdit}
+            <Textarea className="text-[13px]" rows={10} value={block.text} maxLength={20000} disabled={!canEdit}
               onChange={(e) => onPatch({ text: e.target.value })} aria-label={t`Text`} />
             <label className="flex items-center gap-2 text-xs">
               <input
@@ -650,7 +631,7 @@ const BlockSettings: React.FC<{
   if (block.kind === 'section') {
     return (
       <div className={box}>
-        <input className="input-soft" value={block.title} maxLength={300} disabled={!canEdit}
+        <Input  value={block.title} maxLength={300} disabled={!canEdit}
           onChange={(e) => onPatch({ title: e.target.value })} aria-label={t`Section title`} />
       </div>
     );
@@ -658,7 +639,7 @@ const BlockSettings: React.FC<{
   if (block.kind === 'text') {
     return (
       <div className={box}>
-        <textarea className="input-soft font-mono text-[13px]" rows={8} value={block.markdown} maxLength={20000} disabled={!canEdit}
+        <Textarea className="font-mono text-[13px]" rows={8} value={block.markdown} maxLength={20000} disabled={!canEdit}
           onChange={(e) => onPatch({ markdown: e.target.value })} aria-label={t`Text`} />
         <p className="text-[11px] text-muted-foreground">
           <Trans># heading · - bullet · **bold** · *italic* · [label](https://…) · blank line = new paragraph</Trans>
@@ -670,18 +651,18 @@ const BlockSettings: React.FC<{
     const source = REMOTE_TABLES[block.tableId];
     return (
       <div className={box}>
-        <select className={selectCls} value={block.tableId} disabled={!canEdit}
+        <NativeSelect className={selectCls} value={block.tableId} disabled={!canEdit}
           onChange={(e) => onPatch({ tableId: e.target.value, params: undefined })}>
           {Object.keys(REPORT_TABLES).filter((id) => id === block.tableId || remoteAvailable(REMOTE_TABLES[id])).map((id) => (
             <option key={id} value={id}>{tableLabel(id)}</option>
           ))}
-        </select>
+        </NativeSelect>
         {source && (
           <ParamInputs defs={REMOTE_PARAMS[source]} params={block.params} canEdit={canEdit} onChange={(params) => onPatch({ params })} />
         )}
         <label className="flex items-center gap-2">
           <span className="text-xs font-semibold text-foreground-secondary w-28"><Trans>Max. rows in the PDF</Trans></span>
-          <input type="number" className="input-soft !w-24" min={1} max={5000} disabled={!canEdit}
+          <Input type="number" className="!w-24" min={1} max={5000} disabled={!canEdit}
             value={block.limit ?? ''} placeholder="500"
             onChange={(e) => onPatch({ limit: e.target.value === '' ? undefined : Math.max(1, Math.min(5000, Number(e.target.value))) })} />
         </label>
@@ -692,12 +673,12 @@ const BlockSettings: React.FC<{
     const source = REMOTE_KPI_SETS[block.setId];
     return (
       <div className={box}>
-        <select className={selectCls} value={block.setId} disabled={!canEdit}
+        <NativeSelect className={selectCls} value={block.setId} disabled={!canEdit}
           onChange={(e) => onPatch({ setId: e.target.value, params: undefined })}>
           {Object.entries(KPI_SETS).filter(([id]) => id === block.setId || remoteAvailable(REMOTE_KPI_SETS[id])).map(([id, set]) => (
             <option key={id} value={id}>{t(set.label)}</option>
           ))}
-        </select>
+        </NativeSelect>
         {source && (
           <ParamInputs defs={REMOTE_PARAMS[source]} params={block.params} canEdit={canEdit} onChange={(params) => onPatch({ params })} />
         )}
@@ -710,13 +691,13 @@ const BlockSettings: React.FC<{
     <div className={box}>
       <label className="flex flex-col gap-1">
         <span className="text-xs font-semibold text-foreground-secondary"><Trans>Title (optional)</Trans></span>
-        <input className="input-soft" value={block.title ?? ''} maxLength={300} disabled={!canEdit}
+        <Input  value={block.title ?? ''} maxLength={300} disabled={!canEdit}
           placeholder={label ? t(label) : ''}
           onChange={(e) => onPatch({ title: e.target.value || undefined })} />
       </label>
       <label className="flex flex-col gap-1">
         <span className="text-xs font-semibold text-foreground-secondary"><Trans>Note printed under the chart</Trans></span>
-        <textarea className="input-soft" rows={3} value={block.note ?? ''} maxLength={20000} disabled={!canEdit}
+        <Textarea  rows={3} value={block.note ?? ''} maxLength={20000} disabled={!canEdit}
           onChange={(e) => onPatch({ note: e.target.value || undefined })} />
       </label>
       <ParamInputs defs={chartParamDefs(block.chartId)} params={block.params} canEdit={canEdit} onChange={(params) => onPatch({ params })} />
@@ -724,9 +705,9 @@ const BlockSettings: React.FC<{
         <div className="flex items-center justify-between gap-2 text-xs text-foreground-secondary">
           <Trans>This chart has its own scope (structure, period or filters).</Trans>
           {canEdit && (
-            <button type="button" className="btn-pill h-7 px-2 text-[11px]" onClick={() => onPatch({ override: undefined, ownFilters: undefined })}>
+            <Button size="xs" className="h-7 px-2 text-[11px]" onClick={() => onPatch({ override: undefined, ownFilters: undefined })}>
               <Plus className="w-3 h-3 rotate-45" /> <Trans>Use the report scope</Trans>
-            </button>
+            </Button>
           )}
         </div>
       )}
@@ -757,16 +738,16 @@ const ParamInputs: React.FC<{
         <label key={def.key} className="flex items-center gap-2">
           <span className="text-xs font-semibold text-foreground-secondary w-28">{paramLabel(def.key)}</span>
           {def.values ? (
-            <select className={selectCls} value={String(params[def.key] ?? def.default ?? def.values[0])} disabled={!canEdit}
+            <NativeSelect className={selectCls} value={String(params[def.key] ?? def.default ?? def.values[0])} disabled={!canEdit}
               onChange={(e) => setParam(def.key, e.target.value)}>
               {def.values.map((v) => <option key={v} value={v}>{paramValueLabel(def.key, v)}</option>)}
-            </select>
+            </NativeSelect>
           ) : def.pattern ? (
-            <input className="input-soft !w-36" maxLength={40} disabled={!canEdit}
+            <Input className="!w-36" maxLength={40} disabled={!canEdit}
               value={params[def.key] ?? ''} placeholder={paramPlaceholder(def.key)}
               onChange={(e) => setParam(def.key, e.target.value.trim() || undefined)} />
           ) : (
-            <input type="number" className="input-soft !w-24" min={def.min} max={def.max} disabled={!canEdit}
+            <Input type="number" className="!w-24" min={def.min} max={def.max} disabled={!canEdit}
               value={params[def.key] ?? ''} placeholder={def.default != null ? String(def.default) : t`auto`}
               onChange={(e) => setParam(def.key, e.target.value === '' ? undefined : Number(e.target.value))} />
           )}
