@@ -6,7 +6,7 @@ import type { I18n, MessageDescriptor } from '@lingui/core';
 import { DirectoryApi } from '../../lib/directoryApi';
 import { apiErrorText } from '../../lib/apiErrors';
 import { SHORT_DATE_TIME, fmtDateTime } from '../../lib/format';
-import { STATUS_LABELS, type TaskStatus } from '../../lib/tasks';
+import { STATUS_LABELS, taskTypeLabel, type TaskStatus } from '../../lib/tasks';
 import type { HistoryChange, HistoryEntry } from '../../lib/recordHistory';
 import { Card } from '../ui/card';
 import { Badge } from '../ui/badge';
@@ -59,9 +59,10 @@ const changeText = (i18n: I18n, c: HistoryChange): string => {
       return i18n._(msg`Link ${subject}: ${fields}`);
     case 'task': {
       const status = c.status && c.status in STATUS_LABELS ? i18n._(STATUS_LABELS[c.status as TaskStatus]) : (c.status ?? '');
-      if (c.action === 'insert') return i18n._(msg`Task ${subject} opened`);
-      if (c.action === 'delete') return i18n._(msg`Task ${subject} removed`);
-      return i18n._(msg`Task ${subject}: ${status}`);
+      const type = taskTypeLabel(i18n, subject);
+      if (c.action === 'insert') return i18n._(msg`Task “${type}” opened`);
+      if (c.action === 'delete') return i18n._(msg`Task “${type}” removed`);
+      return i18n._(msg`Task “${type}”: ${status}`);
     }
     default:
       return '';

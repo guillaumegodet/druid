@@ -2,19 +2,11 @@ import React from 'react';
 import { Check, CircleAlert, Database, Eye, LoaderCircle, PenLine, X } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { ActionRecord } from '../../lib/pageAgent';
+import { paramLines } from '../../lib/pageActionParams';
 import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
 
 const KIND_ICON = { read: Eye, prefill: PenLine, write: Database } as const;
-
-/** One parameter as a short readable value (lists joined, long values cut). */
-function formatValue(value: unknown): string {
-  if (value === null || value === undefined) return '—';
-  if (Array.isArray(value)) return value.map(formatValue).join(', ');
-  if (typeof value === 'object') return JSON.stringify(value);
-  const text = String(value);
-  return text.length > 80 ? `${text.slice(0, 77)}…` : text;
-}
 
 interface PageActionCardProps {
   record: ActionRecord;
@@ -63,7 +55,9 @@ export const PageActionCard: React.FC<PageActionCardProps> = ({ record, onAnswer
           {params.map(([key, value]) => (
             <React.Fragment key={key}>
               <dt className="font-mono text-xs">{key}</dt>
-              <dd className="min-w-0 break-words text-foreground">{formatValue(value)}</dd>
+              <dd className="min-w-0 break-words text-foreground">
+                {paramLines(value).map((line, i) => <div key={i}>{line}</div>)}
+              </dd>
             </React.Fragment>
           ))}
         </dl>

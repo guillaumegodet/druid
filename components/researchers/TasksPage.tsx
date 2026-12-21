@@ -3,8 +3,8 @@ import { RotateCw, Plus, User, ChevronDown, AlertTriangle, Radar, GitMerge, Cale
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import type { Researcher, Structure } from '../../types';
 import {
-  TASK_TYPES, TASK_BASES, CANAL_LABELS, STATUS_LABELS,
-  isTaskType, isOpenStatus, isHandedOver, mergePairsOf, mergeSeriesOf, BATCH_DEPARTURE_TYPES, NO_TASK_LAB, taskLabKey, taskLabOptions,
+  TASK_BASES, CANAL_LABELS, STATUS_LABELS,
+  isTaskType, taskTypeLabel, isOpenStatus, isHandedOver, mergePairsOf, mergeSeriesOf, BATCH_DEPARTURE_TYPES, NO_TASK_LAB, taskLabKey, taskLabOptions,
   type Task, type TaskStatus, type TaskCanal, type TaskBase,
 } from '../../lib/tasks';
 import type { TasksState } from '../../hooks/useTasks';
@@ -221,7 +221,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
     }));
   };
 
-  const typeLabel = (type: string) => (isTaskType(type) ? i18n._(TASK_TYPES[type].label) : type);
+  const typeLabel = (type: string) => taskTypeLabel(i18n, type);
   const batchDepartures = useMemo(() => labTasks.filter((x) => BATCH_DEPARTURE_TYPES.has(x.type)), [labTasks]);
   const mergeSeries = useMemo(() => (onMergeSeries ? mergeSeriesOf(labTasks, rowIdOfUid) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- rowIdOfUid only reads researchers
