@@ -4,8 +4,10 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import type { ActionRecord } from '../../lib/pageAgent';
 import { closeInterruptedApprovals, PageChatError, runPageTurn, type PageChatMessage } from '../../lib/pageChat';
 import { usePageAgentState } from '../../hooks/usePageAgent';
+import { useSpeechInput } from '../../hooks/useSpeechInput';
 import { renderMarkdown } from './markdown';
 import { PageActionCard } from './PageActionCard';
+import { MicButton, MicStatus } from './MicButton';
 import { Tooltip } from '../ui/tooltip';
 
 const STORAGE_KEY = 'druid-chat-messages-page';
@@ -38,6 +40,7 @@ export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
   const { agent } = usePageAgentState();
   const [messages, setMessages] = useState<PageChatMessage[]>(loadMessages);
   const [input, setInput] = useState('');
+  const speech = useSpeechInput(input, setInput);
   const [streaming, setStreaming] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   /** Approvals waiting for a click, by id of the call. */
@@ -85,6 +88,7 @@ export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
   const send = async (text: string) => {
     const content = text.trim();
     if (!content || streaming) return;
+    speech.cancel();
     const history: PageChatMessage[] = [...messages, { role: 'user', content }];
     setMessages(history);
     setInput('');
@@ -204,12 +208,16 @@ export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
               if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
                 send(input);
+              } else if (speech.available && e.altKey && e.code === 'KeyM') {
+                e.preventDefault();
+                speech.toggle();
               }
             }}
             placeholder={t`What should I do on this screen?`}
             aria-label={t`Request to the assistant`}
             className="flex-1 resize-none max-h-28 rounded-xl bg-white dark:bg-white/10 border border-ink/10 dark:border-white/15 px-3 py-2 text-sm font-semibold outline-hidden focus:border-accent-strong placeholder:text-muted-faint"
           />
+          {speech.available && <MicButton state={speech.state} onToggle={speech.toggle} disabled={streaming} />}
           {streaming ? (
             <Tooltip label={t`Stop the answer`}><button
               type="button"
@@ -230,6 +238,7 @@ export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
             </button></Tooltip>
           )}
         </div>
+        {speech.available && <MicStatus state={speech.state} />}
       </form>
     </>
   );

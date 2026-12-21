@@ -104,6 +104,9 @@ const CAPABILITIES = {
   // « Cette page » tab of the assistant: it acts on the screen on display through ILAAS tool calls (/api/page-chat,
   // scripts/lib/page_chat.cjs). PAGE_CHAT=off turns it off.
   HAS_PAGE_CHAT: !!process.env.ILAAS_API_KEY && process.env.PAGE_CHAT !== 'off',
+  // Microphone of the « Cette page » mode (lib/voice/): the speech is transcribed on the device, never sent to a
+  // service; opt-in with VOICE=on, which also lets the site ask for the microphone (Permissions-Policy below).
+  HAS_VOICE: !!process.env.ILAAS_API_KEY && process.env.PAGE_CHAT !== 'off' && process.env.VOICE === 'on',
   HAS_SOVISU_EXPORT: fs.existsSync(path.dirname(process.env.CDB_STRUCT_PATH || '/cdb-data/structures.csv')),
   HAS_SERVER_JOBS: true,
   HAS_BENCHMARK: false,
@@ -302,11 +305,13 @@ app.use(sessionMiddleware);
 // embed pages, which are made to be shown in an <iframe> on other sites. No Strict-Transport-Security while the
 // site is served over plain HTTP.
 app.disable('x-powered-by');
+// The microphone is allowed for the site itself, never for a framed page, and only when voice input is on.
+const PERMISSIONS_POLICY = `camera=(), microphone=${CAPABILITIES.HAS_VOICE ? '(self)' : '()'}, geolocation=(), payment=()`;
 app.use((req, res, next) => {
   res.set({
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
-    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+    'Permissions-Policy': PERMISSIONS_POLICY,
     'Cross-Origin-Opener-Policy': 'same-origin',
   });
   if (!req.path.startsWith('/embed')) res.set('X-Frame-Options', 'SAMEORIGIN');

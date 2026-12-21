@@ -42,6 +42,11 @@ données à exécuter au déploiement).
   liste s'affiche sur la carte d'accord ; un seul par fiche pour une source à identifiant unique) ou en rejette un
   (« Mauvais candidat », ou « Identité mêlée » avec sa note). Ses acceptations partent seules : les cases cochées par
   la personne restent en l'état.
+- **Parler à l'assistant « Cette page »** (instances avec `VOICE=on`) : bouton micro dans la zone de saisie, ou
+  Alt+M. La parole est transcrite **sur l'ordinateur** par la reconnaissance intégrée du navigateur (Chrome récent ;
+  pack de langue téléchargé une fois), jamais envoyée à un service ; le texte s'affiche dans le champ et se corrige
+  avant l'envoi. Le bouton n'apparaît que si le navigateur sait transcrire sur le poste. L'en-tête
+  `Permissions-Policy` autorise alors le micro pour le site (`microphone=(self)`) ; il reste refusé sinon.
 
 ### Modifié
 - **Fin de la migration des écrans vers le design system.** Bouton d'aide, menu des écrans étroits, offre et
