@@ -13,6 +13,9 @@ données à exécuter au déploiement).
 ## [Non publié]
 
 ### Ajouté
+- **Page `/design`** : couleurs, typographie et composants partagés de l'interface, dans leurs variantes, en clair
+  et en sombre, pour vérifier le design system sur une instance ou la démo. Le site technique gagne une page
+  « Interface » (section Contribuer) : quel composant pour quel besoin, couleurs à employer, garde-fou des jetons.
 - **L'assistant agit sur l'écran** : onglet « Cette page » de l'assistant, quand le modèle de langue ILaaS est configuré.
   Sur le tableau de bord, il change d'onglet, de période, de structure ou de périmètre et filtre la liste des
   publications. Partout, il ouvre une rubrique, ou la fiche d'un chercheur ou d'une structure trouvée par son nom ; s'il

@@ -38,23 +38,34 @@ function withI18nFallback(render: () => void): void {
   });
 }
 
-if (window.location.pathname.startsWith('/embed')) {
-  // Public chart embed page: no authentication (public route and data on
-  // the server.cjs side), no application layout.
-  const EmbedPage = React.lazy(() =>
-    import('./components/dashboard/EmbedPage').then((m) => ({ default: m.EmbedPage }))
-  );
+/** A page outside the application layout and its login (lazy chunk), rendered once the language is ready. */
+function renderStandalone(Page: React.LazyExoticComponent<React.FC>): void {
   withI18nFallback(() =>
     root.render(
       <React.StrictMode>
         <I18nProvider i18n={i18n}>
           <React.Suspense fallback={null}>
-            <EmbedPage />
+            <Page />
           </React.Suspense>
         </I18nProvider>
       </React.StrictMode>
     )
   );
+}
+
+const path = window.location.pathname;
+if (path.startsWith('/embed')) {
+  // Public chart embed page: no authentication (public route and data on
+  // the server.cjs side), no application layout.
+  renderStandalone(React.lazy(() =>
+    import('./components/dashboard/EmbedPage').then((m) => ({ default: m.EmbedPage }))
+  ));
+} else if (path === '/design' || path === '/design/') {
+  // Design system page (colors, type, components/ui/): no data, so no Keycloak round trip of its own;
+  // on the Node server it stays behind the session guard like every other page.
+  renderStandalone(React.lazy(() =>
+    import('./components/design/DesignPage').then((m) => ({ default: m.DesignPage }))
+  ));
 } else {
   initKeycloak(() => {
     withI18nFallback(() =>

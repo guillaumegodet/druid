@@ -20125,3 +20125,250 @@ msgstr "Écoute en cours… le texte s'affiche dans le champ, que vous pouvez co
 #: components/chat/MicButton.tsx:52
 msgid "Preparing voice recognition for this language (one-time download)…"
 msgstr "Préparation de la reconnaissance vocale pour cette langue (téléchargement unique)…"
+
+#: components/design/DesignPage.tsx:122
+#: components/design/DesignPage.tsx:152
+msgid "Druid design system"
+msgstr "Design system de Druid"
+
+#: components/design/DesignPage.tsx:125
+msgid "Biology"
+msgstr "Biologie"
+
+#: components/design/DesignPage.tsx:125
+msgid "Chemistry"
+msgstr "Chimie"
+
+#: components/design/DesignPage.tsx:125
+msgid "Computer science"
+msgstr "Informatique"
+
+#: components/design/DesignPage.tsx:125
+msgid "Economics"
+msgstr "Économie"
+
+#: components/design/DesignPage.tsx:125
+msgid "Law"
+msgstr "Droit"
+
+#: components/design/DesignPage.tsx:125
+msgid "Mathematics"
+msgstr "Mathématiques"
+
+#: components/design/DesignPage.tsx:125
+msgid "Physics"
+msgstr "Physique"
+
+#: components/design/DesignPage.tsx:127
+msgid "Inks"
+msgstr "Encres"
+
+#: components/design/DesignPage.tsx:128
+msgid "Creams"
+msgstr "Crèmes"
+
+#: components/design/DesignPage.tsx:129
+msgid "Night"
+msgstr "Nuit"
+
+#: components/design/DesignPage.tsx:130
+msgid "Yellow and violet"
+msgstr "Jaune et violet"
+
+#: components/design/DesignPage.tsx:131
+#: components/design/DesignPage.tsx:267
+msgid "Statuses"
+msgstr "Statuts"
+
+#: components/design/DesignPage.tsx:134
+#: components/design/DesignPage.tsx:182
+msgid "Colors"
+msgstr "Couleurs"
+
+#: components/design/DesignPage.tsx:135
+#: components/design/DesignPage.tsx:211
+msgid "Typography"
+msgstr "Typographie"
+
+#: components/design/DesignPage.tsx:136
+#: components/design/DesignPage.tsx:233
+msgid "Buttons"
+msgstr "Boutons"
+
+#: components/design/DesignPage.tsx:137
+#: components/design/DesignPage.tsx:265
+msgid "Badges"
+msgstr "Pastilles"
+
+#: components/design/DesignPage.tsx:138
+#: components/design/DesignPage.tsx:283
+msgid "Fields"
+msgstr "Champs"
+
+#: components/design/DesignPage.tsx:139
+#: components/design/DesignPage.tsx:316
+msgid "Surfaces"
+msgstr "Surfaces"
+
+#: components/design/DesignPage.tsx:140
+#: components/design/DesignPage.tsx:334
+msgid "Windows and panels"
+msgstr "Fenêtres et panneaux"
+
+#: components/design/DesignPage.tsx:141
+#: components/design/DesignPage.tsx:375
+msgid "Tabs"
+msgstr "Onglets"
+
+#: components/design/DesignPage.tsx:143
+msgid "Light mode"
+msgstr "Mode clair"
+
+#: components/design/DesignPage.tsx:143
+msgid "Dark mode"
+msgstr "Mode sombre"
+
+#: components/design/DesignPage.tsx:155
+msgid "Colors, type and shared components of the interface, drawn from the code itself (styles/tokens.css, index.css, components/ui/). Switch the mode to check both themes."
+msgstr "Couleurs, typographie et composants partagés de l'interface, tirés du code lui-même (styles/tokens.css, index.css, components/ui/). Changez de mode pour vérifier les deux thèmes."
+
+#: components/design/DesignPage.tsx:164
+msgid "Back to Druid"
+msgstr "Retour à Druid"
+
+#: components/design/DesignPage.tsx:174
+msgid "Sections"
+msgstr "Rubriques"
+
+#: components/design/DesignPage.tsx:183
+msgid "Semantic colors follow the mode by themselves: write text-foreground or bg-card, never a dark: twin. The raw palette is written once, in styles/tokens.css, and shared with the help centre and the documentation site."
+msgstr "Les couleurs sémantiques suivent le mode d'elles-mêmes : écrire text-foreground ou bg-card, jamais de jumeau dark:. La palette brute est écrite une seule fois, dans styles/tokens.css, et partagée avec le centre d'aide et le site de documentation."
+
+#: components/design/DesignPage.tsx:186
+msgid "Semantic colors (current mode)"
+msgstr "Couleurs sémantiques (mode actuel)"
+
+#: components/design/DesignPage.tsx:200
+msgid "Chart series (fixed order, checked for color blindness)"
+msgstr "Séries des graphiques (ordre fixe, vérifié pour le daltonisme)"
+
+#: components/design/DesignPage.tsx:211
+msgid "Schibsted Grotesk for headings and buttons (font-disp), Hanken Grotesk for body text (the default font)."
+msgstr "Schibsted Grotesk pour les titres et les boutons (font-disp), Hanken Grotesk pour le texte courant (police par défaut)."
+
+#: components/design/DesignPage.tsx:213
+msgid "Page title"
+msgstr "Titre de page"
+
+#: components/design/DesignPage.tsx:215
+msgid "Card title"
+msgstr "Titre de carte"
+
+#: components/design/DesignPage.tsx:216
+msgid "Block heading (SectionLabel)"
+msgstr "Titre de bloc (SectionLabel)"
+
+#: components/design/DesignPage.tsx:218
+msgid "Body text in text-foreground. Secondary information goes in text-foreground-secondary or text-muted-foreground, both readable (contrast 4.5:1)."
+msgstr "Texte courant en text-foreground. L'information secondaire va en text-foreground-secondary ou text-muted-foreground, tous deux lisibles (contraste 4,5:1)."
+
+#: components/design/DesignPage.tsx:220
+msgid "Secondary text (text-foreground-secondary)"
+msgstr "Texte secondaire (text-foreground-secondary)"
+
+#: components/design/DesignPage.tsx:221
+msgid "Muted text (text-muted-foreground)"
+msgstr "Texte atténué (text-muted-foreground)"
+
+#: components/design/DesignPage.tsx:223
+msgid "Link (text-link)"
+msgstr "Lien (text-link)"
+
+#: components/design/DesignPage.tsx:226
+msgid "Error (text-destructive)"
+msgstr "Erreur (text-destructive)"
+
+#: components/design/DesignPage.tsx:227
+msgid "Warning (text-warning)"
+msgstr "Alerte (text-warning)"
+
+#: components/design/DesignPage.tsx:228
+msgid "Success (text-success)"
+msgstr "Succès (text-success)"
+
+#: components/design/DesignPage.tsx:233
+msgid "One main action per screen (primary). A button that only shows an icon gets an aria-label and a Tooltip with the same text."
+msgstr "Une seule action principale par écran (primary). Un bouton qui ne montre qu'une icône reçoit un aria-label et une Tooltip du même texte."
+
+#: components/design/DesignPage.tsx:243
+msgid "Disabled: the title says why"
+msgstr "Désactivé : le title dit pourquoi"
+
+#: components/design/DesignPage.tsx:244
+msgid "disabled"
+msgstr "désactivé"
+
+#: components/design/DesignPage.tsx:276
+msgid "Count and pill (index.css classes)"
+msgstr "Compteur et pilule (classes d'index.css)"
+
+#: components/design/DesignPage.tsx:283
+msgid "Each field has a visible label or an aria-label. A field in error carries aria-invalid."
+msgstr "Chaque champ a un libellé visible ou un aria-label. Un champ en erreur porte aria-invalid."
+
+#: components/design/DesignPage.tsx:320
+msgid "Glass card, the default surface of a block."
+msgstr "Carte vitrée, la surface par défaut d'un bloc."
+
+#: components/design/DesignPage.tsx:324
+msgid "More opaque, for the navigation and key figures."
+msgstr "Plus opaque, pour la navigation et les chiffres clés."
+
+#: components/design/DesignPage.tsx:334
+msgid "Drawn by Base UI: focus kept inside and given back to the button, Escape closes. A list of actions is a menu; a panel of fields is a popover."
+msgstr "Dessinés par Base UI : focus gardé à l'intérieur et rendu au bouton, Échap ferme. Une liste d'actions est un menu ; un panneau de champs est un popover."
+
+#: components/design/DesignPage.tsx:355
+msgid "Present only"
+msgstr "Présents seulement"
+
+#: components/design/DesignPage.tsx:364
+msgid "Search a discipline"
+msgstr "Rechercher une discipline"
+
+#: components/design/DesignPage.tsx:365
+msgid "No match."
+msgstr "Aucun résultat."
+
+#: components/design/DesignPage.tsx:369
+#: components/design/DesignPage.tsx:370
+msgid "A tooltip names an icon button"
+msgstr "Une infobulle nomme un bouton d'icône"
+
+#: components/design/DesignPage.tsx:375
+msgid "Arrows move between the tabs; Enter or a click selects one. Each screen keeps its own tab style."
+msgstr "Les flèches passent d'un onglet à l'autre ; Entrée ou un clic en sélectionne un. Chaque écran garde son style d'onglets."
+
+#: components/design/DesignPage.tsx:378
+msgid "Example tabs"
+msgstr "Onglets d'exemple"
+
+#: components/design/DesignPage.tsx:384
+msgid "Content of the selected tab."
+msgstr "Contenu de l'onglet sélectionné."
+
+#: components/design/DesignPage.tsx:392
+msgid "Window title"
+msgstr "Titre de la fenêtre"
+
+#: components/design/DesignPage.tsx:394
+msgid "The panel window of most dialogs. Escape or a click outside closes it."
+msgstr "La fenêtre panneau de la plupart des dialogues. Échap ou un clic à l'extérieur la ferme."
+
+#: components/design/DesignPage.tsx:404
+msgid "Delete the group?"
+msgstr "Supprimer le groupe ?"
+
+#: components/design/DesignPage.tsx:405
+msgid "The user has to answer: a click outside does not close this window."
+msgstr "L'utilisateur doit répondre : un clic à l'extérieur ne ferme pas cette fenêtre."
