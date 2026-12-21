@@ -138,7 +138,8 @@ l'abaisse à la nouvelle mesure.
 
 ### Couleurs et composants
 
-Les couleurs de l'interface sont des variables d'`index.css`, claires et sombres : `text-foreground`,
+La palette brute est écrite une seule fois, dans `styles/tokens.css`, que reprennent l'application, le centre d'aide et
+le site de la documentation. Les couleurs de l'interface sont des variables d'`index.css`, claires et sombres : `text-foreground`,
 `text-foreground-secondary`, `text-muted-foreground`, `text-destructive`, `text-success`, `text-warning`,
 `border-border`, et les rôles shadcn/ui (`primary`, `secondary`, `accent`, `muted`, `card`, `popover`, `ring`). Une
 telle classe suit le mode toute seule : pas de jumelle `dark:` à écrire. `muted-faint` ne sert qu'aux marques non
@@ -152,8 +153,9 @@ dans une longue liste, avec recherche), `Tabs` (onglets, navigation aux flèches
 [shadcn/ui](https://ui.shadcn.com) (style `base-vega`, sur [Base UI](https://base-ui.com), jamais Radix) puis remis au
 style de Druid ; le CLI `shadcn` n'est pas utilisé, il réécrirait `index.css`. Un className passé à un composant
 affine le sien (`cn()` de `lib/utils.ts`, le dernier l'emporte). `components/ui/` n'importe aucun module métier (règle
-`ui-kit-generic` de dependency-cruiser) et on n'y ajoute un composant que lorsqu'un écran s'en sert. Les classes
-`btn-pill*`, `glass-card*`, `input-soft` et `section-label` d'`index.css` restent pour les écrans pas encore migrés.
+`ui-kit-generic` de dependency-cruiser) et on n'y ajoute un composant que lorsqu'un écran s'en sert. La page `/design`
+de l'application les montre tous, en clair et en sombre ; quand utiliser lequel :
+[Interface](docs/contribuer/interface.md).
 
 Pour poser une question ou afficher un message depuis un gestionnaire d'évènement, pas de `confirm()` ni d'`alert()` :
 `await askConfirm({ title, confirmLabel, destructive })` (vrai si l'utilisateur confirme) et `showNotice({ title,

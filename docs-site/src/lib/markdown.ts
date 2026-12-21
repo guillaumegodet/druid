@@ -31,6 +31,7 @@ const ORDER = [
 	'domaines/saas',
 	'domaines/i18n',
 	'contribuer/conventions',
+	'contribuer/interface',
 	'exploitation/configuration',
 	'exploitation/deploiement',
 	'exploitation/taches-planifiees',
