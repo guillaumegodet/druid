@@ -55,6 +55,11 @@ données à exécuter au déploiement).
   chargé depuis Hugging Face ni d'un CDN. L'écoute s'arrête d'elle-même après la phrase (ou au second clic), puis le
   texte est transcrit sur l'ordinateur. Le premier usage télécharge le modèle (whisper-base avec WebGPU, whisper-tiny
   sinon), avec sa progression.
+- **Écouter les réponses de l'assistant « Cette page »** (instances avec `VOICE=on`) : bouton « Lire » sous chaque
+  réponse et bascule « Lire les réponses » (désactivée par défaut, mémorisée sur l'ordinateur). Seules les voix
+  installées sur l'ordinateur servent : une voix en ligne, qui enverrait le texte à son éditeur, n'est jamais prise.
+  La lecture s'en tient aux premières phrases, sans mise en forme, puis renvoie à l'écran. Elle s'arrête à l'envoi
+  d'un message ou à l'ouverture du micro.
 
 ### Modifié
 - **Une seule source pour les couleurs de Druid.** La palette (encres, crèmes, nuit, jaune, violet, statuts) est
