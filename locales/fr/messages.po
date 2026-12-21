@@ -20081,3 +20081,47 @@ msgstr "Explique la première fiche"
 #: components/researchers/unifiedAlignAgent.ts:273
 msgid "Why is this candidate proposed?"
 msgstr "Pourquoi ce candidat est-il proposé ?"
+
+#: components/chat/MicButton.tsx:18
+msgid "Stop listening"
+msgstr "Arrêter l'écoute"
+
+#: components/chat/MicButton.tsx:18
+msgid "Preparing voice recognition…"
+msgstr "Préparation de la reconnaissance vocale…"
+
+#: components/chat/MicButton.tsx:18
+msgid "Speak (Alt+M)"
+msgstr "Parler (Alt+M)"
+
+#: components/chat/MicButton.tsx:41
+msgid "The microphone is blocked: allow it for this site in the browser."
+msgstr "Le micro est bloqué : autorisez-le pour ce site dans le navigateur."
+
+#: components/chat/MicButton.tsx:42
+msgid "Nothing heard: click the microphone and speak."
+msgstr "Rien entendu : cliquez sur le micro et parlez."
+
+#: components/chat/MicButton.tsx:43
+msgid "No microphone found on this computer."
+msgstr "Aucun micro trouvé sur cet ordinateur."
+
+#: components/chat/MicButton.tsx:44
+msgid "This browser cannot transcribe this language on the computer."
+msgstr "Ce navigateur ne sait pas transcrire cette langue sur l'ordinateur."
+
+#: components/chat/MicButton.tsx:45
+msgid "The voice recognition could not be downloaded."
+msgstr "La reconnaissance vocale n'a pas pu être téléchargée."
+
+#: components/chat/MicButton.tsx:47
+msgid "The voice recognition stopped: try again."
+msgstr "La reconnaissance vocale s'est arrêtée : réessayez."
+
+#: components/chat/MicButton.tsx:50
+msgid "Listening… the text appears in the field, which you can correct before sending. Nothing leaves this computer."
+msgstr "Écoute en cours… le texte s'affiche dans le champ, que vous pouvez corriger avant l'envoi. Rien ne quitte cet ordinateur."
+
+#: components/chat/MicButton.tsx:52
+msgid "Preparing voice recognition for this language (one-time download)…"
+msgstr "Préparation de la reconnaissance vocale pour cette langue (téléchargement unique)…"
