@@ -1,0 +1,74 @@
+---
+title: "Demander à l'assistant d'agir sur l'écran"
+description: "L'onglet « Cette page » de l'assistant : ce qu'il sait faire sur chaque écran, les accords avant toute écriture, ce qui est envoyé au modèle de langue."
+sidebar:
+  order: 1
+---
+
+import QuiOu from '../../../../components/QuiOu.astro';
+
+<QuiOu
+	profils="Tous les profils, dans la limite de leurs droits"
+	menu="Bouton de l'assistant en bas à droite, onglet « Cette page »"
+	disponibilite="instances où l'assistant est configuré (modèle de langue ILaaS)"
+/>
+
+L'onglet **Cette page** de l'assistant agit sur l'écran affiché : il change d'onglet, filtre une liste, ouvre une
+fiche, pré-remplit un formulaire. On lui écrit ce qu'on veut faire, en français ou en anglais, par exemple
+« montre les tâches à faire du LS2N » ou « ouvre la fiche de Camille Martin ». Chaque action qu'il fait s'affiche
+dans la conversation, et l'écran souligne ce qui a changé.
+
+## Ce qu'il sait faire
+
+| Écran | Actions |
+|---|---|
+| **Partout** | Ouvrir une rubrique ; ouvrir la fiche d'un chercheur ou d'une structure trouvée par son nom. S'il y a plusieurs noms possibles, il demande lequel. |
+| **Tableau de bord** | Changer d'onglet, de période, de structure ou de périmètre ; filtrer la liste des publications. |
+| **Personnel (liste)** | Filtrer (labo, équipe, présence, employeur, type d'appartenance, grade, identifiants présents, période) et trier. |
+| **Fiche d'un chercheur** | Pré-remplir les identifiants (ORCID, IdRef, IdHAL, Scopus), l'emploi et une appartenance, dates imprécises comprises. |
+| **À traiter** et **Mon suivi** | Filtrer les tâches, en expliquer une, changer son statut, confirmer un départ. |
+| **Alignement des identifiants** | Filtrer, expliquer les candidats d'une fiche, accepter des candidats, en rejeter un. |
+
+Un écran sans actions propres garde les actions de la ligne **Partout**.
+
+## Ce qui demande votre accord
+
+- **Sans accord, et annulable** : changer d'onglet, filtrer, trier, ouvrir une fiche, pré-remplir un formulaire. Un
+  bandeau **Annuler** permet de revenir en arrière. Un formulaire pré-rempli n'est **pas enregistré** : vérifiez-le,
+  puis cliquez sur **Enregistrer**, ou sur **Annuler**.
+- **Avec accord** : tout ce qui écrit en base (statut d'une tâche, départ confirmé, candidat accepté ou rejeté).
+  L'action s'affiche sur une carte **En attente de votre accord**, avec ses paramètres. Rien n'est écrit avant un
+  clic sur **Appliquer** ; **Ne pas appliquer** l'abandonne. Si l'assistant prépare plusieurs écritures, chacune
+  attend son propre accord.
+
+Une écriture impossible (un statut qui ne peut pas suivre l'actuel, un départ sans date) est refusée avant de vous
+demander quoi que ce soit.
+
+:::note
+L'assistant agit **avec vos droits** : il ne peut rien faire que vous ne pourriez pas faire vous-même sur l'écran.
+:::
+
+## Retrouver ce qu'il a fait
+
+Une modification appliquée après votre accord est marquée **par l'assistant** dans le bloc **Modifications** de la
+fiche concernée, avec votre identifiant et l'heure (voir [Lire une fiche](/guides/personnes/lire-une-fiche/#les-cartes)).
+
+## Ce qui est envoyé au modèle de langue
+
+Votre demande est envoyée au modèle de langue **ILaaS** (infrastructure de l'enseignement supérieur et de la
+recherche), avec un résumé de l'écran : la vue, les filtres, les identifiants et les libellés des éléments visibles.
+Le résumé ne contient jamais de date de naissance, d'ETP ni de coordonnées personnelles. La conversation reste dans
+l'onglet du navigateur et disparaît à sa fermeture.
+
+## Conseils
+
+- Une demande par message, avec le nom du laboratoire ou de la personne : « filtre sur le LEMNA, puis trie par
+  nom » marche mieux que « montre-moi ça ».
+- Relisez la carte d'une écriture avant d'appliquer : l'assistant peut se tromper de fiche ou de candidat.
+- **Nouvelle conversation** (en haut du panneau) repart de zéro.
+
+## Voir aussi
+
+- [Parler à l'assistant](/guides/assistant/parler-a-l-assistant/)
+- [Suivre les tâches « À traiter »](/guides/personnes/taches-a-traiter/)
+- [Accepter ou rejeter un candidat](/guides/identifiants/accepter-rejeter-candidat/)

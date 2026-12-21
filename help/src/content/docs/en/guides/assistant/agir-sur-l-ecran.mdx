@@ -1,0 +1,73 @@
+---
+title: "Ask the assistant to act on the screen"
+description: "The « This page » tab of the assistant: what it can do on each screen, the approvals before any write, what is sent to the language model."
+sidebar:
+  order: 1
+---
+
+import QuiOu from '../../../../../components/QuiOu.astro';
+
+<QuiOu
+	profils="All profiles, within their rights"
+	menu="Assistant button at the bottom right, « This page » tab"
+	disponibilite="instances where the assistant is configured (ILaaS language model)"
+/>
+
+The **This page** tab of the assistant acts on the screen on display: it switches tabs, filters a list, opens a
+record, fills in a form. You write what you want to do, in English or in French, for instance “show the LS2N tasks
+to do” or “open the record of Camille Martin”. Each action it takes shows in the conversation, and the screen
+highlights what changed.
+
+## What it can do
+
+| Screen | Actions |
+|---|---|
+| **Everywhere** | Open a section; open the record of a researcher or a structure found by its name. When several names match, it asks which one. |
+| **Dashboard** | Change the tab, the period, the structure or the scope; filter the list of publications. |
+| **Staff (list)** | Filter (lab, team, presence, employer, membership type, grade, identifiers present, period) and sort. |
+| **Researcher record** | Fill in the identifiers (ORCID, IdRef, IdHAL, Scopus), the employment and a membership, imprecise dates included. |
+| **To do** and **My follow-up** | Filter the tasks, explain one, change its status, confirm a departure. |
+| **Identifier alignment** | Filter, explain the candidates of a record, accept candidates, reject one. |
+
+A screen without actions of its own keeps the actions of the **Everywhere** row.
+
+## What needs your approval
+
+- **No approval, and undoable**: switching tabs, filtering, sorting, opening a record, filling in a form. An
+  **Undo** banner takes you back. A filled-in form is **not saved**: check it, then click **Save**, or **Cancel**.
+- **With approval**: anything that writes to the database (task status, confirmed departure, candidate accepted or
+  rejected). The action shows on a card **Awaiting your approval**, with its parameters. Nothing is written before a
+  click on **Apply**; **Do not apply** drops it. When the assistant prepares several writes, each one waits for its
+  own approval.
+
+A write that cannot be done (a status that cannot follow the current one, a departure without a date) is refused
+before asking you anything.
+
+:::note
+The assistant acts **with your rights**: it cannot do anything you could not do yourself on the screen.
+:::
+
+## Find what it did
+
+A change applied after your approval is marked **by the assistant** in the **Changes** block of the record, with
+your user name and the time (see [Read a record](/en/guides/personnes/lire-une-fiche/#the-cards)).
+
+## What is sent to the language model
+
+Your request is sent to the **ILaaS** language model (infrastructure of French higher education and research), with
+a summary of the screen: the view, the filters, the identifiers and labels of the visible items. The summary never
+holds a birth date, an FTE or personal contact details. The conversation stays in the browser tab and goes away when
+it is closed.
+
+## Tips
+
+- One request per message, with the name of the lab or the person: “filter on LEMNA, then sort by name” works
+  better than “show me that”.
+- Read the card of a write before applying it: the assistant can pick the wrong record or candidate.
+- **New conversation** (at the top of the panel) starts over.
+
+## See also
+
+- [Talk to the assistant](/en/guides/assistant/parler-a-l-assistant/)
+- [Follow the “To do” tasks](/en/guides/personnes/taches-a-traiter/)
+- [Accept or reject a candidate](/en/guides/identifiants/accepter-rejeter-candidat/)

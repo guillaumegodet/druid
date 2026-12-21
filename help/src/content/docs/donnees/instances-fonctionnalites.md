@@ -31,6 +31,8 @@ dispose pas de la fonction, ou que votre profil ne la permet pas.
 | **Archivage des PDF de rapport** | Les PDF générés sont conservés dans l'historique du rapport et peuvent être partagés figés. | L'historique garde la date, l'auteur et le périmètre, sans le fichier. |
 | **Textes par IA (ILAAS)** | Synthèse et analyse par thème des rapports ; analyse thématique des collaborations. | Blocs **Texte IA** impossibles à générer. |
 | **Assistant conversationnel** | Bouton flottant pour interroger les données CRISalid en langage naturel. | — |
+| **Assistant « Cette page »** | L'assistant agit sur l'écran affiché : filtres, navigation, formulaires pré-remplis, écritures après accord (voir [Demander à l'assistant d'agir sur l'écran](/guides/assistant/agir-sur-l-ecran/)). | Pas d'onglet **Cette page**. |
+| **Micro de l'assistant** | Dicter une demande et écouter les réponses, sur l'ordinateur (voir [Parler à l'assistant](/guides/assistant/parler-a-l-assistant/)). | Pas de bouton micro ni de lecture. |
 | **Export vers CRISalid** | Envoi des chercheurs, identifiants et structures à CRISalid (bouton **Synchroniser avec SoVisu+**). | Pas de moissonnage automatique des publications par personne. |
 
 ## Profils et droits

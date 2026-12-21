@@ -29,6 +29,8 @@ help, your instance probably does not have the feature, or your profile does not
 | **Report PDF archiving** | Generated PDFs are kept in the report history and can be shared frozen. | The history keeps the date, author and scope, without the file. |
 | **AI texts (ILAAS)** | Summary and analysis by theme of reports; thematic analysis of collaborations. | **AI text** blocks cannot be generated. |
 | **Chat assistant** | Floating button to query the CRISalid data in natural language. | — |
+| **« This page » assistant** | The assistant acts on the screen on display: filters, navigation, filled-in forms, writes after approval (see [Ask the assistant to act on the screen](/en/guides/assistant/agir-sur-l-ecran/)). | No **This page** tab. |
+| **Assistant microphone** | Dictate a request and listen to the answers, on the computer (see [Talk to the assistant](/en/guides/assistant/parler-a-l-assistant/)). | No microphone button nor reading. |
 | **Export to CRISalid** | Sending researchers, identifiers and structures to CRISalid (**Synchronise with SoVisu+** button). | No automatic harvesting of publications per person. |
 
 ## Profiles and rights

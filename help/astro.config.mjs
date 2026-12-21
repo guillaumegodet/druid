@@ -49,6 +49,7 @@ export default defineConfig({
 						{ label: 'Rapports', translations: { en: 'Reports' }, items: [{ autogenerate: { directory: 'guides/rapports' } }] },
 						{ label: 'Veille et communication', translations: { en: 'Monitoring and communication' }, items: [{ autogenerate: { directory: 'guides/veille' } }] },
 						{ label: 'Administration', translations: { en: 'Administration' }, items: [{ autogenerate: { directory: 'guides/administration' } }] },
+						{ label: 'Assistant', translations: { en: 'Assistant' }, items: [{ autogenerate: { directory: 'guides/assistant' } }] },
 						{ label: 'Corriger une donnée', translations: { en: 'Fix a data error' }, items: [{ autogenerate: { directory: 'guides/corriger' } }] },
 						{ label: 'Support', translations: { en: 'Support' }, slug: 'guides/support' },
 					],

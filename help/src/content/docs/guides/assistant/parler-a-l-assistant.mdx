@@ -1,0 +1,70 @@
+---
+title: "Parler à l'assistant"
+description: "Dicter une demande à l'assistant « Cette page » et écouter ses réponses : la voix est traitée sur votre ordinateur, jamais envoyée à un service."
+sidebar:
+  order: 2
+---
+
+import QuiOu from '../../../../components/QuiOu.astro';
+
+<QuiOu
+	profils="Tous les profils"
+	menu="Bouton de l'assistant en bas à droite, onglet « Cette page »"
+	disponibilite="instances où le micro de l'assistant est activé"
+/>
+
+Sur l'onglet **Cette page** de l'assistant, on peut **dicter** une demande au lieu de la taper, et **écouter** les
+réponses. Tout se passe sur votre ordinateur : le son n'est envoyé à aucun service et rien n'est enregistré. Le
+texte dicté devient un message ordinaire, que l'on relit avant de l'envoyer (voir
+[Demander à l'assistant d'agir sur l'écran](/guides/assistant/agir-sur-l-ecran/)).
+
+## Dicter une demande
+
+1. Cliquez sur le **micro**, à côté du bouton d'envoi, ou appuyez sur **Alt+M** dans le champ de saisie.
+2. La première fois, le navigateur demande l'autorisation d'utiliser le micro : acceptez-la pour ce site.
+3. Parlez. Le texte s'affiche dans le champ. L'écoute s'arrête à la fin de la phrase, ou quand vous cliquez de
+   nouveau sur le micro.
+4. Corrigez le texte si besoin, puis envoyez-le.
+
+Un nom propre ou un identifiant dicté est parfois mal transcrit : relisez-le avant l'envoi. Une écriture en base se
+confirme toujours **par un clic** sur **Appliquer**, jamais à la voix.
+
+### Selon le navigateur
+
+- **Chrome récent** : la reconnaissance intégrée de Chrome transcrit sur l'ordinateur. Elle télécharge une fois un
+  pack de langue ; le texte s'affiche pendant que vous parlez.
+- **Autres navigateurs** (Edge, Firefox) : Druid fait tourner un modèle de transcription (Whisper) dans le
+  navigateur. Au premier usage, le modèle est téléchargé depuis Druid (de 40 à 165 Mo selon l'ordinateur), avec sa
+  progression, puis gardé en cache. Le texte s'affiche à la fin de la phrase, après quelques secondes de
+  transcription.
+
+Si le bouton micro n'apparaît pas, l'instance n'a pas activé le micro, ou votre navigateur ne sait pas transcrire
+sur l'ordinateur.
+
+## Écouter les réponses
+
+- **Lire**, sous une réponse, la lit à voix haute ; **Stop** arrête la lecture.
+- **Lire les réponses**, sous le champ de saisie, lit chaque nouvelle réponse dès qu'elle est complète. Cette
+  option est désactivée au départ ; votre choix est gardé sur cet ordinateur.
+
+La lecture s'en tient aux premières phrases, sans mise en forme, puis renvoie à l'écran pour le détail. Elle
+s'arrête quand vous envoyez un message ou ouvrez le micro.
+
+Seules les voix **installées sur l'ordinateur** sont utilisées : les voix « en ligne » de certains navigateurs
+enverraient le texte à leur éditeur. Sans voix installée pour la langue de l'interface (par exemple l'anglais sur
+un Windows en français, sans pack de langue), les boutons de lecture n'apparaissent pas.
+
+## Messages du micro
+
+| Message | Que faire |
+|---|---|
+| **Le micro est bloqué** | Autorisez le micro pour ce site : cliquez sur l'icône à gauche de l'adresse, dans la barre du navigateur. |
+| **Rien entendu** | Cliquez sur le micro et parlez plus près ou plus fort. |
+| **Aucun micro trouvé** | Branchez un micro, ou vérifiez qu'il est bien choisi dans les réglages de l'ordinateur. |
+| **Ce navigateur ne sait pas transcrire cette langue** | Utilisez un autre navigateur, ou tapez votre demande. |
+| **La reconnaissance vocale n'a pas pu être téléchargée** | Réessayez plus tard ; si le message revient, prévenez l'équipe Druid. |
+
+## Voir aussi
+
+- [Demander à l'assistant d'agir sur l'écran](/guides/assistant/agir-sur-l-ecran/)
+- [Instances et fonctionnalités](/donnees/instances-fonctionnalites/)
