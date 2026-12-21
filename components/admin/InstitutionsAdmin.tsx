@@ -13,6 +13,7 @@ import { Input } from '../ui/input';
 import { fieldClass } from '../ui/fieldStyles';
 import { cn } from '../../lib/utils';
 import { buttonVariants } from '../ui/button';
+import { cardVariants } from '../ui/card';
 
 /** Form fields of an institution (the five columns of the Etablissements table). */
 type InstitutionForm = Required<InstitutionInput>;
@@ -140,7 +141,7 @@ export const InstitutionsAdmin: React.FC<{
   return (
     <div className="flex flex-col gap-6">
       {/* ── New institution ─────────────────────────────────────────────── */}
-      <form onSubmit={submitCreate} className="glass-card p-4 flex flex-col gap-3">
+      <form onSubmit={submitCreate} className={cardVariants({ className: 'p-4 flex flex-col gap-3' })}>
         <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
           <Plus className="w-4 h-4" /> <Trans>Add an employing institution</Trans>
         </h4>

@@ -7,7 +7,7 @@ import { cn } from '../../lib/utils';
  * click outside close it, and focus goes back to the button. An item runs its onClick and closes the menu.
  *
  *   <DropdownMenu>
- *     <DropdownMenuTrigger className="btn-pill"><FileDown /> Export</DropdownMenuTrigger>
+ *     <DropdownMenuTrigger className={buttonVariants({ size: 'lg' })}><FileDown /> Export</DropdownMenuTrigger>
  *     <DropdownMenuContent align="end" className="w-48">
  *       <DropdownMenuItem onClick={exportCsv}>CSV</DropdownMenuItem>
  *       <DropdownMenuSeparator />

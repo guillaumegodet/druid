@@ -286,51 +286,17 @@
     box-shadow: 0 8px 24px -16px rgba(50, 42, 15, 0.4);
   }
 
-  /* Classes of the 2026 redesign. New code uses the components of components/ui/ instead (Card, Button,
-     Input, SectionLabel…), which carry the same styles; these classes go away as the screens migrate. */
-  .glass-card {
-    @apply bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/70 dark:border-white/10 rounded-panel shadow-soft;
-  }
-
-  .glass-card-strong {
-    @apply bg-white/75 dark:bg-white/10 backdrop-blur-xl border border-white/80 dark:border-white/10 rounded-panel;
-  }
+  /* Classes of the 2026 redesign kept outside components/ui/: the pill shape and the count badge. Panels,
+     buttons, fields and block headings come from the components of components/ui/ (Card, Button, Input,
+     SectionLabel…). */
 
   .pill {
     @apply inline-flex items-center gap-2 rounded-full font-disp font-semibold;
   }
 
-  .btn-pill {
-    @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full font-disp font-semibold text-sm
-      bg-white/75 dark:bg-white/10 border border-white/80 dark:border-white/15
-      text-foreground hover:bg-white dark:hover:bg-white/15 transition-colors;
-  }
-
-  .btn-pill-dark {
-    @apply inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full font-disp font-semibold text-sm
-      bg-ink text-white hover:bg-black transition-colors
-      dark:bg-accent dark:text-ink dark:hover:bg-accent-strong;
-  }
-
-  .btn-pill-accent {
-    @apply inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full font-disp font-semibold text-sm
-      bg-accent text-ink border border-accent-strong hover:bg-accent-strong transition-colors;
-  }
-
-  .section-label {
-    @apply text-xs font-bold uppercase text-muted-foreground;
-    letter-spacing: 0.09em;
-  }
-
   .count-badge {
     @apply inline-flex items-center h-7 px-3 rounded-full bg-ink text-accent font-disp font-bold text-sm
       dark:bg-accent/15 dark:text-accent;
-  }
-
-  .input-soft {
-    @apply w-full box-border rounded-xl bg-white dark:bg-white/10 border border-ink/10 dark:border-white/15
-      px-3 py-2 text-sm font-semibold text-foreground outline-hidden
-      focus:border-accent-strong focus:ring-2 focus:ring-accent/40 transition-colors;
   }
 }
 

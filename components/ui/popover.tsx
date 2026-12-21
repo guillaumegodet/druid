@@ -8,7 +8,7 @@ import { cn } from '../../lib/utils';
  * DropdownMenu instead.
  *
  *   <Popover>
- *     <PopoverTrigger className="btn-pill">More filters</PopoverTrigger>
+ *     <PopoverTrigger className={buttonVariants()}>More filters</PopoverTrigger>
  *     <PopoverContent align="start" className="w-72">…fields…</PopoverContent>
  *   </Popover>
  */

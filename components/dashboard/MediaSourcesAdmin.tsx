@@ -18,6 +18,7 @@ import { Tooltip } from '../ui/tooltip';
 import { Card } from '../ui/card';
 import { fieldClass } from '../ui/fieldStyles';
 import { cn } from '../../lib/utils';
+import { cardVariants } from '../ui/card';
 
 // « Sources » admin page (« Veille > Médias > Sources », media_admin or admin
 // role — cf. lib/auth.canAdminMediaSources). Relayed by server.cjs to
@@ -284,7 +285,7 @@ export const MediaSourcesAdmin: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* ── Add an RSS feed ──────────────────────────────────────────── */}
-        <form onSubmit={submitFeed} className="glass-card p-4 flex flex-col gap-3">
+        <form onSubmit={submitFeed} className={cardVariants({ className: 'p-4 flex flex-col gap-3' })}>
           <h4 className="font-disp font-semibold text-[14px] text-foreground">
             <Trans>Add an RSS feed</Trans>
           </h4>
@@ -366,7 +367,7 @@ export const MediaSourcesAdmin: React.FC = () => {
         </form>
 
         {/* ── Add a news item from a URL ───────────────────────────────── */}
-        <form onSubmit={submitMention} className="glass-card p-4 flex flex-col gap-3">
+        <form onSubmit={submitMention} className={cardVariants({ className: 'p-4 flex flex-col gap-3' })}>
           <h4 className="font-disp font-semibold text-[14px] text-foreground">
             <Trans>Add a news item from a URL</Trans>
           </h4>
