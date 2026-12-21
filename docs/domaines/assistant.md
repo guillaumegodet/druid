@@ -68,8 +68,15 @@ micro que pour le site (`microphone=(self)`) ; sinon il reste refusé.
     sur WebGPU avec `shader-f16`, whisper-tiny en WebAssembly sinon. Modèles et moteur WebAssembly viennent de
     `/voice-models/` (`VOICE_MODELS_DIR`), jamais de Hugging Face ni d'un CDN. La fin de phrase se détecte au
     silence (`lib/voice/voiceModels.ts`).
-- **Écouter** : `speechSynthesis` avec une voix installée sur l'ordinateur seulement (`localService`,
-  `lib/voice/speechOutput.ts`) ; lecture désactivée par défaut, texte réduit aux premières phrases.
+- **Écouter** : lecture désactivée par défaut, texte réduit aux premières phrases (`lib/voice/speechOutput.ts`).
+  Deux moteurs, essayés dans cet ordre :
+  - la **voix Piper** de la langue quand `/voice-models/manifest.json` en liste une (`voices`, français « siwis »
+    seulement) : `POST /api/voice/phonemes` donne les phonèmes espeak-ng de chaque phrase
+    (`scripts/lib/voice_phonemes.cjs`, espeak-ng de l'image Docker), le navigateur les convertit en identifiants
+    (`lib/voice/piperVoice.ts`) et un worker en fait le son avec onnxruntime-web (`lib/voice/piperSpeech.ts`,
+    `piper.worker.ts`) ; chaque phrase joue pendant que la suivante se calcule ;
+  - sinon, ou si le modèle ne se charge pas, `speechSynthesis` avec une voix installée sur l'ordinateur seulement
+    (`localService`) ; une voix en ligne enverrait le texte à l'éditeur du navigateur.
 - Le texte dicté devient un message ordinaire, relu avant l'envoi. Un accord se donne toujours au clic.
 
 Le moteur WebAssembly d'onnxruntime (27 Mo) ne passe pas par `dist/` : `vite.config.ts` active la condition

@@ -26,7 +26,8 @@ consignes, et la voix est une donnée personnelle.
 - **Contexte minimal.** Le modèle reçoit un résumé de l'écran (vue, filtres, identifiants et libellés visibles), jamais
   de date de naissance, d'ETP ni de coordonnées personnelles.
 - **La voix reste sur le poste.** Transcription par la reconnaissance du navigateur sur l'appareil, sinon par Whisper
-  dans le navigateur, avec les modèles servis par Druid ; lecture par les voix installées sur l'ordinateur. Les
+  dans le navigateur, avec les modèles servis par Druid ; lecture par une voix Piper calculée dans le navigateur
+  (le serveur de Druid ne donne que les phonèmes du texte), sinon par les voix installées sur l'ordinateur. Les
   services en ligne (Web Speech API classique, voix « en ligne ») sont exclus. Rien n'est enregistré.
 
 ## Conséquences

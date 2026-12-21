@@ -86,7 +86,7 @@ sur le site dans la rubrique *API /api/v1*. Résumés en anglais, repris des com
 
 ## Serveur Express (cible Docker)
 
-121 routes de `server.cjs`, par section du fichier. Toutes passent par la garde d’authentification,
+122 routes de `server.cjs`, par section du fichier. Toutes passent par la garde d’authentification,
 sauf `/auth/*`, les fichiers statiques et les pages publiques (`/embed`, `/api/public/*`). Résumé : le commentaire
 qui précède la route, quand il y en a un.
 
@@ -389,7 +389,8 @@ qui précède la route, quand il y en a un.
 | Méthode | Chemin | Résumé | Source |
 |---|---|---|---|
 | GET | `/${cacheFile}` |  | `server.cjs:4245` |
-| GET | `/{*splat}` |  | `server.cjs:4277` |
+| POST | `/api/voice/phonemes` |  | `server.cjs:4280` |
+| GET | `/{*splat}` |  | `server.cjs:4294` |
 
 ## Pages Functions (cible Cloudflare)
 
