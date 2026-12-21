@@ -44,6 +44,9 @@ données à exécuter au déploiement).
   la personne restent en l'état.
 
 ### Modifié
+- **Groupes : boutons, champs, cartes et couleurs du design system.** Liste des groupes, fenêtre de création,
+  tableau de bord d'un groupe et rapprochement des auteurs reprennent les composants partagés ; les croix de
+  fermeture qui n'avaient pas de nom en gagnent un, avec une infobulle.
 - **Mes rapports : boutons, champs, cartes et fenêtres du design system.** Liste des rapports, éditeur, aperçu et
   fenêtres (nouveau rapport, ajout d'un graphique, choix d'un graphique, partage, historique des PDF) reprennent les
   composants partagés ; les fenêtres prennent le panneau commun et leur bouton de fermeture une infobulle. Les
