@@ -69,11 +69,16 @@ function Section({ id, title, intro, children }: { id: string; title: React.Reac
   );
 }
 
-/** A labelled specimen: the code name above what it draws. */
-function Specimen({ label, className, children }: { label: string; className?: string; children: React.ReactNode }) {
+/** Name of a component or prop as written in the code (no small capitals). */
+function CodeLabel({ children }: { children: React.ReactNode }) {
+  return <code className="block text-xs font-semibold text-muted-foreground">{children}</code>;
+}
+
+/** A labelled specimen: its name (`code` when it is written as in the code) above what it draws. */
+function Specimen({ label, code, className, children }: { label: string; code?: boolean; className?: string; children: React.ReactNode }) {
   return (
     <div className="space-y-2">
-      <SectionLabel>{label}</SectionLabel>
+      {code ? <CodeLabel>{label}</CodeLabel> : <SectionLabel>{label}</SectionLabel>}
       <div className={cn('flex flex-wrap items-center gap-3', className)}>{children}</div>
     </div>
   );
@@ -233,7 +238,7 @@ export const DesignPage: React.FC = () => {
       <Section id="buttons" title={<Trans>Buttons</Trans>} intro={<Trans>One main action per screen (primary). A button that only shows an icon gets an aria-label and a Tooltip with the same text.</Trans>}>
         <Card className="space-y-6 p-5">
           {BUTTON_VARIANTS.map((v) => (
-            <Specimen key={v} label={`variant="${v}"`}>
+            <Specimen key={v} label={`variant="${v}"`} code>
               {BUTTON_SIZES.map((s) => (
                 <Button key={s} variant={v} size={s}>
                   {s === 'lg' && <Plus />}
@@ -245,7 +250,7 @@ export const DesignPage: React.FC = () => {
               </Button>
             </Specimen>
           ))}
-          <Specimen label='size="icon" · size="icon-sm"'>
+          <Specimen label='size="icon" · size="icon-sm"' code>
             <Tooltip label={t`Edit`}>
               <Button size="icon" aria-label={t`Edit`}><Pencil /></Button>
             </Tooltip>
@@ -267,7 +272,7 @@ export const DesignPage: React.FC = () => {
           <Specimen label={t`Statuses`}>
             {BADGE_VARIANTS.map((v) => <Badge key={v} variant={v}>{v}</Badge>)}
           </Specimen>
-          <Specimen label='size="sm"'>
+          <Specimen label='size="sm"' code>
             {BADGE_VARIANTS.map((v) => <Badge key={v} variant={v} size="sm">{v}</Badge>)}
           </Specimen>
           <Specimen label={t`Identifiers`}>
@@ -283,11 +288,11 @@ export const DesignPage: React.FC = () => {
       <Section id="fields" title={<Trans>Fields</Trans>} intro={<Trans>Each field has a visible label or an aria-label. A field in error carries aria-invalid.</Trans>}>
         <Card className="grid gap-5 p-5 md:grid-cols-2">
           <label className="space-y-1.5">
-            <SectionLabel as="span">Input</SectionLabel>
+            <CodeLabel>Input</CodeLabel>
             <Input placeholder={t`Last name`} />
           </label>
           <label className="space-y-1.5">
-            <SectionLabel as="span">NativeSelect</SectionLabel>
+            <CodeLabel>NativeSelect</CodeLabel>
             <NativeSelect defaultValue="b">
               <option value="a">{t`Present`}</option>
               <option value="b">{t`Leaving`}</option>
@@ -295,15 +300,15 @@ export const DesignPage: React.FC = () => {
             </NativeSelect>
           </label>
           <label className="space-y-1.5">
-            <SectionLabel as="span">aria-invalid</SectionLabel>
+            <CodeLabel>aria-invalid</CodeLabel>
             <Input aria-invalid defaultValue="0000-0000" />
           </label>
           <label className="space-y-1.5">
-            <SectionLabel as="span">disabled</SectionLabel>
+            <CodeLabel>disabled</CodeLabel>
             <Input disabled defaultValue={t`Read only`} />
           </label>
           <label className="space-y-1.5 md:col-span-2">
-            <SectionLabel as="span">Textarea</SectionLabel>
+            <CodeLabel>Textarea</CodeLabel>
             <Textarea rows={3} placeholder={t`Comment`} />
           </label>
           <label className="flex items-center gap-2 text-sm font-semibold text-foreground">
@@ -316,15 +321,15 @@ export const DesignPage: React.FC = () => {
       <Section id="surfaces" title={<Trans>Surfaces</Trans>}>
         <div className="grid gap-5 md:grid-cols-3">
           <Card className="space-y-2 p-5">
-            <SectionLabel>Card</SectionLabel>
+            <CodeLabel>Card</CodeLabel>
             <p className="text-sm text-foreground-secondary"><Trans>Glass card, the default surface of a block.</Trans></p>
           </Card>
           <Card variant="strong" className="space-y-2 p-5">
-            <SectionLabel>{'Card variant="strong"'}</SectionLabel>
+            <CodeLabel>{'Card variant="strong"'}</CodeLabel>
             <p className="text-sm text-foreground-secondary"><Trans>More opaque, for the navigation and key figures.</Trans></p>
           </Card>
           <Card className="space-y-3 p-5">
-            <SectionLabel>Separator · Spinner</SectionLabel>
+            <CodeLabel>Separator · Spinner</CodeLabel>
             <Separator />
             <p className="flex items-center gap-2 text-sm text-foreground-secondary"><Spinner /> <Trans>Loading…</Trans></p>
           </Card>
