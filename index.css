@@ -2,6 +2,8 @@
    JSON caches at the root, the memory peak of the Docker build that endangered Neo4j on 2026-09-30 (the
    former tailwind.config.js "content" list). */
 @import "tailwindcss" source(none);
+/* Raw palette shared with the help centre and the documentation site */
+@import "./styles/tokens.css";
 @source "./index.html";
 @source "./*.{ts,tsx}";
 @source "./components";
@@ -12,40 +14,41 @@
    former dark: classes, so that dark: still wins over hover: or focus: on the same element. */
 @custom-variant dark (&:is(.dark *));
 
-/* Values of the former tailwind.config.js, unchanged (2026 redesign palette, cream and soft yellow). */
+/* Values of the former tailwind.config.js, unchanged (2026 redesign palette, cream and soft yellow); the Druid colors
+   point to styles/tokens.css. */
 @theme {
   --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
   /* "pixel" kept as a legacy alias: now points to the display font */
   --font-pixel: 'Schibsted Grotesk', system-ui, sans-serif;
   --font-disp: 'Schibsted Grotesk', system-ui, sans-serif;
 
-  --color-ink: #1c1b19;
-  --color-accent-strong: #eec93f;
-  --color-cream-50: #f6f0da;
-  --color-cream-100: #f4f0e6;
-  --color-cream-200: #f2e8ce;
-  --color-cream-300: #f0ede4;
-  --color-cream-400: #e7e3d8;
-  --color-cream-500: #cfcabd;
-  --color-muted-faint: #b3ad9f;
+  --color-ink: var(--druid-ink);
+  --color-accent-strong: var(--druid-yellow-strong);
+  --color-cream-50: var(--druid-cream-50);
+  --color-cream-100: var(--druid-cream-100);
+  --color-cream-200: var(--druid-cream-200);
+  --color-cream-300: var(--druid-cream-300);
+  --color-cream-400: var(--druid-cream-400);
+  --color-cream-500: var(--druid-cream-500);
+  --color-muted-faint: var(--druid-ink-400);
   /* Former "primary" violet (provenance badges, some links): "primary" is now the shadcn/ui role */
-  --color-violet: #7048e8;
-  --color-violet-light: #9a7bff;
+  --color-violet: var(--druid-violet);
+  --color-violet-light: var(--druid-violet-light);
   /* Old "pixel-*" tokens remapped to the new palette (compat with existing classes) */
   --color-pixel-blue: #3b5bdb;
-  --color-pixel-gray: #9a9486;
+  --color-pixel-gray: var(--druid-ink-500);
   --color-pixel-pink: #e76f9a;
   --color-pixel-teal: #2ea066;
   --color-pixel-cyan: #20a4a4;
-  --color-pixel-yellow: #f4d24a;
-  --color-pixel-violet: #7048e8;
+  --color-pixel-yellow: var(--druid-yellow);
+  --color-pixel-violet: var(--druid-violet);
   --color-pixel-red: #d64545;
-  --color-pixel-teal-dark: #1f7a4d;
-  --color-pixel-raspberry: #b23b3b;
+  --color-pixel-teal-dark: var(--druid-green);
+  --color-pixel-raspberry: var(--druid-red);
   /* Statuses */
-  --color-status-internal: #1f7a4d;
-  --color-status-external: #9a6a12;
-  --color-status-leaving: #b23b3b;
+  --color-status-internal: var(--druid-green);
+  --color-status-external: var(--druid-amber);
+  --color-status-leaving: var(--druid-red);
   /* External identifiers */
   --color-orcid: #A6CE39;
   --color-scopus: #E9711C;
@@ -133,56 +136,56 @@
    (#f4f0e6) and the glass cards (white 60 %) in light mode, the dark page (#201e1a) and white 5 % cards
    in dark mode: text colors reach 4.5:1 (WCAG AA), muted-faint is kept for non-text marks. */
 :root {
-  --background: #f4f0e6;
-  --foreground: #1c1b19;
+  --background: var(--druid-cream-100);
+  --foreground: var(--druid-ink);
   /* Two levels of secondary text: same gray in light mode (the lightest one that still reaches 4.5:1),
      distinct in dark mode */
-  --foreground-secondary: #6f6a5e;
-  --muted-foreground: #6f6a5e;
+  --foreground-secondary: var(--druid-ink-600);
+  --muted-foreground: var(--druid-ink-600);
   --muted: rgb(28 27 25 / 0.05);
   --card: rgb(255 255 255 / 0.6);
-  --card-foreground: #1c1b19;
+  --card-foreground: var(--druid-ink);
   --popover: #ffffff;
-  --popover-foreground: #1c1b19;
-  --primary: #1c1b19;
+  --popover-foreground: var(--druid-ink);
+  --primary: var(--druid-ink);
   --primary-foreground: #ffffff;
   --secondary: rgb(255 255 255 / 0.75);
-  --secondary-foreground: #1c1b19;
-  --accent: #f4d24a;
-  --accent-foreground: #1c1b19;
-  --destructive: #b23b3b;
-  --success: #1f7a4d;
-  --warning: #9a6a12;
-  --link: #7048e8;
+  --secondary-foreground: var(--druid-ink);
+  --accent: var(--druid-yellow);
+  --accent-foreground: var(--druid-ink);
+  --destructive: var(--druid-red);
+  --success: var(--druid-green);
+  --warning: var(--druid-amber);
+  --link: var(--druid-violet);
   --border: rgb(28 27 25 / 0.1);
   --input: rgb(28 27 25 / 0.1);
   /* Keyboard focus outline: 3:1 against the page in both modes */
-  --ring: #1c1b19;
+  --ring: var(--druid-ink);
 }
 
 .dark {
-  --background: #201e1a;
-  --foreground: #f5f2ea;
-  --foreground-secondary: #c3beb0;
-  --muted-foreground: #a8a293;
+  --background: var(--druid-night-900);
+  --foreground: var(--druid-night-ink);
+  --foreground-secondary: var(--druid-night-ink-secondary);
+  --muted-foreground: var(--druid-night-ink-muted);
   --muted: rgb(255 255 255 / 0.06);
   --card: rgb(255 255 255 / 0.05);
-  --card-foreground: #f5f2ea;
-  --popover: #2b2a26;
-  --popover-foreground: #f5f2ea;
-  --primary: #f4d24a;
-  --primary-foreground: #1c1b19;
+  --card-foreground: var(--druid-night-ink);
+  --popover: var(--druid-night-800);
+  --popover-foreground: var(--druid-night-ink);
+  --primary: var(--druid-yellow);
+  --primary-foreground: var(--druid-ink);
   --secondary: rgb(255 255 255 / 0.1);
-  --secondary-foreground: #f5f2ea;
-  --accent: #f4d24a;
-  --accent-foreground: #1c1b19;
-  --destructive: #f08c8c;
-  --success: #5fd39a;
-  --warning: #f0c266;
-  --link: #f4d24a;
+  --secondary-foreground: var(--druid-night-ink);
+  --accent: var(--druid-yellow);
+  --accent-foreground: var(--druid-ink);
+  --destructive: var(--druid-red-light);
+  --success: var(--druid-green-light);
+  --warning: var(--druid-amber-light);
+  --link: var(--druid-yellow);
   --border: rgb(255 255 255 / 0.1);
   --input: rgb(255 255 255 / 0.15);
-  --ring: #f4d24a;
+  --ring: var(--druid-yellow);
 }
 
 @theme inline {
@@ -249,29 +252,29 @@
      Chrome/Firefox honor these styles; Safari relies on color-scheme. */
   select option {
     background-color: #ffffff;
-    color: #1c1b19;
+    color: var(--druid-ink);
   }
   .dark select option {
-    background-color: #2b2a26;
-    color: #f5f2ea;
+    background-color: var(--druid-night-800);
+    color: var(--druid-night-ink);
   }
   /* Ink-colored « Appartenances » card (dark even in light mode): its selects
      use white text → options on an ink background in both modes. */
   .bg-ink select option {
-    background-color: #1c1b19;
-    color: #f5f2ea;
+    background-color: var(--druid-ink);
+    color: var(--druid-night-ink);
   }
 
   body {
     @apply text-foreground font-sans;
-    background: linear-gradient(158deg, #f4f0e6 0%, #f6f0da 60%, #f2e8ce 100%);
+    background: linear-gradient(158deg, var(--druid-cream-100) 0%, var(--druid-cream-50) 60%, var(--druid-cream-200) 100%);
     background-attachment: fixed;
     position: relative;
     overflow-x: hidden;
   }
 
   .dark body {
-    background: radial-gradient(120% 90% at 80% 0%, #2a2823 0%, #201e1a 60%, #17150f 100%);
+    background: radial-gradient(120% 90% at 80% 0%, var(--druid-night-850) 0%, var(--druid-night-900) 60%, var(--druid-night-950) 100%);
     background-attachment: fixed;
   }
 

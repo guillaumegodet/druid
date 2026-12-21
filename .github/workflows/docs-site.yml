@@ -11,6 +11,7 @@ on:
       - 'docs-site/**'
       - 'help/public/fonts/**'
       - 'help/src/assets/druid-logo.png'
+      - 'styles/tokens.css'
       - '.github/workflows/docs-site.yml'
   workflow_dispatch:
 

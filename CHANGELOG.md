@@ -49,6 +49,10 @@ données à exécuter au déploiement).
   `Permissions-Policy` autorise alors le micro pour le site (`microphone=(self)`) ; il reste refusé sinon.
 
 ### Modifié
+- **Une seule source pour les couleurs de Druid.** La palette (encres, crèmes, nuit, jaune, violet, statuts) est
+  écrite une fois, dans `styles/tokens.css`, et reprise par l'application, le centre d'aide et le site de la
+  documentation technique, qui en tenaient chacun une copie. Les textes, axes et grilles des graphiques du tableau
+  de bord lisent ces mêmes variables ; les couleurs des séries ne changent pas. Aucun changement visible.
 - **Fin de la migration des écrans vers le design system.** Bouton d'aide, menu des écrans étroits, offre et
   demande de devis, médias, lettre d'information, chiffres clés et cartes de graphiques reprennent les composants
   partagés ; les anciennes classes de style (boutons « pill », champs, cartes vitrées, titres de bloc) sont retirées
