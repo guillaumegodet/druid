@@ -143,6 +143,7 @@ données à exécuter au déploiement).
   sombre). Le clic à la souris ne change pas.
 
 ### Corrigé
+- **Case à cocher en mode sombre** : une case cochée restait grise au lieu de passer au jaune.
 - **Assistant de page** : le bloc « Modifications » de la fiche donne le nom du type de tâche (« Deux ORCID : demander
   la fusion au chercheur ») au lieu de son code, et la carte d'accord présente une liste de candidats à accepter ligne par
   ligne au lieu de JSON.
