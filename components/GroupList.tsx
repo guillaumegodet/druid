@@ -13,6 +13,10 @@ import { VIEW_HELP } from '../lib/helpLinks';
 import { Dialog, DialogContent, DialogTitle } from './ui/dialog';
 import { askConfirm, showNotice } from '../lib/confirm';
 import { Tooltip } from './ui/tooltip';
+import { Button } from './ui/button';
+import { Card } from './ui/card';
+import { Input } from './ui/input';
+import { SectionLabel } from './ui/section-label';
 
 /** Props of the GroupList component */
 interface GroupListProps {
@@ -155,20 +159,18 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
         <Dialog open onOpenChange={(open) => { if (!open) setIsCreateModalOpen(false); }} dismissible={false}>
           <DialogContent className="p-7 max-w-md">
              <DialogTitle className="text-xl mb-4"><Trans>New group</Trans></DialogTitle>
-             <input
-               type="text"
+             <Input
                autoFocus
-               className="input-soft mb-3"
+               className="mb-3"
                value={newGroupName}
                onChange={(e) => setNewGroupName(e.target.value)}
-               placeholder={t`Group name…`}
-             />
+               placeholder={t`Group name…`} />
              <p className="text-[12.5px] text-muted-foreground mb-6">
                <Trans>The group will be kept as soon as it has at least one member.</Trans>
              </p>
              <div className="flex justify-end gap-3">
-               <button onClick={() => setIsCreateModalOpen(false)} className="btn-pill"><Trans>Cancel</Trans></button>
-               <button onClick={handleCreateGroup} className="btn-pill-dark"><Trans>Create</Trans></button>
+               <Button size="lg" onClick={() => setIsCreateModalOpen(false)}><Trans>Cancel</Trans></Button>
+               <Button variant="primary" size="lg" onClick={handleCreateGroup}><Trans>Create</Trans></Button>
              </div>
           </DialogContent>
         </Dialog>
@@ -194,12 +196,11 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
             <Trans>Cross-cutting selections of researchers (scientific council, projects, cohorts…)</Trans>
           </p>
         </div>
-        <button
+        <Button variant="primary" size="lg"
           onClick={() => setIsCreateModalOpen(true)}
-          className="btn-pill-dark self-start md:self-auto"
-        >
+          className="self-start md:self-auto">
           <Plus className="w-4 h-4" /> <Trans>New</Trans>
-        </button>
+        </Button>
       </header>
 
       <div className="px-4 md:px-7 py-4 flex-1 overflow-auto" data-page-scroll>
@@ -214,7 +215,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
           />
         </div>
 
-        <div className="glass-card overflow-hidden">
+        <Card className="overflow-hidden">
           <div className="overflow-x-auto">
             <table className="min-w-full">
               <thead>
@@ -249,12 +250,12 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                           </div>
                         </td>
                         <td className="px-6 py-4">
-                          <span className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-xs font-semibold text-ink dark:text-[#e7e2d6]">
+                          <span className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full bg-cream-50 dark:bg-white/10 border border-ink/5 dark:border-white/10 text-xs font-semibold text-foreground">
                             <Plural value={groupCounts[group.name] || 0} one="# member" other="# members" />
                           </span>
                         </td>
                         <td className="px-6 py-4 text-right">
-                          <Tooltip label={t`Delete`}><button onClick={e => handleDeleteGroup(group.name, e)} aria-label={t`Delete`} className="text-muted-faint hover:text-[#d64545] transition-colors">
+                          <Tooltip label={t`Delete`}><button onClick={e => handleDeleteGroup(group.name, e)} aria-label={t`Delete`} className="text-muted-faint hover:text-destructive transition-colors">
                             <Trash2 className="w-4 h-4" />
                           </button></Tooltip>
                         </td>
@@ -263,7 +264,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                         <tr className="bg-cream-50/50 dark:bg-white/[.03]">
                           <td colSpan={4} className="px-6 md:px-12 py-6 border-b border-ink/5 dark:border-white/5">
                              <div className="flex items-center justify-between mb-4 border-b border-border pb-2">
-                                <h4 className="section-label"><Trans>Member list</Trans></h4>
+                                <SectionLabel as="h4"><Trans>Member list</Trans></SectionLabel>
                                 <button
                                   onClick={() => setAddingMemberToGroup(group.name)}
                                   className="text-[13px] font-disp font-semibold text-success flex items-center gap-1.5 hover:underline"
@@ -284,7 +285,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                                      value={memberSearchTerm}
                                      onChange={(e) => setMemberSearchTerm(e.target.value)}
                                    />
-                                   <button onClick={() => setAddingMemberToGroup(null)}><X className="w-4 h-4 text-muted-faint" /></button>
+                                   <Tooltip label={t`Close`}><Button variant="ghost" size="icon-sm" onClick={() => setAddingMemberToGroup(null)} aria-label={t`Close`}><X className="size-4" /></Button></Tooltip>
                                  </div>
                                  <div className="space-y-1">
                                     {getCandidatesForGroup(group.name).map(cand => (
@@ -312,7 +313,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                                         {m.displayName.charAt(0)}
                                       </div>
                                       <div className="min-w-0">
-                                        <span className="block text-[13px] font-semibold text-ink dark:text-[#e7e2d6] truncate">{m.displayName}</span>
+                                        <span className="block text-[13px] font-semibold text-foreground truncate">{m.displayName}</span>
                                         {/* Harvestability: ORCID, confirmed author ID, or to be identified */}
                                         {m.identifiers.orcid ? (
                                           <span className="text-[11px] text-success">✓ ORCID</span>
@@ -322,7 +323,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                                           <button
                                             onClick={() => setResolveTarget(m)}
                                             title={t`No ORCID: identify their OpenAlex author profile (search limited to their lab)`}
-                                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#b06a00] dark:text-[#e0a33c] hover:underline"
+                                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-warning hover:underline"
                                           >
                                             <Fingerprint className="w-3 h-3" /> <Trans>Identify the author</Trans>
                                           </button>
@@ -332,7 +333,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                                     <Tooltip label={t`Remove`}><button
                                       onClick={() => handleRemoveMember(m, group.name)}
                                       aria-label={t`Remove`}
-                                      className="text-muted-faint hover:text-[#d64545] transition-colors shrink-0"
+                                      className="text-muted-faint hover:text-destructive transition-colors shrink-0"
                                     >
                                       <XCircle className="w-4 h-4" />
                                     </button></Tooltip>
@@ -359,7 +360,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
               </tbody>
             </table>
           </div>
-        </div>
+        </Card>
       </div>
     </div>
   );

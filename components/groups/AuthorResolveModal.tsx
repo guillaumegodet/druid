@@ -6,6 +6,9 @@ import { AuthorCandidate, GroupDashboardApi } from './groupDashboardApi';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { Button } from '../ui/button';
+import { Tooltip } from '../ui/tooltip';
+import { Input } from '../ui/input';
 
 /**
  * @component AuthorResolveModal
@@ -75,7 +78,7 @@ export const AuthorResolveModal: React.FC<{
           <DialogTitle className="text-xl">
             <Trans>Identify the OpenAlex author</Trans>
           </DialogTitle>
-          <button onClick={onClose}><X className="w-5 h-5 text-muted-faint" /></button>
+          <Tooltip label={t`Close`}><Button variant="ghost" size="icon-sm" onClick={onClose} aria-label={t`Close`}><X className="size-5" /></Button></Tooltip>
         </div>
         <p className="text-[13px] text-muted-foreground mb-4">
           <Trans>{researcher.displayName} has no ORCID — choose their OpenAlex author profile.</Trans>{' '}
@@ -86,19 +89,18 @@ export const AuthorResolveModal: React.FC<{
         <div className="flex items-center gap-2 mb-4">
           <div className="relative flex-1">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-            <input
-              className="input-soft !pl-9"
+            <Input
+              className="pl-9"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && void search(query)}
-            />
+              onKeyDown={(e) => e.key === 'Enter' && void search(query)} />
           </div>
-          <button className="btn-pill-dark" onClick={() => void search(query)} disabled={loading}>
+          <Button variant="primary" size="lg" onClick={() => void search(query)} disabled={loading}>
             <Trans>Search</Trans>
-          </button>
+          </Button>
         </div>
 
-        {error && <p className="text-[13px] text-[#d64545] mb-3">{error}</p>}
+        {error && <p className="text-[13px] text-destructive mb-3">{error}</p>}
 
         <div className="flex-1 overflow-y-auto space-y-2">
           {loading && (
@@ -142,13 +144,12 @@ export const AuthorResolveModal: React.FC<{
                   </p>
                 )}
               </div>
-              <button
-                className="btn-pill-dark shrink-0"
+              <Button variant="primary" size="lg"
+                className="shrink-0"
                 onClick={() => void choose(c)}
-                disabled={savingId !== null}
-              >
+                disabled={savingId !== null}>
                 {savingId === c.id ? <Loader2 className="w-4 h-4 animate-spin" /> : t`Choose`}
-              </button>
+              </Button>
             </div>
           ))}
         </div>

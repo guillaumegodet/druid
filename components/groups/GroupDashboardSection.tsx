@@ -13,6 +13,9 @@ import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { apiErrorText, translateApiError } from '../../lib/apiErrors';
 import { askConfirm } from '../../lib/confirm';
 import { Tooltip } from '../ui/tooltip';
+import { Button } from '../ui/button';
+import { Input } from '../ui/input';
+import { SectionLabel } from '../ui/section-label';
 
 const POLL_MS = 4000;
 const currentYear = new Date().getFullYear();
@@ -129,9 +132,9 @@ export const GroupDashboardSection: React.FC<{
     <div className="mt-6 pt-4 border-t border-border">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
         <div>
-          <h4 className="section-label flex items-center gap-2">
+          <SectionLabel as="h4" className="flex items-center gap-2">
             <BarChart3 className="w-4 h-4" /> <Trans>Bibliometric dashboard</Trans>
-          </h4>
+          </SectionLabel>
           <p className="text-[12.5px] text-muted-foreground mt-1">
             <Plural
               value={members.length}
@@ -144,49 +147,44 @@ export const GroupDashboardSection: React.FC<{
         <div className="flex items-center gap-2 flex-wrap">
           <label className="text-[12.5px] font-semibold text-foreground-secondary">
             <Trans>Period</Trans>
-            <input
+            <Input
               type="number"
-              className="input-soft !w-20 ml-2 py-1 text-sm"
+              className="w-20 ml-2 py-1 text-sm"
               value={yearFrom}
               min={1950}
               max={yearTo}
               onChange={(e) => setYearFrom(Number(e.target.value))}
-              disabled={running}
-            />
+              disabled={running} />
           </label>
           <span className="text-muted-foreground">–</span>
-          <input
+          <Input
             type="number"
-            className="input-soft !w-20 py-1 text-sm"
+            className="w-20 py-1 text-sm"
             value={yearTo}
             min={yearFrom}
             max={currentYear + 1}
             onChange={(e) => setYearTo(Number(e.target.value))}
-            disabled={running}
-          />
-          <button
-            type="button"
-            className="btn-pill-dark"
+            disabled={running} />
+          <Button variant="primary" size="lg"
             onClick={() => void generate()}
-            disabled={running || members.length === 0}
-          >
+            disabled={running || members.length === 0}>
             {running ? (
               <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
               <RefreshCw className="w-4 h-4" />
             )}
             {info?.hasDashboard ? t`Regenerate` : t`Generate the dashboard`}
-          </button>
+          </Button>
           {info?.hasDashboard && !running && (
             <>
-              <button type="button" className="btn-pill" onClick={() => onOpenDashboard(slug)}>
+              <Button size="lg" onClick={() => onOpenDashboard(slug)}>
                 <BarChart3 className="w-4 h-4" /> <Trans>View the dashboard</Trans>
-              </button>
+              </Button>
               <Tooltip label={t`Delete the dashboard`}><button
                 type="button"
                 onClick={() => void remove()}
                 aria-label={t`Delete the dashboard`}
-                className="text-muted-faint hover:text-[#d64545] transition-colors"
+                className="text-muted-faint hover:text-destructive transition-colors"
               >
                 <Trash2 className="w-4 h-4" />
               </button></Tooltip>
@@ -204,7 +202,7 @@ export const GroupDashboardSection: React.FC<{
         </p>
       )}
       {!running && status?.state === 'error' && (
-        <p className="flex items-center gap-2 text-[13px] text-[#d64545]">
+        <p className="flex items-center gap-2 text-[13px] text-destructive">
           <AlertCircle className="w-4 h-4 shrink-0" /> <Trans>ETL failed: {translateApiError(status.error || '')}</Trans>
         </p>
       )}
@@ -219,7 +217,7 @@ export const GroupDashboardSection: React.FC<{
           <Trans>Last generation: {new Date(info.endedAt).toLocaleString(i18n.locale)}</Trans>
         </p>
       )}
-      {error && <p className="text-[13px] text-[#d64545] mt-1">{error}</p>}
+      {error && <p className="text-[13px] text-destructive mt-1">{error}</p>}
     </div>
   );
 };
