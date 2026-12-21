@@ -60,6 +60,9 @@ données à exécuter au déploiement).
   installées sur l'ordinateur servent : une voix en ligne, qui enverrait le texte à son éditeur, n'est jamais prise.
   La lecture s'en tient aux premières phrases, sans mise en forme, puis renvoie à l'écran. Elle s'arrête à l'envoi
   d'un message ou à l'ouverture du micro.
+- **Aide de l'assistant « Cette page » et du micro** : rubrique « Assistant » du centre d'aide (fr / en), avec ce
+  que l'assistant fait sur chaque écran, les accords avant écriture, ce qui part vers le modèle de langue et ce qui
+  reste sur l'ordinateur pour la voix. Côté technique : fiche de domaine « Assistant » et décision 0018.
 
 ### Modifié
 - **Une seule source pour les couleurs de Druid.** La palette (encres, crèmes, nuit, jaune, violet, statuts) est

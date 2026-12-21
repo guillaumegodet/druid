@@ -1,0 +1,96 @@
+---
+title: Assistant « Cette page » et mode vocal
+description: L'assistant qui agit sur l'écran affiché par des appels d'outils exécutés dans le navigateur, ses accords avant toute écriture, la trace dans le journal d'audit, et la voix traitée sur le poste.
+---
+
+L'onglet **Cette page** du widget d'assistant agit sur l'écran affiché : il change d'onglet, filtre, ouvre une fiche,
+pré-remplit un formulaire et, après accord de la personne, écrit en base. Le modèle de langue (ILaaS, format OpenAI
+avec appels d'outils) choisit les actions ; **le navigateur les exécute**, avec les droits de l'écran. Le serveur ne
+fait que relayer le modèle et ne garde aucun état. La voix (dicter, écouter) est traitée **sur le poste** : aucun son
+ne quitte l'ordinateur. Décision : [0018](../decisions/0018-assistant-agit-dans-le-navigateur.md). Aide :
+`help/src/content/docs/guides/assistant/`.
+
+## Fichiers et points d'entrée
+
+| Fichier | Rôle |
+|---|---|
+| `server.cjs` (`POST /api/page-chat`), `scripts/lib/page_chat.cjs` | relais vers ILaaS en SSE : contrôle et bornes de la requête, consigne système, limite de débit ; journal sans le contenu des messages |
+| `lib/pageChat.ts` | un tour de conversation : envoie l'historique, le résumé de l'écran et les actions, exécute les appels, renvoie leurs résultats |
+| `lib/pageAgent.ts`, `hooks/usePageAgent.ts` | type `PageAction` (`read`, `prefill`, `write`), validation des paramètres (zod), `check` avant accord, `runToolCall` ; branchement d'un écran |
+| `lib/globalPageActions.ts` | actions de tous les écrans : ouvrir une rubrique, la fiche d'un chercheur ou d'une structure par son nom (`resolveNames`) |
+| `components/dashboard/dashboardAgent.ts` | tableau de bord : onglet, période, structure, périmètre, liste des publications |
+| `components/researchers/researcherListAgent.ts`, `researcherDetailAgent.ts` | liste (filtres, tri) et fiche (pré-remplissage des identifiants, de l'emploi, d'une appartenance) |
+| `components/researchers/tasksAgent.ts` | À traiter et Mon suivi : filtres, explication, statut, confirmation de départ |
+| `components/researchers/unifiedAlignAgent.ts` | alignement des identifiants : filtres, explication, acceptation, rejet |
+| `components/chat/PageChat.tsx`, `PageActionCard.tsx`, `PageChangeBanner.tsx` | conversation, carte de chaque action (accord), bandeau « Annuler » |
+| `lib/auditOrigin.ts`, `lib/db/core.ts` (`setAuditAuthor`) | en-tête `X-Druid-Origin: assistant`, recopié dans `audit_log.origin` |
+| `lib/recordHistory.ts`, `lib/directory/pg/recordHistory.ts`, `components/researchers/RecordHistorySection.tsx` | bloc « Modifications » de la fiche (`GET /api/v1/people/:recordId/history`) |
+| `lib/voice/`, `hooks/useSpeechInput.ts`, `hooks/useSpeechOutput.ts`, `components/chat/MicButton.tsx` | micro et lecture des réponses |
+| `scripts/voice/fetch_voice_models.cjs` | modèles Whisper et moteur WebAssembly servis à `/voice-models/` |
+| `scripts/bench_page_chat.cjs` | banc d'essai des modèles ILaaS sur une trentaine de demandes (hors CI) |
+
+## Un tour de conversation
+
+1. Le navigateur envoie à `/api/page-chat` l'historique, un **résumé de l'écran** (`context` : vue, filtres,
+   identifiants et libellés des éléments visibles, 8 Kio au plus) et les **actions** de l'écran sous forme d'outils.
+   Le résumé ne contient jamais de date de naissance, d'ETP ni de coordonnées personnelles.
+2. Le serveur vérifie et borne la requête (`parsePageChatRequest`), ajoute la consigne système et relaie la réponse
+   du modèle telle qu'elle arrive. Il n'exécute rien.
+3. Le navigateur exécute les appels un par un (`runToolCall`) : paramètres validés, `check` de l'action (une écriture
+   impossible est refusée avant de demander l'accord), puis, pour une action `write`, carte « En attente de votre
+   accord » ; rien n'est écrit avant le clic sur **Appliquer**.
+4. Les résultats repartent dans une nouvelle requête, jusqu'à la réponse en texte (`MAX_ROUNDS`, 5 tours au plus).
+
+Les actions `read` et `prefill` n'écrivent rien et s'annulent par le bandeau. Un `prefill` remplit le formulaire de la
+fiche sans l'enregistrer : la personne clique sur **Enregistrer**.
+
+## Droits et traçabilité
+
+- Une action appelle les mêmes fonctions que les boutons de l'écran, avec la session de la personne : l'assistant ne
+  peut rien faire de plus qu'elle.
+- Une écriture de l'assistant envoie `X-Druid-Origin: assistant` ; le serveur pose `druid.origin` dans la transaction
+  (`setAuditAuthor`), et le déclencheur `audit_row()` le recopie dans `audit_log.origin`. Un jeton de service ne peut
+  pas se dire assistant.
+- Le bloc **Modifications** de la fiche regroupe le journal par transaction (qui, quand, noms des champs, jamais les
+  valeurs) et marque **par l'assistant** ce qui en vient.
+
+## Mode vocal
+
+Capacité `HAS_VOICE` : `VOICE=on` en plus de l'assistant de page. L'en-tête `Permissions-Policy` n'autorise alors le
+micro que pour le site (`microphone=(self)`) ; sinon il reste refusé.
+
+- **Dicter** : interface `SpeechToText` (`lib/voice/speechToText.ts`) et contrôleur du bouton, testés avec un moteur
+  simulé. Deux moteurs, essayés dans cet ordre :
+  - la reconnaissance intégrée du navigateur **sur l'appareil** (`lib/voice/onDeviceSpeech.ts`, `processLocally`) ;
+    un navigateur qui ne peut pas le garantir n'a pas ce moteur : la Web Speech API classique enverrait la voix à
+    l'éditeur du navigateur ;
+  - **Whisper dans un worker** (`lib/voice/whisperSpeech.ts`, `whisper.worker.ts`, transformers.js) : whisper-base
+    sur WebGPU avec `shader-f16`, whisper-tiny en WebAssembly sinon. Modèles et moteur WebAssembly viennent de
+    `/voice-models/` (`VOICE_MODELS_DIR`), jamais de Hugging Face ni d'un CDN. La fin de phrase se détecte au
+    silence (`lib/voice/voiceModels.ts`).
+- **Écouter** : `speechSynthesis` avec une voix installée sur l'ordinateur seulement (`localService`,
+  `lib/voice/speechOutput.ts`) ; lecture désactivée par défaut, texte réduit aux premières phrases.
+- Le texte dicté devient un message ordinaire, relu avant l'envoi. Un accord se donne toujours au clic.
+
+Le moteur WebAssembly d'onnxruntime (27 Mo) ne passe pas par `dist/` : `vite.config.ts` active la condition
+`onnxruntime-web-use-extern-wasm`, et Cloudflare Pages refuse les fichiers de plus de 25 Mio.
+
+## Ajouter un écran
+
+1. Écrire `build<Écran>Agent(deps)` qui renvoie un `PageAgent` : identifiant, titre, `getContext()` (le résumé, sans
+   donnée personnelle sensible), `actions`, suggestions.
+2. Chaque action : nom en `snake_case`, description pour le modèle, schéma zod des paramètres, `kind`, et `check`
+   pour une écriture. Une écriture passe l'origine `assistant` à l'API.
+3. Brancher l'écran par `usePageAgent(hasCapability('HAS_PAGE_CHAT') ? build…(…) : null)` et poser
+   `data-agent-target` sur les zones que l'action met en évidence.
+4. Tester la construction de l'agent dans `lib/__tests__/` (voir `tasksAgent.test.ts`) et ajouter quelques demandes
+   au banc d'essai.
+
+## Tests
+
+- `pageAgent.test.ts`, `pageChat.test.ts`, `pageChatServer.test.ts`, `globalPageActions.test.ts`,
+  `pageActionParams.test.ts` : mécanique des actions, des tours et du relais.
+- `dashboardAgent.test.ts`, `researcherListAgent.test.ts`, `researcherDetailAgent.test.ts`, `tasksAgent.test.ts`,
+  `unifiedAlignAgent.test.ts` : actions de chaque écran.
+- `recordHistory.test.ts`, `recordHistory.integration.test.ts` : historique de la fiche et origine.
+- `speechInput.test.ts`, `voiceModels.test.ts`, `speechOutput.test.ts` : mode vocal.

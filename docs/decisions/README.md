@@ -41,3 +41,4 @@ Une décision n'est jamais effacée : quand une autre la remplace, sa fiche rest
 | 0015 | [Les droits viennent des groupes Keycloak de CRISalid](0015-droits-par-groupes-keycloak.md) | 2026-09-16 | en vigueur |
 | 0016 | [Déploiement partagé, un schéma PostgreSQL par établissement](0016-un-schema-par-etablissement.md) | 2026-10-21 | en vigueur |
 | 0017 | [Présence déduite des sources, appartenances confirmées](0017-presence-deduite-des-sources.md) | 2026-12-11 | en vigueur |
+| 0018 | [L'assistant agit dans le navigateur, écrit après accord, la voix reste sur le poste](0018-assistant-agit-dans-le-navigateur.md) | 2026-12-21 | en vigueur |

@@ -67,6 +67,7 @@ export default defineConfig({
 						'domaines/rapports',
 						'domaines/appels-financement',
 						'domaines/binomes-reseau',
+						'domaines/assistant',
 						'domaines/saas',
 						'domaines/i18n',
 					],
