@@ -19931,16 +19931,16 @@ msgid "Link {subject}: {fields}"
 msgstr "Link {subject}: {fields}"
 
 #: components/researchers/RecordHistorySection.tsx:62
-msgid "Task {subject} opened"
-msgstr "Task {subject} opened"
+msgid "Task “{type}” opened"
+msgstr "Task “{type}” opened"
 
 #: components/researchers/RecordHistorySection.tsx:63
-msgid "Task {subject} removed"
-msgstr "Task {subject} removed"
+msgid "Task “{type}” removed"
+msgstr "Task “{type}” removed"
 
 #: components/researchers/RecordHistorySection.tsx:64
-msgid "Task {subject}: {status}"
-msgstr "Task {subject}: {status}"
+msgid "Task “{type}”: {status}"
+msgstr "Task “{type}”: {status}"
 
 #: components/researchers/RecordHistorySection.tsx:94
 msgid "Changes"

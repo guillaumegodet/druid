@@ -10,7 +10,7 @@ import { t } from '@lingui/core/macro';
 import { i18n } from '@lingui/core';
 import { flashHighlight, pageAction, type PageAction, type PageAgent } from '../../lib/pageAgent';
 import { resolveNames } from '../../lib/globalPageActions';
-import { NO_TASK_LAB, STATUS_LABELS, TASK_TYPES, isTaskType, nextStatuses, taskLabKey, type Task, type TaskStatus } from '../../lib/tasks';
+import { NO_TASK_LAB, STATUS_LABELS, isTaskType, nextStatuses, taskTypeLabel, taskLabKey, type Task, type TaskStatus } from '../../lib/tasks';
 import { TASK_GUIDANCE } from '../../lib/followUp';
 import { familyOfTaskType, type TaskFamily } from '../../lib/followUpFamilies';
 import { taskActionOf, typedDate } from '../../lib/followUpActions';
@@ -61,7 +61,7 @@ type StatusKey = keyof typeof STATUS;
 const statusKeyOf = (s: TaskStatus): string => (Object.keys(STATUS) as StatusKey[]).find((k) => STATUS[k] === s) ?? s;
 
 const clip = (text: string) => (text.length > MAX_TEXT ? `${text.slice(0, MAX_TEXT)}…` : text);
-const typeLabel = (type: string) => (isTaskType(type) ? i18n._(TASK_TYPES[type].label) : type);
+const typeLabel = (type: string) => taskTypeLabel(i18n, type);
 
 /** One row of the list for the model: no e-mail, no description (open the task for it). */
 const rowOf = (x: Task) => ({

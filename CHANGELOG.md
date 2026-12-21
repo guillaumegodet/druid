@@ -124,6 +124,9 @@ données à exécuter au déploiement).
   sombre). Le clic à la souris ne change pas.
 
 ### Corrigé
+- **Assistant de page** : le bloc « Modifications » de la fiche donne le nom du type de tâche (« Deux ORCID : demander
+  la fusion au chercheur ») au lieu de son code, et la carte d'accord présente une liste de candidats à accepter ligne par
+  ligne au lieu de JSON.
 - **« À traiter » : le compteur de l'onglet actif était illisible en mode sombre** (rose pâle sur jaune) ; les trois
   onglets annoncent aussi lequel est actif aux lecteurs d'écran.
 - **Graphiques : la fiche « À propos » et la fenêtre de partage étaient enfermées dans leur carte**, coupées par ses

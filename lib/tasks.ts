@@ -86,6 +86,9 @@ export const TASK_TYPES = {
 export type TaskType = keyof typeof TASK_TYPES;
 export const TASK_TYPE_IDS = Object.keys(TASK_TYPES) as TaskType[];
 export const isTaskType = (v: string): v is TaskType => v in TASK_TYPES;
+/** Readable name of a task type; an unknown type (older rows, newer server) stays as its code. */
+export const taskTypeLabel = (i18n: { _: (d: MessageDescriptor) => string }, type: string): string =>
+  (isTaskType(type) ? i18n._(TASK_TYPES[type].label) : type);
 
 export const TASK_BASES: TaskBase[] = ['IdRef', 'ORCID', 'HAL', 'OpenAlex', 'Scopus', 'Annuaire', 'RH', 'Autre'];
 
