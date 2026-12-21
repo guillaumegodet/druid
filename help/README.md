@@ -21,7 +21,7 @@ src/components/QuiOu.astro  encadré « Qui peut le faire, et où » des guides
 src/components/PageTitle.astro  surcharge Starlight : lien « Voir en Markdown »
 src/pages/[...slug].md.ts   version Markdown de chaque page (/guides/x.md)
 src/pages/llms.txt.ts       index pour assistants IA ; llms-full.txt = toute l'aide
-src/styles/druid.css        palette et polices de Druid
+src/styles/druid.css        polices de Druid et palette (reprise de styles/tokens.css à la racine)
 gabarits/                   modèles de page guide / référence (hors build)
 public/druid-aide-hero*.webp  visuel de l'accueil (design « Druid Aide Hero », Claude Design,
                             rendu en PNG 2× par Playwright puis converti en WebP par sharp)
@@ -73,7 +73,7 @@ Workers Builds, distinct des projets des instances Druid : <https://druid-aide.g
 | Répertoire racine | `help` |
 | Commande de build | `npm run build` |
 | Commande de déploiement | `npx wrangler deploy` |
-| Build watch paths (Include) | `help/*` |
+| Build watch paths (Include) | `help/*`, `styles/tokens.css` (palette partagée avec l'application) |
 | Variables de build | `NODE_VERSION=22` ; `HELP_SITE_URL=<url publique>` si un domaine personnalisé est ajouté (sitemap et liens de `/llms.txt`) |
 
 Le projet Cloudflare de l'application Druid doit exclure `help/*` de ses Build watch paths.

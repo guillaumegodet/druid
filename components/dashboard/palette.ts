@@ -6,6 +6,11 @@
 //   dark  : surface #2b2a26 (white/5 card on #201e1a background) — 4 PASS
 // The slot order is the color-blindness safety mechanism: do not
 // reorder it without re-validating.
+//
+// The series, the sequential ramp and the map colors are written here; the chrome inks (text, axes,
+// grid) come from styles/tokens.css (--druid-chart-*), read by vizTheme(). The values of VIZ_LIGHT and
+// VIZ_DARK for these keys are only the fallback when the stylesheet is absent (tests, server side), kept
+// equal to the tokens by palette.test.ts.
 
 export interface VizTheme {
   /** Categorical slots, fixed order (never cycled beyond 8: fold into « Autres »). */
@@ -60,6 +65,52 @@ export const VIZ_DARK: VizTheme = {
   mapArea: '#35332d',
   mapBorder: '#4a4740',
 };
+
+export type VizMode = 'light' | 'dark';
+
+/** Chrome keys read from the CSS variables, with the name of the variable (without its mode suffix). */
+const CHROME_VARS = {
+  ink: '--druid-chart-ink',
+  inkSecondary: '--druid-chart-ink-secondary',
+  inkMuted: '--druid-chart-ink-muted',
+  grid: '--druid-chart-grid',
+  axis: '--druid-chart-axis',
+} as const satisfies Partial<Record<keyof VizTheme, string>>;
+
+type CssReader = (name: string) => string;
+
+const readRootVar: CssReader = (name) =>
+  typeof document === 'undefined'
+    ? ''
+    : getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+const cache = new Map<VizMode, VizTheme>();
+
+/**
+ * Theme of the charts for a mode: the fixed palette above with the chrome inks of styles/tokens.css.
+ * The variables are named per mode, so a chart drawn in the other mode than the page's (export) gets the
+ * right ones. Cached once every variable was found; the constant theme is returned while the stylesheet
+ * is missing.
+ */
+export function vizTheme(mode: VizMode, read: CssReader = readRootVar): VizTheme {
+  const cached = cache.get(mode);
+  if (cached) return cached;
+  const base = mode === 'dark' ? VIZ_DARK : VIZ_LIGHT;
+  const chrome: Partial<VizTheme> = {};
+  for (const [key, name] of Object.entries(CHROME_VARS) as [keyof typeof CHROME_VARS, string][]) {
+    const value = read(`${name}-${mode}`);
+    if (!value) return base;
+    chrome[key] = value;
+  }
+  const theme = { ...base, ...chrome };
+  cache.set(mode, theme);
+  return theme;
+}
+
+/** Empties the cache of vizTheme() (tests). */
+export function resetVizThemeCache(): void {
+  cache.clear();
+}
 
 /**
  * Open Access status colors — domain convention (gold, green, bronze…),

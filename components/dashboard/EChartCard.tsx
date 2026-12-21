@@ -32,7 +32,7 @@ import { RadarComponent } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
 import { Download, Maximize2, ChevronDown, Minimize2, Share2, Copy, Check, ExternalLink, X, Info, FilePlus2 } from 'lucide-react';
 import { chartDoc } from './report/chartDocs';
-import { VIZ_DARK, VIZ_LIGHT, VizTheme } from './palette';
+import { vizTheme, VizTheme } from './palette';
 import { EMBEDDABLE_IDS, REPORT_ONLY_IDS } from './embedIds';
 import { renderChartSvg, svgToPdf, toStaticOption } from './chartFileExport';
 import { downloadBlob, saveCsv } from '../../lib/download';
@@ -177,7 +177,7 @@ function useIsDark(): boolean {
 export function useVizTheme(): VizTheme {
   const forced = useContext(ForcedVizThemeContext);
   const dark = useIsDark();
-  return (forced ?? (dark ? 'dark' : 'light')) === 'dark' ? VIZ_DARK : VIZ_LIGHT;
+  return vizTheme(forced ?? (dark ? 'dark' : 'light'));
 }
 
 /** Option pieces shared by every chart (inks, tooltip, axes). */

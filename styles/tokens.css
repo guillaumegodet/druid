@@ -1,0 +1,73 @@
+/* Druid palette: the one place where the raw colors are written. Imported by the application (index.css),
+   the user help centre (help/src/styles/druid.css) and the technical documentation site
+   (docs-site/src/styles/druid.css), which only map these variables onto their own names (Tailwind theme and
+   semantic colors in index.css, Starlight variables in the two sites).
+
+   Plain custom properties, no selector other than :root and no mode: light and dark are chosen by each
+   consumer (`.dark` class in the application, `data-theme` in Starlight). */
+:root {
+  /* Inks: text and dark marks of light mode */
+  --druid-ink: #1c1b19;
+  --druid-ink-800: #2b2925;
+  --druid-ink-700: #4b473e;
+  /* Secondary text of light mode: the lightest gray that still reaches 4.5:1 on the cream page */
+  --druid-ink-600: #6f6a5e;
+  --druid-ink-500: #9a9486;
+  /* Non-text marks only (below 4.5:1) */
+  --druid-ink-400: #b3ad9f;
+
+  /* Creams: page and surfaces of light mode */
+  --druid-paper: #fbf9f3;
+  --druid-cream-50: #f6f0da;
+  --druid-cream-100: #f4f0e6;
+  --druid-cream-200: #f2e8ce;
+  --druid-cream-300: #f0ede4;
+  --druid-cream-350: #ece7da;
+  --druid-cream-400: #e7e3d8;
+  --druid-cream-500: #cfcabd;
+
+  /* Night: page, surfaces and text of dark mode */
+  --druid-night-950: #17150f;
+  --druid-night-900: #201e1a;
+  --druid-night-850: #2a2823;
+  --druid-night-800: #2b2a26;
+  --druid-night-600: #3a3833;
+  --druid-night-500: #4a4740;
+  --druid-night-ink: #f5f2ea;
+  --druid-night-ink-secondary: #c3beb0;
+  --druid-night-ink-muted: #a8a293;
+
+  /* Yellow: accent of both modes, links and focus of dark mode */
+  --druid-yellow: #f4d24a;
+  --druid-yellow-strong: #eec93f;
+  --druid-yellow-pale: #fbeaa5;
+  --druid-yellow-deep: #3a3218;
+
+  /* Violet: links of light mode (the yellow accent is unreadable on cream) */
+  --druid-violet: #7048e8;
+  --druid-violet-light: #9a7bff;
+  --druid-violet-pale: #e9e2ff;
+  --druid-violet-deep: #3d2a8a;
+
+  /* Statuses: text color on the light page, then on the dark page (both 4.5:1) */
+  --druid-red: #b23b3b;
+  --druid-red-light: #f08c8c;
+  --druid-green: #1f7a4d;
+  --druid-green-light: #5fd39a;
+  --druid-amber: #9a6a12;
+  --druid-amber-light: #f0c266;
+
+  /* Chart chrome (labels, axes and grid of the ECharts charts), read by components/dashboard/palette.ts.
+     One name per mode instead of a .dark override: an exported chart can be drawn in the other mode than
+     the page's. The two muted inks were validated with the series palette of palette.ts. */
+  --druid-chart-ink-light: var(--druid-ink);
+  --druid-chart-ink-secondary-light: var(--druid-ink-600);
+  --druid-chart-ink-muted-light: #8c8677;
+  --druid-chart-grid-light: var(--druid-cream-400);
+  --druid-chart-axis-light: var(--druid-cream-500);
+  --druid-chart-ink-dark: var(--druid-night-ink);
+  --druid-chart-ink-secondary-dark: var(--druid-night-ink-secondary);
+  --druid-chart-ink-muted-dark: #8f897c;
+  --druid-chart-grid-dark: var(--druid-night-600);
+  --druid-chart-axis-dark: var(--druid-night-500);
+}

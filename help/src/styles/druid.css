@@ -1,5 +1,8 @@
-/* Druid palette (tailwind.config.js of the app, « refonte 2026 »): cream background, ink text,
- * violet links in light mode (yellow accent is unreadable on cream), yellow accent in dark mode. */
+/* Look of Druid: cream background, ink text, violet links in light mode (yellow accent is unreadable on cream),
+ * yellow accent in dark mode. The colors come from the palette of the application (styles/tokens.css at the
+ * root of the repository): this file only maps them onto Starlight's variables. */
+
+@import '../../../styles/tokens.css';
 
 @font-face {
 	font-family: 'Hanken Grotesk';
@@ -23,27 +26,26 @@
 :root {
 	--sl-font: 'Hanken Grotesk', system-ui, sans-serif;
 	--druid-font-display: 'Schibsted Grotesk', system-ui, sans-serif;
-	--druid-yellow: #f4d24a;
 
 	/* Dark theme (Starlight default) */
-	--sl-color-accent-low: #3a3218;
-	--sl-color-accent: #f4d24a;
-	--sl-color-accent-high: #fbeaa5;
+	--sl-color-accent-low: var(--druid-yellow-deep);
+	--sl-color-accent: var(--druid-yellow);
+	--sl-color-accent-high: var(--druid-yellow-pale);
 }
 
 :root[data-theme='light'] {
-	--sl-color-accent-low: #e9e2ff;
-	--sl-color-accent: #7048e8;
-	--sl-color-accent-high: #3d2a8a;
-	--sl-color-white: #1c1b19;
-	--sl-color-gray-1: #2b2925;
-	--sl-color-gray-2: #4b473e;
-	--sl-color-gray-3: #6f6a5e;
-	--sl-color-gray-4: #9a9486;
-	--sl-color-gray-5: #cfcabd;
-	--sl-color-gray-6: #ece7da;
-	--sl-color-gray-7: #f4f0e6;
-	--sl-color-black: #fbf9f3;
+	--sl-color-accent-low: var(--druid-violet-pale);
+	--sl-color-accent: var(--druid-violet);
+	--sl-color-accent-high: var(--druid-violet-deep);
+	--sl-color-white: var(--druid-ink);
+	--sl-color-gray-1: var(--druid-ink-800);
+	--sl-color-gray-2: var(--druid-ink-700);
+	--sl-color-gray-3: var(--druid-ink-600);
+	--sl-color-gray-4: var(--druid-ink-500);
+	--sl-color-gray-5: var(--druid-cream-500);
+	--sl-color-gray-6: var(--druid-cream-350);
+	--sl-color-gray-7: var(--druid-cream-100);
+	--sl-color-black: var(--druid-paper);
 }
 
 h1,
