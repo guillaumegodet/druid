@@ -661,6 +661,14 @@ msgstr "Group"
 msgid "Members"
 msgstr "Members"
 
+#: components/GroupList.tsx:236
+msgid "No group yet. “New” creates one, then add researchers to it."
+msgstr "No group yet. “New” creates one, then add researchers to it."
+
+#: components/GroupList.tsx:237
+msgid "No group matches “{searchTerm}”."
+msgstr "No group matches “{searchTerm}”."
+
 #: components/GroupList.tsx:243
 msgid "Draft"
 msgstr "Draft"

@@ -12,6 +12,12 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Corrigé
+- **Finitions de l'interface.** Les champs de date d'une appartenance sont assez larges pour leur indication
+  (« AAAA-MM-JJ, AAAA-MM ou AAAA » était coupée). La liste des groupes fonctionnels dit qu'elle est vide, ou
+  qu'aucun groupe ne correspond à la recherche, au lieu de n'afficher que l'en-tête du tableau. Dans les tuiles de
+  chiffres clés, le chiffre d'une tuile sans sous-titre (« Publications ») est à la même hauteur que les autres.
+
 ## [3.13.0] — 2026-12-21
 
 ### Ajouté

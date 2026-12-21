@@ -78,11 +78,10 @@ export const KpiCard: React.FC<KpiCardData & { onClick?: () => void }> = ({
     <div className="mt-auto font-disp font-bold text-[28px] leading-none text-foreground">
       {value}
     </div>
-    {hint && (
-      <div className="text-xs font-semibold" style={{ color }}>
-        {hint}
-      </div>
-    )}
+    {/* The hint line is kept when empty so every value of a row sits at the same height. */}
+    <div className="text-xs font-semibold" style={{ color }} aria-hidden={hint ? undefined : true}>
+      {hint || '\u00a0'}
+    </div>
   </Tag>
   );
 };
