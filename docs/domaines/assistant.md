@@ -77,7 +77,8 @@ micro que pour le site (`microphone=(self)`) ; sinon il reste refusé.
     `piper.worker.ts`) ; chaque phrase joue pendant que la suivante se calcule ;
   - sinon, ou si le modèle ne se charge pas, `speechSynthesis` avec une voix installée sur l'ordinateur seulement
     (`localService`) ; une voix en ligne enverrait le texte à l'éditeur du navigateur.
-- Le texte dicté devient un message ordinaire, relu avant l'envoi. Un accord se donne toujours au clic.
+- Le texte dicté part dès la fin de la phrase (`onDone` du contrôleur), comme un message tapé ; une dictée annulée
+  ou en erreur n'envoie rien. Un accord se donne toujours au clic.
 
 Le moteur WebAssembly d'onnxruntime (27 Mo) ne passe pas par `dist/` : `vite.config.ts` active la condition
 `onnxruntime-web-use-extern-wasm`, et Cloudflare Pages refuse les fichiers de plus de 25 Mio.

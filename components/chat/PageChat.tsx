@@ -42,7 +42,8 @@ export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
   const { agent } = usePageAgentState();
   const [messages, setMessages] = useState<PageChatMessage[]>(loadMessages);
   const [input, setInput] = useState('');
-  const speech = useSpeechInput(input, setInput);
+  // A dictated phrase is sent as soon as it is over, as if Enter was pressed.
+  const speech = useSpeechInput(input, setInput, (text) => { void send(text); });
   const voice = useSpeechOutput();
   const voicePercent = voice.preparing?.ratio == null ? null : Math.round(voice.preparing.ratio * 100);
   const readAloud = (index: number, content: string) =>

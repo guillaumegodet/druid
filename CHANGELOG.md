@@ -18,6 +18,10 @@ données à exécuter au déploiement).
   l'image) ; le son est calculé dans le navigateur, avec le modèle servi par Druid (63 Mo, téléchargé une fois, avec
   sa progression). Sans ce modèle, ou s'il ne se charge pas, la lecture reprend la voix installée sur l'ordinateur.
 
+### Modifié
+- **La demande dictée à l'assistant part toute seule** à la fin de la phrase, sans appuyer sur Entrée. Une
+  écriture en base attend toujours le clic sur « Appliquer ».
+
 ### Migration
 - **Voix Piper** : relancer `node scripts/voice/fetch_voice_models.cjs --dir <VOICE_MODELS_DIR>` pour ajouter la voix
   au dossier des modèles (63 Mo) et à son `manifest.json`.
