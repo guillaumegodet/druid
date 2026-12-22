@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import {
-  currentActions, currentContext, dismissChange, getPageAgentState, pageAction, registerGlobalActions,
-  registerPageAgent, runToolCall, toolDefinitions, toolResultContent, undoChange, waitForScreenChange,
-  type PageAgent,
+  MAX_ACTIONS, currentActions, currentContext, dismissChange, getPageAgentState, hiddenActionNames, liveAction,
+  pageAction, registerGlobalActions, registerPageAgent, registerPageSection, runToolCall, toolDefinitions,
+  toolResultContent, undoChange, waitForScreenChange,
+  type PageAction, type PageActionKind, type PageAgent,
 } from '../pageAgent';
 
 function dashboardAgent(log: string[] = []): PageAgent {
@@ -174,5 +175,136 @@ describe('waitForScreenChange', () => {
     await waitForScreenChange(agent, { timeoutMs: 30, settleMs: 5000 });
     expect(Date.now() - started).toBeLessThan(1000);
     disconnect();
+  });
+});
+
+/** An action that only records its call. */
+const simple = (name: string, kind: PageActionKind = 'read', extra: Partial<PageAction> = {}): PageAction => pageAction({
+  name,
+  label: name,
+  description: `Does ${name}.`,
+  kind,
+  params: z.object({}),
+  run: () => ({ output: { ran: name } }),
+  ...extra,
+});
+
+describe('sections of a screen', () => {
+  let cleanup: (() => void)[] = [];
+  afterEach(() => { cleanup.forEach((f) => f()); cleanup = []; });
+
+  it('offers the dialogs first, then the sections, the screen and the global actions', () => {
+    cleanup.push(registerGlobalActions([simple('open_view')]));
+    cleanup.push(registerPageAgent({ id: 'researcher', title: 'Record', getContext: () => ({}), actions: [simple('fill_record', 'prefill')] }));
+    cleanup.push(registerPageSection({ id: 'memberships', actions: [simple('add_membership', 'prefill')] }));
+    const removeDialog = registerPageSection({ id: 'delete_dialog', layer: 'dialog', actions: [simple('fill_deletion_note', 'prefill')] });
+    cleanup.push(registerPageSection({ id: 'history', actions: [simple('expand_history')] }));
+    expect(currentActions().map((a) => a.name)).toEqual(
+      ['fill_deletion_note', 'expand_history', 'add_membership', 'fill_record', 'open_view'],
+    );
+    removeDialog();
+    expect(currentActions().map((a) => a.name)).not.toContain('fill_deletion_note');
+  });
+
+  it('replaces a section mounted again under the same id, and the first one wins on a shared name', () => {
+    cleanup.push(registerPageAgent({ id: 'tasks', title: 'Tasks', getContext: () => ({}), actions: [simple('filter_tasks')] }));
+    registerPageSection({ id: 'panel', actions: [simple('old_action')] });
+    const shared = simple('filter_tasks', 'read', { label: 'from the section' });
+    cleanup.push(registerPageSection({ id: 'panel', actions: [simple('comment_task', 'write'), shared] }));
+    expect(getPageAgentState().sections).toHaveLength(1);
+    expect(currentActions().map((a) => a.name)).toEqual(['comment_task', 'filter_tasks']);
+    expect(currentActions().find((a) => a.name === 'filter_tasks')?.label).toBe('from the section');
+  });
+
+  it('keeps MAX_ACTIONS actions and names the others in the context', () => {
+    const many = Array.from({ length: MAX_ACTIONS + 3 }, (_, i) => simple(`action_${i}`));
+    cleanup.push(registerPageAgent({ id: 'list', title: 'List', getContext: () => ({ rows: 3 }), actions: many }));
+    expect(currentActions()).toHaveLength(MAX_ACTIONS);
+    expect(hiddenActionNames()).toEqual(['action_20', 'action_21', 'action_22']);
+    expect(currentContext()).toMatchObject({ screen: 'list', rows: 3, hidden_actions: ['action_20', 'action_21', 'action_22'] });
+  });
+
+  it('adds the summaries of the sections, dropping the least urgent beyond the size allowed', () => {
+    cleanup.push(registerPageAgent({ id: 'researcher', title: 'Record', getContext: () => ({ name: 'Jeanne Martin' }), actions: [] }));
+    cleanup.push(registerPageSection({ id: 'big', getContext: () => ({ text: 'x'.repeat(7500) }), actions: [] }));
+    cleanup.push(registerPageSection({ id: 'dialog', layer: 'dialog', getContext: () => ({ open: true }), actions: [] }));
+    cleanup.push(registerPageSection({ id: 'silent', actions: [] }));
+    const context = currentContext();
+    expect(context.sections).toEqual({ dialog: { open: true } });
+    expect(context.sections_truncated).toBe(true);
+    expect(context.name).toBe('Jeanne Martin');
+  });
+
+  it('keeps the sections when no screen is connected', () => {
+    cleanup.push(registerPageSection({ id: 'dialog', layer: 'dialog', getContext: () => ({ open: true }), actions: [simple('fill_note', 'prefill')] }));
+    expect(currentContext()).toEqual({ screen: null, sections: { dialog: { open: true } } });
+    expect(currentActions().map((a) => a.name)).toEqual(['fill_note']);
+  });
+});
+
+describe('kinds of actions', () => {
+  it('asks approval for a job, not for an export or a prepared dialog', async () => {
+    for (const kind of ['export', 'prepare'] as const) {
+      const record = await runToolCall(call(`do_${kind}`, {}), { approve: never, actions: [simple(`do_${kind}`, kind)] });
+      expect(record.status).toBe('done');
+    }
+    const approve = vi.fn(async () => false);
+    const job = await runToolCall(call('run_search', {}), { approve, actions: [simple('run_search', 'job')] });
+    expect(approve).toHaveBeenCalledTimes(1);
+    expect(job.status).toBe('denied');
+  });
+
+  it('tells the model that a prepared dialog is not done yet', async () => {
+    const record = await runToolCall(call('prepare_deletion', {}), { approve: never, actions: [simple('prepare_deletion', 'prepare')] });
+    expect(JSON.parse(toolResultContent(record))).toMatchObject({ ok: true, note: expect.stringContaining('prepared_not_done') });
+  });
+
+  it('describes the new kinds to the model', () => {
+    const descriptions = toolDefinitions([simple('x', 'export'), simple('p', 'prepare'), simple('j', 'job')]).map((d) => d.function.description);
+    expect(descriptions[0]).toContain('Downloads a file');
+    expect(descriptions[1]).toContain('confirmation dialog');
+    expect(descriptions[2]).toContain('long job');
+  });
+});
+
+describe('preview before approval', () => {
+  it('shows what a write would do on the record that waits for approval', async () => {
+    const seen: unknown[] = [];
+    const save = simple('save_record', 'write', {
+      preview: () => ({ changes: [{ field: 'ORCID', before: '', after: '0000-0002-1825-0097' }] }),
+    });
+    const record = await runToolCall(call('save_record', {}), {
+      approve: async (r) => { seen.push(r.preview); return true; },
+      actions: [save],
+    });
+    expect(seen).toEqual([{ changes: [{ field: 'ORCID', before: '', after: '0000-0002-1825-0097' }] }]);
+    expect(record.status).toBe('done');
+    expect(record.preview?.changes).toHaveLength(1);
+    expect(toolResultContent(record)).not.toContain('0000-0002-1825-0097');
+  });
+
+  it('refuses a batch longer than 50 items without asking', async () => {
+    const batch = simple('end_memberships', 'write', { preview: () => ({ items: Array.from({ length: 51 }, (_, i) => `P${i}`) }) });
+    const record = await runToolCall(call('end_memberships', {}), { approve: never, actions: [batch] });
+    expect(record.status).toBe('error');
+    expect(record.error).toMatch(/^too_many_items: 51 items/);
+  });
+
+  it('reports a preview that fails as an error, without asking', async () => {
+    const broken = simple('save_record', 'write', { preview: () => { throw new Error('record changed meanwhile'); } });
+    const record = await runToolCall(call('save_record', {}), { approve: never, actions: [broken] });
+    expect(record).toMatchObject({ status: 'error', error: 'record changed meanwhile' });
+  });
+});
+
+describe('liveAction', () => {
+  it('reads every field from the latest render, navigation flag and check included', () => {
+    let latest: PageAction[] = [simple('open_person', 'read', { navigates: true, label: 'Open' })];
+    const live = liveAction(latest[0], () => latest);
+    expect(live.navigates).toBe(true);
+    const check = () => { throw new Error('not here'); };
+    latest = [simple('open_person', 'read', { navigates: true, label: 'Open a record', check })];
+    expect(live.label).toBe('Open a record');
+    expect(live.check).toBe(check);
   });
 });
