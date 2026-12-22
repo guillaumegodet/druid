@@ -8,6 +8,7 @@
 import { z } from 'zod';
 import { t } from '@lingui/core/macro';
 import { flashHighlight, pageAction, type PageAction, type PageAgent } from '../../lib/pageAgent';
+import { afterFilters } from '../../lib/pageKits/wait';
 import { findByName, resolveNames } from '../../lib/globalPageActions';
 import {
   ALIGN_SOURCE_META, unifiedAmbigKey, unifiedCandidateId, unifiedFillKey,
@@ -94,20 +95,6 @@ const rowOf = (r: PersonAlignRow, sources: UnifiedAlignSource[]) => ({
     .map((s) => [s, { status: r.sources[s]!.status, candidates: candidatesOf(s, r.sources[s]).length }])),
 });
 
-/** Resolves when the list shows `wanted` filters (next render), at the latest after `timeoutMs`. */
-function afterRender(live: UnifiedAlignAgentDeps['live'], wanted: AlignAgentFilters, timeoutMs = 2000): Promise<{ rows: PersonAlignRow[] }> {
-  const key = JSON.stringify(wanted);
-  const started = Date.now();
-  return new Promise((resolve) => {
-    const check = () => {
-      const state = live();
-      if (JSON.stringify(state.filters) === key || Date.now() - started > timeoutMs) resolve(state);
-      else setTimeout(check, 50);
-    };
-    check();
-  });
-}
-
 export function buildUnifiedAlignAgent(deps: UnifiedAlignAgentDeps): PageAgent {
   const sourceEnum = z.enum(deps.sources as [UnifiedAlignSource, ...UnifiedAlignSource[]]);
   /** A record of the list, by its record_id or its name. */
@@ -172,7 +159,7 @@ export function buildUnifiedAlignAgent(deps: UnifiedAlignAgentDeps): PageAgent {
         };
         deps.applyFilters(next);
         flashHighlight(FILTERS);
-        const shown = await afterRender(deps.live, next);
+        const shown = await afterFilters(deps.live, next);
         return {
           output: { results: shown.rows.length, first_rows: shown.rows.slice(0, 5).map((r) => rowOf(r, deps.sources)) },
           change: t`alignment filtered: ${shown.rows.length} records`,

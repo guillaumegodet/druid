@@ -18,6 +18,7 @@ ne quitte l'ordinateur. Décision : [0018](../decisions/0018-assistant-agit-dans
 | `lib/pageChat.ts` | un tour de conversation : envoie l'historique, le résumé de l'écran et les actions, exécute les appels, renvoie leurs résultats |
 | `lib/pageAgent.ts`, `hooks/usePageAgent.ts` | type `PageAction` (six sortes, voir plus bas), validation des paramètres (zod), `check` et `preview` avant accord, `runToolCall` ; branchement d'un écran (`usePageAgent`) et de ses parties (`usePageSection`) |
 | `lib/globalPageActions.ts` | actions de tous les écrans : ouvrir une rubrique, la fiche d'un chercheur ou d'une structure par son nom (`resolveNames`) |
+| `lib/pageKits/` | briques communes des actions : formulaire (`fillFormAction`), tri et onglets (`sortAction`, `tabAction`), lecture des valeurs (`resolveOne`, `fuzzyDate`, `checkDateOrder`), attente du rendu (`waitUntil`, `afterFilters`) |
 | `components/dashboard/dashboardAgent.ts` | tableau de bord : onglet, période, structure, périmètre, liste des publications |
 | `components/researchers/researcherListAgent.ts`, `researcherDetailAgent.ts` | liste (filtres, tri) et fiche (pré-remplissage des identifiants, de l'emploi, d'une appartenance) |
 | `components/researchers/tasksAgent.ts` | À traiter et Mon suivi : filtres, explication, statut, confirmation de départ |
@@ -64,6 +65,19 @@ fenêtres d'abord (`layer: 'dialog'`), puis les parties de l'écran (la dernièr
 actions globales. Les actions laissées de côté sont nommées dans le résumé (`hidden_actions`) : le modèle sait qu'il
 doit d'abord ouvrir leur onglet. Les résumés des parties s'ajoutent sous `sections`, les moins urgents retirés au-delà
 de 7 Kio.
+
+## Brancher un écran
+
+1. Écrire `<écran>Agent.ts` à côté de l'écran : une fonction `build…Agent(deps)` qui reçoit l'état et les fonctions
+   des boutons, et renvoie `{ id, title, getContext, actions, suggestions }`. Le résumé suit la règle des données
+   personnelles (ni date de naissance, ni ETP, ni coordonnées).
+2. Partir des briques de `lib/pageKits/` : `fillFormAction` pour un formulaire (lecture de chaque valeur par le même
+   contrôle que le formulaire ou les imports, tout ou rien, champs verrouillés refusés, valeur d'un champ `personal`
+   jamais renvoyée au modèle), `sortAction` et `tabAction`, `afterFilters` pour renvoyer le nombre de lignes une fois
+   la liste filtrée.
+3. Appeler `usePageAgent(build…Agent(…))` dans l'écran, ou `usePageSection` dans un onglet ou une fenêtre.
+4. Tester les actions sans React (`lib/__tests__/<écran>Agent.test.ts`) : paramètres refusés, effet, annulation,
+   contenu du résumé.
 
 Les hooks enregistrent une copie de chaque action qui lit tous ses champs dans le dernier rendu (`liveAction`) :
 libellés, paramètres, `check`, `preview` et `navigates` suivent l'état de l'écran sans réenregistrement.
