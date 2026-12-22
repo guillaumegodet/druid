@@ -16,7 +16,7 @@ ne quitte l'ordinateur. Décision : [0018](../decisions/0018-assistant-agit-dans
 |---|---|
 | `server.cjs` (`POST /api/page-chat`), `scripts/lib/page_chat.cjs` | relais vers ILaaS en SSE : contrôle et bornes de la requête, consigne système, limite de débit ; journal sans le contenu des messages |
 | `lib/pageChat.ts` | un tour de conversation : envoie l'historique, le résumé de l'écran et les actions, exécute les appels, renvoie leurs résultats |
-| `lib/pageAgent.ts`, `hooks/usePageAgent.ts` | type `PageAction` (`read`, `prefill`, `write`), validation des paramètres (zod), `check` avant accord, `runToolCall` ; branchement d'un écran |
+| `lib/pageAgent.ts`, `hooks/usePageAgent.ts` | type `PageAction` (six sortes, voir plus bas), validation des paramètres (zod), `check` et `preview` avant accord, `runToolCall` ; branchement d'un écran (`usePageAgent`) et de ses parties (`usePageSection`) |
 | `lib/globalPageActions.ts` | actions de tous les écrans : ouvrir une rubrique, la fiche d'un chercheur ou d'une structure par son nom (`resolveNames`) |
 | `components/dashboard/dashboardAgent.ts` | tableau de bord : onglet, période, structure, périmètre, liste des publications |
 | `components/researchers/researcherListAgent.ts`, `researcherDetailAgent.ts` | liste (filtres, tri) et fiche (pré-remplissage des identifiants, de l'emploi, d'une appartenance) |
@@ -37,12 +37,36 @@ ne quitte l'ordinateur. Décision : [0018](../decisions/0018-assistant-agit-dans
 2. Le serveur vérifie et borne la requête (`parsePageChatRequest`), ajoute la consigne système et relaie la réponse
    du modèle telle qu'elle arrive. Il n'exécute rien.
 3. Le navigateur exécute les appels un par un (`runToolCall`) : paramètres validés, `check` de l'action (une écriture
-   impossible est refusée avant de demander l'accord), puis, pour une action `write`, carte « En attente de votre
-   accord » ; rien n'est écrit avant le clic sur **Appliquer**.
+   impossible est refusée avant de demander l'accord), puis, pour un `write` ou un `job`, `preview` et carte « En
+   attente de votre accord » ; rien n'est écrit avant le clic sur **Appliquer**.
 4. Les résultats repartent dans une nouvelle requête, jusqu'à la réponse en texte (`MAX_ROUNDS`, 5 tours au plus).
 
-Les actions `read` et `prefill` n'écrivent rien et s'annulent par le bandeau. Un `prefill` remplit le formulaire de la
-fiche sans l'enregistrer : la personne clique sur **Enregistrer**.
+## Sortes d'actions
+
+| Sorte | Effet | Accord |
+|---|---|---|
+| `read` | navigation, onglet, filtre, ouverture d'une fiche ; s'annule par le bandeau | non |
+| `prefill` | remplit un formulaire sans l'enregistrer : la personne clique sur **Enregistrer** | non |
+| `export` | télécharge le fichier que produirait le bouton ; le contenu ne repart pas vers le modèle | non |
+| `prepare` | ouvre une fenêtre de confirmation de l'écran, remplie ; rien ne se passe sans clic dans cette fenêtre (actions irréversibles : supprimer, fusionner…) | dans la fenêtre de l'écran |
+| `write` | écrit en base | **Appliquer** dans le chat |
+| `job` | lance un traitement long sur le serveur (recherche, synchronisation, construction) | **Appliquer** dans le chat |
+
+Avant l'accord d'un `write` ou d'un `job`, l'action peut décrire ce qu'elle fera (`preview`) : champs avant et après,
+éléments d'un lot (50 au plus par accord, `MAX_BATCH_ITEMS`), coût estimé. La carte l'affiche ; il ne part pas vers
+le modèle.
+
+## Parties d'un écran
+
+Un onglet, un panneau ou une fenêtre ouverte déclare ses propres actions avec `usePageSection({ id, layer, getContext,
+actions })`, tant qu'il est affiché. Une requête porte au plus 20 actions (`MAX_ACTIONS`, limite de la route) : les
+fenêtres d'abord (`layer: 'dialog'`), puis les parties de l'écran (la dernière affichée d'abord), l'écran et les
+actions globales. Les actions laissées de côté sont nommées dans le résumé (`hidden_actions`) : le modèle sait qu'il
+doit d'abord ouvrir leur onglet. Les résumés des parties s'ajoutent sous `sections`, les moins urgents retirés au-delà
+de 7 Kio.
+
+Les hooks enregistrent une copie de chaque action qui lit tous ses champs dans le dernier rendu (`liveAction`) :
+libellés, paramètres, `check`, `preview` et `navigates` suivent l'état de l'écran sans réenregistrement.
 
 ## Droits et traçabilité
 

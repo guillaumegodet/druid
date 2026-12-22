@@ -1,12 +1,12 @@
 import React from 'react';
-import { Check, CircleAlert, Database, Eye, LoaderCircle, PenLine, X } from 'lucide-react';
+import { Check, CircleAlert, Database, Download, Eye, LoaderCircle, MousePointerClick, PenLine, Timer, X } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import type { ActionRecord } from '../../lib/pageAgent';
+import type { ActionPreview, ActionRecord } from '../../lib/pageAgent';
 import { paramLines } from '../../lib/pageActionParams';
 import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
 
-const KIND_ICON = { read: Eye, prefill: PenLine, write: Database } as const;
+const KIND_ICON = { read: Eye, prefill: PenLine, export: Download, prepare: MousePointerClick, write: Database, job: Timer } as const;
 
 interface PageActionCardProps {
   record: ActionRecord;
@@ -14,9 +14,39 @@ interface PageActionCardProps {
   onAnswer?: (approved: boolean) => void;
 }
 
+/** What a write or a job would do: fields before and after, items of a batch, cost. */
+const PreviewBlock: React.FC<{ preview: ActionPreview }> = ({ preview }) => (
+  <div className="mt-1.5 space-y-1">
+    {preview.changes && preview.changes.length > 0 && (
+      <table className="w-full text-xs">
+        <thead className="sr-only">
+          <tr><th><Trans>Field</Trans></th><th><Trans>Before</Trans></th><th><Trans>After</Trans></th></tr>
+        </thead>
+        <tbody>
+          {preview.changes.map((c) => (
+            <tr key={c.field} className="align-top">
+              <td className="pr-2 text-muted-foreground">{c.field}</td>
+              <td className="pr-2 break-words line-through text-muted-foreground">{c.before || '—'}</td>
+              <td className="break-words text-foreground">{c.after || '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+    {preview.items && preview.items.length > 0 && (
+      <ul className="max-h-40 overflow-y-auto list-disc pl-4 text-foreground">
+        {preview.items.map((item, i) => <li key={i} className="break-words">{item}</li>)}
+      </ul>
+    )}
+    {preview.cost && <p className="text-foreground">{preview.cost}</p>}
+    {preview.note && <p className="text-muted-foreground">{preview.note}</p>}
+  </div>
+);
+
 /**
- * An action called by the assistant, in the thread: readable name, parameters, status and result. A `write`
- * action waiting for approval shows « Apply / Do not apply »: nothing is written before the click.
+ * An action called by the assistant, in the thread: readable name, parameters, status and result. A `write` or a
+ * `job` waiting for approval shows what it would do, then « Apply / Do not apply »: nothing is written before the
+ * click. A `prepare` action only opens a dialog of the screen: the card says to confirm there.
  */
 export const PageActionCard: React.FC<PageActionCardProps> = ({ record, onAnswer }) => {
   const { t } = useLingui();
@@ -29,8 +59,18 @@ export const PageActionCard: React.FC<PageActionCardProps> = ({ record, onAnswer
     ? t`This screen does not offer this action: the assistant tried something it cannot do here.`
     : record.error?.startsWith('invalid_arguments')
       ? t`The assistant gave invalid parameters for this action.`
-      : record.error;
-  const kindLabel = record.kind === 'write' ? t`writes to the database` : record.kind === 'prefill' ? t`fills in the form` : t`display`;
+      : record.error?.startsWith('too_many_items')
+        ? t`Too many items for one approval (50 at most): ask for a narrower selection.`
+        : record.error;
+  const kindLabel = {
+    read: t`display`,
+    prefill: t`fills in the form`,
+    export: t`downloads a file`,
+    prepare: t`opens a dialog to confirm`,
+    write: t`writes to the database`,
+    job: t`starts a long job`,
+  }[record.kind];
+  const prepared = record.status === 'done' && record.kind === 'prepare';
 
   return (
     <div
@@ -44,7 +84,8 @@ export const PageActionCard: React.FC<PageActionCardProps> = ({ record, onAnswer
         </span>
         <span className="sr-only">{kindLabel}</span>
         {record.status === 'running' && <LoaderCircle size={13} className="animate-spin text-muted-foreground" aria-label={t`Running`} />}
-        {record.status === 'done' && <Badge variant="success" size="sm"><Check /><Trans>Done</Trans></Badge>}
+        {record.status === 'done' && !prepared && <Badge variant="success" size="sm"><Check /><Trans>Done</Trans></Badge>}
+        {prepared && <Badge variant="warning" size="sm"><Trans>To confirm on the screen</Trans></Badge>}
         {record.status === 'awaiting' && <Badge variant="warning" size="sm"><Trans>Awaiting your approval</Trans></Badge>}
         {record.status === 'denied' && <Badge variant="neutral" size="sm"><Trans>Not applied</Trans></Badge>}
         {record.status === 'interrupted' && <Badge variant="neutral" size="sm"><Trans>Interrupted, not applied</Trans></Badge>}
@@ -62,6 +103,7 @@ export const PageActionCard: React.FC<PageActionCardProps> = ({ record, onAnswer
           ))}
         </dl>
       )}
+      {record.preview && (record.status === 'awaiting' || record.status === 'done') && <PreviewBlock preview={record.preview} />}
       {record.status === 'error' && errorText && (
         <p className="mt-1 text-destructive break-words" title={record.error}>{errorText}</p>
       )}

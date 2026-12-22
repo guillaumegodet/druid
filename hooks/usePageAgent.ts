@@ -1,13 +1,15 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import {
-  getPageAgentState, registerGlobalActions, registerPageAgent, subscribePageAgent,
-  type PageAction, type PageAgent, type PageAgentState,
+  getPageAgentState, liveAction, registerGlobalActions, registerPageAgent, registerPageSection, subscribePageAgent,
+  type PageAction, type PageAgent, type PageAgentState, type PageSection,
 } from '../lib/pageAgent';
 
 /** State of the bridge between the screen and the assistant (lib/pageAgent.ts), re-rendered when it changes. */
 export function usePageAgentState(): PageAgentState {
   return useSyncExternalStore(subscribePageAgent, getPageAgentState, getPageAgentState);
 }
+
+const actionKey = (actions: PageAction[]) => actions.map((a) => a.name).join(',');
 
 /**
  * Connects the calling screen to the « This page » mode of the assistant while it is mounted.
@@ -21,32 +23,40 @@ export function usePageAgentState(): PageAgentState {
 export function usePageAgent(agent: PageAgent | null): void {
   const latest = useRef(agent);
   latest.current = agent;
-  const key = agent ? `${agent.id}:${agent.actions.map((a) => a.name).join(',')}` : null;
+  const key = agent ? `${agent.id}:${actionKey(agent.actions)}` : null;
 
   useEffect(() => {
     const current = latest.current;
     if (!key || !current) return undefined;
-    const proxy: PageAgent = {
+    return registerPageAgent({
       id: current.id,
       get title() { return latest.current?.title ?? current.title; },
       get suggestions() { return latest.current?.suggestions; },
       getContext: () => (latest.current ?? current).getContext(),
-      // Label, description, parameters and function are read from the latest render: an enum of parameters may
-      // follow the state of the screen (the tabs it shows, for instance).
-      actions: current.actions.map((a) => {
-        const now = () => latest.current?.actions.find((x) => x.name === a.name) ?? a;
-        return {
-          name: a.name,
-          kind: a.kind,
-          get label() { return now().label; },
-          get description() { return now().description; },
-          get params() { return now().params; },
-          get check() { return now().check; },
-          run: (args: never) => now().run(args),
-        };
-      }) as PageAction[],
-    };
-    return registerPageAgent(proxy);
+      actions: current.actions.map((a) => liveAction(a, () => latest.current?.actions)),
+    });
+  }, [key]);
+}
+
+/**
+ * Adds the actions of a part of the screen (tab, panel, dialog) while it is mounted, on top of those of the screen.
+ * Same rules as usePageAgent: the latest render is read through a ref; pass null to add nothing.
+ * @public for the parts of the screens connected to the assistant
+ */
+export function usePageSection(section: PageSection | null): void {
+  const latest = useRef(section);
+  latest.current = section;
+  const key = section ? `${section.id}:${section.layer ?? 'section'}:${actionKey(section.actions)}` : null;
+
+  useEffect(() => {
+    const current = latest.current;
+    if (!key || !current) return undefined;
+    return registerPageSection({
+      id: current.id,
+      layer: current.layer,
+      getContext: () => (latest.current ?? current).getContext?.() ?? {},
+      actions: current.actions.map((a) => liveAction(a, () => latest.current?.actions)),
+    });
   }, [key]);
 }
 
@@ -57,21 +67,11 @@ export function usePageAgent(agent: PageAgent | null): void {
 export function useGlobalPageActions(actions: PageAction[] | null): void {
   const latest = useRef(actions);
   latest.current = actions;
-  const key = actions ? actions.map((a) => a.name).join(',') : null;
+  const key = actions ? actionKey(actions) : null;
 
   useEffect(() => {
     const current = latest.current;
     if (!key || !current) return undefined;
-    return registerGlobalActions(current.map((a) => {
-      const now = () => latest.current?.find((x) => x.name === a.name) ?? a;
-      return {
-        name: a.name,
-        kind: a.kind,
-        get label() { return now().label; },
-        get description() { return now().description; },
-        get params() { return now().params; },
-        run: (args: never) => now().run(args),
-      };
-    }) as PageAction[]);
+    return registerGlobalActions(current.map((a) => liveAction(a, () => latest.current ?? undefined)));
   }, [key]);
 }

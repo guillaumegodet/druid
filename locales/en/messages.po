@@ -20420,3 +20420,31 @@ msgstr "Downloading the voice to this computer (the first time only)…"
 #: components/chat/PageChat.tsx:292
 msgid "Downloading the voice: {voicePercent} %"
 msgstr "Downloading the voice: {voicePercent} %"
+
+#: components/chat/PageActionCard.tsx
+msgid "Before"
+msgstr "Before"
+
+#: components/chat/PageActionCard.tsx
+msgid "After"
+msgstr "After"
+
+#: components/chat/PageActionCard.tsx
+msgid "downloads a file"
+msgstr "downloads a file"
+
+#: components/chat/PageActionCard.tsx
+msgid "opens a dialog to confirm"
+msgstr "opens a dialog to confirm"
+
+#: components/chat/PageActionCard.tsx
+msgid "starts a long job"
+msgstr "starts a long job"
+
+#: components/chat/PageActionCard.tsx
+msgid "To confirm on the screen"
+msgstr "To confirm on the screen"
+
+#: components/chat/PageActionCard.tsx
+msgid "Too many items for one approval (50 at most): ask for a narrower selection."
+msgstr "Too many items for one approval (50 at most): ask for a narrower selection."
