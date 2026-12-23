@@ -749,15 +749,18 @@ function App() {
     setUrlState({ page: ViewState.STRUCTURE_DETAIL, id: null }, { push: true });
   };
 
-  const handleSaveStructure = async (updatedStructure: Structure) => {
+  /** Saves (or creates) a structure; false when it failed (the error is shown). `origin`: the assistant. */
+  const handleSaveStructure = async (updatedStructure: Structure, origin?: AuditOrigin): Promise<boolean> => {
     try {
       setLoading(true);
-      if (updatedStructure.id === NEW_STRUCTURE_ID) await GristService.createStructure(updatedStructure, structures);
-      else await GristService.updateStructure(updatedStructure);
+      if (updatedStructure.id === NEW_STRUCTURE_ID) await GristService.createStructure(updatedStructure, structures, origin);
+      else await GristService.updateStructure(updatedStructure, origin);
       await refreshData(); // Refresh data
       setCurrentView(ViewState.STRUCTURES_LIST);
+      return true;
     } catch (err: any) {
       setError(apiErrorText(err) || t`Error saving the structure`);
+      return false;
     } finally {
       setLoading(false);
     }

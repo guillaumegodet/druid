@@ -18,13 +18,18 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { Tooltip } from './ui/tooltip';
 import { Button, buttonVariants } from './ui/button';
 import { Card } from './ui/card';
+import { usePageAgent } from '../hooks/usePageAgent';
+import { hasCapability } from '../lib/auth';
+import type { AuditOrigin } from '../lib/auditOrigin';
+import { buildStructureDetailAgent } from './structures/structureDetailAgent';
 
 interface StructureDetailProps {
   structure: Structure;
   /** All structures (for the selector of participations in other research structures) */
   allStructures?: Structure[];
   onBack: () => void;
-  onSave?: (updated: Structure) => void;
+  /** Saves; resolves false when it failed. `origin`: the assistant. */
+  onSave?: (updated: Structure, origin?: AuditOrigin) => Promise<boolean> | void;
   isSaving?: boolean;
   /** druid-biblio slug if this structure has a bibliometric dashboard */
   dashboardSlug?: string | null;
@@ -59,7 +64,7 @@ export const StructureDetail: React.FC<StructureDetailProps> = ({ structure, all
 
   const handleSave = () => {
     if (onSave) {
-      onSave(localStructure);
+      void onSave(localStructure);
     }
   };
 
@@ -74,6 +79,21 @@ export const StructureDetail: React.FC<StructureDetailProps> = ({ structure, all
       return next;
     });
   };
+
+  // The record as seen by the assistant (« This page » mode); not connected on a read-only instance (no onSave).
+  usePageAgent(onSave && hasCapability('HAS_PAGE_CHAT') ? buildStructureDetailAgent({
+    structure: localStructure,
+    loaded: structure,
+    isNew,
+    allStructures,
+    tab: activeTab,
+    tabs: Object.values(Tab).map((key) => ({ key, label: t(TAB_LABELS[key]) })),
+    setTab: (tab) => setActiveTab(tab as Tab),
+    update: (field, value) => updateField(field, value),
+    identifiersInForm: isNew || !hasCapability('HAS_STRUCTURE_IDS'),
+    save: async () => (await onSave(localStructure, 'assistant')) !== false,
+    openDashboard: !isNew && dashboardSlug && onOpenDashboard ? () => onOpenDashboard(dashboardSlug) : undefined,
+  }) : null);
 
   const renderTabContent = () => {
     switch (activeTab) {
@@ -132,7 +152,7 @@ export const StructureDetail: React.FC<StructureDetailProps> = ({ structure, all
               </a>
             )}
             {onSave && (
-              <Button variant="primary" size="lg"
+              <Button variant="primary" size="lg" data-agent-target="structure-save"
                 onClick={handleSave}
                 disabled={isSaving}>
                  {isSaving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
@@ -160,7 +180,7 @@ export const StructureDetail: React.FC<StructureDetailProps> = ({ structure, all
             ))}
           </TabsList>
 
-          <TabsContent value={activeTab} render={<Card />} className="min-h-[500px] p-6 md:p-9">
+          <TabsContent value={activeTab} render={<Card data-agent-target="structure-form" />} className="min-h-[500px] p-6 md:p-9">
             {renderTabContent()}
           </TabsContent>
         </Tabs>

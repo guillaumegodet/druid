@@ -20682,3 +20682,84 @@ msgstr "main row"
 
 msgid "value of the sources"
 msgstr "value of the sources"
+
+msgid "Filter the structures"
+msgstr "Filter the structures"
+
+msgid "list filtered: {0} structures"
+msgstr "list filtered: {0} structures"
+
+msgid "Sort the structures"
+msgstr "Sort the structures"
+
+msgid "Change the view"
+msgstr "Change the view"
+
+msgid "Export the structures"
+msgstr "Export the structures"
+
+msgid "Import the structures from LDAP"
+msgstr "Import the structures from LDAP"
+
+msgid "Less than a minute; the review opens at the end, nothing is written before the user applies it."
+msgstr "Less than a minute; the review opens at the end, nothing is written before the user applies it."
+
+msgid "Which labs are closing?"
+msgstr "Which labs are closing?"
+
+msgid "Export the active labs to Excel"
+msgstr "Export the active labs to Excel"
+
+msgid "Open a tab of the record"
+msgstr "Open a tab of the record"
+
+msgid "Fill in the record"
+msgstr "Fill in the record"
+
+msgid "record prefilled — not saved"
+msgstr "record prefilled — not saved"
+
+msgid "Add or change a membership"
+msgstr "Add or change a membership"
+
+msgid "membership {label} added — not saved"
+msgstr "membership {label} added — not saved"
+
+msgid "membership {label} changed — not saved"
+msgstr "membership {label} changed — not saved"
+
+msgid "membership {label} removed — not saved"
+msgstr "membership {label} removed — not saved"
+
+msgid "Save the structure"
+msgstr "Save the structure"
+
+msgid "Open the dashboard of the structure"
+msgstr "Open the dashboard of the structure"
+
+msgid "Which fields must I fill in?"
+msgstr "Which fields must I fill in?"
+
+msgid "What is missing on this record?"
+msgstr "What is missing on this record?"
+
+msgid "Add an identifier"
+msgstr "Add an identifier"
+
+msgid "{0} {normal} added"
+msgstr "{0} {normal} added"
+
+msgid "Remove an identifier"
+msgstr "Remove an identifier"
+
+msgid "Make an identifier primary"
+msgstr "Make an identifier primary"
+
+msgid "Primary {0}"
+msgstr "Primary {0}"
+
+msgid "{0} made primary"
+msgstr "{0} made primary"
+
+msgid "Remove {value}? It will not be suggested again by the alignment."
+msgstr "Remove {value}? It will not be suggested again by the alignment."

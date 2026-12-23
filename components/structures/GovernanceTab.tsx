@@ -2,6 +2,7 @@ import React from 'react';
 import { Layers, Network, X, Plus, Star } from 'lucide-react';
 import { Structure, Membership, SupervisionCode } from '../../types';
 import { getTutelleName } from '../../lib/uaiMapping';
+import { membershipKey, membershipTargetLevels, type MembershipKind } from '../../lib/structureHierarchy';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { LEVEL_LABELS, SUPERVISION_LABELS } from '../../lib/structureLabels';
 import { Tooltip } from '../ui/tooltip';
@@ -17,7 +18,7 @@ interface GovernanceTabProps {
   onUpdateField: (field: keyof Structure, value: any) => void;
 }
 
-type Kind = 'inclusion' | 'participation';
+type Kind = MembershipKind;
 
 const SUPERVISION_CODES: SupervisionCode[] = ['main_supervision', 'associated_supervision', 'participating_supervision'];
 
@@ -59,19 +60,7 @@ export const GovernanceTab: React.FC<GovernanceTabProps> = ({ structure, allStru
 
   const byLid = new Map(allStructures.filter((s) => s.localId).map((s) => [String(s.localId), s]));
 
-  /**
-   * Allowed target structure levels depending on the current structure's level
-   * and the membership type (see CRISalid model):
-   *  - institutions (4)            : included in / participate in institutions
-   *  - intermediate (3) / units (2) : in institutions or intermediate structures
-   *  - teams (1)                   : included in units (no participation)
-   */
-  const allowedLevels = (kind: Kind): string[] => {
-    if (level === '4') return ['4'];
-    if (level === '3' || level === '2') return ['4', '3'];
-    if (level === '1') return kind === 'inclusion' ? ['2'] : [];
-    return ['4', '3'];
-  };
+  const allowedLevels = (kind: Kind): string[] => membershipTargetLevels(level, kind);
   // External institutions (UAI/ROR) are only offered if level 4 is a valid target.
   const externalAllowed = (kind: Kind) => allowedLevels(kind).includes('4');
 
@@ -103,7 +92,7 @@ export const GovernanceTab: React.FC<GovernanceTabProps> = ({ structure, allStru
     l.splice(idx, 1);
     commit(kind, l);
   };
-  const keyOf = (m: Membership) => `${m.refType}:${String(m.ref).toLowerCase()}`;
+  const keyOf = membershipKey;
   const addEntry = (kind: Kind, m: Membership) => {
     if (!m.ref) return;
     const l = listOf(kind);

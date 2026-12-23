@@ -13,6 +13,8 @@ import { Textarea } from '../ui/textarea';
 import { SectionLabel } from '../ui/section-label';
 import { Button } from '../ui/button';
 import { Tooltip } from '../ui/tooltip';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildStructureIdentifiersSection } from './structureDetailAgent';
 
 interface IdentifiersTabProps {
   structure: Structure;
@@ -53,6 +55,24 @@ const IdentifierList: React.FC<{ recordId: number; writable: boolean; types: Str
     setBusy(true);
     try { setItems(await fn()); setError(null); } catch (e) { setError(apiErrorText(e) || String(e)); } finally { setBusy(false); }
   };
+  /** Asks before removing, as the « remove » link: once removed, the alignment never suggests the value again. */
+  const askRemove = async (type: StructureIdType, value: string) => {
+    if (await askConfirm({ title: t`Remove ${value}? It will not be suggested again by the alignment.`, confirmLabel: t`Remove`, destructive: true })) {
+      void act(() => DirectoryApi.removeStructureIdentifier(recordId, type, value));
+    }
+  };
+  /** A write of the assistant: same route, origin « assistant », the error thrown back to it. */
+  const write = async (fn: () => Promise<StructureIdentifier[]>) => {
+    setBusy(true);
+    try { setItems(await fn()); setError(null); } catch (e) { throw new Error(apiErrorText(e) || String(e)); } finally { setBusy(false); }
+  };
+  usePageSection(writable ? buildStructureIdentifiersSection({
+    items,
+    types,
+    add: (type, value, primary) => write(() => DirectoryApi.addStructureIdentifier(recordId, type, value, primary || undefined, 'assistant')),
+    setPrimary: (type, value) => write(() => DirectoryApi.setPrimaryStructureIdentifier(recordId, type, value, 'assistant')),
+    prepareRemove: (type, value) => { void askRemove(type, value); },
+  }) : null);
   if (error && !items) return <p className="text-[13px] font-semibold text-destructive">{error}</p>;
   if (!items) return <div className="flex items-center gap-2 text-muted-foreground text-[13px]"><RefreshCw className="w-4 h-4 animate-spin" /> {t`Loading…`}</div>;
   const confirmed = items.filter((i) => i.status === 'confirmed');
@@ -79,7 +99,7 @@ const IdentifierList: React.FC<{ recordId: number; writable: boolean; types: Str
                     {writable && (
                       <span className="flex items-center gap-2">
                         {meta.multi && !i.isPrimary && <button type="button" disabled={busy} onClick={() => act(() => DirectoryApi.setPrimaryStructureIdentifier(recordId, type, i.value))} className="text-[11.5px] font-semibold underline text-muted-foreground hover:text-foreground disabled:opacity-50"><Trans>make primary</Trans></button>}
-                        <button type="button" disabled={busy} onClick={async () => { if (await askConfirm({ title: t`Remove ${i.value}? It will not be suggested again by the alignment.`, confirmLabel: t`Remove`, destructive: true })) act(() => DirectoryApi.removeStructureIdentifier(recordId, type, i.value)); }} className="text-[11.5px] font-semibold underline text-muted-foreground hover:text-destructive disabled:opacity-50"><Trans>remove</Trans></button>
+                        <button type="button" disabled={busy} onClick={() => askRemove(type, i.value)} className="text-[11.5px] font-semibold underline text-muted-foreground hover:text-destructive disabled:opacity-50"><Trans>remove</Trans></button>
                       </span>
                     )}
                   </div>

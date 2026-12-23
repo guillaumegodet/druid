@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import { useCompactHeader } from '../hooks/useCompactHeader';
 import { Search, FileDown, ArrowRight, Filter, Merge, Trash2, ArrowUp, ArrowDown, CheckCircle, Network, RefreshCw, Building, Plus, CornerDownRight } from 'lucide-react';
 import { Structure, StructureStatus, StructureLevel, ViewState } from '../types';
@@ -16,6 +16,9 @@ import { cn } from '../lib/utils';
 import { Button, buttonVariants } from './ui/button';
 import { Card } from './ui/card';
 import { SectionLabel } from './ui/section-label';
+import { usePageAgent } from '../hooks/usePageAgent';
+import { hasCapability } from '../lib/auth';
+import { buildStructureListAgent, type StructureFilters, type StructureListLive } from './structures/structureListAgent';
 
 /** Props of the StructureList component */
 interface StructureListProps {
@@ -127,6 +130,33 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
   }, [sortedStructures, currentPage]);
 
   const totalPages = Math.ceil(sortedStructures.length / pageSize);
+
+  // The list as seen by the assistant (« This page » mode); the live ref gives the rows once a filter is rendered.
+  const agentFilters: StructureFilters = { search: searchTerm, level: filterLevel, status: filterStatus, supervisor: filterSupervisor, cluster: filterPole };
+  const liveRef = useRef<StructureListLive>({ filters: agentFilters, count: 0, rows: [] });
+  liveRef.current = { filters: agentFilters, count: sortedStructures.length, rows: sortedStructures };
+  usePageAgent(hasCapability('HAS_PAGE_CHAT') && !loading ? buildStructureListAgent({
+    view: viewMode,
+    setView: updateViewMode,
+    filters: agentFilters,
+    applyFilters: (f) => {
+      setSearchTerm(f.search); setFilterLevel(f.level); setFilterStatus(f.status); setFilterSupervisor(f.supervisor); setFilterPole(f.cluster);
+      setUrlState({ search: f.search, level: f.level, status: f.status, supervisor: f.supervisor, pole: f.cluster });
+      setCurrentPage(1);
+    },
+    live: () => liveRef.current,
+    supervisors,
+    clusters: poles,
+    sort: sortConfig,
+    setSort: setSortConfig,
+    page: currentPage,
+    pages: totalPages,
+    pageSize,
+    setPage: setCurrentPage,
+    exportList: (format) => (format === 'csv' ? ExportService.exportToCSV(exportRows(), 'structures_druid') : ExportService.exportToExcel(exportRows(), 'structures_druid')),
+    create: onCreate,
+    ldapImport: onLdapImport,
+  }) : null);
 
   const handleSort = (key: SortKey) => {
     let direction: 'asc' | 'desc' = 'asc';
@@ -332,7 +362,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
         ) : (
         <>
           {/* Search + filters as pills */}
-          <div className="flex flex-wrap items-center gap-3 mb-4">
+          <div className="flex flex-wrap items-center gap-3 mb-4" data-agent-target="structure-filters">
             <div className="relative flex-1 min-w-[240px]">
               <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <input
@@ -399,7 +429,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
           </div>
 
           {/* Table in a large glass card */}
-          <Card className="overflow-hidden">
+          <Card className="overflow-hidden" data-agent-target="structure-table">
           <div className="overflow-x-auto">
             <table className="min-w-full">
               <thead>

@@ -20682,3 +20682,84 @@ msgstr "ligne principale"
 
 msgid "value of the sources"
 msgstr "valeur des sources"
+
+msgid "Filter the structures"
+msgstr "Filtrer les structures"
+
+msgid "list filtered: {0} structures"
+msgstr "liste filtrée : {0} structures"
+
+msgid "Sort the structures"
+msgstr "Trier les structures"
+
+msgid "Change the view"
+msgstr "Changer de vue"
+
+msgid "Export the structures"
+msgstr "Exporter les structures"
+
+msgid "Import the structures from LDAP"
+msgstr "Importer les structures depuis le LDAP"
+
+msgid "Less than a minute; the review opens at the end, nothing is written before the user applies it."
+msgstr "Moins d’une minute ; la revue s’ouvre à la fin, rien n’est écrit avant que la personne l’applique."
+
+msgid "Which labs are closing?"
+msgstr "Quels labos sont en cours de fermeture ?"
+
+msgid "Export the active labs to Excel"
+msgstr "Exporter les labos actifs en Excel"
+
+msgid "Open a tab of the record"
+msgstr "Ouvrir un onglet de la fiche"
+
+msgid "Fill in the record"
+msgstr "Remplir la fiche"
+
+msgid "record prefilled — not saved"
+msgstr "fiche pré-remplie — non enregistrée"
+
+msgid "Add or change a membership"
+msgstr "Ajouter ou modifier une appartenance"
+
+msgid "membership {label} added — not saved"
+msgstr "appartenance {label} ajoutée — non enregistrée"
+
+msgid "membership {label} changed — not saved"
+msgstr "appartenance {label} modifiée — non enregistrée"
+
+msgid "membership {label} removed — not saved"
+msgstr "appartenance {label} retirée — non enregistrée"
+
+msgid "Save the structure"
+msgstr "Enregistrer la structure"
+
+msgid "Open the dashboard of the structure"
+msgstr "Ouvrir le tableau de bord de la structure"
+
+msgid "Which fields must I fill in?"
+msgstr "Quels champs dois-je remplir ?"
+
+msgid "What is missing on this record?"
+msgstr "Que manque-t-il sur cette fiche ?"
+
+msgid "Add an identifier"
+msgstr "Ajouter un identifiant"
+
+msgid "{0} {normal} added"
+msgstr "{0} {normal} ajouté"
+
+msgid "Remove an identifier"
+msgstr "Retirer un identifiant"
+
+msgid "Make an identifier primary"
+msgstr "Rendre un identifiant principal"
+
+msgid "Primary {0}"
+msgstr "{0} principal"
+
+msgid "{0} made primary"
+msgstr "{0} rendu principal"
+
+msgid "Remove {value}? It will not be suggested again by the alignment."
+msgstr "Retirer {value} ? L’alignement ne le proposera plus."
