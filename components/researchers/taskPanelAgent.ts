@@ -60,7 +60,9 @@ export function buildTaskPanelSection(deps: TaskPanelSectionDeps): PageSection |
     actions.push(pageAction({
       name: 'qualify_duplicate',
       label: t`Qualify the memberships`,
-      description: 'Qualifies the memberships of the open task, as its buttons, then closes the task.',
+      description: 'Qualifies the memberships of the open task (one person in several labs), as its buttons, then ' +
+        'closes the task. « Left X » or « moved to Y » = successive, with end_date when a date is given; in both ' +
+        'labs at once = concurrent. Use it rather than the task list actions while this task is open.',
       kind: 'write',
       params,
       check: (args) => { resolveArgs(args); },
@@ -89,8 +91,9 @@ export function buildTaskPanelSection(deps: TaskPanelSectionDeps): PageSection |
     actions.push(pageAction({
       name: 'prepare_task_merge',
       label: t`Open the merge assistant`,
-      description: 'Opens the merge assistant on two records of the open task (same person entered twice). The user ' +
-        `chooses the values and confirms. Pairs: ${pairs.map((p, i) => `${i + 1} (${p.uids.join(' + ')})`).join(', ')}.`,
+      description: 'Opens the merge assistant on two records of the open task (same person entered twice); for the ' +
+        'open task, use it rather than prepare_merge_series. The user chooses the values and confirms. ' +
+        `Pairs: ${pairs.map((p, i) => `${i + 1} (${p.uids.join(' + ')})`).join(', ')}.`,
       kind: 'prepare',
       params: z.object({ pair: z.number().int().min(1).max(pairs.length).optional() }),
       run: ({ pair }) => {
@@ -124,6 +127,7 @@ export function buildTaskPanelSection(deps: TaskPanelSectionDeps): PageSection |
     id: 'task_panel',
     getContext: () => ({
       task: deps.taskId,
+      conclude_with: actions.map((a) => a.name),
       ...(rows.length > 1 ? { rows_to_qualify: rows.map((r) => ({ lab: r.labo || null, confirmed_on: r.confirmedOn || null })) } : {}),
       ...(deps.mergePairs.length ? { merge_pairs: deps.mergePairs.map((p) => p.uids) } : {}),
       ...(deps.uidSwitch ? { uid_switch: deps.uidSwitch } : {}),

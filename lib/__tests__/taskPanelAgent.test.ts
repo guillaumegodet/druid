@@ -28,7 +28,7 @@ describe('task panel section', () => {
       uidSwitch: { from: 'ext_1', to: 'jmartin' }, confirmUidSwitch: () => { panel.calls.push(['switch']); },
     });
     const section = buildTaskPanelSection(panel.deps())!;
-    expect(section.getContext?.()).toEqual({ task: 5, merge_pairs: [['jmartin', 'ext_1']], uid_switch: { from: 'ext_1', to: 'jmartin' } });
+    expect(section.getContext?.()).toEqual({ task: 5, conclude_with: ['prepare_task_merge', 'prepare_uid_switch'], merge_pairs: [['jmartin', 'ext_1']], uid_switch: { from: 'ext_1', to: 'jmartin' } });
     await call(section, 'prepare_task_merge', {});
     await call(section, 'prepare_uid_switch', {});
     expect(panel.calls).toEqual([['merge', [11, 12]], ['switch']]);
