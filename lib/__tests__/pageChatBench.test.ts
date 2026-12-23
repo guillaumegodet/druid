@@ -25,8 +25,9 @@ import {
 import type { AhEntry } from '../affiliationHistory';
 import { buildCareerPathSection, buildSuggestionsSection } from '../../components/researchers/recordSectionsAgent';
 import { buildReliableListSection } from '../../components/researchers/reliableListAgent';
+import { buildTaskFormSection } from '../../components/researchers/taskFormAgent';
 import {
-  abes, alignDeps, dashboardDeps, globalDeps, orcid, reliableListDeps, researcherForm, researcherListDeps, tasksDeps,
+  abes, alignDeps, dashboardDeps, globalDeps, orcid, reliableListDeps, researcherForm, researcherListDeps, taskFormDeps, tasksDeps,
 } from './fixtures/pageAgents';
 
 const { parsePageChatRequest, buildPageSystemPrompt } = createRequire(import.meta.url)('../../scripts/lib/page_chat.cjs');
@@ -39,7 +40,7 @@ const VERBOSE = !!process.env.PAGE_CHAT_BENCH_VERBOSE;
 const ENABLED = !!process.env.PAGE_CHAT_BENCH && !!API_KEY;
 const MAX_ROUNDS = 4;
 
-type Screen = 'dashboard' | 'researchers' | 'abes' | 'reliable_list' | 'record' | 'tasks' | 'alignment';
+type Screen = 'dashboard' | 'researchers' | 'abes' | 'reliable_list' | 'record' | 'tasks' | 'task_form' | 'alignment';
 
 const SCREENS: Record<Screen, () => PageAgent> = {
   dashboard: () => buildDashboardAgent(dashboardDeps()),
@@ -48,6 +49,7 @@ const SCREENS: Record<Screen, () => PageAgent> = {
   reliable_list: () => buildResearcherListAgent(researcherListDeps()),
   record: () => buildResearcherDetailAgent(researcherForm().deps()),
   tasks: () => buildTasksAgent(tasksDeps()),
+  task_form: () => buildTasksAgent(tasksDeps()),
   alignment: () => buildUnifiedAlignAgent(alignDeps()),
 };
 
@@ -55,6 +57,7 @@ const SCREENS: Record<Screen, () => PageAgent> = {
 const SECTIONS: Partial<Record<Screen, () => PageSection[]>> = {
   abes: () => [abes().section],
   reliable_list: () => [buildReliableListSection(reliableListDeps())],
+  task_form: () => [buildTaskFormSection(taskFormDeps().deps())],
   record: () => [
     buildCareerPathSection({
       state: 'ready', employment: { start: '2015-09', end: '' }, refresh: async () => {},
@@ -126,6 +129,17 @@ const CASES: [Screen, string, Expected][] = [
   ['tasks', 'mets la tâche 2 en attente, on attend la réponse du labo', [['set_task_status', { task_id: 2, status: 'waiting' }]]],
   ['tasks', 'confirme le départ de Jeanne Martin au 31 août 2025', [['confirm_departure', { task_id: 1, date: '2025-08' }]]],
   ['tasks', 'ferme la tâche', 'none'],
+  ['tasks', 'les tâches ORCID qui me sont attribuées', [['filter_tasks', { base: 'ORCID', mine: true }]]],
+  ['tasks', 'note sur la tâche 2 : relancé par mail le 20 décembre', [['comment_task', { task_id: 2 }]]],
+  ['tasks', 'attribue la tâche 1 à jdupont', [['assign_task', { task_id: 1, assignee: 'jdupont' }]]],
+  ['tasks', 'complète l\'arrivée d\'Ana Durand : équipe TASC', [['complete_arrival', { task_id: 3, team: 'TASC' }]]],
+  ['tasks', 'renvoie la tâche de Luc Leroy au labo', [['hand_over_task', { task_id: 4 }]]],
+  ['tasks', 'lance la détection', [['run_detection', {}]]],
+  ['tasks', 'prépare les départs en série', [['prepare_batch_departures', {}]]],
+  ['tasks', 'nouvelle tâche', [['new_task', {}]]],
+  ['tasks', 'envoie un mail au chercheur de la tâche 2', 'none'],
+  ['task_form', 'c\'est pour ajouter l\'ORCID de Jeanne Martin dans IdRef, priorité haute', [['fill_task_form', { type: 'idref_ajouter_orcid', person: 'Jeanne Martin', priority: 'haute' }]]],
+  ['task_form', 'crée la tâche', [['create_task', {}]]],
   ['alignment', 'seulement les doctorants du LS2N', [['filter_alignment', { lab: 'LS2N', group: 'phd_students' }]]],
   ['alignment', 'pourquoi Carberry est ambigu côté IdRef ?', [['explain_record', { source: 'idref' }]]],
   ['alignment', 'accepte l\'ORCID proposé pour Carberry', [['accept_candidates', { items: [{ source: 'orcid', candidate_id: orcid.id }] }]]],

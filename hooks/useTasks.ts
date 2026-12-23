@@ -28,8 +28,8 @@ export function useTasks(enabled: boolean, keepHandedOver = true) {
 
   const replace = (task: Task) => setTasks((prev) => (prev ? prev.map((x) => (x.id === task.id ? task : x)) : [task]));
 
-  const create = useCallback(async (input: TaskCreateInput): Promise<Task> => {
-    const task = await TasksApi.create(input);
+  const create = useCallback(async (input: TaskCreateInput, origin?: AuditOrigin): Promise<Task> => {
+    const task = await TasksApi.create(input, origin);
     setTasks((prev) => [task, ...(prev ?? [])]);
     return task;
   }, []);
@@ -37,9 +37,9 @@ export function useTasks(enabled: boolean, keepHandedOver = true) {
   const transition = useCallback(async (id: number, statut: TaskStatus, extra?: { motif?: string; resolution?: string }, origin?: AuditOrigin) => {
     replace(await TasksApi.transition(id, statut, extra, origin));
   }, []);
-  const patch = useCallback(async (id: number, p: TaskPatchInput) => { replace(await TasksApi.patch(id, p)); }, []);
-  const handOver = useCallback(async (id: number, body: { note?: string; back?: boolean }) => {
-    const task = await TasksApi.handOver(id, body);
+  const patch = useCallback(async (id: number, p: TaskPatchInput, origin?: AuditOrigin) => { replace(await TasksApi.patch(id, p, origin)); }, []);
+  const handOver = useCallback(async (id: number, body: { note?: string; back?: boolean }, origin?: AuditOrigin) => {
+    const task = await TasksApi.handOver(id, body, origin);
     if (isHandedOver(task) && !keepHandedOver) setTasks((prev) => (prev ? prev.filter((x) => x.id !== id) : prev));
     else replace(task);
   }, [keepHandedOver]);

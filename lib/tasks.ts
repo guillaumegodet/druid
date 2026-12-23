@@ -328,19 +328,19 @@ async function request<T>(url: string, init?: RequestInit, origin?: AuditOrigin)
 export const TasksApi = {
   list: () => request<{ tasks: Task[] }>('/api/tasks').then((d) => d.tasks),
   events: (id: number) => request<{ events: TaskEvent[] }>(`/api/tasks/${id}/events`).then((d) => d.events),
-  create: (input: TaskCreateInput) =>
-    request<{ task: Task }>('/api/tasks', { method: 'POST', body: JSON.stringify(input) }).then((d) => d.task),
-  patch: (id: number, patch: TaskPatchInput) =>
-    request<{ task: Task }>(`/api/tasks/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }).then((d) => d.task),
+  create: (input: TaskCreateInput, origin?: AuditOrigin) =>
+    request<{ task: Task }>('/api/tasks', { method: 'POST', body: JSON.stringify(input) }, origin).then((d) => d.task),
+  patch: (id: number, patch: TaskPatchInput, origin?: AuditOrigin) =>
+    request<{ task: Task }>(`/api/tasks/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }, origin).then((d) => d.task),
   transition: (id: number, statut: TaskStatus, extra: { motif?: string; resolution?: string } = {}, origin?: AuditOrigin) =>
     request<{ task: Task }>(`/api/tasks/${id}/transition`, { method: 'POST', body: JSON.stringify({ statut, ...extra }) }, origin).then((d) => d.task),
   /** « I don't know »: to the central team with a note, or (`back`, super admin) back to the lab. */
-  handOver: (id: number, body: { note?: string; back?: boolean }) =>
-    request<{ task: Task }>(`/api/tasks/${id}/handover`, { method: 'POST', body: JSON.stringify(body) }).then((d) => d.task),
+  handOver: (id: number, body: { note?: string; back?: boolean }, origin?: AuditOrigin) =>
+    request<{ task: Task }>(`/api/tasks/${id}/handover`, { method: 'POST', body: JSON.stringify(body) }, origin).then((d) => d.task),
   abesSent: (date: string, items: AbesSentItem[], origin?: AuditOrigin) =>
     request<{ closed: number }>('/api/tasks/abes-sent', { method: 'POST', body: JSON.stringify({ date, items }) }, origin).then((d) => d.closed),
-  addEvent: (id: number, action: 'commentaire' | 'email_prepare', detail: string) =>
-    request<{ event: TaskEvent }>(`/api/tasks/${id}/events`, { method: 'POST', body: JSON.stringify({ action, detail }) }).then((d) => d.event),
+  addEvent: (id: number, action: 'commentaire' | 'email_prepare', detail: string, origin?: AuditOrigin) =>
+    request<{ event: TaskEvent }>(`/api/tasks/${id}/events`, { method: 'POST', body: JSON.stringify({ action, detail }) }, origin).then((d) => d.event),
   /** null: the list is unavailable on this instance (no Keycloak admin account) → free username. */
   assignees: () => request<{ assignees: TaskAssignee[] | null }>('/api/tasks/assignees').then((d) => d.assignees),
 };

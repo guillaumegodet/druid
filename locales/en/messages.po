@@ -20586,3 +20586,39 @@ msgstr "Fill in the reliable list"
 
 msgid "reliable list filled in"
 msgstr "reliable list filled in"
+
+msgid "Comment a task"
+msgstr "Comment a task"
+
+msgid "Assign a task"
+msgstr "Assign a task"
+
+msgid "Send a task to the central team"
+msgstr "Send a task to the central team"
+
+msgid "Hand a task back to the lab"
+msgstr "Hand a task back to the lab"
+
+msgid "Complete an arrival"
+msgstr "Complete an arrival"
+
+msgid "unknown"
+msgstr "unknown"
+
+msgid "Run the detection"
+msgstr "Run the detection"
+
+msgid "A few minutes, from the alignment caches; the list reloads at the end."
+msgstr "A few minutes, from the alignment caches; the list reloads at the end."
+
+msgid "Prepare the departures in batch"
+msgstr "Prepare the departures in batch"
+
+msgid "Prepare the merges in series"
+msgstr "Prepare the merges in series"
+
+msgid "Fill in the task form"
+msgstr "Fill in the task form"
+
+msgid "task form filled in — not created"
+msgstr "task form filled in — not created"

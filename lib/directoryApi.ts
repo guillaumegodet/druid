@@ -77,7 +77,8 @@ export const DirectoryApi = {
   confirmFollowUpProposals: (input: { field: ProposalField; group: ProposalGroup; membershipIds: number[] }): Promise<{ updated: number; skipped: number }> =>
     send('POST', 'follow-up/proposals', input),
   /** Completes one membership (« Mon suivi »): type, arrival date, team, values answered « unknown ». */
-  completeMembership: (input: MembershipCompletion): Promise<{ updated: number }> => send('POST', 'follow-up/membership', input),
+  completeMembership: (input: MembershipCompletion, origin?: AuditOrigin): Promise<{ updated: number }> =>
+    send('POST', 'follow-up/membership', input, origin),
   abesExports: (): Promise<AbesExportMark[]> => fetchItems<AbesExportMark>('abes-exports'),
   merges: (limit: number): Promise<MergeLogEntry[]> => fetchItems<MergeLogEntry>(`merges?limit=${limit}`),
   newsletter: (slug: string): Promise<NewsletterItem[]> =>

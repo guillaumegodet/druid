@@ -1214,7 +1214,7 @@ function App() {
           researchers={researchers}
           initialResearcher={taskForm.researcher}
           onClose={() => setTaskForm(null)}
-          onSubmit={async (input) => { await tasksState.create(input); if (currentView !== ViewState.TASKS) openTodo('taches'); }}
+          onSubmit={async (input, origin) => { await tasksState.create(input, origin); if (currentView !== ViewState.TASKS) openTodo('taches'); }}
         />
       )}
       {structDiff && (

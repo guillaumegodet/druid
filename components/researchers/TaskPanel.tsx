@@ -63,6 +63,8 @@ interface Props {
   onQualify?: QualifyHandler;
   /** Correspondent view: no assignment, no uid switch (a central team task). */
   light: boolean;
+  /** Changes when a comment was added from elsewhere (the assistant): the history is read again. */
+  historyKey?: number;
 }
 
 /**
@@ -72,7 +74,7 @@ interface Props {
  */
 export const TaskPanel: React.FC<Props> = ({
   task, position, onStep, onClose, me, researcher, onTransition, onPatch, onHandOver, onOpenResearcher, onWritten, structures,
-  mergePairs, onMerge, onUidSwitched, qualifyRows, onQualify, light,
+  mergePairs, onMerge, onUidSwitched, qualifyRows, onQualify, light, historyKey = 0,
 }) => {
   const { t, i18n } = useLingui();
   const [events, setEvents] = useState<TaskEvent[] | null>(null);
@@ -85,7 +87,9 @@ export const TaskPanel: React.FC<Props> = ({
   const [error, setError] = useState('');
 
   const loadEvents = () => TasksApi.events(task.id).then(setEvents).catch((e) => setError(apiErrorText(e)));
-  useEffect(() => { loadEvents(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [task.id, task.statut, task.assignee]);
+  useEffect(() => { loadEvents(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [task.id, task.statut, task.assignee, historyKey]);
+  // An assignment made elsewhere (the assistant) shows in the field.
+  useEffect(() => { setAssignee(task.assignee); }, [task.assignee]);
 
   const run = async (fn: () => Promise<unknown>) => {
     setBusy(true);
