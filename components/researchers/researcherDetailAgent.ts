@@ -8,8 +8,8 @@
 import { z } from 'zod';
 import { t } from '@lingui/core/macro';
 import { flashHighlight, pageAction, type PageAction, type PageAgent } from '../../lib/pageAgent';
-import { findByName } from '../../lib/globalPageActions';
-import { fuzzyDateLowerBound, normalizeFuzzyDate } from '../../lib/dates';
+import { fillFormAction } from '../../lib/pageKits/formActions';
+import { checkDateOrder, fuzzyDate, resolveOne } from '../../lib/pageKits/values';
 import { halIdNumOf, halIdOf, idrefOf, isOrcidChecksumValid, orcidOf, scopusIdOf } from '../../lib/identifierFormat';
 import type { Affiliation, MembershipType, Researcher } from '../../types';
 
@@ -42,27 +42,12 @@ const MEMBERSHIP: Record<string, MembershipType> = {
 };
 const NOT_SAVED = 'Prefilled in the form, NOT saved: the user checks the form and clicks Save.';
 
-/** A date of the model as stored by the form (YYYY, YYYY-MM or YYYY-MM-DD). */
-function fuzzyDate(value: string, field: string): string {
-  const date = normalizeFuzzyDate(value);
-  if (!date) throw new Error(`${field}: « ${value} » is not a date — write YYYY, YYYY-MM or YYYY-MM-DD`);
-  return date;
-}
-
-/** The end is not before the start (compared on the first day of each, so that `2025` and `2025-08` agree). */
-function checkOrder(start: string | undefined, end: string | undefined, what: string) {
-  if (start && end && fuzzyDateLowerBound(end) < fuzzyDateLowerBound(start)) {
-    throw new Error(`${what}: the end (${end}) is before the start (${start})`);
-  }
-}
-
-/** The one known value matching `wanted`, else an error with the known values. */
-function resolveOne(known: string[], wanted: string, what: string): string {
-  const found = findByName(known, wanted, (k) => [k]);
-  if (found.length === 1) return found[0];
-  const sample = (found.length ? found : known).slice(0, 15).join(', ') || '—';
-  throw new Error(found.length ? `several ${what}s match « ${wanted} »: ${sample}` : `no ${what} matches « ${wanted} »; known: ${sample}`);
-}
+/** An identifier read like the imports do (bare id or URL), else an error naming it. */
+const identifier = (name: string, read: (raw: string) => string) => (raw: string) => {
+  const value = read(raw);
+  if (!value) throw new Error(`${name} « ${raw} » is not valid`);
+  return value;
+};
 
 const teamsOf = (team: string): string[] => team.split('|').map((x) => x.trim()).filter(Boolean);
 
@@ -80,18 +65,6 @@ export function buildResearcherDetailAgent(deps: ResearcherDetailAgentDeps): Pag
   const r = deps.researcher;
   const ldapLocked = r.employment.ldapFields ?? [];
 
-  const identifierParams = z.object({
-    orcid: z.string().max(60).optional(),
-    idref: z.string().max(60).optional(),
-    idhal: z.string().max(120).optional().describe('Text IdHAL (« firstname-lastname »)'),
-    idhal_i: z.string().max(20).optional().describe('Numeric HAL person id'),
-    scopus: z.string().max(80).optional().describe('Scopus Author ID'),
-  });
-  const employmentParams = z.object({
-    employer: z.string().max(120).optional().describe('Employing institution, among those of the form'),
-    start: z.string().max(10).optional().describe('Employment start: YYYY, YYYY-MM or YYYY-MM-DD'),
-    end: z.string().max(10).optional().describe('Employment end (end of contract, retirement): YYYY, YYYY-MM or YYYY-MM-DD'),
-  });
   const membershipParams = z.object({
     lab: z.string().max(100).optional().describe('Lab of the membership to change; the primary one when omitted'),
     teams: z.array(z.string().max(100)).max(5).optional().describe('Teams of this membership (replace the current ones)'),
@@ -101,73 +74,45 @@ export function buildResearcherDetailAgent(deps: ResearcherDetailAgentDeps): Pag
   });
 
   const actions: PageAction[] = [
-    pageAction({
+    fillFormAction({
       name: 'fill_identifiers',
       label: t`Prefill identifiers`,
-      description: 'Prefills identifiers of the record (bare id or URL). Every value is checked (ORCID check digit, IdRef, ' +
-        'IdHAL, Scopus); if one is invalid nothing is filled. ' + NOT_SAVED,
-      kind: 'prefill',
-      params: identifierParams,
-      run: (args) => {
-        const readers: Record<keyof typeof args, { key: keyof Identifiers; read: (s: string) => string; name: string }> = {
-          orcid: { key: 'orcid', read: (s) => { const v = orcidOf(s); return v && isOrcidChecksumValid(v) ? v : ''; }, name: 'ORCID' },
-          idref: { key: 'idref', read: idrefOf, name: 'IdRef' },
-          idhal: { key: 'halId', read: halIdOf, name: 'IdHAL' },
-          idhal_i: { key: 'halIdNum', read: halIdNumOf, name: 'IdHAL_i' },
-          scopus: { key: 'scopusId', read: scopusIdOf, name: 'Scopus' },
-        };
-        const patch: Partial<Identifiers> = {};
-        const invalid: string[] = [];
-        for (const [arg, raw] of Object.entries(args) as [keyof typeof args, string | undefined][]) {
-          if (!raw?.trim()) continue;
-          const reader = readers[arg];
-          const value = reader.read(raw);
-          if (value) patch[reader.key] = value as never;
-          else invalid.push(`${reader.name} « ${raw} »`);
-        }
-        if (invalid.length) throw new Error(`invalid identifier(s), nothing filled: ${invalid.join(', ')}`);
-        const keys = Object.keys(patch) as (keyof Identifiers)[];
-        if (!keys.length) throw new Error('no identifier given');
-        const before = Object.fromEntries(keys.map((k) => [k, r.identifiers[k]])) as Partial<Identifiers>;
-        const replaced = keys.filter((k) => before[k] && before[k] !== patch[k]);
-        deps.setIdentifiers((prev) => ({ ...prev, ...patch }));
-        flashHighlight(IDENTIFIERS);
-        flashHighlight(SAVE);
-        return {
-          output: { prefilled: patch, ...(replaced.length ? { replaced: Object.fromEntries(replaced.map((k) => [k, before[k]])) } : {}), saved: false },
-          change: t`identifiers prefilled — not saved`,
-          undo: () => deps.setIdentifiers((prev) => ({ ...prev, ...before })),
-        };
-      },
+      description: 'Prefills identifiers of the record (bare id or URL), each checked like the imports do (ORCID check ' +
+        'digit, IdRef, IdHAL, Scopus).',
+      fields: [
+        { arg: 'orcid', key: 'orcid', schema: z.string().max(60),
+          read: identifier('ORCID', (raw) => { const v = orcidOf(raw); return v && isOrcidChecksumValid(v) ? v : ''; }) },
+        { arg: 'idref', key: 'idref', schema: z.string().max(60), read: identifier('IdRef', idrefOf) },
+        { arg: 'idhal', key: 'halId', schema: z.string().max(120).describe('Text IdHAL (« firstname-lastname »)'), read: identifier('IdHAL', halIdOf) },
+        { arg: 'idhal_i', key: 'halIdNum', schema: z.string().max(20).describe('Numeric HAL person id'), read: identifier('IdHAL_i', halIdNumOf) },
+        { arg: 'scopus', key: 'scopusId', schema: z.string().max(80).describe('Scopus Author ID'), read: identifier('Scopus', scopusIdOf) },
+      ],
+      current: () => ({ ...r.identifiers }),
+      apply: (patch) => deps.setIdentifiers((prev) => ({ ...prev, ...patch })),
+      changed: t`identifiers prefilled — not saved`,
+      highlight: [IDENTIFIERS, SAVE],
     }),
-    pageAction({
+    fillFormAction({
       name: 'set_employment',
       label: t`Prefill the employment`,
       description: 'Prefills the employment of the record: employer, start and end of the employment (not of the lab ' +
         'membership: a departure from the lab only is set with set_membership). Fields that come from LDAP cannot be ' +
-        'changed. ' + NOT_SAVED,
-      kind: 'prefill',
-      params: employmentParams,
-      run: ({ employer, start, end }) => {
-        const patch: Partial<Employment> = {};
-        if (employer?.trim()) patch.employer = resolveOne(deps.employerOptions, employer, 'employer');
-        if (start?.trim()) patch.startDate = fuzzyDate(start, 'employment start');
-        if (end?.trim()) patch.endDate = fuzzyDate(end, 'employment end');
-        const keys = Object.keys(patch) as (keyof Employment)[];
-        if (!keys.length) throw new Error('nothing to fill');
-        const locked = keys.filter((k) => ldapLocked.includes(k));
-        if (locked.length) throw new Error(`${locked.join(', ')} come(s) from LDAP and cannot be changed here`);
-        checkOrder(patch.startDate ?? r.employment.startDate, patch.endDate ?? r.employment.endDate, 'employment');
-        const before = Object.fromEntries(keys.map((k) => [k, r.employment[k]])) as Partial<Employment>;
-        deps.setEmployment((prev) => ({ ...prev, ...patch }));
-        flashHighlight(EMPLOYMENT);
-        flashHighlight(SAVE);
-        return {
-          output: { prefilled: patch, saved: false },
-          change: t`employment prefilled — not saved`,
-          undo: () => deps.setEmployment((prev) => ({ ...prev, ...before })),
-        };
-      },
+        'changed.',
+      fields: [
+        { arg: 'employer', key: 'employer', schema: z.string().max(120).describe('Employing institution, among those of the form'),
+          read: (raw: string) => resolveOne(deps.employerOptions, raw, 'employer') },
+        { arg: 'start', key: 'startDate', schema: z.string().max(10).describe('Employment start: YYYY, YYYY-MM or YYYY-MM-DD'),
+          read: (raw: string) => fuzzyDate(raw, 'employment start') },
+        { arg: 'end', key: 'endDate', schema: z.string().max(10).describe('Employment end (end of contract, retirement): YYYY, YYYY-MM or YYYY-MM-DD'),
+          read: (raw: string) => fuzzyDate(raw, 'employment end') },
+      ].map((f) => ({ ...f, locked: () => (ldapLocked.includes(f.key as keyof Employment) ? 'comes from LDAP and cannot be changed here' : undefined) })),
+      current: () => ({ ...r.employment }),
+      apply: (patch) => deps.setEmployment((prev) => ({ ...prev, ...patch })),
+      validate: (patch, current) => checkDateOrder(
+        (patch.startDate ?? current.startDate) as string | undefined, (patch.endDate ?? current.endDate) as string | undefined, 'employment',
+      ),
+      changed: t`employment prefilled — not saved`,
+      highlight: [EMPLOYMENT, SAVE],
     }),
     pageAction({
       name: 'set_membership',
@@ -191,7 +136,7 @@ export function buildResearcherDetailAgent(deps: ResearcherDetailAgentDeps): Pag
         if (start?.trim()) patch.startDate = fuzzyDate(start, 'arrival');
         if (end?.trim()) patch.endDate = fuzzyDate(end, 'departure');
         if (!Object.keys(patch).length) throw new Error('nothing to fill');
-        checkOrder(patch.startDate ?? current.startDate, patch.endDate ?? current.endDate, 'membership');
+        checkDateOrder(patch.startDate ?? current.startDate, patch.endDate ?? current.endDate, 'membership');
         const before = { ...current };
         const structureName = current.structureName;
         const replaceAt = (update: (a: Affiliation) => Affiliation) =>

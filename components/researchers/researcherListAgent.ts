@@ -8,6 +8,9 @@ import { z } from 'zod';
 import { t } from '@lingui/core/macro';
 import { flashHighlight, pageAction, type PageAction, type PageAgent } from '../../lib/pageAgent';
 import { resolveNames } from '../../lib/globalPageActions';
+import { describeSort, sortAction } from '../../lib/pageKits/listActions';
+import { keyOfValue } from '../../lib/pageKits/values';
+import { afterFilters } from '../../lib/pageKits/wait';
 import { fuzzyDateLowerBound, fuzzyDateUpperBound, normalizeFuzzyDate } from '../../lib/dates';
 import { EMPLOYER_EXTERNAL, EMPLOYER_HOME, EMPLOYER_NONE, INTERNAL_SHORTCUT } from '../../lib/presenceFilter';
 import { MEMBERSHIP_NONE } from '../../lib/membershipFilter';
@@ -69,9 +72,6 @@ const CAREER_PATH = {
 const IDENTIFIERS = { orcid: 'orcid', idhal: 'hal', idref: 'idref', scopus: 'scopus' } as const;
 const SORT_KEYS: Record<string, SortKey> = { name: 'displayName', presence: 'status', employer: 'employer', lab: 'structureName', team: 'team' };
 
-const invert = <K extends string, V extends string>(map: Record<K, V>, value: string): K | undefined =>
-  (Object.keys(map) as K[]).find((k) => map[k] === value);
-
 /** A fuzzy date of the model as a bound of the period filter (`from` → first day, `to` → last day). */
 function periodBound(value: string | undefined, side: 'from' | 'to'): string {
   if (!value) return '';
@@ -80,33 +80,19 @@ function periodBound(value: string | undefined, side: 'from' | 'to'): string {
   return side === 'from' ? fuzzyDateLowerBound(date) : fuzzyDateUpperBound(date);
 }
 
-/** Resolves when the list shows `wanted` filters (next render), at the latest after `timeoutMs`. */
-function afterRender(live: () => ResearcherListLive, wanted: ResearcherFilterState, timeoutMs = 2000): Promise<ResearcherListLive> {
-  const key = JSON.stringify(wanted);
-  const started = Date.now();
-  return new Promise((resolve) => {
-    const check = () => {
-      const state = live();
-      if (JSON.stringify(state.filters) === key || Date.now() - started > timeoutMs) resolve(state);
-      else setTimeout(check, 50);
-    };
-    setTimeout(check, 0);
-  });
-}
-
 /** Filters in the vocabulary of the model: only those set, as the model would write them. */
 export function describeFilters(f: ResearcherFilterState): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   if (f.search) out.search = f.search;
   if (f.labs.length) out.labs = f.labs;
   if (f.teams.length) out.teams = f.teams;
-  if (f.presence.length) out.presence = f.presence.map((p) => invert(PRESENCE, p) ?? p);
-  if (f.employers.length) out.employers = f.employers.map((e) => invert(EMPLOYER_KINDS, e) ?? e);
-  if (f.memberships.length) out.membership_types = f.memberships.map((m) => invert(MEMBERSHIP, m) ?? m);
+  if (f.presence.length) out.presence = f.presence.map((p) => keyOfValue(PRESENCE, p) ?? p);
+  if (f.employers.length) out.employers = f.employers.map((e) => keyOfValue(EMPLOYER_KINDS, e) ?? e);
+  if (f.memberships.length) out.membership_types = f.memberships.map((m) => keyOfValue(MEMBERSHIP, m) ?? m);
   if (f.grades.length) out.grades = f.grades;
   if (f.validation.length) out.confirmation = f.validation;
-  if (f.researchDuty.length) out.research_duty = f.researchDuty.map((d) => invert(DUTY, d) ?? d);
-  if (f.parcours.length) out.career_path = f.parcours.map((p) => invert(CAREER_PATH, p) ?? p);
+  if (f.researchDuty.length) out.research_duty = f.researchDuty.map((d) => keyOfValue(DUTY, d) ?? d);
+  if (f.parcours.length) out.career_path = f.parcours.map((p) => keyOfValue(CAREER_PATH, p) ?? p);
   const ids = (Object.keys(IDENTIFIERS) as (keyof typeof IDENTIFIERS)[]).filter((k) => f.idFilters[IDENTIFIERS[k]]);
   if (ids.length) out.with_identifiers = ids;
   if (f.dateStart || f.dateEnd) out.active_between = { from: f.dateStart || null, to: f.dateEnd || null };
@@ -181,7 +167,7 @@ export function buildResearcherListAgent(deps: ResearcherListAgentDeps): PageAge
         };
         deps.applyFilters(next);
         flashHighlight(FILTERS);
-        const shown = await afterRender(deps.live, next);
+        const shown = await afterFilters(deps.live, next);
         return {
           output: { results: shown.count, filters: describeFilters(next), first_rows: shown.rows.slice(0, 5) },
           change: t`list filtered: ${shown.count} records`,
@@ -189,21 +175,14 @@ export function buildResearcherListAgent(deps: ResearcherListAgentDeps): PageAge
         };
       },
     }),
-    pageAction({
+    sortAction({
       name: 'sort_researchers',
       label: t`Sort the list`,
-      description: 'Sorts the list by name, presence, employer, primary lab or team.',
-      kind: 'read',
-      params: z.object({
-        by: z.enum(['name', 'presence', 'employer', 'lab', 'team']),
-        direction: z.enum(['asc', 'desc']).optional(),
-      }),
-      run: ({ by, direction }) => {
-        const before = deps.sort;
-        deps.setSort({ key: SORT_KEYS[by], direction: direction ?? 'asc' });
-        flashHighlight(TABLE);
-        return { output: { sorted_by: by, direction: direction ?? 'asc' }, change: t`list sorted`, undo: () => deps.setSort(before) };
-      },
+      what: 'the list of the research staff (lab = primary lab)',
+      keys: SORT_KEYS,
+      current: () => deps.sort,
+      set: deps.setSort,
+      highlight: TABLE,
     }),
   ];
 
@@ -215,7 +194,7 @@ export function buildResearcherListAgent(deps: ResearcherListAgentDeps): PageAge
       page: deps.page,
       pages: deps.totalPages,
       filters: describeFilters(deps.filters),
-      ...(deps.sort ? { sort: { by: invert(SORT_KEYS, deps.sort.key), direction: deps.sort.direction } } : {}),
+      ...(deps.sort ? { sort: describeSort(SORT_KEYS, deps.sort) } : {}),
       first_rows: deps.rows.slice(0, MAX_ROWS),
     }),
     actions,

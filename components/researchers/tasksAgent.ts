@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { t } from '@lingui/core/macro';
 import { i18n } from '@lingui/core';
 import { flashHighlight, pageAction, type PageAction, type PageAgent } from '../../lib/pageAgent';
+import { afterFilters } from '../../lib/pageKits/wait';
 import { resolveNames } from '../../lib/globalPageActions';
 import { NO_TASK_LAB, STATUS_LABELS, isTaskType, nextStatuses, taskTypeLabel, taskLabKey, type Task, type TaskStatus } from '../../lib/tasks';
 import { TASK_GUIDANCE } from '../../lib/followUp';
@@ -87,20 +88,6 @@ const detailOf = (x: Task, blocker: string) => {
   };
 };
 
-/** Resolves when the list shows `wanted` filters (next render), at the latest after `timeoutMs`. */
-function afterRender(live: TasksAgentDeps['live'], wanted: TaskAgentFilters, timeoutMs = 2000): Promise<{ rows: Task[] }> {
-  const key = JSON.stringify(wanted);
-  const started = Date.now();
-  return new Promise((resolve) => {
-    const check = () => {
-      const state = live();
-      if (JSON.stringify(state.filters) === key || Date.now() - started > timeoutMs) resolve(state);
-      else setTimeout(check, 50);
-    };
-    check();
-  });
-}
-
 export function buildTasksAgent(deps: TasksAgentDeps): PageAgent {
   /** A task the user can see: in the list as filtered, or open in the panel. */
   const visibleTask = (id: number): Task => {
@@ -143,7 +130,7 @@ export function buildTasksAgent(deps: TasksAgentDeps): PageAgent {
         const next: TaskAgentFilters = { status: args.status ?? 'todo', lab, family, type, query: args.search ?? '' };
         deps.applyFilters(next);
         flashHighlight(FILTERS);
-        const shown = await afterRender(deps.live, next);
+        const shown = await afterFilters(deps.live, next);
         return {
           output: { results: shown.rows.length, first_rows: shown.rows.slice(0, 5).map(rowOf) },
           change: t`tasks filtered: ${shown.rows.length}`,

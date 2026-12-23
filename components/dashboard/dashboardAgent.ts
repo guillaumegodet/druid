@@ -7,6 +7,8 @@
 import { z } from 'zod';
 import { t } from '@lingui/core/macro';
 import { flashHighlight, pageAction, type PageAction, type PageAgent } from '../../lib/pageAgent';
+import { tabAction } from '../../lib/pageKits/listActions';
+import { waitUntil } from '../../lib/pageKits/wait';
 import { findByName, normalizeName } from '../../lib/globalPageActions';
 import type { DashboardTab } from '../../lib/navTabs';
 import type { YearRange } from './overviewAggregates';
@@ -57,19 +59,6 @@ const CONTROLS = '[data-agent-target="dashboard-controls"]';
 const OA_STATUSES = ['diamond', 'gold', 'green', 'hybrid', 'bronze', 'closed'] as const;
 const QUARTILES = ['Q1', 'Q2', 'Q3', 'Q4'] as const;
 
-/** Resolves when `ready()` holds (checked every 100 ms), after one more tick so that the screen has re-rendered. */
-function waitFor(ready: () => boolean, timeoutMs: number): Promise<boolean> {
-  return new Promise((resolve) => {
-    const started = Date.now();
-    const check = () => {
-      if (ready()) { setTimeout(() => resolve(true), 0); return; }
-      if (Date.now() - started > timeoutMs) { resolve(false); return; }
-      setTimeout(check, 100);
-    };
-    check();
-  });
-}
-
 /** Dashboards whose slug, structure acronym or structure name matches the query. */
 export function findDashboardSlugs(deps: Pick<DashboardAgentDeps, 'slugs' | 'structures' | 'institution'>, query: string): string[] {
   const byAcronym = new Map(deps.structures.filter((s) => s.acronym).map((s) => [normalizeName(s.acronym).replace(/ /g, ''), s]));
@@ -87,22 +76,16 @@ export function buildDashboardAgent(deps: DashboardAgentDeps): PageAgent {
   const tabKeys = deps.visibleTabs.map((x) => x.key) as [DashboardTab, ...DashboardTab[]];
   const actions: PageAction[] = [];
 
-  if (tabKeys.length) {
-    actions.push(pageAction({
-      name: 'set_dashboard_tab',
-      label: t`Open a dashboard tab`,
-      description: `Opens a tab of the dashboard. Tabs: ${deps.visibleTabs.map((x) => `${x.key} (${x.label})`).join(', ')}.`,
-      kind: 'read',
-      params: z.object({ tab: z.enum(tabKeys) }),
-      run: ({ tab }) => {
-        const before = deps.tab;
-        deps.goTo(tab);
-        flashHighlight(NAV);
-        const label = deps.visibleTabs.find((x) => x.key === tab)?.label ?? tab;
-        return { output: { tab }, change: t`tab « ${label} » opened`, undo: () => deps.goTo(before) };
-      },
-    }));
-  }
+  const tabs = tabAction<DashboardTab>({
+    name: 'set_dashboard_tab',
+    label: t`Open a dashboard tab`,
+    what: 'the dashboard',
+    tabs: deps.visibleTabs,
+    current: () => deps.tab,
+    open: deps.goTo,
+    highlight: NAV,
+  });
+  if (tabs) actions.push(tabs);
 
   actions.push(pageAction({
     name: 'set_period',
@@ -144,7 +127,7 @@ export function buildDashboardAgent(deps: DashboardAgentDeps): PageAgent {
         if (target !== before) {
           deps.setSlug(target);
           flashHighlight(CONTROLS);
-          const loaded = await waitFor(() => deps.live().loadedSlug === target && !deps.live().loading, 30000);
+          const loaded = await waitUntil(() => deps.live().loadedSlug === target && !deps.live().loading, 30000, 100);
           if (!loaded) return { output: { structure: target, loaded: false }, change: t`dashboard of ${target}`, undo: before ? () => deps.setSlug(before) : undefined };
         }
         return { output: { structure: target, loaded: true }, change: t`dashboard of ${target}`, undo: before ? () => deps.setSlug(before) : undefined };
