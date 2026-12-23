@@ -25,7 +25,7 @@ dans la conversation, et l'écran souligne ce qui a changé.
 | **Partout** | Ouvrir une rubrique ; ouvrir la fiche d'un chercheur ou d'une structure trouvée par son nom. S'il y a plusieurs noms possibles, il demande lequel. |
 | **Tableau de bord** | Changer d'onglet, de période, de structure ou de périmètre ; filtrer la liste des publications. |
 | **Personnel (liste)** | Filtrer (labo, équipe, présence, employeur, type d'appartenance, grade, identifiants présents, période) et trier. |
-| **Fiche d'un chercheur** | Pré-remplir les identifiants (ORCID, IdRef, IdHAL, Scopus), l'emploi et une appartenance, dates imprécises comprises. |
+| **Fiche d'un chercheur** | Pré-remplir tout le formulaire : état civil, emploi (employeur, grade, type, dates, ETP), HDR, identifiants (ORCID, IdRef, IdHAL, Scopus), appartenances (modifier, ajouter, retirer, choisir la principale), photo et liens, dates imprécises comprises. Enregistrer la fiche, l'exporter en PDF, préparer sa suppression. |
 | **À traiter** et **Mon suivi** | Filtrer les tâches, en expliquer une, changer son statut, confirmer un départ. |
 | **Alignement des identifiants** | Filtrer, expliquer les candidats d'une fiche, accepter des candidats, en rejeter un. |
 
@@ -39,7 +39,11 @@ Un écran sans actions propres garde les actions de la ligne **Partout**.
 - **Avec accord** : tout ce qui écrit en base (statut d'une tâche, départ confirmé, candidat accepté ou rejeté).
   L'action s'affiche sur une carte **En attente de votre accord**, avec ses paramètres. Rien n'est écrit avant un
   clic sur **Appliquer** ; **Ne pas appliquer** l'abandonne. Si l'assistant prépare plusieurs écritures, chacune
-  attend son propre accord.
+  attend son propre accord. Pour l'enregistrement d'une fiche, la carte liste chaque champ modifié, avant et après.
+- **Sans accord, comme le bouton** : un export (PDF de la fiche). Le fichier est téléchargé par votre navigateur ;
+  l'assistant n'en voit pas le contenu.
+- **Dans la fenêtre de l'écran** : une suppression n'est que préparée. L'assistant ouvre la fenêtre de confirmation,
+  remplie (la note, par exemple) ; rien n'est supprimé tant que vous ne confirmez pas dans cette fenêtre.
 
 Une écriture impossible (un statut qui ne peut pas suivre l'actuel, un départ sans date) est refusée avant de vous
 demander quoi que ce soit.
@@ -57,8 +61,9 @@ fiche concernée, avec votre identifiant et l'heure (voir [Lire une fiche](/guid
 
 Votre demande est envoyée au modèle de langue **ILaaS** (infrastructure de l'enseignement supérieur et de la
 recherche), avec un résumé de l'écran : la vue, les filtres, les identifiants et les libellés des éléments visibles.
-Le résumé ne contient jamais de date de naissance, d'ETP ni de coordonnées personnelles. La conversation reste dans
-l'onglet du navigateur et disparaît à sa fermeture.
+Le résumé ne contient jamais de date de naissance, de nationalité, d'ETP ni de coordonnées personnelles. Si vous
+donnez vous-même une de ces valeurs pour remplir une fiche, elle part avec votre message ; l'assistant ne la reçoit
+jamais en retour. La conversation reste dans l'onglet du navigateur et disparaît à sa fermeture.
 
 ## Conseils
 

@@ -31,6 +31,7 @@ import { Button, buttonVariants } from './ui/button';
 import { Input } from './ui/input';
 import { usePageAgent } from '../hooks/usePageAgent';
 import { buildResearcherDetailAgent } from './researchers/researcherDetailAgent';
+import { useFteColumns } from '../hooks/useFteColumns';
 
 
 /** Status badge overlaid on the hero photo (photo background → opaque pills). */
@@ -43,8 +44,8 @@ interface ResearcherDetailProps {
   researcher: Researcher;
   /** Callback returning to the list */
   onBack: () => void;
-  /** Save callback */
-  onSave?: (updated: Researcher) => void;
+  /** Save callback; resolves false when the save failed (the parent shows the error). */
+  onSave?: (updated: Researcher) => void | Promise<boolean>;
   /** Save-in-progress state */
   isSaving?: boolean;
   /** Custom callback navigating to the structure record */
@@ -113,6 +114,9 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
   }, []);
   const [groups, setGroups] = useState<string[]>(researcher.groups || []);
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteNote, setDeleteNote] = useState('');
+  const canDelete = !!onDelete && !researcher.id.startsWith('NEW-') && !!researcher.gristRowId;
+  const showFte = useFteColumns();
   // Medallion: falls back to the initials if the photo (external URL from the lab website) is broken.
   const [photoError, setPhotoError] = useState(false);
   // Photo URL editing (« modifier » icon on the thumbnail): local draft,
@@ -219,37 +223,37 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
     return { tone, lines };
   };
 
-  // The record as seen by the assistant (« This page » mode): it prefills the form, the person saves. Not connected
-  // on a read-only instance (no onSave).
-  const unsaved = useMemo(
-    () => JSON.stringify([localResearcher.identifiers, localResearcher.employment, affiliations])
-      !== JSON.stringify([researcher.identifiers, researcher.employment, researcher.affiliations || []]),
-    [localResearcher, affiliations, researcher],
-  );
-  usePageAgent(onSave && hasCapability('HAS_PAGE_CHAT') ? buildResearcherDetailAgent({
-    researcher: localResearcher,
-    affiliations,
-    unsaved,
-    isNew: localResearcher.id.startsWith('NEW-'),
-    setIdentifiers: (update) => setLocalResearcher((prev) => ({ ...prev, identifiers: update(prev.identifiers) })),
-    setEmployment: (update) => setLocalResearcher((prev) => ({ ...prev, employment: update(prev.employment) })),
-    setAffiliations: (update) => setAffiliations((prev) => update(prev)),
-    employerOptions,
-    teamsFor: (lab) => teamOptions
-      .filter((o) => (o.parent || '').trim().toUpperCase() === lab.trim().toUpperCase())
-      .map((o) => o.name),
-  }) : null);
-
-  /** Summary and save */
-  const handleSave = () => {
+  /** Summary and save; resolves false when the save failed. */
+  const handleSave = async (): Promise<boolean> => {
     const updated: Researcher = {
       ...localResearcher,
       affiliations,
       groups,
       ...(localResearcher.id.startsWith('NEW-') ? {} : { baseIdentifiers }),
     };
-    onSave?.(updated);
+    return (await onSave?.(updated)) !== false;
   };
+  const openDelete = (note: string) => { setDeleteNote(note); setDeleteOpen(true); };
+
+  // The record as seen by the assistant (« This page » mode): it prefills the form and, after approval, saves it.
+  // Not connected on a read-only instance (no onSave).
+  usePageAgent(onSave && hasCapability('HAS_PAGE_CHAT') ? buildResearcherDetailAgent({
+    researcher: localResearcher,
+    affiliations,
+    loaded: researcher,
+    isNew: localResearcher.id.startsWith('NEW-'),
+    setRecord: (update) => setLocalResearcher((prev) => update(prev)),
+    setAffiliations: (update) => setAffiliations((prev) => update(prev)),
+    employerOptions,
+    labOptions,
+    teamsFor: (lab) => teamOptions
+      .filter((o) => (o.parent || '').trim().toUpperCase() === lab.trim().toUpperCase())
+      .map((o) => o.name),
+    showFte,
+    save: handleSave,
+    exportPdf: () => ExportService.exportSingleResearcherPDF(localResearcher),
+    openDelete: canDelete ? openDelete : undefined,
+  }) : null);
 
   return (
     <div className="flex flex-col h-full relative">
@@ -303,9 +307,9 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
               onClick={() => ExportService.exportSingleResearcherPDF(localResearcher)}>
               <FileDown className="w-4 h-4" /> <Trans>Export PDF</Trans>
             </Button>
-            {onDelete && !researcher.id.startsWith('NEW-') && !!researcher.gristRowId && (
+            {canDelete && (
               <Button variant="destructive" size="lg"
-                onClick={() => setDeleteOpen(true)}
+                onClick={() => openDelete('')}
                 disabled={isSaving}
                 title={t`Delete this record and all its memberships (restorable from the merge log)`}>
                 <Trash2 className="w-4 h-4" /> <Trans>Delete</Trans>
@@ -315,7 +319,7 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
                <Trans>Cancel</Trans>
             </Button>
             {onSave && (
-              <Button variant="primary" size="lg" onClick={handleSave} disabled={isSaving} data-agent-target="researcher-save">
+              <Button variant="primary" size="lg" onClick={() => { void handleSave(); }} disabled={isSaving} data-agent-target="researcher-save">
                 {isSaving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 {researcher.id.startsWith('NEW-') ? t`Create the record` : t`Save`}
               </Button>
@@ -329,7 +333,7 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
         <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-5 items-stretch">
 
           {/* Hero photo card (or gradient avatar) — status + name overlaid at the bottom */}
-          <div className="relative rounded-panel overflow-hidden shadow-soft-lg min-h-[300px] lg:col-start-1 lg:row-start-1">
+          <div className="relative rounded-panel overflow-hidden shadow-soft-lg min-h-[300px] lg:col-start-1 lg:row-start-1" data-agent-target="researcher-photo">
             {localResearcher.photoUrl && !photoError ? (
               <img
                 src={localResearcher.photoUrl}
@@ -504,7 +508,7 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
       )}
 
       {deleteOpen && onDelete && (
-        <DeleteRecordModal researcher={researcher} onClose={() => setDeleteOpen(false)} onConfirm={(note) => onDelete(researcher, note)} />
+        <DeleteRecordModal researcher={researcher} initialNote={deleteNote} onClose={() => setDeleteOpen(false)} onConfirm={(note) => onDelete(researcher, note)} />
       )}
 
       {membershipOpen && onConfirmMemberships && (
