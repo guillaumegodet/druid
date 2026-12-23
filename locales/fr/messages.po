@@ -20520,3 +20520,69 @@ msgstr "Une dizaine de secondes, à partir des identifiants de la fiche."
 
 msgid "Act on a suggestion"
 msgstr "Agir sur une suggestion"
+
+msgid "Show a page of the list"
+msgstr "Afficher une page de la liste"
+
+msgid "page {page} shown"
+msgstr "page {page} affichée"
+
+msgid "Select rows"
+msgstr "Sélectionner des lignes"
+
+msgid "{0} rows selected"
+msgstr "{0} lignes sélectionnées"
+
+msgid "Export the list"
+msgstr "Exporter la liste"
+
+msgid "Open the ABES export"
+msgstr "Ouvrir l’export ABES"
+
+msgid "Open an import"
+msgstr "Ouvrir un import"
+
+msgid "Add the selection to a group"
+msgstr "Ajouter la sélection à un groupe"
+
+msgid "Group « {name} »"
+msgstr "Groupe « {name} »"
+
+msgid "New group « {name} »"
+msgstr "Nouveau groupe « {name} »"
+
+msgid "{already} already in it"
+msgstr "{already} déjà dedans"
+
+msgid "« No research duty » on the selection"
+msgstr "« Sans obligation de recherche » sur la sélection"
+
+msgid "« No research duty » ticked"
+msgstr "« Sans obligation de recherche » cochée"
+
+msgid "« No research duty » unticked"
+msgstr "« Sans obligation de recherche » décochée"
+
+msgid "{same} already so"
+msgstr "{same} déjà ainsi"
+
+msgid "Prepare a merge"
+msgstr "Préparer une fusion"
+
+msgid "Set the ABES export options"
+msgstr "Régler les options de l’export ABES"
+
+msgid "ABES export options set"
+msgstr "options de l’export ABES réglées"
+
+msgid "Download the ABES export"
+msgstr "Télécharger l’export ABES"
+
+msgid "Mark the ABES rows as sent"
+msgstr "Marquer les lignes ABES comme envoyées"
+
+msgid "Fill in the reliable list"
+msgstr "Remplir la liste fiabilisée"
+
+msgid "reliable list filled in"
+msgstr "liste fiabilisée remplie"

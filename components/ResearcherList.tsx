@@ -7,7 +7,7 @@ import { GristService } from '../lib/gristService';
 import { AbesExportModal } from './researchers/AbesExportModal';
 import { useResearcherFilters } from '../hooks/useResearcherFilters';
 import { FilterPanel } from './researchers/FilterPanel';
-import { ListHeader } from './researchers/ListHeader';
+import { ListHeader, listMenuRights } from './researchers/ListHeader';
 import { useCompactHeader } from '../hooks/useCompactHeader';
 import { ResearcherTable } from './researchers/ResearcherTable';
 import { GroupModal } from './researchers/GroupModal';
@@ -19,7 +19,10 @@ import { fetchAffiliationSignals, isProbableDeparture, withCurrentKeys, type AhS
 import { showNotice } from '../lib/confirm';
 import { Card } from './ui/card';
 import { usePageAgent } from '../hooks/usePageAgent';
-import { buildResearcherListAgent, type ListRow, type ResearcherListLive } from './researchers/researcherListAgent';
+import { buildResearcherListAgent, type ListPerson, type ListRow, type ResearcherListLive } from './researchers/researcherListAgent';
+import { exportResearcherList } from './researchers/listExport';
+import { researcherLabel } from '../lib/globalPageActions';
+import type { AuditOrigin } from '../lib/auditOrigin';
 import { primaryTeams } from '../lib/teamFilter';
 
 /**
@@ -137,56 +140,97 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
     }
   };
 
-  /** Confirms the bulk addition to a group — writes to Grist (`groupes` column), not
-   * only the local state: otherwise the addition was lost on the next sync/reload (code review lot 7b,
-   * same write as GroupList.tsx::persistGroups). */
-  const handleConfirmGroupAdd = async (groupName: string) => {
+  /** Adds records to a group — writes the `groupes` column, not only the local state: otherwise the addition was lost
+   * on the next sync/reload (code review lot 7b, same write as GroupList.tsx::persistGroups). Throws on failure, after
+   * putting the list back. */
+  const writeGroup = async (groupName: string, ids: Set<string>, origin?: AuditOrigin) => {
     const prev = researchers;
-    const toUpdate = prev.filter((r) => selectedIds.has(r.id) && !r.groups.includes(groupName));
-    if (!toUpdate.length) { setSelectedIds(new Set()); setIsGroupModalOpen(false); return; }
-    setResearchers((rs) => rs.map((r) => (selectedIds.has(r.id) && !r.groups.includes(groupName) ? { ...r, groups: [...r.groups, groupName] } : r)));
-    setSelectedIds(new Set());
-    setIsGroupModalOpen(false);
+    const toUpdate = prev.filter((r) => ids.has(r.id) && !r.groups.includes(groupName));
+    if (!toUpdate.length) return;
+    setResearchers((rs) => rs.map((r) => (ids.has(r.id) && !r.groups.includes(groupName) ? { ...r, groups: [...r.groups, groupName] } : r)));
     try {
       await GristService.updateResearcherGroups(
         toUpdate
           .map((r) => ({ gristRowId: r.gristRowId ?? NaN, groups: [...r.groups, groupName] }))
           .filter((u) => u.gristRowId && !Number.isNaN(u.gristRowId)),
+        origin,
       );
     } catch (e) {
       setResearchers(prev);
+      throw e;
+    }
+  };
+
+  /** Confirms the bulk addition to a group (« Add to a group » dialog). */
+  const handleConfirmGroupAdd = async (groupName: string) => {
+    const ids = selectedIds;
+    setSelectedIds(new Set());
+    setIsGroupModalOpen(false);
+    try {
+      await writeGroup(groupName, ids);
+    } catch (e) {
       void showNotice({ title: t`Error saving groups.`, description: e instanceof Error ? apiErrorText(e) : undefined });
     }
   };
 
-  /** Ticks or unticks « Sans obligation de recherche » on the selection: one manual value per person. */
-  const handleSetNoResearchDuty = async (value: boolean) => {
-    const chosen = researchers.filter((r) => selectedIds.has(r.id));
+  /** Ticks or unticks « Sans obligation de recherche » on records: one manual value per person. Throws on failure,
+   * after putting the list back. */
+  const writeResearchDuty = async (ids: Set<string>, value: boolean, origin?: AuditOrigin) => {
+    const chosen = researchers.filter((r) => ids.has(r.id));
     const recordIds = chosen.map((r) => r.gristRowId).filter((n): n is number => typeof n === 'number');
     if (!recordIds.length) return;
     const user = getUserInfo();
     const provenance = manualResearchDutyProvenance(value, user.email || user.name || null);
     const prev = researchers;
-    setResearchers((rs) => rs.map((r) => (selectedIds.has(r.id)
+    setResearchers((rs) => rs.map((r) => (ids.has(r.id)
       ? { ...r, employment: { ...r.employment, noResearchDuty: value }, fieldProvenance: { ...r.fieldProvenance, noResearchDuty: provenance } }
       : r)));
-    setSelectedIds(new Set());
     try {
-      await DirectoryApi.setNoResearchDuty(recordIds, value);
+      await DirectoryApi.setNoResearchDuty(recordIds, value, origin);
     } catch (e) {
       setResearchers(prev);
+      throw e;
+    }
+  };
+
+  const handleSetNoResearchDuty = async (value: boolean) => {
+    const ids = selectedIds;
+    setSelectedIds(new Set());
+    try {
+      await writeResearchDuty(ids, value);
+    } catch (e) {
       void showNotice({ title: t`Error saving « No research duty ».`, description: e instanceof Error ? apiErrorText(e) : undefined });
     }
   };
 
-  // The list as seen by the assistant (« This page » mode): filters and sort, read again after the next render.
+  // The list as seen by the assistant (« This page » mode), read again after the next render.
   const rowOf = (r: Researcher): ListRow => ({
     name: r.displayName,
     lab: r.affiliations.find((a) => a.isPrimary)?.structureName || '',
     presence: r.presence ?? '',
   });
-  const liveRef = useRef<ResearcherListLive>({ filters: filters.filterState, count: 0, rows: [] });
-  liveRef.current = { filters: filters.filterState, count: filters.sortedResearchers.length, rows: filters.sortedResearchers.slice(0, 10).map(rowOf) };
+  const personOf = (r: Researcher): ListPerson => ({
+    id: r.id,
+    label: researcherLabel(r),
+    names: [`${r.firstName} ${r.lastName}`, `${r.lastName} ${r.firstName}`, r.displayName],
+    rowId: r.gristRowId,
+    groups: r.groups,
+    noResearchDuty: !!r.employment.noResearchDuty,
+  });
+  const liveRef = useRef({ filters: filters.filterState, sorted: filters.sortedResearchers, selectedIds, researchers });
+  liveRef.current = { filters: filters.filterState, sorted: filters.sortedResearchers, selectedIds, researchers };
+  const live = (): ResearcherListLive => {
+    const c = liveRef.current;
+    return {
+      filters: c.filters,
+      count: c.sorted.length,
+      rows: c.sorted.slice(0, 10).map(rowOf),
+      listed: c.sorted.map(personOf),
+      selected: c.researchers.filter((r) => c.selectedIds.has(r.id)).map(personOf),
+    };
+  };
+  const { canSynchronize, canCreate } = listMenuRights();
+  const writable = canWrite();
   usePageAgent(hasCapability('HAS_PAGE_CHAT') && !loading ? buildResearcherListAgent({
     filters: filters.filterState,
     applyFilters: filters.applyFilters,
@@ -195,7 +239,7 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
     count: filters.sortedResearchers.length,
     page: filters.currentPage,
     totalPages: filters.totalPages,
-    rows: liveRef.current.rows,
+    rows: filters.sortedResearchers.slice(0, 10).map(rowOf),
     labs: filters.labs,
     employers: filters.employers,
     grades: filters.grades,
@@ -204,7 +248,20 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
       .flatMap((r) => primaryTeams(r)))).sort((a, b) => a.localeCompare(b)),
     hasPresence: hasCapability('HAS_PRESENCE'),
     hasCareerPath: !!filters.parcoursCount,
-    live: () => liveRef.current,
+    hasLdap: hasCapability('HAS_LDAP'),
+    contractTypes: filters.contractTypes,
+    clusters: filters.poles,
+    setPage: filters.setCurrentPage,
+    setSelected: (ids) => setSelectedIds(new Set(ids)),
+    groups: filters.allGroups,
+    addToGroup: writable ? async (group, ids) => { await writeGroup(group, new Set(ids), 'assistant'); setSelectedIds(new Set()); } : undefined,
+    setResearchDuty: writable ? async (ids, value) => { await writeResearchDuty(new Set(ids), value, 'assistant'); setSelectedIds(new Set()); } : undefined,
+    openMerge: onMergeResearchers,
+    exportList: (format) => exportResearcherList(liveRef.current.sorted, format),
+    openAbesExport: () => setShowAbesExport(true),
+    imports: canSynchronize ? { reliable_list: onImportReliableList, file: onImportFile, site: onImportSite } : {},
+    newResearcher: canCreate ? onNewResearcher : undefined,
+    live,
   }) : null);
 
   const { compact, onScrollCapture } = useCompactHeader();

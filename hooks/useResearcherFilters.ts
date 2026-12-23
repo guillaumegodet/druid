@@ -27,7 +27,7 @@ export interface IdFilters {
   scopus: boolean;
 }
 
-const PAGE_SIZE = 50;
+export const PAGE_SIZE = 50;
 
 /** Every filter of the list at once: read and set by the assistant (components/researchers/researcherListAgent.ts),
  * which replaces the filters in a single step and can put them back (« Undo »). */

@@ -136,10 +136,11 @@ export const GristService = {
    */
   updateResearcherGroups: async (
     entries: Array<{ gristRowId: number; groups: string[] }>,
+    origin?: AuditOrigin,
   ): Promise<void> => {
     const valid = entries.filter((e) => e.gristRowId && !Number.isNaN(e.gristRowId));
     if (valid.length === 0) return;
-    await DirectoryApi.setGroups(valid.map((e) => ({ recordId: e.gristRowId, groups: e.groups })));
+    await DirectoryApi.setGroups(valid.map((e) => ({ recordId: e.gristRowId, groups: e.groups })), origin);
   },
 
   /**
@@ -165,10 +166,10 @@ export const GristService = {
   },
 
   /** Flags records as sent to ABES (fingerprint + date), by Grist row number. */
-  markAbesSent: async (entries: Array<{ gristRowId: number; hash: string }>, date: string): Promise<number> => {
+  markAbesSent: async (entries: Array<{ gristRowId: number; hash: string }>, date: string, origin?: AuditOrigin): Promise<number> => {
     const valid = entries.filter((e) => e.gristRowId && !Number.isNaN(e.gristRowId));
     if (valid.length === 0) return 0;
-    return DirectoryApi.markAbesSent(valid.map((e) => ({ recordId: e.gristRowId, hash: e.hash })), date);
+    return DirectoryApi.markAbesSent(valid.map((e) => ({ recordId: e.gristRowId, hash: e.hash })), date, origin);
   },
 
   /** Local id generated for a new structure without entity code (lib/directory/structureWrite.ts). */
