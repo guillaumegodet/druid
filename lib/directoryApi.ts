@@ -157,12 +157,12 @@ export const DirectoryApi = {
     send<{ accepted: number }>('POST', 'structures/alignment/accept', { items }),
   rejectStructureCandidate: (item: { structureId: number; type: StructureIdType; candidateId: string; note?: string | null }) =>
     send<{ rejected: number }>('POST', 'structures/alignment/reject', item),
-  addStructureIdentifier: async (recordId: number, type: StructureIdType, value: string, primary?: boolean): Promise<StructureIdentifier[]> =>
-    (await send<{ items: StructureIdentifier[] }>('POST', `structures/${recordId}/identifiers`, { type, value, primary })).items,
+  addStructureIdentifier: async (recordId: number, type: StructureIdType, value: string, primary?: boolean, origin?: AuditOrigin): Promise<StructureIdentifier[]> =>
+    (await send<{ items: StructureIdentifier[] }>('POST', `structures/${recordId}/identifiers`, { type, value, primary }, origin)).items,
   removeStructureIdentifier: async (recordId: number, type: StructureIdType, value: string, note?: string | null): Promise<StructureIdentifier[]> =>
     (await send<{ items: StructureIdentifier[] }>('POST', `structures/${recordId}/identifiers/remove`, { type, value, note })).items,
-  setPrimaryStructureIdentifier: async (recordId: number, type: StructureIdType, value: string): Promise<StructureIdentifier[]> =>
-    (await send<{ items: StructureIdentifier[] }>('POST', `structures/${recordId}/identifiers/primary`, { type, value })).items,
+  setPrimaryStructureIdentifier: async (recordId: number, type: StructureIdType, value: string, origin?: AuditOrigin): Promise<StructureIdentifier[]> =>
+    (await send<{ items: StructureIdentifier[] }>('POST', `structures/${recordId}/identifiers/primary`, { type, value }, origin)).items,
   alignmentsUnified: (sources: UnifiedAlignSource[], mode: AlignMode): Promise<UnifiedAlignDiff> =>
     fetchJson(`alignments/unified?mode=${mode}&sources=${sources.join(',')}`),
   applyAlignSelection: (selection: { mode: AlignMode; selected: string[]; chosen: Record<string, string>; decisions: Record<string, UnifiedArbitrateDecision> }, origin?: AuditOrigin) =>
@@ -179,8 +179,8 @@ export const DirectoryApi = {
     (await send<{ item: AxisReview }>('PUT', `axis-reviews/${encodeURIComponent(slug)}`, input)).item,
   deleteAxisReview: (slug: string, workKey: string) =>
     send<{ ok: true }>('DELETE', `axis-reviews/${encodeURIComponent(slug)}?workKey=${encodeURIComponent(workKey)}`),
-  createStructure: async (structure: Structure): Promise<string> => (await send<{ id: string }>('POST', 'structures', structure)).id,
-  updateStructure: (recordId: number, structure: Structure): Promise<unknown> => send('PUT', `structures/${recordId}`, structure),
+  createStructure: async (structure: Structure, origin?: AuditOrigin): Promise<string> => (await send<{ id: string }>('POST', 'structures', structure, origin)).id,
+  updateStructure: (recordId: number, structure: Structure, origin?: AuditOrigin): Promise<unknown> => send('PUT', `structures/${recordId}`, structure, origin),
   // Employing institutions (Administration › Institutions): institution right.
   createInstitution: async (input: InstitutionInput): Promise<number> => (await send<{ id: number }>('POST', 'institutions', input)).id,
   updateInstitution: (recordId: number, input: InstitutionInput): Promise<unknown> => send('PUT', `institutions/${recordId}`, input),

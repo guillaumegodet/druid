@@ -36,6 +36,12 @@ données à exécuter au déploiement).
   l'annulation des valeurs d'un import. Dans le panneau d'une tâche, il qualifie les appartenances après accord et
   ouvre la fusion ou le changement d'uid. Dates de naissance, nationalités et courriels des conflits ne sont pas
   envoyés au modèle.
+- **L'assistant agit sur les structures** : dans la liste, il filtre (niveau, statut, tutelle, pôle), trie, change de
+  page ou de vue, exporte en CSV ou XLSX, ouvre une nouvelle structure et, après accord, lit les structures du LDAP
+  jusqu'à la revue, que la personne applique. Dans la fiche, il change d'onglet, remplit les champs enregistrés et les
+  appartenances (inclusions, participations, tutelles) et enregistre après accord, la carte listant chaque champ
+  modifié avant et après. Dans l'onglet Identifiants, il ajoute un identifiant ou en rend un principal après accord et
+  ouvre le retrait, que la personne confirme. Ces écritures portent l'origine « assistant » dans le journal.
 - **Une voix plus naturelle pour lire les réponses de l'assistant** (instances avec `VOICE=on`) : en français, la
   voix Piper « siwis » remplace la voix du système. Le serveur donne les phonèmes du texte (espeak-ng, ajouté à
   l'image) ; le son est calculé dans le navigateur, avec le modèle servi par Druid (63 Mo, téléchargé une fois, avec

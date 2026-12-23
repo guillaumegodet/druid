@@ -13,6 +13,9 @@ import type { AlignAgentFilters, UnifiedAlignAgentDeps } from '../../../componen
 import type { MergeLogSectionDeps, TodoAgentDeps } from '../../../components/researchers/todoAgent';
 import type { ImportConflictFilters, ImportConflictsSectionDeps, SourceConflictsSectionDeps } from '../../../components/researchers/conflictsAgent';
 import type { TaskPanelSectionDeps } from '../../../components/researchers/taskPanelAgent';
+import type { StructureFilters, StructureListAgentDeps, StructureView } from '../../../components/structures/structureListAgent';
+import type { StructureDetailAgentDeps, StructureIdentifiersSectionDeps, StructureTab } from '../../../components/structures/structureDetailAgent';
+import type { StructureIdentifier } from '../../structures/identifiers';
 import type { MergeLogEntry } from '../../gristService';
 import type { ConflictDecision, ConflictFamily, ImportConflict } from '../../importConflicts';
 import type { FieldConflict, FieldImport, IdentifierConflict } from '../../fieldConflicts';
@@ -23,7 +26,7 @@ import type { GlobalActionDeps } from '../../globalPageActions';
 import { runToolCall } from '../../pageAgent';
 import { NO_TASK_LAB, type Task } from '../../tasks';
 import type { ReliableListDiff } from '../../reliableList';
-import { Presence, type Affiliation, type MembershipListEntry, type Researcher, type Structure } from '../../../types';
+import { Presence, StructureLevel, StructureMission, StructureStatus, type Affiliation, type MembershipListEntry, type Researcher, type Structure } from '../../../types';
 
 export const person = (firstName: string, lastName: string, lab?: string) =>
   ({ id: `${firstName}-${lastName}`, firstName, lastName, displayName: `${lastName.toUpperCase()} ${firstName}`,
@@ -423,6 +426,111 @@ export function taskPanelDeps(patch: Partial<TaskPanelSectionDeps> = {}) {
     mergePairs: [],
     openMerge: (rowIds) => { calls.push(['merge', rowIds]); },
     uidSwitch: null,
+    ...patch,
+  });
+  return { calls, deps };
+}
+
+/** Structures of the directory: an institution, a faculty, two labs and a team (fictitious codes). */
+export function structureRecords(): Structure[] {
+  const make = (id: number, acronym: string, officialName: string, level: StructureLevel, extra: Partial<Structure> = {}) => ({
+    id: `S-${id}`, localId: String(id), acronym, officialName, level, type: '', status: StructureStatus.ACTIVE, supervisors: [],
+    primaryMission: StructureMission.RECHERCHE, identifiers: {}, inclusions: [], participations: [], historyLinks: [], ...extra,
+  }) as unknown as Structure;
+  return [
+    make(1000, 'NU', 'Nantes Université', StructureLevel.ETABLISSEMENT, { identifiers: { uai: '0441234A' } } as Partial<Structure>),
+    make(1001, 'CNRS', 'Centre national de la recherche scientifique', StructureLevel.ETABLISSEMENT),
+    make(1010, 'FST', 'Faculté des sciences et des techniques', StructureLevel.INTERMEDIAIRE),
+    make(1100, 'LS2N', 'Laboratoire des sciences du numérique de Nantes', StructureLevel.ENTITE, {
+      type: 'UMR', rnsrId: '201722446A', supervisors: ['Nantes Université', 'CNRS'], cluster: 'Sciences',
+      inclusions: [{ refType: 'local', ref: '1010', supervision: '', startDate: '2017-01-01', endDate: '' }],
+      participations: [{ refType: 'local', ref: '1000', supervision: 'main_supervision', startDate: '', endDate: '' }],
+    }),
+    make(1101, 'IMN', 'Institut des matériaux de Nantes Jean Rouxel', StructureLevel.ENTITE, {
+      type: 'UMR', supervisors: ['Nantes Université', 'CNRS'], cluster: 'Sciences', status: StructureStatus.EN_FERMETURE,
+    }),
+    make(1200, 'DUKe', 'Data User Knowledge', StructureLevel.EQUIPE, { parentStructure: 'LS2N' }),
+  ];
+}
+
+/** The list of the structures, filtered and sorted in memory as StructureList does. */
+export function structureListDeps(patch: Partial<StructureListAgentDeps> = {}) {
+  const calls: unknown[][] = [];
+  const structures = structureRecords();
+  const state = { filters: { search: '', level: 'ALL', status: 'ALL', supervisor: 'ALL', cluster: 'ALL' } as StructureFilters, view: 'list' as StructureView, page: 1 };
+  const rows = () => structures.filter((x) => {
+    const f = state.filters;
+    const q = f.search.toLowerCase();
+    return (!q || x.acronym.toLowerCase().includes(q) || x.officialName.toLowerCase().includes(q))
+      && (f.level === 'ALL' || String(x.level) === f.level) && (f.status === 'ALL' || x.status === f.status)
+      && (f.supervisor === 'ALL' || x.supervisors.includes(f.supervisor)) && (f.cluster === 'ALL' || x.cluster === f.cluster);
+  });
+  const deps = (): StructureListAgentDeps => ({
+    view: state.view,
+    setView: (view) => { state.view = view; calls.push(['view', view]); },
+    filters: state.filters,
+    applyFilters: (filters) => { state.filters = filters; calls.push(['filters', filters]); },
+    live: () => ({ filters: state.filters, count: rows().length, rows: rows() }),
+    supervisors: ['CNRS', 'Nantes Université'],
+    clusters: ['Sciences', 'Santé'],
+    sort: null,
+    setSort: (sort) => { calls.push(['sort', sort]); },
+    page: state.page,
+    pages: 1,
+    pageSize: 50,
+    setPage: (page) => { state.page = page; calls.push(['page', page]); },
+    exportList: (format) => { calls.push(['export', format]); },
+    create: () => { calls.push(['create']); },
+    ldapImport: () => { calls.push(['ldap']); },
+    ...patch,
+  });
+  return { calls, deps, state };
+}
+
+/** The record of the LS2N (or a new structure), its form kept in memory. */
+export function structureDetailDeps(opts: { isNew?: boolean; identifiersInForm?: boolean; tab?: StructureTab; changed?: boolean } = {}) {
+  const calls: unknown[][] = [];
+  const all = structureRecords();
+  const loaded = opts.isNew
+    ? ({ ...all[3], id: 'NEW-STRUCTURE', localId: '', acronym: '', officialName: '', type: '', rnsrId: '', level: StructureLevel.EQUIPE, inclusions: [], participations: [], identifiers: {} } as Structure)
+    : all[3];
+  const state = { structure: { ...loaded, ...(opts.changed ? { campus: 'Lombarderie' } : {}) } as Structure, tab: opts.tab ?? 'general' as StructureTab };
+  const deps = (): StructureDetailAgentDeps => ({
+    structure: state.structure,
+    loaded,
+    isNew: !!opts.isNew,
+    allStructures: all,
+    tab: state.tab,
+    tabs: [
+      { key: 'general', label: 'Identification' }, { key: 'identifiers', label: 'Identifiants et liens' },
+      { key: 'classification', label: 'Missions et thématiques' }, { key: 'governance', label: 'Appartenances' },
+      { key: 'lifecycle', label: 'Cycle de vie et filiation' },
+    ],
+    setTab: (tab) => { state.tab = tab; calls.push(['tab', tab]); },
+    update: (field, value) => { state.structure = { ...state.structure, [field]: value }; },
+    identifiersInForm: opts.identifiersInForm ?? !!opts.isNew,
+    save: async () => { calls.push(['save']); return true; },
+    openDashboard: opts.isNew ? undefined : () => { calls.push(['dashboard']); },
+  });
+  return { calls, deps, state };
+}
+
+/** The identifier list of the LS2N: an RNSR, two HAL structures (one primary), a ROR to check. */
+export function structureIdentifiersDeps(patch: Partial<StructureIdentifiersSectionDeps> = {}) {
+  const calls: unknown[][] = [];
+  const item = (type: StructureIdentifier['type'], value: string, extra: Partial<StructureIdentifier> = {}) =>
+    ({ type, value, url: '', status: 'confirmed', isPrimary: false, source: 'manual', checkedAt: null, checkResult: null, ...extra }) as unknown as StructureIdentifier;
+  const deps = (): StructureIdentifiersSectionDeps => ({
+    items: [
+      item('rnsr', '201722446A'),
+      item('hal_struct', '1088564', { isPrimary: true, source: 'hal' }),
+      item('hal_struct', '491189'),
+      item('ror', '04abcde12', { checkResult: { ok: false, exists: false } as never }),
+    ],
+    types: ['rnsr', 'ror', 'hal_struct', 'hal_collection', 'openalex', 'idref', 'wikidata', 'scopus_affil'],
+    add: async (type, value, primary) => { calls.push(['add', type, value, primary]); },
+    setPrimary: async (type, value) => { calls.push(['primary', type, value]); },
+    prepareRemove: (type, value) => { calls.push(['remove', type, value]); },
     ...patch,
   });
   return { calls, deps };

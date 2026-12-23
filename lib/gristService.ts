@@ -213,13 +213,13 @@ export const GristService = {
    * inclusion and uniqueness decided by the server against every structure (lib/directory/structureWrite.ts).
    * Returns the Druid id `S-<rowId>`. `_allStructures` is kept for the callers.
    */
-  createStructure: async (structure: Structure, _allStructures: Structure[] = []): Promise<string> =>
-    DirectoryApi.createStructure(structure),
+  createStructure: async (structure: Structure, _allStructures: Structure[] = [], origin?: AuditOrigin): Promise<string> =>
+    DirectoryApi.createStructure(structure, origin),
 
-  updateStructure: async (structure: any): Promise<void> => {
+  updateStructure: async (structure: any, origin?: AuditOrigin): Promise<void> => {
     const gristId = parseInt(structure.id.replace('S-', ''));
     if (isNaN(gristId)) throw new Error(t`Invalid ID`);
-    await DirectoryApi.updateStructure(gristId, structure);
+    await DirectoryApi.updateStructure(gristId, structure, origin);
   },
 
   /**

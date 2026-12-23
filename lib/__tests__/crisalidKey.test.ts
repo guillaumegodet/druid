@@ -55,6 +55,7 @@ const SCANNED = ['lib', 'components', 'functions', 'scripts', 'hooks', 'server.c
 const ALLOWED = new Set([
   'scripts/lib/crisalid_key.mjs',
   'components/structures/GovernanceTab.tsx',
+  'components/structures/structureDetailAgent.ts',
   'lib/directory/gristMapping.ts',
 ]);
 /** `local-${…}`, a bare 'local-' literal (`'local-' + uid`, startsWith('local-')), a /^local-/ pattern. */

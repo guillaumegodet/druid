@@ -51,3 +51,21 @@ export const withDerivedParents = <T extends Structure>(structures: T[]): T[] =>
     return derived && derived !== s.parentStructure ? { ...s, parentStructure: derived } : s;
   });
 };
+
+export type MembershipKind = 'inclusion' | 'participation';
+
+/**
+ * Levels a structure of `level` may be included in or participate in (CRISalid model): an institution in
+ * institutions; a grouping or a unit in institutions or groupings; a team is included in a unit and has no
+ * participation. Shared by the « Memberships » tab and the assistant.
+ */
+export const membershipTargetLevels = (level: unknown, kind: MembershipKind): string[] => {
+  const l = String(level);
+  if (l === StructureLevel.ETABLISSEMENT) return [StructureLevel.ETABLISSEMENT];
+  if (l === StructureLevel.INTERMEDIAIRE || l === StructureLevel.ENTITE) return [StructureLevel.ETABLISSEMENT, StructureLevel.INTERMEDIAIRE];
+  if (l === StructureLevel.EQUIPE) return kind === 'inclusion' ? [StructureLevel.ENTITE] : [];
+  return [StructureLevel.ETABLISSEMENT, StructureLevel.INTERMEDIAIRE];
+};
+
+/** Identity of a membership in its list (`uai:0441234a`), to refuse a second entry for the same target. */
+export const membershipKey = (m: Pick<Membership, 'refType' | 'ref'>): string => `${m.refType}:${String(m.ref).toLowerCase()}`;

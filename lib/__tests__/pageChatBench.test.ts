@@ -29,7 +29,10 @@ import { buildTaskFormSection } from '../../components/researchers/taskFormAgent
 import { buildTaskPanelSection } from '../../components/researchers/taskPanelAgent';
 import { buildMergeLogSection, buildTodoAgent, buildTodoTabsSection } from '../../components/researchers/todoAgent';
 import { buildImportConflictsSection, buildSourceConflictsSection } from '../../components/researchers/conflictsAgent';
+import { buildStructureListAgent } from '../../components/structures/structureListAgent';
+import { buildStructureDetailAgent, buildStructureIdentifiersSection } from '../../components/structures/structureDetailAgent';
 import {
+  structureDetailDeps, structureIdentifiersDeps, structureListDeps,
   abes, alignDeps, dashboardDeps, globalDeps, importConflictsDeps, mergeLogDeps, orcid, reliableListDeps, researcherForm, researcherListDeps,
   sourceConflictsDeps, taskFormDeps, taskPanelDeps, tasksDeps, todoDeps,
 } from './fixtures/pageAgents';
@@ -44,7 +47,8 @@ const VERBOSE = !!process.env.PAGE_CHAT_BENCH_VERBOSE;
 const ENABLED = !!process.env.PAGE_CHAT_BENCH && !!API_KEY;
 const MAX_ROUNDS = 4;
 
-type Screen = 'dashboard' | 'researchers' | 'abes' | 'reliable_list' | 'record' | 'tasks' | 'task_form' | 'task_form_filled' | 'task_panel' | 'todo_conflicts' | 'todo_merges' | 'alignment';
+type Screen = 'dashboard' | 'researchers' | 'abes' | 'reliable_list' | 'record' | 'tasks' | 'task_form' | 'task_form_filled' | 'task_panel' | 'todo_conflicts' | 'todo_merges' | 'alignment'
+  | 'structures' | 'structure_record' | 'structure_changed' | 'structure_identifiers';
 
 const SCREENS: Record<Screen, () => PageAgent> = {
   dashboard: () => buildDashboardAgent(dashboardDeps()),
@@ -59,6 +63,10 @@ const SCREENS: Record<Screen, () => PageAgent> = {
   todo_conflicts: () => buildTodoAgent(todoDeps().deps()),
   todo_merges: () => buildTodoAgent(todoDeps({ current: 'fusions' }).deps()),
   alignment: () => buildUnifiedAlignAgent(alignDeps()),
+  structures: () => buildStructureListAgent(structureListDeps().deps()),
+  structure_record: () => buildStructureDetailAgent(structureDetailDeps().deps()),
+  structure_changed: () => buildStructureDetailAgent(structureDetailDeps({ changed: true }).deps()),
+  structure_identifiers: () => buildStructureDetailAgent(structureDetailDeps({ tab: 'identifiers' }).deps()),
 };
 
 /** Sections mounted on a screen: the windows open over the list, the career path and the suggestions of the record. */
@@ -70,6 +78,7 @@ const SECTIONS: Partial<Record<Screen, () => PageSection[]>> = {
   task_panel: () => [buildTodoTabsSection(todoDeps({ current: 'taches' }).deps())!, buildTaskPanelSection(taskPanelDeps().deps())!],
   todo_conflicts: () => [buildImportConflictsSection(importConflictsDeps().deps()), buildSourceConflictsSection(sourceConflictsDeps().deps())],
   todo_merges: () => [buildMergeLogSection(mergeLogDeps().deps())],
+  structure_identifiers: () => [buildStructureIdentifiersSection(structureIdentifiersDeps().deps())!],
   record: () => [
     buildCareerPathSection({
       state: 'ready', employment: { start: '2015-09', end: '' }, refresh: async () => {},
@@ -169,6 +178,22 @@ const CASES: [Screen, string, Expected][] = [
   ['alignment', 'accepte l\'ORCID proposé pour Carberry', [['accept_candidates', { items: [{ source: 'orcid', candidate_id: orcid.id }] }]]],
   ['alignment', 'refuse l\'IdRef 000000019 de Carberry, c\'est un homonyme', [['reject_candidate', { source: 'idref', candidate_id: '000000019' }]]],
   ['alignment', 'refuse le candidat IdRef de Carberry', 'none'],
+  ['structures', 'les labos en cours de fermeture', [['filter_structures', { level: 'lab', status: 'closing' }]]],
+  ['structures', 'les structures sous tutelle du CNRS', [['filter_structures', { supervisor: 'CNRS' }]]],
+  ['structures', 'trie par statut', [['sort_structures', { by: 'status' }]]],
+  ['structures', 'exporte la liste en Excel', [['export_structures', { format: 'xlsx' }]]],
+  ['structures', 'montre le graphique de la hiérarchie', [['set_structures_view', { tab: 'dataviz' }]]],
+  ['structures', 'importe les structures depuis le LDAP', [['import_structures_from_ldap', {}]]],
+  ['structures', 'crée une nouvelle équipe', [['new_structure', {}]]],
+  ['structures', 'supprime l\'IMN', 'none'],
+  ['structure_record', 'son site web est https://www.ls2n.fr', [['fill_structure', { website: 'https://www.ls2n.fr' }]]],
+  ['structure_record', 'ajoute le CNRS comme tutelle principale', [['set_structure_membership', { kind: 'participation', structure: 'CNRS', supervision: 'main' }]]],
+  ['structure_record', 'passe à l\'onglet des appartenances', [['set_structure_tab', { tab: 'governance' }]]],
+  ['structure_record', 'ouvre son tableau de bord', [['open_structure_dashboard', {}]]],
+  ['structure_changed', 'enregistre', [['save_structure', {}]]],
+  ['structure_identifiers', 'ajoute le Wikidata Q42', [['add_structure_identifier', { type: 'wikidata', value: 'Q42' }]]],
+  ['structure_identifiers', 'retire le ROR, il est faux', [['prepare_remove_structure_identifier', { type: 'ror' }]]],
+  ['structure_identifiers', 'mets 491189 comme identifiant HAL principal', [['make_identifier_primary', { type: 'hal_struct', value: '491189' }]]],
 ];
 
 const norm = (v: string) => v.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
