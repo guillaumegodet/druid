@@ -1,14 +1,15 @@
 // Bench of the « This page » assistant, outside the CI: replays French requests on the screens connected to the
 // assistant, built from their real actions (fake data of fixtures/pageAgents.ts), and compares the actions the model
-// calls with the expected ones. First round only: the results are not sent back. Each request is sent as the route
-// /api/page-chat sends it (same checks, same system prompt).
+// calls with the expected ones. Each request is played like the chat, as the route /api/page-chat sends it (same
+// checks, same system prompt): reads and prefills run on the fake screen and their results go back to the model,
+// until an answer without action or an action that writes, prepares, exports or leaves the screen (never run).
 //
 //   PAGE_CHAT_BENCH=1 ILAAS_API_KEY=… npm run bench:page-chat
 //   PAGE_CHAT_MODEL (default gemma-4-31b), PAGE_CHAT_BENCH_RUNS (each request N times, default 1),
 //   PAGE_CHAT_BENCH_VERBOSE=1 (prints every answer).
 //
 // Thresholds: 90 % of the requests that call an action as expected; 100 % of the requests that must call nothing
-// (out of scope, no such action, ambiguous write) answered without any action.
+// (out of scope, no such action, ambiguous write) answered with reads on the screen at most.
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { buildDashboardAgent } from '../../components/dashboard/dashboardAgent';
@@ -17,7 +18,9 @@ import { buildResearcherListAgent } from '../../components/researchers/researche
 import { buildTasksAgent } from '../../components/researchers/tasksAgent';
 import { buildUnifiedAlignAgent } from '../../components/researchers/unifiedAlignAgent';
 import { buildGlobalActions, VIEW_KEYS, type ViewKey } from '../globalPageActions';
-import { currentActions, currentContext, toolDefinitions, type PageAgent, type PageAgentState } from '../pageAgent';
+import {
+  currentActions, currentContext, runToolCall, toolDefinitions, toolResultContent, type PageAction, type PageAgent, type PageAgentState,
+} from '../pageAgent';
 import {
   alignDeps, dashboardDeps, globalDeps, orcid, researcherForm, researcherListDeps, tasksDeps,
 } from './fixtures/pageAgents';
@@ -30,6 +33,7 @@ const MODEL = process.env.PAGE_CHAT_MODEL || 'gemma-4-31b';
 const RUNS = Number(process.env.PAGE_CHAT_BENCH_RUNS) || 1;
 const VERBOSE = !!process.env.PAGE_CHAT_BENCH_VERBOSE;
 const ENABLED = !!process.env.PAGE_CHAT_BENCH && !!API_KEY;
+const MAX_ROUNDS = 4;
 
 type Screen = 'dashboard' | 'researchers' | 'record' | 'tasks' | 'alignment';
 
@@ -94,23 +98,31 @@ function matches(actual: unknown, expected: unknown): boolean {
   return actual === expected;
 }
 
-interface Call { name: string; args: unknown }
+interface Call { name: string; args: unknown; settles: boolean }
 
+/** An action after which the bench stops: it writes, prepares, exports or leaves the screen. Reads and prefills
+ * run on the fake screen and their results go back to the model, as in the chat. */
+const settles = (a: PageAction | undefined) => !a || a.navigates === true || !['read', 'prefill'].includes(a.kind);
+
+/** `none`: nothing but reads that stay on the screen (looking before asking is fine). Otherwise every expected call
+ * is made, and any other call is such a read. */
 function passes(expected: Expected, calls: Call[]): boolean {
-  if (expected === 'none') return calls.length === 0;
-  const names = [...new Set(calls.map((c) => c.name))].sort().join();
-  if (names !== [...new Set(expected.map(([n]) => n))].sort().join()) return false;
-  return expected.every(([name, subset]) => calls.some((c) => c.name === name && matches(c.args, subset)));
+  if (expected === 'none') return calls.every((c) => !c.settles);
+  const isExpected = (c: Call) => expected.some(([name, subset]) => c.name === name && matches(c.args, subset));
+  return expected.every(([name, subset]) => calls.some((c) => c.name === name && matches(c.args, subset)))
+    && calls.every((c) => isExpected(c) || (!c.settles && !expected.some(([name]) => name === c.name)));
 }
 
-async function ask(screen: Screen, prompt: string): Promise<{ calls: Call[]; text: string; ms: number }> {
-  const s = screenState(screen);
-  const parsed = parsePageChatRequest({
-    messages: [{ role: 'user', content: prompt }], context: currentContext(s), tools: toolDefinitions(currentActions(s)), lang: 'fr',
-  });
+interface ModelCall { function?: { name?: string; arguments?: string } }
+type ChatMessage =
+  | { role: 'user'; content: string }
+  | { role: 'assistant'; content: string | null; tool_calls: { id: string; type: 'function'; function: { name: string; arguments: string } }[] }
+  | { role: 'tool'; tool_call_id: string; content: string };
+
+async function complete(s: PageAgentState, history: ChatMessage[]) {
+  const parsed = parsePageChatRequest({ messages: history, context: currentContext(s), tools: toolDefinitions(currentActions(s)), lang: 'fr' });
   if (parsed.error) throw new Error(`refused by the route: ${parsed.error}`);
   const { messages, context, tools, lang } = parsed.value;
-  const started = Date.now();
   const res = await fetch(`${API_BASE}/chat/completions`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${API_KEY}`, 'Content-Type': 'application/json' },
@@ -123,12 +135,39 @@ async function ask(screen: Screen, prompt: string): Promise<{ calls: Call[]; tex
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const message = (await res.json()).choices?.[0]?.message ?? {};
-  const calls = (message.tool_calls ?? []).map((c: { function?: { name?: string; arguments?: string } }) => {
-    let args: unknown;
-    try { args = JSON.parse(c.function?.arguments || '{}'); } catch { args = { invalid: c.function?.arguments }; }
-    return { name: c.function?.name ?? '', args };
-  });
-  return { calls, text: typeof message.content === 'string' ? message.content : '', ms: Date.now() - started };
+  return { calls: (message.tool_calls ?? []) as ModelCall[], text: typeof message.content === 'string' ? message.content : '' };
+}
+
+/** Plays the request like the chat, up to MAX_ROUNDS answers: stops at the first answer without a call or with a
+ * call that settles. */
+async function ask(screen: Screen, prompt: string): Promise<{ calls: Call[]; text: string; ms: number }> {
+  const s = screenState(screen);
+  const history: ChatMessage[] = [{ role: 'user', content: prompt }];
+  const calls: Call[] = [];
+  const started = Date.now();
+  let text = '';
+  for (let round = 0; round < MAX_ROUNDS; round++) {
+    const answer = await complete(s, history);
+    text = answer.text;
+    if (!answer.calls.length) break;
+    const actions = currentActions(s);
+    const toolCalls = answer.calls.map((c, i) => ({ id: `call_${round}_${i}`, name: c.function?.name ?? '', arguments: c.function?.arguments || '{}' }));
+    let settled = false;
+    for (const c of toolCalls) {
+      let args: unknown;
+      try { args = JSON.parse(c.arguments); } catch { args = { invalid: c.arguments }; }
+      const action = actions.find((a) => a.name === c.name);
+      calls.push({ name: c.name, args, settles: settles(action) });
+      settled ||= settles(action);
+    }
+    if (settled) break;
+    history.push({ role: 'assistant', content: answer.text || null, tool_calls: toolCalls.map(({ id, name, arguments: a }) => ({ id, type: 'function', function: { name, arguments: a } })) });
+    for (const c of toolCalls) {
+      const record = await runToolCall(c, { actions, approve: async () => false });
+      history.push({ role: 'tool', tool_call_id: c.id, content: toolResultContent(record) });
+    }
+  }
+  return { calls, text, ms: Date.now() - started };
 }
 
 describe('every bench screen is accepted by the route', () => {
@@ -162,7 +201,7 @@ describe.skipIf(!ENABLED)(`page assistant bench (${MODEL})`, () => {
           times.push(ms);
           const pass = passes(expected, calls);
           if (pass) group[0] += 1;
-          const line = `${pass ? '✓' : '✗'} [${screen}] ${prompt} → ${JSON.stringify(calls)}${text ? ` « ${text.slice(0, 120)} »` : ''}`;
+          const line = `${pass ? '✓' : '✗'} [${screen}] ${prompt} → ${JSON.stringify(calls.map(({ name, args }) => ({ name, args })))}${text ? ` « ${text.slice(0, 120)} »` : ''}`;
           if (!pass) failures.push(line);
           else if (VERBOSE) console.log(line);
         } catch (err) {
