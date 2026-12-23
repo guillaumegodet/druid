@@ -435,7 +435,7 @@ export const GeneralTab: React.FC<GeneralTabProps> = ({
            identifiers card (the identifiers alone are taller than the civil status). */}
        <div className="flex flex-col gap-5 lg:col-start-2 lg:row-start-2 min-w-0">
        {/* Civil status */}
-       <Card className="p-5 md:p-6 min-w-0">
+       <Card className="p-5 md:p-6 min-w-0" data-agent-target="researcher-civil-status">
          <SectionLabel className="mb-4"><Trans>Personal details</Trans></SectionLabel>
          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {onLdapLookup && (

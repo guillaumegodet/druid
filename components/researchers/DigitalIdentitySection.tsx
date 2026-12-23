@@ -19,7 +19,7 @@ type SocialKey = keyof NonNullable<Researcher['socials']>;
 type ProfileKey = keyof NonNullable<Researcher['profiles']>;
 
 // Labels declared with `msg` (outside the component) and resolved at display time via `t(...)`.
-const SOCIAL_FIELDS: { key: SocialKey; label: MessageDescriptor; placeholder: MessageDescriptor }[] = [
+export const SOCIAL_FIELDS: { key: SocialKey; label: MessageDescriptor; placeholder: MessageDescriptor }[] = [
   { key: 'bluesky', label: msg`Bluesky`, placeholder: msg`https://bsky.app/profile/…` },
   { key: 'mastodon', label: msg`Mastodon`, placeholder: msg`https://instance/@account` },
   { key: 'youtube', label: msg`YouTube`, placeholder: msg`https://youtube.com/@channel` },
@@ -28,7 +28,7 @@ const SOCIAL_FIELDS: { key: SocialKey; label: MessageDescriptor; placeholder: Me
   { key: 'linkedin', label: msg`LinkedIn`, placeholder: msg`https://linkedin.com/in/…` },
 ];
 
-const PROFILE_FIELDS: { key: ProfileKey; label: MessageDescriptor; placeholder: MessageDescriptor }[] = [
+export const PROFILE_FIELDS: { key: ProfileKey; label: MessageDescriptor; placeholder: MessageDescriptor }[] = [
   { key: 'cvInstitutionnel', label: msg`Institutional CV`, placeholder: msg`URL of the institutional page` },
   { key: 'cvSiteLabo', label: msg`Lab website CV`, placeholder: msg`URL of the page on the lab website` },
   { key: 'cvPdf', label: msg`CV (pdf, docx…)`, placeholder: msg`URL of the CV document` },
@@ -97,7 +97,7 @@ export const DigitalIdentitySection: React.FC<{
   ].filter((a) => a.url);
 
   return (
-    <Card className="p-5 flex flex-col gap-5">
+    <Card className="p-5 flex flex-col gap-5" data-agent-target="researcher-links">
       <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
         <IdCard className="w-4 h-4" />
         <Trans>Digital identity</Trans>

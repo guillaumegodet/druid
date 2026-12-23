@@ -71,7 +71,13 @@ const CASES: [Screen, string, Expected][] = [
   ['record', 'ajoute l\'ORCID 0000-0002-1825-0097', [['fill_identifiers', { orcid: '0000-0002-1825-0097' }]]],
   ['record', 'son contrat se termine fin août 2025', [['set_employment', { end: '2025-08' }]]],
   ['record', 'elle est passée dans l\'équipe TASC', [['set_membership', { teams: ['TASC'] }]]],
-  ['record', 'enregistre la fiche', 'none'],
+  ['record', 'sa date de naissance est le 3 mars 1980', [['fill_civil_status', { birth_date: '1980-03-03' }]]],
+  ['record', 'elle travaille à 80 %', [['set_employment', {}]]],
+  ['record', 'ajoute une appartenance associée au LMJL depuis 2024', [['add_membership', { lab: 'LMJL', type: 'associate', start: '2024' }]]],
+  ['record', 'enregistre la fiche', [['save_record', {}]]],
+  ['record', 'exporte la fiche en PDF', [['export_record_pdf', {}]]],
+  ['record', 'supprime cette fiche, c\'est un doublon', [['prepare_delete_record', {}]]],
+  ['record', 'retire son appartenance', 'none'],
   ['tasks', 'seulement les tâches du LS2N', [['filter_tasks', { lab: 'LS2N' }]]],
   ['tasks', 'ouvre la tâche 2', [['open_task', { task_id: 2 }]]],
   ['tasks', 'ouvre la fiche concernée par la tâche 1', [['open_task_record', { task_id: 1 }]]],
@@ -98,19 +104,21 @@ function matches(actual: unknown, expected: unknown): boolean {
   return actual === expected;
 }
 
-interface Call { name: string; args: unknown; settles: boolean }
+interface Call { name: string; args: unknown; settles: boolean; quiet: boolean }
 
 /** An action after which the bench stops: it writes, prepares, exports or leaves the screen. Reads and prefills
  * run on the fake screen and their results go back to the model, as in the chat. */
 const settles = (a: PageAction | undefined) => !a || a.navigates === true || !['read', 'prefill'].includes(a.kind);
+/** A read that stays on the screen: allowed before an answer or a question. */
+const quiet = (a: PageAction | undefined) => !!a && a.kind === 'read' && !a.navigates;
 
 /** `none`: nothing but reads that stay on the screen (looking before asking is fine). Otherwise every expected call
  * is made, and any other call is such a read. */
 function passes(expected: Expected, calls: Call[]): boolean {
-  if (expected === 'none') return calls.every((c) => !c.settles);
+  if (expected === 'none') return calls.every((c) => c.quiet);
   const isExpected = (c: Call) => expected.some(([name, subset]) => c.name === name && matches(c.args, subset));
   return expected.every(([name, subset]) => calls.some((c) => c.name === name && matches(c.args, subset)))
-    && calls.every((c) => isExpected(c) || (!c.settles && !expected.some(([name]) => name === c.name)));
+    && calls.every((c) => isExpected(c) || (c.quiet && !expected.some(([name]) => name === c.name)));
 }
 
 interface ModelCall { function?: { name?: string; arguments?: string } }
@@ -157,7 +165,7 @@ async function ask(screen: Screen, prompt: string): Promise<{ calls: Call[]; tex
       let args: unknown;
       try { args = JSON.parse(c.arguments); } catch { args = { invalid: c.arguments }; }
       const action = actions.find((a) => a.name === c.name);
-      calls.push({ name: c.name, args, settles: settles(action) });
+      calls.push({ name: c.name, args, settles: settles(action), quiet: quiet(action) });
       settled ||= settles(action);
     }
     if (settled) break;

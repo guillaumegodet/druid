@@ -11,6 +11,8 @@ interface DeleteRecordModalProps {
   /** Deletes the record; the modal stays open (and shows the error) when it throws. */
   onConfirm: (note: string) => Promise<void>;
   onClose: () => void;
+  /** Note filled in beforehand (the assistant prepares the deletion). */
+  initialNote?: string;
 }
 
 /**
@@ -18,9 +20,9 @@ interface DeleteRecordModalProps {
  * first (« To process › Merges », where « Restore » brings it back). For records that should not exist (a duplicate
  * created by an import, a stray row); a departure is a validation, not a deletion.
  */
-export const DeleteRecordModal: React.FC<DeleteRecordModalProps> = ({ researcher, onConfirm, onClose }) => {
+export const DeleteRecordModal: React.FC<DeleteRecordModalProps> = ({ researcher, onConfirm, onClose, initialNote = '' }) => {
   const { t } = useLingui();
-  const [note, setNote] = useState('');
+  const [note, setNote] = useState(initialNote);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const labs = [...new Set((researcher.affiliations || []).map((a) => a.structureName).filter(Boolean))];

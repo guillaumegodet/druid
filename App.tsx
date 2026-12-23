@@ -650,7 +650,7 @@ function App() {
     await refreshData();
   };
 
-  const handleSaveResearcher = async (updatedResearcher: Researcher) => {
+  const handleSaveResearcher = async (updatedResearcher: Researcher): Promise<boolean> => {
     try {
       setLoading(true);
       if (updatedResearcher.id.startsWith('NEW-')) {
@@ -662,8 +662,10 @@ function App() {
       if (detailReturnView === ViewState.LDAP_ALIGN) setViewAndUrl(ViewState.LDAP_ALIGN, false);
       else setCurrentView(ViewState.RESEARCHERS_LIST);
       setDetailReturnView(ViewState.RESEARCHERS_LIST);
+      return true;
     } catch (err: any) {
       setError(apiErrorText(err) || t`Error while saving`);
+      return false;
     } finally {
       setLoading(false);
     }

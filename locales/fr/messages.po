@@ -20457,3 +20457,48 @@ msgstr "Refuser {0} pour {1} ?"
 
 msgid "Labs of {0}"
 msgstr "Laboratoires de {0}"
+
+msgid "Prefill the civil status"
+msgstr "Pré-remplir l’état civil"
+
+msgid "civil status prefilled — not saved"
+msgstr "état civil pré-rempli — non enregistré"
+
+msgid "Prefill the HDR"
+msgstr "Pré-remplir l’HDR"
+
+msgid "HDR prefilled — not saved"
+msgstr "HDR pré-remplie — non enregistrée"
+
+msgid "Add a membership"
+msgstr "Ajouter une appartenance"
+
+msgid "membership {name} added — not saved"
+msgstr "appartenance {name} ajoutée — non enregistrée"
+
+msgid "Remove a membership"
+msgstr "Retirer une appartenance"
+
+msgid "membership {name} removed — not saved"
+msgstr "appartenance {name} retirée — non enregistrée"
+
+msgid "Prefill the photo"
+msgstr "Pré-remplir la photo"
+
+msgid "photo prefilled — not saved"
+msgstr "photo pré-remplie — non enregistrée"
+
+msgid "Prefill the links"
+msgstr "Pré-remplir les liens"
+
+msgid "links prefilled — not saved"
+msgstr "liens pré-remplis — non enregistrés"
+
+msgid "Save the record"
+msgstr "Enregistrer la fiche"
+
+msgid "Export the record as PDF"
+msgstr "Exporter la fiche en PDF"
+
+msgid "Prepare the deletion of the record"
+msgstr "Préparer la suppression de la fiche"

@@ -85,34 +85,37 @@ export function researcherListDeps(patch: Partial<ResearcherListAgentDeps> = {})
 }
 
 /** A record form whose setters apply at once, like the screen after its next render. */
-export function researcherForm(patch: Partial<Researcher> = {}) {
-  const state = {
-    researcher: {
-      id: 'martin-j', displayName: 'MARTIN Jeanne', firstName: 'Jeanne', lastName: 'Martin', email: 'jeanne.martin@example.org',
-      birthDate: '1980-01-02', presence: 'PRESENT',
-      identifiers: { idref: '12345678X' },
-      employment: { employer: 'Nantes Université', grade: 'MCF', startDate: '2015-09', fte: 0.8, ldapFields: ['grade'] },
-      affiliations: [],
-      ...patch,
-    } as unknown as Researcher,
-    affiliations: [
-      { structureName: 'LS2N', team: 'DUKe', startDate: '2015', isPrimary: true, membershipType: 'stat_mmb' },
-      { structureName: 'IMN', team: '', startDate: '2020', isPrimary: false },
-    ] as Affiliation[],
-  };
+export function researcherForm(patch: Partial<Researcher> = {}, options: { saves?: boolean; canDelete?: boolean } = {}) {
+  const affiliations = [
+    { structureName: 'LS2N', team: 'DUKe', startDate: '2015', isPrimary: true, membershipType: 'stat_mmb' },
+    { structureName: 'IMN', team: '', startDate: '2020', isPrimary: false },
+  ] as Affiliation[];
+  const loaded = {
+    id: 'martin-j', displayName: 'MARTIN Jeanne', firstName: 'Jeanne', lastName: 'Martin', email: 'jeanne.martin@example.org',
+    birthDate: '1980-01-02', presence: 'PRESENT', civility: 'F',
+    identifiers: { idref: '12345678X' },
+    employment: { employer: 'Nantes Université', grade: 'MCF', startDate: '2015-09', fte: 0.8, ldapFields: ['grade'] },
+    affiliations,
+    ...patch,
+  } as unknown as Researcher;
+  const state = { researcher: loaded, affiliations, saved: 0, exported: 0, deleteNote: null as string | null };
   const deps = (): ResearcherDetailAgentDeps => ({
     researcher: state.researcher,
     affiliations: state.affiliations,
-    unsaved: false,
+    loaded,
     isNew: false,
-    setIdentifiers: (u) => { state.researcher = { ...state.researcher, identifiers: u(state.researcher.identifiers) }; },
-    setEmployment: (u) => { state.researcher = { ...state.researcher, employment: u(state.researcher.employment) }; },
+    setRecord: (u) => { state.researcher = u(state.researcher); },
     setAffiliations: (u) => { state.affiliations = u(state.affiliations); },
     employerOptions: ['Nantes Université', 'CNRS', 'Centrale Nantes'],
+    labOptions: ['LS2N', 'IMN', 'LMJL'],
     teamsFor: (lab) => (lab === 'LS2N' ? ['DUKe', 'TASC', 'SIMS'] : []),
+    showFte: true,
+    save: async () => { state.saved += 1; return options.saves ?? true; },
+    exportPdf: () => { state.exported += 1; },
+    openDelete: options.canDelete === false ? undefined : (note) => { state.deleteNote = note; },
   });
-  const run = (name: string, args: unknown) =>
-    runToolCall({ id: 'c', name, arguments: JSON.stringify(args) }, { actions: buildResearcherDetailAgent(deps()).actions, approve: async () => false });
+  const run = (name: string, args: unknown, approve = false) =>
+    runToolCall({ id: 'c', name, arguments: JSON.stringify(args) }, { actions: buildResearcherDetailAgent(deps()).actions, approve: async () => approve });
   return { state, deps, run };
 }
 

@@ -20457,3 +20457,48 @@ msgstr "Refuse {0} for {1}?"
 
 msgid "Labs of {0}"
 msgstr "Labs of {0}"
+
+msgid "Prefill the civil status"
+msgstr "Prefill the civil status"
+
+msgid "civil status prefilled — not saved"
+msgstr "civil status prefilled — not saved"
+
+msgid "Prefill the HDR"
+msgstr "Prefill the HDR"
+
+msgid "HDR prefilled — not saved"
+msgstr "HDR prefilled — not saved"
+
+msgid "Add a membership"
+msgstr "Add a membership"
+
+msgid "membership {name} added — not saved"
+msgstr "membership {name} added — not saved"
+
+msgid "Remove a membership"
+msgstr "Remove a membership"
+
+msgid "membership {name} removed — not saved"
+msgstr "membership {name} removed — not saved"
+
+msgid "Prefill the photo"
+msgstr "Prefill the photo"
+
+msgid "photo prefilled — not saved"
+msgstr "photo prefilled — not saved"
+
+msgid "Prefill the links"
+msgstr "Prefill the links"
+
+msgid "links prefilled — not saved"
+msgstr "links prefilled — not saved"
+
+msgid "Save the record"
+msgstr "Save the record"
+
+msgid "Export the record as PDF"
+msgstr "Export the record as PDF"
+
+msgid "Prepare the deletion of the record"
+msgstr "Prepare the deletion of the record"
