@@ -20763,3 +20763,48 @@ msgstr "{0} rendu principal"
 
 msgid "Remove {value}? It will not be suggested again by the alignment."
 msgstr "Retirer {value} ? L’alignement ne le proposera plus."
+
+msgid "{0}: name mismatch settled"
+msgstr "{0} : écart de nom tranché"
+
+msgid "Change the alignment mode"
+msgstr "Changer le mode de l’alignement"
+
+msgid "IdRef of {0} updated"
+msgstr "IdRef de {0} mis à jour"
+
+msgid "IdRef updated in the directory: {ppn} → {0}."
+msgstr "IdRef mis à jour dans l'Annuaire : {ppn} → {0}."
+
+msgid "Lab: {0}, group: {1}. Runs in the background."
+msgstr "Labo : {0}, groupe : {1}. S’exécute en arrière-plan."
+
+msgid "Name checked (IdRef)"
+msgstr "Nom validé (IdRef)"
+
+msgid "One record: a few requests."
+msgstr "Une fiche : quelques requêtes."
+
+msgid "Open the alignment of the structures"
+msgstr "Ouvrir l’alignement des structures"
+
+msgid "Search one record"
+msgstr "Rechercher une fiche"
+
+msgid "Search the identifiers"
+msgstr "Rechercher les identifiants"
+
+msgid "Settle a name mismatch"
+msgstr "Trancher un écart de nom"
+
+msgid "Stop a search"
+msgstr "Arrêter une recherche"
+
+msgid "The name of the new record differs from the record's."
+msgstr "Le nom de la nouvelle notice diffère de celui de la fiche."
+
+msgid "Update a replaced IdRef"
+msgstr "Mettre à jour un IdRef remplacé"
+
+msgid "mode changed"
+msgstr "mode changé"

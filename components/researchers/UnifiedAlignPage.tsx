@@ -12,7 +12,7 @@ import type {
   AlignCandidate, AlignGroup, AlignMode, IdrefCandidate, PersonAlignCell, PersonAlignRow,
   ReviewMixedItem, UnifiedAlignDiff, UnifiedAlignSource, UnifiedArbitrateDecision,
 } from '../../lib/gristService';
-import type { UnifiedRunProgress } from '../../lib/unifiedAlignRuns';
+import { fetchAlignEstimate, type UnifiedRunProgress } from '../../lib/unifiedAlignRuns';
 import type { AuditOrigin } from '../../lib/auditOrigin';
 import { usePageAgent } from '../../hooks/usePageAgent';
 import { buildUnifiedAlignAgent, type AlignAgentFilters } from './unifiedAlignAgent';
@@ -386,7 +386,7 @@ interface UnifiedAlignPageProps {
    * the Apply and Update buttons are hidden. */
   onApply?: (selection: UnifiedSelection, origin?: AuditOrigin) => Promise<number | void>;
   /** « Mettre à jour » of a replaced IdRef record: the server writes the new PPN found by the verify run. */
-  onApplyRedirection?: (rowId: string, ppn: string) => Promise<number | void>;
+  onApplyRedirection?: (rowId: string, ppn: string, origin?: AuditOrigin) => Promise<number | void>;
   /** « Mauvais candidat »: blacklist of the source's review table → never proposed again. */
   onRejectCandidate?: (src: UnifiedAlignSource, row: RowRef, candidate: Candidate, candidateCount?: number) => Promise<boolean>;
   /** « Identité mêlée »: ticket in the source's review table (neither validated nor rejected). */
@@ -632,12 +632,12 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
   // The assistant (« This page » mode, People tab): filters and explains the records; accepts candidates or rejects one
   // after approval, through the same routes as « Apply » and « Wrong candidate », audited as its writes. Its
   // acceptances are sent on their own: the user's ticks in progress stay as they are.
-  const agentFilters: AlignAgentFilters = { lab: labo, group, source: srcFilter, family: familyFilter };
+  const agentFilters: AlignAgentFilters = { lab: labo, group, source: srcFilter, family: familyFilter, kind: kindFilter };
   const liveRef = React.useRef({ filters: agentFilters, rows: filteredRows });
   liveRef.current = { filters: agentFilters, rows: filteredRows };
   usePageAgent(hasCapability('HAS_PAGE_CHAT') && diff && !structuresTab ? buildUnifiedAlignAgent({
     filters: agentFilters,
-    applyFilters: (f) => { setLabo(f.lab); setGroup(f.group); setSrcFilter(f.source); setFamilyFilter(f.family); setKindFilter(''); },
+    applyFilters: (f) => { setLabo(f.lab); setGroup(f.group); setSrcFilter(f.source); setFamilyFilter(f.family); setKindFilter(f.kind); },
     labs: laboOptions,
     sources,
     rows: filteredRows,
@@ -656,6 +656,29 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
       return true;
     } : undefined,
     live: () => liveRef.current,
+    mode,
+    setMode: sources.some((s) => !!progress?.[s]?.running) ? undefined : onModeChange,
+    openStructures: structuresWritable !== null ? () => setTab('structures') : undefined,
+    arbitrate: onApply ? async (row, decision) => {
+      const n = await onApply({ selected: [], chosen: {}, decisions: { [unifiedAmbigKey(row.id, 'idref')]: decision } }, 'assistant');
+      const count = typeof n === 'number' ? n : 1;
+      if (count) setToast(t`${count} record(s) written to the directory.`);
+      return count;
+    } : undefined,
+    redirect: onApplyRedirection ? async (row, ppn) => {
+      const n = await onApplyRedirection(row.id, ppn, 'assistant');
+      if (n) setToast(t`IdRef updated in the directory: ${ppn} → ${row.sources.idref?.redirection?.newPpn ?? ''}.`);
+      return n || 0;
+    } : undefined,
+    // Searches are server jobs (HAS_SERVER_JOBS), as « Search everywhere… »; a record alone is searched unscoped.
+    search: hasCapability('HAS_SERVER_JOBS') ? {
+      estimate: () => fetchAlignEstimate(mode, labo || undefined, group),
+      launch: (choice) => (choice.record ? onRerunAll(mode, undefined, undefined, choice) : onRerunAll(mode, labo || undefined, group, choice)),
+      stop: onStop,
+      progress: progress ?? null,
+      restricted,
+    } : undefined,
+    unsaved: hasUnsaved,
   }) : null);
 
   // Runs and their estimate are server.cjs routes: without server jobs (Cloudflare instances) the

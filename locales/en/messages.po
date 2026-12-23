@@ -20763,3 +20763,48 @@ msgstr "{0} made primary"
 
 msgid "Remove {value}? It will not be suggested again by the alignment."
 msgstr "Remove {value}? It will not be suggested again by the alignment."
+
+msgid "{0}: name mismatch settled"
+msgstr "{0}: name mismatch settled"
+
+msgid "Change the alignment mode"
+msgstr "Change the alignment mode"
+
+msgid "IdRef of {0} updated"
+msgstr "IdRef of {0} updated"
+
+msgid "IdRef updated in the directory: {ppn} → {0}."
+msgstr "IdRef updated in the directory: {ppn} → {0}."
+
+msgid "Lab: {0}, group: {1}. Runs in the background."
+msgstr "Lab: {0}, group: {1}. Runs in the background."
+
+msgid "Name checked (IdRef)"
+msgstr "Name checked (IdRef)"
+
+msgid "One record: a few requests."
+msgstr "One record: a few requests."
+
+msgid "Open the alignment of the structures"
+msgstr "Open the alignment of the structures"
+
+msgid "Search one record"
+msgstr "Search one record"
+
+msgid "Search the identifiers"
+msgstr "Search the identifiers"
+
+msgid "Settle a name mismatch"
+msgstr "Settle a name mismatch"
+
+msgid "Stop a search"
+msgstr "Stop a search"
+
+msgid "The name of the new record differs from the record's."
+msgstr "The name of the new record differs from the record's."
+
+msgid "Update a replaced IdRef"
+msgstr "Update a replaced IdRef"
+
+msgid "mode changed"
+msgstr "mode changed"
