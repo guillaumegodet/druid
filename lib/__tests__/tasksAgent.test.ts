@@ -1,37 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
-import { buildTasksAgent, type TaskAgentFilters, type TasksAgentDeps } from '../../components/researchers/tasksAgent';
+import { buildTasksAgent, type TasksAgentDeps } from '../../components/researchers/tasksAgent';
 import { runToolCall } from '../pageAgent';
-import { NO_TASK_LAB, type Task } from '../tasks';
+import { NO_TASK_LAB } from '../tasks';
+import { task, tasksDeps as deps } from './fixtures/pageAgents';
 
-const task = (id: number, patch: Partial<Task> = {}): Task => ({
-  id, cle: `k${id}`, type: 'parcours_depart_confirme', base: 'annuaire', canal: 'interne', titre: `Departure to confirm — Martin Jeanne`,
-  description: 'ORCID and publications say she left.', chercheur: 10 + id, uid_dyna: `jmartin${id}`, nom: 'Martin Jeanne', labo: 'LS2N',
-  lien: '', statut: 'a_faire', assignee: '', priorite: 'normale', origine: 'regle', cree_par: 'job', cree_le: '2026-12-01T08:00:00Z',
-  pris_par: '', pris_le: '', attente_motif: '', fait_par: '', fait_le: '', resolution: '', verifie_le: '', ...patch,
-});
-
-/** A task list whose filters take effect at once, like the screen after its next render. */
-function deps(patch: Partial<TasksAgentDeps> = {}): TasksAgentDeps {
-  const rows = [task(1), task(2, { type: 'orcid_absent', titre: 'ORCID missing', statut: 'en_attente', attente_motif: 'asked' })];
-  const state = { filters: { status: 'todo', lab: '', family: '', type: '', query: '' } as TaskAgentFilters, rows };
-  return {
-    light: false,
-    filters: state.filters,
-    applyFilters: vi.fn((f: TaskAgentFilters) => { state.filters = f; state.rows = rows.slice(0, 1); }),
-    labs: ['LS2N', 'IMN', NO_TASK_LAB],
-    families: ['departures', 'contact'],
-    types: ['parcours_depart_confirme', 'rh_depart'],
-    rows,
-    openTask: undefined,
-    openTaskById: vi.fn(),
-    openRecord: vi.fn(),
-    transition: vi.fn(async () => {}),
-    confirmDeparture: vi.fn(async () => {}),
-    departureBlocker: () => '',
-    live: () => state,
-    ...patch,
-  };
-}
 const run = (d: TasksAgentDeps, name: string, args: unknown, approve = true) => {
   const asked = vi.fn(async () => approve);
   return runToolCall({ id: 'c', name, arguments: JSON.stringify(args) }, { actions: buildTasksAgent(d).actions, approve: asked })

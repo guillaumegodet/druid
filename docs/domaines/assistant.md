@@ -28,7 +28,7 @@ ne quitte l'ordinateur. Décision : [0018](../decisions/0018-assistant-agit-dans
 | `lib/recordHistory.ts`, `lib/directory/pg/recordHistory.ts`, `components/researchers/RecordHistorySection.tsx` | bloc « Modifications » de la fiche (`GET /api/v1/people/:recordId/history`) |
 | `lib/voice/`, `hooks/useSpeechInput.ts`, `hooks/useSpeechOutput.ts`, `components/chat/MicButton.tsx` | micro et lecture des réponses |
 | `scripts/voice/fetch_voice_models.cjs` | modèles Whisper et moteur WebAssembly servis à `/voice-models/` |
-| `scripts/bench_page_chat.cjs` | banc d'essai des modèles ILaaS sur une trentaine de demandes (hors CI) |
+| `lib/__tests__/pageChatBench.test.ts` | banc d'essai : une trentaine de demandes en français sur les vrais écrans (hors CI) |
 
 ## Un tour de conversation
 
@@ -129,8 +129,8 @@ Le moteur WebAssembly d'onnxruntime (27 Mo) ne passe pas par `dist/` : `vite.con
    pour une écriture. Une écriture passe l'origine `assistant` à l'API.
 3. Brancher l'écran par `usePageAgent(hasCapability('HAS_PAGE_CHAT') ? build…(…) : null)` et poser
    `data-agent-target` sur les zones que l'action met en évidence.
-4. Tester la construction de l'agent dans `lib/__tests__/` (voir `tasksAgent.test.ts`) et ajouter quelques demandes
-   au banc d'essai.
+4. Tester la construction de l'agent dans `lib/__tests__/` (voir `tasksAgent.test.ts`), avec de fausses dépendances
+   dans `lib/__tests__/fixtures/pageAgents.ts`, et ajouter quelques demandes au banc d'essai.
 
 ## Tests
 
@@ -140,3 +140,8 @@ Le moteur WebAssembly d'onnxruntime (27 Mo) ne passe pas par `dist/` : `vite.con
   `unifiedAlignAgent.test.ts` : actions de chaque écran.
 - `recordHistory.test.ts`, `recordHistory.integration.test.ts` : historique de la fiche et origine.
 - `speechInput.test.ts`, `voiceModels.test.ts`, `speechOutput.test.ts` : mode vocal.
+- `pageChatBench.test.ts` : banc d'essai du modèle. En CI, il vérifie seulement que chaque écran passe les contrôles
+  de la route et que les actions attendues existent. Avec la clé ILaaS, `PAGE_CHAT_BENCH=1 ILAAS_API_KEY=… npm run
+  bench:page-chat` envoie les demandes au modèle (`PAGE_CHAT_MODEL`, `PAGE_CHAT_BENCH_RUNS`,
+  `PAGE_CHAT_BENCH_VERBOSE`) ; seuils : 90 % des demandes qui appellent une action, 100 % de celles qui n'en appellent
+  aucune (hors sujet, action absente, écriture ambiguë).

@@ -1,25 +1,9 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { buildGlobalActions, findByName, normalizeName, researcherLabel, type GlobalActionDeps } from '../globalPageActions';
 import { runToolCall } from '../pageAgent';
-import { ViewState, type Researcher, type Structure } from '../../types';
+import { ViewState } from '../../types';
+import { globalDeps as deps, person } from './fixtures/pageAgents';
 
-const person = (firstName: string, lastName: string, lab?: string) =>
-  ({ id: `${firstName}-${lastName}`, firstName, lastName, displayName: `${lastName.toUpperCase()} ${firstName}`,
-    affiliations: lab ? [{ structureName: lab, team: '', startDate: '2020-01-01', isPrimary: true }] : [] }) as unknown as Researcher;
-const structure = (acronym: string, officialName: string) => ({ id: acronym, acronym, officialName }) as unknown as Structure;
-
-function deps(patch: Partial<GlobalActionDeps> = {}): GlobalActionDeps {
-  return {
-    views: ['people', 'dashboard'],
-    openView: vi.fn(),
-    researchers: [person('Jeanne', 'Martin', 'LS2N'), person('Paul', 'Martin', 'IMN'), person('Élise', 'Lefèvre-Dupont', 'LEMNA')],
-    openResearcher: vi.fn(),
-    structures: [structure('LS2N', 'Laboratoire des sciences du numérique de Nantes'), structure('LS2N-DUKe', 'Équipe DUKe')],
-    openStructure: vi.fn(),
-    helpUrl: (view) => `https://help.example/${view}`,
-    ...patch,
-  };
-}
 const call = (name: string, args: unknown) => ({ id: 'c', name, arguments: JSON.stringify(args) });
 const run = (d: GlobalActionDeps, name: string, args: unknown) =>
   runToolCall(call(name, args), { actions: buildGlobalActions(d), approve: async () => false });
@@ -36,11 +20,19 @@ describe('findByName', () => {
 });
 
 describe('global actions of the assistant', () => {
-  it('offers only the sections of the menu, never the administration', () => {
+  it('offers only the sections the user may open', () => {
     const open = buildGlobalActions(deps()).find((a) => a.name === 'open_view')!;
     expect(open.params.safeParse({ view: 'dashboard' }).success).toBe(true);
     expect(open.params.safeParse({ view: 'groups' }).success).toBe(false);
     expect(open.params.safeParse({ view: 'admin' }).success).toBe(false);
+  });
+
+  it('opens the LDAP alignment and the administration when the user may', async () => {
+    const d = deps({ views: ['people', 'ldap', 'admin'] });
+    expect((await run(d, 'open_view', { view: 'ldap' })).status).toBe('done');
+    expect(d.openView).toHaveBeenLastCalledWith(ViewState.LDAP_ALIGN);
+    expect((await run(d, 'open_view', { view: 'admin' })).status).toBe('done');
+    expect(d.openView).toHaveBeenLastCalledWith(ViewState.ADMIN);
   });
 
   it('marks the actions that open another screen, and only them', () => {

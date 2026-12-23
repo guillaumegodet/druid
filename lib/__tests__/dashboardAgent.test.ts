@@ -1,33 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { buildDashboardAgent, findDashboardSlugs, type DashboardAgentDeps } from '../../components/dashboard/dashboardAgent';
 import { dismissChange, getPageAgentState, runToolCall, undoChange } from '../pageAgent';
+import { dashboardDeps as deps } from './fixtures/pageAgents';
 
-function deps(patch: Partial<DashboardAgentDeps> = {}): DashboardAgentDeps {
-  const d: DashboardAgentDeps = {
-    slug: 'univ-nantes',
-    slugs: ['univ-nantes', 'ls2n', 'imn', 'groupe-pcm'],
-    groupSlugs: ['groupe-pcm'],
-    structures: [{ acronym: 'LS2N', officialName: 'Laboratoire des sciences du numérique de Nantes' }, { acronym: 'IMN', officialName: 'Institut des matériaux de Nantes Jean Rouxel' }],
-    institution: { slug: 'univ-nantes', label: 'Nantes Université' },
-    structureLabel: 'Nantes Université',
-    loading: false,
-    tab: 'overview',
-    visibleTabs: [{ key: 'overview', label: 'Overview' }, { key: 'impact', label: 'Impact and citations' }, { key: 'list', label: 'Publication list' }],
-    goTo: vi.fn(),
-    range: { start: 2015, end: 2025 },
-    bounds: { min: 2010, max: 2025 },
-    setRange: vi.fn(),
-    scope: 'affiliation',
-    canScopeHeadcount: true,
-    setScope: vi.fn(),
-    setSlug: vi.fn(),
-    listFilters: {},
-    setListFilters: vi.fn(),
-    live: () => ({ loadedSlug: 'univ-nantes', loading: false }),
-    ...patch,
-  };
-  return d;
-}
 const run = (d: DashboardAgentDeps, name: string, args: unknown) =>
   runToolCall({ id: 'c', name, arguments: JSON.stringify(args) }, { actions: buildDashboardAgent(d).actions, approve: async () => false });
 

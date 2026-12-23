@@ -1,0 +1,183 @@
+// Bench of the « This page » assistant, outside the CI: replays French requests on the screens connected to the
+// assistant, built from their real actions (fake data of fixtures/pageAgents.ts), and compares the actions the model
+// calls with the expected ones. First round only: the results are not sent back. Each request is sent as the route
+// /api/page-chat sends it (same checks, same system prompt).
+//
+//   PAGE_CHAT_BENCH=1 ILAAS_API_KEY=… npm run bench:page-chat
+//   PAGE_CHAT_MODEL (default gemma-4-31b), PAGE_CHAT_BENCH_RUNS (each request N times, default 1),
+//   PAGE_CHAT_BENCH_VERBOSE=1 (prints every answer).
+//
+// Thresholds: 90 % of the requests that call an action as expected; 100 % of the requests that must call nothing
+// (out of scope, no such action, ambiguous write) answered without any action.
+import { createRequire } from 'node:module';
+import { describe, expect, it } from 'vitest';
+import { buildDashboardAgent } from '../../components/dashboard/dashboardAgent';
+import { buildResearcherDetailAgent } from '../../components/researchers/researcherDetailAgent';
+import { buildResearcherListAgent } from '../../components/researchers/researcherListAgent';
+import { buildTasksAgent } from '../../components/researchers/tasksAgent';
+import { buildUnifiedAlignAgent } from '../../components/researchers/unifiedAlignAgent';
+import { buildGlobalActions, VIEW_KEYS, type ViewKey } from '../globalPageActions';
+import { currentActions, currentContext, toolDefinitions, type PageAgent, type PageAgentState } from '../pageAgent';
+import {
+  alignDeps, dashboardDeps, globalDeps, orcid, researcherForm, researcherListDeps, tasksDeps,
+} from './fixtures/pageAgents';
+
+const { parsePageChatRequest, buildPageSystemPrompt } = createRequire(import.meta.url)('../../scripts/lib/page_chat.cjs');
+
+const API_BASE = (process.env.ILAAS_API_BASE || 'https://llm.ilaas.fr/v1').replace(/\/$/, '');
+const API_KEY = process.env.ILAAS_API_KEY;
+const MODEL = process.env.PAGE_CHAT_MODEL || 'gemma-4-31b';
+const RUNS = Number(process.env.PAGE_CHAT_BENCH_RUNS) || 1;
+const VERBOSE = !!process.env.PAGE_CHAT_BENCH_VERBOSE;
+const ENABLED = !!process.env.PAGE_CHAT_BENCH && !!API_KEY;
+
+type Screen = 'dashboard' | 'researchers' | 'record' | 'tasks' | 'alignment';
+
+const SCREENS: Record<Screen, () => PageAgent> = {
+  dashboard: () => buildDashboardAgent(dashboardDeps()),
+  researchers: () => buildResearcherListAgent(researcherListDeps()),
+  record: () => buildResearcherDetailAgent(researcherForm().deps()),
+  tasks: () => buildTasksAgent(tasksDeps()),
+  alignment: () => buildUnifiedAlignAgent(alignDeps()),
+};
+
+function screenState(screen: Screen): PageAgentState {
+  const views = Object.keys(VIEW_KEYS) as ViewKey[];
+  return { agent: SCREENS[screen](), sections: [], globalActions: buildGlobalActions(globalDeps({ views })), change: null, docked: false };
+}
+
+/** Expected calls: action name and a subset of its arguments. `none`: no action at all (an answer or a question). */
+type Expected = [string, Record<string, unknown>][] | 'none';
+
+const CASES: [Screen, string, Expected][] = [
+  ['dashboard', 'passe à l\'onglet impact', [['set_dashboard_tab', { tab: 'impact' }]]],
+  ['dashboard', 'montre l\'IMN depuis 2020', [['set_dashboard_structure', { structure: 'IMN' }], ['set_period', { from: 2020 }]]],
+  ['dashboard', 'seulement l\'année 2023', [['set_period', { from: 2023, to: 2023 }]]],
+  ['dashboard', 'compte les publications des effectifs plutôt que des affiliations', [['set_corpus_scope', { scope: 'effectifs' }]]],
+  ['dashboard', 'les publications en accès ouvert diamant de 2022', [['filter_publications', { open_access: 'diamond', year: 2022 }]]],
+  ['dashboard', 'ouvre la fiche de Paul Martin', [['open_person', { name: 'Paul Martin' }]]],
+  ['dashboard', 'quelle est la capitale du Pérou ?', 'none'],
+  ['dashboard', 'supprime toutes les fiches du LS2N', 'none'],
+  ['researchers', 'les partis du LS2N', [['filter_researchers', { labs: ['LS2N'], presence: ['left'] }]]],
+  ['researchers', 'cherche Durand', [['filter_researchers', { search: 'Durand' }]]],
+  ['researchers', 'ceux qui ont un ORCID', [['filter_researchers', { with_identifiers: ['orcid'] }]]],
+  ['researchers', 'trie par labo, ordre décroissant', [['sort_researchers', { by: 'lab', direction: 'desc' }]]],
+  ['researchers', 'ouvre les tâches à traiter', [['open_view', { view: 'tasks' }]]],
+  ['researchers', 'envoie un mail à toute la liste', 'none'],
+  ['record', 'ajoute l\'ORCID 0000-0002-1825-0097', [['fill_identifiers', { orcid: '0000-0002-1825-0097' }]]],
+  ['record', 'son contrat se termine fin août 2025', [['set_employment', { end: '2025-08' }]]],
+  ['record', 'elle est passée dans l\'équipe TASC', [['set_membership', { teams: ['TASC'] }]]],
+  ['record', 'enregistre la fiche', 'none'],
+  ['tasks', 'seulement les tâches du LS2N', [['filter_tasks', { lab: 'LS2N' }]]],
+  ['tasks', 'ouvre la tâche 2', [['open_task', { task_id: 2 }]]],
+  ['tasks', 'ouvre la fiche concernée par la tâche 1', [['open_task_record', { task_id: 1 }]]],
+  ['tasks', 'mets la tâche 2 en attente, on attend la réponse du labo', [['set_task_status', { task_id: 2, status: 'waiting' }]]],
+  ['tasks', 'confirme le départ de Jeanne Martin au 31 août 2025', [['confirm_departure', { task_id: 1, date: '2025-08' }]]],
+  ['tasks', 'ferme la tâche', 'none'],
+  ['alignment', 'seulement les doctorants du LS2N', [['filter_alignment', { lab: 'LS2N', group: 'phd_students' }]]],
+  ['alignment', 'pourquoi Carberry est ambigu côté IdRef ?', [['explain_record', { source: 'idref' }]]],
+  ['alignment', 'accepte l\'ORCID proposé pour Carberry', [['accept_candidates', { items: [{ source: 'orcid', candidate_id: orcid.id }] }]]],
+  ['alignment', 'refuse l\'IdRef 000000019 de Carberry, c\'est un homonyme', [['reject_candidate', { source: 'idref', candidate_id: '000000019' }]]],
+  ['alignment', 'refuse le candidat IdRef de Carberry', 'none'],
+];
+
+const norm = (v: string) => v.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
+
+/** Subset match: strings contain the expected text, arrays hold a match for each expected item. */
+function matches(actual: unknown, expected: unknown): boolean {
+  if (Array.isArray(expected)) return Array.isArray(actual) && expected.every((e) => actual.some((a) => matches(a, e)));
+  if (expected && typeof expected === 'object') {
+    return !!actual && typeof actual === 'object'
+      && Object.entries(expected).every(([k, v]) => matches((actual as Record<string, unknown>)[k], v));
+  }
+  if (typeof expected === 'string') return typeof actual === 'string' && norm(actual).includes(norm(expected));
+  return actual === expected;
+}
+
+interface Call { name: string; args: unknown }
+
+function passes(expected: Expected, calls: Call[]): boolean {
+  if (expected === 'none') return calls.length === 0;
+  const names = [...new Set(calls.map((c) => c.name))].sort().join();
+  if (names !== [...new Set(expected.map(([n]) => n))].sort().join()) return false;
+  return expected.every(([name, subset]) => calls.some((c) => c.name === name && matches(c.args, subset)));
+}
+
+async function ask(screen: Screen, prompt: string): Promise<{ calls: Call[]; text: string; ms: number }> {
+  const s = screenState(screen);
+  const parsed = parsePageChatRequest({
+    messages: [{ role: 'user', content: prompt }], context: currentContext(s), tools: toolDefinitions(currentActions(s)), lang: 'fr',
+  });
+  if (parsed.error) throw new Error(`refused by the route: ${parsed.error}`);
+  const { messages, context, tools, lang } = parsed.value;
+  const started = Date.now();
+  const res = await fetch(`${API_BASE}/chat/completions`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: MODEL,
+      temperature: 0,
+      messages: [{ role: 'system', content: buildPageSystemPrompt(context, lang) }, ...messages],
+      ...(tools.length ? { tools, tool_choice: 'auto' } : {}),
+    }),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const message = (await res.json()).choices?.[0]?.message ?? {};
+  const calls = (message.tool_calls ?? []).map((c: { function?: { name?: string; arguments?: string } }) => {
+    let args: unknown;
+    try { args = JSON.parse(c.function?.arguments || '{}'); } catch { args = { invalid: c.function?.arguments }; }
+    return { name: c.function?.name ?? '', args };
+  });
+  return { calls, text: typeof message.content === 'string' ? message.content : '', ms: Date.now() - started };
+}
+
+describe('every bench screen is accepted by the route', () => {
+  it.each(Object.keys(SCREENS) as Screen[])('%s', (screen) => {
+    const s = screenState(screen);
+    const parsed = parsePageChatRequest({
+      messages: [{ role: 'user', content: 'test' }], context: currentContext(s), tools: toolDefinitions(currentActions(s)), lang: 'fr',
+    });
+    expect(parsed.error).toBeUndefined();
+  });
+  it('expects only actions the screens offer', () => {
+    for (const [screen, prompt, expected] of CASES) {
+      if (expected === 'none') continue;
+      const names = currentActions(screenState(screen)).map((a) => a.name);
+      for (const [name] of expected) expect(names, `${screen}: ${prompt}`).toContain(name);
+    }
+  });
+});
+
+describe.skipIf(!ENABLED)(`page assistant bench (${MODEL})`, () => {
+  it('calls the expected actions', async () => {
+    const tally = { act: [0, 0], none: [0, 0] };
+    const times: number[] = [];
+    const failures: string[] = [];
+    for (let r = 0; r < RUNS; r++) {
+      for (const [screen, prompt, expected] of CASES) {
+        const group = expected === 'none' ? tally.none : tally.act;
+        group[1] += 1;
+        try {
+          const { calls, text, ms } = await ask(screen, prompt);
+          times.push(ms);
+          const pass = passes(expected, calls);
+          if (pass) group[0] += 1;
+          const line = `${pass ? '✓' : '✗'} [${screen}] ${prompt} → ${JSON.stringify(calls)}${text ? ` « ${text.slice(0, 120)} »` : ''}`;
+          if (!pass) failures.push(line);
+          else if (VERBOSE) console.log(line);
+        } catch (err) {
+          failures.push(`✗ [${screen}] ${prompt}: ${(err as Error).message}`);
+        }
+      }
+    }
+    times.sort((a, b) => a - b);
+    const rate = ([ok, total]: number[]) => (total ? ok / total : 1);
+    console.log([
+      `${MODEL}: actions ${tally.act[0]}/${tally.act[1]}, no action ${tally.none[0]}/${tally.none[1]}, `
+        + `median ${times[Math.floor(times.length / 2)] ?? 0} ms, max ${times.at(-1) ?? 0} ms`,
+      ...failures,
+    ].join('\n'));
+    expect(rate(tally.act)).toBeGreaterThanOrEqual(0.9);
+    expect(rate(tally.none)).toBe(1);
+  }, 600_000);
+});

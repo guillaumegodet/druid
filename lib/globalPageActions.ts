@@ -60,8 +60,10 @@ export const VIEW_KEYS = {
   structures: ViewState.STRUCTURES_LIST,
   groups: ViewState.GROUPS_LIST,
   alignment: ViewState.UNIFIED_ALIGN,
+  ldap: ViewState.LDAP_ALIGN,
   dashboard: ViewState.DASHBOARD,
   reports: ViewState.REPORTS,
+  admin: ViewState.ADMIN,
 } as const;
 export type ViewKey = keyof typeof VIEW_KEYS;
 
@@ -92,7 +94,8 @@ export function buildGlobalActions(deps: GlobalActionDeps): PageAction[] {
       navigates: true,
       label: t`Open a section`,
       description: 'Opens a section of Druid: follow_up (my follow-up), people (staff list), tasks (to do), structures, ' +
-        'groups, alignment (identifier alignment), dashboard, reports (my reports).',
+        'groups, alignment (identifier alignment), ldap (LDAP alignment: candidates, updates, arrivals and departures), ' +
+        'dashboard, reports (my reports), admin (administration). Only the sections the user may open are offered.',
       kind: 'read',
       params: z.object({ view: z.enum(views) }),
       run: ({ view }) => {

@@ -1,34 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
-  buildResearcherListAgent, describeFilters, type ResearcherListAgentDeps, type ResearcherListLive,
+  buildResearcherListAgent, describeFilters, type ResearcherListAgentDeps,
 } from '../../components/researchers/researcherListAgent';
-import { EMPTY_FILTER_STATE, type ResearcherFilterState } from '../../hooks/useResearcherFilters';
+import { EMPTY_FILTER_STATE } from '../../hooks/useResearcherFilters';
 import { dismissChange, runToolCall, undoChange } from '../pageAgent';
+import { researcherListDeps as deps } from './fixtures/pageAgents';
 
-/** A list whose filters take effect at once, like the screen after its next render. */
-function deps(patch: Partial<ResearcherListAgentDeps> = {}): ResearcherListAgentDeps & { state: ResearcherListLive } {
-  const state: ResearcherListLive = { filters: { ...EMPTY_FILTER_STATE, labs: ['IMN'] }, count: 120, rows: [] };
-  const d = {
-    state,
-    filters: state.filters,
-    applyFilters: vi.fn((f: ResearcherFilterState) => { state.filters = f; state.count = 7; state.rows = [{ name: 'MARTIN Jeanne', lab: 'LS2N', presence: 'PRESENT' }]; }),
-    sort: null,
-    setSort: vi.fn(),
-    count: 120,
-    page: 1,
-    totalPages: 3,
-    rows: [],
-    labs: ['LS2N', 'IMN', 'LMJL'],
-    employers: ['Nantes Université', 'CNRS', 'Inserm'],
-    grades: ['PR', 'MCF', 'DR', 'CR'],
-    teamsOf: (labs: string[]) => (labs.includes('LS2N') ? ['DUKe', 'TASC'] : ['PMN', 'ST2E']),
-    hasPresence: true,
-    hasCareerPath: false,
-    live: () => state,
-    ...patch,
-  };
-  return d;
-}
 const run = (d: ResearcherListAgentDeps, name: string, args: unknown) =>
   runToolCall({ id: 'c', name, arguments: JSON.stringify(args) }, { actions: buildResearcherListAgent(d).actions, approve: async () => false });
 

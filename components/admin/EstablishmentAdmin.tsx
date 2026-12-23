@@ -6,7 +6,7 @@ import { DataLifecycle, type DeletionView } from './DataLifecycle';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { fmtDate } from '../../lib/format';
-import { askConfirm } from '../../lib/confirm';
+import { askConfirm, askText } from '../../lib/confirm';
 import { Tooltip } from '../ui/tooltip';
 import { Card } from '../ui/card';
 import { fieldClass } from '../ui/fieldStyles';
@@ -190,9 +190,14 @@ export const EstablishmentAdmin: React.FC = () => {
                     <td className="py-1.5 pr-3">
                       {owner && !lastOwner ? (
                         <select className={`${inputCls} !w-auto`} value={m.role} disabled={busy} aria-label={t`Role of ${m.email}`}
-                          onChange={(e) => {
+                          onChange={async (e) => {
                             const next = e.target.value as Role;
-                            const scope = next === 'lab' ? labsOf(window.prompt(t`Labs of this account (acronyms, separated by commas)`, m.labScope.join(', ')) || '') : [];
+                            const scope = next === 'lab' ? labsOf(await askText({
+                              title: t`Labs of ${m.email}`,
+                              label: t`Labs of this account (acronyms, separated by commas)`,
+                              initial: m.labScope.join(', '),
+                              required: true,
+                            }) || '') : [];
                             if (next === 'lab' && !scope.length) return;
                             act(() => send('PATCH', `/members/${m.id}`, { role: next, labScope: scope }));
                           }}>

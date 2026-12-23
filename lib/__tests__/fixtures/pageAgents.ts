@@ -1,0 +1,183 @@
+// Fake dependencies of the screens connected to the assistant, shared by their tests and by the bench of the
+// « This page » assistant (pageChatBench.test.ts). Each list, form or filter takes effect at once, like the screen
+// after its next render.
+import { vi } from 'vitest';
+import type { DashboardAgentDeps } from '../../../components/dashboard/dashboardAgent';
+import { buildResearcherDetailAgent, type ResearcherDetailAgentDeps } from '../../../components/researchers/researcherDetailAgent';
+import type { ResearcherListAgentDeps, ResearcherListLive } from '../../../components/researchers/researcherListAgent';
+import type { TaskAgentFilters, TasksAgentDeps } from '../../../components/researchers/tasksAgent';
+import type { AlignAgentFilters, UnifiedAlignAgentDeps } from '../../../components/researchers/unifiedAlignAgent';
+import { EMPTY_FILTER_STATE, type ResearcherFilterState } from '../../../hooks/useResearcherFilters';
+import type { AlignCandidate, IdrefCandidate, PersonAlignRow } from '../../directory/alignments';
+import type { GlobalActionDeps } from '../../globalPageActions';
+import { runToolCall } from '../../pageAgent';
+import { NO_TASK_LAB, type Task } from '../../tasks';
+import type { Affiliation, Researcher, Structure } from '../../../types';
+
+export const person = (firstName: string, lastName: string, lab?: string) =>
+  ({ id: `${firstName}-${lastName}`, firstName, lastName, displayName: `${lastName.toUpperCase()} ${firstName}`,
+    affiliations: lab ? [{ structureName: lab, team: '', startDate: '2020-01-01', isPrimary: true }] : [] }) as unknown as Researcher;
+const structure = (acronym: string, officialName: string) => ({ id: acronym, acronym, officialName }) as unknown as Structure;
+
+export function globalDeps(patch: Partial<GlobalActionDeps> = {}): GlobalActionDeps {
+  return {
+    views: ['people', 'dashboard'],
+    openView: vi.fn(),
+    researchers: [person('Jeanne', 'Martin', 'LS2N'), person('Paul', 'Martin', 'IMN'), person('Élise', 'Lefèvre-Dupont', 'LEMNA')],
+    openResearcher: vi.fn(),
+    structures: [structure('LS2N', 'Laboratoire des sciences du numérique de Nantes'), structure('LS2N-DUKe', 'Équipe DUKe')],
+    openStructure: vi.fn(),
+    helpUrl: (view) => `https://help.example/${view}`,
+    ...patch,
+  };
+}
+
+export function dashboardDeps(patch: Partial<DashboardAgentDeps> = {}): DashboardAgentDeps {
+  const d: DashboardAgentDeps = {
+    slug: 'univ-nantes',
+    slugs: ['univ-nantes', 'ls2n', 'imn', 'groupe-pcm'],
+    groupSlugs: ['groupe-pcm'],
+    structures: [{ acronym: 'LS2N', officialName: 'Laboratoire des sciences du numérique de Nantes' }, { acronym: 'IMN', officialName: 'Institut des matériaux de Nantes Jean Rouxel' }],
+    institution: { slug: 'univ-nantes', label: 'Nantes Université' },
+    structureLabel: 'Nantes Université',
+    loading: false,
+    tab: 'overview',
+    visibleTabs: [{ key: 'overview', label: 'Overview' }, { key: 'impact', label: 'Impact and citations' }, { key: 'list', label: 'Publication list' }],
+    goTo: vi.fn(),
+    range: { start: 2015, end: 2025 },
+    bounds: { min: 2010, max: 2025 },
+    setRange: vi.fn(),
+    scope: 'affiliation',
+    canScopeHeadcount: true,
+    setScope: vi.fn(),
+    setSlug: vi.fn(),
+    listFilters: {},
+    setListFilters: vi.fn(),
+    live: () => ({ loadedSlug: 'univ-nantes', loading: false }),
+    ...patch,
+  };
+  return d;
+}
+
+/** A list whose filters take effect at once, like the screen after its next render. */
+export function researcherListDeps(patch: Partial<ResearcherListAgentDeps> = {}): ResearcherListAgentDeps & { state: ResearcherListLive } {
+  const state: ResearcherListLive = { filters: { ...EMPTY_FILTER_STATE, labs: ['IMN'] }, count: 120, rows: [] };
+  const d = {
+    state,
+    filters: state.filters,
+    applyFilters: vi.fn((f: ResearcherFilterState) => { state.filters = f; state.count = 7; state.rows = [{ name: 'MARTIN Jeanne', lab: 'LS2N', presence: 'PRESENT' }]; }),
+    sort: null,
+    setSort: vi.fn(),
+    count: 120,
+    page: 1,
+    totalPages: 3,
+    rows: [],
+    labs: ['LS2N', 'IMN', 'LMJL'],
+    employers: ['Nantes Université', 'CNRS', 'Inserm'],
+    grades: ['PR', 'MCF', 'DR', 'CR'],
+    teamsOf: (labs: string[]) => (labs.includes('LS2N') ? ['DUKe', 'TASC'] : ['PMN', 'ST2E']),
+    hasPresence: true,
+    hasCareerPath: false,
+    live: () => state,
+    ...patch,
+  };
+  return d;
+}
+
+/** A record form whose setters apply at once, like the screen after its next render. */
+export function researcherForm(patch: Partial<Researcher> = {}) {
+  const state = {
+    researcher: {
+      id: 'martin-j', displayName: 'MARTIN Jeanne', firstName: 'Jeanne', lastName: 'Martin', email: 'jeanne.martin@example.org',
+      birthDate: '1980-01-02', presence: 'PRESENT',
+      identifiers: { idref: '12345678X' },
+      employment: { employer: 'Nantes Université', grade: 'MCF', startDate: '2015-09', fte: 0.8, ldapFields: ['grade'] },
+      affiliations: [],
+      ...patch,
+    } as unknown as Researcher,
+    affiliations: [
+      { structureName: 'LS2N', team: 'DUKe', startDate: '2015', isPrimary: true, membershipType: 'stat_mmb' },
+      { structureName: 'IMN', team: '', startDate: '2020', isPrimary: false },
+    ] as Affiliation[],
+  };
+  const deps = (): ResearcherDetailAgentDeps => ({
+    researcher: state.researcher,
+    affiliations: state.affiliations,
+    unsaved: false,
+    isNew: false,
+    setIdentifiers: (u) => { state.researcher = { ...state.researcher, identifiers: u(state.researcher.identifiers) }; },
+    setEmployment: (u) => { state.researcher = { ...state.researcher, employment: u(state.researcher.employment) }; },
+    setAffiliations: (u) => { state.affiliations = u(state.affiliations); },
+    employerOptions: ['Nantes Université', 'CNRS', 'Centrale Nantes'],
+    teamsFor: (lab) => (lab === 'LS2N' ? ['DUKe', 'TASC', 'SIMS'] : []),
+  });
+  const run = (name: string, args: unknown) =>
+    runToolCall({ id: 'c', name, arguments: JSON.stringify(args) }, { actions: buildResearcherDetailAgent(deps()).actions, approve: async () => false });
+  return { state, deps, run };
+}
+
+export const task = (id: number, patch: Partial<Task> = {}): Task => ({
+  id, cle: `k${id}`, type: 'parcours_depart_confirme', base: 'annuaire', canal: 'interne', titre: `Departure to confirm — Martin Jeanne`,
+  description: 'ORCID and publications say she left.', chercheur: 10 + id, uid_dyna: `jmartin${id}`, nom: 'Martin Jeanne', labo: 'LS2N',
+  lien: '', statut: 'a_faire', assignee: '', priorite: 'normale', origine: 'regle', cree_par: 'job', cree_le: '2026-12-01T08:00:00Z',
+  pris_par: '', pris_le: '', attente_motif: '', fait_par: '', fait_le: '', resolution: '', verifie_le: '', ...patch,
+});
+
+/** A task list whose filters take effect at once, like the screen after its next render. */
+export function tasksDeps(patch: Partial<TasksAgentDeps> = {}): TasksAgentDeps {
+  const rows = [task(1), task(2, { type: 'orcid_absent', titre: 'ORCID missing', statut: 'en_attente', attente_motif: 'asked' })];
+  const state = { filters: { status: 'todo', lab: '', family: '', type: '', query: '' } as TaskAgentFilters, rows };
+  return {
+    light: false,
+    filters: state.filters,
+    applyFilters: vi.fn((f: TaskAgentFilters) => { state.filters = f; state.rows = rows.slice(0, 1); }),
+    labs: ['LS2N', 'IMN', NO_TASK_LAB],
+    families: ['departures', 'contact'],
+    types: ['parcours_depart_confirme', 'rh_depart'],
+    rows,
+    openTask: undefined,
+    openTaskById: vi.fn(),
+    openRecord: vi.fn(),
+    transition: vi.fn(async () => {}),
+    confirmDeparture: vi.fn(async () => {}),
+    departureBlocker: () => '',
+    live: () => state,
+    ...patch,
+  };
+}
+
+export const orcid: AlignCandidate = {
+  id: '0000-0002-1825-0097', url: '', fullName: 'Josiah Carberry', score: 'fort', matchedIds: ['idref'], evidence: ['IdRef in the profile'], ids: {},
+};
+const openalex = (id: string): AlignCandidate => ({ id, url: '', fullName: 'J. Carberry', score: 'moyen', details: ['Brown University'], ids: {} });
+const idref = (ppn: string): IdrefCandidate => ({ ppn, fullName: 'Carberry, Josiah', job: 'Psychoceramics', affiliations: [{ ppn: '1', dates: '1990-', label: 'Brown University' }] });
+
+export const rows: PersonAlignRow[] = [
+  {
+    id: 'G-12', uid: 'jcarberry', displayName: 'CARBERRY Josiah', labo: 'LS2N', group: 'personnel',
+    sources: {
+      orcid: { status: 'strong', fill: [{ candidate: orcid, proposals: [{ field: 'ORCID', label: 'ORCID', after: orcid.id }] }] },
+      openalex: { status: 'ambiguous', existing: ['A5000000001'], ambiguous: { candidates: [openalex('A5000000002'), openalex('A5000000003')] } },
+      idref: { status: 'ambiguous', ambiguous: { candidates: [idref('000000019'), idref('000000027')] } },
+    },
+  },
+  { id: 'G-13', uid: 'mcurie', displayName: 'CURIE Marie', labo: 'IMN', group: 'personnel', sources: { hal: { status: 'conflict', conflicts: [{ reason: 'name', detail: 'Skłodowska' }] } } },
+];
+
+export function alignDeps(patch: Partial<UnifiedAlignAgentDeps> = {}): UnifiedAlignAgentDeps {
+  const state = { filters: { lab: '', group: 'personnel', source: '', family: '' } as AlignAgentFilters, rows };
+  return {
+    filters: state.filters,
+    applyFilters: vi.fn((f: AlignAgentFilters) => { state.filters = f; state.rows = rows.slice(0, 1); }),
+    labs: ['LS2N', 'IMN'],
+    sources: ['idref', 'orcid', 'hal', 'openalex'],
+    rows,
+    counts: { strong: 1, ambiguous: 2, arbitrate: 0, conflicts: 1 },
+    openCell: vi.fn(),
+    openKey: null,
+    apply: vi.fn(async () => 1),
+    reject: vi.fn(async () => true),
+    live: () => state,
+    ...patch,
+  };
+}
