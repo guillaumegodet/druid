@@ -20622,3 +20622,63 @@ msgstr "Remplir le formulaire de tâche"
 
 msgid "task form filled in — not created"
 msgstr "formulaire de tâche rempli — tâche non créée"
+
+msgid "Cancel an import's values"
+msgstr "Annuler les valeurs d'un import"
+
+msgid "End of the former membership: {0}"
+msgstr "Fin de l'ancienne appartenance : {0}"
+
+msgid "Filter the import conflicts"
+msgstr "Filtrer les conflits d'import"
+
+msgid "How many conflicts are left?"
+msgstr "Combien reste-t-il de conflits ?"
+
+msgid "Open a tab of « To process »"
+msgstr "Ouvrir un onglet d'« À traiter »"
+
+msgid "Qualify the memberships"
+msgstr "Qualifier les appartenances"
+
+msgid "Restore a merge"
+msgstr "Restaurer une fusion"
+
+msgid "Settle a source conflict"
+msgstr "Trancher un conflit de source"
+
+msgid "Settle an identifier set aside"
+msgstr "Trancher un identifiant écarté"
+
+msgid "Settle import conflicts"
+msgstr "Trancher des conflits d'import"
+
+msgid "The rows are set aside « to review »: no role changes."
+msgstr "Les lignes sont mises de côté « à revoir » : aucun rôle ne change."
+
+msgid "Which grades are outside the typology?"
+msgstr "Quels grades sont hors typologie ?"
+
+msgid "Which records were merged this week?"
+msgstr "Quelles fiches ont été fusionnées cette semaine ?"
+
+msgid "accepted in the record"
+msgstr "accepté dans la fiche"
+
+msgid "conflicts filtered: {0}"
+msgstr "conflits filtrés : {0}"
+
+msgid "correction kept"
+msgstr "correction gardée"
+
+msgid "keep {0}"
+msgstr "garder {0}"
+
+msgid "kept set aside"
+msgstr "laissé écarté"
+
+msgid "main row"
+msgstr "ligne principale"
+
+msgid "value of the sources"
+msgstr "valeur des sources"

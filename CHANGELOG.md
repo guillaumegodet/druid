@@ -29,6 +29,13 @@ données à exécuter au déploiement).
   « les miennes ») ; après accord, commenter, attribuer, « Je ne sais pas » ou rendre au labo, confirmer le départ d'un
   nouveau docteur, compléter une arrivée, lancer la détection. Il ouvre les départs et les fusions en série, que la
   personne confirme, et remplit le formulaire « Nouvelle tâche » avant de créer la tâche après accord.
+- **L'assistant agit sur les autres onglets d'« À traiter »** : il change d'onglet, résume les valeurs hors
+  référentiel et ouvre la restauration d'une fusion, que la personne confirme. Dans les conflits, il filtre ceux d'un
+  import d'annuaire et tranche ceux affichés ou désignés (garder, prendre l'import, autre valeur), garde une correction
+  manuelle ou revient aux sources, accepte ou laisse écarté un identifiant, chaque fois après accord ; il ouvre
+  l'annulation des valeurs d'un import. Dans le panneau d'une tâche, il qualifie les appartenances après accord et
+  ouvre la fusion ou le changement d'uid. Dates de naissance, nationalités et courriels des conflits ne sont pas
+  envoyés au modèle.
 - **Une voix plus naturelle pour lire les réponses de l'assistant** (instances avec `VOICE=on`) : en français, la
   voix Piper « siwis » remplace la voix du système. Le serveur donne les phonèmes du texte (espeak-ng, ajouté à
   l'image) ; le son est calculé dans le navigateur, avec le modèle servi par Druid (63 Mo, téléchargé une fois, avec

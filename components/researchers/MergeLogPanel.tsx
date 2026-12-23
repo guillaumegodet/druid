@@ -5,6 +5,8 @@ import { GristService, MergeLogEntry } from '../../lib/gristService';
 import { apiErrorText } from '../../lib/apiErrors';
 import { fmtDateTime } from '../../lib/format';
 import { askConfirm } from '../../lib/confirm';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildMergeLogSection } from './todoAgent';
 
 interface MergeLogPanelProps {
   /** After a successful restore (refresh the data / the review). */
@@ -54,6 +56,9 @@ export const MergeLogPanel: React.FC<MergeLogPanelProps> = ({ onRestored, refres
     }
   };
 
+
+  // Offered while the log is open: its entries and « Restore » (the confirmation stays the user's).
+  usePageSection(open ? buildMergeLogSection({ entries, restore: (entry) => { void restore(entry); } }) : null);
 
   return (
     <section>

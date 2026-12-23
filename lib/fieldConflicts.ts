@@ -5,6 +5,7 @@
 import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { translateApiError } from './apiErrors';
+import { originHeaders, type AuditOrigin } from './auditOrigin';
 
 export interface FieldConflict {
   personId: string;
@@ -128,10 +129,14 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 
 export const FieldConflictsApi = {
   list: () => request<{ available: boolean; items: FieldConflict[]; identifiers?: IdentifierConflict[] }>('/api/field-conflicts'),
-  resolveIdentifier: (personId: string, scheme: string, value: string, action: 'keep' | 'accept') =>
-    request<{ ok: true }>('/api/field-conflicts/identifier', { method: 'POST', body: JSON.stringify({ personId, scheme, value, action }) }),
-  resolve: (personId: string, field: string, action: FieldConflictAction, value?: string) =>
-    request<{ ok: true }>('/api/field-conflicts/resolve', { method: 'POST', body: JSON.stringify({ personId, field, action, value }) }),
+  resolveIdentifier: (personId: string, scheme: string, value: string, action: 'keep' | 'accept', origin?: AuditOrigin) =>
+    request<{ ok: true }>('/api/field-conflicts/identifier', {
+      method: 'POST', headers: originHeaders(origin), body: JSON.stringify({ personId, scheme, value, action }),
+    }),
+  resolve: (personId: string, field: string, action: FieldConflictAction, value?: string, origin?: AuditOrigin) =>
+    request<{ ok: true }>('/api/field-conflicts/resolve', {
+      method: 'POST', headers: originHeaders(origin), body: JSON.stringify({ personId, field, action, value }),
+    }),
   imports: () => request<{ available: boolean; items: FieldImport[] }>('/api/field-imports'),
   undoImport: (id: string) => request<{ values: number; persons: number }>(`/api/field-imports/${encodeURIComponent(id)}/undo`, { method: 'POST' }),
 };

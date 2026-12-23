@@ -45,6 +45,7 @@ import { FollowUpBanner } from './components/followUp/FollowUpBanner';
 import { LdapMovesPanel } from './components/researchers/LdapMovesPanel';
 import { blankResearcher } from './lib/ldapPerson';
 import { TasksPage } from './components/researchers/TasksPage';
+import type { QualifyHandler } from './components/researchers/TaskPanel';
 import { isOpenStatus, taskLabKey } from './lib/tasks';
 import type { FollowUpFamily } from './lib/followUpFamilies';
 import type { Task } from './lib/tasks';
@@ -136,6 +137,12 @@ function App() {
     if (ldapDiff) {
       try { setLdapDiff(await GristService.computeLdapDiff()); } catch (e) { console.warn('LDAP diff recompute after merge:', e); }
     }
+  };
+  // « Memberships to qualify » task (TaskPanel): qualifies the rows, then reloads; `origin` when the assistant does it.
+  const qualifyDuplicates: QualifyHandler = async ({ rowIds, principalRowId, mode, endDate }, origin) => {
+    const user = getUserInfo();
+    await GristService.qualifyDoublon({ rowIds, principalRowId, mode, endDate, author: user.preferred_username || user.name || 'druid' }, origin);
+    await afterMergeChange();
   };
   const [structDiff, setStructDiff] = useState<StructuresLdapDiff | null>(null);
   // Unified alignment page (docs/domaines/alignements.md): aggregates IdRef/ORCID/HAL/OpenAlex
@@ -1036,11 +1043,7 @@ function App() {
               </header>
               <TasksPage light state={tasksState} researchers={researchers} me={getUserInfo().preferred_username}
                 onNewTask={() => {}} onOpenResearcher={openTaskResearcher} onResearchersChanged={writable ? afterMergeChange : undefined} structures={structures}
-                onQualify={writable ? async ({ rowIds, principalRowId, mode, endDate }) => {
-                  const user = getUserInfo();
-                  await GristService.qualifyDoublon({ rowIds, principalRowId, mode, endDate, author: user.preferred_username || user.name || 'druid' });
-                  await afterMergeChange();
-                } : undefined} />
+                onQualify={writable ? qualifyDuplicates : undefined} />
             </div>
           );
         }
@@ -1074,11 +1077,7 @@ function App() {
                 setMergeRowIds(pairs[0]);
               } : undefined,
               onResearchersChanged: writable ? afterMergeChange : undefined,
-              onQualify: writable ? async ({ rowIds, principalRowId, mode, endDate }) => {
-                const user = getUserInfo();
-                await GristService.qualifyDoublon({ rowIds, principalRowId, mode, endDate, author: user.preferred_username || user.name || 'druid' });
-                await afterMergeChange();
-              } : undefined,
+              onQualify: writable ? qualifyDuplicates : undefined,
             }}
           />
           </div>

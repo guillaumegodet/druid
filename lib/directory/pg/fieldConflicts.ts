@@ -1,8 +1,10 @@
 // « To process › Source conflicts » (docs/decisions/0010-provenance-par-champ.md): the fields merged by source
 // whose manual correction a source contradicts since it was made, and the three ways to settle one — keep the
 // correction, go back to the sources, type another value. PostgreSQL only; admin routes of server.cjs.
-import { sql, type Transaction } from 'kysely';
+import { type Transaction } from 'kysely';
 import { withActor, type DB, type Db } from '../../db/client';
+import { setAuditAuthor } from '../../db/core';
+import type { AuditOrigin } from '../../auditOrigin';
 import { ApiError } from '../errors';
 import { FieldValueError, MANUAL_SOURCE, MERGED_FIELDS, type DivergenceKind } from '../fieldMerge';
 import { correctFieldValue, dropFieldCorrection, keepFieldCorrection, listFieldConflicts, reprojectField } from './fieldValues';
@@ -55,10 +57,10 @@ export interface FieldImportItem {
   undoneBy: string | null;
 }
 
-/** A transaction audited under `actor`; given a transaction (tests, a job chaining steps), runs in it. */
-const asActor = async <T>(db: Db, actor: string, fn: (trx: Transaction<DB>) => Promise<T>): Promise<T> => {
-  if (!(db as any).isTransaction) return withActor(db, actor, fn);
-  await sql`SELECT set_config('druid.actor', ${actor}, true)`.execute(db);
+/** A transaction audited under `actor` (and `origin`); given a transaction (tests, a job chaining steps), runs in it. */
+const asActor = async <T>(db: Db, actor: string, fn: (trx: Transaction<DB>) => Promise<T>, origin?: AuditOrigin): Promise<T> => {
+  if (!(db as any).isTransaction) return withActor(db, actor, fn, origin);
+  await setAuditAuthor(db, actor, origin);
   return fn(db as unknown as Transaction<DB>);
 };
 
@@ -120,8 +122,8 @@ export const createFieldConflictsStore = (db: Db) => ({
     }).sort((a, b) => a.name.localeCompare(b.name, 'fr') || a.scheme.localeCompare(b.scheme));
   },
 
-  /** Keeps the rejection of an identifier, or accepts the value; audited under `actor`. */
-  async resolveIdentifier(input: { personId?: unknown; scheme?: unknown; value?: unknown; action?: unknown }, actor: string): Promise<void> {
+  /** Keeps the rejection of an identifier, or accepts the value; audited under `actor` and `origin`. */
+  async resolveIdentifier(input: { personId?: unknown; scheme?: unknown; value?: unknown; action?: unknown }, actor: string, origin?: AuditOrigin): Promise<void> {
     const personId = typeof input.personId === 'string' ? input.personId : '';
     const scheme = typeof input.scheme === 'string' ? input.scheme : '';
     const value = typeof input.value === 'string' ? input.value.trim() : '';
@@ -129,7 +131,7 @@ export const createFieldConflictsStore = (db: Db) => ({
     if (!/^[0-9a-f-]{36}$/i.test(personId) || !(PROVENANCE_SCHEMES as readonly string[]).includes(scheme) || !value || !['keep', 'accept'].includes(action)) {
       throw new ApiError(400, 'Invalid source conflict decision');
     }
-    await asActor(db, actor, (trx) => resolveIdentifierConflict(trx, personId, scheme, value, action, actor));
+    await asActor(db, actor, (trx) => resolveIdentifierConflict(trx, personId, scheme, value, action, actor), origin);
   },
 
   /** The latest file and site imports, with the values each still brings. */
@@ -168,8 +170,8 @@ export const createFieldConflictsStore = (db: Db) => ({
     });
   },
 
-  /** Settles one conflict, audited under `actor`. */
-  async resolve(input: { personId?: unknown; field?: unknown; action?: unknown; value?: unknown }, actor: string): Promise<void> {
+  /** Settles one conflict, audited under `actor` and `origin`. */
+  async resolve(input: { personId?: unknown; field?: unknown; action?: unknown; value?: unknown }, actor: string, origin?: AuditOrigin): Promise<void> {
     const personId = typeof input.personId === 'string' ? input.personId : '';
     const field = typeof input.field === 'string' ? input.field : '';
     const action = input.action as FieldConflictAction;
@@ -181,7 +183,7 @@ export const createFieldConflictsStore = (db: Db) => ({
         if (action === 'keep') await keepFieldCorrection(trx, personId, field, actor);
         else if (action === 'drop') await dropFieldCorrection(trx, personId, field);
         else await correctFieldValue(trx, personId, field, input.value, actor);
-      });
+      }, origin);
     } catch (e) {
       if (e instanceof FieldValueError) throw new ApiError(400, e.message);
       throw e;

@@ -20622,3 +20622,63 @@ msgstr "Fill in the task form"
 
 msgid "task form filled in — not created"
 msgstr "task form filled in — not created"
+
+msgid "Cancel an import's values"
+msgstr "Cancel an import's values"
+
+msgid "End of the former membership: {0}"
+msgstr "End of the former membership: {0}"
+
+msgid "Filter the import conflicts"
+msgstr "Filter the import conflicts"
+
+msgid "How many conflicts are left?"
+msgstr "How many conflicts are left?"
+
+msgid "Open a tab of « To process »"
+msgstr "Open a tab of « To process »"
+
+msgid "Qualify the memberships"
+msgstr "Qualify the memberships"
+
+msgid "Restore a merge"
+msgstr "Restore a merge"
+
+msgid "Settle a source conflict"
+msgstr "Settle a source conflict"
+
+msgid "Settle an identifier set aside"
+msgstr "Settle an identifier set aside"
+
+msgid "Settle import conflicts"
+msgstr "Settle import conflicts"
+
+msgid "The rows are set aside « to review »: no role changes."
+msgstr "The rows are set aside « to review »: no role changes."
+
+msgid "Which grades are outside the typology?"
+msgstr "Which grades are outside the typology?"
+
+msgid "Which records were merged this week?"
+msgstr "Which records were merged this week?"
+
+msgid "accepted in the record"
+msgstr "accepted in the record"
+
+msgid "conflicts filtered: {0}"
+msgstr "conflicts filtered: {0}"
+
+msgid "correction kept"
+msgstr "correction kept"
+
+msgid "keep {0}"
+msgstr "keep {0}"
+
+msgid "kept set aside"
+msgstr "kept set aside"
+
+msgid "main row"
+msgstr "main row"
+
+msgid "value of the sources"
+msgstr "value of the sources"

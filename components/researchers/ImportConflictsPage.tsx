@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { RotateCw, Check, Undo2, PenLine, User, AlertTriangle, ExternalLink } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import {
@@ -6,6 +6,9 @@ import {
   type ConflictTable, type ConflictDecision, type ImportConflict,
 } from '../../lib/importConflicts';
 import { apiErrorText } from '../../lib/apiErrors';
+import type { AuditOrigin } from '../../lib/auditOrigin';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildImportConflictsSection, type ImportConflictFilters, type ImportConflictsLive } from './conflictsAgent';
 import { StatCard } from './alignAtoms';
 import { Button } from '../ui/button';
 import { Spinner } from '../ui/spinner';
@@ -74,32 +77,43 @@ export const ImportConflictsPage: React.FC<Props> = ({ tables, onResolved }) => 
     return [...m.values()].sort((a, b) => a[0].person.localeCompare(b[0].person, 'fr'));
   }, [rows]);
 
-  const resolve = async (decisions: ConflictDecision[]) => {
+  // Writes the decisions by batches; throws after reloading the list (the assistant reports the error, the buttons show it).
+  const write = async (decisions: ConflictDecision[], origin?: AuditOrigin) => {
     if (decisions.length === 0) return;
     setBusy(true);
     setError('');
     try {
       for (let i = 0; i < decisions.length; i += RESOLVE_BATCH) {
-        await ImportConflictsApi.resolve(table, decisions.slice(i, i + RESOLVE_BATCH));
+        await ImportConflictsApi.resolve(table, decisions.slice(i, i + RESOLVE_BATCH), origin);
       }
       const done = new Set(decisions.map((d) => d.id));
       setItems((prev) => (prev ?? []).filter((c) => !done.has(c.id)));
       setEditing(null);
       onResolved();
     } catch (e) {
-      setError(apiErrorText(e));
       await load();
+      throw e;
     } finally {
       setBusy(false);
       setPendingBulk(null);
     }
   };
+  const resolve = (decisions: ConflictDecision[]) => write(decisions).catch((e) => setError(apiErrorText(e)));
+
+  const live = useRef<ImportConflictsLive>({ filters: { family: '', field: '', query: '' }, items: null, rows: [] });
+  live.current = { filters: { family: family as ImportConflictFilters['family'], field, query }, items, rows };
+  usePageSection(table ? buildImportConflictsSection({
+    tables, table, setTable,
+    setFilters: (f) => { setFamily(f.family); setField(f.field); setQuery(f.query); },
+    live: () => live.current,
+    resolve: (decisions) => write(decisions, 'assistant'),
+  }) : null);
 
   const recordsCount = new Set((items ?? []).map((c) => c.record)).size;
   const changedCount = (items ?? []).filter((c) => c.changedSinceImport).length;
   const cell = 'px-3 py-2 align-top';
   return (
-    <div>
+    <div data-agent-target="import-conflicts">
       <div className="px-4 md:px-7 pt-2 pb-3 flex flex-wrap items-center gap-2">
         {tables.length > 1 && (
           <NativeSelect value={table} onChange={(e) => setTable(e.target.value)} className="h-9 py-1 text-[13px] w-auto">

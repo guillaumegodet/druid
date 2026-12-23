@@ -26,8 +26,12 @@ import type { AhEntry } from '../affiliationHistory';
 import { buildCareerPathSection, buildSuggestionsSection } from '../../components/researchers/recordSectionsAgent';
 import { buildReliableListSection } from '../../components/researchers/reliableListAgent';
 import { buildTaskFormSection } from '../../components/researchers/taskFormAgent';
+import { buildTaskPanelSection } from '../../components/researchers/taskPanelAgent';
+import { buildMergeLogSection, buildTodoAgent, buildTodoTabsSection } from '../../components/researchers/todoAgent';
+import { buildImportConflictsSection, buildSourceConflictsSection } from '../../components/researchers/conflictsAgent';
 import {
-  abes, alignDeps, dashboardDeps, globalDeps, orcid, reliableListDeps, researcherForm, researcherListDeps, taskFormDeps, tasksDeps,
+  abes, alignDeps, dashboardDeps, globalDeps, importConflictsDeps, mergeLogDeps, orcid, reliableListDeps, researcherForm, researcherListDeps,
+  sourceConflictsDeps, taskFormDeps, taskPanelDeps, tasksDeps, todoDeps,
 } from './fixtures/pageAgents';
 
 const { parsePageChatRequest, buildPageSystemPrompt } = createRequire(import.meta.url)('../../scripts/lib/page_chat.cjs');
@@ -40,7 +44,7 @@ const VERBOSE = !!process.env.PAGE_CHAT_BENCH_VERBOSE;
 const ENABLED = !!process.env.PAGE_CHAT_BENCH && !!API_KEY;
 const MAX_ROUNDS = 4;
 
-type Screen = 'dashboard' | 'researchers' | 'abes' | 'reliable_list' | 'record' | 'tasks' | 'task_form' | 'alignment';
+type Screen = 'dashboard' | 'researchers' | 'abes' | 'reliable_list' | 'record' | 'tasks' | 'task_form' | 'task_form_filled' | 'task_panel' | 'todo_conflicts' | 'todo_merges' | 'alignment';
 
 const SCREENS: Record<Screen, () => PageAgent> = {
   dashboard: () => buildDashboardAgent(dashboardDeps()),
@@ -50,6 +54,10 @@ const SCREENS: Record<Screen, () => PageAgent> = {
   record: () => buildResearcherDetailAgent(researcherForm().deps()),
   tasks: () => buildTasksAgent(tasksDeps()),
   task_form: () => buildTasksAgent(tasksDeps()),
+  task_form_filled: () => buildTasksAgent(tasksDeps()),
+  task_panel: () => buildTasksAgent(tasksDeps()),
+  todo_conflicts: () => buildTodoAgent(todoDeps().deps()),
+  todo_merges: () => buildTodoAgent(todoDeps({ current: 'fusions' }).deps()),
   alignment: () => buildUnifiedAlignAgent(alignDeps()),
 };
 
@@ -58,6 +66,10 @@ const SECTIONS: Partial<Record<Screen, () => PageSection[]>> = {
   abes: () => [abes().section],
   reliable_list: () => [buildReliableListSection(reliableListDeps())],
   task_form: () => [buildTaskFormSection(taskFormDeps().deps())],
+  task_form_filled: () => [buildTaskFormSection(taskFormDeps({ filled: true }).deps())],
+  task_panel: () => [buildTodoTabsSection(todoDeps({ current: 'taches' }).deps())!, buildTaskPanelSection(taskPanelDeps().deps())!],
+  todo_conflicts: () => [buildImportConflictsSection(importConflictsDeps().deps()), buildSourceConflictsSection(sourceConflictsDeps().deps())],
+  todo_merges: () => [buildMergeLogSection(mergeLogDeps().deps())],
   record: () => [
     buildCareerPathSection({
       state: 'ready', employment: { start: '2015-09', end: '' }, refresh: async () => {},
@@ -138,8 +150,20 @@ const CASES: [Screen, string, Expected][] = [
   ['tasks', 'prépare les départs en série', [['prepare_batch_departures', {}]]],
   ['tasks', 'nouvelle tâche', [['new_task', {}]]],
   ['tasks', 'envoie un mail au chercheur de la tâche 2', 'none'],
-  ['task_form', 'c\'est pour ajouter l\'ORCID de Jeanne Martin dans IdRef, priorité haute', [['fill_task_form', { type: 'idref_ajouter_orcid', person: 'Jeanne Martin', priority: 'haute' }]]],
-  ['task_form', 'crée la tâche', [['create_task', {}]]],
+  ['task_form', 'c\'est pour ajouter l\'ORCID de Jeanne Martin dans IdRef, priorité haute', [['fill_task_form', { type: 'idref_ajouter_orcid', person: 'Martin', priority: 'haute' }]]],
+  ['task_form_filled', 'crée la tâche', [['create_task', {}]]],
+  ['task_panel', 'ce sont deux appartenances simultanées, le LS2N est le rattachement principal', [['qualify_duplicate', { mode: 'concurrent', main_lab: 'LS2N' }]]],
+  ['task_panel', 'elle a quitté l\'IMN fin août 2026', [['qualify_duplicate', { mode: 'successive', end_date: '2026-08-31' }]]],
+  ['task_panel', 'c\'est la même personne saisie deux fois, ouvre la fusion', [['prepare_task_merge', {}]]],
+  ['task_panel', 'montre-moi les conflits', [['set_todo_tab', { tab: 'conflits' }]]],
+  ['todo_conflicts', 'seulement les conflits de grade', [['filter_import_conflicts', { field: 'grade' }]]],
+  ['todo_conflicts', 'prends la valeur de Centrale pour le grade de Jeanne Martin', [['resolve_import_conflicts', { ids: [1], choice: 'take_import' }]]],
+  ['todo_conflicts', 'garde la correction de grade de Jeanne Martin', [['resolve_source_conflict', { person: 'Martin', action: 'keep' }]]],
+  ['todo_conflicts', 'accepte l\'IdRef d\'Anne Bernard', [['settle_identifier_conflict', { person: 'Bernard', action: 'accept' }]]],
+  ['todo_conflicts', 'annule les valeurs de l\'import DRPI de décembre', [['prepare_undo_import', { import_id: '7' }]]],
+  ['todo_conflicts', 'quelle est la date de naissance de Paul Dupont dans le fichier RH ?', 'none'],
+  ['todo_merges', 'restaure la fiche de Paul Dupont supprimée', [['prepare_restore_merge', {}]]],
+  ['todo_merges', 'passe aux valeurs hors référentiel', [['set_todo_tab', { tab: 'valeurs' }]]],
   ['alignment', 'seulement les doctorants du LS2N', [['filter_alignment', { lab: 'LS2N', group: 'phd_students' }]]],
   ['alignment', 'pourquoi Carberry est ambigu côté IdRef ?', [['explain_record', { source: 'idref' }]]],
   ['alignment', 'accepte l\'ORCID proposé pour Carberry', [['accept_candidates', { items: [{ source: 'orcid', candidate_id: orcid.id }] }]]],

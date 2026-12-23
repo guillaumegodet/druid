@@ -10,6 +10,13 @@ import type { ReliableListSectionDeps } from '../../../components/researchers/re
 import type { TaskFormSectionDeps, TaskFormValues } from '../../../components/researchers/taskFormAgent';
 import type { TaskAgentFilters, TasksAgentDeps } from '../../../components/researchers/tasksAgent';
 import type { AlignAgentFilters, UnifiedAlignAgentDeps } from '../../../components/researchers/unifiedAlignAgent';
+import type { MergeLogSectionDeps, TodoAgentDeps } from '../../../components/researchers/todoAgent';
+import type { ImportConflictFilters, ImportConflictsSectionDeps, SourceConflictsSectionDeps } from '../../../components/researchers/conflictsAgent';
+import type { TaskPanelSectionDeps } from '../../../components/researchers/taskPanelAgent';
+import type { MergeLogEntry } from '../../gristService';
+import type { ConflictDecision, ConflictFamily, ImportConflict } from '../../importConflicts';
+import type { FieldConflict, FieldImport, IdentifierConflict } from '../../fieldConflicts';
+import type { TodoTab } from '../../navTabs';
 import { EMPTY_FILTER_STATE, type ResearcherFilterState } from '../../../hooks/useResearcherFilters';
 import type { AlignCandidate, IdrefCandidate, PersonAlignRow } from '../../directory/alignments';
 import type { GlobalActionDeps } from '../../globalPageActions';
@@ -212,15 +219,16 @@ export function tasksDeps(patch: Partial<TasksAgentDeps> = {}): TasksAgentDeps {
 }
 
 /** The « New task » form, empty, whose setters apply at once. */
-export function taskFormDeps() {
+/** The « New task » form, empty or `filled` (a researcher and a title: ready to be created). */
+export function taskFormDeps({ filled = false } = {}) {
+  const researchers = [person('Jeanne', 'Martin', 'LS2N'), person('Paul', 'Dupont', 'LS2N'), person('Marie', 'Dupont', 'IMN')];
   const state = {
     values: {
-      type: 'idref_ajouter_orcid', canal: 'correspondant_idref', priority: 'normale', researcher: null,
-      title: '', description: '', link: '', assignee: '',
+      type: 'idref_ajouter_orcid', canal: 'correspondant_idref', priority: 'normale', researcher: filled ? researchers[0] : null,
+      title: filled ? 'Ajouter l\'ORCID dans IdRef' : '', description: '', link: '', assignee: '',
     } as TaskFormValues,
     created: 0,
   };
-  const researchers = [person('Jeanne', 'Martin', 'LS2N'), person('Paul', 'Dupont', 'LS2N'), person('Marie', 'Dupont', 'IMN')];
   const deps = (): TaskFormSectionDeps => ({
     values: state.values,
     set: (v) => { state.values = v; },
@@ -310,4 +318,112 @@ export function reliableListDeps(): ReliableListSectionDeps {
     diff: null,
     fill: (_input, analyse) => (analyse ? reliableListDiff : null),
   };
+}
+
+/** « To process » on the conflicts tab: the four tabs, with their counters. */
+export function todoDeps(patch: Partial<TodoAgentDeps> = {}) {
+  const state = { tab: (patch.current ?? 'conflits') as TodoTab };
+  const deps = (): TodoAgentDeps => ({
+    tabs: [
+      { key: 'taches', label: 'Tâches', count: 12 }, { key: 'conflits', label: 'Conflits', count: 4 },
+      { key: 'valeurs', label: 'Valeurs hors référentiel', count: 9 }, { key: 'fusions', label: 'Journal des fusions' },
+    ],
+    current: state.tab,
+    open: (tab) => { state.tab = tab; },
+    offReference: {
+      records: 9, grades: [{ value: 'MCF HC', count: 5 }], teams: [{ lab: 'LS2N', label: 'Equipe X', count: 3 }],
+      labsWithoutTeams: [{ lab: 'IMN', labels: 1, count: 1 }],
+    },
+    ...patch,
+  });
+  return { state, deps };
+}
+
+const mergeEntry = (id: number, Nom: string, patch: Partial<MergeLogEntry> = {}): MergeLogEntry => ({
+  id, uid_dyna: Nom.toLowerCase().replace(/\W/g, ''), Nom, kept_rowid: 10 + id, dropped_rowid: 20 + id, auteur: 'admin',
+  date: '2026-12-20T10:00:00Z', note: '', restaure: false, restored_rowid: null, ...patch,
+});
+
+/** The merge log: a merge, a deletion, a merge already restored. */
+export function mergeLogDeps() {
+  const restored: number[] = [];
+  const entries = [
+    mergeEntry(1, 'MARTIN Jeanne'), mergeEntry(2, 'DUPONT Paul', { deleted: true, kept_rowid: null }),
+    mergeEntry(3, 'LEROY Luc', { restaure: true, restored_rowid: 33 }),
+  ];
+  return { restored, deps: (): MergeLogSectionDeps => ({ entries, restore: (e) => { restored.push(e.id); } }) };
+}
+
+const importConflict = (id: number, person: string, field: string, current: string, imported: string, family: ConflictFamily = 'RH'): ImportConflict => ({
+  id, record: 100 + id, uid: `u${id}`, person, lab: 'LS2N', family, field, current, imported, remark: '', changedSinceImport: false,
+});
+
+/** The conflicts of the « Centrale » import: grades, a date of birth, an ORCID. The filters apply at once. */
+export function importConflictsDeps() {
+  const items = [
+    importConflict(1, 'MARTIN Jeanne', 'Corps_grade', 'MCF', 'PR'),
+    importConflict(2, 'DUPONT Paul', 'Corps_grade', 'MCF', 'MCF HC'),
+    importConflict(3, 'MARTIN Jeanne', 'DATE_DE_NAISSANCE_JJ_MM_AAAA', '01/02/1980', '02/01/1980'),
+    importConflict(4, 'LEROY Luc', 'ORCID', '', '0000-0002-1825-0097', 'Identifiant'),
+  ];
+  const state = { filters: { family: '', field: '', query: '' } as ImportConflictFilters, items, written: [] as ConflictDecision[][] };
+  const rowsOf = (f: ImportConflictFilters) => state.items.filter((c) => (!f.family || c.family === f.family) && (!f.field || c.field === f.field)
+    && (!f.query || `${c.person} ${c.lab}`.toLowerCase().includes(f.query.toLowerCase())));
+  const deps = (): ImportConflictsSectionDeps => ({
+    tables: [{ id: 'Arbitrage_Centrale', source: 'Centrale', open: state.items.length }],
+    table: 'Arbitrage_Centrale',
+    setTable: () => {},
+    setFilters: (f) => { state.filters = f; },
+    live: () => ({ filters: state.filters, items: state.items, rows: rowsOf(state.filters) }),
+    resolve: async (decisions) => {
+      state.written.push(decisions);
+      const done = new Set(decisions.map((d) => d.id));
+      state.items = state.items.filter((c) => !done.has(c.id));
+    },
+  });
+  return { state, deps };
+}
+
+/** Source conflicts: a grade corrected by hand that the LDAP contradicts, a date of birth, an IdRef set aside, an import. */
+export function sourceConflictsDeps() {
+  const calls: unknown[][] = [];
+  const base = { recordId: 1, uid: 'jmartin', labs: ['LS2N'], correctedBy: 'admin', correctedAt: '2026-11-02T10:00:00Z' };
+  const items: FieldConflict[] = [
+    { ...base, personId: 'p1', name: 'MARTIN Jeanne', field: 'corps_grade', value: 'MCF',
+      conflicts: [{ source: 'ldap', value: 'PR', observedAt: '2026-12-01T00:00:00Z', kind: 'changed_since_manual' }] },
+    { ...base, personId: 'p2', recordId: 2, uid: 'pdupont', name: 'DUPONT Paul', field: 'birth_date', value: '1980-02-01',
+      conflicts: [{ source: 'hr_file', value: '1980-01-02', observedAt: '2026-12-01T00:00:00Z', kind: 'changed_since_manual' }] },
+  ];
+  const identifiers: IdentifierConflict[] = [{
+    personId: 'p3', recordId: 3, uid: 'abernard', name: 'BERNARD Anne', labs: ['IMN'], scheme: 'idref', value: '000000019',
+    kind: 'brought_again', rejectedBy: 'admin', rejectedAt: '2026-10-01T00:00:00Z', sources: [{ source: 'openalex', at: '2026-12-01T00:00:00Z' }],
+  }];
+  const imports: FieldImport[] = [
+    { id: '7', source: 'hr_file', label: 'DRPI 2026-12', createdAt: '2026-12-08T09:00:00Z', createdBy: 'admin', values: 120, persons: 80, undoneAt: null, undoneBy: null },
+  ];
+  const deps = (): SourceConflictsSectionDeps => ({
+    items, identifiers, imports,
+    resolve: async (c, action, value) => { calls.push(['resolve', c.personId, action, value]); },
+    settleIdentifier: async (c, action) => { calls.push(['identifier', c.personId, action]); },
+    confirmUndo: (imp) => { calls.push(['undo', imp.id]); },
+  });
+  return { calls, deps };
+}
+
+/** The panel of a « memberships to qualify » task: two rows of the same person, LS2N (confirmed) and IMN. */
+export function taskPanelDeps(patch: Partial<TaskPanelSectionDeps> = {}) {
+  const calls: unknown[][] = [];
+  const deps = (): TaskPanelSectionDeps => ({
+    taskId: 5,
+    qualifyRows: [
+      { gristRowId: 11, name: 'MARTIN Jeanne', labo: 'IMN', confirmedOn: '' },
+      { gristRowId: 12, name: 'MARTIN Jeanne', labo: 'LS2N', confirmedOn: '2026-10-01' },
+    ],
+    qualify: async (args) => { calls.push(['qualify', args]); },
+    mergePairs: [],
+    openMerge: (rowIds) => { calls.push(['merge', rowIds]); },
+    uidSwitch: null,
+    ...patch,
+  });
+  return { calls, deps };
 }

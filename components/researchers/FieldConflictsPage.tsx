@@ -4,6 +4,9 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { FieldConflictsApi, MERGED_FIELD_LABELS, setAsideLabel, sourceName as fieldSourceName, type FieldConflict, type FieldConflictAction, type FieldImport, type IdentifierConflict } from '../../lib/fieldConflicts';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
+import type { AuditOrigin } from '../../lib/auditOrigin';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildSourceConflictsSection } from './conflictsAgent';
 
 interface Props {
   items: FieldConflict[];
@@ -44,20 +47,21 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
     const name = code.slice(6);
     return t`Alignment ${name}`;
   };
-  const settleIdentifier = async (c: IdentifierConflict, action: 'keep' | 'accept') => {
+  // The writes throw for the assistant, which reports the error; the buttons show it (`showError`).
+  const showError = (p: Promise<void>) => p.catch((e) => setError(e instanceof Error ? e.message : String(e)));
+  const writeIdentifier = async (c: IdentifierConflict, action: 'keep' | 'accept', origin?: AuditOrigin) => {
     const k = `id:${c.personId}|${c.scheme}|${c.value}`;
     setBusy(k);
     setError('');
     try {
-      await FieldConflictsApi.resolveIdentifier(c.personId, c.scheme, c.value, action);
+      await FieldConflictsApi.resolveIdentifier(c.personId, c.scheme, c.value, action, origin);
       await onReload();
       onResolved();
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(null);
     }
   };
+  const settleIdentifier = (c: IdentifierConflict, action: 'keep' | 'accept') => showError(writeIdentifier(c, action));
   const undo = async (imp: FieldImport) => {
     setBusy(`import:${imp.id}`);
     setError('');
@@ -78,20 +82,26 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
   const keyOf = (c: FieldConflict) => `${c.personId}|${c.field}`;
   const day = (iso: string | null) => (iso ? iso.slice(0, 10) : '');
 
-  const act = async (c: FieldConflict, action: FieldConflictAction, value?: string) => {
+  const write = async (c: FieldConflict, action: FieldConflictAction, value?: string, origin?: AuditOrigin) => {
     setBusy(keyOf(c));
     setError('');
     try {
-      await FieldConflictsApi.resolve(c.personId, c.field, action, value);
+      await FieldConflictsApi.resolve(c.personId, c.field, action, value, origin);
       setEditing(null);
       await onReload();
       onResolved();
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(null);
     }
   };
+  const act = (c: FieldConflict, action: FieldConflictAction, value?: string) => showError(write(c, action, value));
+
+  usePageSection(buildSourceConflictsSection({
+    items, identifiers, imports,
+    resolve: (c, action, value) => write(c, action, value, 'assistant'),
+    settleIdentifier: (c, action) => writeIdentifier(c, action, 'assistant'),
+    confirmUndo: (imp) => { setConfirming(imp.id); setUndoneNote(''); },
+  }));
   const refresh = async () => {
     setLoading(true);
     try { await onReload(); } finally { setLoading(false); }
@@ -224,7 +234,7 @@ export const FieldConflictsPage: React.FC<Props> = ({ items, identifiers = [], o
                 const undoneOn = imp.undoneAt ? imp.undoneAt.slice(0, 10) : '';
                 const undoneBy = imp.undoneBy ?? '';
                 return (
-                  <div key={imp.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-border bg-white/40 dark:bg-white/[.04] px-3 py-2 text-[12px]">
+                  <div key={imp.id} data-agent-target={`field-import-${imp.id}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-border bg-white/40 dark:bg-white/[.04] px-3 py-2 text-[12px]">
                     <span className="font-semibold text-foreground">{imp.label || fieldSourceName(i18n, imp.source)}</span>
                     <span className="px-1.5 py-0.5 rounded-sm text-[11px] bg-violet/10 text-violet dark:bg-violet-light/15 dark:text-violet-light">{fieldSourceName(i18n, imp.source)}</span>
                     <span className="text-muted-foreground"><Trans>{when} by {who}</Trans></span>

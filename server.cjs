@@ -2642,7 +2642,7 @@ app.post('/api/field-conflicts/resolve', requireSuperAdmin, async (req, res) => 
   const store = storage().fieldConflicts;
   if (!store) return res.status(501).json({ error: 'Source conflicts need the PostgreSQL storage' });
   try {
-    await store.resolve(req.body || {}, req.session.user.preferred_username);
+    await store.resolve(req.body || {}, req.session.user.preferred_username, originOfRequest(req));
     res.json({ ok: true });
   } catch (e) {
     if (!e.status) console.error('[field-conflicts] resolve failed:', e.message);
@@ -2655,7 +2655,7 @@ app.post('/api/field-conflicts/identifier', requireSuperAdmin, async (req, res) 
   const store = storage().fieldConflicts;
   if (!store) return res.status(501).json({ error: 'Source conflicts need the PostgreSQL storage' });
   try {
-    await store.resolveIdentifier(req.body || {}, req.session.user.preferred_username);
+    await store.resolveIdentifier(req.body || {}, req.session.user.preferred_username, originOfRequest(req));
     res.json({ ok: true });
   } catch (e) {
     if (!e.status) console.error('[field-conflicts] identifier failed:', e.message);

@@ -23,8 +23,11 @@ import { TaskEmailPanel } from './TaskEmailPanel';
 import { TaskFollowUpActions } from './TaskFollowUpActions';
 import { Tooltip } from '../ui/tooltip';
 import { Input } from '../ui/input';
+import { usePageSection } from '../../hooks/usePageAgent';
+import type { AuditOrigin } from '../../lib/auditOrigin';
+import { buildTaskPanelSection } from './taskPanelAgent';
 
-export type QualifyHandler = (args: { rowIds: number[]; principalRowId?: number; mode: QualifyMode; endDate?: string }) => Promise<void>;
+export type QualifyHandler = (args: { rowIds: number[]; principalRowId?: number; mode: QualifyMode; endDate?: string }, origin?: AuditOrigin) => Promise<void>;
 /** Rows of a person to qualify: one loaded record per unqualified directory row (lib/directory/people.ts groupQualifiedRows). */
 export type QualifyRow = { gristRowId: number; name: string; labo: string; confirmedOn: string };
 
@@ -121,14 +124,26 @@ export const TaskPanel: React.FC<Props> = ({
     setConfirmSwitch(false);
     onUidSwitched?.();
   });
-  const qualify = (args: { mode: QualifyMode; principalRowId?: number; endDate?: string }) => run(async () => {
-    await onQualify!({ rowIds: qualifyRows.map((r) => r.gristRowId), ...args });
+  // Qualifies the rows then closes the task; `origin` for the assistant (throws: the assistant reports the error).
+  const qualifyRowsOf = async (args: { mode: QualifyMode; principalRowId?: number; endDate?: string }, origin?: AuditOrigin) => {
+    await onQualify!({ rowIds: qualifyRows.map((r) => r.gristRowId), ...args }, origin);
     const main = qualifyRows.find((r) => r.gristRowId === args.principalRowId);
     await onTransition(task.id, 'fait', {
       resolution: args.mode === 'a_revoir' ? t`Set aside (to review)` : args.mode === 'concomitant'
         ? t`Concurrent affiliations, main row ${main?.labo || '∅'}` : t`Successive affiliations, main row ${main?.labo || '∅'}`,
-    });
-  });
+    }, origin);
+  };
+  const qualify = (args: { mode: QualifyMode; principalRowId?: number; endDate?: string }) => run(() => qualifyRowsOf(args));
+
+  usePageSection(buildTaskPanelSection({
+    taskId: task.id,
+    qualifyRows: primary === 'qualify' && canQualify ? qualifyRows : [],
+    qualify: primary === 'qualify' && canQualify && !busy ? (args) => qualifyRowsOf(args, 'assistant') : undefined,
+    mergePairs: primary === 'merge' ? mergePairs : [],
+    openMerge: (primary === 'merge' || (primary === 'qualify' && qualifyRows.length === 2)) ? onMerge : undefined,
+    uidSwitch: primary === 'uid_switch' && uidSwitch ? { from: switchFrom, to: switchTo } : null,
+    confirmUidSwitch: primary === 'uid_switch' && !busy ? () => setConfirmSwitch(true) : undefined,
+  }));
   const needsText = (s: TaskStatus) => s === 'en_attente' || s === 'fait' || s === 'abandonnee';
   const changeStatus = (s: TaskStatus) => (needsText(s) ? setPending({ statut: s }) : run(() => onTransition(task.id, s)));
   const confirmPending = () => {
@@ -152,7 +167,7 @@ export const TaskPanel: React.FC<Props> = ({
   );
 
   return (
-    <div className="space-y-4 text-[13px]">
+    <div className="space-y-4 text-[13px]" data-agent-target="task-panel">
       <div className="flex items-center gap-2 text-[12px] font-semibold text-muted-foreground">
         <span className="truncate">{family ? familyLabel(family) : typeLabel}</span>
         {position && <span className="whitespace-nowrap">· {position.index + 1} / {position.total}</span>}

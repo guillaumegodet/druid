@@ -26,6 +26,7 @@ ne quitte l'ordinateur. Décision : [0018](../decisions/0018-assistant-agit-dans
 | `components/researchers/recordSectionsAgent.ts` | sections de la fiche : parcours (signaux, recalcul) et suggestions (tâche, masquer) |
 | `components/researchers/recordChanges.ts` | ce que changerait l'enregistrement d'une fiche, champ par champ (carte d'accord, champs non enregistrés) |
 | `components/researchers/tasksAgent.ts`, `taskFormAgent.ts` | À traiter et Mon suivi : filtres, explication ; après accord statut, commentaire, attribution, passage de main, départ, arrivée complétée, détection ; départs et fusions en série préparés ; formulaire « Nouvelle tâche » (remplir, créer après accord) |
+| `components/researchers/todoAgent.ts`, `conflictsAgent.ts`, `taskPanelAgent.ts` | À traiter, autres onglets : onglets (écran hors « Tâches », section sur « Tâches »), valeurs hors référentiel, restauration d'une fusion préparée ; conflits d'import et de source tranchés après accord (date de naissance, nationalité, courriel masqués), annulation d'un import préparée ; panneau d'une tâche : qualification après accord, fusion et changement d'uid préparés |
 | `components/researchers/unifiedAlignAgent.ts` | alignement des identifiants : filtres, explication, acceptation, rejet |
 | `components/chat/PageChat.tsx`, `PageActionCard.tsx`, `PageChangeBanner.tsx` | conversation, carte de chaque action (accord), bandeau « Annuler » |
 | `lib/auditOrigin.ts`, `lib/db/core.ts` (`setAuditAuthor`) | en-tête `X-Druid-Origin: assistant`, recopié dans `audit_log.origin` |
@@ -141,7 +142,8 @@ Le moteur WebAssembly d'onnxruntime (27 Mo) ne passe pas par `dist/` : `vite.con
 - `pageAgent.test.ts`, `pageChat.test.ts`, `pageChatServer.test.ts`, `globalPageActions.test.ts`,
   `pageActionParams.test.ts` : mécanique des actions, des tours et du relais.
 - `dashboardAgent.test.ts`, `researcherListAgent.test.ts`, `listDialogsAgent.test.ts`, `researcherDetailAgent.test.ts`,
-  `recordSectionsAgent.test.ts`, `tasksAgent.test.ts`, `taskFormAgent.test.ts`, `unifiedAlignAgent.test.ts` : actions de chaque écran.
+  `recordSectionsAgent.test.ts`, `tasksAgent.test.ts`, `taskFormAgent.test.ts`, `todoAgent.test.ts`, `conflictsAgent.test.ts`,
+  `taskPanelAgent.test.ts`, `unifiedAlignAgent.test.ts` : actions de chaque écran.
 - `recordHistory.test.ts`, `recordHistory.integration.test.ts` : historique de la fiche et origine.
 - `speechInput.test.ts`, `voiceModels.test.ts`, `speechOutput.test.ts` : mode vocal.
 - `pageChatBench.test.ts` : banc d'essai du modèle. En CI, il vérifie seulement que chaque écran passe les contrôles
