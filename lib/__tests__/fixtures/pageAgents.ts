@@ -286,7 +286,7 @@ export function alignDeps(patch: Partial<UnifiedAlignAgentDeps> = {}): UnifiedAl
 }
 
 /** Estimate of « Search everywhere… » for the filtered scope: Scopus beyond its weekly budget at full size. */
-export const ALIGN_ESTIMATE: AlignEstimate = {
+const ALIGN_ESTIMATE: AlignEstimate = {
   mode: 'search',
   sources: {
     idref: { eligible: 40, pending: 12, unit: { requests: 3 } },
