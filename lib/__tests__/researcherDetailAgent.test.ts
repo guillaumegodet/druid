@@ -84,7 +84,8 @@ describe('researcher record agent', () => {
 
   it('prefills the HDR, adds, removes and promotes memberships', async () => {
     const f = form();
-    expect((await f.run('set_hdr', { hdr: true, year: '2019' })).status).toBe('done');
+    expect((await f.run('set_employment', { hdr: true, hdr_year: '2019', no_research_duty: true })).status).toBe('done');
+    expect(f.state.researcher.employment.noResearchDuty).toBe(true);
     expect(f.state.researcher.nuFields).toMatchObject({ hdr: true, hdrYear: '2019' });
     expect((await f.run('add_membership', { lab: 'ls2n' })).error).toMatch(/already has a current membership in LS2N/);
     expect((await f.run('add_membership', { lab: 'lmjl', type: 'associate', start: '2024', primary: true })).status).toBe('done');
@@ -162,5 +163,44 @@ describe('researcher record agent', () => {
     const context = buildResearcherDetailAgent(f.deps()).getContext();
     expect(context.unsaved_fields).toEqual(['Nationality']);
     expect(JSON.stringify(context)).not.toMatch(/française/);
+  });
+
+  it('confirms a saved membership or declares a departure, written at once after approval', async () => {
+    const f = form();
+    expect((await f.run('confirm_membership', {}, true)).error).toMatch(/several current memberships \(LS2N, IMN\): name the lab/);
+    const denied = await f.run('confirm_membership', { lab: 'imn', source: 'enquête 2026' });
+    expect(denied.status).toBe('denied');
+    expect(denied.preview?.changes?.[0]).toMatchObject({ field: 'IMN: confirmation', before: '—' });
+    const confirmed = await f.run('confirm_membership', { lab: 'imn', source: 'enquête 2026' }, true);
+    expect(confirmed.output).toMatchObject({ lab: 'IMN' });
+    expect(f.state.written[0]).toMatchObject({ recordId: 42, confirmation: { source: 'enquête 2026', by: 'gestionnaire' } });
+    expect((await f.run('confirm_membership', { lab: 'LS2N', departure_date: '2014' }, true)).error).toMatch(/before the start/);
+    expect((await f.run('confirm_membership', { lab: 'LS2N', departure_date: '2025-08' }, true)).output).toEqual({ lab: 'LS2N', end_date: '2025-08' });
+    expect(f.state.written[1]).toEqual({ recordId: 41, endDate: '2025-08' });
+  });
+
+  it('goes back to the sources of a field corrected by hand only, without sending a personal value', async () => {
+    const manual = { source: 'manual', refinedBy: null, conflicts: 0 };
+    const none = buildResearcherDetailAgent(form().deps()).actions.map((a) => a.name);
+    expect(none).not.toContain('back_to_sources');
+    const f = form({ fieldProvenance: { grade: manual, birthDate: manual } });
+    const action = buildResearcherDetailAgent(f.deps()).actions.find((a) => a.name === 'back_to_sources')!;
+    expect(action.params.safeParse({ field: 'employer' }).success).toBe(false);
+    expect((await f.run('back_to_sources', { field: 'grade' }, true)).output).toEqual({ field: 'grade', back_to_sources: true, value: 'PR' });
+    expect(f.state.researcher.employment.grade).toBe('PR');
+    expect(f.state.researcher.fieldProvenance?.grade?.source).toBe('ldap');
+    const birth = await f.run('back_to_sources', { field: 'birth_date' }, true);
+    expect(JSON.stringify(birth.output)).not.toMatch(/1979/);
+    expect(f.state.dropped).toEqual(['corps_grade', 'birth_date']);
+  });
+
+  it('confirms a research duty to verify, and opens the task form', async () => {
+    expect(buildResearcherDetailAgent(form().deps()).actions.map((a) => a.name)).not.toContain('confirm_research_duty');
+    const f = form({}, { dutyToVerify: true });
+    expect((await f.run('confirm_research_duty', {}, true)).status).toBe('done');
+    expect(f.state.dutyConfirmed).toBe(1);
+    const report = await f.run('report_correction', {});
+    expect(report.status).toBe('done');
+    expect(f.state.reported).toBe(1);
   });
 });

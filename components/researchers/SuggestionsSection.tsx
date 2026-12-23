@@ -7,11 +7,13 @@ import { affiliationHistoryKey } from '../../lib/affiliationHistory';
 import { SuggestionsApi, suggestionDetail, suggestionLink, type Suggestion, type SuggestionsResponse } from '../../lib/suggestions';
 import { buildTaskEmail, mailtoUrl } from '../../lib/taskEmailTemplates';
 import { copyToClipboard } from '../../lib/clipboard';
-import { getUserInfo } from '../../lib/auth';
+import { getUserInfo, hasCapability } from '../../lib/auth';
 import { Button, buttonVariants } from '../ui/button';
 import { Card } from '../ui/card';
 import { Input } from '../ui/input';
 import { Textarea } from '../ui/textarea';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildSuggestionsSection } from './recordSectionsAgent';
 
 // « Suggestions de l'établissement » of the researcher record (docs/domaines/binomes-reseau.md):
 // at most five concrete actions on the researcher's identifiers, computed server-side from the record, the
@@ -121,13 +123,21 @@ export const SuggestionsSection: React.FC<{ researcher: Researcher }> = ({ resea
   }, [key]);
   useEffect(() => { load(); }, [load]);
 
-  const act = async (s: Suggestion, action: 'task' | 'dismiss', extra: { reason?: string } = {}) => {
+  /** Creates the task of a suggestion or hides it, then reloads; throws on failure (the assistant reports it). */
+  const write = async (s: Suggestion, action: 'task' | 'dismiss', extra: { reason?: string } = {}) => {
     if (!key) return;
+    await SuggestionsApi.act(key, s.id, action, { ...extra, description: suggestionDetail(s) });
+    await load();
+  };
+  const act = async (s: Suggestion, action: 'task' | 'dismiss', extra: { reason?: string } = {}) => {
     setBusy(s.id);
-    try { await SuggestionsApi.act(key, s.id, action, { ...extra, description: suggestionDetail(s) }); await load(); setDismissFor(null); setReason(''); }
+    try { await write(s, action, extra); setDismissFor(null); setReason(''); }
     catch (e) { setError(apiErrorText(e)); }
     finally { setBusy(null); }
   };
+  const shown = data?.suggestions || [];
+  usePageSection(key && shown.length && hasCapability('HAS_PAGE_CHAT')
+    ? buildSuggestionsSection({ suggestions: shown, canAct: !!data?.viewer.canAct, act: write }) : null);
 
   if (!key || (!data && !error)) return null;
   const list = data?.suggestions || [];
@@ -136,7 +146,7 @@ export const SuggestionsSection: React.FC<{ researcher: Researcher }> = ({ resea
   const hidden = data?.hidden || 0;
 
   return (
-    <Card className="p-5 flex flex-col gap-3">
+    <Card className="p-5 flex flex-col gap-3" data-agent-target="researcher-suggestions">
       <div className="flex flex-col gap-0.5">
         <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
           <Lightbulb className="w-4 h-4" /> {self ? <Trans>Suggestions of the institution for you</Trans> : <Trans>Suggestions of the institution</Trans>}

@@ -96,8 +96,9 @@ export const DirectoryApi = {
   labsOfUid: (uid: string): Promise<string[]> => fetchItems<string>(`people/uid/${encodeURIComponent(uid)}/labs`),
 
   // ── Writes (lot 2 a) ───────────────────────────────────────────────────
-  createPerson: (researcher: Researcher): Promise<{ recordId: number }> => send('POST', 'people', researcher),
-  updatePerson: (recordId: number, researcher: Researcher): Promise<unknown> => send('PUT', `people/${recordId}`, researcher),
+  createPerson: (researcher: Researcher, origin?: AuditOrigin): Promise<{ recordId: number }> => send('POST', 'people', researcher, origin),
+  updatePerson: (recordId: number, researcher: Researcher, origin?: AuditOrigin): Promise<unknown> =>
+    send('PUT', `people/${recordId}`, researcher, origin),
   /** Sources of the fields merged by source of a record (PostgreSQL, docs/decisions/0010-provenance-par-champ.md). */
   fieldSources: (recordId: number) =>
     fetchJson<{ fields: Record<string, { value: string | null; source: string | null; sources: FieldSourceDetail[] }> }>(`people/${recordId}/field-sources`),
@@ -111,12 +112,12 @@ export const DirectoryApi = {
   /** Changes of a record, newest first (PostgreSQL audit log); the page assistant's ones are marked. */
   history: (recordId: number) => fetchJson<{ entries: HistoryEntry[] }>(`people/${recordId}/history`).then((d) => d.entries),
   /** « Back to the sources »: removes the manual correction of a merged field (birth_date, corps_grade). */
-  dropFieldCorrection: (recordId: number, field: string) =>
-    send<{ value: string | null; provenance: FieldProvenance }>('POST', `people/${recordId}/field-sources/${encodeURIComponent(field)}/drop`),
+  dropFieldCorrection: (recordId: number, field: string, origin?: AuditOrigin) =>
+    send<{ value: string | null; provenance: FieldProvenance }>('POST', `people/${recordId}/field-sources/${encodeURIComponent(field)}/drop`, undefined, origin),
   setGroups: (entries: { recordId: number; groups: string[] }[]): Promise<unknown> => send('PATCH', 'people/groups', { entries }),
   /** « Sans obligation de recherche » ticked (true) or unticked (false) by hand on several records → persons updated. */
-  setNoResearchDuty: (recordIds: number[], value: boolean) =>
-    send<{ updated: number }>('PATCH', 'people/no-research-duty', { recordIds, value }),
+  setNoResearchDuty: (recordIds: number[], value: boolean, origin?: AuditOrigin) =>
+    send<{ updated: number }>('PATCH', 'people/no-research-duty', { recordIds, value }, origin),
   setOpenalexId: (recordId: number, openalexId: string): Promise<unknown> =>
     send('PATCH', `people/${recordId}/openalex-id`, { openalexId }),
   confirmMemberships: async (entries: MembershipListEntry[], origin?: AuditOrigin): Promise<number> =>

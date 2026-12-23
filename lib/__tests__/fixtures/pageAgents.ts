@@ -12,7 +12,7 @@ import type { AlignCandidate, IdrefCandidate, PersonAlignRow } from '../../direc
 import type { GlobalActionDeps } from '../../globalPageActions';
 import { runToolCall } from '../../pageAgent';
 import { NO_TASK_LAB, type Task } from '../../tasks';
-import type { Affiliation, Researcher, Structure } from '../../../types';
+import type { Affiliation, MembershipListEntry, Researcher, Structure } from '../../../types';
 
 export const person = (firstName: string, lastName: string, lab?: string) =>
   ({ id: `${firstName}-${lastName}`, firstName, lastName, displayName: `${lastName.toUpperCase()} ${firstName}`,
@@ -85,20 +85,26 @@ export function researcherListDeps(patch: Partial<ResearcherListAgentDeps> = {})
 }
 
 /** A record form whose setters apply at once, like the screen after its next render. */
-export function researcherForm(patch: Partial<Researcher> = {}, options: { saves?: boolean; canDelete?: boolean } = {}) {
+export function researcherForm(
+  patch: Partial<Researcher> = {},
+  options: { saves?: boolean; canDelete?: boolean; dutyToVerify?: boolean } = {},
+) {
   const affiliations = [
-    { structureName: 'LS2N', team: 'DUKe', startDate: '2015', isPrimary: true, membershipType: 'stat_mmb' },
-    { structureName: 'IMN', team: '', startDate: '2020', isPrimary: false },
+    { structureName: 'LS2N', team: 'DUKe', startDate: '2015', isPrimary: true, membershipType: 'stat_mmb', gristRowId: 41 },
+    { structureName: 'IMN', team: '', startDate: '2020', isPrimary: false, gristRowId: 42 },
   ] as Affiliation[];
   const loaded = {
     id: 'martin-j', displayName: 'MARTIN Jeanne', firstName: 'Jeanne', lastName: 'Martin', email: 'jeanne.martin@example.org',
-    birthDate: '1980-01-02', presence: 'PRESENT', civility: 'F',
+    birthDate: '1980-01-02', presence: 'PRESENT', civility: 'F', gristRowId: 41,
     identifiers: { idref: '12345678X' },
     employment: { employer: 'Nantes Université', grade: 'MCF', startDate: '2015-09', fte: 0.8, ldapFields: ['grade'] },
     affiliations,
     ...patch,
   } as unknown as Researcher;
-  const state = { researcher: loaded, affiliations, saved: 0, exported: 0, deleteNote: null as string | null };
+  const state = {
+    researcher: loaded, affiliations, saved: 0, exported: 0, deleteNote: null as string | null,
+    written: [] as MembershipListEntry[], dropped: [] as string[], dutyConfirmed: 0, reported: 0,
+  };
   const deps = (): ResearcherDetailAgentDeps => ({
     researcher: state.researcher,
     affiliations: state.affiliations,
@@ -113,6 +119,11 @@ export function researcherForm(patch: Partial<Researcher> = {}, options: { saves
     save: async () => { state.saved += 1; return options.saves ?? true; },
     exportPdf: () => { state.exported += 1; },
     openDelete: options.canDelete === false ? undefined : (note) => { state.deleteNote = note; },
+    confirmMemberships: async (entries) => { state.written.push(...entries); },
+    confirmedBy: 'gestionnaire',
+    dropCorrection: async (field) => { state.dropped.push(field); return { value: field === 'corps_grade' ? 'PR' : '1979', provenance: { source: 'ldap', refinedBy: null, conflicts: 0 } }; },
+    confirmResearchDuty: options.dutyToVerify ? async () => { state.dutyConfirmed += 1; } : undefined,
+    reportTask: () => { state.reported += 1; },
   });
   const run = (name: string, args: unknown, approve = false) =>
     runToolCall({ id: 'c', name, arguments: JSON.stringify(args) }, { actions: buildResearcherDetailAgent(deps()).actions, approve: async () => approve });

@@ -20,7 +20,10 @@ import { buildUnifiedAlignAgent } from '../../components/researchers/unifiedAlig
 import { buildGlobalActions, VIEW_KEYS, type ViewKey } from '../globalPageActions';
 import {
   currentActions, currentContext, runToolCall, toolDefinitions, toolResultContent, type PageAction, type PageAgent, type PageAgentState,
+  type PageSection,
 } from '../pageAgent';
+import type { AhEntry } from '../affiliationHistory';
+import { buildCareerPathSection, buildSuggestionsSection } from '../../components/researchers/recordSectionsAgent';
 import {
   alignDeps, dashboardDeps, globalDeps, orcid, researcherForm, researcherListDeps, tasksDeps,
 } from './fixtures/pageAgents';
@@ -45,9 +48,24 @@ const SCREENS: Record<Screen, () => PageAgent> = {
   alignment: () => buildUnifiedAlignAgent(alignDeps()),
 };
 
+/** Sections mounted on a screen: the career path and the suggestions of the record. */
+const SECTIONS: Partial<Record<Screen, () => PageSection[]>> = {
+  record: () => [
+    buildCareerPathSection({
+      state: 'ready', employment: { start: '2015-09', end: '' }, refresh: async () => {},
+      entry: { computedAt: '2026-12-20T03:00:00Z', signals: [{ type: 'depart_observe', strength: 'strong', date: '2024', destination: 'Université de Lille' }] } as unknown as AhEntry,
+    }),
+    buildSuggestionsSection({
+      suggestions: [{ id: 'orcid_creer', priority: 1, rank: 1, taskType: 'orcid_absent', data: {}, task: null }], canAct: true, act: async () => {},
+    }),
+  ],
+};
+
 function screenState(screen: Screen): PageAgentState {
   const views = Object.keys(VIEW_KEYS) as ViewKey[];
-  return { agent: SCREENS[screen](), sections: [], globalActions: buildGlobalActions(globalDeps({ views })), change: null, docked: false };
+  return {
+    agent: SCREENS[screen](), sections: SECTIONS[screen]?.() ?? [], globalActions: buildGlobalActions(globalDeps({ views })), change: null, docked: false,
+  };
 }
 
 /** Expected calls: action name and a subset of its arguments. `none`: no action at all (an answer or a question). */
@@ -78,6 +96,12 @@ const CASES: [Screen, string, Expected][] = [
   ['record', 'exporte la fiche en PDF', [['export_record_pdf', {}]]],
   ['record', 'supprime cette fiche, c\'est un doublon', [['prepare_delete_record', {}]]],
   ['record', 'retire son appartenance', 'none'],
+  ['record', 'confirme son appartenance à l\'IMN, d\'après l\'enquête 2026', [['confirm_membership', { lab: 'IMN' }]]],
+  ['record', 'déclare son départ du LS2N au 31 août 2025', [['confirm_membership', { lab: 'LS2N', departure_date: '2025-08' }]]],
+  ['record', 'signale une correction à faire sur son IdRef', [['report_correction', {}]]],
+  ['record', 'recalcule son parcours', [['refresh_career_path', {}]]],
+  ['record', 'crée la tâche pour la suggestion ORCID', [['act_on_suggestion', { suggestion: 'orcid_creer', action: 'create_task' }]]],
+  ['record', 'son parcours indique-t-il un départ ?', 'none'],
   ['tasks', 'seulement les tâches du LS2N', [['filter_tasks', { lab: 'LS2N' }]]],
   ['tasks', 'ouvre la tâche 2', [['open_task', { task_id: 2 }]]],
   ['tasks', 'ouvre la fiche concernée par la tâche 1', [['open_task_record', { task_id: 1 }]]],

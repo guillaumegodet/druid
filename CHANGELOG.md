@@ -17,7 +17,9 @@ données à exécuter au déploiement).
   (ajout, retrait, principale), photo et liens, en plus des identifiants. Il enregistre la fiche après accord, la carte
   listant chaque champ modifié avant et après ; il exporte le PDF et prépare la suppression, que la personne confirme
   dans la fenêtre habituelle. Une date de naissance, une nationalité ou un ETP donnés dans le message remplissent la
-  fiche sans être renvoyés au modèle.
+  fiche sans être renvoyés au modèle. Il confirme aussi une appartenance ou déclare un départ, revient aux sources d'un
+  champ corrigé, confirme « Sans obligation de recherche », signale une correction, recalcule le parcours et agit sur
+  les suggestions de l'établissement, chaque écriture après accord.
 - **Une voix plus naturelle pour lire les réponses de l'assistant** (instances avec `VOICE=on`) : en français, la
   voix Piper « siwis » remplace la voix du système. Le serveur donne les phonèmes du texte (espeak-ng, ajouté à
   l'image) ; le son est calculé dans le navigateur, avec le modèle servi par Druid (63 Mo, téléchargé une fois, avec
@@ -36,6 +38,8 @@ données à exécuter au déploiement).
   au dossier des modèles (63 Mo) et à son `manifest.json`.
 
 ### Corrigé
+- **Journal des modifications** : l'enregistrement d'une fiche demandé à l'assistant est marqué « par l'assistant »,
+  comme ses autres écritures.
 - **Finitions de l'interface.** Les champs de date d'une appartenance sont assez larges pour leur indication
   (« AAAA-MM-JJ, AAAA-MM ou AAAA » était coupée). La liste des groupes fonctionnels dit qu'elle est vide, ou
   qu'aucun groupe ne correspond à la recherche, au lieu de n'afficher que l'en-tête du tableau. Dans les tuiles de
