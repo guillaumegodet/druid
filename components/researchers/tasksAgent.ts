@@ -158,7 +158,7 @@ export function buildTasksAgent(deps: TasksAgentDeps): PageAgent {
     ...(deps.light ? {} : { type: z.string().optional().describe('Task type within the family (needs a family)') }),
     search: z.string().optional().describe('Words searched in the title, the name, the lab'),
     ...(deps.light ? {} : {
-      base: z.enum(TASK_BASES as [TaskBase, ...TaskBase[]]).optional().describe('Base the task is about'),
+      base: z.enum(TASK_BASES as [TaskBase, ...TaskBase[]]).optional().describe('Base the task is about: the filter for « the ORCID / IdRef / HAL… tasks »'),
       channel: z.enum(CANALS).optional()
         .describe('correspondant_idref (authorities correspondent), lot_abes (ABES batch), email_chercheur, support_externe, interne'),
       mine: z.boolean().optional().describe('Only the tasks assigned to or taken over by the user'),

@@ -13,6 +13,8 @@ import type { ConflictTable } from '../../lib/importConflicts';
 import { HelpButton } from '../HelpButton';
 import { TODO_TAB_HELP } from '../../lib/helpLinks';
 import { TODO_TABS, type TodoTab } from '../../lib/navTabs';
+import { usePageAgent, usePageSection } from '../../hooks/usePageAgent';
+import { buildTodoAgent, buildTodoTabsSection } from './todoAgent';
 
 type TasksProps = React.ComponentProps<typeof TasksPage>;
 
@@ -58,6 +60,15 @@ export const TodoPage: React.FC<Props> = ({ tab: requestedTab, onTabChange, task
     + (withSources ? fieldConflicts.items.length + fieldConflicts.identifiers.length : 0);
   const { t } = useLingui();
   const { compact, onScrollCapture } = useCompactHeader();
+  // The assistant: on « Tasks » the list is the screen (TasksPage) and the tabs a section; elsewhere this page is.
+  const agentTabs = TODO_TABS.filter(available).map((key) => ({
+    key,
+    label: key === 'taches' ? t`Tasks` : key === 'conflits' ? t`Conflicts` : key === 'valeurs' ? t`Off-reference values` : t`Merge log`,
+    count: key === 'taches' ? tasksOpenCount : key === 'conflits' ? conflictsOpen : key === 'valeurs' ? offReference?.records : undefined,
+  }));
+  const tabsDeps = { tabs: agentTabs, current: tab, open: onTabChange };
+  usePageAgent(tab === 'taches' ? null : buildTodoAgent({ ...tabsDeps, offReference }));
+  usePageSection(tab === 'taches' ? buildTodoTabsSection(tabsDeps) : null);
   const tabCls = (active: boolean) =>
     `inline-flex items-center gap-2 h-10 px-4 rounded-full font-disp text-[13px] font-semibold transition-colors ${active ? 'bg-accent border border-accent-strong text-ink' : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted-foreground hover:bg-white dark:hover:bg-white/15'}`;
   const sectionTitleCls = 'px-4 md:px-7 pt-2 font-disp text-[19px] font-bold text-foreground';

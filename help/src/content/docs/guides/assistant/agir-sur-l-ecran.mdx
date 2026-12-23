@@ -27,6 +27,7 @@ dans la conversation, et l'écran souligne ce qui a changé.
 | **Personnel (liste)** | Filtrer (tous les filtres, compte LDAP, type d'emploi et pôle compris), trier, changer de page, cocher des lignes par leur nom. Exporter la liste (CSV, XLSX, PDF). Sur la sélection : l'ajouter à un groupe, cocher ou décocher « Sans obligation de recherche » ; préparer la fusion de deux fiches. Ouvrir l'export ABES (options, téléchargement, « Marquer comme envoyé »), un import ou une nouvelle fiche. Coller une liste fiabilisée donnée dans le chat et lancer l'analyse ; c'est vous qui appliquez. |
 | **Fiche d'un chercheur** | Pré-remplir tout le formulaire : état civil, emploi (employeur, grade, type, dates, ETP), HDR, identifiants (ORCID, IdRef, IdHAL, Scopus), appartenances (modifier, ajouter, retirer, choisir la principale), photo et liens, dates imprécises comprises. Enregistrer la fiche, l'exporter en PDF, préparer sa suppression. Confirmer une appartenance ou déclarer un départ, revenir aux sources d'un champ corrigé, confirmer « Sans obligation de recherche », signaler une correction. Recalculer le parcours ; créer la tâche d'une suggestion ou la masquer. |
 | **À traiter** et **Mon suivi** | Filtrer les tâches (base, canal, « les miennes » comprises), en expliquer une, changer son statut, la commenter, l'attribuer ; « Je ne sais pas » (ou la rendre au labo) ; confirmer un départ, celui d'un nouveau docteur compris ; compléter une arrivée. Lancer la détection ; préparer les départs ou les fusions en série. Remplir le formulaire **Nouvelle tâche** et créer la tâche. |
+| **À traiter** (autres onglets) | Changer d'onglet. Conflits : filtrer ceux d'un import d'annuaire et les trancher (garder, prendre l'import, autre valeur) ; garder une correction manuelle, revenir aux sources ou saisir un autre grade ; accepter ou laisser écarté un identifiant ; préparer l'annulation des valeurs d'un import. Résumer les valeurs hors référentiel. Préparer la restauration d'une fusion. Dans le panneau d'une tâche : qualifier les appartenances, préparer la fusion ou le passage à l'uid LDAP. |
 | **Alignement des identifiants** | Filtrer, expliquer les candidats d'une fiche, accepter des candidats, en rejeter un. |
 
 Un écran sans actions propres garde les actions de la ligne **Partout**.
@@ -44,7 +45,8 @@ Un écran sans actions propres garde les actions de la ligne **Partout**.
   concernées, **50 au plus** : au-delà, l'assistant refuse, et vous resserrez la sélection ou utilisez le bouton.
 - **Sans accord, comme le bouton** : un export (PDF de la fiche, liste du personnel, export ABES). Le fichier est téléchargé par votre navigateur ;
   l'assistant n'en voit pas le contenu.
-- **Dans la fenêtre de l'écran** : une suppression ou une fusion n'est que préparée. L'assistant ouvre la fenêtre de confirmation,
+- **Dans la fenêtre de l'écran** : une suppression, une fusion, sa restauration, l'annulation d'un import ou le
+  passage à l'uid LDAP n'est que préparé. L'assistant ouvre la fenêtre de confirmation,
   remplie (la note, par exemple) ; rien n'est supprimé tant que vous ne confirmez pas dans cette fenêtre.
 
 Une écriture impossible (un statut qui ne peut pas suivre l'actuel, un départ sans date) est refusée avant de vous

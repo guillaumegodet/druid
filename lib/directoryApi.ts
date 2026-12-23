@@ -129,8 +129,8 @@ export const DirectoryApi = {
   duplicates: (): Promise<DuplicatesDiff> => fetchJson('duplicates'),
   recordRows: (ids: number[]): Promise<{ rowId: number; fields: Record<string, any> }[]> =>
     fetchItems(`people/rows?ids=${ids.join(',')}`),
-  qualifyDuplicates: (args: { rowIds: number[]; principalRowId?: number; mode: 'concomitant' | 'successif' | 'a_revoir'; endDate?: string; author: string }) =>
-    send<{ updated: number }>('POST', 'duplicates/qualification', args),
+  qualifyDuplicates: (args: { rowIds: number[]; principalRowId?: number; mode: 'concomitant' | 'successif' | 'a_revoir'; endDate?: string; author: string }, origin?: AuditOrigin) =>
+    send<{ updated: number }>('POST', 'duplicates/qualification', args, origin),
   unqualifyDuplicates: (rowIds: number[]) => send<{ updated: number }>('POST', 'duplicates/unqualification', { rowIds }),
   switchUid: (args: { fromUid: string; rowId?: number; toUid: string; author: string }) =>
     send<{ updated: number }>('POST', 'people/uid-switch', args),

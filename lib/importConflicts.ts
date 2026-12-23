@@ -6,6 +6,7 @@
 import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { translateApiError } from './apiErrors';
+import { originHeaders, type AuditOrigin } from './auditOrigin';
 
 export interface ConflictTable {
   id: string;
@@ -48,9 +49,9 @@ export const ImportConflictsApi = {
   tables: () => request<{ tables: ConflictTable[] }>('/api/import-conflicts').then((d) => d.tables),
   list: (table: string) =>
     request<{ source: string; conflicts: ImportConflict[] }>(`/api/import-conflicts/${encodeURIComponent(table)}`),
-  resolve: (table: string, decisions: ConflictDecision[]) =>
+  resolve: (table: string, decisions: ConflictDecision[], origin?: AuditOrigin) =>
     request<{ resolved: number; updatedRecords: number }>(`/api/import-conflicts/${encodeURIComponent(table)}/resolve`, {
-      method: 'POST', body: JSON.stringify({ decisions }),
+      method: 'POST', headers: originHeaders(origin), body: JSON.stringify({ decisions }),
     }),
 };
 

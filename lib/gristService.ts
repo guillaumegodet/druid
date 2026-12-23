@@ -248,7 +248,7 @@ export const GristService = {
    */
   qualifyDoublon: (args: {
     rowIds: number[]; principalRowId?: number; mode: 'concomitant' | 'successif' | 'a_revoir'; endDate?: string; author: string;
-  }): Promise<{ updated: number }> => DirectoryApi.qualifyDuplicates(args),
+  }, origin?: AuditOrigin): Promise<{ updated: number }> => DirectoryApi.qualifyDuplicates(args, origin),
 
   /** Annuaire columns (label, type, formula) — for the merge assistant. */
   fetchAnnuaireColumns: (): Promise<AnnuaireColumnMeta[]> => fetchAnnuaireColumnsInternal(),
