@@ -1,43 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { buildUnifiedAlignAgent, type AlignAgentFilters, type UnifiedAlignAgentDeps } from '../../components/researchers/unifiedAlignAgent';
-import type { AlignCandidate, IdrefCandidate, PersonAlignRow } from '../directory/alignments';
+import { buildUnifiedAlignAgent, type UnifiedAlignAgentDeps } from '../../components/researchers/unifiedAlignAgent';
 import { runToolCall } from '../pageAgent';
+import { alignDeps as deps, orcid, rows } from './fixtures/pageAgents';
 
-const orcid: AlignCandidate = {
-  id: '0000-0002-1825-0097', url: '', fullName: 'Josiah Carberry', score: 'fort', matchedIds: ['idref'], evidence: ['IdRef in the profile'], ids: {},
-};
-const openalex = (id: string): AlignCandidate => ({ id, url: '', fullName: 'J. Carberry', score: 'moyen', details: ['Brown University'], ids: {} });
-const idref = (ppn: string): IdrefCandidate => ({ ppn, fullName: 'Carberry, Josiah', job: 'Psychoceramics', affiliations: [{ ppn: '1', dates: '1990-', label: 'Brown University' }] });
-
-const rows: PersonAlignRow[] = [
-  {
-    id: 'G-12', uid: 'jcarberry', displayName: 'CARBERRY Josiah', labo: 'LS2N', group: 'personnel',
-    sources: {
-      orcid: { status: 'strong', fill: [{ candidate: orcid, proposals: [{ field: 'ORCID', label: 'ORCID', after: orcid.id }] }] },
-      openalex: { status: 'ambiguous', existing: ['A5000000001'], ambiguous: { candidates: [openalex('A5000000002'), openalex('A5000000003')] } },
-      idref: { status: 'ambiguous', ambiguous: { candidates: [idref('000000019'), idref('000000027')] } },
-    },
-  },
-  { id: 'G-13', uid: 'mcurie', displayName: 'CURIE Marie', labo: 'IMN', group: 'personnel', sources: { hal: { status: 'conflict', conflicts: [{ reason: 'name', detail: 'Skłodowska' }] } } },
-];
-
-function deps(patch: Partial<UnifiedAlignAgentDeps> = {}): UnifiedAlignAgentDeps {
-  const state = { filters: { lab: '', group: 'personnel', source: '', family: '' } as AlignAgentFilters, rows };
-  return {
-    filters: state.filters,
-    applyFilters: vi.fn((f: AlignAgentFilters) => { state.filters = f; state.rows = rows.slice(0, 1); }),
-    labs: ['LS2N', 'IMN'],
-    sources: ['idref', 'orcid', 'hal', 'openalex'],
-    rows,
-    counts: { strong: 1, ambiguous: 2, arbitrate: 0, conflicts: 1 },
-    openCell: vi.fn(),
-    openKey: null,
-    apply: vi.fn(async () => 1),
-    reject: vi.fn(async () => true),
-    live: () => state,
-    ...patch,
-  };
-}
 const run = async (d: UnifiedAlignAgentDeps, name: string, args: unknown, approve = true) => {
   const asked = vi.fn(async () => approve);
   const record = await runToolCall({ id: 'c', name, arguments: JSON.stringify(args) }, { actions: buildUnifiedAlignAgent(d).actions, approve: asked });

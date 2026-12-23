@@ -149,12 +149,6 @@ msgstr "Erreur lors de l'écriture des structures LDAP"
 msgid "Error saving the structure"
 msgstr "Erreur lors de l'enregistrement de la structure"
 
-#: App.tsx:711
-msgid "Profile {candidateId} flagged “Mixed identity” for {displayName}.\n"
-"Note (optional): who owns what, what should be split…"
-msgstr "Profil {candidateId} marqué « Identité mêlée » pour {displayName}.\n"
-"Note (facultative) : qui possède quoi, ce qu'il faudrait scinder…"
-
 #: App.tsx:720
 msgid "Error loading the unified view"
 msgstr "Erreur lors du chargement de la vue unifiée"
@@ -20448,3 +20442,18 @@ msgstr "À confirmer à l'écran"
 #: components/chat/PageActionCard.tsx
 msgid "Too many items for one approval (50 at most): ask for a narrower selection."
 msgstr "Trop d'éléments pour un seul accord (50 au plus) : demandez une sélection plus restreinte."
+
+msgid "Flag profile {candidateId} as “Mixed identity” for {displayName}?"
+msgstr "Marquer le profil {candidateId} « Identité mêlée » pour {displayName} ?"
+
+msgid "Who owns what, what should be split…"
+msgstr "Qui possède quoi, ce qu'il faudrait scinder…"
+
+msgid "Flag"
+msgstr "Marquer"
+
+msgid "Refuse {0} for {1}?"
+msgstr "Refuser {0} pour {1} ?"
+
+msgid "Labs of {0}"
+msgstr "Laboratoires de {0}"

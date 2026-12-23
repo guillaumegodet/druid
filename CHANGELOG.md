@@ -19,6 +19,10 @@ données à exécuter au déploiement).
   sa progression). Sans ce modèle, ou s'il ne se charge pas, la lecture reprend la voix installée sur l'ordinateur.
 
 ### Modifié
+- **Plus de fenêtre de saisie du navigateur.** Le refus d'un identifiant de structure, le marquage « Identité mêlée »
+  et le choix des laboratoires d'un compte s'ouvrent dans une boîte de dialogue de Druid, avec un champ de note.
+- **L'assistant peut ouvrir l'alignement LDAP et l'Administration**, seulement pour qui y a accès ; l'alignement lui
+  est proposé selon les mêmes droits que le menu.
 - **La demande dictée à l'assistant part toute seule** à la fin de la phrase, sans appuyer sur Entrée. Une
   écriture en base attend toujours le clic sur « Appliquer ».
 

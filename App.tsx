@@ -27,7 +27,7 @@ import { GristService, NEW_STRUCTURE_ID, LdapDiff, StructuresLdapDiff, IdrefCand
 import type { AuditOrigin } from './lib/auditOrigin';
 import { runUnifiedAlign, stopUnifiedRun, UnifiedRunProgress } from './lib/unifiedAlignRuns';
 import { useDruidData } from './hooks/useDruidData';
-import { isSuperAdmin, hasFullAccess, canUseEstablishmentTools, canSeeFollowUp, followsEveryLab, followsRole, isLabViewer, hasCapability, canWrite, isLockedByPlan } from './lib/auth';
+import { isSuperAdmin, hasFullAccess, canUseEstablishmentTools, canSeeAdmin, canSeeFollowUp, followsEveryLab, followsRole, isLabViewer, hasCapability, canWrite, isLockedByPlan } from './lib/auth';
 import { useUrlState } from './hooks/useUrlState';
 import { MainLayout } from './components/layout/MainLayout';
 import { ChatWidget } from './components/ChatWidget';
@@ -67,7 +67,7 @@ import { helpUrl, VIEW_HELP } from './lib/helpLinks';
 import { toMembershipEntries, type ReliableListDiff } from './lib/reliableList';
 import { fetchDashboardStructures } from './lib/dashboardSource';
 import { findResearcherByUrlId } from './lib/researcherUrlId';
-import { showNotice } from './lib/confirm';
+import { askText, showNotice } from './lib/confirm';
 import { cardVariants } from './components/ui/card';
 
 /**
@@ -756,8 +756,13 @@ function App() {
 
 
   /** « Identité mêlée »: same review row as a rejection, with the « Identité mêlée » decision and a note (who owns what). */
-  const askMixedNote = (displayName: string, candidateId: string): string | null =>
-    window.prompt(t`Profile ${candidateId} flagged “Mixed identity” for ${displayName}.\nNote (optional): who owns what, what should be split…`, '');
+  const askMixedNote = (displayName: string, candidateId: string): Promise<string | null> => askText({
+    title: t`Flag profile ${candidateId} as “Mixed identity” for ${displayName}?`,
+    label: t`Note (optional)`,
+    placeholder: t`Who owns what, what should be split…`,
+    multiline: true,
+    confirmLabel: t`Flag`,
+  });
   /** Loads the flat unified diff (re-reads the 4 caches + Annuaire via computeUnifiedAlignDiff,
    *  NO heavy run). Used when opening the page, on mode change, and after each
    *  apply. */
@@ -861,7 +866,7 @@ function App() {
     }
   };
   const handleMixedUnifiedCandidate = async (src: UnifiedAlignSource, row: { id: string; uid: string; displayName: string; labo?: string }, candidate: AlignCandidate | IdrefCandidate, candidateCount = 1): Promise<boolean> => {
-    const note = askMixedNote(row.displayName || row.uid, unifiedCandidateId(src, candidate));
+    const note = await askMixedNote(row.displayName || row.uid, unifiedCandidateId(src, candidate));
     if (note === null) return false;
     return handleRejectUnifiedCandidate(src, row, candidate, candidateCount, DECISION_MIXED, note);
   };
@@ -1136,10 +1141,13 @@ function App() {
     ...(canSeeFollowUp() ? (['follow_up'] as const) : []),
     'people',
     ...(tasksListEnabled ? (['tasks'] as const) : []),
-    ...(canUseEstablishmentTools() ? (['structures', 'alignment'] as const) : []),
+    ...(canUseEstablishmentTools() ? (['structures'] as const) : []),
+    ...(canUseEstablishmentTools() || followsRole('identifiers') ? (['alignment'] as const) : []),
+    ...(hasCapability('HAS_LDAP') && (canUseEstablishmentTools() || followsRole('management')) ? (['ldap'] as const) : []),
     ...(isSuperAdmin() ? (['groups'] as const) : []),
     'dashboard',
     ...(isLockedByPlan('reports') ? [] : (['reports'] as const)),
+    ...(canSeeAdmin() ? (['admin'] as const) : []),
   ];
   useGlobalPageActions(hasCapability('HAS_PAGE_CHAT') ? buildGlobalActions({
     views: assistantViews,

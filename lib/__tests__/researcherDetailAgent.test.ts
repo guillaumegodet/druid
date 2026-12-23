@@ -1,39 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { buildResearcherDetailAgent, type ResearcherDetailAgentDeps } from '../../components/researchers/researcherDetailAgent';
-import { dismissChange, runToolCall, undoChange } from '../pageAgent';
-import type { Affiliation, Researcher } from '../../types';
-
-/** A record form whose setters apply at once, like the screen after its next render. */
-function form(patch: Partial<Researcher> = {}) {
-  const state = {
-    researcher: {
-      id: 'martin-j', displayName: 'MARTIN Jeanne', firstName: 'Jeanne', lastName: 'Martin', email: 'jeanne.martin@example.org',
-      birthDate: '1980-01-02', presence: 'PRESENT',
-      identifiers: { idref: '12345678X' },
-      employment: { employer: 'Nantes Université', grade: 'MCF', startDate: '2015-09', fte: 0.8, ldapFields: ['grade'] },
-      affiliations: [],
-      ...patch,
-    } as unknown as Researcher,
-    affiliations: [
-      { structureName: 'LS2N', team: 'DUKe', startDate: '2015', isPrimary: true, membershipType: 'stat_mmb' },
-      { structureName: 'IMN', team: '', startDate: '2020', isPrimary: false },
-    ] as Affiliation[],
-  };
-  const deps = (): ResearcherDetailAgentDeps => ({
-    researcher: state.researcher,
-    affiliations: state.affiliations,
-    unsaved: false,
-    isNew: false,
-    setIdentifiers: (u) => { state.researcher = { ...state.researcher, identifiers: u(state.researcher.identifiers) }; },
-    setEmployment: (u) => { state.researcher = { ...state.researcher, employment: u(state.researcher.employment) }; },
-    setAffiliations: (u) => { state.affiliations = u(state.affiliations); },
-    employerOptions: ['Nantes Université', 'CNRS', 'Centrale Nantes'],
-    teamsFor: (lab) => (lab === 'LS2N' ? ['DUKe', 'TASC', 'SIMS'] : []),
-  });
-  const run = (name: string, args: unknown) =>
-    runToolCall({ id: 'c', name, arguments: JSON.stringify(args) }, { actions: buildResearcherDetailAgent(deps()).actions, approve: async () => false });
-  return { state, deps, run };
-}
+import { buildResearcherDetailAgent } from '../../components/researchers/researcherDetailAgent';
+import { dismissChange, undoChange } from '../pageAgent';
+import { researcherForm as form } from './fixtures/pageAgents';
 
 describe('researcher record agent', () => {
   it('prefills identifiers read from ids or URLs, says what it replaced, and undoes it', async () => {

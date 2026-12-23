@@ -15,7 +15,7 @@ import { Button } from '../ui/button';
 import { DashboardBuildBar } from './DashboardBuildBar';
 import { fmtDateTime } from '../../lib/format';
 import { Spinner } from '../ui/spinner';
-import { askConfirm } from '../../lib/confirm';
+import { askConfirm, askText } from '../../lib/confirm';
 import { Tooltip } from '../ui/tooltip';
 import { Input } from '../ui/input';
 
@@ -310,7 +310,12 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
     } catch (e) { onToast(apiErrorText(e) || String(e)); } finally { setBusy(false); }
   };
   const reject = async (row: StructureAlignRow, type: StructureIdType, c: StructureCandidateView) => {
-    const note = window.prompt(t`Why is ${c.candidateId} wrong? (optional note)`, '');
+    const note = await askText({
+      title: t`Refuse ${c.candidateId} for ${row.acronym}?`,
+      label: t`Why is ${c.candidateId} wrong? (optional note)`,
+      multiline: true,
+      confirmLabel: t`Refuse`,
+    });
     if (note === null) return;
     setBusy(true);
     try { await DirectoryApi.rejectStructureCandidate({ structureId: row.structureId, type, candidateId: c.candidateId, note: note || null }); onToast(t`Candidate ${c.candidateId} refused for ${row.acronym}.`); await load(); } catch (e) { onToast(apiErrorText(e) || String(e)); } finally { setBusy(false); }
