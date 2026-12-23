@@ -36,6 +36,12 @@ données à exécuter au déploiement).
   l'annulation des valeurs d'un import. Dans le panneau d'une tâche, il qualifie les appartenances après accord et
   ouvre la fusion ou le changement d'uid. Dates de naissance, nationalités et courriels des conflits ne sont pas
   envoyés au modèle.
+- **L'assistant va plus loin dans l'alignement des identifiants** : il passe en vérification des identifiants
+  existants, filtre par nature de travail, tranche un écart de nom (même personne ou IdRef détaché) et met à jour un
+  IdRef remplacé, chaque fois après accord avec la valeur avant et après. Il lance la recherche sur le labo et le
+  groupe filtrés après accord, la carte donnant les fiches et les requêtes de chaque source (Scopus plafonné comme
+  dans la fenêtre, refusé au-delà du budget Elsevier), recherche une seule fiche ou arrête une source. La mise à jour
+  d'un IdRef remplacé porte désormais l'origine « assistant » dans le journal quand c'est lui qui l'écrit.
 - **L'assistant agit sur les structures** : dans la liste, il filtre (niveau, statut, tutelle, pôle), trie, change de
   page ou de vue, exporte en CSV ou XLSX, ouvre une nouvelle structure et, après accord, lit les structures du LDAP
   jusqu'à la revue, que la personne applique. Dans la fiche, il change d'onglet, remplit les champs enregistrés et les

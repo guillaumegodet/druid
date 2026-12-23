@@ -829,10 +829,10 @@ function App() {
     }
   };
   /** « Mettre à jour » of a replaced IdRef record (verify mode): written by the server, then the diff is reloaded. */
-  const handleApplyIdrefRedirection = async (rowId: string, ppn: string): Promise<number> => {
+  const handleApplyIdrefRedirection = async (rowId: string, ppn: string, origin?: AuditOrigin): Promise<number> => {
     try {
       setUnifiedApplying(true);
-      const { updated } = await GristService.applyIdrefRedirection(rowId, ppn);
+      const { updated } = await GristService.applyIdrefRedirection(rowId, ppn, origin);
       setError('');
       unifiedDirtyRef.current = true;
       await loadUnifiedDiff(unifiedMode);

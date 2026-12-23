@@ -167,7 +167,7 @@ export const DirectoryApi = {
     fetchJson(`alignments/unified?mode=${mode}&sources=${sources.join(',')}`),
   applyAlignSelection: (selection: { mode: AlignMode; selected: string[]; chosen: Record<string, string>; decisions: Record<string, UnifiedArbitrateDecision> }, origin?: AuditOrigin) =>
     send<{ updated: number }>('POST', 'alignments/apply', selection, origin),
-  applyIdrefRedirection: (rowId: string, ppn: string) => send<{ updated: number }>('POST', 'alignments/redirection', { rowId, ppn }),
+  applyIdrefRedirection: (rowId: string, ppn: string, origin?: AuditOrigin) => send<{ updated: number }>('POST', 'alignments/redirection', { rowId, ppn }, origin),
   rejectAlignCandidate: (rejection: {
     source: UnifiedAlignSource; row: { id: string; uid: string; displayName: string; labo?: string };
     candidate: AlignCandidate | IdrefCandidate; candidateCount: number; decision: ReviewDecision; note: string;

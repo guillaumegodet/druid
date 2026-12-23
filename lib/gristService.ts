@@ -353,7 +353,7 @@ export const GristService = {
     DirectoryApi.applyAlignSelection(selection, origin),
 
   /** « Mettre à jour » of a replaced IdRef record (new PPN of the verify run). */
-  applyIdrefRedirection: (rowId: string, ppn: string): Promise<{ updated: number }> => DirectoryApi.applyIdrefRedirection(rowId, ppn),
+  applyIdrefRedirection: (rowId: string, ppn: string, origin?: AuditOrigin): Promise<{ updated: number }> => DirectoryApi.applyIdrefRedirection(rowId, ppn, origin),
 
   /** « Mauvais candidat » / « Identité mêlée »: row of the source's review table (blacklist / ticket). */
   rejectUnifiedCandidate: (

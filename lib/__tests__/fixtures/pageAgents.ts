@@ -23,6 +23,7 @@ import type { TodoTab } from '../../navTabs';
 import { EMPTY_FILTER_STATE, type ResearcherFilterState } from '../../../hooks/useResearcherFilters';
 import type { AlignCandidate, IdrefCandidate, PersonAlignRow } from '../../directory/alignments';
 import type { GlobalActionDeps } from '../../globalPageActions';
+import type { AlignEstimate } from '../../unifiedAlignRuns';
 import { runToolCall } from '../../pageAgent';
 import { NO_TASK_LAB, type Task } from '../../tasks';
 import type { ReliableListDiff } from '../../reliableList';
@@ -260,22 +261,67 @@ export const rows: PersonAlignRow[] = [
 ];
 
 export function alignDeps(patch: Partial<UnifiedAlignAgentDeps> = {}): UnifiedAlignAgentDeps {
-  const state = { filters: { lab: '', group: 'personnel', source: '', family: '' } as AlignAgentFilters, rows };
+  const state = { filters: { lab: '', group: 'personnel', source: '', family: '', kind: '' } as AlignAgentFilters, rows: patch.rows ?? rows };
   return {
     filters: state.filters,
     applyFilters: vi.fn((f: AlignAgentFilters) => { state.filters = f; state.rows = rows.slice(0, 1); }),
     labs: ['LS2N', 'IMN'],
-    sources: ['idref', 'orcid', 'hal', 'openalex'],
-    rows,
+    sources: ['idref', 'orcid', 'hal', 'openalex', 'scopus'],
+    rows: state.rows,
     counts: { strong: 1, ambiguous: 2, arbitrate: 0, conflicts: 1 },
     openCell: vi.fn(),
     openKey: null,
     apply: vi.fn(async () => 1),
     reject: vi.fn(async () => true),
     live: () => state,
+    mode: 'search',
+    setMode: vi.fn(),
+    openStructures: vi.fn(),
+    arbitrate: vi.fn(async () => 1),
+    redirect: vi.fn(async () => 1),
+    search: { estimate: vi.fn(async () => ALIGN_ESTIMATE), launch: vi.fn(), stop: vi.fn(async () => {}), progress: null, restricted: false },
+    unsaved: false,
     ...patch,
   };
 }
+
+/** Estimate of « Search everywhere… » for the filtered scope: Scopus beyond its weekly budget at full size. */
+const ALIGN_ESTIMATE: AlignEstimate = {
+  mode: 'search',
+  sources: {
+    idref: { eligible: 40, pending: 12, unit: { requests: 3 } },
+    orcid: { eligible: 40, pending: 0, unit: { requests: 2 } },
+    hal: { eligible: 40, pending: 5, unit: { requests: 1 } },
+    scopus: { eligible: 900, pending: 700, unit: { search: 1, author: 0.5 } },
+  },
+  scopus: { keys: 1, reserve1: 0.3, pools: { search: { available: 400, remaining: 1000, key: 1, reset: null, asOf: null } }, affordable: 400 },
+};
+
+/** Check mode: a name mismatch (Martin / Martins) and a replaced IdRef record. */
+export const verifyRows: PersonAlignRow[] = [
+  {
+    id: 'G-21', uid: 'jmartin', displayName: 'MARTIN Jeanne', labo: 'LS2N', group: 'personnel',
+    sources: {
+      idref: {
+        status: 'arbitrate', existing: ['000000035'],
+        arbitrate: {
+          id: 'G-21', uid: 'jmartin', displayName: 'MARTIN Jeanne', ppn: '000000035', suspect: false, grist: { orcid: '', idhal: '' },
+          notice: { ppn: '000000035', fullName: 'Martins, Jeanne', orcid: '0000-0002-1825-0097' },
+          proposals: [{ field: 'ORCID', label: 'ORCID', after: '0000-0002-1825-0097' }],
+        },
+      },
+    },
+  },
+  {
+    id: 'G-22', uid: 'pdupont', displayName: 'DUPONT Paul', labo: 'IMN', group: 'personnel',
+    sources: {
+      idref: {
+        status: 'redirect', existing: ['000000043'],
+        redirection: { id: 'G-22', uid: 'pdupont', displayName: 'DUPONT Paul', labo: 'IMN', ppn: '000000043', newPpn: '00000005X', nameMismatch: false, confirmedOld: false },
+      },
+    },
+  },
+];
 
 /** The ABES export window, loaded: two rows to send. */
 export const ABES_OPTIONS: AbesOptions = {

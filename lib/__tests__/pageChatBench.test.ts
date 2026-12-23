@@ -32,7 +32,7 @@ import { buildImportConflictsSection, buildSourceConflictsSection } from '../../
 import { buildStructureListAgent } from '../../components/structures/structureListAgent';
 import { buildStructureDetailAgent, buildStructureIdentifiersSection } from '../../components/structures/structureDetailAgent';
 import {
-  structureDetailDeps, structureIdentifiersDeps, structureListDeps,
+  structureDetailDeps, structureIdentifiersDeps, structureListDeps, verifyRows,
   abes, alignDeps, dashboardDeps, globalDeps, importConflictsDeps, mergeLogDeps, orcid, reliableListDeps, researcherForm, researcherListDeps,
   sourceConflictsDeps, taskFormDeps, taskPanelDeps, tasksDeps, todoDeps,
 } from './fixtures/pageAgents';
@@ -47,7 +47,7 @@ const VERBOSE = !!process.env.PAGE_CHAT_BENCH_VERBOSE;
 const ENABLED = !!process.env.PAGE_CHAT_BENCH && !!API_KEY;
 const MAX_ROUNDS = 4;
 
-type Screen = 'dashboard' | 'researchers' | 'abes' | 'reliable_list' | 'record' | 'tasks' | 'task_form' | 'task_form_filled' | 'task_panel' | 'todo_conflicts' | 'todo_merges' | 'alignment'
+type Screen = 'dashboard' | 'researchers' | 'abes' | 'reliable_list' | 'record' | 'tasks' | 'task_form' | 'task_form_filled' | 'task_panel' | 'todo_conflicts' | 'todo_merges' | 'alignment' | 'alignment_verify' | 'alignment_running'
   | 'structures' | 'structure_record' | 'structure_changed' | 'structure_identifiers';
 
 const SCREENS: Record<Screen, () => PageAgent> = {
@@ -63,6 +63,8 @@ const SCREENS: Record<Screen, () => PageAgent> = {
   todo_conflicts: () => buildTodoAgent(todoDeps().deps()),
   todo_merges: () => buildTodoAgent(todoDeps({ current: 'fusions' }).deps()),
   alignment: () => buildUnifiedAlignAgent(alignDeps()),
+  alignment_verify: () => buildUnifiedAlignAgent(alignDeps({ mode: 'verify', rows: verifyRows })),
+  alignment_running: () => buildUnifiedAlignAgent(alignDeps({ search: { ...alignDeps().search!, progress: { orcid: { running: true, done: 3, total: 40 } } } })),
   structures: () => buildStructureListAgent(structureListDeps().deps()),
   structure_record: () => buildStructureDetailAgent(structureDetailDeps().deps()),
   structure_changed: () => buildStructureDetailAgent(structureDetailDeps({ changed: true }).deps()),
@@ -178,6 +180,15 @@ const CASES: [Screen, string, Expected][] = [
   ['alignment', 'accepte l\'ORCID proposé pour Carberry', [['accept_candidates', { items: [{ source: 'orcid', candidate_id: orcid.id }] }]]],
   ['alignment', 'refuse l\'IdRef 000000019 de Carberry, c\'est un homonyme', [['reject_candidate', { source: 'idref', candidate_id: '000000019' }]]],
   ['alignment', 'refuse le candidat IdRef de Carberry', 'none'],
+  ['alignment', 'passe en mode vérification', [['set_alignment_mode', { mode: 'verify' }]]],
+  ['alignment', 'seulement les conflits', [['filter_alignment', { kind: 'conflict' }]]],
+  ['alignment', 'lance la recherche ORCID et HAL', [['run_alignment_search', { sources: ['orcid', 'hal'] }]]],
+  ['alignment', 'relance la recherche HAL pour Carberry', [['search_one_record', { source: 'hal' }]]],
+  ['alignment', 'va sur l\'onglet des structures', [['open_structures_alignment', {}]]],
+  ['alignment_verify', 'c\'est bien la même personne pour Jeanne Martin', [['arbitrate_name_mismatch', { decision: 'same_person' }]]],
+  ['alignment_verify', 'ce n\'est pas elle, détache l\'IdRef de Jeanne Martin', [['arbitrate_name_mismatch', { decision: 'detach' }]]],
+  ['alignment_verify', 'mets à jour l\'IdRef remplacé de Paul Dupont', [['update_replaced_idref', { record: 'Dupont' }]]],
+  ['alignment_running', 'arrête la recherche ORCID', [['stop_alignment_search', { source: 'orcid' }]]],
   ['structures', 'les labos en cours de fermeture', [['filter_structures', { level: 'lab', status: 'closing' }]]],
   ['structures', 'les structures sous tutelle du CNRS', [['filter_structures', { supervisor: 'CNRS' }]]],
   ['structures', 'trie par statut', [['sort_structures', { by: 'status' }]]],
