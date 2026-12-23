@@ -6,6 +6,9 @@ import type { StructureAlignOverview, StructureAlignRow } from '../../lib/struct
 import { Button } from '../ui/button';
 import { fmtDateTime } from '../../lib/format';
 import { Spinner } from '../ui/spinner';
+import { hasCapability } from '../../lib/auth';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildDashboardBuildSection } from './structureAlignAgent';
 
 /**
  * First build of the dashboards of a tenant (docs/domaines/saas.md): the provisioning no
@@ -56,19 +59,20 @@ export const DashboardBuildBar: React.FC<{ overview: StructureAlignOverview; onT
   };
   useEffect(() => { refresh(); return () => { if (pollRef.current) window.clearTimeout(pollRef.current); }; }, []);
 
-  const start = async () => {
+  /** Queues the build; throws the refusal of the server (the button shows it as a toast, the assistant gets it back). */
+  const queue = async () => {
     setBusy(true);
     try {
       const r = await fetch('/api/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'etl.build', params: {} }) });
       if (!r.ok && r.status !== 409) {
         const d = await r.json().catch(() => ({}));
-        onToast(apiErrorText(new Error(d.error || `HTTP ${r.status}`)) || `HTTP ${r.status}`);
-        return;
+        throw new Error(apiErrorText(new Error(d.error || `HTTP ${r.status}`)) || `HTTP ${r.status}`);
       }
       if (r.ok) onToast(t`Dashboard build queued.`);
       await refresh();
     } finally { setBusy(false); }
   };
+  const start = async () => { try { await queue(); } catch (e) { onToast(e instanceof Error ? e.message : String(e)); } };
   const stop = async () => {
     if (!job) return;
     await fetch(`/api/jobs/${job.id}/cancel`, { method: 'POST' }).catch(() => {});
@@ -77,6 +81,9 @@ export const DashboardBuildBar: React.FC<{ overview: StructureAlignOverview; onT
 
   const p = job?.progress || {};
   const running = live(job);
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && loaded ? buildDashboardBuildSection({
+    ready, total, status: job?.status ?? null, start: queue, stop: job && !job.cancelRequested ? stop : undefined,
+  }) : null);
   // Elapsed time of a live build, refreshed with the polling (every 4 s).
   const minutes = job?.startedAt ? Math.max(0, Math.floor((Date.now() - new Date(job.startedAt).getTime()) / 60_000)) : 0;
   let state: string;

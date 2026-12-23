@@ -782,7 +782,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
           onClose={() => setLaunchOpen(false)} onLaunch={launch} restricted={restricted} />
       )}
 
-      {structuresTab ? <StructureAlignPanel writable={!!structuresWritable} onToast={setToast} /> : (
+      {structuresTab ? <StructureAlignPanel writable={!!structuresWritable} onToast={setToast} onOpenPeople={() => setTab('people')} /> : (
       <>
       <div className="flex-1 md:overflow-auto px-4 md:px-7 py-4" data-page-scroll>
         {!diff ? (

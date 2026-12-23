@@ -153,10 +153,10 @@ export const DirectoryApi = {
   // Structure identifiers and their alignment (docs/domaines/saas.md).
   structureAlignment: (): Promise<StructureAlignOverview> => fetchJson('structures/alignment'),
   structureIdentifiers: (recordId: number): Promise<StructureIdentifier[]> => fetchItems<StructureIdentifier>(`structures/${recordId}/identifiers`),
-  acceptStructureCandidates: (items: { structureId: number; type: StructureIdType; candidateId: string }[]) =>
-    send<{ accepted: number }>('POST', 'structures/alignment/accept', { items }),
-  rejectStructureCandidate: (item: { structureId: number; type: StructureIdType; candidateId: string; note?: string | null }) =>
-    send<{ rejected: number }>('POST', 'structures/alignment/reject', item),
+  acceptStructureCandidates: (items: { structureId: number; type: StructureIdType; candidateId: string }[], origin?: AuditOrigin) =>
+    send<{ accepted: number }>('POST', 'structures/alignment/accept', { items }, origin),
+  rejectStructureCandidate: (item: { structureId: number; type: StructureIdType; candidateId: string; note?: string | null }, origin?: AuditOrigin) =>
+    send<{ rejected: number }>('POST', 'structures/alignment/reject', item, origin),
   addStructureIdentifier: async (recordId: number, type: StructureIdType, value: string, primary?: boolean, origin?: AuditOrigin): Promise<StructureIdentifier[]> =>
     (await send<{ items: StructureIdentifier[] }>('POST', `structures/${recordId}/identifiers`, { type, value, primary }, origin)).items,
   removeStructureIdentifier: async (recordId: number, type: StructureIdType, value: string, note?: string | null): Promise<StructureIdentifier[]> =>
