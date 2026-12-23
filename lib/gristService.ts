@@ -114,19 +114,19 @@ export const GristService = {
   invalidateInstitutions: (): void => { institutionsCache = null; },
 
   /** New record (domain API POST /api/v1/people: fields built and scope checked by the server). */
-  createResearcher: async (researcher: Researcher): Promise<void> => {
-    await DirectoryApi.createPerson(researcher);
+  createResearcher: async (researcher: Researcher, origin?: AuditOrigin): Promise<void> => {
+    await DirectoryApi.createPerson(researcher, origin);
   },
 
   /** Saves a record and its memberships (domain API PUT /api/v1/people/:recordId: one Annuaire row per
    * membership, removed rows logged in Fusions_log — lib/directory/commands.ts). */
-  updateResearcher: async (researcher: Researcher): Promise<void> => {
+  updateResearcher: async (researcher: Researcher, origin?: AuditOrigin): Promise<void> => {
     // Grist writes go by row number (gristRowId); the public id (uid/ext_) does not allow it.
     // Fallback to the old `G-<rowId>` id format for caches possibly older than the uid pivot.
     const gristId = researcher.gristRowId
       ?? (researcher.id.startsWith('G-') ? parseInt(researcher.id.slice(2)) : NaN);
     if (!gristId || isNaN(gristId)) throw new Error(t`Invalid record identifier (row id missing)`);
-    await DirectoryApi.updatePerson(gristId, researcher);
+    await DirectoryApi.updatePerson(gristId, researcher, origin);
   },
 
   /**
@@ -151,8 +151,8 @@ export const GristService = {
   },
 
   /** Writes what a reliable list or the record states about memberships (confirmation, membership end). */
-  confirmMemberships: async (entries: MembershipListEntry[]): Promise<number> =>
-    entries.length ? DirectoryApi.confirmMemberships(entries) : 0,
+  confirmMemberships: async (entries: MembershipListEntry[], origin?: AuditOrigin): Promise<number> =>
+    entries.length ? DirectoryApi.confirmMemberships(entries, origin) : 0,
 
   /**
    * ABES export (help/src/content/docs/guides/identifiants/export-abes.mdx) — fingerprints of the rows already sent:

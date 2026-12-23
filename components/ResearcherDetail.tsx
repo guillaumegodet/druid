@@ -32,6 +32,8 @@ import { Input } from './ui/input';
 import { usePageAgent } from '../hooks/usePageAgent';
 import { buildResearcherDetailAgent } from './researchers/researcherDetailAgent';
 import { useFteColumns } from '../hooks/useFteColumns';
+import type { AuditOrigin } from '../lib/auditOrigin';
+import { isResearchDutyUnverified, manualResearchDutyProvenance } from '../lib/researchDutyFilter';
 
 
 /** Status badge overlaid on the hero photo (photo background → opaque pills). */
@@ -44,8 +46,9 @@ interface ResearcherDetailProps {
   researcher: Researcher;
   /** Callback returning to the list */
   onBack: () => void;
-  /** Save callback; resolves false when the save failed (the parent shows the error). */
-  onSave?: (updated: Researcher) => void | Promise<boolean>;
+  /** Save callback; resolves false when the save failed (the parent shows the error). `origin` marks the assistant's
+   * writes in the audit log. */
+  onSave?: (updated: Researcher, origin?: AuditOrigin) => void | Promise<boolean>;
   /** Save-in-progress state */
   isSaving?: boolean;
   /** Custom callback navigating to the structure record */
@@ -56,7 +59,7 @@ interface ResearcherDetailProps {
    * « Confirm the membership » / « Declare a departure » (decision 0017): writes the entries, then the parent reloads
    * the directory. Throws to keep the panel open with the error.
    */
-  onConfirmMemberships?: (entries: MembershipListEntry[]) => Promise<void>;
+  onConfirmMemberships?: (entries: MembershipListEntry[], origin?: AuditOrigin) => Promise<void>;
   /** « Ajouter une équipe… » in the Team menu: opens the creation of a team attached to this lab. */
   onCreateTeam?: (structureName: string) => void;
   /** « Report a correction »: opens the « À traiter › Tâches » form with this researcher
@@ -224,24 +227,30 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
   };
 
   /** Summary and save; resolves false when the save failed. */
-  const handleSave = async (): Promise<boolean> => {
+  const handleSave = async (origin?: AuditOrigin): Promise<boolean> => {
     const updated: Researcher = {
       ...localResearcher,
       affiliations,
       groups,
       ...(localResearcher.id.startsWith('NEW-') ? {} : { baseIdentifiers }),
     };
-    return (await onSave?.(updated)) !== false;
+    return (await onSave?.(updated, origin)) !== false;
   };
   const openDelete = (note: string) => { setDeleteNote(note); setDeleteOpen(true); };
 
+  const isNew = localResearcher.id.startsWith('NEW-');
+  const rowId = researcher.gristRowId;
+  // « No research duty » nobody checked yet, and not changed in the form (same rule as the box of GeneralTab).
+  const dutyProvenance = localResearcher.fieldProvenance?.noResearchDuty;
+  const researchDutyToVerify = !!localResearcher.fieldProvenance && isResearchDutyUnverified(localResearcher)
+    && (localResearcher.employment.noResearchDuty === true) === (dutyProvenance?.value === 'true');
   // The record as seen by the assistant (« This page » mode): it prefills the form and, after approval, saves it.
   // Not connected on a read-only instance (no onSave).
   usePageAgent(onSave && hasCapability('HAS_PAGE_CHAT') ? buildResearcherDetailAgent({
     researcher: localResearcher,
     affiliations,
     loaded: researcher,
-    isNew: localResearcher.id.startsWith('NEW-'),
+    isNew,
     setRecord: (update) => setLocalResearcher((prev) => update(prev)),
     setAffiliations: (update) => setAffiliations((prev) => update(prev)),
     employerOptions,
@@ -250,9 +259,20 @@ export const ResearcherDetail: React.FC<ResearcherDetailProps> = ({ researcher, 
       .filter((o) => (o.parent || '').trim().toUpperCase() === lab.trim().toUpperCase())
       .map((o) => o.name),
     showFte,
-    save: handleSave,
+    save: () => handleSave('assistant'),
     exportPdf: () => ExportService.exportSingleResearcherPDF(localResearcher),
     openDelete: canDelete ? openDelete : undefined,
+    confirmMemberships: canConfirm ? (entries) => onConfirmMemberships!(entries, 'assistant') : undefined,
+    confirmedBy,
+    dropCorrection: rowId && !isNew ? (field) => DirectoryApi.dropFieldCorrection(rowId, field, 'assistant') : undefined,
+    confirmResearchDuty: rowId && !isNew && researchDutyToVerify ? async () => {
+      const value = localResearcher.employment.noResearchDuty === true;
+      await DirectoryApi.setNoResearchDuty([rowId], value, 'assistant');
+      setLocalResearcher((prev) => ({
+        ...prev, fieldProvenance: { ...prev.fieldProvenance, noResearchDuty: manualResearchDutyProvenance(value, user.email || user.name || null) },
+      }));
+    } : undefined,
+    reportTask: onReportTask && !isNew ? () => onReportTask(localResearcher) : undefined,
   }) : null);
 
   return (

@@ -645,18 +645,18 @@ function App() {
 
   /** « Confirm the membership » / « Declare a departure » of the detail view: writes, then reloads the directory (the
    * presence follows from the new dates). Throws to keep the panel open with the error. */
-  const handleConfirmMemberships = async (entries: MembershipListEntry[]) => {
-    await GristService.confirmMemberships(entries);
+  const handleConfirmMemberships = async (entries: MembershipListEntry[], origin?: AuditOrigin) => {
+    await GristService.confirmMemberships(entries, origin);
     await refreshData();
   };
 
-  const handleSaveResearcher = async (updatedResearcher: Researcher): Promise<boolean> => {
+  const handleSaveResearcher = async (updatedResearcher: Researcher, origin?: AuditOrigin): Promise<boolean> => {
     try {
       setLoading(true);
       if (updatedResearcher.id.startsWith('NEW-')) {
-        await GristService.createResearcher(updatedResearcher);
+        await GristService.createResearcher(updatedResearcher, origin);
       } else {
-        await GristService.updateResearcher(updatedResearcher);
+        await GristService.updateResearcher(updatedResearcher, origin);
       }
       await refreshData(); // Refresh to see the new record
       if (detailReturnView === ViewState.LDAP_ALIGN) setViewAndUrl(ViewState.LDAP_ALIGN, false);

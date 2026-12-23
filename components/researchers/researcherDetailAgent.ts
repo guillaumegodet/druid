@@ -2,8 +2,10 @@
  * @file researcherDetailAgent.ts
  * @description The record of a researcher as seen by the assistant (lib/pageAgent.ts): a summary without contact
  * details, date of birth, nationality or FTE, the actions that PREFILL the form (civil status, employment, HDR,
- * identifiers, memberships, photo, links), and those of its buttons: save (after approval, the card listing each field
- * before and after), PDF export, and the deletion, only prepared (the person confirms in the dialog of the screen).
+ * research duty, identifiers, memberships, photo, links), and those of its buttons: save (after approval, the card
+ * listing each field before and after), membership confirmation or departure, back to the sources of a corrected
+ * field, confirmation of the research duty, PDF export, report of a correction, and the deletion, only prepared (the
+ * person confirms in the dialog of the screen). The sections of the record add their own (suggestions, career path).
  * The values go through the same readers as the imports (lib/identifierFormat.ts, lib/dates.ts); a personal value
  * given by the person is filled but never sent back to the model. ResearcherDetail connects it with usePageAgent().
  */
@@ -15,7 +17,8 @@ import { checkDateOrder, fuzzyDate, resolveOne } from '../../lib/pageKits/values
 import { halIdNumOf, halIdOf, idrefOf, isOrcidChecksumValid, orcidOf, scopusIdOf } from '../../lib/identifierFormat';
 import { canonicalGrade, isTypologyCode } from '../../lib/gradeAliases';
 import { gradeReferenceRows } from '../../lib/gradeTypology';
-import type { Affiliation, MembershipType, Researcher } from '../../types';
+import { isFuzzyDatePast, todayIso } from '../../lib/dates';
+import type { Affiliation, FieldProvenance, MembershipListEntry, MembershipType, Researcher } from '../../types';
 import { recordChanges } from './recordChanges';
 
 type Employment = Researcher['employment'];
@@ -43,6 +46,16 @@ export interface ResearcherDetailAgentDeps {
   exportPdf: () => void;
   /** Opens the « Delete the record » dialog with its note; absent when the person may not delete it. */
   openDelete?: (note: string) => void;
+  /** Writes a confirmation or the end of saved memberships (« Membership » dialog); absent when not offered. */
+  confirmMemberships?: (entries: MembershipListEntry[]) => Promise<void>;
+  /** Account named in a confirmation. */
+  confirmedBy: string;
+  /** « Back to the sources » of a merged field corrected by hand; absent on a new or read-only record. */
+  dropCorrection?: (field: string) => Promise<{ value: string | null; provenance: FieldProvenance }>;
+  /** « Confirm » of a research duty nobody checked yet: records the box as it is; absent when nothing is to verify. */
+  confirmResearchDuty?: () => Promise<void>;
+  /** « Report a correction »: opens the task form for this researcher. */
+  reportTask?: () => void;
 }
 
 const IDENTIFIERS = '[data-agent-target="researcher-identifiers"]';
@@ -124,6 +137,28 @@ const LINK_FIELDS: { arg: string; key: string; part: 'socials' | 'profiles' }[] 
     .map(([arg, key]) => ({ arg, key, part: 'profiles' as const })),
 ];
 
+type Provenances = NonNullable<Researcher['fieldProvenance']>;
+
+/** Fields merged by source that a manual correction can leave (« Back to the sources »): argument for the model, code
+ * of the route, key of the provenance, how the value returned goes back into the form. */
+const MERGED_FIELDS: { arg: string; code: string; provenance: keyof Provenances; personal?: boolean;
+  set: (r: Researcher, value: string | null) => Researcher }[] = [
+  { arg: 'title', code: 'civility', provenance: 'civility', set: (r, v) => ({ ...r, civility: v ?? '' }) },
+  { arg: 'birth_date', code: 'birth_date', provenance: 'birthDate', personal: true, set: (r, v) => ({ ...r, birthDate: v ?? '' }) },
+  { arg: 'grade', code: 'corps_grade', provenance: 'grade', set: (r, v) => ({ ...r, employment: { ...r.employment, grade: v ?? '' } }) },
+  { arg: 'employer', code: 'employer_id', provenance: 'employer', set: (r, v) => ({ ...r, employment: { ...r.employment, employer: v ?? '' } }) },
+  { arg: 'contract_type', code: 'employment_type', provenance: 'contractType', set: (r, v) => ({ ...r, employment: { ...r.employment, contractType: v ?? '' } }) },
+  { arg: 'employment_start', code: 'employment_start', provenance: 'employmentStart', set: (r, v) => ({ ...r, employment: { ...r.employment, startDate: v ?? '' } }) },
+  { arg: 'employment_end', code: 'employment_end', provenance: 'employmentEnd', set: (r, v) => ({ ...r, employment: { ...r.employment, endDate: v ?? '' } }) },
+  { arg: 'no_research_duty', code: 'no_research_duty', provenance: 'noResearchDuty',
+    set: (r, v) => ({ ...r, employment: { ...r.employment, noResearchDuty: v === 'true' } }) },
+];
+
+/** The memberships that are saved rows, as the « Membership » dialog lists them. */
+const savedMemberships = (r: Researcher) => (r.affiliations || [])
+  .map((a, i) => ({ a, recordId: a.gristRowId ?? (i === 0 ? r.gristRowId : undefined) }))
+  .filter((x): x is { a: Affiliation; recordId: number } => !!x.recordId);
+
 export function buildResearcherDetailAgent(deps: ResearcherDetailAgentDeps): PageAgent {
   const r = deps.researcher;
   const ldapLocked = r.employment.ldapFields ?? [];
@@ -186,6 +221,10 @@ export function buildResearcherDetailAgent(deps: ResearcherDetailAgentDeps): Pag
       read: (raw: string) => fuzzyDate(raw, 'employment start') },
     { arg: 'end', key: 'endDate', schema: z.string().max(10).describe(`Employment end (end of contract, retirement): ${DATE}`),
       read: (raw: string) => fuzzyDate(raw, 'employment end') },
+    { arg: 'no_research_duty', key: 'noResearchDuty', schema: z.boolean().describe('true: support staff with no research duty'),
+      read: (raw: boolean) => raw },
+    { arg: 'hdr', key: 'hdr', schema: z.boolean().describe('Accredited to supervise research (HDR)'), read: (raw: boolean) => raw },
+    { arg: 'hdr_year', key: 'hdrYear', schema: z.string().regex(/^\d{4}$/).describe('Year of the HDR'), read: (raw: string) => raw },
     ...(deps.showFte ? [
       { arg: 'fte', key: 'fte', schema: z.number().min(0).max(100).describe('Working time: 0 to 1 (0.8) or a percentage (80)'), read: fteOf, personal: true },
       { arg: 'research_fte', key: 'researchFte', schema: z.number().min(0).max(100).describe('Research time: 0 to 1 or a percentage'), read: fteOf, personal: true },
@@ -234,33 +273,24 @@ export function buildResearcherDetailAgent(deps: ResearcherDetailAgentDeps): Pag
       name: 'set_employment',
       label: t`Prefill the employment`,
       description: 'Prefills the employment of the record: employer, grade, employment type, start and end of the ' +
-        'employment (not of the lab membership: a departure from the lab only is set with set_membership)' +
+        'employment (not of the lab membership: a departure from the lab only is set with set_membership), research ' +
+        'duty, HDR' +
         (deps.showFte ? ', working and research time (only values the user gave; you will not see them back)' : '') +
         '. Fields that come from LDAP cannot be changed.',
       fields: employmentFields,
-      current: () => ({ ...r.employment }),
-      apply: (patch) => deps.setRecord((prev) => ({ ...prev, employment: { ...prev.employment, ...patch } as Employment })),
+      current: () => ({ ...r.employment, hdr: r.nuFields?.hdr, hdrYear: r.nuFields?.hdrYear }),
+      apply: ({ hdr, hdrYear, ...employment }) => deps.setRecord((prev) => ({
+        ...prev,
+        employment: { ...prev.employment, ...employment } as Employment,
+        ...(hdr === undefined && hdrYear === undefined ? {} : {
+          nuFields: { ...prev.nuFields, ...(hdr === undefined ? {} : { hdr }), ...(hdrYear === undefined ? {} : { hdrYear }) } as Researcher['nuFields'],
+        }),
+      })),
       validate: (patch, current) => checkDateOrder(
         (patch.startDate ?? current.startDate) as string | undefined, (patch.endDate ?? current.endDate) as string | undefined, 'employment',
       ),
       changed: t`employment prefilled — not saved`,
       highlight: [EMPLOYMENT, SAVE],
-    }),
-    pageAction({
-      name: 'set_hdr',
-      label: t`Prefill the HDR`,
-      description: `Prefills the accreditation to supervise research (HDR) and its year. ${NOT_SAVED}`,
-      kind: 'prefill',
-      params: z.object({ hdr: z.boolean(), year: z.string().regex(/^\d{4}$/).optional() }),
-      run: ({ hdr, year }) => {
-        const before = { hdr: r.nuFields?.hdr, hdrYear: r.nuFields?.hdrYear };
-        const set = (value: { hdr?: boolean; hdrYear?: string }) =>
-          deps.setRecord((prev) => ({ ...prev, nuFields: { ...prev.nuFields, ...value } as Researcher['nuFields'] }));
-        set({ hdr, hdrYear: hdr ? (year ?? before.hdrYear ?? '') : '' });
-        flashHighlight(EMPLOYMENT);
-        flashHighlight(SAVE);
-        return { output: { hdr, year: hdr ? year ?? null : null, saved: false }, change: t`HDR prefilled — not saved`, undo: () => set(before) };
-      },
     }),
     pageAction({
       name: 'set_membership',
@@ -381,6 +411,108 @@ export function buildResearcherDetailAgent(deps: ResearcherDetailAgentDeps): Pag
       },
     }),
   ];
+  if (deps.reportTask) {
+    const reportTask = deps.reportTask;
+    actions.push(pageAction({
+      name: 'report_correction',
+      label: t`Report a correction`,
+      description: 'Opens the form of a new task for this researcher (« Report a correction »): something to correct ' +
+        'outside Druid (IdRef, ORCID, HAL…). The user fills and creates the task on that screen.',
+      kind: 'read',
+      navigates: true,
+      params: z.object({}),
+      run: () => { reportTask(); return { output: { opened: 'task_form' } }; },
+    }));
+  }
+  if (deps.confirmMemberships) {
+    const write = deps.confirmMemberships;
+    const rows = savedMemberships(deps.loaded);
+    const today = todayIso();
+    /** The saved membership of a lab, else the only one still running. */
+    const rowOf = (lab?: string) => {
+      if (lab?.trim()) {
+        const name = resolveOne([...new Set(rows.map((x) => x.a.structureName))], lab, 'saved membership lab');
+        const found = rows.filter((x) => x.a.structureName === name);
+        return found.find((x) => !isFuzzyDatePast(x.a.endDate ?? '', today)) ?? found[0];
+      }
+      const running = rows.filter((x) => !isFuzzyDatePast(x.a.endDate ?? '', today));
+      if (running.length === 1) return running[0];
+      throw new Error(running.length ? `several current memberships (${running.map((x) => x.a.structureName).join(', ')}): name the lab`
+        : 'no current membership: name the lab');
+    };
+    const params = z.object({
+      lab: z.string().max(100).optional().describe('Lab of the membership; the only current one when omitted'),
+      departure_date: z.string().max(10).optional().describe(`Declares the departure from the lab on this date (${DATE}) instead of confirming`),
+      source: z.string().max(200).optional().describe('What the confirmation rests on (2026 lab survey, HR list…)'),
+    });
+    const entryOf = ({ lab, departure_date, source }: z.infer<typeof params>) => {
+      const row = rowOf(lab);
+      if (!departure_date?.trim()) {
+        return { row, entry: { recordId: row.recordId, confirmation: { date: today, source: source?.trim() || t`Manual confirmation (Druid)`, by: deps.confirmedBy || undefined } } };
+      }
+      const endDate = fuzzyDate(departure_date, 'departure');
+      checkDateOrder(row.a.startDate, endDate, 'membership');
+      return { row, entry: { recordId: row.recordId, endDate } };
+    };
+    actions.push(pageAction({
+      name: 'confirm_membership',
+      label: t`Confirm a membership`,
+      description: 'Writes at once, as the « Membership » dialog does, on the SAVED record: confirms that the person ' +
+        'belongs to the lab today, or, with departure_date, declares the departure from the lab (a past date makes ' +
+        'the person Left, within 3 months Leaving). A departure from the institution is the employment end instead.',
+      kind: 'write',
+      params,
+      check: (args) => { entryOf(args); },
+      preview: (args) => {
+        const { row, entry } = entryOf(args);
+        const lab = row.a.structureName;
+        return entry.endDate
+          ? { changes: [{ field: t`${lab}: end of membership`, before: row.a.endDate || '—', after: entry.endDate }] }
+          : { changes: [{ field: t`${lab}: confirmation`, before: row.a.confirmation?.date || '—', after: today }] };
+      },
+      run: async (args) => {
+        const { row, entry } = entryOf(args);
+        await write([entry]);
+        return { output: { lab: row.a.structureName, ...(entry.endDate ? { end_date: entry.endDate } : { confirmed_on: today }) } };
+      },
+    }));
+  }
+  const corrected = MERGED_FIELDS.filter((f) => r.fieldProvenance?.[f.provenance]?.source === 'manual');
+  if (deps.dropCorrection && corrected.length) {
+    const drop = deps.dropCorrection;
+    actions.push(pageAction({
+      name: 'back_to_sources',
+      label: t`Back to the sources`,
+      description: 'Removes the manual correction of a field (« Back to the sources »): the most trusted source gives ' +
+        'the value again, written at once. Only for the fields corrected by hand.',
+      kind: 'write',
+      params: z.object({ field: z.enum(corrected.map((f) => f.arg) as [string, ...string[]]) }),
+      preview: ({ field }) => ({ note: t`The correction of « ${field} » is removed: the most trusted source gives the value.` }),
+      run: async ({ field }) => {
+        const f = corrected.find((x) => x.arg === field)!;
+        const { value, provenance } = await drop(f.code);
+        deps.setRecord((prev) => ({ ...f.set(prev, value), fieldProvenance: { ...prev.fieldProvenance, [f.provenance]: provenance } }));
+        flashHighlight(EMPLOYMENT);
+        return { output: { field, back_to_sources: true, value: f.personal ? '(value not shown)' : value } };
+      },
+    }));
+  }
+  if (deps.confirmResearchDuty) {
+    const confirmDuty = deps.confirmResearchDuty;
+    actions.push(pageAction({
+      name: 'confirm_research_duty',
+      label: t`Confirm the research duty`,
+      description: 'Records « No research duty » as the box shows it now (nobody checked it yet), written at once. To ' +
+        'change it, prefill no_research_duty with set_employment and save.',
+      kind: 'write',
+      params: z.object({}),
+      preview: () => ({ note: r.employment.noResearchDuty ? t`Record that this person has no research duty` : t`Record that this person is research staff` }),
+      run: async () => {
+        await confirmDuty();
+        return { output: { no_research_duty: r.employment.noResearchDuty === true, confirmed: true } };
+      },
+    }));
+  }
   if (deps.openDelete) {
     const openDelete = deps.openDelete;
     actions.push(pageAction({
@@ -422,6 +554,8 @@ export function buildResearcherDetailAgent(deps: ResearcherDetailAgentDeps): Pag
         idhal_i: deps.researcher.identifiers.halIdNum || null,
         scopus: deps.researcher.identifiers.scopusId || null,
       },
+      no_research_duty: deps.researcher.employment.noResearchDuty === true,
+      corrected_by_hand: corrected.map((f) => f.arg),
       photo: !!deps.researcher.photoUrl,
       links: LINK_FIELDS.filter((f) => deps.researcher[f.part]?.[f.key as never]).map((f) => f.arg),
     }),

@@ -20464,12 +20464,6 @@ msgstr "Pré-remplir l’état civil"
 msgid "civil status prefilled — not saved"
 msgstr "état civil pré-rempli — non enregistré"
 
-msgid "Prefill the HDR"
-msgstr "Pré-remplir l’HDR"
-
-msgid "HDR prefilled — not saved"
-msgstr "HDR pré-remplie — non enregistrée"
-
 msgid "Add a membership"
 msgstr "Ajouter une appartenance"
 
@@ -20502,3 +20496,27 @@ msgstr "Exporter la fiche en PDF"
 
 msgid "Prepare the deletion of the record"
 msgstr "Préparer la suppression de la fiche"
+
+msgid "Confirm a membership"
+msgstr "Confirmer une appartenance"
+
+msgid "{lab}: end of membership"
+msgstr "{lab} : fin d’appartenance"
+
+msgid "{lab}: confirmation"
+msgstr "{lab} : confirmation"
+
+msgid "The correction of « {field} » is removed: the most trusted source gives the value."
+msgstr "La correction de « {field} » est retirée : la source la plus fiable donne la valeur."
+
+msgid "Confirm the research duty"
+msgstr "Confirmer l’obligation de recherche"
+
+msgid "Recompute the career path"
+msgstr "Recalculer le parcours"
+
+msgid "About ten seconds, from the identifiers of the record."
+msgstr "Une dizaine de secondes, à partir des identifiants de la fiche."
+
+msgid "Act on a suggestion"
+msgstr "Agir sur une suggestion"

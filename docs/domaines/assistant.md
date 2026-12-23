@@ -20,7 +20,8 @@ ne quitte l'ordinateur. Décision : [0018](../decisions/0018-assistant-agit-dans
 | `lib/globalPageActions.ts` | actions de tous les écrans : ouvrir une rubrique, la fiche d'un chercheur ou d'une structure par son nom (`resolveNames`) |
 | `lib/pageKits/` | briques communes des actions : formulaire (`fillFormAction`), tri et onglets (`sortAction`, `tabAction`), lecture des valeurs (`resolveOne`, `fuzzyDate`, `checkDateOrder`), attente du rendu (`waitUntil`, `afterFilters`) |
 | `components/dashboard/dashboardAgent.ts` | tableau de bord : onglet, période, structure, périmètre, liste des publications |
-| `components/researchers/researcherListAgent.ts`, `researcherDetailAgent.ts` | liste (filtres, tri) et fiche (pré-remplissage de tout le formulaire, enregistrement après accord, export PDF, suppression préparée) |
+| `components/researchers/researcherListAgent.ts`, `researcherDetailAgent.ts` | liste (filtres, tri) et fiche (pré-remplissage de tout le formulaire, enregistrement, confirmation ou départ, retour aux sources, obligation de recherche après accord, export PDF, signalement, suppression préparée) |
+| `components/researchers/recordSectionsAgent.ts` | sections de la fiche : parcours (signaux, recalcul) et suggestions (tâche, masquer) |
 | `components/researchers/recordChanges.ts` | ce que changerait l'enregistrement d'une fiche, champ par champ (carte d'accord, champs non enregistrés) |
 | `components/researchers/tasksAgent.ts` | À traiter et Mon suivi : filtres, explication, statut, confirmation de départ |
 | `components/researchers/unifiedAlignAgent.ts` | alignement des identifiants : filtres, explication, acceptation, rejet |

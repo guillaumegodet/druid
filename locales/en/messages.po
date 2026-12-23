@@ -20464,12 +20464,6 @@ msgstr "Prefill the civil status"
 msgid "civil status prefilled — not saved"
 msgstr "civil status prefilled — not saved"
 
-msgid "Prefill the HDR"
-msgstr "Prefill the HDR"
-
-msgid "HDR prefilled — not saved"
-msgstr "HDR prefilled — not saved"
-
 msgid "Add a membership"
 msgstr "Add a membership"
 
@@ -20502,3 +20496,27 @@ msgstr "Export the record as PDF"
 
 msgid "Prepare the deletion of the record"
 msgstr "Prepare the deletion of the record"
+
+msgid "Confirm a membership"
+msgstr "Confirm a membership"
+
+msgid "{lab}: end of membership"
+msgstr "{lab}: end of membership"
+
+msgid "{lab}: confirmation"
+msgstr "{lab}: confirmation"
+
+msgid "The correction of « {field} » is removed: the most trusted source gives the value."
+msgstr "The correction of « {field} » is removed: the most trusted source gives the value."
+
+msgid "Confirm the research duty"
+msgstr "Confirm the research duty"
+
+msgid "Recompute the career path"
+msgstr "Recompute the career path"
+
+msgid "About ten seconds, from the identifiers of the record."
+msgstr "About ten seconds, from the identifiers of the record."
+
+msgid "Act on a suggestion"
+msgstr "Act on a suggestion"

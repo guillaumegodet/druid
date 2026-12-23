@@ -12,6 +12,9 @@ import { fmtDate } from '../../lib/format';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 import { Button } from '../ui/button';
 import { Card } from '../ui/card';
+import { hasCapability } from '../../lib/auth';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildCareerPathSection } from './recordSectionsAgent';
 
 // « Parcours » block of the researcher record (docs/domaines/binomes-reseau.md): affiliations
 // observed in the publications (CRISalid graph, OpenAlex, Scopus), positions declared in ORCID and the
@@ -143,10 +146,15 @@ export const AffiliationHistorySection: React.FC<Props> = ({ researcher, onUpdat
   }, [key]);
   useEffect(() => { load(); }, [load]);
 
-  const refresh = async () => {
+  /** Recomputes the path now; throws on failure (the assistant reports it). */
+  const recompute = async () => {
     if (!key) return;
+    const r = await AffiliationHistoryApi.refresh(key);
+    setEntry(r.entry); setRun(r.run); setState('ready');
+  };
+  const refresh = async () => {
     setRefreshing(true); setError('');
-    try { const r = await AffiliationHistoryApi.refresh(key); setEntry(r.entry); setRun(r.run); setState('ready'); }
+    try { await recompute(); }
     catch (e) { setError(apiErrorText(e)); }
     finally { setRefreshing(false); }
   };
@@ -177,13 +185,15 @@ export const AffiliationHistorySection: React.FC<Props> = ({ researcher, onUpdat
   const reportedEnd = reported.end || '';
   const reportedStart = reported.start || '';
 
+  usePageSection(key && hasCapability('HAS_PAGE_CHAT') ? buildCareerPathSection({ state, entry, employment, refresh: recompute }) : null);
+
   const report = (kind: 'end' | 'start', date: string) => {
     onUpdateField?.(kind === 'end' ? 'endDate' : 'startDate', date, 'employment');
     setReported((r) => ({ ...r, [kind]: date }));
   };
 
   return (
-    <Card className="p-5 flex flex-col gap-4">
+    <Card className="p-5 flex flex-col gap-4" data-agent-target="researcher-career-path">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
           <h4 className="font-disp font-semibold text-[14px] text-foreground flex items-center gap-2">
