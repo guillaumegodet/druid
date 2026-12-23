@@ -4,7 +4,9 @@
 import { vi } from 'vitest';
 import type { DashboardAgentDeps } from '../../../components/dashboard/dashboardAgent';
 import { buildResearcherDetailAgent, type ResearcherDetailAgentDeps } from '../../../components/researchers/researcherDetailAgent';
-import type { ResearcherListAgentDeps, ResearcherListLive } from '../../../components/researchers/researcherListAgent';
+import type { ListPerson, ResearcherListAgentDeps, ResearcherListLive } from '../../../components/researchers/researcherListAgent';
+import { buildAbesExportSection, type AbesExportSectionDeps, type AbesOptions } from '../../../components/researchers/abesExportAgent';
+import type { ReliableListSectionDeps } from '../../../components/researchers/reliableListAgent';
 import type { TaskAgentFilters, TasksAgentDeps } from '../../../components/researchers/tasksAgent';
 import type { AlignAgentFilters, UnifiedAlignAgentDeps } from '../../../components/researchers/unifiedAlignAgent';
 import { EMPTY_FILTER_STATE, type ResearcherFilterState } from '../../../hooks/useResearcherFilters';
@@ -12,7 +14,8 @@ import type { AlignCandidate, IdrefCandidate, PersonAlignRow } from '../../direc
 import type { GlobalActionDeps } from '../../globalPageActions';
 import { runToolCall } from '../../pageAgent';
 import { NO_TASK_LAB, type Task } from '../../tasks';
-import type { Affiliation, MembershipListEntry, Researcher, Structure } from '../../../types';
+import type { ReliableListDiff } from '../../reliableList';
+import { Presence, type Affiliation, type MembershipListEntry, type Researcher, type Structure } from '../../../types';
 
 export const person = (firstName: string, lastName: string, lab?: string) =>
   ({ id: `${firstName}-${lastName}`, firstName, lastName, displayName: `${lastName.toUpperCase()} ${firstName}`,
@@ -60,10 +63,24 @@ export function dashboardDeps(patch: Partial<DashboardAgentDeps> = {}): Dashboar
 }
 
 /** A list whose filters take effect at once, like the screen after its next render. */
-export function researcherListDeps(patch: Partial<ResearcherListAgentDeps> = {}): ResearcherListAgentDeps & { state: ResearcherListLive } {
-  const state: ResearcherListLive = { filters: { ...EMPTY_FILTER_STATE, labs: ['IMN'] }, count: 120, rows: [] };
+/** A record of the list as the screen gives it to the agent. */
+const listed = (first: string, last: string, lab: string, rowId: number, extra: Partial<ListPerson> = {}): ListPerson => ({
+  id: `${first}-${last}`.toLowerCase(), label: `${first} ${last} (${lab})`, names: [`${first} ${last}`, `${last} ${first}`],
+  rowId, groups: [], noResearchDuty: false, ...extra,
+});
+
+export function researcherListDeps(patch: Partial<ResearcherListAgentDeps> = {}) {
+  const people = [
+    listed('Jeanne', 'Martin', 'LS2N', 41, { groups: ['HCERES'] }),
+    listed('Paul', 'Dupont', 'LS2N', 42),
+    listed('Marie', 'Dupont', 'IMN', 43),
+    listed('Luc', 'Leroy', 'IMN', 44, { noResearchDuty: true }),
+  ];
+  const state: ResearcherListLive = { filters: { ...EMPTY_FILTER_STATE, labs: ['IMN'] }, count: 120, rows: [], listed: people, selected: [] };
+  const writes = { groups: [] as { group: string; ids: string[] }[], duty: [] as { ids: string[]; value: boolean }[], merged: [] as number[][], exported: [] as string[], opened: [] as string[] };
   const d = {
     state,
+    writes,
     filters: state.filters,
     applyFilters: vi.fn((f: ResearcherFilterState) => { state.filters = f; state.count = 7; state.rows = [{ name: 'MARTIN Jeanne', lab: 'LS2N', presence: 'PRESENT' }]; }),
     sort: null,
@@ -78,9 +95,22 @@ export function researcherListDeps(patch: Partial<ResearcherListAgentDeps> = {})
     teamsOf: (labs: string[]) => (labs.includes('LS2N') ? ['DUKe', 'TASC'] : ['PMN', 'ST2E']),
     hasPresence: true,
     hasCareerPath: false,
+    hasLdap: true,
+    contractTypes: ['TITULAIRE', 'CONTRACTUEL', 'DOCTORANT'],
+    clusters: ['S&T', 'Santé'],
+    setPage: vi.fn(),
+    setSelected: (ids: string[]) => { state.selected = people.filter((p) => ids.includes(p.id)); },
+    groups: ['HCERES', 'Comité ODD'],
+    addToGroup: async (group: string, ids: string[]) => { writes.groups.push({ group, ids }); },
+    setResearchDuty: async (ids: string[], value: boolean) => { writes.duty.push({ ids, value }); },
+    openMerge: (rowIds: [number, number]) => { writes.merged.push(rowIds); },
+    exportList: (format: string) => { writes.exported.push(format); },
+    openAbesExport: () => { writes.opened.push('abes'); },
+    imports: { reliable_list: () => { writes.opened.push('reliable_list'); }, file: () => { writes.opened.push('file'); } },
+    newResearcher: () => { writes.opened.push('new'); },
     live: () => state,
     ...patch,
-  };
+  } satisfies ResearcherListAgentDeps & Record<string, unknown>;
   return d;
 }
 
@@ -193,5 +223,51 @@ export function alignDeps(patch: Partial<UnifiedAlignAgentDeps> = {}): UnifiedAl
     reject: vi.fn(async () => true),
     live: () => state,
     ...patch,
+  };
+}
+
+/** The ABES export window, loaded: two rows to send. */
+export const ABES_OPTIONS: AbesOptions = {
+  confirmed_only: true, exclude_phd_students: true, exclude_no_research_duty: true, propose_notes: true,
+  no_record_sheet: false, include_already_sent: false,
+};
+export const ABES_STATS = { in_scope: 40, with_idref: 30, rows_to_send: 2, conflicts: 1, record_not_reread: 0, already_sent: 5, structures_to_create: 0 };
+
+export function abes(patch: Partial<AbesExportSectionDeps> = {}) {
+  const state = { options: ABES_OPTIONS, downloads: [] as string[], preset: 0, marked: 0 };
+  const deps: AbesExportSectionDeps = {
+    options: ABES_OPTIONS,
+    setOptions: (o) => { state.options = o; },
+    applyPreset: () => { state.preset += 1; },
+    stats: ABES_STATS,
+    download: (format) => { state.downloads.push(format); },
+    rowsToSend: () => ['Jeanne Martin', 'Paul Dupont'],
+    markSent: async () => { state.marked += 1; return { marked: 2, tasksClosed: 1 }; },
+    marked: null,
+    ...patch,
+  };
+  return { state, section: buildAbesExportSection(deps) };
+}
+
+/** A matching of a reliable list of the LS2N: one confirmation, one end, one line to look at, one not found. */
+export const reliableListDiff = {
+  source: 'LS2N 2026-12', date: '2026-12-01', lab: 'LS2N',
+  facts: [
+    { researcherId: 'a', displayName: 'MARTIN Jeanne', matchedBy: 'email', listPresence: Presence.PRESENT, action: 'confirm' },
+    { researcherId: 'b', displayName: 'DUPONT Paul', matchedBy: 'name', listPresence: Presence.PARTI, action: 'end' },
+    { researcherId: 'c', displayName: 'LEROY Luc', matchedBy: 'uid', listPresence: Presence.PRESENT, action: 'none', issue: 'membership_ended' },
+  ],
+  ambiguous: [],
+  unmatched: [{ raw: 'DURAND Ana,ana@example.org', name: 'DURAND Ana', email: 'ana@example.org' }],
+} as unknown as ReliableListDiff;
+
+/** The reliable list window, empty, whose matching gives reliableListDiff. */
+export function reliableListDeps(): ReliableListSectionDeps {
+  return {
+    input: { raw: '', source: '', date: '2026-12-23', lab: '', defaultPresence: Presence.PRESENT },
+    labs: ['LS2N', 'IMN'],
+    lines: 0,
+    diff: null,
+    fill: (_input, analyse) => (analyse ? reliableListDiff : null),
   };
 }

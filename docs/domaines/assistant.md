@@ -20,7 +20,9 @@ ne quitte l'ordinateur. Décision : [0018](../decisions/0018-assistant-agit-dans
 | `lib/globalPageActions.ts` | actions de tous les écrans : ouvrir une rubrique, la fiche d'un chercheur ou d'une structure par son nom (`resolveNames`) |
 | `lib/pageKits/` | briques communes des actions : formulaire (`fillFormAction`), tri et onglets (`sortAction`, `tabAction`), lecture des valeurs (`resolveOne`, `fuzzyDate`, `checkDateOrder`), attente du rendu (`waitUntil`, `afterFilters`) |
 | `components/dashboard/dashboardAgent.ts` | tableau de bord : onglet, période, structure, périmètre, liste des publications |
-| `components/researchers/researcherListAgent.ts`, `researcherDetailAgent.ts` | liste (filtres, tri) et fiche (pré-remplissage de tout le formulaire, enregistrement, confirmation ou départ, retour aux sources, obligation de recherche après accord, export PDF, signalement, suppression préparée) |
+| `components/researchers/researcherListAgent.ts`, `listExport.ts` | liste : tous les filtres, tri, pages, sélection par nom, export, ouverture de l'export ABES, des imports et d'une fiche vide ; sur la sélection, groupe et obligation de recherche après accord (50 fiches au plus), fusion préparée |
+| `components/researchers/abesExportAgent.ts`, `reliableListAgent.ts` | fenêtres ouvertes sur la liste : export ABES (options, téléchargement, « marquer envoyé » après accord) ; liste fiabilisée (collée depuis le chat, analysée ; la personne applique) |
+| `components/researchers/researcherDetailAgent.ts` | fiche (pré-remplissage de tout le formulaire, enregistrement, confirmation ou départ, retour aux sources, obligation de recherche après accord, export PDF, signalement, suppression préparée) |
 | `components/researchers/recordSectionsAgent.ts` | sections de la fiche : parcours (signaux, recalcul) et suggestions (tâche, masquer) |
 | `components/researchers/recordChanges.ts` | ce que changerait l'enregistrement d'une fiche, champ par champ (carte d'accord, champs non enregistrés) |
 | `components/researchers/tasksAgent.ts` | À traiter et Mon suivi : filtres, explication, statut, confirmation de départ |
@@ -138,8 +140,8 @@ Le moteur WebAssembly d'onnxruntime (27 Mo) ne passe pas par `dist/` : `vite.con
 
 - `pageAgent.test.ts`, `pageChat.test.ts`, `pageChatServer.test.ts`, `globalPageActions.test.ts`,
   `pageActionParams.test.ts` : mécanique des actions, des tours et du relais.
-- `dashboardAgent.test.ts`, `researcherListAgent.test.ts`, `researcherDetailAgent.test.ts`, `tasksAgent.test.ts`,
-  `unifiedAlignAgent.test.ts` : actions de chaque écran.
+- `dashboardAgent.test.ts`, `researcherListAgent.test.ts`, `listDialogsAgent.test.ts`, `researcherDetailAgent.test.ts`,
+  `recordSectionsAgent.test.ts`, `tasksAgent.test.ts`, `unifiedAlignAgent.test.ts` : actions de chaque écran.
 - `recordHistory.test.ts`, `recordHistory.integration.test.ts` : historique de la fiche et origine.
 - `speechInput.test.ts`, `voiceModels.test.ts`, `speechOutput.test.ts` : mode vocal.
 - `pageChatBench.test.ts` : banc d'essai du modèle. En CI, il vérifie seulement que chaque écran passe les contrôles

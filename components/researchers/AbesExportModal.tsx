@@ -11,6 +11,9 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { helpUrl } from '../../lib/helpLinks';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 import { Button } from '../ui/button';
+import { usePageSection } from '../../hooks/usePageAgent';
+import type { AuditOrigin } from '../../lib/auditOrigin';
+import { buildAbesExportSection } from './abesExportAgent';
 
 /**
  * @component AbesExportModal
@@ -115,42 +118,75 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
   };
   const downloadCsv = () => { if (diff) ExportService.exportToCSV(diff.enrichissements, `${fileBase}-enrichissements`, ';'); };
 
+  /** Marks the rows to send as sent and closes the « ABES batch » tasks they cover. Throws when nothing could be
+   * marked; a failure on the tasks is returned, the records being marked. */
+  const writeMarkSent = async (origin?: AuditOrigin): Promise<{ marked: number; tasksClosed: number | null; tasksError?: string }> => {
+    if (!diff) return { marked: 0, tasksClosed: null };
+    const rowIdByUid = new Map<string, number>();
+    for (const r of researchers) if (r.gristRowId) rowIdByUid.set(r.uid || r.id, r.gristRowId);
+    const entries = diff.enrichissements
+      .map((row: AbesRow) => ({ gristRowId: rowIdByUid.get(row.id_local) || 0, hash: diff.hashes[row.id_local] || '' }))
+      .filter((e) => e.gristRowId && e.hash);
+    const n = await GristService.markAbesSent(entries, extractionDate, origin);
+    setMarked(n);
+    // A single pass to build the reverse map (gristRowId → uid), rather than a full scan
+    // of rowIdByUid for each sent entry (O(n·m) on a large batch, review lot 6b).
+    const uidByRowId = new Map<number, string>();
+    for (const [uid, id] of rowIdByUid) uidByRowId.set(id, uid);
+    const next = { ...alreadySent };
+    for (const e of entries) {
+      const uid = uidByRowId.get(e.gristRowId);
+      if (uid) next[uid] = { hash: e.hash, date: extractionDate };
+    }
+    setAlreadySent(next);
+    // « À traiter › Tâches » (lot 6): the open « lot ABES » tasks covered by these rows are done.
+    if (!isSuperAdmin() || !hasCapability('HAS_TASKS')) return { marked: n, tasksClosed: null };
+    try {
+      const items = diff.enrichissements
+        .map((row: AbesRow) => ({ rowId: rowIdByUid.get(row.id_local) || 0, uid: row.id_local, types: abesTaskTypes(row) }))
+        .filter((it) => it.types.length);
+      const closed = items.length ? await TasksApi.abesSent(extractionDate, items, origin) : 0;
+      setTasksClosed(closed);
+      return { marked: n, tasksClosed: closed };
+    } catch (e) {
+      const tasksError = apiErrorText(e);
+      setError(t`Records marked, but the ABES tasks could not be closed: ${tasksError}`);
+      return { marked: n, tasksClosed: null, tasksError };
+    }
+  };
   const markSent = async () => {
-    if (!diff) return;
     setMarking(true); setError(null);
     try {
-      const rowIdByUid = new Map<string, number>();
-      for (const r of researchers) if (r.gristRowId) rowIdByUid.set(r.uid || r.id, r.gristRowId);
-      const entries = diff.enrichissements
-        .map((row: AbesRow) => ({ gristRowId: rowIdByUid.get(row.id_local) || 0, hash: diff.hashes[row.id_local] || '' }))
-        .filter((e) => e.gristRowId && e.hash);
-      const n = await GristService.markAbesSent(entries, extractionDate);
-      setMarked(n);
-      // A single pass to build the reverse map (gristRowId → uid), rather than a full scan
-      // of rowIdByUid for each sent entry (O(n·m) on a large batch, review lot 6b).
-      const uidByRowId = new Map<number, string>();
-      for (const [uid, id] of rowIdByUid) uidByRowId.set(id, uid);
-      const next = { ...alreadySent };
-      for (const e of entries) {
-        const uid = uidByRowId.get(e.gristRowId);
-        if (uid) next[uid] = { hash: e.hash, date: extractionDate };
-      }
-      setAlreadySent(next);
-      // « À traiter › Tâches » (lot 6): the open « lot ABES » tasks covered by these rows are done.
-      if (isSuperAdmin() && hasCapability('HAS_TASKS')) {
-        try {
-          const items = diff.enrichissements
-            .map((row: AbesRow) => ({ rowId: rowIdByUid.get(row.id_local) || 0, uid: row.id_local, types: abesTaskTypes(row) }))
-            .filter((it) => it.types.length);
-          setTasksClosed(items.length ? await TasksApi.abesSent(extractionDate, items) : 0);
-        } catch (e) {
-          setError(t`Records marked, but the ABES tasks could not be closed: ${apiErrorText(e)}`);
-        }
-      }
+      await writeMarkSent();
     } catch (err: any) {
       setError(err?.message || String(err));
     } finally { setMarking(false); }
   };
+
+  // The window as seen by the assistant: options, figures, download and « Mark as sent ».
+  usePageSection(hasCapability('HAS_PAGE_CHAT') ? buildAbesExportSection({
+    options: {
+      confirmed_only: confirmedOnly, exclude_phd_students: excludePhdStudents, exclude_no_research_duty: excludeNoResearchDuty,
+      propose_notes: proposeNotes, no_record_sheet: includeSansNotice, include_already_sent: includeAlreadySent,
+    },
+    setOptions: (o) => {
+      setConfirmedOnly(o.confirmed_only); setExcludeDoctorants(o.exclude_phd_students); setExcludeNoResearchDuty(o.exclude_no_research_duty);
+      setProposeNotes(o.propose_notes); setIncludeSansNotice(o.no_record_sheet); setIncludeAlreadySent(o.include_already_sent);
+    },
+    applyPreset: onApplyPreset,
+    stats: diff ? {
+      in_scope: diff.stats.perimetre, with_idref: diff.stats.avecIdref, rows_to_send: diff.stats.lignes, conflicts: diff.stats.conflits,
+      record_not_reread: diff.stats.sansCache + diff.stats.noticeIllisible, already_sent: diff.stats.dejaEnvoyees,
+      structures_to_create: diff.stats.structuresACreer,
+    } : null,
+    download: (format) => (format === 'csv' ? downloadCsv() : downloadXlsx()),
+    rowsToSend: () => (diff ? diff.enrichissements.map((row) => `${row.prenom} ${row.nom}`.trim()) : []),
+    markSent: hasRole('admin') ? async () => {
+      setMarking(true); setError(null);
+      try { return await writeMarkSent('assistant'); } finally { setMarking(false); }
+    } : undefined,
+    marked,
+  }) : null);
 
   const actionRows = diff ? Object.entries(diff.stats.actions).sort((a, b) => b[1] - a[1]) : [];
   const preview = diff ? diff.enrichissements.slice(0, 20) : [];
@@ -158,7 +194,7 @@ export const AbesExportModal: React.FC<Props> = ({ researchers, onApplyPreset, o
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }} dismissible={false}>
-      <DialogContent className="max-w-6xl max-h-[92vh] flex flex-col">
+      <DialogContent className="max-w-6xl max-h-[92vh] flex flex-col" data-agent-target="abes-export">
         <header className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
           <div className="flex items-center gap-3">
             <BookMarked className="w-5 h-5 text-ink dark:text-accent" />

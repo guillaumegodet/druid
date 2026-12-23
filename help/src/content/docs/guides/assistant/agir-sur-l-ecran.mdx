@@ -24,7 +24,7 @@ dans la conversation, et l'écran souligne ce qui a changé.
 |---|---|
 | **Partout** | Ouvrir une rubrique ; ouvrir la fiche d'un chercheur ou d'une structure trouvée par son nom. S'il y a plusieurs noms possibles, il demande lequel. |
 | **Tableau de bord** | Changer d'onglet, de période, de structure ou de périmètre ; filtrer la liste des publications. |
-| **Personnel (liste)** | Filtrer (labo, équipe, présence, employeur, type d'appartenance, grade, identifiants présents, période) et trier. |
+| **Personnel (liste)** | Filtrer (tous les filtres, compte LDAP, type d'emploi et pôle compris), trier, changer de page, cocher des lignes par leur nom. Exporter la liste (CSV, XLSX, PDF). Sur la sélection : l'ajouter à un groupe, cocher ou décocher « Sans obligation de recherche » ; préparer la fusion de deux fiches. Ouvrir l'export ABES (options, téléchargement, « Marquer comme envoyé »), un import ou une nouvelle fiche. Coller une liste fiabilisée donnée dans le chat et lancer l'analyse ; c'est vous qui appliquez. |
 | **Fiche d'un chercheur** | Pré-remplir tout le formulaire : état civil, emploi (employeur, grade, type, dates, ETP), HDR, identifiants (ORCID, IdRef, IdHAL, Scopus), appartenances (modifier, ajouter, retirer, choisir la principale), photo et liens, dates imprécises comprises. Enregistrer la fiche, l'exporter en PDF, préparer sa suppression. Confirmer une appartenance ou déclarer un départ, revenir aux sources d'un champ corrigé, confirmer « Sans obligation de recherche », signaler une correction. Recalculer le parcours ; créer la tâche d'une suggestion ou la masquer. |
 | **À traiter** et **Mon suivi** | Filtrer les tâches, en expliquer une, changer son statut, confirmer un départ. |
 | **Alignement des identifiants** | Filtrer, expliquer les candidats d'une fiche, accepter des candidats, en rejeter un. |
@@ -40,9 +40,11 @@ Un écran sans actions propres garde les actions de la ligne **Partout**.
   L'action s'affiche sur une carte **En attente de votre accord**, avec ses paramètres. Rien n'est écrit avant un
   clic sur **Appliquer** ; **Ne pas appliquer** l'abandonne. Si l'assistant prépare plusieurs écritures, chacune
   attend son propre accord. Pour l'enregistrement d'une fiche, la carte liste chaque champ modifié, avant et après.
-- **Sans accord, comme le bouton** : un export (PDF de la fiche). Le fichier est téléchargé par votre navigateur ;
+  Pour une écriture sur plusieurs fiches (la sélection de la liste, les lignes ABES), la carte liste les personnes
+  concernées, **50 au plus** : au-delà, l'assistant refuse, et vous resserrez la sélection ou utilisez le bouton.
+- **Sans accord, comme le bouton** : un export (PDF de la fiche, liste du personnel, export ABES). Le fichier est téléchargé par votre navigateur ;
   l'assistant n'en voit pas le contenu.
-- **Dans la fenêtre de l'écran** : une suppression n'est que préparée. L'assistant ouvre la fenêtre de confirmation,
+- **Dans la fenêtre de l'écran** : une suppression ou une fusion n'est que préparée. L'assistant ouvre la fenêtre de confirmation,
   remplie (la note, par exemple) ; rien n'est supprimé tant que vous ne confirmez pas dans cette fenêtre.
 
 Une écriture impossible (un statut qui ne peut pas suivre l'actuel, un départ sans date) est refusée avant de vous

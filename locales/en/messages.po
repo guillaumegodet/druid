@@ -20520,3 +20520,69 @@ msgstr "About ten seconds, from the identifiers of the record."
 
 msgid "Act on a suggestion"
 msgstr "Act on a suggestion"
+
+msgid "Show a page of the list"
+msgstr "Show a page of the list"
+
+msgid "page {page} shown"
+msgstr "page {page} shown"
+
+msgid "Select rows"
+msgstr "Select rows"
+
+msgid "{0} rows selected"
+msgstr "{0} rows selected"
+
+msgid "Export the list"
+msgstr "Export the list"
+
+msgid "Open the ABES export"
+msgstr "Open the ABES export"
+
+msgid "Open an import"
+msgstr "Open an import"
+
+msgid "Add the selection to a group"
+msgstr "Add the selection to a group"
+
+msgid "Group « {name} »"
+msgstr "Group « {name} »"
+
+msgid "New group « {name} »"
+msgstr "New group « {name} »"
+
+msgid "{already} already in it"
+msgstr "{already} already in it"
+
+msgid "« No research duty » on the selection"
+msgstr "« No research duty » on the selection"
+
+msgid "« No research duty » ticked"
+msgstr "« No research duty » ticked"
+
+msgid "« No research duty » unticked"
+msgstr "« No research duty » unticked"
+
+msgid "{same} already so"
+msgstr "{same} already so"
+
+msgid "Prepare a merge"
+msgstr "Prepare a merge"
+
+msgid "Set the ABES export options"
+msgstr "Set the ABES export options"
+
+msgid "ABES export options set"
+msgstr "ABES export options set"
+
+msgid "Download the ABES export"
+msgstr "Download the ABES export"
+
+msgid "Mark the ABES rows as sent"
+msgstr "Mark the ABES rows as sent"
+
+msgid "Fill in the reliable list"
+msgstr "Fill in the reliable list"
+
+msgid "reliable list filled in"
+msgstr "reliable list filled in"

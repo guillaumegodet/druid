@@ -4,7 +4,7 @@ import {
 } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Researcher, ViewState } from '../../types';
-import { ExportService } from '../../lib/exportService';
+import { exportResearcherList } from './listExport';
 import { canUseEstablishmentTools, hasRole, isSuperAdmin } from '../../lib/auth';
 import { HelpButton } from '../HelpButton';
 import { VIEW_HELP } from '../../lib/helpLinks';
@@ -30,6 +30,13 @@ interface ListHeaderProps {
   onOpenAbesExport: () => void;
 }
 
+/** Rights of the menus of the header: « Synchronise » (admin role AND institution right) and « New ». */
+export function listMenuRights() {
+  const canSynchronize = hasRole('admin') && canUseEstablishmentTools();
+  // Super admins come from the /NantesUniversite/admin group, which grants no realm role.
+  return { canSynchronize, canCreate: isSuperAdmin() || canSynchronize };
+}
+
 /** Header (title + `Export`/`Synchroniser`/`Nouveau` actions) of the researcher list — extracted from
  * ResearcherList.tsx (lot 3 of the multi-instance architecture plan, refactor sub-lot
  * ResearcherList). */
@@ -38,20 +45,7 @@ export const ListHeader: React.FC<ListHeaderProps> = ({
   onNewResearcher, sortedResearchers, onOpenAbesExport,
 }) => {
   const { t } = useLingui();
-  const canSynchronize = hasRole('admin') && canUseEstablishmentTools();
-  // Super admins come from the /NantesUniversite/admin group, which grants no realm role.
-  const canCreate = isSuperAdmin() || canSynchronize;
-
-  const exportRows = () =>
-    sortedResearchers.map(r => ({
-      [t`Name`]: r.displayName,
-      [t`Email`]: r.email,
-      [t`Status`]: r.status,
-      [t`Lab`]: r.affiliations[0]?.structureName || '',
-      // D9 of the no-research-duty plan: the column says who is support staff; to leave them out,
-      // filter the list first (« Research duty » filter), the export follows the list.
-      [t`No research duty`]: r.employment.noResearchDuty ? t`yes` : t`no`,
-    }));
+  const { canSynchronize, canCreate } = listMenuRights();
 
   return (
     <header className="page-header px-4 md:px-7 pt-6 pb-2 flex flex-col md:flex-row md:items-end justify-between gap-4" data-compact={compact || undefined}>
@@ -74,9 +68,9 @@ export const ListHeader: React.FC<ListHeaderProps> = ({
             <FileDown className="w-4 h-4" /> <Trans>Export</Trans>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-48">
-            <DropdownMenuItem onClick={() => ExportService.exportToCSV(exportRows(), 'chercheurs_druid')}>CSV</DropdownMenuItem>
-            <DropdownMenuItem onClick={() => ExportService.exportToExcel(exportRows(), 'chercheurs_druid')}>Excel (.xlsx)</DropdownMenuItem>
-            <DropdownMenuItem onClick={() => ExportService.exportResearchersPDF(sortedResearchers)}>PDF</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => exportResearcherList(sortedResearchers, 'csv')}>CSV</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => exportResearcherList(sortedResearchers, 'xlsx')}>Excel (.xlsx)</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => exportResearcherList(sortedResearchers, 'pdf')}>PDF</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={onOpenAbesExport} title={t`Identifiers, affiliations and notes missing from IdRef records, for ABES`}>
               <Trans>ABES export (IdRef)</Trans>

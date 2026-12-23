@@ -20,6 +20,11 @@ données à exécuter au déploiement).
   fiche sans être renvoyés au modèle. Il confirme aussi une appartenance ou déclare un départ, revient aux sources d'un
   champ corrigé, confirme « Sans obligation de recherche », signale une correction, recalcule le parcours et agit sur
   les suggestions de l'établissement, chaque écriture après accord.
+- **L'assistant agit sur toute la liste du personnel** : tous les filtres, les pages, la sélection de lignes par leur
+  nom et les exports. Sur la sélection, il ajoute à un groupe ou coche « Sans obligation de recherche » après accord,
+  la carte listant les personnes (50 au plus), et prépare la fusion de deux fiches. Il ouvre l'export ABES (options,
+  téléchargement, « Marquer comme envoyé » après accord), les imports et une nouvelle fiche ; il colle une liste
+  fiabilisée donnée dans le chat et lance l'analyse, que la personne applique.
 - **Une voix plus naturelle pour lire les réponses de l'assistant** (instances avec `VOICE=on`) : en français, la
   voix Piper « siwis » remplace la voix du système. Le serveur donne les phonèmes du texte (espeak-ng, ajouté à
   l'image) ; le son est calculé dans le navigateur, avec le modèle servi par Druid (63 Mo, téléchargé une fois, avec

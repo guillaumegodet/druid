@@ -17,6 +17,9 @@ import { SectionLabel } from '../ui/section-label';
 import { NativeSelect } from '../ui/native-select';
 import { Button } from '../ui/button';
 import { Tooltip } from '../ui/tooltip';
+import { hasCapability } from '../../lib/auth';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildReliableListSection } from './reliableListAgent';
 
 interface ReliableListReviewProps {
   researchers: Researcher[];
@@ -68,6 +71,26 @@ export const ReliableListReview: React.FC<ReliableListReviewProps> = ({
     setDiff(computeReliableListDiff(researchers, rows, { source: source.trim() || t`Verified list`, date, lab, defaultStatus }));
   };
 
+  // The window as seen by the assistant: it pastes the list from the chat and runs the matching; the user applies.
+  usePageSection(hasCapability('HAS_PAGE_CHAT') ? buildReliableListSection({
+    input: { raw, source, date, lab, defaultPresence: defaultStatus },
+    labs,
+    lines: rows.length,
+    diff,
+    fill: (input, analyse) => {
+      setRaw(input.raw); setSource(input.source); setDate(input.date); setLab(input.lab); setDefaultStatus(input.defaultPresence);
+      setClearEnd(new Set());
+      if (!analyse) { setDiff(null); return null; }
+      const lines = parseReliableList(input.raw);
+      if (!lines.length) throw new Error('the list is empty: give the list to paste');
+      const next = computeReliableListDiff(researchers, lines, {
+        source: input.source.trim() || t`Verified list`, date: input.date, lab: input.lab, defaultStatus: input.defaultPresence,
+      });
+      setDiff(next);
+      return next;
+    },
+  }) : null);
+
   const ISSUE_TEXT: Record<ListIssue, string> = {
     several_memberships: t`several labs: choose the lab of the list`,
     not_in_lab: t`no membership in this lab`,
@@ -94,7 +117,7 @@ export const ReliableListReview: React.FC<ReliableListReviewProps> = ({
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }} dismissible={false}>
-      <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col">
+      <DialogContent className="max-w-3xl max-h-[90vh] flex flex-col" data-agent-target="reliable-list">
         <div className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
           <DialogTitle className="flex items-center gap-2 text-xl">
             <ShieldCheck className="w-5 h-5 text-success" /> <Trans>Import a reliable list</Trans>

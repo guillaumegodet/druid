@@ -6,8 +6,9 @@ import { EMPTY_FILTER_STATE } from '../../hooks/useResearcherFilters';
 import { dismissChange, runToolCall, undoChange } from '../pageAgent';
 import { researcherListDeps as deps } from './fixtures/pageAgents';
 
-const run = (d: ResearcherListAgentDeps, name: string, args: unknown) =>
-  runToolCall({ id: 'c', name, arguments: JSON.stringify(args) }, { actions: buildResearcherListAgent(d).actions, approve: async () => false });
+const run = (d: ResearcherListAgentDeps, name: string, args: unknown, approve = false) =>
+  runToolCall({ id: 'c', name, arguments: JSON.stringify(args) }, { actions: buildResearcherListAgent(d).actions, approve: async () => approve });
+const names = (d: ResearcherListAgentDeps) => buildResearcherListAgent(d).actions.map((a) => a.name);
 
 describe('researcher list agent', () => {
   it('replaces the filters with the ones asked, in the vocabulary of the list, and undoes it', async () => {
@@ -61,5 +62,95 @@ describe('researcher list agent', () => {
     });
     expect(describeFilters({ ...EMPTY_FILTER_STATE, presence: ['PARTI'], researchDuty: ['checked'], poles: ['S&T'] }))
       .toEqual({ presence: ['left'], research_duty: ['no_research_duty'], clusters: ['S&T'] });
+  });
+
+  it('sets the LDAP account, employment type and cluster filters', async () => {
+    const d = deps();
+    await run(d, 'filter_researchers', { ldap_account: ['closing'], employment_types: ['contractuel'], clusters: ['sante'] });
+    expect(d.applyFilters).toHaveBeenLastCalledWith(expect.objectContaining({ ldap: ['closing'], contractTypes: ['CONTRACTUEL'], poles: ['Santé'] }));
+    expect(buildResearcherListAgent(deps({ hasLdap: false })).actions[0].params.safeParse({ ldap_account: ['none'] }).data).toEqual({});
+    dismissChange();
+  });
+
+  it('turns the pages and gives the names on the page', async () => {
+    const d = deps();
+    const record = await run(d, 'page_researchers', { page: 2 });
+    expect(d.setPage).toHaveBeenLastCalledWith(2);
+    expect(record.output).toMatchObject({ page: 2, pages: 3 });
+    undoChange();
+    expect(d.setPage).toHaveBeenLastCalledWith(1);
+    expect((await run(d, 'page_researchers', { page: 4 })).error).toMatch(/3 page/);
+  });
+
+  it('selects rows by name among those listed, adds to or clears the selection, and refuses an unknown or ambiguous name', async () => {
+    const d = deps();
+    const record = await run(d, 'select_researchers', { names: ['jeanne martin', 'Leroy'] });
+    expect(record.output).toEqual({ selected: 2, names: ['Jeanne Martin (LS2N)', 'Luc Leroy (IMN)'] });
+    await run(d, 'select_researchers', { names: ['Paul Dupont'], add: true });
+    expect(d.state.selected.map((p) => p.label)).toEqual(['Jeanne Martin (LS2N)', 'Paul Dupont (LS2N)', 'Luc Leroy (IMN)']);
+    expect(buildResearcherListAgent(d).getContext()).toMatchObject({ selected: 3 });
+    expect((await run(d, 'select_researchers', { names: ['Dupont'] })).error).toMatch(/several records.*Paul Dupont.*Marie Dupont.*ask/);
+    expect((await run(d, 'select_researchers', { names: ['Durand'] })).error).toMatch(/not in the list as filtered/);
+    await run(d, 'select_researchers', { all_listed: true });
+    expect(d.state.selected).toHaveLength(4);
+    undoChange();
+    expect(d.state.selected).toHaveLength(3);
+    await run(d, 'select_researchers', {});
+    expect(d.state.selected).toEqual([]);
+    dismissChange();
+  });
+
+  it('adds the selection to a group after approval, with the people not yet in it on the card', async () => {
+    const d = deps();
+    expect((await run(d, 'add_selection_to_group', { group: 'hceres' }, true)).error).toMatch(/nothing is selected/);
+    d.setSelected(['jeanne-martin', 'paul-dupont']);
+    const record = await run(d, 'add_selection_to_group', { group: 'hceres' }, true);
+    expect(record.status).toBe('done');
+    expect(record.preview).toEqual({ items: ['Paul Dupont (LS2N)'], note: 'Group « HCERES » — 1 already in it' });
+    expect(d.writes.groups).toEqual([{ group: 'HCERES', ids: ['paul-dupont'] }]);
+    expect((await run(d, 'add_selection_to_group', { group: 'Projet X' }, false)).status).toBe('denied');
+    expect(d.writes.groups).toHaveLength(1);
+  });
+
+  it('ticks « No research duty » on the selection after approval, and refuses a batch over 50', async () => {
+    const d = deps();
+    d.setSelected(['luc-leroy', 'marie-dupont']);
+    const record = await run(d, 'set_selection_research_duty', { value: true }, true);
+    expect(record.preview?.items).toEqual(['Marie Dupont (IMN)', 'Luc Leroy (IMN)']);
+    expect(record.preview?.note).toMatch(/1 already so/);
+    expect(d.writes.duty).toEqual([{ ids: ['marie-dupont', 'luc-leroy'], value: true }]);
+    const many = Array.from({ length: 51 }, (_, i) => ({ ...d.state.listed[0], id: `p${i}`, label: `P ${i}` }));
+    d.state.selected = many;
+    expect((await run(d, 'set_selection_research_duty', { value: false }, true)).error).toMatch(/too_many_items: 51/);
+  });
+
+  it('prepares a merge of two records by name or from the selection', async () => {
+    const d = deps();
+    const record = await run(d, 'prepare_merge', { names: ['Paul Dupont', 'Marie Dupont'] });
+    expect(record.status).toBe('done');
+    expect(d.writes.merged).toEqual([[42, 43]]);
+    expect((await run(d, 'prepare_merge', {})).error).toMatch(/select exactly two/);
+    d.setSelected(['jeanne-martin', 'luc-leroy']);
+    await run(d, 'prepare_merge', {});
+    expect(d.writes.merged[1]).toEqual([41, 44]);
+  });
+
+  it('exports the list, opens the ABES export, the imports and a new record', async () => {
+    const d = deps();
+    expect((await run(d, 'export_researchers', { format: 'xlsx' })).output).toEqual({ format: 'xlsx', records: 120 });
+    await run(d, 'open_abes_export', {});
+    await run(d, 'open_import', { import: 'reliable_list' });
+    expect((await run(d, 'open_import', { import: 'site' })).status).toBe('error');
+    await run(d, 'new_researcher', {});
+    expect(d.writes).toMatchObject({ exported: ['xlsx'], opened: ['abes', 'reliable_list', 'new'] });
+    d.state.count = 0;
+    expect((await run(d, 'export_researchers', { format: 'csv' })).error).toMatch(/empty/);
+  });
+
+  it('offers the writes, the merge, the imports and the new record only with their rights', () => {
+    const all = names(deps());
+    expect(all).toEqual(expect.arrayContaining(['add_selection_to_group', 'set_selection_research_duty', 'prepare_merge', 'open_import', 'new_researcher']));
+    const reader = names(deps({ addToGroup: undefined, setResearchDuty: undefined, openMerge: undefined, imports: {}, newResearcher: undefined }));
+    expect(reader).toEqual(['filter_researchers', 'sort_researchers', 'page_researchers', 'select_researchers', 'export_researchers', 'open_abes_export']);
   });
 });

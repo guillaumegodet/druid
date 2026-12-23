@@ -337,8 +337,8 @@ export const TasksApi = {
   /** « I don't know »: to the central team with a note, or (`back`, super admin) back to the lab. */
   handOver: (id: number, body: { note?: string; back?: boolean }) =>
     request<{ task: Task }>(`/api/tasks/${id}/handover`, { method: 'POST', body: JSON.stringify(body) }).then((d) => d.task),
-  abesSent: (date: string, items: AbesSentItem[]) =>
-    request<{ closed: number }>('/api/tasks/abes-sent', { method: 'POST', body: JSON.stringify({ date, items }) }).then((d) => d.closed),
+  abesSent: (date: string, items: AbesSentItem[], origin?: AuditOrigin) =>
+    request<{ closed: number }>('/api/tasks/abes-sent', { method: 'POST', body: JSON.stringify({ date, items }) }, origin).then((d) => d.closed),
   addEvent: (id: number, action: 'commentaire' | 'email_prepare', detail: string) =>
     request<{ event: TaskEvent }>(`/api/tasks/${id}/events`, { method: 'POST', body: JSON.stringify({ action, detail }) }).then((d) => d.event),
   /** null: the list is unavailable on this instance (no Keycloak admin account) → free username. */

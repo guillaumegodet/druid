@@ -114,7 +114,8 @@ export const DirectoryApi = {
   /** « Back to the sources »: removes the manual correction of a merged field (birth_date, corps_grade). */
   dropFieldCorrection: (recordId: number, field: string, origin?: AuditOrigin) =>
     send<{ value: string | null; provenance: FieldProvenance }>('POST', `people/${recordId}/field-sources/${encodeURIComponent(field)}/drop`, undefined, origin),
-  setGroups: (entries: { recordId: number; groups: string[] }[]): Promise<unknown> => send('PATCH', 'people/groups', { entries }),
+  setGroups: (entries: { recordId: number; groups: string[] }[], origin?: AuditOrigin): Promise<unknown> =>
+    send('PATCH', 'people/groups', { entries }, origin),
   /** « Sans obligation de recherche » ticked (true) or unticked (false) by hand on several records → persons updated. */
   setNoResearchDuty: (recordIds: number[], value: boolean, origin?: AuditOrigin) =>
     send<{ updated: number }>('PATCH', 'people/no-research-duty', { recordIds, value }, origin),
@@ -122,8 +123,8 @@ export const DirectoryApi = {
     send('PATCH', `people/${recordId}/openalex-id`, { openalexId }),
   confirmMemberships: async (entries: MembershipListEntry[], origin?: AuditOrigin): Promise<number> =>
     (await send<{ updated: number }>('POST', 'people/confirmations', { entries }, origin)).updated,
-  markAbesSent: async (entries: { recordId: number; hash: string }[], date: string): Promise<number> =>
-    (await send<{ updated: number }>('POST', 'abes-exports', { entries, date })).updated,
+  markAbesSent: async (entries: { recordId: number; hash: string }[], date: string, origin?: AuditOrigin): Promise<number> =>
+    (await send<{ updated: number }>('POST', 'abes-exports', { entries, date }, origin)).updated,
   duplicates: (): Promise<DuplicatesDiff> => fetchJson('duplicates'),
   recordRows: (ids: number[]): Promise<{ rowId: number; fields: Record<string, any> }[]> =>
     fetchItems(`people/rows?ids=${ids.join(',')}`),

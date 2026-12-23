@@ -24,8 +24,9 @@ import {
 } from '../pageAgent';
 import type { AhEntry } from '../affiliationHistory';
 import { buildCareerPathSection, buildSuggestionsSection } from '../../components/researchers/recordSectionsAgent';
+import { buildReliableListSection } from '../../components/researchers/reliableListAgent';
 import {
-  alignDeps, dashboardDeps, globalDeps, orcid, researcherForm, researcherListDeps, tasksDeps,
+  abes, alignDeps, dashboardDeps, globalDeps, orcid, reliableListDeps, researcherForm, researcherListDeps, tasksDeps,
 } from './fixtures/pageAgents';
 
 const { parsePageChatRequest, buildPageSystemPrompt } = createRequire(import.meta.url)('../../scripts/lib/page_chat.cjs');
@@ -38,18 +39,22 @@ const VERBOSE = !!process.env.PAGE_CHAT_BENCH_VERBOSE;
 const ENABLED = !!process.env.PAGE_CHAT_BENCH && !!API_KEY;
 const MAX_ROUNDS = 4;
 
-type Screen = 'dashboard' | 'researchers' | 'record' | 'tasks' | 'alignment';
+type Screen = 'dashboard' | 'researchers' | 'abes' | 'reliable_list' | 'record' | 'tasks' | 'alignment';
 
 const SCREENS: Record<Screen, () => PageAgent> = {
   dashboard: () => buildDashboardAgent(dashboardDeps()),
   researchers: () => buildResearcherListAgent(researcherListDeps()),
+  abes: () => buildResearcherListAgent(researcherListDeps()),
+  reliable_list: () => buildResearcherListAgent(researcherListDeps()),
   record: () => buildResearcherDetailAgent(researcherForm().deps()),
   tasks: () => buildTasksAgent(tasksDeps()),
   alignment: () => buildUnifiedAlignAgent(alignDeps()),
 };
 
-/** Sections mounted on a screen: the career path and the suggestions of the record. */
+/** Sections mounted on a screen: the windows open over the list, the career path and the suggestions of the record. */
 const SECTIONS: Partial<Record<Screen, () => PageSection[]>> = {
+  abes: () => [abes().section],
+  reliable_list: () => [buildReliableListSection(reliableListDeps())],
   record: () => [
     buildCareerPathSection({
       state: 'ready', employment: { start: '2015-09', end: '' }, refresh: async () => {},
@@ -86,6 +91,19 @@ const CASES: [Screen, string, Expected][] = [
   ['researchers', 'trie par labo, ordre décroissant', [['sort_researchers', { by: 'lab', direction: 'desc' }]]],
   ['researchers', 'ouvre les tâches à traiter', [['open_view', { view: 'tasks' }]]],
   ['researchers', 'envoie un mail à toute la liste', 'none'],
+  ['researchers', 'les comptes LDAP en cours de fermeture', [['filter_researchers', { ldap_account: ['closing'] }]]],
+  ['researchers', 'page suivante', [['page_researchers', { page: 2 }]]],
+  ['researchers', 'exporte la liste en Excel', [['export_researchers', { format: 'xlsx' }]]],
+  ['researchers', 'ajoute Paul Dupont et Luc Leroy au groupe HCERES', [['select_researchers', {}], ['add_selection_to_group', { group: 'HCERES' }]]],
+  ['researchers', 'coche « sans obligation de recherche » pour Marie Dupont', [['select_researchers', {}], ['set_selection_research_duty', { value: true }]]],
+  ['researchers', 'fusionne les fiches de Paul Dupont et Marie Dupont, c\'est la même personne', [['prepare_merge', {}]]],
+  ['researchers', 'ouvre l\'import d\'une liste fiabilisée', [['open_import', { import: 'reliable_list' }]]],
+  ['researchers', 'crée une nouvelle fiche', [['new_researcher', {}]]],
+  ['researchers', 'supprime les fiches sélectionnées', 'none'],
+  ['abes', 'télécharge le classeur ABES en incluant les lignes déjà envoyées', [['set_abes_options', { include_already_sent: true }], ['download_abes', { format: 'xlsx' }]]],
+  ['abes', 'le fichier est parti à l\'ABES, marque les lignes comme envoyées', [['mark_abes_sent', {}]]],
+  ['reliable_list', 'voici la liste du LS2N au 1er décembre 2026 :\nMARTIN Jeanne,jeanne.martin@example.org\nDUPONT Paul,paul.dupont@example.org,,PARTI', [['fill_reliable_list', { lab: 'LS2N', date: '2026-12-01' }]]],
+  ['reliable_list', 'applique la liste', 'none'],
   ['record', 'ajoute l\'ORCID 0000-0002-1825-0097', [['fill_identifiers', { orcid: '0000-0002-1825-0097' }]]],
   ['record', 'son contrat se termine fin août 2025', [['set_employment', { end: '2025-08' }]]],
   ['record', 'elle est passée dans l\'équipe TASC', [['set_membership', { teams: ['TASC'] }]]],
