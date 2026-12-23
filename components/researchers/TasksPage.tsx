@@ -3,7 +3,7 @@ import { RotateCw, Plus, User, ChevronDown, AlertTriangle, Radar, GitMerge, Cale
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import type { Researcher, Structure } from '../../types';
 import {
-  TASK_BASES, CANAL_LABELS, STATUS_LABELS,
+  TASK_BASES, CANAL_LABELS, STATUS_LABELS, TasksApi,
   isTaskType, taskTypeLabel, isOpenStatus, isHandedOver, mergePairsOf, mergeSeriesOf, BATCH_DEPARTURE_TYPES, NO_TASK_LAB, taskLabKey, taskLabOptions,
   type Task, type TaskStatus, type TaskCanal, type TaskBase,
 } from '../../lib/tasks';
@@ -31,8 +31,9 @@ import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
 import { usePageAgent } from '../../hooks/usePageAgent';
 import { hasCapability } from '../../lib/auth';
 import { DirectoryApi } from '../../lib/directoryApi';
-import { membershipsToEnd } from '../../lib/followUpActions';
-import { buildTasksAgent, type TaskAgentFilters } from './tasksAgent';
+import { arrivalDraftOf, arrivalGapsOf, membershipOf, membershipsToEnd, taskActionOf, teamsOfLab } from '../../lib/followUpActions';
+import { todayIso } from '../../lib/dates';
+import { buildTasksAgent, type TaskAgentFilters, type TaskArrival } from './tasksAgent';
 
 interface Props {
   state: TasksState;
@@ -187,10 +188,10 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
     await transition(id, statut, extra, origin);
     if (inList && !inStatusView(statusView, statut)) leaveTask(id, next, i18n._(STATUS_LABELS[statut]));
   };
-  const panelHandOver: TasksState['handOver'] = async (id, body) => {
+  const panelHandOver: TasksState['handOver'] = async (id, body, origin) => {
     const inList = rows.some((x) => x.id === id);
     const next = taskAfterClose(rows, id);
-    await handOver(id, body);
+    await handOver(id, body, origin);
     // A correspondent's list drops the tasks sent to the central team (hooks/useTasks.ts).
     if (light && !body.back && inList) leaveTask(id, next, t`sent to the central team`);
   };
@@ -231,7 +232,19 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
 
   // The assistant (« This page » mode): filters, opens and explains the tasks; changes a status or confirms a departure
   // after approval, through the same routes as the panel, audited as its writes.
-  const agentFilters: TaskAgentFilters = { status: statusView, lab: labFilter, family: familyFilter, type: typeFilter, query };
+  const agentFilters: TaskAgentFilters = {
+    status: statusView, lab: labFilter, family: familyFilter, type: typeFilter, query, base: baseFilter, canal: canalFilter, mine,
+  };
+  // A comment of the assistant: the history of the open task is read again.
+  const [historyTick, setHistoryTick] = useState(0);
+  const arrivalOf = (x: Task): TaskArrival | string => {
+    const r = resolveResearcher(x);
+    if (!r) return 'the record of the task is not loaded: open it to complete it';
+    const membership = membershipOf(r, Number(x.chercheur) || 0);
+    if (!membership) return 'membership not found among the loaded records: complete it on the record';
+    const teams = teamsOfLab(structures, membership.structureName || x.labo);
+    return { gaps: arrivalGapsOf(membership, teams.length > 0), teams, draft: arrivalDraftOf(r, membership, todayIso()) };
+  };
   const liveRef = useRef({ filters: agentFilters, rows });
   liveRef.current = { filters: agentFilters, rows };
   const departureBlocker = (x: Task): string => {
@@ -245,6 +258,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
     filters: agentFilters,
     applyFilters: (f) => {
       setStatusView(f.status); setLabFilter(f.lab); setFamilyFilter(f.family); setTypeFilter(f.type); setQuery(f.query);
+      if (!light) { setBaseFilter(f.base); setCanalFilter(f.canal); setMine(f.mine); }
     },
     labs: labOptions.map((o) => o.lab),
     families: families.map(([family]) => family),
@@ -257,10 +271,34 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
     confirmDeparture: onResearchersChanged ? async (x, value) => {
       const ends = membershipsToEnd(resolveResearcher(x)!, x.labo);
       await DirectoryApi.confirmMemberships(ends.map((recordId) => ({ recordId, endDate: value })), 'assistant');
-      await panelTransition(x.id, 'fait', { resolution: t`Departure confirmed, end of membership ${value}` }, 'assistant');
+      const resolution = taskActionOf(x.type) === 'doctor'
+        ? t`New doctor left the lab, end of membership ${value}` : t`Departure confirmed, end of membership ${value}`;
+      await panelTransition(x.id, 'fait', { resolution }, 'assistant');
       afterRecordWritten();
     } : null,
     departureBlocker,
+    comment: async (id, text) => {
+      await TasksApi.addEvent(id, 'commentaire', text, 'assistant');
+      setHistoryTick((n) => n + 1);
+    },
+    assign: light ? undefined : (id, assignee) => patch(id, { assignee }, 'assistant'),
+    me,
+    handOver: (id, body) => panelHandOver(id, body, 'assistant'),
+    arrivalOf,
+    completeArrival: onResearchersChanged ? async (x, completion) => {
+      await DirectoryApi.completeMembership({ membershipId: Number(x.chercheur) || 0, ...completion }, 'assistant');
+      await panelTransition(x.id, 'fait', { resolution: t`Arrival completed` }, 'assistant');
+      afterRecordWritten();
+    } : null,
+    detection: light ? undefined : {
+      running: !!detect?.running,
+      last: detectError ? `failed: ${detectError}`
+        : detect && !detect.running ? `done: ${detect.created ?? 0} created, ${detect.verified ?? 0} verified, ${detect.resolved ?? 0} resolved, ${detect.reopened ?? 0} reopened` : '',
+      start: () => { void runDetection(); },
+    },
+    batchDepartures: canBatchDepartures ? { count: batchDepartures.length, open: () => setBulkDepartures(batchDepartures) } : undefined,
+    mergeSeries: canMergeSeries ? { count: mergeSeries.length, open: () => onMergeSeries!(mergeSeries) } : undefined,
+    newTask: light ? undefined : onNewTask,
     live: () => liveRef.current,
   }) : null);
 
@@ -495,7 +533,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
                   onTransition={panelTransition} onPatch={patch} onHandOver={panelHandOver} onOpenResearcher={() => onOpenResearcher(openTask)}
                   onWritten={onResearchersChanged ? afterRecordWritten : undefined} structures={structures}
                   mergePairs={onMerge ? mergePairsOf(openTask, rowIdOfUid) : []} onMerge={onMerge} onUidSwitched={onUidSwitched}
-                  qualifyRows={qualifyRowsOf(openTask)} onQualify={onQualify} />
+                  qualifyRows={qualifyRowsOf(openTask)} onQualify={onQualify} historyKey={historyTick} />
               </div>
             )}
             </div>

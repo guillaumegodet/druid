@@ -14,13 +14,18 @@ import { Textarea } from '../ui/textarea';
 import { Spinner } from '../ui/spinner';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 import { Button } from '../ui/button';
+import { hasCapability } from '../../lib/auth';
+import type { AuditOrigin } from '../../lib/auditOrigin';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildTaskFormSection } from './taskFormAgent';
 
 interface Props {
   researchers: Researcher[];
   /** Prefilled researcher (« Report a correction » from the record). */
   initialResearcher?: Researcher | null;
   onClose: () => void;
-  onSubmit: (input: TaskCreateInput) => Promise<unknown>;
+  /** `origin`: the page assistant created it (audit log). */
+  onSubmit: (input: TaskCreateInput, origin?: AuditOrigin) => Promise<unknown>;
 }
 
 const MAX_SUGGESTIONS = 8;
@@ -56,24 +61,28 @@ export const TaskForm: React.FC<Props> = ({ researchers, initialResearcher = nul
     setCanal(TASK_TYPES[v].canal);
   };
 
+  /** Creates the task and closes the form; throws on failure. */
+  const save = async (origin?: AuditOrigin) => {
+    await onSubmit({
+      type,
+      canal,
+      priorite,
+      titre: titre.trim() || undefined,
+      description: description.trim(),
+      lien: lien.trim(),
+      assignee: assignee.trim(),
+      chercheurRowId: researcher?.gristRowId,
+      uid_dyna: researcher?.uid || '',
+      nom: researcher ? `${researcher.lastName.toUpperCase()} ${researcher.firstName}`.trim() : '',
+      labo: researcher?.affiliations[0]?.structureName || '',
+    }, origin);
+    onClose();
+  };
   const submit = async () => {
     setBusy(true);
     setError('');
     try {
-      await onSubmit({
-        type,
-        canal,
-        priorite,
-        titre: titre.trim() || undefined,
-        description: description.trim(),
-        lien: lien.trim(),
-        assignee: assignee.trim(),
-        chercheurRowId: researcher?.gristRowId,
-        uid_dyna: researcher?.uid || '',
-        nom: researcher ? `${researcher.lastName.toUpperCase()} ${researcher.firstName}`.trim() : '',
-        labo: researcher?.affiliations[0]?.structureName || '',
-      });
-      onClose();
+      await save();
     } catch (e) {
       setError(apiErrorText(e) || t`Error creating the task`);
     } finally {
@@ -81,10 +90,24 @@ export const TaskForm: React.FC<Props> = ({ researchers, initialResearcher = nul
     }
   };
 
+  // The form as seen by the assistant: it fills it in, and creates the task after approval.
+  usePageSection(hasCapability('HAS_PAGE_CHAT') ? buildTaskFormSection({
+    values: { type, canal, priority: priorite, researcher, title: titre, description, link: lien, assignee },
+    set: (v) => {
+      setType(v.type); setCanal(v.canal); setPriorite(v.priority); setResearcher(v.researcher); setQuery(v.researcher?.displayName ?? '');
+      setTitre(v.title); setDescription(v.description); setLien(v.link); setAssignee(v.assignee);
+    },
+    researchers,
+    create: async () => {
+      setBusy(true);
+      try { await save('assistant'); } finally { setBusy(false); }
+    },
+  }) : null);
+
   const labelCls = 'block text-xs text-muted-foreground mb-1';
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }} dismissible={false}>
-      <DialogContent className="max-w-2xl max-h-[92vh] flex flex-col">
+      <DialogContent className="max-w-2xl max-h-[92vh] flex flex-col" data-agent-target="task-form">
         <header className="flex items-center justify-between px-6 py-4 border-b border-ink/5 dark:border-white/5">
           <div className="flex items-center gap-3">
             <ClipboardList className="w-5 h-5 text-ink dark:text-accent" />

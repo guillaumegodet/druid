@@ -20586,3 +20586,39 @@ msgstr "Remplir la liste fiabilisée"
 
 msgid "reliable list filled in"
 msgstr "liste fiabilisée remplie"
+
+msgid "Comment a task"
+msgstr "Commenter une tâche"
+
+msgid "Assign a task"
+msgstr "Attribuer une tâche"
+
+msgid "Send a task to the central team"
+msgstr "Envoyer une tâche à l’équipe centrale"
+
+msgid "Hand a task back to the lab"
+msgstr "Rendre une tâche au labo"
+
+msgid "Complete an arrival"
+msgstr "Compléter une arrivée"
+
+msgid "unknown"
+msgstr "inconnu"
+
+msgid "Run the detection"
+msgstr "Lancer la détection"
+
+msgid "A few minutes, from the alignment caches; the list reloads at the end."
+msgstr "Quelques minutes, à partir des caches d’alignement ; la liste se recharge à la fin."
+
+msgid "Prepare the departures in batch"
+msgstr "Préparer les départs en série"
+
+msgid "Prepare the merges in series"
+msgstr "Préparer les fusions en série"
+
+msgid "Fill in the task form"
+msgstr "Remplir le formulaire de tâche"
+
+msgid "task form filled in — not created"
+msgstr "formulaire de tâche rempli — tâche non créée"

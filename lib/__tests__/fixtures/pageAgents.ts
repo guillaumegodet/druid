@@ -7,6 +7,7 @@ import { buildResearcherDetailAgent, type ResearcherDetailAgentDeps } from '../.
 import type { ListPerson, ResearcherListAgentDeps, ResearcherListLive } from '../../../components/researchers/researcherListAgent';
 import { buildAbesExportSection, type AbesExportSectionDeps, type AbesOptions } from '../../../components/researchers/abesExportAgent';
 import type { ReliableListSectionDeps } from '../../../components/researchers/reliableListAgent';
+import type { TaskFormSectionDeps, TaskFormValues } from '../../../components/researchers/taskFormAgent';
 import type { TaskAgentFilters, TasksAgentDeps } from '../../../components/researchers/tasksAgent';
 import type { AlignAgentFilters, UnifiedAlignAgentDeps } from '../../../components/researchers/unifiedAlignAgent';
 import { EMPTY_FILTER_STATE, type ResearcherFilterState } from '../../../hooks/useResearcherFilters';
@@ -169,14 +170,21 @@ export const task = (id: number, patch: Partial<Task> = {}): Task => ({
 
 /** A task list whose filters take effect at once, like the screen after its next render. */
 export function tasksDeps(patch: Partial<TasksAgentDeps> = {}): TasksAgentDeps {
-  const rows = [task(1), task(2, { type: 'orcid_absent', titre: 'ORCID missing', statut: 'en_attente', attente_motif: 'asked' })];
-  const state = { filters: { status: 'todo', lab: '', family: '', type: '', query: '' } as TaskAgentFilters, rows };
+  const rows = [
+    task(1),
+    task(2, { type: 'orcid_absent', titre: 'ORCID missing', statut: 'en_attente', attente_motif: 'asked' }),
+    task(3, { type: 'annuaire_arrivee_a_completer', titre: 'New arrival to complete — Durand Ana', nom: 'Durand Ana', chercheur: 30 }),
+    task(4, { type: 'annuaire_doctorant_docteur', titre: 'New doctor — Leroy Luc', nom: 'Leroy Luc', renvoye_le: '2026-12-20T10:00:00Z', renvoye_par: 'corr-ls2n' }),
+  ];
+  const state = {
+    filters: { status: 'todo', lab: '', family: '', type: '', query: '', base: '', canal: '', mine: false } as TaskAgentFilters, rows,
+  };
   return {
     light: false,
     filters: state.filters,
     applyFilters: vi.fn((f: TaskAgentFilters) => { state.filters = f; state.rows = rows.slice(0, 1); }),
     labs: ['LS2N', 'IMN', NO_TASK_LAB],
-    families: ['departures', 'contact'],
+    families: ['departures', 'contact', 'new_arrivals', 'new_doctors'],
     types: ['parcours_depart_confirme', 'rh_depart'],
     rows,
     openTask: undefined,
@@ -185,9 +193,41 @@ export function tasksDeps(patch: Partial<TasksAgentDeps> = {}): TasksAgentDeps {
     transition: vi.fn(async () => {}),
     confirmDeparture: vi.fn(async () => {}),
     departureBlocker: () => '',
+    comment: vi.fn(async () => {}),
+    assign: vi.fn(async () => {}),
+    me: 'gestionnaire',
+    handOver: vi.fn(async () => {}),
+    arrivalOf: () => ({
+      gaps: ['membership_type', 'arrival_date', 'team'], teams: ['DUKe', 'TASC'],
+      draft: { membershipType: 'stat_mmb', arrivalDate: '2026-09', team: '', unknown: [] },
+    }),
+    completeArrival: vi.fn(async () => {}),
+    detection: { running: false, last: '', start: vi.fn() },
+    batchDepartures: { count: 3, open: vi.fn() },
+    mergeSeries: { count: 2, open: vi.fn() },
+    newTask: vi.fn(),
     live: () => state,
     ...patch,
   };
+}
+
+/** The « New task » form, empty, whose setters apply at once. */
+export function taskFormDeps() {
+  const state = {
+    values: {
+      type: 'idref_ajouter_orcid', canal: 'correspondant_idref', priority: 'normale', researcher: null,
+      title: '', description: '', link: '', assignee: '',
+    } as TaskFormValues,
+    created: 0,
+  };
+  const researchers = [person('Jeanne', 'Martin', 'LS2N'), person('Paul', 'Dupont', 'LS2N'), person('Marie', 'Dupont', 'IMN')];
+  const deps = (): TaskFormSectionDeps => ({
+    values: state.values,
+    set: (v) => { state.values = v; },
+    researchers,
+    create: async () => { state.created += 1; },
+  });
+  return { state, deps };
 }
 
 export const orcid: AlignCandidate = {

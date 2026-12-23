@@ -25,6 +25,10 @@ données à exécuter au déploiement).
   la carte listant les personnes (50 au plus), et prépare la fusion de deux fiches. Il ouvre l'export ABES (options,
   téléchargement, « Marquer comme envoyé » après accord), les imports et une nouvelle fiche ; il colle une liste
   fiabilisée donnée dans le chat et lance l'analyse, que la personne applique.
+- **L'assistant traite les tâches d'« À traiter » et de « Mon suivi »** : filtres de l'équipe centrale (base, canal,
+  « les miennes ») ; après accord, commenter, attribuer, « Je ne sais pas » ou rendre au labo, confirmer le départ d'un
+  nouveau docteur, compléter une arrivée, lancer la détection. Il ouvre les départs et les fusions en série, que la
+  personne confirme, et remplit le formulaire « Nouvelle tâche » avant de créer la tâche après accord.
 - **Une voix plus naturelle pour lire les réponses de l'assistant** (instances avec `VOICE=on`) : en français, la
   voix Piper « siwis » remplace la voix du système. Le serveur donne les phonèmes du texte (espeak-ng, ajouté à
   l'image) ; le son est calculé dans le navigateur, avec le modèle servi par Druid (63 Mo, téléchargé une fois, avec
