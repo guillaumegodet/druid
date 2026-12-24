@@ -15,14 +15,17 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { datasetFeatures, scopeFeatures } from '../dashboard/chartMeta';
 import { REPORT_TABLES, tableLabel } from '../dashboard/report/reportTables';
 import { AI_TASK_LABELS, generateAiText } from '../dashboard/report/reportAi';
-import { getUserInfo, hasCapability } from '../../lib/auth';
+import { getUserInfo, hasCapability, isSuperAdmin } from '../../lib/auth';
+import { showNotice } from '../../lib/confirm';
+import { usePageAgent } from '../../hooks/usePageAgent';
 import { REMOTE_KPI_SETS, REMOTE_PARAMS, REMOTE_TABLES, type ChartParamDef, type ChartParams } from '../dashboard/chartMeta';
 import { KPI_SETS } from '../dashboard/kpiItems';
-import { buildFilterContext, describeFilters, type PubFilters } from '../dashboard/publicationFilters';
+import { buildFilterContext, buildFilterOptions, describeFilters, type PubFilters } from '../dashboard/publicationFilters';
 import { newBlockId, type ReportBlock, type ReportDefinition } from '../dashboard/report/definition';
 import { composeReportPdf } from '../dashboard/report/composeReportPdf';
 import { ReportRenderer, type CapturedChart, type RenderItem } from '../dashboard/report/ReportRenderer';
 import { errorStatus, type ReportsBackend, type StoredReport } from '../dashboard/report/reportsApi';
+import { downloadUrl } from '../../lib/download';
 import { reportChartLabel } from '../dashboard/report/reportCharts';
 import { useReportRemote } from '../dashboard/report/remoteSources';
 import {
@@ -30,7 +33,10 @@ import {
 } from '../dashboard/report/resolveReport';
 import { useReportDatasets } from '../dashboard/report/useReportDatasets';
 import { ChartPicker } from './ChartPicker';
-import { PerimetreSelect, PeriodInput, selectCls, StructureSelect } from './ReportControls';
+import { PerimetreSelect, PeriodInput, selectCls, StructureSelect, useStructureSlugs } from './ReportControls';
+import { blockLabel, blockParamDefs, remoteAvailable, reportChoices } from './reportChoices';
+import { buildReportEditorAgent, type ReportEditorLive, type SaveState } from './reportsAgent';
+import { isNominative, saveSharing } from './reportSharing';
 import { ReportPreview } from './ReportPreview';
 import { ShareDialog, type ShareCandidate } from './ShareDialog';
 import { HistoryDialog } from './HistoryDialog';
@@ -39,8 +45,6 @@ import { Card } from '../ui/card';
 import { Input } from '../ui/input';
 import { Textarea } from '../ui/textarea';
 import { NativeSelect } from '../ui/native-select';
-
-type SaveState = 'saved' | 'pending' | 'saving' | 'error' | 'conflict';
 
 /** Charts captured per batch: bounds the number of ECharts instances mounted at once. */
 const PDF_BATCH = 6;
@@ -74,6 +78,8 @@ export const ReportEditor: React.FC<{
   const [pdfMessage, setPdfMessage] = useState<string | null>(null);
   const [sharing, setSharing] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
+  /** Version whose restoration the history window asks to confirm at once (assistant). */
+  const [restoring, setRestoring] = useState<number | null>(null);
   // AI text being generated (one block at a time).
   const [aiRun, setAiRun] = useState<{ blockId: string; done: number; total: number } | null>(null);
   const [aiError, setAiError] = useState<{ blockId: string; message: string } | null>(null);
@@ -146,14 +152,8 @@ export const ReportEditor: React.FC<{
     if (saveState === 'pending' && draft && stored && canEdit) await save(draft, stored);
     onBack();
   };
-  const duplicate = async () => {
-    try {
-      const copy = await backend.duplicate(reportId, t`${stored?.name ?? ''} (copy)`);
-      onOpenReport(copy.id);
-    } catch (e) {
-      setSaveError(apiErrorText(e));
-    }
-  };
+  const copyReport = async () => onOpenReport((await backend.duplicate(reportId, t`${stored?.name ?? ''} (copy)`)).id);
+  const duplicate = () => copyReport().catch((e) => setSaveError(apiErrorText(e)));
 
   // ── Data and resolution ──
   const slugs = useMemo(() => (draft ? reportSlugs(draft) : []), [draft]);
@@ -265,6 +265,62 @@ export const ReportEditor: React.FC<{
     })();
   }, [pdfRun, datasets, backend, reportId, t]);
 
+  // Sharing: the owner and super admins, on a server backend (not in the browser of a read-only instance).
+  const canManage = !!stored && (stored.role === 'owner' || stored.role === 'admin');
+  const canShare = backend.kind === 'server' && canManage;
+
+  // ── The report as seen by the assistant (« This page » mode) ──
+  const { slugs: allSlugs } = useStructureSlugs();
+  const liveRef = useRef<ReportEditorLive | null>(null);
+  liveRef.current = draft && { draft, saveState, saveError };
+  const closeHistory = () => { setHistoryOpen(false); setRestoring(null); };
+  usePageAgent(hasCapability('HAS_PAGE_CHAT') && stored && draft ? buildReportEditorAgent({
+    draft,
+    live: () => liveRef.current!,
+    canEdit,
+    edit,
+    undoRefused: () => void showNotice({ title: t`The report was changed since: undo this change by hand.` }),
+    blockLabel,
+    blockParams: blockParamDefs,
+    choices: () => reportChoices(features),
+    slugs: allSlugs,
+    filterOptions: () => (mainDataset ? buildFilterOptions(mainDataset, buildFilterContext(mainDataset)) : null),
+    filterLabels: (filters) => [
+      ...(filters.q?.trim() ? [`“${filters.q.trim()}”`] : []),
+      ...(mainDataset ? describeFilters(filters, buildFilterContext(mainDataset)).map((c) => c.label) : []),
+    ],
+    publications: resolved?.publicationCount ?? null,
+    generateAi: (id) => void generateAi(id),
+    aiReady: (resolved?.blocks ?? []).filter((rb) => rb.status === 'ok').map((rb) => rb.block.id),
+    aiRunning: aiRun?.blockId ?? null,
+    pdf: { busy: pdfRun != null, ready: !loadingData, message: pdfMessage, start: startPdf },
+    sharing: canShare ? {
+      candidates: shareCandidates,
+      current: (stored.shares ?? []).map(({ grantee, role }) => ({ grantee, role })),
+      everyone: stored.visibility === 'instance',
+      nominative: isNominative(draft),
+      excluded: [stored.owner, getUserInfo().preferred_username].map((x) => x.toLowerCase()),
+      template: isSuperAdmin() ? !!stored.publishedTemplate : null,
+      save: async (sharing) => {
+        setStored(await saveSharing(backend, reportId, sharing));
+        setSharing(false);
+      },
+    } : null,
+    versions: backend.kind === 'server' ? {
+      list: () => backend.listGenerations(reportId),
+      ...(canEdit ? { confirmRestore: (id: number) => { setRestoring(id); setHistoryOpen(true); } } : {}),
+      ...(canManage ? {
+        share: async (id: number, shared: boolean) => {
+          await backend.setGenerationShared(reportId, id, shared);
+          closeHistory(); // its list is out of date
+        },
+      } : {}),
+      download: (id) => downloadUrl(backend.pdfUrl(reportId, id)),
+    } : null,
+    duplicate: copyReport,
+    back: () => void back(),
+  }) : null);
+
   // ── Render ──
   if (loadError) {
     return (
@@ -293,8 +349,6 @@ export const ReportEditor: React.FC<{
   }
 
   const selected = draft.blocks.find((b) => b.id === selectedId) ?? null;
-  // Sharing: the owner and super admins, on a server backend (not in the browser of a read-only instance).
-  const canShare = backend.kind === 'server' && (stored.role === 'owner' || stored.role === 'admin');
   const shareSummary = [
     stored.shares?.length ? t`${stored.shares.length} people` : null,
     stored.visibility === 'instance' ? t`everyone` : null,
@@ -443,7 +497,7 @@ export const ReportEditor: React.FC<{
                   onClick={() => setSelectedId(b.id)}
                 >
                   <BlockIcon block={b} />
-                  <span className={`flex-1 truncate ${b.kind === 'section' ? 'font-semibold' : ''}`}>{blockLabel(b, t)}</span>
+                  <span className={`flex-1 truncate ${b.kind === 'section' ? 'font-semibold' : ''}`}>{blockLabel(b)}</span>
                   {canEdit && (
                     <span className="flex items-center" onClick={(e) => e.stopPropagation()}>
                       <IconBtn label={t`Move up`} disabled={i === 0} onClick={() => move(b.id, -1)}><ChevronUp className="w-3.5 h-3.5" /></IconBtn>
@@ -490,10 +544,12 @@ export const ReportEditor: React.FC<{
           reportId={reportId}
           backend={backend}
           canEdit={canEdit}
-          canManage={stored.role === 'owner' || stored.role === 'admin'}
+          canManage={canManage}
+          initialRestore={restoring}
+          key={restoring ?? 'history'}
           // The restored version replaces the draft, saved like any edit (conflicts detected).
           onRestore={(def) => edit(() => def)}
-          onClose={() => setHistoryOpen(false)}
+          onClose={closeHistory}
         />
       )}
       {sharing && (
@@ -548,20 +604,6 @@ const BlockIcon: React.FC<{ block: ReportBlock }> = ({ block }) => {
   if (block.kind === 'ai') return <Sparkles className={cls} />;
   return <Type className={cls} />;
 };
-
-type Translate = ReturnType<typeof useLingui>['t'];
-
-function blockLabel(b: ReportBlock, t: Translate): string {
-  if (b.kind === 'section') return b.title || i18n._(msg`Untitled section`);
-  if (b.kind === 'text') return b.markdown.trim().split('\n')[0].replace(/^#+\s*/, '').slice(0, 80) || i18n._(msg`Empty text`);
-  if (b.kind === 'kpis') return KPI_SETS[b.setId] ? t(KPI_SETS[b.setId].label) : b.setId;
-  if (b.kind === 'chart') {
-    const label = reportChartLabel(b.chartId);
-    return b.title?.trim() || (label ? t(label) : b.chartId);
-  }
-  if (b.kind === 'table') return tableLabel(b.tableId);
-  return t(AI_TASK_LABELS[b.task]);
-}
 
 /** Generation state of an AI block, handed down by the editor. */
 interface AiControls {
@@ -714,9 +756,6 @@ const BlockSettings: React.FC<{
     </div>
   );
 };
-
-/** A remote source is offered only where its route exists (the pairs: HAS_NETWORK_API). */
-const remoteAvailable = (source: string | undefined): boolean => !source || hasCapability('HAS_NETWORK_API');
 
 /** Inputs of the block parameters (charts, and the key figures / tables fed by a remote source). */
 const ParamInputs: React.FC<{

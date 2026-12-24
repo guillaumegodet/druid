@@ -22,3 +22,11 @@ export function saveCsv(fileName: string, rows: readonly (readonly CsvValue[])[]
   const text = csvText(rows, options);
   downloadBlob(new Blob(bom ? ['\ufeff', text] : [text], { type: 'text/csv;charset=utf-8' }), fileName);
 }
+
+/** Downloads a file the server gives at an address of the application (an archived PDF). */
+export function downloadUrl(url: string): void {
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '';
+  a.click();
+}

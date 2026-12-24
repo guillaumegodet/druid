@@ -14,13 +14,17 @@ import {
 } from '../dashboard/report/reportsApi';
 import { ReportEditor } from './ReportEditor';
 import { NewReportDialog } from './NewReportDialog';
+import { hasCapability } from '../../lib/auth';
+import { usePageAgent } from '../../hooks/usePageAgent';
+import { buildAskedReport, templateChoices } from './newReport';
+import { blockLabel } from './reportChoices';
+import { useStructureSlugs } from './ReportControls';
+import { buildReportsListAgent, type ReportsTab } from './reportsAgent';
 import type { ShareCandidate } from './ShareDialog';
 import { fmtDate } from '../../lib/format';
 import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
 import { Button } from '../ui/button';
 import { Card } from '../ui/card';
-
-type ListTab = 'mine' | 'shared' | 'instance';
 
 const formatDate = (iso: string | null | undefined) => fmtDate(iso, { day: 'numeric', month: 'short', year: 'numeric' }, '—');
 
@@ -35,7 +39,7 @@ export const ReportsPage: React.FC<{
   const { compact, onScrollCapture } = useCompactHeader();
   const [lists, setLists] = useState<ReportLists | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [tab, setTab] = useState<ListTab>('mine');
+  const [tab, setTab] = useState<ReportsTab>('mine');
   const [creating, setCreating] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState<number | null>(null);
   const [busy, setBusy] = useState<number | null>(null);
@@ -50,11 +54,11 @@ export const ReportsPage: React.FC<{
 
   const rows = useMemo(() => (lists ? lists[tab] : []), [lists, tab]);
 
+  const copyReport = async (r: ReportSummary) => onOpenReport((await backend.duplicate(r.id, t`${r.name} (copy)`)).id);
   const duplicate = async (r: ReportSummary) => {
     setBusy(r.id);
     try {
-      const copy = await backend.duplicate(r.id, t`${r.name} (copy)`);
-      onOpenReport(copy.id);
+      await copyReport(r);
     } catch (e) {
       setError(apiErrorText(e));
     } finally {
@@ -73,6 +77,23 @@ export const ReportsPage: React.FC<{
       setBusy(null);
     }
   };
+
+  // The list as seen by the assistant (« This page » mode); an open report has its own (ReportEditor).
+  const { slugs, tabsHidden } = useStructureSlugs();
+  const templates = templateChoices(lists?.templates ?? []);
+  usePageAgent(hasCapability('HAS_PAGE_CHAT') && reportId == null ? buildReportsListAgent({
+    lists,
+    browserOnly: backend.kind === 'browser',
+    tab,
+    setTab,
+    open: onOpenReport,
+    templates,
+    build: (args) => buildAskedReport(args, { backend, slugs, tabsHidden, templates }),
+    blockLabel,
+    create: async (definition) => onOpenReport((await backend.create(definition)).id),
+    duplicate: copyReport,
+    confirmDelete: setConfirmDelete,
+  }) : null);
 
   if (reportId != null) {
     return (

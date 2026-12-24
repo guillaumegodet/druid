@@ -26,13 +26,15 @@ export const HistoryDialog: React.FC<{
   backend: ReportsBackend;
   canEdit: boolean;
   canManage: boolean;
+  /** Version whose restoration waits for the confirmation as soon as the window opens. */
+  initialRestore?: number | null;
   onRestore: (definition: ReportDefinition) => void;
   onClose: () => void;
-}> = ({ reportId, backend, canEdit, canManage, onRestore, onClose }) => {
+}> = ({ reportId, backend, canEdit, canManage, initialRestore = null, onRestore, onClose }) => {
   const { t } = useLingui();
   const [history, setHistory] = useState<GenerationHistory | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [confirmRestore, setConfirmRestore] = useState<number | null>(null);
+  const [confirmRestore, setConfirmRestore] = useState<number | null>(initialRestore);
 
   useEffect(() => {
     backend.listGenerations(reportId).then(setHistory).catch((e) => setError(apiErrorText(e)));

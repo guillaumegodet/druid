@@ -120,8 +120,8 @@ export const DirectoryApi = {
   /** « Sans obligation de recherche » ticked (true) or unticked (false) by hand on several records → persons updated. */
   setNoResearchDuty: (recordIds: number[], value: boolean, origin?: AuditOrigin) =>
     send<{ updated: number }>('PATCH', 'people/no-research-duty', { recordIds, value }, origin),
-  setOpenalexId: (recordId: number, openalexId: string): Promise<unknown> =>
-    send('PATCH', `people/${recordId}/openalex-id`, { openalexId }),
+  setOpenalexId: (recordId: number, openalexId: string, origin?: AuditOrigin): Promise<unknown> =>
+    send('PATCH', `people/${recordId}/openalex-id`, { openalexId }, origin),
   confirmMemberships: async (entries: MembershipListEntry[], origin?: AuditOrigin): Promise<number> =>
     (await send<{ updated: number }>('POST', 'people/confirmations', { entries }, origin)).updated,
   markAbesSent: async (entries: { recordId: number; hash: string }[], date: string, origin?: AuditOrigin): Promise<number> =>
