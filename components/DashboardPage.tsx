@@ -40,6 +40,8 @@ import { AddToReportDialog } from './reports/AddToReportDialog';
 import { sanitizeChartParams } from './dashboard/chartMeta';
 import { NewReportDialog } from './reports/NewReportDialog';
 import { reportsBackend } from './dashboard/report/reportsApi';
+import { addChartToReport } from './dashboard/report/addChartToReport';
+import type { ChartCapture } from './dashboard/report/addToReport';
 import { restrictDataset } from './dashboard/report/restrictDataset';
 import { hasStaffAttributes } from './dashboard/staffAggregates';
 import { getRoles, hasCapability, isLockedByPlan } from '../lib/auth';
@@ -112,7 +114,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   onOpenAdmin,
   onOpenReport,
 }) => {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
   const [slugs, setSlugs] = useState<string[]>([]);
   const [groupSlugs, setGroupSlugs] = useState<string[]>([]);
   // Tabs hidden per structure (druid_tabs_hidden in config.yaml, read live
@@ -346,6 +348,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     window.history.replaceState(null, '', `${window.location.pathname}?${p.toString()}`);
   }, [data, slug, tab, range, scope]);
 
+  /** A chart as shown, to add it to a report. */
+  const captureOf = (chartId: string, state: ChartState | null): ChartCapture => ({
+    chartId, slug: slug ?? '', range, perimetre: scope, filters: state?.filters ?? {}, params: sanitizeChartParams(chartId, state?.params),
+  });
+
   // The dashboard as seen by the assistant (« This page » mode, components/dashboard/dashboardAgent.ts).
   const liveRef = useRef<DashboardLiveState>({ loadedSlug: null, loading: true });
   liveRef.current = { loadedSlug: forSlug, loading };
@@ -383,6 +390,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     },
     live: () => liveRef.current,
     pageUrl: () => window.location.href,
+    reports: onOpenReport && slug ? {
+      editable: async () => {
+        const lists = await reportsBackend().list();
+        return [...lists.mine, ...lists.shared.filter((r) => r.role === 'editor')];
+      },
+      add: (chart, report) => addChartToReport(captureOf(chart.id, chart.state), report, i18n.locale === 'en' ? 'en' : 'fr'),
+      openForm: () => setReportOpen(true),
+    } : null,
   }) : null);
 
   // Headline figures of the « Explore » cards (overview): one pass over the period.
@@ -702,14 +717,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
       {addTarget && slug && (
         <AddToReportDialog
-          capture={{
-            chartId: addTarget.chartId,
-            slug,
-            range,
-            perimetre: scope,
-            filters: addTarget.state?.filters ?? {},
-            params: sanitizeChartParams(addTarget.chartId, addTarget.state?.params),
-          }}
+          capture={captureOf(addTarget.chartId, addTarget.state)}
           chartTitle={addTarget.title}
           onClose={() => setAddTarget(null)}
           onOpenReport={onOpenReport}

@@ -7,6 +7,8 @@
  */
 import { useEffect, useRef } from 'react';
 import { t } from '@lingui/core/macro';
+import type { ChartParams } from './chartMeta';
+import type { PubFilters } from './publicationFilters';
 
 /** Image formats and the data table of a chart (« Download » menu of EChartCard). */
 export type ChartFormat = 'png' | 'svg' | 'pdf' | 'csv';
@@ -23,6 +25,12 @@ export interface OptionControl {
   set: (key: string) => void;
 }
 
+/** What a chart keeps of its tab in a report (ChartState of EChartCard). */
+export interface ReportState {
+  params?: ChartParams;
+  filters?: PubFilters;
+}
+
 export interface ChartControl {
   kind: 'chart';
   id: string;
@@ -31,6 +39,8 @@ export interface ChartControl {
   exportAs: (format: ChartFormat) => Promise<number | undefined>;
   /** Public address of the chart alone, when it can be shared. */
   shareUrl: string | null;
+  /** Parameters and filters the chart takes along to a report, null when it cannot join one. */
+  reportState: ReportState | null;
 }
 
 export interface TableControl {

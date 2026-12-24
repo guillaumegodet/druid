@@ -525,6 +525,7 @@ export const EChartCard: React.FC<EChartCardProps> = ({
   useDashboardControls(() => [
     !embedMode && !reportCapture && shareScope != null && !emptyMessage && {
       kind: 'chart', id: exportName, title, exportAs, shareUrl: canShare ? buildEmbedUrl(shareScope, exportName) : null,
+      reportState: canAddToReport && addToReport ? chartState ?? {} : null,
     },
   ]);
 

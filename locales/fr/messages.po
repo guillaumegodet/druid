@@ -21155,3 +21155,17 @@ msgstr "Télécharger un graphique ou un tableau"
 #: components/dashboard/dashboardAgent.ts:366
 msgid "Copy the link"
 msgstr "Copier le lien"
+
+#. placeholder {0}: to.name
+#: components/dashboard/dashboardAgent.ts:420
+msgid "New report: {0}"
+msgstr "Nouveau rapport : {0}"
+
+#. placeholder {0}: to.name
+#: components/dashboard/dashboardAgent.ts:420
+msgid "Report: {0}"
+msgstr "Rapport : {0}"
+
+#: components/dashboard/dashboardAgent.ts:431
+msgid "Prepare a PDF report"
+msgstr "Préparer un rapport PDF"

@@ -82,8 +82,8 @@ export function openDashboardParts() {
     state.view === 'country' && toggleOption('country_exclude_large', 'Exclure les grandes collaborations', state.large, (v) => { state.large = v; }),
     multiOption('network_labs', 'Labos ajoutés au réseau', state.labs, [{ key: 'ls2n', label: 'LS2N' }, { key: 'imn', label: 'IMN' }], (v) => { state.labs = v; }),
     textOption('journal_search', 'Rechercher une revue', state.search, (v) => { state.search = v; }),
-    { kind: 'chart', id: 'collab-typologie', title: 'Répartition des collaborations', exportAs: exportChart, shareUrl: 'https://druid.example/embed?chart=collab-typologie' },
-    { kind: 'chart', id: 'collab-evolution', title: 'Évolution annuelle', exportAs: exportChart, shareUrl: null },
+    { kind: 'chart', id: 'collab-typologie', title: 'Répartition des collaborations', exportAs: exportChart, shareUrl: 'https://druid.example/embed?chart=collab-typologie', reportState: {} },
+    { kind: 'chart', id: 'collab-evolution', title: 'Évolution annuelle', exportAs: exportChart, shareUrl: null, reportState: null },
     tableControl('journals', 'Toutes les revues', 120, exportTable),
     tableControl('most_cited', 'Publications les plus citées', 0, exportTable),
   ]);
@@ -116,6 +116,7 @@ export function dashboardDeps(patch: Partial<DashboardAgentDeps> = {}): Dashboar
     filterOptions: () => corpusFilterOptions,
     countPublications: () => 42,
     live: () => ({ loadedSlug: 'univ-nantes', loading: false }),
+    reports: { editable: async () => [{ id: 1, name: 'Rapport HCÉRES' }, { id: 2, name: 'Bilan 2025' }], add: vi.fn(async () => {}), openForm: vi.fn() },
     pageUrl: () => 'https://druid.example/?page=DASHBOARD&struct=univ-nantes',
     ...patch,
   };

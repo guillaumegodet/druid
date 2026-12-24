@@ -78,7 +78,7 @@ describe('dashboard agent', () => {
   });
 
   it('offers no scope action without headcount, no structure action with a single dashboard', () => {
-    const names = buildDashboardAgent(deps({ canScopeHeadcount: false, slugs: ['ls2n'] })).actions.map((a) => a.name);
+    const names = buildDashboardAgent(deps({ canScopeHeadcount: false, slugs: ['ls2n'], reports: null })).actions.map((a) => a.name);
     expect(names).toEqual(['set_dashboard_tab', 'set_period', 'filter_publications', 'set_view_option', 'export_from_tab', 'get_dashboard_link']);
   });
 });
@@ -177,5 +177,20 @@ describe('options, charts and tables of the open tab', () => {
     expect((await run(deps(), 'get_dashboard_link', {})).output).toEqual({ link: 'https://druid.example/?page=DASHBOARD&struct=univ-nantes', public: false, copied: true });
     expect((await run(deps(), 'get_dashboard_link', { chart: 'collab-typologie' })).output).toMatchObject({ public: true });
     expect((await run(deps(), 'get_dashboard_link', { chart: 'collab-evolution' })).error).toMatch(/no public address/);
+  });
+
+  it('adds a chart to a report of the user or to a new one, after approval', async () => {
+    parts = openDashboardParts();
+    const d = deps();
+    const add = (args: unknown, approve = true) =>
+      runToolCall({ id: 'c', name: 'add_chart_to_report', arguments: JSON.stringify(args) }, { actions: buildDashboardAgent(d).actions, approve: async () => approve });
+    await add({ chart: 'collab-typologie', report: 'bilan' }, false);
+    expect(d.reports!.add).not.toHaveBeenCalled();
+    await add({ chart: 'collab-typologie', report: 'bilan' });
+    expect(d.reports!.add).toHaveBeenLastCalledWith({ id: 'collab-typologie', state: {} }, { id: 2, name: 'Bilan 2025' });
+    await add({ chart: 'collab-typologie', new_report: 'Collaborations' });
+    expect(d.reports!.add).toHaveBeenLastCalledWith({ id: 'collab-typologie', state: {} }, { id: null, name: 'Collaborations' });
+    expect((await add({ chart: 'collab-typologie' })).error).toMatch(/which report\? .*Rapport HCÉRES/);
+    expect((await add({ chart: 'collab-evolution', report: 'bilan' })).error).toMatch(/cannot join a report/);
   });
 });

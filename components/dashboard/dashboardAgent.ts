@@ -15,7 +15,7 @@ import { copyToClipboard } from '../../lib/clipboard';
 import type { DashboardTab } from '../../lib/navTabs';
 import type { YearRange } from './overviewAggregates';
 import type { FilterOptions, PubFilters } from './publicationFilters';
-import { readDashboardControls, type ChartFormat, type DashboardControl, type OptionControl } from './dashboardControls';
+import { readDashboardControls, type ChartFormat, type DashboardControl, type OptionControl, type ReportState } from './dashboardControls';
 
 type CorpusScope = 'affiliation' | 'effectifs';
 
@@ -24,6 +24,15 @@ export interface DashboardLiveState {
   /** Structure whose loading has started or ended (the state of the screen belongs to it). */
   loadedSlug: string | null;
   loading: boolean;
+}
+
+export interface DashboardReports {
+  /** Names of the reports the user may edit. */
+  editable: () => Promise<{ id: number; name: string }[]>;
+  /** Adds a chart to a report, or to a new one (`id` null) named `name`; throws on failure. */
+  add: (chart: { id: string; state: ReportState }, report: { id: number | null; name: string }) => Promise<void>;
+  /** Opens the « New report » window on the structure, period and scope shown. */
+  openForm: () => void;
 }
 
 export interface DashboardAgentDeps {
@@ -61,6 +70,8 @@ export interface DashboardAgentDeps {
   countPublications: (filters: PubFilters) => number;
   /** Live state, read while an action waits for the corpus of a new structure. */
   live: () => DashboardLiveState;
+  /** Reports of the user, null when the screen cannot open them. */
+  reports: DashboardReports | null;
   /** Address of the dashboard as shown (structure, tab, period, scope). */
   pageUrl: () => string;
 }
@@ -375,6 +386,56 @@ export function buildDashboardAgent(deps: DashboardAgentDeps): PageAgent {
       return { output: { link, public: !!target, copied: await copyToClipboard(link) } };
     },
   }));
+
+  const { reports } = deps;
+  if (reports) {
+    const target = async (report: string | undefined, newReport: string | undefined) => {
+      if (newReport) return { id: null, name: newReport };
+      const editable = await reports.editable();
+      const known = editable.map((r) => r.name);
+      if (!report) throw new Error(`which report? ${known.length ? `the user can edit: ${known.slice(0, 15).join(', ')}` : 'the user has none'}; or give new_report, a name for a new one`);
+      const [name] = resolveNames(known, [report], 'reports');
+      const found = editable.filter((r) => r.name === name);
+      if (found.length > 1) throw new Error(`several reports are named « ${name} »: add the chart from its own button`);
+      return found[0];
+    };
+    const reportable = (chart: string) => {
+      const c = pickControl(ofKind('chart'), chart, 'chart');
+      if (!c.reportState) throw new Error(`« ${c.title} » cannot join a report`);
+      return { id: c.id, title: c.title, state: c.reportState };
+    };
+    actions.push(pageAction({
+      name: 'add_chart_to_report',
+      label: t`Add to a report`,
+      description: 'Adds one of the "charts" of the open tab to a report of the user (report, by name) or to a new one ' +
+        '(new_report, its name). A report on the same structure keeps its own period and filters; otherwise the chart keeps the ' +
+        'view of the dashboard.',
+      kind: 'write',
+      params: z.object({
+        chart: z.string().min(1).max(200), report: z.string().max(200).optional(), new_report: z.string().trim().min(1).max(200).optional(),
+      }),
+      check: ({ chart }) => { reportable(chart); },
+      preview: async ({ chart, report, new_report }) => {
+        const to = await target(report, new_report);
+        return { items: [reportable(chart).title], note: to.id === null ? t`New report: ${to.name}` : t`Report: ${to.name}` };
+      },
+      run: async ({ chart, report, new_report }) => {
+        const c = reportable(chart);
+        const to = await target(report, new_report);
+        await reports.add({ id: c.id, state: c.state }, to);
+        return { output: { added: c.id, report: to.name }, change: t`Added to « ${to.name} ».` };
+      },
+    }));
+    actions.push(pageAction({
+      name: 'prepare_pdf_report',
+      label: t`Prepare a PDF report`,
+      description: 'Opens the « New report » window, as the « PDF report » button: a full report on the structure, period and scope ' +
+        'shown. The user picks the template and creates it there.',
+      kind: 'prepare',
+      params: z.object({}),
+      run: () => { reports.openForm(); return { output: { opened: 'new_report' } }; },
+    }));
+  }
 
   return {
     id: 'dashboard',
