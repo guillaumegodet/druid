@@ -39,6 +39,7 @@ import {
 } from './EChartCard';
 import { numberLocale } from '../../lib/i18n';
 import { usePersistedState } from '../../lib/usePersistedState';
+import { choiceOption, useDashboardControls } from './dashboardControls';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { i18n, type MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
@@ -1158,6 +1159,26 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
         : [],
     [peerTopicData, dataset.publications, range, ownRor],
   );
+
+  useDashboardControls(() => {
+    if (!dataset.benchmark || !leiden) return [];
+    const preset = Object.entries(LEIDEN_WEIGHT_PRESETS)
+      .find(([, p]) => (Object.keys(p.weights) as (keyof LeidenWeights)[]).every((k) => p.weights[k] === weights[k]))?.[0] ?? '';
+    return [
+      !selectedDomain && !!leiden.allPubsIndicators && choiceOption('benchmark_publications', tr`Publications counted`, pubsScope, [
+        { key: 'core', label: tr`Core publications` }, { key: 'all', label: tr`All publications` },
+      ], setPubsScope),
+      leiden.domains.length > 0 && choiceOption('benchmark_field', tr`Major field`, selectedDomain ?? '', [
+        { key: '', label: tr`All fields (whole institution)` }, ...leiden.domains.map((d) => ({ key: d.name, label: d.name })),
+      ], (d) => setSelectedDomain(d || null)),
+      choiceOption('benchmark_weights', tr`Weighting of the score`, preset,
+        Object.entries(LEIDEN_WEIGHT_PRESETS).map(([key, p]) => ({ key, label: i18n._(p.label) })),
+        (key) => setWeights(LEIDEN_WEIGHT_PRESETS[key].weights)),
+      peerGroupIndicators != null && choiceOption('benchmark_reference', tr`Reference of the score`, weightReference, [
+        { key: 'world', label: tr`World` }, { key: 'peers', label: tr`Peer group` },
+      ], setWeightReference),
+    ];
+  });
 
   if (!dataset.benchmark) {
     return (

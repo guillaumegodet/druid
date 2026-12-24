@@ -18,6 +18,7 @@ import { saveCsv } from '../../lib/download';
 import { fmtNumber } from '../../lib/format';
 import { Button } from '../ui/button';
 import { Card } from '../ui/card';
+import { choiceOption, multiOption, rangeOption, tableControl, useDashboardControls } from './dashboardControls';
 
 /** Fixed colour slot of each category, the same in every chart of the section. */
 const CATEGORY_SLOT: Record<CategoryKey, number> = { permanent: 3, non_permanent: 1, doctorant: 0, emeritus: 5, none: 7 };
@@ -67,6 +68,18 @@ export const StaffFilterBar: React.FC<{
   const labels = useStaffLabels();
   const toggle = <K extends string>(list: K[], key: K): K[] =>
     list.includes(key) ? list.filter((k) => k !== key) : [...list, key];
+  // No value left = every value, as when the tab opens.
+  useDashboardControls(() => [
+    multiOption('staff_membership', t`Membership`, filter.memberships, MEMBERSHIP_KEYS.map((key) => ({ key, label: labels.membership[key] })),
+      (v) => onChange({ ...filter, memberships: v.length ? v : [...MEMBERSHIP_KEYS] })),
+    multiOption('staff_category', t`Category`, filter.categories, CATEGORY_KEYS.map((key) => ({ key, label: labels.category[key] })),
+      (v) => onChange({ ...filter, categories: v.length ? v : [...CATEGORY_KEYS] })),
+    choiceOption('staff_presence', t`Presence`, filter.presence, [
+      { key: 'current', label: t`current members` }, { key: 'period', label: t`members present during the period` },
+    ], (presence) => onChange({ ...filter, presence })),
+    rangeOption('staff_from', t`Staff period: first year`, period.start, { min: periodBounds.min, max: period.end, step: 1 }, (start) => onPeriodChange({ ...period, start })),
+    rangeOption('staff_to', t`Staff period: last year`, period.end, { min: period.start, max: periodBounds.max, step: 1 }, (end) => onPeriodChange({ ...period, end })),
+  ]);
   // Values offered only when present in the staff (current and former members).
   const all = [...dataset.members, ...(dataset.formerMembers ?? [])];
   const memberships = MEMBERSHIP_KEYS.filter((k) => all.some((m) => membershipKeyOf(m) === k));
@@ -279,6 +292,13 @@ export const StaffSection: React.FC<{
     ], { bom: true });
   };
 
+
+  useDashboardControls(() => [
+    choiceOption('age_pyramid', t`Age pyramid`, pyramidMode, [
+      { key: 'headcount', label: t`Headcount` }, { key: 'fte', label: t`Research FTE` },
+    ], setPyramidMode),
+    tableControl('publication_rate_by_age', t`Publication rate by age bracket`, rate.brackets.length, downloadCsv),
+  ]);
 
   const pyramidToggle = (
     <div className="flex items-center gap-1.5">

@@ -21032,3 +21032,126 @@ msgstr "{saved} membership(s) completed."
 #: components/researchers/AbesExportModal.tsx:153
 msgid "Records marked, but the ABES tasks could not be closed: {tasksError}"
 msgstr "Records marked, but the ABES tasks could not be closed: {tasksError}"
+
+#: components/dashboard/ApcTab.tsx:576
+msgid "Publication charges view"
+msgstr "Publication charges view"
+
+#: components/dashboard/BenchmarkTab.tsx:1168
+msgid "Publications counted"
+msgstr "Publications counted"
+
+#: components/dashboard/BenchmarkTab.tsx:1171
+msgid "Major field"
+msgstr "Major field"
+
+#: components/dashboard/BenchmarkTab.tsx:1174
+msgid "Weighting of the score"
+msgstr "Weighting of the score"
+
+#: components/dashboard/BenchmarkTab.tsx:1177
+msgid "Reference of the score"
+msgstr "Reference of the score"
+
+#: components/dashboard/BenchmarkTab.tsx:1178
+msgid "Peer group"
+msgstr "Peer group"
+
+#: components/dashboard/CallsTab.tsx:253
+msgid "Calls view"
+msgstr "Calls view"
+
+#: components/dashboard/CharteTab.tsx:334
+msgid "Search in the signatures"
+msgstr "Search in the signatures"
+
+#: components/dashboard/CollaborationsTab.tsx:359
+msgid "Collaborations view"
+msgstr "Collaborations view"
+
+#: components/dashboard/CountrySection.tsx:98
+#: components/dashboard/NetworkTab.tsx:125
+#: components/dashboard/PairSuggestionsSection.tsx:255
+#: components/dashboard/PairsSection.tsx:244
+#: components/dashboard/PartnerBreakdownSection.tsx:81
+msgid "Exclude large collaborations"
+msgstr "Exclude large collaborations"
+
+#: components/dashboard/InternationalTab.tsx:164
+msgid "International view"
+msgstr "International view"
+
+#: components/dashboard/JournalsTab.tsx:165
+msgid "Search a journal, publisher or ISSN"
+msgstr "Search a journal, publisher or ISSN"
+
+#: components/dashboard/MarketShareSection.tsx:174
+msgid "Selection of the market share"
+msgstr "Selection of the market share"
+
+#: components/dashboard/NetworkTab.tsx:119
+msgid "Minimum publications"
+msgstr "Minimum publications"
+
+#: components/dashboard/NetworkTab.tsx:121
+msgid "Labs added to the network"
+msgstr "Labs added to the network"
+
+#: components/dashboard/NewsTab.tsx:418
+#: components/dashboard/PairsSection.tsx:239
+msgid "Sort"
+msgstr "Sort"
+
+#: components/dashboard/NewsTab.tsx:425
+msgid "Open access only"
+msgstr "Open access only"
+
+#: components/dashboard/PairSuggestionsSection.tsx:256
+msgid "Show the suggestions set aside"
+msgstr "Show the suggestions set aside"
+
+#: components/dashboard/PairsSection.tsx:242
+msgid "Distant disciplinary profiles only"
+msgstr "Distant disciplinary profiles only"
+
+#: components/dashboard/SdgTab.tsx:328
+msgid "Goals by team or lab"
+msgstr "Goals by team or lab"
+
+#: components/dashboard/StaffSection.tsx:80
+msgid "Staff period: first year"
+msgstr "Staff period: first year"
+
+#: components/dashboard/StaffSection.tsx:81
+msgid "Staff period: last year"
+msgstr "Staff period: last year"
+
+#: components/dashboard/TeamsTab.tsx:299
+msgid "Disciplinary profile: view"
+msgstr "Disciplinary profile: view"
+
+#: components/dashboard/TeamsTab.tsx:300
+msgid "Disciplinary profile: topics"
+msgstr "Disciplinary profile: topics"
+
+#: components/dashboard/TeamsTab.tsx:301
+msgid "Disciplinary profile: level"
+msgstr "Disciplinary profile: level"
+
+#: components/dashboard/dashboardAgent.ts:318
+msgid "Change an option of the tab"
+msgstr "Change an option of the tab"
+
+#. placeholder {0}: option.label
+#. placeholder {1}: shown || '—'
+#: components/dashboard/dashboardAgent.ts:338
+msgid "{0}: {1}"
+msgstr "{0}: {1}"
+
+#: components/dashboard/dashboardAgent.ts:346
+msgid "Download a chart or a table"
+msgstr "Download a chart or a table"
+
+#: components/dashboard/dashboardAgent.ts:366
+msgid "Copy the link"
+msgstr "Copy the link"

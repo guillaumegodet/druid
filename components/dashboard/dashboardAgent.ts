@@ -1,18 +1,21 @@
 /**
  * @file dashboardAgent.ts
  * @description The dashboard as seen by the assistant (lib/pageAgent.ts): a summary of what it shows (structure,
- * tab, period, scope) and the actions that change it — tab, period, structure, scope of the corpus, filters of the
- * publication list. They only change the display and can all be undone. DashboardPage connects it with usePageAgent().
+ * tab, period, scope, options and charts of the tab) and the actions that change it — tab, period, structure, scope of
+ * the corpus, options of the tab, publication list. They only change the display and can all be undone. The charts and
+ * tables can be downloaded; their content never reaches the model. DashboardPage connects it with usePageAgent().
  */
 import { z } from 'zod';
 import { t } from '@lingui/core/macro';
 import { flashHighlight, pageAction, type PageAction, type PageAgent } from '../../lib/pageAgent';
 import { tabAction } from '../../lib/pageKits/listActions';
 import { waitUntil } from '../../lib/pageKits/wait';
-import { findByName, normalizeName } from '../../lib/globalPageActions';
+import { findByName, normalizeName, resolveNames } from '../../lib/globalPageActions';
+import { copyToClipboard } from '../../lib/clipboard';
 import type { DashboardTab } from '../../lib/navTabs';
 import type { YearRange } from './overviewAggregates';
-import type { PubFilters } from './publicationFilters';
+import type { FilterOptions, PubFilters } from './publicationFilters';
+import { readDashboardControls, type ChartFormat, type DashboardControl, type OptionControl } from './dashboardControls';
 
 type CorpusScope = 'affiliation' | 'effectifs';
 
@@ -49,8 +52,17 @@ export interface DashboardAgentDeps {
   setSlug: (slug: string) => void;
   listFilters: PubFilters;
   setListFilters: (filters: PubFilters) => void;
+  /** Filters of the publication list opened over the tab, null when it is closed. */
+  windowFilters: PubFilters | null;
+  setWindowFilters: (filters: PubFilters | null) => void;
+  /** Values of the filters found in the corpus, null while it loads. */
+  filterOptions: () => FilterOptions | null;
+  /** Publications of the period that match filters. */
+  countPublications: (filters: PubFilters) => number;
   /** Live state, read while an action waits for the corpus of a new structure. */
   live: () => DashboardLiveState;
+  /** Address of the dashboard as shown (structure, tab, period, scope). */
+  pageUrl: () => string;
 }
 
 const NAV = '[data-agent-target="dashboard-nav"]';
@@ -58,6 +70,93 @@ const CONTROLS = '[data-agent-target="dashboard-controls"]';
 
 const OA_STATUSES = ['diamond', 'gold', 'green', 'hybrid', 'bronze', 'closed'] as const;
 const QUARTILES = ['Q1', 'Q2', 'Q3', 'Q4'] as const;
+const FORMATS = ['png', 'svg', 'pdf', 'csv'] as const;
+
+/** Choices and charts listed in the context; the others are found by name. */
+const MAX_CHOICES = 12;
+const MAX_LISTED = 24;
+const MAX_TAB_BYTES = 4500;
+
+type Kind = DashboardControl['kind'];
+const ofKind = <K extends Kind>(kind: K) =>
+  readDashboardControls().filter((c): c is Extract<DashboardControl, { kind: K }> => c.kind === kind);
+
+const nameOf = (c: DashboardControl) => (c.kind === 'option' ? c.label : c.title);
+
+/** The control named by the model (its id, else its title), or an error that lists what the tab offers. */
+function pickControl<C extends DashboardControl>(controls: C[], wanted: string, what: string): C {
+  const byId = controls.find((c) => c.id === wanted);
+  if (byId) return byId;
+  const found = findByName(controls, wanted, (c) => [nameOf(c)]);
+  if (found.length === 1) return found[0];
+  const listed = (found.length ? found : controls).slice(0, MAX_LISTED).map((c) => `${c.id} (${nameOf(c)})`).join(', ');
+  if (found.length) throw new Error(`several match « ${wanted} »: ${listed} — ask which one`);
+  throw new Error(`no ${what} « ${wanted} » in the open tab; ${listed ? `it has: ${listed}` : 'it has none'}. Another tab or sub-tab may have it.`);
+}
+
+const choiceLabel = (o: OptionControl, key: string): string => (o.multiple ? key.split('|') : [key])
+  .map((k) => o.choices?.find((c) => c.key === k)?.label ?? k).join(' | ');
+
+/** Key of a choice from its key or its label; keys of several choices, separated by « | ». */
+function choiceKey(option: OptionControl, wanted: string): string {
+  if (!option.multiple) return oneChoiceKey(option, wanted);
+  return wanted.split('|').map((w) => w.trim()).filter(Boolean).map((w) => oneChoiceKey(option, w)).join('|');
+}
+
+function oneChoiceKey(option: OptionControl, wanted: string): string {
+  const choices = option.choices ?? [];
+  const byKey = choices.find((c) => c.key === wanted);
+  if (byKey) return byKey.key;
+  const [label] = resolveNames(choices.map((c) => c.label), [wanted], `values of ${option.id}`);
+  return choices.find((c) => c.label === label)!.key;
+}
+
+/**
+ * Options, charts and tables of the open tab, for the context. Past `MAX_TAB_BYTES`, only the number of choices of each
+ * option is given: a value is still found by name, and an unknown one returns the known values.
+ */
+function describeControls() {
+  const full = controlsSummary(MAX_CHOICES);
+  return JSON.stringify(full).length > MAX_TAB_BYTES ? controlsSummary(3) : full;
+}
+
+function controlsSummary(maxChoices: number) {
+  const options = ofKind('option').map((o) => ({
+    id: o.id,
+    label: o.label,
+    value: choiceLabel(o, o.value),
+    ...(o.multiple ? { multiple: true } : {}),
+    ...(o.choices === null ? { free_text: true }
+      : o.choices.length <= maxChoices ? { choices: o.choices.map((c) => c.label) } : { choices_count: o.choices.length }),
+  }));
+  const charts = ofKind('chart').slice(0, MAX_LISTED).map((c) => ({ id: c.id, title: c.title }));
+  const tables = ofKind('table').map((c) => ({ id: c.id, title: c.title, rows: c.rows }));
+  return {
+    ...(options.length ? { view_options: options } : {}),
+    ...(charts.length ? { charts } : {}),
+    ...(tables.length ? { tables } : {}),
+  };
+}
+
+/** Dimensions of the publication list resolved by name among the values of the corpus. */
+const NAMED_FILTERS = {
+  team: { key: 'team', values: (o: FilterOptions) => o.teams },
+  lab: { key: 'sousStructure', values: (o: FilterOptions) => o.sousStructures },
+  journal: { key: 'journal', values: (o: FilterOptions) => o.journals },
+  document_type: { key: 'pubType', values: (o: FilterOptions) => o.pubTypes },
+  collaboration: { key: 'collabType', values: (o: FilterOptions) => o.collabTypes },
+  domain: { key: 'domain', values: (o: FilterOptions) => o.domains },
+  subfield: { key: 'subfield', values: (o: FilterOptions) => o.subfields },
+} as const;
+type NamedFilter = keyof typeof NAMED_FILTERS;
+
+/** Country of a filter from its code or its name. */
+function countryCode(options: FilterOptions, wanted: string): string {
+  const byCode = options.countries.find((c) => c.cc.toLowerCase() === wanted.toLowerCase());
+  if (byCode) return byCode.cc;
+  const [label] = resolveNames(options.countries.map((c) => c.label), [wanted], 'countries');
+  return options.countries.find((c) => c.label === label)!.cc;
+}
 
 /** Dashboards whose slug, structure acronym or structure name matches the query. */
 export function findDashboardSlugs(deps: Pick<DashboardAgentDeps, 'slugs' | 'structures' | 'institution'>, query: string): string[] {
@@ -153,40 +252,129 @@ export function buildDashboardAgent(deps: DashboardAgentDeps): PageAgent {
   }
 
   if (tabKeys.includes('list')) {
+    const named = z.string().max(200).optional();
     actions.push(pageAction({
       name: 'filter_publications',
       label: t`Filter the publication list`,
-      description: 'Opens the publication list with filters (they replace the current ones): free text, year, open access ' +
-        'status, quartile of the journal, team. The list takes one open access status at a time: for « open access » ' +
-        'in general, choose none and point to the open access chart of the overview, or ask which status.',
+      description: 'Opens the publication list with filters (they replace the current ones) and returns the number of ' +
+        'publications of the period. open_in "tab" (default) goes to the list tab; "window" shows it over the current tab, ' +
+        'to look at the publications behind a chart. Values are found by name in the corpus. The list takes one open ' +
+        'access status at a time: for « open access » in general, choose none and point to the open access chart of the ' +
+        'overview, or ask which status.',
       kind: 'read',
       params: z.object({
-        search: z.string().max(200).optional(),
+        search: named,
         year: z.number().int().min(1900).max(2100).optional(),
         open_access: z.enum(OA_STATUSES).optional(),
         quartile: z.enum(QUARTILES).optional(),
-        team: z.string().max(100).optional(),
+        team: named, lab: named, journal: named, document_type: named, collaboration: named, domain: named, subfield: named,
+        country: named,
+        sdg: z.number().int().min(1).max(17).optional(),
+        international: z.boolean().optional(),
+        top_cited: z.enum(['top1', 'top10']).optional(),
+        with_phd_student: z.boolean().optional(),
+        open_in: z.enum(['tab', 'window']).optional(),
       }),
-      run: ({ search, year, open_access, quartile, team }) => {
-        const before = { tab: deps.tab, filters: deps.listFilters };
+      run: (args) => {
+        const options = deps.filterOptions();
+        if (!options) throw new Error('the publications are still loading: try again in a moment');
         const filters: PubFilters = {
-          ...(search ? { q: search } : {}),
-          ...(year ? { year } : {}),
-          ...(open_access ? { oaStatus: open_access } : {}),
-          ...(quartile ? { quartile } : {}),
-          ...(team ? { team } : {}),
+          ...(args.search ? { q: args.search } : {}),
+          ...(args.year ? { year: args.year } : {}),
+          ...(args.open_access ? { oaStatus: args.open_access } : {}),
+          ...(args.quartile ? { quartile: args.quartile } : {}),
+          ...(args.sdg ? { sdg: args.sdg } : {}),
+          ...(args.international ? { international: true } : {}),
+          ...(args.top_cited ? { [args.top_cited]: true } : {}),
+          ...(args.with_phd_student ? { hasPhd: true } : {}),
+          ...(args.country ? { country: countryCode(options, args.country) } : {}),
         };
+        for (const name of Object.keys(NAMED_FILTERS) as NamedFilter[]) {
+          const wanted = args[name];
+          if (wanted) filters[NAMED_FILTERS[name].key] = resolveNames(NAMED_FILTERS[name].values(options), [wanted], `${name} values`)[0];
+        }
+        const output = { filters, publications: deps.countPublications(filters) };
+        if (args.open_in === 'window') {
+          const before = deps.windowFilters;
+          deps.setWindowFilters(filters);
+          return { output, change: t`publication list filtered`, undo: () => deps.setWindowFilters(before) };
+        }
+        const before = { tab: deps.tab, filters: deps.listFilters };
+        deps.setWindowFilters(null);
         deps.setListFilters(filters);
         deps.goTo('list');
         flashHighlight(NAV);
         return {
-          output: { filters },
+          output,
           change: t`publication list filtered`,
           undo: () => { deps.setListFilters(before.filters); deps.goTo(before.tab); },
         };
       },
     }));
   }
+
+  actions.push(pageAction({
+    name: 'set_view_option',
+    label: t`Change an option of the tab`,
+    description: 'Changes a sub-tab, sort, checkbox (yes / no) or search field of the open tab: one of "view_options", by ' +
+      'id, with one of its choices (several, separated by |, when it is "multiple"). A sub-tab can bring other options and charts, returned as "tab". When the option is not ' +
+      'listed, open its tab or sub-tab first.',
+    kind: 'read',
+    params: z.object({ option: z.string().min(1).max(100), value: z.string().max(200) }),
+    run: async ({ option: wanted, value }) => {
+      // A tab opened just before may not have mounted its parts yet.
+      await waitUntil(() => ofKind('option').some((o) => o.id === wanted), 1500);
+      const option = pickControl(ofKind('option'), wanted, 'option');
+      const before = option.value;
+      const key = option.choices ? choiceKey(option, value) : value;
+      const current = () => ofKind('option').find((o) => o.id === option.id);
+      if (key !== before) {
+        option.set(key);
+        if (!await waitUntil(() => { const now = current(); return !now || now.value !== before; }, 2000)) throw new Error('the option did not change on screen');
+      }
+      const shown = choiceLabel(option, key);
+      return {
+        output: { option: option.id, value: shown, tab: describeControls() },
+        change: t`${option.label}: ${shown || '—'}`,
+        undo: () => current()?.set(before),
+      };
+    },
+  }));
+
+  actions.push(pageAction({
+    name: 'export_from_tab',
+    label: t`Download a chart or a table`,
+    description: 'Downloads one of the "charts" of the open tab (png, svg, pdf, or csv for its data) or one of its ' +
+      '"tables" (csv only), by id. You never see its content.',
+    kind: 'export',
+    params: z.object({ item: z.string().min(1).max(200), format: z.enum(FORMATS) }),
+    run: async ({ item, format }) => {
+      const exportable = [...ofKind('chart'), ...ofKind('table')];
+      const target = pickControl(format === 'csv' ? exportable : ofKind('chart'), item, format === 'csv' ? 'chart or table' : 'chart');
+      if (target.kind === 'table') {
+        if (!target.rows) throw new Error('the table is empty: nothing to export');
+        target.exportCsv();
+        return { output: { item: target.id, format, rows: target.rows } };
+      }
+      const rows = await target.exportAs(format as ChartFormat);
+      return { output: { item: target.id, format, ...(rows != null ? { rows } : {}) } };
+    },
+  }));
+
+  actions.push(pageAction({
+    name: 'get_dashboard_link',
+    label: t`Copy the link`,
+    description: 'Copies a link: without "chart", to the dashboard as shown (structure, tab, period), for people who can ' +
+      'sign in; with "chart", the public address of that chart alone, readable by anyone. Returns the link: give it.',
+    kind: 'read',
+    params: z.object({ chart: z.string().max(200).optional() }),
+    run: async ({ chart }) => {
+      const target = chart ? pickControl(ofKind('chart'), chart, 'chart') : null;
+      if (target && !target.shareUrl) throw new Error(`« ${target.title} » has no public address: give the link to the dashboard instead`);
+      const link = target?.shareUrl ?? deps.pageUrl();
+      return { output: { link, public: !!target, copied: await copyToClipboard(link) } };
+    },
+  }));
 
   return {
     id: 'dashboard',
@@ -201,6 +389,8 @@ export function buildDashboardAgent(deps: DashboardAgentDeps): PageAgent {
       years_available: { from: deps.bounds.min, to: deps.bounds.max },
       corpus_scope: deps.canScopeHeadcount ? deps.scope : 'affiliation',
       ...(deps.tab === 'list' && Object.keys(deps.listFilters).length ? { list_filters: deps.listFilters } : {}),
+      ...(deps.windowFilters ? { list_window_filters: deps.windowFilters } : {}),
+      ...describeControls(),
       dashboards_available: deps.slugs.length,
     }),
     actions,

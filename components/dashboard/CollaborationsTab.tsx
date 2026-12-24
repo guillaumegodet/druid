@@ -37,6 +37,7 @@ import type { MessageDescriptor } from '@lingui/core';
 import { subTabClass } from './subTabClass';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
 import { Card } from '../ui/card';
+import { choiceOption, useDashboardControls } from './dashboardControls';
 
 /** Stable color per collaboration category (consistent between donut and evolution). */
 function typologyColors(t: VizTheme): Record<string, string> {
@@ -351,6 +352,13 @@ export const CollaborationsTab: React.FC<{
     { key: 'country', label: tr`By country` },
     { key: 'partners', label: tr`Partner institutions` },
   ];
+  const pairsViews: { key: PairsView; label: string }[] = [
+    { key: 'observed', label: tr`Observed pairs` }, { key: 'suggested', label: tr`Suggested connections` },
+  ];
+  useDashboardControls(() => [
+    choiceOption('collaborations_view', tr`Collaborations view`, sub, subTabs, setSub),
+    sub === 'pairs' && choiceOption('pairs_view', tr`Researcher pairs`, pairsView, pairsViews, setPairsView),
+  ]);
 
   return (
     <div className="flex flex-col gap-4">
@@ -422,7 +430,7 @@ export const CollaborationsTab: React.FC<{
         <>
           <Tabs value={pairsView} onValueChange={(v) => setPairsView(v as typeof pairsView)} className="contents">
             <TabsList className="flex flex-wrap gap-1.5" aria-label={tr`Researcher pairs`}>
-              {([['observed', tr`Observed pairs`], ['suggested', tr`Suggested connections`]] as const).map(([key, label]) => (
+              {pairsViews.map(({ key, label }) => (
                 <TabsTrigger
                   key={key}
                   value={key}

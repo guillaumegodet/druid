@@ -3,6 +3,10 @@
 // after its next render.
 import { vi } from 'vitest';
 import type { DashboardAgentDeps } from '../../../components/dashboard/dashboardAgent';
+import type { FilterOptions } from '../../../components/dashboard/publicationFilters';
+import {
+  choiceOption, multiOption, registerDashboardControls, tableControl, textOption, toggleOption, type ChartFormat,
+} from '../../../components/dashboard/dashboardControls';
 import { buildResearcherDetailAgent, type ResearcherDetailAgentDeps } from '../../../components/researchers/researcherDetailAgent';
 import type { ListPerson, ResearcherListAgentDeps, ResearcherListLive } from '../../../components/researchers/researcherListAgent';
 import { buildAbesExportSection, type AbesExportSectionDeps, type AbesOptions } from '../../../components/researchers/abesExportAgent';
@@ -57,6 +61,35 @@ export function globalDeps(patch: Partial<GlobalActionDeps> = {}): GlobalActionD
   };
 }
 
+/** Values of the filters of a small corpus. */
+const corpusFilterOptions: FilterOptions = {
+  years: [2025, 2024, 2023], pubTypes: ['Article de revue', 'Communication', 'Chapitre d\u2019ouvrage'], oaStatuses: ['diamond', 'gold'],
+  languages: ['en', 'fr'], journals: ['Nature Communications', 'Physical Review B', 'Physical Review Letters'], quartiles: ['Q1', 'Q2'],
+  journalAccesses: [], teams: ['DUKe', 'TALN'], sousStructures: ['LS2N', 'IMN'], memberTypes: [], collabTypes: ['Internationales'],
+  countries: [{ cc: 'CA', label: 'Canada' }, { cc: 'DE', label: 'Allemagne' }], domains: ['Physical Sciences'],
+  subfields: ['Artificial Intelligence', 'Materials Chemistry'], themes: [], sourceCombos: [], hasCharter: false, sdgs: [3, 13],
+};
+
+/** Parts of the open tab, as useDashboardControls registers them; an option takes effect at once. */
+export function openDashboardParts() {
+  const state = { view: 'typology', large: false, labs: [] as string[], search: '' };
+  const exportChart = vi.fn(async (format: ChartFormat) => (format === 'csv' ? 8 : undefined));
+  const exportTable = vi.fn();
+  const close = registerDashboardControls(() => [
+    choiceOption('collaborations_view', 'Vue des collaborations', state.view, [
+      { key: 'typology', label: 'Typologie' }, { key: 'national', label: 'Nationales' }, { key: 'country', label: 'Par pays' },
+    ], (v) => { state.view = v; }),
+    state.view === 'country' && toggleOption('country_exclude_large', 'Exclure les grandes collaborations', state.large, (v) => { state.large = v; }),
+    multiOption('network_labs', 'Labos ajoutés au réseau', state.labs, [{ key: 'ls2n', label: 'LS2N' }, { key: 'imn', label: 'IMN' }], (v) => { state.labs = v; }),
+    textOption('journal_search', 'Rechercher une revue', state.search, (v) => { state.search = v; }),
+    { kind: 'chart', id: 'collab-typologie', title: 'Répartition des collaborations', exportAs: exportChart, shareUrl: 'https://druid.example/embed?chart=collab-typologie' },
+    { kind: 'chart', id: 'collab-evolution', title: 'Évolution annuelle', exportAs: exportChart, shareUrl: null },
+    tableControl('journals', 'Toutes les revues', 120, exportTable),
+    tableControl('most_cited', 'Publications les plus citées', 0, exportTable),
+  ]);
+  return { state, exportChart, exportTable, close };
+}
+
 export function dashboardDeps(patch: Partial<DashboardAgentDeps> = {}): DashboardAgentDeps {
   const d: DashboardAgentDeps = {
     slug: 'univ-nantes',
@@ -78,7 +111,12 @@ export function dashboardDeps(patch: Partial<DashboardAgentDeps> = {}): Dashboar
     setSlug: vi.fn(),
     listFilters: {},
     setListFilters: vi.fn(),
+    windowFilters: null,
+    setWindowFilters: vi.fn(),
+    filterOptions: () => corpusFilterOptions,
+    countPublications: () => 42,
     live: () => ({ loadedSlug: 'univ-nantes', loading: false }),
+    pageUrl: () => 'https://druid.example/?page=DASHBOARD&struct=univ-nantes',
     ...patch,
   };
   return d;

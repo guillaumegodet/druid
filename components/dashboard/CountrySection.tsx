@@ -20,6 +20,7 @@ import {
 } from './CountryCharts';
 import { fmtNumber, pctLabel, ratioPct } from '../../lib/format';
 import { Card } from '../ui/card';
+import { choiceOption, toggleOption, useDashboardControls } from './dashboardControls';
 
 // URL parameters of the sub-tab (shareable link, docs/domaines/tableau-de-bord.md).
 const readUrlState = () => {
@@ -55,7 +56,7 @@ export const CountrySection: React.FC<{
   range: YearRange;
   onOpenList?: (filters: PubFilters) => void;
 }> = ({ dataset, range, onOpenList }) => {
-  const { i18n } = useLingui();
+  const { t, i18n } = useLingui();
   const initial = useMemo(readUrlState, []);
   const options = useMemo(
     () => countryOptions(dataset.publications, range, dataset.countryNames),
@@ -91,6 +92,12 @@ export const CountrySection: React.FC<{
         : null,
     [focus, range],
   );
+
+  useDashboardControls(() => [
+    !!cc && choiceOption('partner_country', t`Partner country`, cc, options.map((o) => ({ key: o.cc, label: o.label })), setPicked),
+    !!cc && toggleOption('country_exclude_large', t`Exclude large collaborations`, excludeLarge, setExcludeLarge),
+    !!cc && toggleOption('country_group_affiliates', t`Group hospitals and institutes with their university`, groupAffiliates, setGroupAffiliates),
+  ]);
 
   if (!options.length || !cc || !focus || !impact) {
     return (

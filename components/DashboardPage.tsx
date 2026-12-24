@@ -33,7 +33,8 @@ import {
   DASHBOARD_TABS, DashboardFamily, familyOf, isDashboardTab, visibleFamilies,
 } from './dashboard/dashboardNav';
 import type { DashboardTab } from '../lib/navTabs';
-import { PubFilters } from './dashboard/publicationFilters';
+import { inYear } from './dashboard/yearRange';
+import { buildFilterContext, buildFilterOptions, matchesFilters, PubFilters } from './dashboard/publicationFilters';
 import { AddToReportContext, ShareScopeContext, type AddToReport, type ChartState } from './dashboard/EChartCard';
 import { AddToReportDialog } from './reports/AddToReportDialog';
 import { sanitizeChartParams } from './dashboard/chartMeta';
@@ -372,7 +373,16 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     setSlug,
     listFilters,
     setListFilters,
+    windowFilters: drillFilters,
+    setWindowFilters: setDrillFilters,
+    filterOptions: () => (scopedData ? buildFilterOptions(scopedData, buildFilterContext(scopedData)) : null),
+    countPublications: (filters) => {
+      if (!scopedData) return 0;
+      const ctx = buildFilterContext(scopedData);
+      return scopedData.publications.filter((p) => inYear(p, range) && matchesFilters(p, filters, ctx)).length;
+    },
     live: () => liveRef.current,
+    pageUrl: () => window.location.href,
   }) : null);
 
   // Headline figures of the « Explore » cards (overview): one pass over the period.
@@ -677,6 +687,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               )}
               {drillFilters && (
                 <PublicationsListModal
+                  key={JSON.stringify(drillFilters)}
                   dataset={scopedData}
                   range={range}
                   initialFilters={drillFilters}
