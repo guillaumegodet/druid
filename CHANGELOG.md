@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.14.1] — 2026-12-24
+
 ### Corrigé
 - **L'assistant reste utilisable quand une fenêtre est ouverte.** Sur grand écran, une fenêtre (« Confirmer ma liste »,
   « Compléter », export ABES, « Nouvelle tâche »…) ne couvre plus le panneau de l'assistant : on peut lui écrire, et
