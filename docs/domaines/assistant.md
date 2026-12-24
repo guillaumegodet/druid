@@ -118,7 +118,9 @@ micro que pour le site (`microphone=(self)`) ; sinon il reste refusé.
     seulement) : `POST /api/voice/phonemes` donne les phonèmes espeak-ng de chaque phrase
     (`scripts/lib/voice_phonemes.cjs`, espeak-ng de l'image Docker), le navigateur les convertit en identifiants
     (`lib/voice/piperVoice.ts`) et un worker en fait le son avec onnxruntime-web (`lib/voice/piperSpeech.ts`,
-    `piper.worker.ts`) ; chaque phrase joue pendant que la suivante se calcule ;
+    `piper.worker.ts`) ; chaque phrase joue pendant que la suivante se calcule. Avant la voix française, les termes du
+    métier sont réécrits comme ils se disent (`lib/voice/speakable.ts` : IdHAL, IdHAL_i, IdRef, ORCID, HAL,
+    OpenAlex, SoVisu+, ROR), dans le texte envoyé à la synthèse seulement ; les sigles épelés (RNSR, LS2N) restent ;
   - sinon, ou si le modèle ne se charge pas, `speechSynthesis` avec une voix installée sur l'ordinateur seulement
     (`localService`) ; une voix en ligne enverrait le texte à l'éditeur du navigateur.
 - Le texte dicté part dès la fin de la phrase (`onDone` du contrôleur), comme un message tapé ; une dictée annulée

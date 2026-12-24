@@ -54,6 +54,9 @@ données à exécuter au déploiement).
   sa progression). Sans ce modèle, ou s'il ne se charge pas, la lecture reprend la voix installée sur l'ordinateur.
 
 ### Modifié
+- **La voix de l'assistant prononce les termes du métier** : ORCID (« orkide »), HAL, IdHAL, IdHAL_i, IdRef,
+  OpenAlex, SoVisu+ et ROR ne sont plus lus à l'anglaise ni épelés au milieu d'une phrase. Le texte affiché dans le
+  chat ne change pas.
 - **Plus de fenêtre de saisie du navigateur.** Le refus d'un identifiant de structure, le marquage « Identité mêlée »
   et le choix des laboratoires d'un compte s'ouvrent dans une boîte de dialogue de Druid, avec un champ de note.
 - **L'assistant peut ouvrir l'alignement LDAP et l'Administration**, seulement pour qui y a accès ; l'alignement lui

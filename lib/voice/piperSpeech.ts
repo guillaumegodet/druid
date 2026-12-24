@@ -9,6 +9,7 @@
 import { VOICE_MODELS_PATH } from './voiceModels';
 import { parsePiperConfig, parseVoiceList, phonemeIds, type PiperConfig, type PiperVoiceFiles } from './piperVoice';
 import type { PiperReply, PiperRequest } from './piper.worker';
+import { speakable } from './speakable';
 
 export interface PiperHandlers {
   /** Download of the model, the first time: ratio, or null when its size is unknown. */
@@ -124,7 +125,7 @@ export function piperSpeech(): PiperSpeech | null {
         const config = files ? await configOf(files) : null;
         if (!m || !files || !config) throw new Error('no voice');
         progress = handlers.onProgress;
-        const [ok, sentences] = await Promise.all([load(files, m.ort), phonemes(text, config.espeakVoice)]);
+        const [ok, sentences] = await Promise.all([load(files, m.ort), phonemes(config.espeakVoice.startsWith('fr') ? speakable(text) : text, config.espeakVoice)]);
         progress = undefined;
         if (!ok) throw new Error('model not loaded');
         if (reading.cancelled) return;
