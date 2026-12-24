@@ -18,6 +18,10 @@ import { showNotice } from '../../lib/confirm';
 import { Card } from '../ui/card';
 import { NativeSelect } from '../ui/native-select';
 import { cardVariants } from '../ui/card';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { originHeaders, type AuditOrigin } from '../../lib/auditOrigin';
+import { hasCapability } from '../../lib/auth';
+import { buildMentionReviewSection, type MentionDecision } from './dashboardWriteSections';
 
 // Contract of /api/mentions (server.cjs → druid-etl-api → media_watch).
 // Phase 1: read only (auto + validated); the validation queue will come in
@@ -132,15 +136,16 @@ const ReviewQueue: React.FC<{ onDecided: () => void; onCountChange?: (n: number)
   }, [items, decided, onCountChange]);
 
   const decide = useCallback(
-    (m: Mention, status: 'validee' | 'rejetee' | 'en_attente') => {
+    (m: Mention, status: MentionDecision, given?: { type?: string; origin: AuditOrigin }): Promise<void> => {
       const previous = decided[m.id]; // to restore the exact state on failure
       setDecided((prev) => ({ ...prev, [m.id]: status }));
       const body: Record<string, string> = { status };
       // Only send the type if it was touched (empty string = « inchangé » on the API side).
-      if (types[m.id] !== undefined) body.intervention_type = types[m.id];
-      fetch(`/api/mentions/${m.id}/review`, {
+      const type = given?.type ?? types[m.id];
+      if (type !== undefined) body.intervention_type = type;
+      return fetch(`/api/mentions/${m.id}/review`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...originHeaders(given?.origin) },
         body: JSON.stringify(body),
       })
         .then((r) => {
@@ -167,6 +172,8 @@ const ReviewQueue: React.FC<{ onDecided: () => void; onCountChange?: (n: number)
             else next[m.id] = previous;
             return next;
           });
+          // The assistant reports the failure in the chat.
+          if (given) throw e;
           void showNotice({ title: t`Error saving the decision.`, description: apiErrorText(e) || undefined });
         });
     },
@@ -189,7 +196,7 @@ const ReviewQueue: React.FC<{ onDecided: () => void; onCountChange?: (n: number)
       } else if (key === 'v' || key === 'r') {
         const m = items[focus];
         if (m && !decided[m.id]) {
-          decide(m, key === 'v' ? 'validee' : 'rejetee');
+          void decide(m, key === 'v' ? 'validee' : 'rejetee');
           setFocus((f) => Math.min(f + 1, items.length - 1));
         }
       }
@@ -204,6 +211,12 @@ const ReviewQueue: React.FC<{ onDecided: () => void; onCountChange?: (n: number)
       ?.querySelector(`[data-idx="${focus}"]`)
       ?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [focus]);
+
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && items && !error ? buildMentionReviewSection({
+    mentions: items, decided,
+    types: INTERVENTION_TYPES.filter(([key]) => key).map(([key, label]) => ({ key, label: t(label) })),
+    save: (id, decision, type) => decide(items.find((m) => m.id === id)!, decision, { type, origin: 'assistant' }),
+  }) : null);
 
   if (error) {
     return (

@@ -21032,3 +21032,131 @@ msgstr "{saved} appartenance(s) complétée(s)."
 #: components/researchers/AbesExportModal.tsx:153
 msgid "Records marked, but the ABES tasks could not be closed: {tasksError}"
 msgstr "Fiches marquées, mais les tâches ABES n'ont pas pu être fermées : {tasksError}"
+
+#: components/dashboard/dashboardWriteSections.ts:69
+msgid "List the matched calls"
+msgstr "Lister les appels trouvés"
+
+#: components/dashboard/dashboardWriteSections.ts:85
+msgid "Give an opinion on a call"
+msgstr "Donner un avis sur un appel"
+
+#. placeholder {0}: callOpinionLabel(opinion)
+#. placeholder {0}: pairOpinionLabel(opinion)
+#: components/dashboard/dashboardWriteSections.ts:105
+#: components/dashboard/dashboardWriteSections.ts:181
+msgid "Opinion recorded: {0}"
+msgstr "Avis enregistré : {0}"
+
+#: components/dashboard/dashboardWriteSections.ts:140
+msgid "List the suggested pairs"
+msgstr "Lister les binômes suggérés"
+
+#: components/dashboard/dashboardWriteSections.ts:159
+msgid "Give an opinion on a pair"
+msgstr "Donner un avis sur un binôme"
+
+#: components/dashboard/dashboardWriteSections.ts:181
+msgid "Opinion withdrawn"
+msgstr "Avis retiré"
+
+#: components/dashboard/dashboardWriteSections.ts:225
+msgid "Approve"
+msgstr "Valider"
+
+#: components/dashboard/dashboardWriteSections.ts:225
+msgid "Back to the queue"
+msgstr "Remettre dans la file"
+
+#: components/dashboard/dashboardWriteSections.ts:232
+msgid "List the mentions to review"
+msgstr "Lister les mentions à valider"
+
+#: components/dashboard/dashboardWriteSections.ts:247
+msgid "Review mentions"
+msgstr "Traiter des mentions"
+
+#: components/dashboard/dashboardWriteSections.ts:266
+msgid "{saved} mention(s) reviewed"
+msgstr "{saved} mention(s) traitée(s)"
+
+#: components/dashboard/dashboardWriteSections.ts:332
+msgid "List the classified publications"
+msgstr "Lister les publications classées"
+
+#: components/dashboard/dashboardWriteSections.ts:363
+msgid "Review the axis of publications"
+msgstr "Relire l'axe de publications"
+
+#: components/dashboard/dashboardWriteSections.ts:374
+msgid "decision withdrawn"
+msgstr "décision retirée"
+
+#: components/dashboard/dashboardWriteSections.ts:380
+msgid "{saved} classification(s) reviewed"
+msgstr "{saved} classement(s) relu(s)"
+
+#: components/dashboard/dashboardWriteSections.ts:409
+msgid "Choose the peer universities"
+msgstr "Choisir les universités paires"
+
+#. placeholder {0}: unique.length
+#: components/dashboard/dashboardWriteSections.ts:427
+msgid "peer universities: {0}"
+msgstr "universités paires : {0}"
+
+#: components/dashboard/dashboardWriteSections.ts:432
+msgid "Save the peer group"
+msgstr "Enregistrer le groupe de pairs"
+
+#: components/dashboard/dashboardWriteSections.ts:443
+msgid "Peer group « {name} » saved"
+msgstr "Groupe de pairs « {name} » enregistré"
+
+#: components/dashboard/dashboardWriteSections.ts:472
+msgid "Open the newsletter"
+msgstr "Ouvrir la lettre d'information"
+
+#: components/dashboard/dashboardWriteSections.ts:478
+msgid "Newsletter opened"
+msgstr "Lettre d'information ouverte"
+
+#: components/dashboard/dashboardWriteSections.ts:493
+msgid "List the briefs"
+msgstr "Lister les brèves"
+
+#: components/dashboard/dashboardWriteSections.ts:509
+msgid "Generate the briefs"
+msgstr "Générer les brèves"
+
+#: components/dashboard/dashboardWriteSections.ts:515
+msgid "One call to the language model per publication without a brief; a few seconds each."
+msgstr "Un appel au modèle de langage par publication sans brève ; quelques secondes chacun."
+
+#: components/dashboard/dashboardWriteSections.ts:516
+msgid "The briefs already there are kept."
+msgstr "Les brèves déjà présentes sont conservées."
+
+#: components/dashboard/dashboardWriteSections.ts:520
+msgid "{created} brief(s) generated"
+msgstr "{created} brève(s) générée(s)"
+
+#: components/dashboard/dashboardWriteSections.ts:525
+msgid "Edit a brief"
+msgstr "Modifier une brève"
+
+#: components/dashboard/dashboardWriteSections.ts:537
+msgid "Headline"
+msgstr "Accroche"
+
+#: components/dashboard/dashboardWriteSections.ts:544
+msgid "Brief edited"
+msgstr "Brève modifiée"
+
+#: components/dashboard/dashboardWriteSections.ts:549
+msgid "Review briefs"
+msgstr "Relire des brèves"
+
+#: components/dashboard/dashboardWriteSections.ts:567
+msgid "{saved} brief(s) reviewed"
+msgstr "{saved} brève(s) relue(s)"

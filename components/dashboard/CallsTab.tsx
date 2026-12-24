@@ -23,6 +23,10 @@ import { canUseEstablishmentTools, hasCapability } from '../../lib/auth';
 import { openChat } from '../ChatWidget';
 import { CallMeta, MatchCard, localized, publicationLinksOf, today, type PublicationLinks } from './CallMatchCard';
 import { fmtDate } from '../../lib/format';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { sendCallFeedback } from '../../lib/calls/feedback';
+import type { AuditOrigin } from '../../lib/auditOrigin';
+import { buildCallOpinionsSection } from './dashboardWriteSections';
 
 type View = 'calls' | 'researchers' | 'candidates' | 'project';
 
@@ -247,18 +251,23 @@ export const CallsTab: React.FC<{
   // Outside the perimeter of the engines: the matches shown say nothing about the coverage of this structure.
   const outsidePerimeter = !!researchers && !inPerimeter(perimeters, { slug, label: structureLabel }, enclosing);
 
-  const onFeedback = async (pairId: string, verdict: FeedbackVerdict) => {
+  const onFeedback = async (pairId: string, verdict: FeedbackVerdict, origin?: AuditOrigin) => {
     setBusy(true);
     try {
-      const res = await fetch('/api/calls/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pairId, verdict }) });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      await sendCallFeedback(pairId, verdict, origin);
       setMatches((prev) => prev.map((m) => (m.pairId === pairId ? withMyFeedback(m, verdict) : m)));
     } catch (e) {
+      // The assistant reports the failure in the chat.
+      if (origin) throw e;
       setError(apiErrorText(e));
     } finally {
       setBusy(false);
     }
   };
+
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && calls && !error && (view === 'calls' || view === 'researchers') ? buildCallOpinionsSection({
+    calls: callRows, busy, save: (pairId, verdict) => onFeedback(pairId, verdict, 'assistant'),
+  }) : null);
 
   if (error) {
     return (
