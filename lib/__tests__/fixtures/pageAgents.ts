@@ -13,6 +13,10 @@ import type { AlignAgentFilters, UnifiedAlignAgentDeps } from '../../../componen
 import type { MergeLogSectionDeps, TodoAgentDeps } from '../../../components/researchers/todoAgent';
 import type { ImportConflictFilters, ImportConflictsSectionDeps, SourceConflictsSectionDeps } from '../../../components/researchers/conflictsAgent';
 import type { TaskPanelSectionDeps } from '../../../components/researchers/taskPanelAgent';
+import type { ConfirmListSectionDeps, FollowUpAgentDeps, QualityCampaignSectionDeps, QualitySectionDeps } from '../../../components/followUp/followUpAgent';
+import { cardsOf } from '../../followUpView';
+import type { FollowUpLabSummary } from '../../followUpSummary';
+import type { MissingItem, ProposalSummary, UnconfirmedItem, UnknownField } from '../../followUpQuality';
 import type { StructureFilters, StructureListAgentDeps, StructureView } from '../../../components/structures/structureListAgent';
 import type { StructureDetailAgentDeps, StructureIdentifiersSectionDeps, StructureTab } from '../../../components/structures/structureDetailAgent';
 import type { StructureIdentifier } from '../../structures/identifiers';
@@ -757,6 +761,96 @@ export function ldapMovesDeps(patch: Partial<LdapMovesSectionDeps> = {}) {
     teamsOf: (lab) => (lab === 'LS2N' ? ['DUKe', 'TALN'] : []),
     attach: async (a, lab, completion) => { calls.push(['attach', a.uid, lab, completion]); },
     create: (uid) => { calls.push(['create', uid]); },
+    ...patch,
+  });
+  return { calls, state, deps };
+}
+
+const followLab = (lab: string, name: string, roles: FollowUpLabSummary['roles'], actions: FollowUpLabSummary['actions'], notConfirmed: number): FollowUpLabSummary => ({
+  lab, name, roles, actions, memberships: { current: 60, notConfirmed, toReconfirm: 2, recentNotConfirmed: 1 },
+  settled: { tasks: 3, tasksAuto: 1, alignment: 2, confirmations: 0 },
+}) as FollowUpLabSummary;
+const followLabs = [
+  followLab('LS2N', 'Laboratoire des sciences du numérique de Nantes', ['management', 'identifiers'], { departures: 4, new_arrivals: 2, proposed: 5 }, 12),
+  followLab('IMN', 'Institut des matériaux de Nantes', ['management'], { departures: 1, records: 3 }, 4),
+];
+
+/** « My follow-up » of a correspondent of two labs; the arrivals from LDAP are not counted. */
+export function followUpDeps(lab: string | null = null, patch: Partial<FollowUpAgentDeps> = {}) {
+  const calls: unknown[][] = [];
+  const state = { lab };
+  const deps = (): FollowUpAgentDeps => ({
+    labs: followLabs,
+    lab: state.lab,
+    setLab: (l) => { state.lab = l; },
+    cardsOf: (l) => cardsOf({ arrivalsAt: null, alignmentAt: '2026-12-20T03:00:00Z' }, l ? followLabs.filter((x) => x.lab === l) : followLabs).flatMap((b) => b.cards),
+    openerOf: (family) => (l) => { calls.push(['open', family, l]); },
+    settled: 12,
+    reload: async () => { calls.push(['reload']); },
+    live: () => ({ lab: state.lab }),
+    ...patch,
+  });
+  return { calls, state, deps };
+}
+
+/** The quality indicators of LS2N, every field to complete. */
+export function qualityDeps(patch: Partial<QualitySectionDeps> = {}) {
+  const calls: UnknownField[] = [];
+  const rows: QualitySectionDeps['rows'] = [
+    { indicator: 'membership_type', filled: 40, total: 60, missing: 20, proposed: 3 },
+    { indicator: 'arrival_date', filled: 50, total: 60, missing: 10, proposed: 1 },
+    { indicator: 'team', filled: 60, total: 60, missing: 0, proposed: 0 },
+  ];
+  const deps: QualitySectionDeps = {
+    lab: 'LS2N', rows, completable: ['membership_type', 'arrival_date', 'team'], open: (f) => { calls.push(f); }, live: () => ({ rows, error: '' }), ...patch,
+  };
+  return { calls, deps };
+}
+
+const unconfirmed = (membershipId: number, name: string, confirmedOn: string | null = null): UnconfirmedItem => ({
+  membershipId, personId: `G-${membershipId}`, name, startDate: '2020-09', membershipType: 'stat_mmb', team: 'DUKe', employmentType: 'TITULAIRE', confirmedOn, confirmedSource: '',
+});
+
+/** « Confirm my list » of LS2N: three people never confirmed (pages of two), one to confirm again. */
+export function confirmListDeps(patch: Partial<ConfirmListSectionDeps> = {}) {
+  const calls: unknown[][] = [];
+  const state = { view: 'never' as ConfirmListSectionDeps['view'], page: 0 };
+  const items = [unconfirmed(11, 'MARTIN Jeanne'), unconfirmed(12, 'DUPONT Paul'), unconfirmed(13, 'DUPONT Marie'), unconfirmed(14, 'LEROY Luc', '2025-01-10')];
+  const deps = (): ConfirmListSectionDeps => ({
+    lab: 'LS2N', items, view: state.view, page: state.page, pageSize: 2, busy: false,
+    show: (view, page) => { Object.assign(state, { view, page }); },
+    confirm: async (list) => { calls.push(['confirm', list.map((x) => x.membershipId)]); return list.length; },
+    depart: async (x, date) => { calls.push(['depart', x.membershipId, date]); },
+    live: () => ({ items, error: '' }),
+    ...patch,
+  });
+  return { calls, state, deps };
+}
+
+const missingValue = (membershipId: number, name: string, proposal: string | null, employmentType = 'TITULAIRE'): MissingItem => ({
+  membershipId, personId: `G-${membershipId}`, name, startDate: '', membershipType: '', team: '', employmentType, proposal,
+});
+
+/** « Complete » an indicator of LS2N; `proposals` replaces the groups of the membership type. */
+export function qualityCampaignDeps(field: UnknownField = 'membership_type', patch: Partial<QualityCampaignSectionDeps> = {}) {
+  const calls: unknown[][] = [];
+  const state = { page: 0 };
+  const group = (g: ProposalSummary['group'], value: string, people: [number, string][]): ProposalSummary => ({
+    group: g, value, count: people.length, items: people.map(([membershipId, name]) => ({ membershipId, personId: `G-${membershipId}`, name, value })),
+  });
+  const missing = [
+    missingValue(21, 'NGUYEN Linh', field === 'membership_type' ? 'stat_mmb' : null), missingValue(22, 'GARCIA Rosa', field === 'membership_type' ? 'stat_mmb' : null),
+    missingValue(23, 'FABRE Emma', null, 'CONTRACTUEL'),
+  ];
+  const deps = (): QualityCampaignSectionDeps => ({
+    lab: 'LS2N', field, teams: ['DUKe', 'TALN'],
+    proposals: field === 'membership_type' ? [group('tenured', 'stat_mmb', [[21, 'NGUYEN Linh'], [22, 'GARCIA Rosa']])] : [],
+    groupLabel: (g) => `group ${g}`,
+    missing, page: state.page, pageSize: 8, busy: false,
+    setPage: (page) => { state.page = page; },
+    confirmGroup: async (g, ids) => { calls.push(['group', g.group, ids]); return { updated: ids.length, skipped: 0 }; },
+    complete: async (entries) => { calls.push(['complete', entries.map((e) => [e.item.membershipId, e.completion])]); return { saved: entries.length, failed: [] }; },
+    live: () => ({ missing, error: '' }),
     ...patch,
   });
   return { calls, state, deps };

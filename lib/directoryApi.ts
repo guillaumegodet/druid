@@ -74,8 +74,8 @@ export const DirectoryApi = {
   followUpUnconfirmed: (lab: string): Promise<UnconfirmedItem[]> =>
     fetchItems<UnconfirmedItem>(`follow-up/unconfirmed?lab=${encodeURIComponent(lab)}`),
   /** Confirms Druid's proposal of one group on the memberships chosen → { updated, skipped }. */
-  confirmFollowUpProposals: (input: { field: ProposalField; group: ProposalGroup; membershipIds: number[] }): Promise<{ updated: number; skipped: number }> =>
-    send('POST', 'follow-up/proposals', input),
+  confirmFollowUpProposals: (input: { field: ProposalField; group: ProposalGroup; membershipIds: number[] }, origin?: AuditOrigin): Promise<{ updated: number; skipped: number }> =>
+    send('POST', 'follow-up/proposals', input, origin),
   /** Completes one membership (« Mon suivi »): type, arrival date, team, values answered « unknown ». */
   completeMembership: (input: MembershipCompletion, origin?: AuditOrigin): Promise<{ updated: number }> =>
     send('POST', 'follow-up/membership', input, origin),

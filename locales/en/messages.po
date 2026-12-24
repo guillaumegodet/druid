@@ -20922,3 +20922,113 @@ msgstr "{0} attached to {lab}."
 
 msgid "Create the record from LDAP"
 msgstr "Create the record from LDAP"
+
+#: components/followUp/QualityCampaign.tsx:132
+msgid "{saved} saved."
+msgstr "{saved} saved."
+
+#: components/followUp/followUpAgent.ts:85
+msgid "all the labs"
+msgstr "all the labs"
+
+#. placeholder {0}: labName(next)
+#: components/followUp/followUpAgent.ts:102
+msgid "My follow-up: {0}"
+msgstr "My follow-up: {0}"
+
+#: components/followUp/followUpAgent.ts:112
+msgid "Open a card of my follow-up"
+msgstr "Open a card of my follow-up"
+
+#. placeholder {0}: FOLLOW_UP_CARDS[card].title(count)
+#: components/followUp/followUpAgent.ts:127
+msgid "Card opened: {0}"
+msgstr "Card opened: {0}"
+
+#: components/followUp/followUpAgent.ts:153
+msgid "What should I start with?"
+msgstr "What should I start with?"
+
+#: components/followUp/followUpAgent.ts:153
+msgid "Which lab has the most departures to confirm?"
+msgstr "Which lab has the most departures to confirm?"
+
+#: components/followUp/followUpAgent.ts:172
+msgid "Open « Confirm my list »"
+msgstr "Open « Confirm my list »"
+
+#. placeholder {0}: deps.lab
+#: components/followUp/followUpAgent.ts:177
+msgid "List of {0} opened"
+msgstr "List of {0} opened"
+
+#: components/followUp/followUpAgent.ts:207
+msgid "Complete an indicator"
+msgstr "Complete an indicator"
+
+#. placeholder {0}: deps.lab
+#: components/followUp/followUpAgent.ts:219
+msgid "Indicator opened for {0}"
+msgstr "Indicator opened for {0}"
+
+#: components/followUp/followUpAgent.ts:298
+msgid "List the memberships to confirm"
+msgstr "List the memberships to confirm"
+
+#. placeholder {0}: index + 1
+#: components/followUp/followUpAgent.ts:321
+msgid "Memberships to confirm: page {0}"
+msgstr "Memberships to confirm: page {0}"
+
+#: components/followUp/followUpAgent.ts:328
+msgid "Confirm memberships"
+msgstr "Confirm memberships"
+
+#. placeholder {0}: deps.lab
+#: components/followUp/followUpAgent.ts:336
+msgid "Still in {0} today, confirmed by the lab."
+msgstr "Still in {0} today, confirmed by the lab."
+
+#: components/followUp/followUpAgent.ts:341
+msgid "{updated} membership(s) confirmed."
+msgstr "{updated} membership(s) confirmed."
+
+#. placeholder {0}: x.name
+#. placeholder {1}: deps.lab
+#: components/followUp/followUpAgent.ts:354
+msgid "{0}: end of membership in {1}"
+msgstr "{0}: end of membership in {1}"
+
+#: components/followUp/followUpAgent.ts:413
+msgid "List the memberships to complete"
+msgstr "List the memberships to complete"
+
+#. placeholder {0}: index + 1
+#: components/followUp/followUpAgent.ts:430
+msgid "Memberships to complete: page {0}"
+msgstr "Memberships to complete: page {0}"
+
+#: components/followUp/followUpAgent.ts:455
+msgid "Confirm Druid's proposals"
+msgstr "Confirm Druid's proposals"
+
+#. placeholder {0}: deps.groupLabel(g.group)
+#: components/followUp/followUpAgent.ts:465
+msgid "{0}. {rest} more left for another approval."
+msgstr "{0}. {rest} more left for another approval."
+
+#: components/followUp/followUpAgent.ts:472
+msgid "{updated} membership(s) completed."
+msgstr "{updated} membership(s) completed."
+
+#: components/followUp/followUpAgent.ts:502
+msgid "Complete memberships"
+msgstr "Complete memberships"
+
+#: components/followUp/followUpAgent.ts:512
+msgid "{saved} membership(s) completed."
+msgstr "{saved} membership(s) completed."
+
+#: components/researchers/AbesExportModal.tsx:153
+msgid "Records marked, but the ABES tasks could not be closed: {tasksError}"
+msgstr "Records marked, but the ABES tasks could not be closed: {tasksError}"

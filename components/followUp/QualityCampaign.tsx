@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Check, ChevronLeft, ChevronRight, ListChecks, X } from 'lucide-react';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { msg } from '@lingui/core/macro';
@@ -16,6 +16,10 @@ import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 import { Tooltip } from '../ui/tooltip';
 import { Input } from '../ui/input';
 import { NativeSelect } from '../ui/native-select';
+import { hasCapability } from '../../lib/auth';
+import type { AuditOrigin } from '../../lib/auditOrigin';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildQualityCampaignSection } from './followUpAgent';
 
 /** Rows saved at once in the table entry. */
 const PAGE_SIZE = 8;
@@ -66,7 +70,8 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
   // Quality reloaded by the parent after a write: the groups left.
   useEffect(() => { setProposals(indicator.proposals ?? []); }, [indicator]);
 
-  const run = async (fn: () => Promise<string>) => {
+  /** With an origin (the assistant), the error is thrown again for the chat. */
+  const run = async (fn: () => Promise<string>, origin?: AuditOrigin) => {
     setBusy(true);
     setError('');
     setNotice('');
@@ -76,6 +81,7 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
       await loadMissing();
     } catch (e) {
       setError(apiErrorText(e) || t`Action failed`);
+      if (origin) throw new Error(apiErrorText(e) || t`Action failed`);
     } finally {
       setBusy(false);
     }
@@ -84,10 +90,15 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
   const valueLabel = (value: string | null) =>
     (value && MEMBERSHIP_TYPES.includes(value as MembershipType) ? i18n._(MEMBERSHIP_LABELS[value as MembershipType]) : value ? formatFuzzyDate(value) : '');
 
-  const confirmGroup = (g: ProposalSummary, membershipIds: number[]) => run(async () => {
-    const { updated, skipped } = await DirectoryApi.confirmFollowUpProposals({ field: field as 'membership_type' | 'arrival_date', group: g.group, membershipIds });
-    return skipped ? t`${updated} confirmed, ${skipped} skipped (value changed meanwhile).` : t`${updated} confirmed.`;
-  });
+  const confirmGroup = async (g: ProposalSummary, membershipIds: number[], origin?: AuditOrigin) => {
+    let result = { updated: 0, skipped: 0 };
+    await run(async () => {
+      result = await DirectoryApi.confirmFollowUpProposals({ field: field as 'membership_type' | 'arrival_date', group: g.group, membershipIds }, origin);
+      const { updated, skipped } = result;
+      return skipped ? t`${updated} confirmed, ${skipped} skipped (value changed meanwhile).` : t`${updated} confirmed.`;
+    }, origin);
+    return result;
+  };
 
   const rows = missing ?? [];
   const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
@@ -100,6 +111,31 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
     setDrafts((d) => Object.fromEntries(Object.entries(d).filter(([id]) => !toSave.some((s) => String(s.x.membershipId) === id))));
     return t`${toSave.length} saved.`;
   });
+  const live = { missing, error };
+  const liveRef = useRef(live);
+  liveRef.current = live;
+  usePageSection(hasCapability('HAS_PAGE_CHAT') ? buildQualityCampaignSection({
+    lab, field, teams, proposals, missing, page, pageSize: PAGE_SIZE, busy, setPage,
+    groupLabel: (group) => i18n._(GROUP_LABELS[group]),
+    confirmGroup: (g, ids) => confirmGroup(g, ids, 'assistant'),
+    complete: async (list) => {
+      const failed: string[] = [];
+      let saved = 0;
+      await run(async () => {
+        for (const { item, completion } of list) {
+          try {
+            await DirectoryApi.completeMembership({ membershipId: item.membershipId, ...completion }, 'assistant');
+            saved++;
+          } catch (e) { failed.push(`${item.name}: ${apiErrorText(e)}`); }
+        }
+        if (!saved) throw new Error(failed.join(' ; '));
+        return t`${saved} saved.`;
+      }, 'assistant');
+      return { saved, failed };
+    },
+    live: () => liveRef.current,
+  }) : null);
+
   const setDraft = (id: number, patch: Partial<EntryDraft>) =>
     setDrafts((d) => ({ ...d, [id]: { ...(d[id] ?? { value: '', unknown: false }), ...patch } }));
 
@@ -121,7 +157,7 @@ export const QualityCampaign: React.FC<Props> = ({ lab, field, indicator, teams,
           <button onClick={onClose} disabled={busy} className="p-2 rounded-full hover:bg-ink/5 dark:hover:bg-white/10 text-muted-foreground" aria-label={t`Close`}><X className="w-5 h-5" /></button>
         </header>
 
-        <div className="flex-1 overflow-auto px-6 py-4 flex flex-col gap-5">
+        <div className="flex-1 overflow-auto px-6 py-4 flex flex-col gap-5" data-agent-target="quality-campaign">
           {error && <p className="text-[12px] text-destructive">{error}</p>}
           {notice && <p className="text-[12px] text-success">{notice}</p>}
 
