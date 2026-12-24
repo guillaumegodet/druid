@@ -75,6 +75,11 @@ données à exécuter au déploiement).
   appartenances (inclusions, participations, tutelles) et enregistre après accord, la carte listant chaque champ
   modifié avant et après. Dans l'onglet Identifiants, il ajoute un identifiant ou en rend un principal après accord et
   ouvre le retrait, que la personne confirme. Ces écritures portent l'origine « assistant » dans le journal.
+- **L'assistant agit dans l'Administration**, avec les droits de la personne : configuration d'une structure de la
+  console ETL et génération de ses données, effectifs, export vers SoVisu+, établissements employeurs, correspondants
+  des labos, flux et mentions des médias, programmes et appels à projets ajoutés à la main, ordre des sources. Il
+  remplit les formulaires et n'enregistre ou ne lance qu'après accord. Une suppression se confirme à l'écran et
+  l'ordre des sources s'enregistre à l'écran. Courriels, identifiants de connexion et clés ne vont pas au modèle.
 - **Une voix plus naturelle pour lire les réponses de l'assistant** (instances avec `VOICE=on`) : en français, la
   voix Piper « siwis » remplace la voix du système. Le serveur donne les phonèmes du texte (espeak-ng, ajouté à
   l'image) ; le son est calculé dans le navigateur, avec le modèle servi par Druid (63 Mo, téléchargé une fois, avec

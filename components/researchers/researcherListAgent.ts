@@ -176,7 +176,7 @@ export function buildResearcherListAgent(deps: ResearcherListAgentDeps): PageAge
     teams: z.array(z.string().max(100)).max(10).optional().describe('Teams of the primary membership'),
     ...(deps.hasPresence ? {
       presence: z.array(z.enum(['present', 'leaving', 'left'])).optional()
-        .describe('present; leaving: departure date to come; left: people who have left the lab'),
+        .describe('present; leaving: departure date to come; left: people who have left the lab (« les partis », « les anciens »)'),
       internal_staff: z.boolean().optional().describe('Shortcut: present or leaving, employed by the home institution'),
       confirmation: z.array(z.enum(CONFIRMATION)).optional().describe('Confirmation of the memberships by a reliable list'),
     } : {}),

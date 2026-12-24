@@ -8,6 +8,11 @@ import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { apiErrorText, translateApiError } from '../../lib/apiErrors';
 import type { FollowableLab, FollowerRole, LabFollowerRow } from '../../lib/labFollowers';
+import type { Researcher } from '../../types';
+import { hasCapability } from '../../lib/auth';
+import { askConfirm } from '../../lib/confirm';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildLabFollowersSection } from './rightsAgent';
 import { Checkbox } from '../ui/checkbox';
 import { Button } from '../ui/button';
 import { Card } from '../ui/card';
@@ -45,7 +50,7 @@ const RemoveButton: React.FC<{ label: string; disabled: boolean; onClick: () => 
   </button>
 );
 
-export const FollowUpAdmin: React.FC = () => {
+export const FollowUpAdmin: React.FC<{ researchers: Researcher[] }> = ({ researchers }) => {
   const { t } = useLingui();
   const [data, setData] = useState<FollowUpData | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -66,18 +71,19 @@ export const FollowUpAdmin: React.FC = () => {
   }, []);
   useEffect(() => { void load(); }, [load]);
 
-  const change = async (url: string, body: { username: string; structureId: number; role: FollowerRole }) => {
+  type Naming = { username: string; structureId: number; role: FollowerRole };
+  /** Names or withdraws a correspondent, then reads the portfolio again; throws on failure. */
+  const post = async (url: string, body: Naming) => {
     setBusy(true);
     try {
       await call(url, body);
       await load();
-      return true;
-    } catch (err) {
-      setError(apiErrorText(err));
-      return false;
     } finally {
       setBusy(false);
     }
+  };
+  const change = async (url: string, body: Naming) => {
+    try { await post(url, body); return true; } catch (err) { setError(apiErrorText(err)); return false; }
   };
   const add = async () => {
     if (!username.trim() || !structureId) return;
@@ -101,6 +107,18 @@ export const FollowUpAdmin: React.FC = () => {
   }, [data]);
   const roleLabel = (r: FollowerRole) => t(ROLES.find((x) => x.key === r)!.label);
   const missing = data ? unfollowedLabs(data.labs).length : 0;
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && data ? buildLabFollowersSection({
+    followers: data.followers, labs: data.labs, withoutFollower: unfollowedLabs(data.labs).map((l) => l.lab), researchers,
+    roles: ROLES.map((r) => ({ key: r.key, label: t(r.label) })),
+    view, onlyUnfollowed,
+    show: (nextView, only) => { setView(nextView); setOnlyUnfollowed(only); },
+    add: (naming) => post('/api/admin/follow-up', naming),
+    confirmRemove: async (f) => {
+      const who = f.personName || f.username;
+      const lab = f.lab ?? String(f.structureId);
+      if (await askConfirm({ title: t`Withdraw ${who} as correspondent of ${lab} (${roleLabel(f.role)})?`, confirmLabel: t`Withdraw`, destructive: true })) void remove(f);
+    },
+  }) : null);
 
   return (
     <div className="flex flex-col gap-4">

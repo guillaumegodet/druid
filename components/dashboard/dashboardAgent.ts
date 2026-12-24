@@ -161,10 +161,18 @@ const NAMED_FILTERS = {
 } as const;
 type NamedFilter = keyof typeof NAMED_FILTERS;
 
-/** Country of a filter from its code or its name. */
+/** Name of a country in a language, null for a code Intl does not know. */
+function countryName(cc: string, locale: string): string | null {
+  try { return new Intl.DisplayNames([locale], { type: 'region' }).of(cc.toUpperCase()) ?? null; } catch { return null; }
+}
+
+/** Country of a filter from its code or its name, in French or in English whatever the language of the interface. */
 function countryCode(options: FilterOptions, wanted: string): string {
   const byCode = options.countries.find((c) => c.cc.toLowerCase() === wanted.toLowerCase());
   if (byCode) return byCode.cc;
+  const byName = options.countries.filter((c) =>
+    ['fr', 'en'].some((locale) => normalizeName(countryName(c.cc, locale) ?? '') === normalizeName(wanted)));
+  if (byName.length === 1) return byName[0].cc;
   const [label] = resolveNames(options.countries.map((c) => c.label), [wanted], 'countries');
   return options.countries.find((c) => c.label === label)!.cc;
 }

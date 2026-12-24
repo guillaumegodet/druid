@@ -561,10 +561,10 @@ function App() {
    *  first (from Grist), then people.csv, whose main_research_structure points at the structures'
    *  local_id. Stops at the first failure so people.csv never references a structure missing from
    *  structures.csv. */
-  const handleSyncToSovisu = async () => {
+  /** Writes structures.csv then people.csv for SoVisu+; throws on failure. */
+  const exportToSovisu = async (): Promise<{ structures: number; people: number; skipped: number }> => {
+    setLoading(true);
     try {
-      setLoading(true);
-      setError('');
       const sRes = await fetch('/api/sync-structures-csv', { method: 'POST' });
       const sData = await sRes.json();
       if (!sRes.ok) throw new Error(sData.error || t`Server error`);
@@ -575,11 +575,18 @@ function App() {
       });
       const pData = await pRes.json();
       if (!pRes.ok) throw new Error(pData.error || t`Server error`);
-      void showNotice({ title: t`SoVisu+ files updated: ${sData.count} structures (structures.csv), ${pData.count} people (people.csv)${pData.skipped ? t`, ${pData.skipped} not exported (no uid, or no harvestable identifier)` : ''}.` });
-    } catch (err: any) {
-      setError(apiErrorText(err) || t`Error synchronizing with SoVisu+`);
+      return { structures: sData.count, people: pData.count, skipped: pData.skipped ?? 0 };
     } finally {
       setLoading(false);
+    }
+  };
+  const handleSyncToSovisu = async () => {
+    setError('');
+    try {
+      const r = await exportToSovisu();
+      void showNotice({ title: t`SoVisu+ files updated: ${r.structures} structures (structures.csv), ${r.people} people (people.csv)${r.skipped ? t`, ${r.skipped} not exported (no uid, or no harvestable identifier)` : ''}.` });
+    } catch (err: any) {
+      setError(apiErrorText(err) || t`Error synchronizing with SoVisu+`);
     }
   };
 
@@ -1142,6 +1149,7 @@ function App() {
           >
             <AdminPage initialTab={adminTab} struct={adminStruct} onOpenDashboard={openDashboardFor}
               onSyncToSovisu={hasCapability('HAS_SOVISU_EXPORT') ? handleSyncToSovisu : undefined} syncingSovisu={loading}
+              exportToSovisu={hasCapability('HAS_SOVISU_EXPORT') ? exportToSovisu : undefined}
               onOpenResearcherUid={openResearcherByUid} researchers={researchers} />
           </React.Suspense>
         );

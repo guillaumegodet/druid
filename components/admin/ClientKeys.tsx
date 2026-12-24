@@ -4,6 +4,9 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { SHORT_DATE_TIME, fmtDateTime } from '../../lib/format';
 import { askConfirm } from '../../lib/confirm';
+import { hasCapability } from '../../lib/auth';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildApiKeysSection, type KeyGroup as Group } from './establishmentAgent';
 import { Card } from '../ui/card';
 import { fieldClass } from '../ui/fieldStyles';
 import { cn } from '../../lib/utils';
@@ -16,7 +19,6 @@ import { buttonVariants } from '../ui/button';
  * API: functions/api/tenant (keys), rules in lib/saas/clientKeys.ts.
  */
 
-type Group = 'llm' | 'scopus';
 interface Check { ok: boolean; code: string; detail: string | null; checkedAt?: string; checkedBy?: string | null }
 interface GroupView { set: Record<string, boolean>; values: Record<string, string>; check: Check | null }
 interface KeysView { available: boolean; groups: Record<Group, GroupView> }
@@ -82,6 +84,28 @@ export const ClientKeys: React.FC<{ owner: boolean }> = ({ owner }) => {
     });
   });
 
+  const removeKeys = async (group: Group) => {
+    if (await askConfirm({ title: t`Remove these keys? The features that use them stop at once.`, confirmLabel: t`Remove`, destructive: true })) run(group, () => call('DELETE', `/${group}`));
+  };
+  const keyState = (group: Group, name: string) => ({
+    configured: !!data?.groups[group].set[name], lastTest: data?.groups[group].check?.code ?? null,
+  });
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && data ? buildApiKeysSection({
+    canWrite: owner && data.available,
+    groups: { llm: keyState('llm', 'ILAAS_API_KEY'), scopus: keyState('scopus', 'SCOPUS_API_KEY') },
+    model: { apiBase: llm.apiBase, model: llm.model },
+    setModel: (value) => setLlm((v) => ({ ...v, ...value })),
+    test: async (group) => {
+      setBusy(group); setError(null);
+      try {
+        const r = await call('POST', `/${group}/test`);
+        await load();
+        return r.check?.code ?? 'unknown';
+      } finally { setBusy(null); }
+    },
+    confirmRemove: (group) => void removeKeys(group),
+  }) : null);
+
   if (!data) {
     return error ? (
       <Card className="p-4 flex items-center gap-2 text-[13px] text-destructive"><AlertCircle className="w-4 h-4" /> {error}</Card>
@@ -123,7 +147,7 @@ export const ClientKeys: React.FC<{ owner: boolean }> = ({ owner }) => {
         )}
         {main && (
           <button type="button" className={btnLight} disabled={!!busy}
-            onClick={async () => { if (await askConfirm({ title: t`Remove these keys? The features that use them stop at once.`, confirmLabel: t`Remove`, destructive: true })) run(group, () => call('DELETE', `/${group}`)); }}>
+            onClick={() => void removeKeys(group)}>
             <Trash2 className="w-3.5 h-3.5" /> <Trans>Remove</Trans>
           </button>
         )}
@@ -160,7 +184,7 @@ export const ClientKeys: React.FC<{ owner: boolean }> = ({ owner }) => {
           {status('llm')}
         </div>
         {canWrite ? (
-          <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); save('llm'); }}>
+          <form data-agent-target="llm-keys" className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); save('llm'); }}>
             <label className={labelCls}>
               <Trans>Address of the API</Trans>
               <input className={`${inputCls} w-72`} value={llm.apiBase} placeholder="https://api.mistral.ai/v1" onChange={(e) => setLlm({ ...llm, apiBase: e.target.value })} />

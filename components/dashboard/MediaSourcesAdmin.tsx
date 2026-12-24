@@ -17,6 +17,9 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { Tooltip } from '../ui/tooltip';
 import { Card } from '../ui/card';
 import { fieldClass } from '../ui/fieldStyles';
+import { hasCapability } from '../../lib/auth';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildMediaSourcesSection, type MediaSourceRow } from './mediaSourcesAgent';
 import { cn } from '../../lib/utils';
 import { cardVariants } from '../ui/card';
 
@@ -53,17 +56,32 @@ interface SourcesPayload {
 
 const MEDIA_TYPE_OPTIONS = Object.keys(TYPE_LABELS) as (keyof typeof TYPE_LABELS)[];
 
+const postJson = async (url: string, payload: unknown) => {
+  const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  const body = await r.json();
+  if (!r.ok) throw new Error(body.error || `HTTP ${r.status}`);
+  return body;
+};
+
+/** State of the collection of a source: down after an error or three empty runs in a row. */
+function healthOf(health?: SourceHealth | null): MediaSourceRow['health'] {
+  if (!health || !health.last_run) return 'never_collected';
+  if (health.last_status === 'erreur' || health.consecutive_empty >= 3) return 'down';
+  return health.consecutive_empty >= 1 ? 'watch' : 'ok';
+}
+
 // Outside the component: i18n._ (the calling component re-renders on language change).
 function healthDot(health?: SourceHealth | null) {
-  if (!health || !health.last_run) {
+  const state = healthOf(health);
+  if (!health || state === 'never_collected') {
     return { color: 'bg-muted-foreground dark:bg-[#8f897c]', title: i18n._(msg`Never collected`) };
   }
   const status = health.last_status;
   const empty = health.consecutive_empty;
-  if (health.last_status === 'erreur' || health.consecutive_empty >= 3) {
+  if (state === 'down') {
     return { color: 'bg-destructive', title: i18n._(msg`Down — ${status}, ${empty} empty run(s)`) };
   }
-  if (health.consecutive_empty >= 1) {
+  if (state === 'watch') {
     return { color: 'bg-warning', title: i18n._(msg`Watch — ${empty} empty run(s) in a row`) };
   }
   const last = health.last_run.slice(0, 16).replace('T', ' ');
@@ -114,30 +132,23 @@ export const MediaSourcesAdmin: React.FC = () => {
   }, []);
   useEffect(load, [load]);
 
-  const submitFeed = async (e: React.FormEvent) => {
-    e.preventDefault();
+  /** Checks then adds the feed of the form; throws on failure. */
+  const addFeed = async () => {
     setFeedBusy(true);
     setFeedError(null);
     setFeedOk(null);
     try {
-      const r = await fetch('/api/media-sources', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...feedForm,
-          structure: feedForm.structure.trim().toUpperCase() || undefined,
-        }),
-      });
-      const body = await r.json();
-      if (!r.ok) throw new Error(body.error || `HTTP ${r.status}`);
+      const body = await postJson('/api/media-sources', { ...feedForm, structure: feedForm.structure.trim().toUpperCase() || undefined });
       setFeedForm(emptyFeedForm);
       setFeedOk(t`Feed “${body.name}” added and checked.`);
       load();
-    } catch (e) {
-      setFeedError((e as Error).message);
     } finally {
       setFeedBusy(false);
     }
+  };
+  const submitFeed = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try { await addFeed(); } catch (err) { setFeedError((err as Error).message); }
   };
 
   const deleteSource = async (id: string) => {
@@ -152,36 +163,36 @@ export const MediaSourcesAdmin: React.FC = () => {
     }
   };
 
-  const submitMention = async (e: React.FormEvent) => {
-    e.preventDefault();
+  /** Publishes the mention of the form; throws on failure. */
+  const publishMention = async () => {
     setMentionBusy(true);
     setMentionError(null);
     setMentionOk(null);
-    const structures = mentionForm.structures
-      .split(',')
-      .map((s) => s.trim().toUpperCase())
-      .filter(Boolean);
-    if (!structures.length && !mentionForm.institution) {
-      setMentionError(t`Enter at least one lab (comma-separated acronyms) or tick Institution.`);
-      setMentionBusy(false);
-      return;
-    }
     try {
-      const r = await fetch('/api/media-mentions/manual', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...mentionForm, structures }),
-      });
-      const body = await r.json();
-      if (!r.ok) throw new Error(body.error || `HTTP ${r.status}`);
+      const structures = mentionForm.structures.split(',').map((x) => x.trim().toUpperCase()).filter(Boolean);
+      if (!structures.length && !mentionForm.institution) {
+        throw new Error(t`Enter at least one lab (comma-separated acronyms) or tick Institution.`);
+      }
+      await postJson('/api/media-mentions/manual', { ...mentionForm, structures });
       setMentionForm(emptyMentionForm);
       setMentionOk(t`Mention published — visible in the “Mentions” tab.`);
-    } catch (e) {
-      setMentionError((e as Error).message);
     } finally {
       setMentionBusy(false);
     }
   };
+  const submitMention = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try { await publishMention(); } catch (err) { setMentionError((err as Error).message); }
+  };
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && data ? buildMediaSourcesSection({
+    sources: data.sources.map((s) => ({
+      id: s.id, name: s.name, type: mediaTypeLabel(s.media_type), scope: scopeLabel(s), builtIn: !!s.readonly, health: healthOf(s.health),
+    })),
+    types: MEDIA_TYPE_OPTIONS,
+    feed: feedForm, setFeed: setFeedForm, addFeed,
+    mention: mentionForm, setMention: setMentionForm, publishMention,
+    confirmDelete: setConfirmDelete,
+  }) : null);
 
   const inputCls = cn(fieldClass, 'py-1.5 text-sm font-normal w-full');
   const labelCls = 'flex flex-col gap-1 text-xs font-semibold text-foreground-secondary';
@@ -227,7 +238,7 @@ export const MediaSourcesAdmin: React.FC = () => {
                 {(data?.sources ?? []).map((s) => {
                   const dot = healthDot(s.health);
                   return (
-                    <tr key={s.id} className="border-b border-white/40 dark:border-white/5 last:border-0">
+                    <tr key={s.id} data-agent-target={`media-source-${s.id}`} className="border-b border-white/40 dark:border-white/5 last:border-0">
                       <td className="py-1.5 pr-3">
                         <span
                           className={`inline-block w-2.5 h-2.5 rounded-full ${dot.color}`}

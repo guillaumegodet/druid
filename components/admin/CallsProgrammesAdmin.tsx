@@ -3,6 +3,9 @@ import { AlertCircle, ExternalLink, Loader2, RefreshCw } from 'lucide-react';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { i18n } from '@lingui/core';
 import { apiErrorText } from '../../lib/apiErrors';
+import { hasCapability } from '../../lib/auth';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildProgrammesSection } from './callsAdminAgent';
 import { numberLocale } from '../../lib/i18n';
 import type { ProgrammeAdminView, CollectionView } from '../../lib/calls/pg';
 import { FUNDER_CATEGORY_LABELS } from '../dashboard/fundersAggregates';
@@ -37,20 +40,23 @@ export const CallsProgrammesAdmin: React.FC = () => {
   }, []);
   useEffect(load, [load]);
 
-  const toggle = async (p: ProgrammeAdminView) => {
+  /** Activates or deactivates a programme; throws on failure. */
+  const setActive = async (p: ProgrammeAdminView, active: boolean) => {
     setBusy(p.programmeId);
     try {
       const res = await fetch(`/api/calls/admin/programmes/${encodeURIComponent(p.programmeId)}`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ active: !p.active }),
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ active }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      setItems((prev) => (prev ?? []).map((x) => (x.programmeId === p.programmeId ? { ...x, active: !p.active } : x)));
-    } catch (e) {
-      setError(apiErrorText(e));
+      setItems((prev) => (prev ?? []).map((x) => (x.programmeId === p.programmeId ? { ...x, active } : x)));
     } finally {
       setBusy(null);
     }
   };
+  const toggle = async (p: ProgrammeAdminView) => {
+    try { await setActive(p, !p.active); } catch (e) { setError(apiErrorText(e)); }
+  };
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && items ? buildProgrammesSection({ programmes: items, setActive }) : null);
 
   const byFunder = useMemo(() => {
     const groups = new Map<string, { funderName: string; category: string; items: ProgrammeAdminView[] }>();

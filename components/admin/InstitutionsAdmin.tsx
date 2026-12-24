@@ -3,7 +3,10 @@ import { AlertCircle, Building2, CheckCircle2, ExternalLink, Loader2, Pencil, Pl
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { Researcher } from '../../types';
 import type { Institution } from '../../lib/directory/gristMapping';
-import type { InstitutionInput } from '../../lib/directory/institutionWrite';
+import type { AuditOrigin } from '../../lib/auditOrigin';
+import { hasCapability } from '../../lib/auth';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildInstitutionsSection, institutionDraft, type InstitutionDraft } from './adminAgent';
 import { DirectoryApi } from '../../lib/directoryApi';
 import { GristService } from '../../lib/gristService';
 import { apiErrorText } from '../../lib/apiErrors';
@@ -16,9 +19,8 @@ import { buttonVariants } from '../ui/button';
 import { cardVariants } from '../ui/card';
 
 /** Form fields of an institution (the five columns of the Etablissements table). */
-type InstitutionForm = Required<InstitutionInput>;
+type InstitutionForm = InstitutionDraft;
 const EMPTY_FORM: InstitutionForm = { name: '', label: '', uai: '', ror: '', idref: '' };
-const formOf = (e: Institution): InstitutionForm => ({ name: e.name, label: e.label === e.name ? '' : e.label, uai: e.uai, ror: e.ror, idref: e.idref });
 
 const inputCls = cn(fieldClass, 'py-1.5 text-sm font-normal w-full');
 const labelCls = 'flex flex-col gap-1 text-xs font-semibold text-foreground-secondary';
@@ -85,39 +87,48 @@ export const InstitutionsAdmin: React.FC<{
     load();
   };
 
-  const submitCreate = async (e: React.FormEvent) => {
-    e.preventDefault();
+  /** Saves a draft (null: a new institution); throws on failure. */
+  const saveDraft = async (id: number | null, draft: InstitutionForm, origin?: AuditOrigin) => {
     setBusy(true);
     setFormError(null);
     setFormOk(null);
+    setEditError(null);
     try {
-      await DirectoryApi.createInstitution(form);
-      const name = form.name.trim();
-      setForm(EMPTY_FORM);
-      setFormOk(t`“${name}” added: it is now offered in the employing institution dropdown of the record form.`);
+      if (id === null) {
+        await DirectoryApi.createInstitution(draft, origin);
+        const name = draft.name.trim();
+        setForm(EMPTY_FORM);
+        setFormOk(t`“${name}” added: it is now offered in the employing institution dropdown of the record form.`);
+      } else {
+        await DirectoryApi.updateInstitution(id, draft, origin);
+        setEditing(null);
+      }
       written();
-    } catch (err) {
-      setFormError(apiErrorText(err));
     } finally {
       setBusy(false);
     }
   };
-
+  const submitCreate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try { await saveDraft(null, form); } catch (err) { setFormError(apiErrorText(err)); }
+  };
   const submitEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editing) return;
-    setBusy(true);
-    setEditError(null);
-    try {
-      await DirectoryApi.updateInstitution(editing.id, editing.draft);
-      setEditing(null);
-      written();
-    } catch (err) {
-      setEditError(apiErrorText(err));
-    } finally {
-      setBusy(false);
-    }
+    try { await saveDraft(editing.id, editing.draft); } catch (err) { setEditError(apiErrorText(err)); }
   };
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && items ? buildInstitutionsSection({
+    items, query, setQuery,
+    recordsOf: (name) => usage.get(name) ?? 0,
+    editing: editing?.id ?? null,
+    draft: editing?.draft ?? form,
+    fill: (id, draft) => {
+      if (id === null) { setEditing(null); setForm(draft); return; }
+      setQuery('');
+      setEditing({ id, draft });
+    },
+    save: () => saveDraft(editing?.id ?? null, editing?.draft ?? form, 'assistant'),
+  }) : null);
 
   const field = (draft: InstitutionForm, set: (d: InstitutionForm) => void, key: keyof InstitutionForm, label: React.ReactNode, placeholder: string, required = false) => (
     <label className={labelCls}>
@@ -255,7 +266,7 @@ export const InstitutionsAdmin: React.FC<{
                       {usage.get(e.name) ? nf.format(usage.get(e.name)!) : ''}
                     </td>
                     <td className="py-1.5 pr-3 text-right">
-                      <button type="button" onClick={() => { setEditing({ id: e.id, draft: formOf(e) }); setEditError(null); }}
+                      <button type="button" onClick={() => { setEditing({ id: e.id, draft: institutionDraft(e) }); setEditError(null); }}
                         className="inline-flex items-center gap-1 text-[11px] font-semibold text-foreground-secondary hover:text-foreground">
                         <Pencil className="w-3 h-3" /> <Trans>Edit</Trans>
                       </button>

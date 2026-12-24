@@ -3,6 +3,9 @@ import { AlertCircle, CheckCircle, Loader2, RefreshCw, Users } from 'lucide-reac
 import { Trans, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { EffectifRow, EffectifsResponse, EffectifsSyncStats, EtlConsoleApi } from './etlConsoleApi';
+import { buildStaffSection } from './etlConsoleAgent';
+import { hasCapability } from '../../lib/auth';
+import { usePageSection } from '../../hooks/usePageAgent';
 import { fmtDateTime } from '../../lib/format';
 import { Button } from '../ui/button';
 import { SectionLabel } from '../ui/section-label';
@@ -44,26 +47,29 @@ export const EffectifsPanel: React.FC<{ slug: string; laboAcronym: string; disab
     void load();
   }, [load]);
 
-  const sync = async () => {
+  /** Synchronises the staff list and shows it; throws on failure. */
+  const runSync = async () => {
     setError(null);
     setNotice(null);
     setSyncing(true);
     try {
       const r = await EtlConsoleApi.syncEffectifs(slug);
       setStats(r.stats);
-      if (r.written) {
-        setData({ rows: r.rows || [], count: r.count, columns: r.columns, updatedAt: r.updatedAt ?? null });
-        setNotice(t`${r.count} validated researchers synchronised → effectifs.csv`);
-        onSynced?.();
-      } else {
-        setError(r.warning || t`Nothing to synchronise`);
-      }
-    } catch (e) {
-      setError(e instanceof Error ? apiErrorText(e) : t`Directory error`);
+      if (!r.written) throw new Error(r.warning || t`Nothing to synchronise`);
+      setData({ rows: r.rows || [], count: r.count, columns: r.columns, updatedAt: r.updatedAt ?? null });
+      setNotice(t`${r.count} validated researchers synchronised → effectifs.csv`);
+      onSynced?.();
+      return { count: r.count, stats: r.stats };
     } finally {
       setSyncing(false);
     }
   };
+  const sync = async () => {
+    try { await runSync(); } catch (e) { setError(e instanceof Error ? apiErrorText(e) : t`Directory error`); }
+  };
+  usePageSection(hasCapability('HAS_PAGE_CHAT') ? buildStaffSection({
+    lab: laboAcronym, disabled: !!disabled || syncing, count: data?.count ?? 0, updatedAt: data?.updatedAt ?? null, sync: runSync,
+  }) : null);
 
   const columns = data?.columns?.length ? data.columns : Object.keys(data?.rows[0] || {});
   const rows: EffectifRow[] = showRows ? (data?.rows || []) : (data?.rows || []).slice(0, PREVIEW_ROWS);
