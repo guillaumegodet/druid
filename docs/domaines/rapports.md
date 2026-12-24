@@ -16,6 +16,7 @@ et par la fonction Cloudflare ; le rendu (aperçu et PDF) se fait entièrement d
 | Fichier | Rôle |
 |---|---|
 | `components/reports/ReportsPage.tsx`, `ReportEditor.tsx`, `ReportPreview.tsx` | liste des rapports, éditeur, aperçu (`?page=REPORTS&id=<n>`) |
+| `components/reports/useOutlineSync.ts` | défilement synchronisé de la liste des blocs et de l'aperçu |
 | `components/reports/AddToReportDialog.tsx`, `components/dashboard/report/addToReport.ts` | **Ajouter à un rapport** depuis une carte du tableau de bord |
 | `components/reports/NewReportDialog.tsx`, `newReport.ts`, `components/dashboard/report/templates.ts` | création, à vide ou depuis un modèle |
 | `components/reports/reportsAgent.ts`, `reportComposer.ts`, `reportChoices.ts` | actions de l'assistant ([assistant](assistant.md)), rapport décrit en phrases, contenus possibles d'un bloc |
@@ -112,6 +113,7 @@ propre.
 - `lib/__tests__/reportScope.test.ts` : schéma des définitions, restriction des jeux de données, filtres `/embed`.
 - `lib/__tests__/reportResolve.test.ts`, `reportTemplates.test.ts`, `addToReport.test.ts`, `reportRemote.test.ts`,
   `partnerReport.test.ts` : résolution, modèles, ajout depuis le tableau de bord, blocs à source distante.
+- `lib/__tests__/reportOutline.test.ts` : bloc en cours de lecture dans l'aperçu.
 - `lib/__tests__/reportAi.test.ts` : garde-fous du serveur et préparation côté client.
 
 ## Pièges connus

@@ -38,6 +38,7 @@ import { blockLabel, blockParamDefs, remoteAvailable, reportChoices } from './re
 import { buildReportEditorAgent, type ReportEditorLive, type SaveState } from './reportsAgent';
 import { isNominative, saveSharing } from './reportSharing';
 import { ReportPreview } from './ReportPreview';
+import { useOutlineSync } from './useOutlineSync';
 import { ShareDialog, type ShareCandidate } from './ShareDialog';
 import { HistoryDialog } from './HistoryDialog';
 import { Button } from '../ui/button';
@@ -73,6 +74,7 @@ export const ReportEditor: React.FC<{
   const [saveState, setSaveState] = useState<SaveState>('saved');
   const [saveError, setSaveError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const { outlineRef, previewRef, activeId, pickInOutline, pickInPreview } = useOutlineSync(!!stored && !!draft, selectedId, setSelectedId);
   const [picker, setPicker] = useState(false);
   const [pdfRun, setPdfRun] = useState<PdfRun | null>(null);
   const [pdfMessage, setPdfMessage] = useState<string | null>(null);
@@ -466,7 +468,7 @@ export const ReportEditor: React.FC<{
       </header>
 
       <div className="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-[340px_1fr]">
-        <aside className="overflow-auto p-4 md:pl-7 flex flex-col gap-3 border-r border-ink/5 dark:border-white/10">
+        <aside ref={outlineRef} className="overflow-auto p-4 md:pl-7 flex flex-col gap-3 border-r border-ink/5 dark:border-white/10">
           {canEdit && (
             <div className="grid grid-cols-2 gap-1.5">
               <Button size="sm" onClick={() => setPicker(true)}>
@@ -493,8 +495,10 @@ export const ReportEditor: React.FC<{
             {draft.blocks.map((b, i) => (
               <li key={b.id}>
                 <div
-                  className={`flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm cursor-pointer ${selectedId === b.id ? 'bg-accent/30' : 'hover:bg-ink/5 dark:hover:bg-white/5'} ${b.hidden ? 'opacity-50' : ''}`}
-                  onClick={() => setSelectedId(b.id)}
+                  data-block-id={b.id}
+                  aria-current={activeId === b.id || undefined}
+                  className={`flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm cursor-pointer border-l-4 ${activeId === b.id ? 'border-accent' : 'border-transparent'} ${selectedId === b.id ? 'bg-accent/30' : 'hover:bg-ink/5 dark:hover:bg-white/5'} ${b.hidden ? 'opacity-50' : ''}`}
+                  onClick={() => pickInOutline(b.id)}
                 >
                   <BlockIcon block={b} />
                   <span className={`flex-1 truncate ${b.kind === 'section' ? 'font-semibold' : ''}`}>{blockLabel(b)}</span>
@@ -534,8 +538,8 @@ export const ReportEditor: React.FC<{
             </p>
           )}
         </aside>
-        <main className="overflow-auto p-4 md:pr-7">
-          {resolved && <ReportPreview resolved={resolved} selectedId={selectedId} onSelect={setSelectedId} />}
+        <main ref={previewRef} className="overflow-auto p-4 md:pr-7">
+          {resolved && <ReportPreview resolved={resolved} selectedId={selectedId} onSelect={pickInPreview} />}
         </main>
       </div>
 
