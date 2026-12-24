@@ -41,7 +41,7 @@ describe('open report', () => {
     const refused = await call(agent, 'add_report_blocks', { blocks: [{ type: 'section', content: 'Équipes' }, { type: 'chart', content: 'equipes-repartition' }, { type: 'chart', content: 'zzz' }] });
     expect(refused.error).toMatch(/block 2: .*lacks teams.*block 3: no charts match/);
     expect(e.live.draft.blocks).toHaveLength(5);
-    const done = await call(agent, 'add_report_blocks', { after: 'b2', blocks: [{ type: 'section', content: 'Accès ouvert' }, { type: 'chart', content: 'accès ouvert' }] });
+    const done = await call(agent, 'add_report_blocks', { after: 'b2', blocks: [{ type: 'section', content: 'Accès ouvert' }, { type: 'chart', content: 'chart: acces-ouvert' }] });
     expect(done).toMatchObject({ status: 'done', output: { saved: true } });
     expect(e.live.draft.blocks.map((b) => b.kind)).toEqual(['section', 'kpis', 'section', 'chart', 'chart', 'text', 'ai']);
     undoChange();

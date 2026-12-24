@@ -60,6 +60,10 @@ export function chartBlockFor(def: ReportDefinition, c: ChartCapture, mode: Addi
   };
 }
 
+/** Way a chart is added when nobody chooses: a report on the same structure sets the scope, else the view is kept. */
+export const defaultAdditionMode = (def: ReportDefinition, c: ChartCapture): AdditionMode =>
+  (def.context.slug === c.slug ? 'report' : 'dashboard');
+
 /** Definition with the block appended; throws when the report is full. */
 export function appendBlock(def: ReportDefinition, block: ReportBlock): ReportDefinition {
   if (def.blocks.length >= REPORT_LIMITS.maxBlocks) throw new Error('report full');

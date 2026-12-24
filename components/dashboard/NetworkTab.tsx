@@ -15,6 +15,7 @@ import {
   rankLabSuggestions,
 } from './interLabNetwork';
 import { hasCapability } from '../../lib/auth';
+import { multiOption, rangeOption, toggleOption, useDashboardControls } from './dashboardControls';
 import { doiUrl } from '../../lib/doi';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { Card } from '../ui/card';
@@ -113,6 +114,17 @@ export const NetworkTab: React.FC<{ dataset: DashboardDataset; range: YearRange;
     categoryLabel: (name) => (name === OTHER_LABS_CATEGORY ? t`Other labs (grouped)` : name),
     onLinkClick: (a, b) => setSelectedLink({ a, b }),
   }), [t]);
+
+  useDashboardControls(() => [
+    rangeOption('network_min_publications', t`Minimum publications`, minPubs, { min: 1, max: Math.max(10, defaultMin), step: 1 }, setMinPubs),
+    ...(available ? [
+      multiOption('network_labs', t`Labs added to the network`, labs,
+        available.labs.flatMap((l) => (l.slug && l.slug !== slug ? [{ key: l.slug, label: l.acronym }] : [])), setLabs),
+      toggleOption('network_other_labs', t`Other labs (grouped)`, aggregateOthers, setAggregateOthers),
+      interMode && toggleOption('network_cross_only', t`Cross-lab links only`, crossOnly, setCrossOnly),
+      interMode && toggleOption('network_exclude_large', t`Exclude large collaborations`, excludeLarge, setExcludeLarge),
+    ] : []),
+  ]);
 
   const slider = (
     <div className="flex items-center gap-3 mr-2">

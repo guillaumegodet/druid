@@ -35,7 +35,10 @@ export function choiceNamed<T extends Choice>(choices: T[], wanted: string, what
 export const blockSpec = z.object({
   type: z.enum(['section', 'text', 'chart', 'key_figures', 'table', 'ai_text']),
   content: z.string().trim().min(1).max(6000).describe(
-    'section: its title; text: the text in Markdown; chart, key_figures, table: id or name of the choice; ai_text: executive (summary) or domains (analysis by theme)'),
+    'section: its title; text: the final text in Markdown, not a placeholder; ai_text: executive (summary) or domains (analysis by theme); ' +
+    'table: publications; key_figures: overview, impact, funding or journals; chart: id or name, such as publications-par-annee, ' +
+    'types-publications, acces-ouvert, domaines, top-sous-domaines, top-mots-cles, top-revues, top-pays, carte-monde, top-partenaires, ' +
+    'collab-typologie, distribution-fwci, quartiles-scimago, sdg-repartition, funders-top, equipes-repartition, chercheurs-classement'),
   title: z.string().max(REPORT_LIMITS.maxString).optional().describe('chart only: title replacing its usual name'),
   note: z.string().max(2000).optional().describe('chart only: note printed under it'),
 });
@@ -43,18 +46,20 @@ export type BlockSpec = z.infer<typeof blockSpec>;
 
 function buildBlock(spec: BlockSpec, choices: ReportChoices): ReportBlock {
   const id = newBlockId();
+  // Models often repeat the type before the choice: « chart: top-revues ».
+  const choice = spec.content.replace(/^(chart|table|key_figures|ai_text)\s*:\s*/i, '');
   switch (spec.type) {
     case 'section':
       if (spec.content.length > REPORT_LIMITS.maxString) throw new Error('a section title has at most 300 characters');
       return { id, kind: 'section', title: spec.content };
     case 'text': return { id, kind: 'text', markdown: spec.content };
-    case 'key_figures': return { id, kind: 'kpis', setId: choiceNamed(choices.keyFigures, spec.content, 'key figures').id };
-    case 'table': return { id, kind: 'table', tableId: choiceNamed(choices.tables, spec.content, 'tables').id };
+    case 'key_figures': return { id, kind: 'kpis', setId: choiceNamed(choices.keyFigures, choice, 'key figures').id };
+    case 'table': return { id, kind: 'table', tableId: choiceNamed(choices.tables, choice, 'tables').id };
     case 'ai_text':
-      if (spec.content !== 'executive' && spec.content !== 'domains') throw new Error('ai_text: the content is executive or domains');
-      return { id, kind: 'ai', task: spec.content };
+      if (choice !== 'executive' && choice !== 'domains') throw new Error('ai_text: the content is executive or domains');
+      return { id, kind: 'ai', task: choice };
     case 'chart': {
-      const chart = choiceNamed(choices.charts, spec.content, 'charts');
+      const chart = choiceNamed(choices.charts, choice, 'charts');
       if (chart.missing.length) throw new Error(`the chart « ${chart.label} » cannot be drawn for this report: it lacks ${chart.missing.join(', ')}`);
       return { id, kind: 'chart', chartId: chart.id, ...(spec.title ? { title: spec.title } : {}), ...(spec.note ? { note: spec.note } : {}) };
     }

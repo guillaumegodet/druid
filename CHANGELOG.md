@@ -47,6 +47,11 @@ données à exécuter au déploiement).
   un départ avec sa date ; il ouvre « Compléter » et, après accord, confirme les propositions de Druid par groupe ou
   enregistre les valeurs données (type, date d'arrivée, équipe, « Inconnu »). La carte nomme les personnes, 50 au plus,
   et ces écritures portent l'origine « assistant » dans le journal.
+- **L'assistant règle tout le tableau de bord** : il ouvre les sous-onglets et change les options de l'onglet affiché
+  (tri, cases à cocher, recherche, seuils, labos ajoutés au réseau). Il filtre la liste des publications par revue, pays,
+  labo, équipe, domaine ou ODD, dans son onglet ou par-dessus un graphique, et donne leur nombre. Il télécharge un
+  graphique (PNG, SVG, PDF, CSV) ou un tableau (CSV), dont le contenu ne lui est pas transmis, et copie le lien de la
+  page ou le lien public d'un graphique. Après accord, il ajoute un graphique à un rapport, existant ou nouveau.
 - **L'assistant agit sur l'alignement LDAP** : il change d'onglet, liste les fiches sans uid et leurs candidats et,
   après accord, rattache celles trouvées par courriel ou celles qu'on lui nomme avec leur compte (un doublon du même
   labo ouvre la fusion) ; il liste et applique les champs à reporter depuis le LDAP (un numéro d'agent différent n'est

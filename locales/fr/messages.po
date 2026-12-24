@@ -19689,6 +19689,296 @@ msgstr "Pré-remplir l’emploi"
 msgid "employment prefilled — not saved"
 msgstr "emploi pré-rempli — non enregistré"
 
+#: components/groups/groupsAgent.ts:81
+msgid "Which groups have no member?"
+msgstr "Quels groupes n'ont aucun membre ?"
+
+#: components/groups/groupsAgent.ts:81
+msgid "Create a group with the people I name"
+msgstr "Crée un groupe avec les personnes que je cite"
+
+#: components/groups/groupsAgent.ts:85
+msgid "Search for a group"
+msgstr "Chercher un groupe"
+
+#: components/groups/groupsAgent.ts:93
+msgid "groups filtered"
+msgstr "groupes filtrés"
+
+#: components/groups/groupsAgent.ts:98
+msgid "Open a group"
+msgstr "Ouvrir un groupe"
+
+#: components/groups/groupsAgent.ts:114
+msgid "group {name} opened"
+msgstr "groupe {name} ouvert"
+
+#: components/groups/groupsAgent.ts:121
+msgid "Create a group"
+msgstr "Créer un groupe"
+
+#: components/groups/groupsAgent.ts:128
+msgid "New group « {name} », kept once it has a member"
+msgstr "Nouveau groupe « {name} », conservé dès qu'il a un membre"
+
+#: components/groups/groupsAgent.ts:141
+msgid "Add members to a group"
+msgstr "Ajouter des membres à un groupe"
+
+#. placeholder {0}: already.length
+#: components/groups/groupsAgent.ts:151
+msgid "already in it: {0}"
+msgstr "déjà membres : {0}"
+
+#: components/groups/groupsAgent.ts:163
+msgid "Remove members from a group"
+msgstr "Retirer des membres d'un groupe"
+
+#: components/groups/groupsAgent.ts:172
+msgid "Group « {name} »: no member left, it will disappear"
+msgstr "Groupe « {name} » : plus aucun membre, il disparaîtra"
+
+#: components/groups/groupsAgent.ts:183
+msgid "Identify an OpenAlex author"
+msgstr "Identifier un auteur OpenAlex"
+
+#: components/groups/groupsAgent.ts:198
+msgid "Prepare the deletion of a group"
+msgstr "Préparer la suppression d'un groupe"
+
+#: components/groups/groupsAgent.ts:239
+msgid "Build the dashboard of the group"
+msgstr "Générer le tableau de bord du groupe"
+
+#: components/groups/groupsAgent.ts:256
+msgid "Members harvested: {harvestable}, publications {from}–{to}"
+msgstr "Membres moissonnés : {harvestable}, publications {from}–{to}"
+
+#: components/groups/groupsAgent.ts:257
+msgid "Left out, without ORCID or OpenAlex profile: {left}"
+msgstr "Laissés de côté, sans ORCID ni profil OpenAlex : {left}"
+
+#: components/groups/groupsAgent.ts:271
+msgid "Open the dashboard of the group"
+msgstr "Ouvrir le tableau de bord du groupe"
+
+#. placeholder {0}: deps.group
+#: components/groups/groupsAgent.ts:275
+msgid "dashboard of {0}"
+msgstr "tableau de bord de {0}"
+
+#: components/groups/groupsAgent.ts:278
+msgid "Prepare the deletion of the dashboard"
+msgstr "Préparer la suppression du tableau de bord"
+
+#: components/groups/groupsAgent.ts:328
+msgid "Search the OpenAlex profiles"
+msgstr "Chercher les profils OpenAlex"
+
+#: components/groups/groupsAgent.ts:336
+msgid "Associate the OpenAlex profile"
+msgstr "Associer le profil OpenAlex"
+
+#: components/reports/ReportEditor.tsx:282
+msgid "The report was changed since: undo this change by hand."
+msgstr "Le rapport a été modifié depuis : annulez ce changement à la main."
+
+#. placeholder {0}: p.lastYears
+#: components/reports/reportsAgent.ts:30
+msgid "last {0} years"
+msgstr "{0} dernières années"
+
+#: components/reports/reportsAgent.ts:30
+msgid "(current year included)"
+msgstr "(année en cours comprise)"
+
+#: components/reports/reportsAgent.ts:88
+msgid "List the reports"
+msgstr "Lister les rapports"
+
+#: components/reports/reportsAgent.ts:95
+msgid "reports listed"
+msgstr "rapports listés"
+
+#: components/reports/reportsAgent.ts:103
+msgid "Open a report"
+msgstr "Ouvrir un rapport"
+
+#. placeholder {0}: found.name
+#: components/reports/reportsAgent.ts:110
+msgid "report {0} opened"
+msgstr "rapport {0} ouvert"
+
+#: components/reports/reportsAgent.ts:116
+msgid "Create a report"
+msgstr "Créer un rapport"
+
+#. placeholder {0}: def.blocks.length
+#: components/reports/reportsAgent.ts:125
+msgid "blocks: {0}"
+msgstr "blocs : {0}"
+
+#: components/reports/reportsAgent.ts:137
+#: components/reports/reportsAgent.ts:676
+msgid "Duplicate a report"
+msgstr "Dupliquer un rapport"
+
+#: components/reports/reportsAgent.ts:151
+msgid "Prepare the deletion of a report"
+msgstr "Préparer la suppression d'un rapport"
+
+#: components/reports/reportsAgent.ts:173
+msgid "Create a report on my lab over the last five years"
+msgstr "Crée un rapport sur mon labo sur les cinq dernières années"
+
+#: components/reports/reportsAgent.ts:173
+msgid "Open my latest report"
+msgstr "Ouvre mon dernier rapport"
+
+#: components/reports/reportsAgent.ts:353
+msgid "Content"
+msgstr "Contenu"
+
+#: components/reports/reportsAgent.ts:354
+msgid "Note"
+msgstr "Note"
+
+#: components/reports/reportsAgent.ts:356
+msgid "Settings"
+msgstr "Réglages"
+
+#: components/reports/reportsAgent.ts:357
+msgid "In the PDF"
+msgstr "Dans le PDF"
+
+#: components/reports/reportsAgent.ts:357
+#: components/reports/reportsAgent.ts:527
+#: components/reports/reportsAgent.ts:621
+#: components/reports/reportsAgent.ts:621
+msgid "No"
+msgstr "Non"
+
+#: components/reports/reportsAgent.ts:357
+#: components/reports/reportsAgent.ts:527
+#: components/reports/reportsAgent.ts:621
+#: components/reports/reportsAgent.ts:621
+msgid "Yes"
+msgstr "Oui"
+
+#: components/reports/reportsAgent.ts:363
+msgid "List what a report can show"
+msgstr "Lister ce qu'un rapport peut montrer"
+
+#: components/reports/reportsAgent.ts:377
+msgid "Change the scope of the report"
+msgstr "Changer le périmètre du rapport"
+
+#: components/reports/reportsAgent.ts:387
+msgid "scope of the report changed"
+msgstr "périmètre du rapport changé"
+
+#: components/reports/reportsAgent.ts:391
+msgid "Add blocks to the report"
+msgstr "Ajouter des blocs au rapport"
+
+#: components/reports/reportsAgent.ts:409
+msgid "blocks added"
+msgstr "blocs ajoutés"
+
+#: components/reports/reportsAgent.ts:414
+msgid "Change a block of the report"
+msgstr "Modifier un bloc du rapport"
+
+#: components/reports/reportsAgent.ts:429
+msgid "block changed"
+msgstr "bloc modifié"
+
+#: components/reports/reportsAgent.ts:434
+msgid "Move blocks of the report"
+msgstr "Déplacer des blocs du rapport"
+
+#: components/reports/reportsAgent.ts:445
+msgid "To the end"
+msgstr "À la fin"
+
+#: components/reports/reportsAgent.ts:445
+msgid "To the start"
+msgstr "Au début"
+
+#. placeholder {0}: clip(deps.blockLabel(blockNamed(after)), 80)
+#: components/reports/reportsAgent.ts:445
+msgid "After « {0} »"
+msgstr "Après « {0} »"
+
+#: components/reports/reportsAgent.ts:454
+msgid "blocks moved"
+msgstr "blocs déplacés"
+
+#: components/reports/reportsAgent.ts:459
+msgid "Remove blocks from the report"
+msgstr "Retirer des blocs du rapport"
+
+#: components/reports/reportsAgent.ts:467
+msgid "blocks removed"
+msgstr "blocs retirés"
+
+#: components/reports/reportsAgent.ts:481
+msgid "Write an AI text of the report"
+msgstr "Rédiger un texte IA du rapport"
+
+#: components/reports/reportsAgent.ts:489
+msgid "The current text will be replaced"
+msgstr "Le texte actuel sera remplacé"
+
+#: components/reports/reportsAgent.ts:531
+msgid "Template of the instance"
+msgstr "Modèle de l'instance"
+
+#: components/reports/reportsAgent.ts:569
+msgid "List the versions of the report"
+msgstr "Lister les versions du rapport"
+
+#: components/reports/reportsAgent.ts:585
+msgid "Download the PDF of a version"
+msgstr "Télécharger le PDF d'une version"
+
+#: components/reports/reportsAgent.ts:600
+msgid "Prepare the restoration of a version"
+msgstr "Préparer la restauration d'une version"
+
+#: components/reports/reportsAgent.ts:615
+msgid "Share the PDF of a version"
+msgstr "Partager le PDF d'une version"
+
+#. placeholder {0}: when(g)
+#: components/reports/reportsAgent.ts:621
+msgid "PDF of {0} shared with the readers"
+msgstr "PDF du {0} partagé avec les lecteurs"
+
+#: components/reports/reportsAgent.ts:646
+msgid "Read the blocks of the report"
+msgstr "Lire les blocs du rapport"
+
+#: components/reports/reportsAgent.ts:659
+msgid "Generate the PDF of the report"
+msgstr "Générer le PDF du rapport"
+
+#: components/reports/reportsAgent.ts:686
+msgid "Back to my reports"
+msgstr "Revenir à mes rapports"
+
+#: components/reports/reportsAgent.ts:712
+msgid "Add a section on open access with its charts"
+msgstr "Ajoute une section sur l'accès ouvert avec ses graphiques"
+
+#: components/reports/reportsAgent.ts:712
+msgid "Limit the report to the last three years"
+msgstr "Limite le rapport aux trois dernières années"
+
+#: components/reports/reportsAgent.ts:713
+msgid "Summarise what this report contains"
+msgstr "Résume le contenu de ce rapport"
+
 #: components/researchers/researcherDetailAgent.ts:174
 msgid "Prefill a membership"
 msgstr "Pré-remplir une appartenance"
@@ -21033,292 +21323,139 @@ msgstr "{saved} appartenance(s) complétée(s)."
 msgid "Records marked, but the ABES tasks could not be closed: {tasksError}"
 msgstr "Fiches marquées, mais les tâches ABES n'ont pas pu être fermées : {tasksError}"
 
-#: components/groups/groupsAgent.ts:81
-msgid "Which groups have no member?"
-msgstr "Quels groupes n'ont aucun membre ?"
-
-#: components/groups/groupsAgent.ts:81
-msgid "Create a group with the people I name"
-msgstr "Crée un groupe avec les personnes que je cite"
-
-#: components/groups/groupsAgent.ts:85
-msgid "Search for a group"
-msgstr "Chercher un groupe"
-
-#: components/groups/groupsAgent.ts:93
-msgid "groups filtered"
-msgstr "groupes filtrés"
-
-#: components/groups/groupsAgent.ts:98
-msgid "Open a group"
-msgstr "Ouvrir un groupe"
-
-#: components/groups/groupsAgent.ts:114
-msgid "group {name} opened"
-msgstr "groupe {name} ouvert"
-
-#: components/groups/groupsAgent.ts:121
-msgid "Create a group"
-msgstr "Créer un groupe"
-
-#: components/groups/groupsAgent.ts:128
-msgid "New group « {name} », kept once it has a member"
-msgstr "Nouveau groupe « {name} », conservé dès qu'il a un membre"
-
-#: components/groups/groupsAgent.ts:141
-msgid "Add members to a group"
-msgstr "Ajouter des membres à un groupe"
-
-#. placeholder {0}: already.length
-#: components/groups/groupsAgent.ts:151
-msgid "already in it: {0}"
-msgstr "déjà membres : {0}"
-
-#: components/groups/groupsAgent.ts:163
-msgid "Remove members from a group"
-msgstr "Retirer des membres d'un groupe"
-
-#: components/groups/groupsAgent.ts:172
-msgid "Group « {name} »: no member left, it will disappear"
-msgstr "Groupe « {name} » : plus aucun membre, il disparaîtra"
-
-#: components/groups/groupsAgent.ts:183
-msgid "Identify an OpenAlex author"
-msgstr "Identifier un auteur OpenAlex"
-
-#: components/groups/groupsAgent.ts:198
-msgid "Prepare the deletion of a group"
-msgstr "Préparer la suppression d'un groupe"
-
-#: components/groups/groupsAgent.ts:239
-msgid "Build the dashboard of the group"
-msgstr "Générer le tableau de bord du groupe"
-
-#: components/groups/groupsAgent.ts:256
-msgid "Members harvested: {harvestable}, publications {from}–{to}"
-msgstr "Membres moissonnés : {harvestable}, publications {from}–{to}"
-
-#: components/groups/groupsAgent.ts:257
-msgid "Left out, without ORCID or OpenAlex profile: {left}"
-msgstr "Laissés de côté, sans ORCID ni profil OpenAlex : {left}"
-
-#: components/groups/groupsAgent.ts:271
-msgid "Open the dashboard of the group"
-msgstr "Ouvrir le tableau de bord du groupe"
-
-#. placeholder {0}: deps.group
-#: components/groups/groupsAgent.ts:275
-msgid "dashboard of {0}"
-msgstr "tableau de bord de {0}"
-
-#: components/groups/groupsAgent.ts:278
-msgid "Prepare the deletion of the dashboard"
-msgstr "Préparer la suppression du tableau de bord"
-
-#: components/groups/groupsAgent.ts:328
-msgid "Search the OpenAlex profiles"
-msgstr "Chercher les profils OpenAlex"
-
-#: components/groups/groupsAgent.ts:336
-msgid "Associate the OpenAlex profile"
-msgstr "Associer le profil OpenAlex"
-
-#: components/reports/ReportEditor.tsx:282
-msgid "The report was changed since: undo this change by hand."
-msgstr "Le rapport a été modifié depuis : annulez ce changement à la main."
-
-#. placeholder {0}: p.lastYears
-#: components/reports/reportsAgent.ts:30
-msgid "last {0} years"
-msgstr "{0} dernières années"
-
-#: components/reports/reportsAgent.ts:30
-msgid "(current year included)"
-msgstr "(année en cours comprise)"
-
-#: components/reports/reportsAgent.ts:88
-msgid "List the reports"
-msgstr "Lister les rapports"
-
-#: components/reports/reportsAgent.ts:95
-msgid "reports listed"
-msgstr "rapports listés"
-
-#: components/reports/reportsAgent.ts:103
-msgid "Open a report"
-msgstr "Ouvrir un rapport"
-
-#. placeholder {0}: found.name
-#: components/reports/reportsAgent.ts:110
-msgid "report {0} opened"
-msgstr "rapport {0} ouvert"
-
-#: components/reports/reportsAgent.ts:116
-msgid "Create a report"
-msgstr "Créer un rapport"
-
-#. placeholder {0}: def.blocks.length
-#: components/reports/reportsAgent.ts:125
-msgid "blocks: {0}"
-msgstr "blocs : {0}"
-
-#: components/reports/reportsAgent.ts:137
-#: components/reports/reportsAgent.ts:676
-msgid "Duplicate a report"
-msgstr "Dupliquer un rapport"
-
-#: components/reports/reportsAgent.ts:151
-msgid "Prepare the deletion of a report"
-msgstr "Préparer la suppression d'un rapport"
-
-#: components/reports/reportsAgent.ts:173
-msgid "Create a report on my lab over the last five years"
-msgstr "Crée un rapport sur mon labo sur les cinq dernières années"
-
-#: components/reports/reportsAgent.ts:173
-msgid "Open my latest report"
-msgstr "Ouvre mon dernier rapport"
-
-#: components/reports/reportsAgent.ts:353
-msgid "Content"
-msgstr "Contenu"
-
-#: components/reports/reportsAgent.ts:354
-msgid "Note"
-msgstr "Note"
-
-#: components/reports/reportsAgent.ts:356
-msgid "Settings"
-msgstr "Réglages"
-
-#: components/reports/reportsAgent.ts:357
-msgid "In the PDF"
-msgstr "Dans le PDF"
-
-#: components/reports/reportsAgent.ts:357
-#: components/reports/reportsAgent.ts:527
-#: components/reports/reportsAgent.ts:621
-#: components/reports/reportsAgent.ts:621
-msgid "No"
-msgstr "Non"
-
-#: components/reports/reportsAgent.ts:357
-#: components/reports/reportsAgent.ts:527
-#: components/reports/reportsAgent.ts:621
-#: components/reports/reportsAgent.ts:621
-msgid "Yes"
-msgstr "Oui"
-
-#: components/reports/reportsAgent.ts:363
-msgid "List what a report can show"
-msgstr "Lister ce qu'un rapport peut montrer"
-
-#: components/reports/reportsAgent.ts:377
-msgid "Change the scope of the report"
-msgstr "Changer le périmètre du rapport"
-
-#: components/reports/reportsAgent.ts:387
-msgid "scope of the report changed"
-msgstr "périmètre du rapport changé"
-
-#: components/reports/reportsAgent.ts:391
-msgid "Add blocks to the report"
-msgstr "Ajouter des blocs au rapport"
-
-#: components/reports/reportsAgent.ts:409
-msgid "blocks added"
-msgstr "blocs ajoutés"
-
-#: components/reports/reportsAgent.ts:414
-msgid "Change a block of the report"
-msgstr "Modifier un bloc du rapport"
-
-#: components/reports/reportsAgent.ts:429
-msgid "block changed"
-msgstr "bloc modifié"
-
-#: components/reports/reportsAgent.ts:434
-msgid "Move blocks of the report"
-msgstr "Déplacer des blocs du rapport"
-
-#: components/reports/reportsAgent.ts:445
-msgid "To the end"
-msgstr "À la fin"
-
-#: components/reports/reportsAgent.ts:445
-msgid "To the start"
-msgstr "Au début"
-
-#. placeholder {0}: clip(deps.blockLabel(blockNamed(after)), 80)
-#: components/reports/reportsAgent.ts:445
-msgid "After « {0} »"
-msgstr "Après « {0} »"
-
-#: components/reports/reportsAgent.ts:454
-msgid "blocks moved"
-msgstr "blocs déplacés"
-
-#: components/reports/reportsAgent.ts:459
-msgid "Remove blocks from the report"
-msgstr "Retirer des blocs du rapport"
-
-#: components/reports/reportsAgent.ts:467
-msgid "blocks removed"
-msgstr "blocs retirés"
-
-#: components/reports/reportsAgent.ts:481
-msgid "Write an AI text of the report"
-msgstr "Rédiger un texte IA du rapport"
-
-#: components/reports/reportsAgent.ts:489
-msgid "The current text will be replaced"
-msgstr "Le texte actuel sera remplacé"
-
-#: components/reports/reportsAgent.ts:531
-msgid "Template of the instance"
-msgstr "Modèle de l'instance"
-
-#: components/reports/reportsAgent.ts:569
-msgid "List the versions of the report"
-msgstr "Lister les versions du rapport"
-
-#: components/reports/reportsAgent.ts:585
-msgid "Download the PDF of a version"
-msgstr "Télécharger le PDF d'une version"
-
-#: components/reports/reportsAgent.ts:600
-msgid "Prepare the restoration of a version"
-msgstr "Préparer la restauration d'une version"
-
-#: components/reports/reportsAgent.ts:615
-msgid "Share the PDF of a version"
-msgstr "Partager le PDF d'une version"
-
-#. placeholder {0}: when(g)
-#: components/reports/reportsAgent.ts:621
-msgid "PDF of {0} shared with the readers"
-msgstr "PDF du {0} partagé avec les lecteurs"
-
-#: components/reports/reportsAgent.ts:646
-msgid "Read the blocks of the report"
-msgstr "Lire les blocs du rapport"
-
-#: components/reports/reportsAgent.ts:659
-msgid "Generate the PDF of the report"
-msgstr "Générer le PDF du rapport"
-
-#: components/reports/reportsAgent.ts:686
-msgid "Back to my reports"
-msgstr "Revenir à mes rapports"
-
-#: components/reports/reportsAgent.ts:712
-msgid "Add a section on open access with its charts"
-msgstr "Ajoute une section sur l'accès ouvert avec ses graphiques"
-
-#: components/reports/reportsAgent.ts:712
-msgid "Limit the report to the last three years"
-msgstr "Limite le rapport aux trois dernières années"
-
-#: components/reports/reportsAgent.ts:713
-msgid "Summarise what this report contains"
-msgstr "Résume le contenu de ce rapport"
+#: components/dashboard/ApcTab.tsx:576
+msgid "Publication charges view"
+msgstr "Vue des frais de publication"
+
+#: components/dashboard/BenchmarkTab.tsx:1168
+msgid "Publications counted"
+msgstr "Publications comptées"
+
+#: components/dashboard/BenchmarkTab.tsx:1171
+msgid "Major field"
+msgstr "Grand domaine"
+
+#: components/dashboard/BenchmarkTab.tsx:1174
+msgid "Weighting of the score"
+msgstr "Pondération du score"
+
+#: components/dashboard/BenchmarkTab.tsx:1177
+msgid "Reference of the score"
+msgstr "Référence du score"
+
+#: components/dashboard/BenchmarkTab.tsx:1178
+msgid "Peer group"
+msgstr "Groupe de pairs"
+
+#: components/dashboard/CallsTab.tsx:253
+msgid "Calls view"
+msgstr "Vue des appels"
+
+#: components/dashboard/CharteTab.tsx:334
+msgid "Search in the signatures"
+msgstr "Rechercher dans les signatures"
+
+#: components/dashboard/CollaborationsTab.tsx:359
+msgid "Collaborations view"
+msgstr "Vue des collaborations"
+
+#: components/dashboard/CountrySection.tsx:98
+#: components/dashboard/NetworkTab.tsx:125
+#: components/dashboard/PairSuggestionsSection.tsx:255
+#: components/dashboard/PairsSection.tsx:244
+#: components/dashboard/PartnerBreakdownSection.tsx:81
+msgid "Exclude large collaborations"
+msgstr "Exclure les grandes collaborations"
+
+#: components/dashboard/InternationalTab.tsx:164
+msgid "International view"
+msgstr "Vue de l'international"
+
+#: components/dashboard/JournalsTab.tsx:165
+msgid "Search a journal, publisher or ISSN"
+msgstr "Rechercher une revue, un éditeur ou un ISSN"
+
+#: components/dashboard/MarketShareSection.tsx:174
+msgid "Selection of the market share"
+msgstr "Sélection de la part de marché"
+
+#: components/dashboard/NetworkTab.tsx:119
+msgid "Minimum publications"
+msgstr "Publications minimum"
+
+#: components/dashboard/NetworkTab.tsx:121
+msgid "Labs added to the network"
+msgstr "Labos ajoutés au réseau"
+
+#: components/dashboard/NewsTab.tsx:418
+#: components/dashboard/PairsSection.tsx:239
+msgid "Sort"
+msgstr "Tri"
+
+#: components/dashboard/NewsTab.tsx:425
+msgid "Open access only"
+msgstr "Accès ouvert seulement"
+
+#: components/dashboard/PairSuggestionsSection.tsx:256
+msgid "Show the suggestions set aside"
+msgstr "Afficher les suggestions écartées"
+
+#: components/dashboard/PairsSection.tsx:242
+msgid "Distant disciplinary profiles only"
+msgstr "Profils disciplinaires éloignés seulement"
+
+#: components/dashboard/SdgTab.tsx:328
+msgid "Goals by team or lab"
+msgstr "Objectifs par équipe ou labo"
+
+#: components/dashboard/StaffSection.tsx:80
+msgid "Staff period: first year"
+msgstr "Période des effectifs : première année"
+
+#: components/dashboard/StaffSection.tsx:81
+msgid "Staff period: last year"
+msgstr "Période des effectifs : dernière année"
+
+#: components/dashboard/TeamsTab.tsx:299
+msgid "Disciplinary profile: view"
+msgstr "Profil disciplinaire : vue"
+
+#: components/dashboard/TeamsTab.tsx:300
+msgid "Disciplinary profile: topics"
+msgstr "Profil disciplinaire : thématiques"
+
+#: components/dashboard/TeamsTab.tsx:301
+msgid "Disciplinary profile: level"
+msgstr "Profil disciplinaire : niveau"
+
+#: components/dashboard/dashboardAgent.ts:318
+msgid "Change an option of the tab"
+msgstr "Changer une option de l'onglet"
+
+#. placeholder {0}: option.label
+#. placeholder {1}: shown || '—'
+#: components/dashboard/dashboardAgent.ts:338
+msgid "{0}: {1}"
+msgstr "{0} : {1}"
+
+#: components/dashboard/dashboardAgent.ts:346
+msgid "Download a chart or a table"
+msgstr "Télécharger un graphique ou un tableau"
+
+#: components/dashboard/dashboardAgent.ts:366
+msgid "Copy the link"
+msgstr "Copier le lien"
+
+#. placeholder {0}: to.name
+#: components/dashboard/dashboardAgent.ts:420
+msgid "New report: {0}"
+msgstr "Nouveau rapport : {0}"
+
+#. placeholder {0}: to.name
+#: components/dashboard/dashboardAgent.ts:420
+msgid "Report: {0}"
+msgstr "Rapport : {0}"
+
+#: components/dashboard/dashboardAgent.ts:431
+msgid "Prepare a PDF report"
+msgstr "Préparer un rapport PDF"

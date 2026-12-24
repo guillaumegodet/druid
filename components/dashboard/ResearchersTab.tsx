@@ -21,6 +21,7 @@ import {
 import { Trans, useLingui } from '@lingui/react/macro';
 import { subTabClass } from './subTabClass';
 import { Card } from '../ui/card';
+import { choiceOption, useDashboardControls } from './dashboardControls';
 
 /** Coloring dimension of the ranking (like the Streamlit « Par chercheur »:
  *  bars colored and grouped by category). */
@@ -209,6 +210,10 @@ export const ResearchersTab: React.FC<{
 
   const [dim, setDim] = useState<ColorDim>('none');
   const effectiveDim = dims.some((d) => d.key === dim) ? dim : 'none';
+
+  useDashboardControls(() => [
+    dims.length > 1 && data.length > 0 && choiceOption('researchers_colour', t`Colour and grouping`, effectiveDim, dims, setDim),
+  ]);
 
   const grouped = useMemo(() => {
     if (effectiveDim === 'none') return [];

@@ -25,6 +25,7 @@ import { DoiTitle } from './DoiTitle';
 import { Button } from '../ui/button';
 import { Card } from '../ui/card';
 import { SectionLabel } from '../ui/section-label';
+import { choiceOption, tableControl, useDashboardControls } from './dashboardControls';
 
 const TEAM_UNKNOWN = 'Non identifié';
 // Local name kept: it is the placeholder of a translated message.
@@ -62,6 +63,10 @@ const ImpactGroupingSection: React.FC<{
   useEffect(() => {
     if (groupings.length && !groupings.some((g) => g.key === grouping)) setGrouping(groupings[0].key);
   }, [groupings, grouping]);
+
+  useDashboardControls(() => [
+    choiceOption('impact_grouping', t`Impact by team or researcher`, grouping, groupings, setGrouping),
+  ]);
 
   const rows = useMemo(
     () => impactRowsByGrouping(publications, authors, range, grouping),
@@ -148,6 +153,11 @@ const TopPublicationsTable: React.FC<{ dataset: DashboardDataset; range: YearRan
     );
     saveCsv(`impact_${kind}_${range.start}-${range.end}.csv`, [header.split(','), ...lines]);
   };
+
+  useDashboardControls(() => [
+    choiceOption('top_publications', t`Most cited publications`, kind, kinds, (k) => { setKind(k); setPage(0); }),
+    tableControl('most_cited', t`Most cited publications`, rows.length, downloadCsv),
+  ]);
 
   return (
     <Card className="flex flex-col">

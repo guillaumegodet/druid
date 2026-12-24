@@ -14,6 +14,7 @@ import { AxisReviewTable } from './AxisReviewTable';
 import { effectiveAxisOf } from '../../lib/publications/axisReviews';
 import { canWrite } from '../../lib/auth';
 import { Card } from '../ui/card';
+import { choiceOption, useDashboardControls } from './dashboardControls';
 
 /**
  * Stable color per axis (config order), gray for « Autre / Non classé » and for an axis that
@@ -38,6 +39,11 @@ export const AxesTab: React.FC<{
   const axes = useMemo(() => dataset.strategicAxes.map((a) => a.name), [dataset.strategicAxes]);
   const hasAxes = axes.length > 0 && dataset.publications.some((p) => p.chosenAxe);
   const [teamMode, setTeamMode] = useState<'count' | 'share'>('count');
+  useDashboardControls(() => [
+    agg.byTeam.categories.length > 0 && choiceOption('axes_by_team', tr`Strategic axes by team`, teamMode, [
+      { key: 'count', label: tr`Publications` }, { key: 'share', label: tr`Share (%)` },
+    ], setTeamMode),
+  ]);
   // Axis reviews (docs/domaines/tableau-de-bord.md): the curation of the automatic classification; a review takes
   // precedence over the ETL.
   const reviews = useAxisReviews(dataset.slug, hasAxes);
