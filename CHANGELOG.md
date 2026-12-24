@@ -47,6 +47,10 @@ données à exécuter au déploiement).
   un départ avec sa date ; il ouvre « Compléter » et, après accord, confirme les propositions de Druid par groupe ou
   enregistre les valeurs données (type, date d'arrivée, équipe, « Inconnu »). La carte nomme les personnes, 50 au plus,
   et ces écritures portent l'origine « assistant » dans le journal.
+- **L'assistant écrit depuis le tableau de bord**, chaque fois après accord : avis sur un appel à projets ou un binôme
+  suggéré (aussi sur la fiche d'un chercheur), mentions dans les médias validées ou rejetées, axe stratégique de
+  publications confirmé ou corrigé, groupe d'universités paires enregistré, brèves de la lettre d'information générées,
+  modifiées et validées. Il ne donne pas d'avis à la place de la personne et n'envoie aucun courriel.
 - **L'assistant règle tout le tableau de bord** : il ouvre les sous-onglets et change les options de l'onglet affiché
   (tri, cases à cocher, recherche, seuils, labos ajoutés au réseau). Il filtre la liste des publications par revue, pays,
   labo, équipe, domaine ou ODD, dans son onglet ou par-dessus un graphique, et donne leur nombre. Il télécharge un

@@ -23,6 +23,10 @@ import { choiceOption, tableControl, toggleOption, useDashboardControls } from '
 import { helpUrl } from '../../lib/helpLinks';
 import { WorkTitle, fetchWorkTitle, openAlexWorkUrl } from '../../lib/pairs/openalexTitles';
 import { Card } from '../ui/card';
+import { usePageSection } from '../../hooks/usePageAgent';
+import type { AuditOrigin } from '../../lib/auditOrigin';
+import { hasCapability } from '../../lib/auth';
+import { buildPairOpinionsSection } from './dashboardWriteSections';
 
 const PAGE = 50;
 
@@ -213,12 +217,12 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
 
   const loaded = data && typeof data === 'object' ? data : null;
 
-  const onFeedback = async (sug: PairSuggestion, verdict: PairVerdict | null) => {
+  const onFeedback = async (sug: PairSuggestion, verdict: PairVerdict | null, origin?: AuditOrigin) => {
     if (!sug.key) return;
     setBusyKey(sug.key);
     setFeedbackError(null);
     try {
-      await sendPairFeedback(slug, sug.a.id, sug.b.id, verdict);
+      await sendPairFeedback(slug, sug.a.id, sug.b.id, verdict, origin);
       // Updated in place (no reload: the row stays where it is until the next load, or leaves the list when set aside).
       setData((cur) => {
         if (!cur || typeof cur !== 'object') return cur;
@@ -235,12 +239,17 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
         };
       });
     } catch (e) {
+      // The assistant reports the failure in the chat.
+      if (origin) throw e;
       setFeedbackError(apiErrorText(e));
     } finally {
       setBusyKey(null);
     }
   };
 
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && loaded?.feedback ? buildPairOpinionsSection({
+    suggestions: loaded.suggestions, busy: busyKey !== null, save: (s, verdict) => onFeedback(s, verdict, 'assistant'),
+  }) : null);
   useDashboardControls(() => (data === 'none' ? [] : [
     choiceOption('suggestions_signal', t`Ranking`, signal, [
       { key: 'combined', label: level === 'topic' ? t`Common co-authors and research topics` : t`Common co-authors and subfields` },

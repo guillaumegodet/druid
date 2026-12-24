@@ -21169,3 +21169,131 @@ msgstr "Report: {0}"
 #: components/dashboard/dashboardAgent.ts:431
 msgid "Prepare a PDF report"
 msgstr "Prepare a PDF report"
+
+#: components/dashboard/dashboardWriteSections.ts:69
+msgid "List the matched calls"
+msgstr "List the matched calls"
+
+#: components/dashboard/dashboardWriteSections.ts:85
+msgid "Give an opinion on a call"
+msgstr "Give an opinion on a call"
+
+#. placeholder {0}: callOpinionLabel(opinion)
+#. placeholder {0}: pairOpinionLabel(opinion)
+#: components/dashboard/dashboardWriteSections.ts:105
+#: components/dashboard/dashboardWriteSections.ts:181
+msgid "Opinion recorded: {0}"
+msgstr "Opinion recorded: {0}"
+
+#: components/dashboard/dashboardWriteSections.ts:140
+msgid "List the suggested pairs"
+msgstr "List the suggested pairs"
+
+#: components/dashboard/dashboardWriteSections.ts:159
+msgid "Give an opinion on a pair"
+msgstr "Give an opinion on a pair"
+
+#: components/dashboard/dashboardWriteSections.ts:181
+msgid "Opinion withdrawn"
+msgstr "Opinion withdrawn"
+
+#: components/dashboard/dashboardWriteSections.ts:225
+msgid "Approve"
+msgstr "Approve"
+
+#: components/dashboard/dashboardWriteSections.ts:225
+msgid "Back to the queue"
+msgstr "Back to the queue"
+
+#: components/dashboard/dashboardWriteSections.ts:232
+msgid "List the mentions to review"
+msgstr "List the mentions to review"
+
+#: components/dashboard/dashboardWriteSections.ts:247
+msgid "Review mentions"
+msgstr "Review mentions"
+
+#: components/dashboard/dashboardWriteSections.ts:266
+msgid "{saved} mention(s) reviewed"
+msgstr "{saved} mention(s) reviewed"
+
+#: components/dashboard/dashboardWriteSections.ts:332
+msgid "List the classified publications"
+msgstr "List the classified publications"
+
+#: components/dashboard/dashboardWriteSections.ts:363
+msgid "Review the axis of publications"
+msgstr "Review the axis of publications"
+
+#: components/dashboard/dashboardWriteSections.ts:374
+msgid "decision withdrawn"
+msgstr "decision withdrawn"
+
+#: components/dashboard/dashboardWriteSections.ts:380
+msgid "{saved} classification(s) reviewed"
+msgstr "{saved} classification(s) reviewed"
+
+#: components/dashboard/dashboardWriteSections.ts:409
+msgid "Choose the peer universities"
+msgstr "Choose the peer universities"
+
+#. placeholder {0}: unique.length
+#: components/dashboard/dashboardWriteSections.ts:427
+msgid "peer universities: {0}"
+msgstr "peer universities: {0}"
+
+#: components/dashboard/dashboardWriteSections.ts:432
+msgid "Save the peer group"
+msgstr "Save the peer group"
+
+#: components/dashboard/dashboardWriteSections.ts:443
+msgid "Peer group « {name} » saved"
+msgstr "Peer group « {name} » saved"
+
+#: components/dashboard/dashboardWriteSections.ts:472
+msgid "Open the newsletter"
+msgstr "Open the newsletter"
+
+#: components/dashboard/dashboardWriteSections.ts:478
+msgid "Newsletter opened"
+msgstr "Newsletter opened"
+
+#: components/dashboard/dashboardWriteSections.ts:493
+msgid "List the briefs"
+msgstr "List the briefs"
+
+#: components/dashboard/dashboardWriteSections.ts:509
+msgid "Generate the briefs"
+msgstr "Generate the briefs"
+
+#: components/dashboard/dashboardWriteSections.ts:515
+msgid "One call to the language model per publication without a brief; a few seconds each."
+msgstr "One call to the language model per publication without a brief; a few seconds each."
+
+#: components/dashboard/dashboardWriteSections.ts:516
+msgid "The briefs already there are kept."
+msgstr "The briefs already there are kept."
+
+#: components/dashboard/dashboardWriteSections.ts:520
+msgid "{created} brief(s) generated"
+msgstr "{created} brief(s) generated"
+
+#: components/dashboard/dashboardWriteSections.ts:525
+msgid "Edit a brief"
+msgstr "Edit a brief"
+
+#: components/dashboard/dashboardWriteSections.ts:537
+msgid "Headline"
+msgstr "Headline"
+
+#: components/dashboard/dashboardWriteSections.ts:544
+msgid "Brief edited"
+msgstr "Brief edited"
+
+#: components/dashboard/dashboardWriteSections.ts:549
+msgid "Review briefs"
+msgstr "Review briefs"
+
+#: components/dashboard/dashboardWriteSections.ts:567
+msgid "{saved} brief(s) reviewed"
+msgstr "{saved} brief(s) reviewed"

@@ -11,6 +11,10 @@ import { CallMeta, MatchCard, localized, today, type PublicationLinks } from '..
 import { useEligibilityReasonLabel } from '../dashboard/CallCandidates';
 import { fmtDate } from '../../lib/format';
 import { Card } from '../ui/card';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { sendCallFeedback } from '../../lib/calls/feedback';
+import type { AuditOrigin } from '../../lib/auditOrigin';
+import { buildCallOpinionsSection } from '../dashboard/dashboardWriteSections';
 
 // « Calls for proposals » block of the researcher record (docs/domaines/appels-financement.md): the calls
 // where the engines retained the person, with the same opinion buttons as the dashboard tab, and — institution right
@@ -76,18 +80,23 @@ export const CallsSection: React.FC<{ researcher: Researcher }> = ({ researcher 
   const shownCalls = includePast ? allCalls : allCalls.filter((c) => c.nextDeadline || c.deadlines.length === 0);
   const closed = allCalls.length - allCalls.filter((c) => c.nextDeadline || c.deadlines.length === 0).length;
 
-  const onFeedback = async (pairId: string, verdict: FeedbackVerdict) => {
+  const onFeedback = async (pairId: string, verdict: FeedbackVerdict, origin?: AuditOrigin) => {
     setBusy(true);
     try {
-      const res = await fetch('/api/calls/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pairId, verdict }) });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      await sendCallFeedback(pairId, verdict, origin);
       setData((prev) => (prev ? { ...prev, matches: prev.matches.map((m) => (m.pairId === pairId ? withMyFeedback(m, verdict) : m)) } : prev));
     } catch (e) {
+      // The assistant reports the failure in the chat.
+      if (origin) throw e;
       setError(apiErrorText(e));
     } finally {
       setBusy(false);
     }
   };
+
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && enabled && data ? buildCallOpinionsSection({
+    calls: shownCalls, busy, save: (pairId, verdict) => onFeedback(pairId, verdict, 'assistant'),
+  }) : null);
 
   if (!enabled || (!data && !error)) return null;
   const eligibility = data?.eligibility ?? [];

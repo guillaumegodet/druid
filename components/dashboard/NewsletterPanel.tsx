@@ -20,6 +20,10 @@ import { Input } from '../ui/input';
 import { NativeSelect } from '../ui/native-select';
 import { Textarea } from '../ui/textarea';
 import { cardVariants } from '../ui/card';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { originHeaders, type AuditOrigin } from '../../lib/auditOrigin';
+import { hasCapability } from '../../lib/auth';
+import { buildNewsletterSection } from './dashboardWriteSections';
 
 // Editorial workflow of the general-public newsletter: news items are generated
 // by /api/newsletter/generate (ILAAS LLM, OpenAlex articles ≤ 30 days) and
@@ -107,28 +111,31 @@ export const NewsletterPanel: React.FC<{
     [visible],
   );
 
-  const patchItem = async (id: number, fields: Partial<Record<NewsletterEditableField, string>>) => {
+  const patchItem = async (id: number, fields: Partial<Record<NewsletterEditableField, string>>, origin?: AuditOrigin) => {
     setSavingId(id);
     try {
-      await DirectoryApi.updateNewsletterItem(id, fields);
+      await DirectoryApi.updateNewsletterItem(id, fields, origin);
       setItems((prev) => prev.map((i) => (i.id === id ? { ...i, ...fields } as NlItem : i)));
       setError('');
     } catch (e: any) {
+      // The assistant reports the failure in the chat.
+      if (origin) throw e;
       setError(t`Could not save: ${apiErrorText(e)}`);
     } finally {
       setSavingId(null);
     }
   };
 
-  const generate = async () => {
+  /** Generates the missing briefs → number created; `origin`: asked by the assistant, which reports the failure. */
+  const generate = async (origin?: AuditOrigin): Promise<number> => {
     setGenerating({ done: 0, remaining: 1 });
     setError('');
+    let done = 0;
     try {
-      let done = 0;
       for (;;) {
         const r = await fetch('/api/newsletter/generate', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', ...originHeaders(origin) },
           body: JSON.stringify({ slug, days: 30, limit: 4, chars }),
         });
         const data = await r.json().catch(() => ({}));
@@ -140,11 +147,27 @@ export const NewsletterPanel: React.FC<{
       }
       await load();
     } catch (e: any) {
+      if (origin) throw e;
       setError(t`Generation: ${apiErrorText(e)}`);
     } finally {
       setGenerating(null);
     }
+    return done;
   };
+
+  /** Fields of a validated brief: its text as shown, who validated it and when. */
+  const validated = (item: NlItem): Partial<Record<NewsletterEditableField, string>> => ({
+    statut: 'valide', accroche: item.accroche, resume: item.resume, valide_le: new Date().toISOString(), valide_par: me,
+  });
+  const liveRef = useRef({ loading: true });
+  liveRef.current = { loading };
+  usePageSection(hasCapability('HAS_PAGE_CHAT') ? buildNewsletterSection({
+    briefs: visible, issue: numero, generating: generating !== null,
+    generate: () => generate('assistant'),
+    setStatus: (item, statut) => patchItem(item.id, statut === 'valide' ? validated(item) : { statut }, 'assistant'),
+    setText: (item, text) => patchItem(item.id, text, 'assistant'),
+    live: () => liveRef.current,
+  }) : null);
 
   const validationMailto = (item: NlItem) => {
     const link = `${window.location.origin}${window.location.pathname}?tab=veille&nlItem=${encodeURIComponent(item.work_id)}`;
@@ -255,7 +278,7 @@ export const NewsletterPanel: React.FC<{
             />
           </label>
           <Button size="lg"
-            onClick={generate}
+            onClick={() => void generate()}
             disabled={!!generating}
             className="px-3 py-1.5 text-[13px] disabled:opacity-60"
             title={t`Generates a public brief (LLM) for each new OpenAlex article ≤ 30 days old`}>
@@ -375,13 +398,7 @@ export const NewsletterPanel: React.FC<{
                 )}
                 {item.statut !== 'valide' && item.statut !== 'publie' && (
                   <Button size="lg"
-                    onClick={() => patchItem(item.id, {
-                      statut: 'valide',
-                      accroche: item.accroche,
-                      resume: item.resume,
-                      valide_le: new Date().toISOString(),
-                      valide_par: me,
-                    })}
+                    onClick={() => patchItem(item.id, validated(item))}
                     className="px-3 py-1 text-xs">
                     <CheckCircle2 className="w-3.5 h-3.5" /> <Trans>Validate</Trans>
                   </Button>

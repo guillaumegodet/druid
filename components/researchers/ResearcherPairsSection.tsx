@@ -4,6 +4,9 @@ import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import type { Researcher } from '../../types';
 import { hasCapability, getUserInfo } from '../../lib/auth';
 import { apiErrorText } from '../../lib/apiErrors';
+import type { AuditOrigin } from '../../lib/auditOrigin';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildPairOpinionsSection } from '../dashboard/dashboardWriteSections';
 import { helpUrl } from '../../lib/helpLinks';
 import { DirectCitations, SharedReferences } from '../dashboard/PairSuggestionsSection';
 import {
@@ -251,6 +254,10 @@ export const ResearcherPairsSection: React.FC<{
     openerOf: (a) => (a.uid && onOpenResearcher && byId.has(a.uid) ? () => onOpenResearcher(a.uid!) : null),
   }), [byId, onOpenResearcher]);
 
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && enabled && data?.found && data.feedback && data.feedbackSlug && data.suggestions.length ? buildPairOpinionsSection({
+    suggestions: data.suggestions, busy: leaving !== null, save: (s, verdict) => judge(s, verdict, undefined, 'assistant'),
+  }) : null);
+
   if (!enabled || !data?.found) {
     return error ? <Card className="p-5 text-[12px] text-destructive">{error}</Card> : null;
   }
@@ -270,7 +277,7 @@ export const ResearcherPairsSection: React.FC<{
   const judged = canJudge ? data.suggestions.filter((s) => s.feedback?.mine) : [];
   const self = getUserInfo().preferred_username === researcher.id;
 
-  const judge = async (s: PairSuggestion, verdict: PairVerdict | null, dir?: 'left' | 'right') => {
+  const judge = async (s: PairSuggestion, verdict: PairVerdict | null, dir?: 'left' | 'right', origin?: AuditOrigin) => {
     const k = keyOf(s);
     const apply = (v: PairVerdict | null) => setData((prev) => prev && ({
       ...prev,
@@ -292,9 +299,11 @@ export const ResearcherPairsSection: React.FC<{
     apply(verdict);
     setHistory((h) => (verdict ? [k, ...h.filter((x) => x !== k)] : h.filter((x) => x !== k)));
     try {
-      await sendPairFeedback(data.feedbackSlug!, s.a.id, s.b.id, verdict);
+      await sendPairFeedback(data.feedbackSlug!, s.a.id, s.b.id, verdict, origin);
     } catch (e) {
       apply(previous);
+      // The assistant reports the failure in the chat.
+      if (origin) throw e;
       setError(apiErrorText(e));
     }
   };
