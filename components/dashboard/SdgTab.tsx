@@ -33,6 +33,7 @@ import {
   type SdgPeerSignature,
 } from './benchmarkAggregates';
 import { Card } from '../ui/card';
+import { choiceOption, toggleOption, useDashboardControls } from './dashboardControls';
 
 /** Colours of the yearly series (top goals, then gray for « Other SDGs »). */
 export const sdgSeriesColors = (agg: SdgAggregates): string[] =>
@@ -322,6 +323,12 @@ export const SdgTab: React.FC<{
     () => aggregateSdgs(dataset.publications, range, { exclude: excludeHealth ? [3] : [] }),
     [dataset.publications, range, excludeHealth],
   );
+  useDashboardControls(() => [
+    hasAny && toggleOption('sdg_exclude_health', tr`Excluding SDG 3 (health)`, excludeHealth, setExcludeHealth),
+    agg.byGroup.categories.length > 0 && choiceOption('sdg_by_team', tr`Goals by team or lab`, groupMode, [
+      { key: 'share', label: tr`Share (%)` }, { key: 'count', label: tr`Publications` },
+    ], setGroupMode),
+  ]);
   const hasAny = dataset.publications.some((p) => (p.sdgs?.length ?? 0) > 0);
   const seriesColors = sdgSeriesColors(agg);
   const groupColors = agg.goals.map(sdgColor);

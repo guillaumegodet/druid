@@ -30,6 +30,7 @@ import { Button } from '../ui/button';
 import { Card } from '../ui/card';
 import { Input } from '../ui/input';
 import { SectionLabel } from '../ui/section-label';
+import { tableControl, textOption, useDashboardControls } from './dashboardControls';
 
 const PAGE_SIZE = 25;
 
@@ -159,6 +160,11 @@ const AllJournalsTable: React.FC<{
     );
     saveCsv(`revues_${range.start}-${range.end}.csv`, [header.split(','), ...lines]);
   };
+
+  useDashboardControls(() => [
+    textOption('journal_search', t`Search a journal, publisher or ISSN`, query, (q) => { setQuery(q); setPage(0); }),
+    tableControl('journals', t`All journals`, rows.length, downloadCsv),
+  ]);
 
   return (
     <Card className="flex flex-col">

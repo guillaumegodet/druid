@@ -22,6 +22,7 @@ import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { NativeSelect } from '../ui/native-select';
 import { cardVariants } from '../ui/card';
+import { tableControl, useDashboardControls } from './dashboardControls';
 
 const PAGE_SIZE = 50;
 const JOURNAL_DATALIST_MAX = 400;
@@ -198,6 +199,11 @@ export const PublicationsListTab: React.FC<{
     // UTF-8 BOM: Excel (fr) does not interpret accents without it.
     saveCsv(`publications_${range.start}-${range.end}.csv`, [header, ...lines], { bom: true });
   };
+
+  // The list opened over a tab and the « Publication list » tab are two tables.
+  useDashboardControls(() => [
+    tableControl(embedded ? 'publications_window' : 'publications', t`Publication list`, rows.length, downloadCsv),
+  ]);
 
   return (
     <div className={embedded ? 'flex flex-col' : cardVariants({ className: 'flex flex-col' })}>

@@ -19,6 +19,7 @@ import { getUserInfo } from '../../lib/auth';
 import { apiErrorText } from '../../lib/apiErrors';
 import { EXCEL_FR } from '../../lib/csv';
 import { saveCsv } from '../../lib/download';
+import { choiceOption, tableControl, toggleOption, useDashboardControls } from './dashboardControls';
 import { helpUrl } from '../../lib/helpLinks';
 import { WorkTitle, fetchWorkTitle, openAlexWorkUrl } from '../../lib/pairs/openalexTitles';
 import { Card } from '../ui/card';
@@ -249,6 +250,21 @@ export const PairSuggestionsSection: React.FC<{ slug: string; range: YearRange }
   usePageSection(hasCapability('HAS_PAGE_CHAT') && loaded?.feedback ? buildPairOpinionsSection({
     suggestions: loaded.suggestions, busy: busyKey !== null, save: (s, verdict) => onFeedback(s, verdict, 'assistant'),
   }) : null);
+  useDashboardControls(() => (data === 'none' ? [] : [
+    choiceOption('suggestions_signal', t`Ranking`, signal, [
+      { key: 'combined', label: level === 'topic' ? t`Common co-authors and research topics` : t`Common co-authors and subfields` },
+      { key: 'triadic', label: t`Common co-authors only` },
+      { key: 'topics', label: level === 'topic' ? t`Shared research topics only` : t`Shared subfields only` },
+      ...(loaded?.references ? [
+        { key: 'coupling' as const, label: t`Shared references only` }, { key: 'cites' as const, label: t`Direct citations only` },
+      ] : []),
+    ], setSignal),
+    choiceOption('suggestions_quota', t`Suggestions per researcher at most`, quota, [1, 3, 5, 10].map((n) => ({ key: n, label: String(n) })), setQuota),
+    toggleOption('suggestions_include_phd', t`Suggest PhD students`, includePhd, setIncludePhd),
+    toggleOption('suggestions_exclude_large', t`Exclude large collaborations`, excludeLarge, setExcludeLarge),
+    asideCount > 0 && toggleOption('suggestions_show_aside', t`Show the suggestions set aside`, showAside, setShowAside),
+    !!loaded && tableControl('suggested_connections', t`Suggested connections`, rows.length, downloadCsv),
+  ]));
 
   if (data === 'none') return <NotInNetwork />;
 

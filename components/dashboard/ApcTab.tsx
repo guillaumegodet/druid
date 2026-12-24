@@ -25,6 +25,7 @@ import { Pager, paginate } from './Pager';
 import { DoiTitle } from './DoiTitle';
 import { Button } from '../ui/button';
 import { Card } from '../ui/card';
+import { choiceOption, tableControl, useDashboardControls } from './dashboardControls';
 
 const PAGE_SIZE = 25;
 
@@ -419,6 +420,8 @@ const OpenApcSubTab: React.FC<{ data: OpenApcData }> = ({ data }) => {
     saveCsv(`openapc_${data.institution}_${data.yearMin ?? ''}-${data.yearMax ?? ''}.csv`.replace(/\s+/g, '_'), [header.split(','), ...lines]);
   };
 
+  useDashboardControls(() => [tableControl('openapc', tr`Actual spending (OpenAPC)`, rows.length, downloadCsv)]);
+
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-foreground-secondary px-1">
@@ -568,6 +571,11 @@ export const ApcTab: React.FC<{ dataset: DashboardDataset; range: YearRange }> =
     });
     saveCsv(`apc_${dataset.slug}_${range.start}-${range.end}.csv`, [header.split(','), ...lines]);
   };
+
+  useDashboardControls(() => [
+    choiceOption('apc_view', tr`Publication charges view`, sub, subTabs, setSub),
+    sub === 'deal' && tableControl('publisher_agreements', tr`Publisher agreements`, dealRows.length, downloadCsv),
+  ]);
 
   const pctPaid = agg.pubs.length ? Math.round((agg.paidKnown / agg.pubs.length) * 100) : 0;
 

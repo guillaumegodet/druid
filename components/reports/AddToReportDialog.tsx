@@ -9,6 +9,7 @@ import { apiErrorText } from '../../lib/apiErrors';
 import {
   appendBlock,
   chartBlockFor,
+  defaultAdditionMode,
   newReportFromChart,
   scopeDifferences,
   type AdditionMode,
@@ -62,7 +63,7 @@ export const AddToReportDialog: React.FC<{
         if (cancelled) return;
         setTarget(r);
         // Same structure: the chart most likely belongs to the report scope; else keep the view.
-        if (r.definition) setMode(r.definition.context.slug === capture.slug ? 'report' : 'dashboard');
+        if (r.definition) setMode(defaultAdditionMode(r.definition, capture));
       })
       .catch((e) => { if (!cancelled) setError(apiErrorText(e)); });
     return () => { cancelled = true; };

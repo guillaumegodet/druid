@@ -12,6 +12,7 @@ import {
 } from './structureAggregates';
 import { buildThemeCandidates } from './collabAggregates';
 import { ChartStateContext } from './EChartCard';
+import { choiceOption, useDashboardControls } from './dashboardControls';
 import { PubFilters } from './publicationFilters';
 import {
   TeamDonutChart,
@@ -111,6 +112,12 @@ const MembersByTeamSection: React.FC<{
       }))
       .sort((a, b) => a.label.localeCompare(b.label, i18n.locale));
   }, [members, teamFilter, pubCountByAuthor, researcherIndex, unassignedLabel, i18n.locale]);
+
+  useDashboardControls(() => [
+    members.length > 0 && choiceOption('members_team', t`Members by ${teamLabel}`, teamFilter, [
+      { key: ALL_TEAMS, label: t`All ${teamLabel}s` }, ...teams.map((tm) => ({ key: tm, label: tm })), { key: TEAM_UNASSIGNED, label: unassignedLabel },
+    ], setTeamFilter),
+  ]);
 
   if (members.length === 0) return null;
 
@@ -287,6 +294,14 @@ const TeamRadarSection: React.FC<{ dataset: DashboardDataset; range: YearRange }
         : radar.series.length === 0 || axisCount === 0
           ? t`Not enough OpenAlex ${levelName}s to draw the disciplinary profile.`
           : undefined;
+
+  useDashboardControls(() => [
+    choiceOption('team_profile_view', t`Disciplinary profile: view`, view, [{ key: 'radar', label: t`Radar` }, { key: 'heatmap', label: t`Heatmap` }], setView),
+    choiceOption('team_profile_mode', t`Disciplinary profile: topics`, mode, [{ key: 'auto', label: t`Automatic` }, { key: 'ai', label: t`By theme (AI)` }], setMode),
+    choiceOption('team_profile_level', t`Disciplinary profile: level`, level, [
+      { key: 'subfield', label: t`Subfield` }, { key: 'topic', label: t({ message: `Topic`, context: 'OpenAlex' }) },
+    ], setLevel),
+  ]);
 
   const pill = (active: boolean) =>
     `pill px-2.5 py-1 text-xs cursor-pointer transition-colors ${

@@ -28,6 +28,7 @@ import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { subTabClass } from './subTabClass';
 import { Card } from '../ui/card';
+import { choiceOption, useDashboardControls } from './dashboardControls';
 
 const Empty: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <Card className="p-6 text-sm text-muted-foreground">{children}</Card>
@@ -158,6 +159,10 @@ export const InternationalTab: React.FC<{ dataset: DashboardDataset; range: Year
     () => aggregateInternational(publications, range, countryNames),
     [publications, range, countryNames, i18n.locale],
   );
+
+  useDashboardControls(() => [
+    choiceOption('international_view', t`International view`, view, VIEWS.map((v) => ({ key: v.key, label: t(v.label) })), setView),
+  ]);
 
   return (
     <div className="flex flex-col gap-4">

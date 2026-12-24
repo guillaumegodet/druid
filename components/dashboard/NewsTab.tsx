@@ -39,6 +39,7 @@ import { Textarea } from '../ui/textarea';
 import { usePageSection } from '../../hooks/usePageAgent';
 import { hasCapability } from '../../lib/auth';
 import { buildNewsletterEntrySection } from './dashboardWriteSections';
+import { choiceOption, tableControl, textOption, toggleOption, useDashboardControls } from './dashboardControls';
 
 // « Publications » / « Médias » toggle of the « Veille » tab (live OpenAlex monitoring
 // on one side, media_watch media mentions on the other).
@@ -407,6 +408,27 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
     );
     saveCsv(`veille_${slug}_${days}j.csv`, [header.split(','), ...lines]);
   };
+
+  const ready = mode === 'pubs' && !loading && !error && !showNewsletter;
+  const all = tr`All`;
+  const filterOption = (id: string, label: string, key: 'lab' | 'subfield' | 'docType' | 'quartile', values: string[]) =>
+    values.length > 0 && choiceOption(id, label, filters[key] ?? '', [{ key: '', label: all }, ...values.map((v) => ({ key: v, label: v }))],
+      (v) => patch({ [key]: v || undefined }));
+  useDashboardControls(() => [
+    !showNewsletter && choiceOption('news_mode', tr`Watch`, mode, [{ key: 'pubs', label: tr`Publications` }, { key: 'medias', label: tr`Media` }], setMode),
+    ...(ready ? [
+      choiceOption('news_days', tr`Analysis period`, days, PERIODS.map((d) => ({ key: d, label: tr`last ${d} days` })), setDays),
+      choiceOption('news_sort', tr`Sort`, sortBy, [{ key: 'date', label: tr`Most recent` }, { key: 'citations', label: tr`Most cited` }], setSortBy),
+      filterOption('news_lab', tr`Lab`, 'lab', options.labs),
+      filterOption('news_topic', tr`Topic`, 'subfield', options.subfields),
+      filterOption('news_type', tr`Type`, 'docType', options.docTypes),
+      filterOption('news_quartile', tr`Journal type (quartile)`, 'quartile', options.quartiles),
+      textOption('news_keywords', tr`Keywords`, filters.q ?? '', (v) => patch({ q: v || undefined })),
+      textOption('news_author', tr`Author`, filters.author ?? '', (v) => patch({ author: v || undefined })),
+      toggleOption('news_open_access', tr`Open access only`, !!filters.oaOnly, (v) => patch({ oaOnly: v || undefined })),
+      tableControl('news', tr`New publications watch`, rows.length, downloadCsv),
+    ] : []),
+  ]);
 
   const openPost = (item: NewsItem) => {
     setPostItem(item);

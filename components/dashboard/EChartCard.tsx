@@ -36,6 +36,7 @@ import { vizTheme, VizTheme } from './palette';
 import { EMBEDDABLE_IDS, REPORT_ONLY_IDS } from './embedIds';
 import { renderChartSvg, svgToPdf, toStaticOption } from './chartFileExport';
 import { downloadBlob, saveCsv } from '../../lib/download';
+import { useDashboardControls, type ChartFormat } from './dashboardControls';
 import { EXCEL_FR } from '../../lib/csv';
 import { chartTables, type DataTable } from '../../lib/chartExport';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -472,42 +473,61 @@ export const EChartCard: React.FC<EChartCardProps> = ({
   const [exportOpen, setExportOpen] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
   // Offered on public embeds too: the table holds only what the chart already shows.
+  const readTables = exportTables ?? (() => chartTables(option));
   const tables = useMemo(
     () => (exportOpen ? (exportTables ?? (() => chartTables(option)))() : []),
     [exportOpen, exportTables, option],
   );
 
-  const runExport = async (format: 'png' | 'svg' | 'pdf' | 'csv') => {
+  /** Downloads the chart; number of rows for the data. */
+  const exportAs = async (format: ChartFormat): Promise<number | undefined> => {
+    const chart = chartRef.current;
+    if (!chart) throw new Error('chart not rendered');
+    if (format === 'png') {
+      const a = document.createElement('a');
+      a.href = chart.getDataURL({ type: 'png', pixelRatio: 2, backgroundColor: theme.tooltipBg });
+      a.download = `${exportName}.png`;
+      a.click();
+      return undefined;
+    }
+    if (format === 'csv') {
+      const data = readTables();
+      if (data.length === 0) throw new Error('this chart has no data table: only images');
+      for (const table of data) {
+        const name = data.length > 1 ? `${exportName}-${table.name}` : exportName;
+        saveCsv(`${name}.csv`, [table.columns, ...table.rows], EXCEL_FR);
+      }
+      const rows = data.reduce((n, tb) => n + tb.rows.length, 0);
+      void import('../../lib/exportService').then((m) => m.reportExport('csv', exportName, rows));
+      return rows;
+    }
+    const svg = renderChartSvg(chart, theme.tooltipBg);
+    if (format === 'svg') {
+      downloadBlob(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), `${exportName}.svg`);
+    } else {
+      downloadBlob(await svgToPdf(svg, chart.getWidth(), chart.getHeight()), `${exportName}.pdf`);
+    }
+    return undefined;
+  };
+
+  const runExport = async (format: ChartFormat) => {
     setExportOpen(false);
     setExportError(null);
-    const chart = chartRef.current;
-    if (!chart) return;
     try {
-      if (format === 'png') {
-        const a = document.createElement('a');
-        a.href = chart.getDataURL({ type: 'png', pixelRatio: 2, backgroundColor: theme.tooltipBg });
-        a.download = `${exportName}.png`;
-        a.click();
-      } else if (format === 'csv') {
-        for (const table of tables) {
-          const name = tables.length > 1 ? `${exportName}-${table.name}` : exportName;
-          saveCsv(`${name}.csv`, [table.columns, ...table.rows], EXCEL_FR);
-        }
-        const rows = tables.reduce((n, tb) => n + tb.rows.length, 0);
-        void import('../../lib/exportService').then((m) => m.reportExport('csv', exportName, rows));
-      } else {
-        const svg = renderChartSvg(chart, theme.tooltipBg);
-        if (format === 'svg') {
-          downloadBlob(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), `${exportName}.svg`);
-        } else {
-          downloadBlob(await svgToPdf(svg, chart.getWidth(), chart.getHeight()), `${exportName}.pdf`);
-        }
-      }
+      await exportAs(format);
     } catch (e) {
       console.error('Chart export failed', e);
       setExportError(t`The export failed. Try the PNG format.`);
     }
   };
+
+  // Listed for the assistant (dashboardAgent.ts), only on the dashboard itself.
+  useDashboardControls(() => [
+    !embedMode && !reportCapture && shareScope != null && !emptyMessage && {
+      kind: 'chart', id: exportName, title, exportAs, shareUrl: canShare ? buildEmbedUrl(shareScope, exportName) : null,
+      reportState: canAddToReport && addToReport ? chartState ?? {} : null,
+    },
+  ]);
 
   const menuItem = 'py-2';
   const toolbarBtn =

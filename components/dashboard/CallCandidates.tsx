@@ -10,6 +10,7 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { saveCsv } from '../../lib/download';
 import type { EligibilityReason, EligibilityVerdict } from '../../lib/calls/eligibility';
 import { fmtDate } from '../../lib/format';
+import { choiceOption, tableControl, useDashboardControls } from './dashboardControls';
 
 interface RuleView {
   callId: string;
@@ -116,6 +117,15 @@ export const CallCandidates: React.FC<{
     saveCsv(`candidates-${callId.toLowerCase()}.csv`, [head, ...lines],
       { separator: ';', eol: '\r\n', finalEol: true, quoteText: true, bom: true });
   };
+
+  useDashboardControls(() => (error || !rules?.length ? [] : [
+    choiceOption('candidate_call', t`Call`, callId, rules.map((r) => ({ key: r.callId, label: `${r.callId} — ${r.title}` })), setCallId),
+    choiceOption('candidate_verdict', t`Eligibility`, verdict, [
+      { key: '', label: t`Eligible and to check` }, { key: 'eligible', label: t`Eligible` }, { key: 'check', label: t`To check` },
+    ], setVerdict),
+    grades.length > 0 && choiceOption('candidate_grade', t`Grade`, grade, [{ key: '', label: t`All grades` }, ...grades.map((g) => ({ key: g, label: g }))], setGrade),
+    !!candidates && tableControl('call_candidates', t`Candidates`, rows.length, downloadCsv),
+  ]));
 
   if (error) {
     return <p className="flex items-center gap-2 text-[13px] text-red-700 dark:text-red-300"><AlertCircle className="w-4 h-4" /> {error}</p>;

@@ -51,6 +51,11 @@ données à exécuter au déploiement).
   suggéré (aussi sur la fiche d'un chercheur), mentions dans les médias validées ou rejetées, axe stratégique de
   publications confirmé ou corrigé, groupe d'universités paires enregistré, brèves de la lettre d'information générées,
   modifiées et validées. Il ne donne pas d'avis à la place de la personne et n'envoie aucun courriel.
+- **L'assistant règle tout le tableau de bord** : il ouvre les sous-onglets et change les options de l'onglet affiché
+  (tri, cases à cocher, recherche, seuils, labos ajoutés au réseau). Il filtre la liste des publications par revue, pays,
+  labo, équipe, domaine ou ODD, dans son onglet ou par-dessus un graphique, et donne leur nombre. Il télécharge un
+  graphique (PNG, SVG, PDF, CSV) ou un tableau (CSV), dont le contenu ne lui est pas transmis, et copie le lien de la
+  page ou le lien public d'un graphique. Après accord, il ajoute un graphique à un rapport, existant ou nouveau.
 - **L'assistant agit sur l'alignement LDAP** : il change d'onglet, liste les fiches sans uid et leurs candidats et,
   après accord, rattache celles trouvées par courriel ou celles qu'on lui nomme avec leur compte (un doublon du même
   labo ouvre la fusion) ; il liste et applique les champs à reporter depuis le LDAP (un numéro d'agent différent n'est

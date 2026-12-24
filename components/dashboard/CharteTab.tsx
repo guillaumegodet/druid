@@ -26,6 +26,7 @@ import { Button } from '../ui/button';
 import { Card } from '../ui/card';
 import { Input } from '../ui/input';
 import { SectionLabel } from '../ui/section-label';
+import { choiceOption, rangeOption, tableControl, textOption, useDashboardControls } from './dashboardControls';
 
 const PAGE_SIZE = 25;
 
@@ -328,6 +329,12 @@ const SignaturesTable: React.FC<{
     { key: 'nonconf', label: t({ message: `Non-compliant`, context: "plural" }) },
   ];
 
+  useDashboardControls(() => [
+    choiceOption('signature_status', t`Detected signatures`, status, filters, (k) => { setStatus(k); setPage(0); }),
+    textOption('signature_search', t`Search in the signatures`, query, (q) => { setQuery(q); setPage(0); }),
+    tableControl('signatures', t`Detected signatures`, rows.length, downloadCsv),
+  ]);
+
   return (
     <Card className="flex flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
@@ -435,6 +442,10 @@ export const CharteTab: React.FC<{
     () => aggregateCharte(dataset.publications, range, seuil),
     [dataset.publications, range, seuil],
   );
+
+  useDashboardControls(() => [
+    agg.analysable > 0 && rangeOption('charter_threshold', tr`Compliance threshold (%)`, thresholdPct, { min: 0, max: 100, step: 5 }, setSeuilPct),
+  ]);
 
   if (agg.analysable === 0) {
     return (

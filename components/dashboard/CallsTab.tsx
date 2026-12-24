@@ -27,6 +27,7 @@ import { usePageSection } from '../../hooks/usePageAgent';
 import { sendCallFeedback } from '../../lib/calls/feedback';
 import type { AuditOrigin } from '../../lib/auditOrigin';
 import { buildCallOpinionsSection } from './dashboardWriteSections';
+import { choiceOption, textOption, toggleOption, useDashboardControls } from './dashboardControls';
 
 type View = 'calls' | 'researchers' | 'candidates' | 'project';
 
@@ -85,30 +86,22 @@ const CallRow: React.FC<{
   );
 };
 
-const ViewSwitch: React.FC<{ view: View; onChange: (v: View) => void; withCandidates: boolean; withProject: boolean }> = ({ view, onChange, withCandidates, withProject }) => {
-  const { t } = useLingui();
-  const views: [View, string][] = [['calls', t`Calls`], ['researchers', t`Researchers`]];
-  // Candidates by career stage (lot 5): institution right only (D5).
-  if (withCandidates) views.push(['candidates', t`Candidates`]);
-  // « My project » assistant (lot 7): an embedding service and a language model on the server.
-  if (withProject) views.push(['project', t`My project`]);
-  return (
-    <div className="flex items-center gap-1 p-1 rounded-full bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 shadow-soft w-fit">
-      {views.map(([k, label]) => (
-        <button
-          key={k}
-          type="button"
-          onClick={() => onChange(k)}
-          className={`px-4 py-1.5 rounded-full text-[13px] font-semibold transition-colors ${
-            view === k ? 'bg-foreground text-background' : 'text-foreground-secondary hover:text-foreground'
-          }`}
-        >
-          {label}
-        </button>
-      ))}
-    </div>
-  );
-};
+const ViewSwitch: React.FC<{ view: View; onChange: (v: View) => void; views: { key: View; label: string }[] }> = ({ view, onChange, views }) => (
+  <div className="flex items-center gap-1 p-1 rounded-full bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 shadow-soft w-fit">
+    {views.map(({ key: k, label }) => (
+      <button
+        key={k}
+        type="button"
+        onClick={() => onChange(k)}
+        className={`px-4 py-1.5 rounded-full text-[13px] font-semibold transition-colors ${
+          view === k ? 'bg-foreground text-background' : 'text-foreground-secondary hover:text-foreground'
+        }`}
+      >
+        {label}
+      </button>
+    ))}
+  </div>
+);
 
 /**
  * « My project » view (docs/domaines/appels-financement.md): the researcher describes a project, the assistant (mode
@@ -251,6 +244,34 @@ export const CallsTab: React.FC<{
   // Outside the perimeter of the engines: the matches shown say nothing about the coverage of this structure.
   const outsidePerimeter = !!researchers && !inPerimeter(perimeters, { slug, label: structureLabel }, enclosing);
 
+  const views: { key: View; label: string }[] = [
+    { key: 'calls', label: t`Calls` },
+    { key: 'researchers', label: t`Researchers` },
+    // Candidates by career stage (lot 5): institution right only (D5).
+    ...(canUseEstablishmentTools() ? [{ key: 'candidates' as const, label: t`Candidates` }] : []),
+    // « My project » assistant (lot 7): an embedding service and a language model on the server.
+    ...(hasCapability('HAS_CALLS_CHAT') ? [{ key: 'project' as const, label: t`My project` }] : []),
+  ];
+  const inLists = view === 'calls' || view === 'researchers';
+  useDashboardControls(() => (error || !calls ? [] : [
+    choiceOption('calls_view', t`Calls view`, view, views, setView),
+    ...(inLists ? [
+      textOption('calls_search', view === 'calls' ? t`Search a call…` : t`Search a researcher…`, query, setQuery),
+      categories.length > 1 && choiceOption('calls_funder', t`Funder`, category, [
+        { key: '', label: t`All funders` },
+        ...categories.map((c) => ({ key: c, label: FUNDER_CATEGORY_LABELS[c] ? i18n._(FUNDER_CATEGORY_LABELS[c]) : c })),
+      ], (c) => { setCategory(c); setProgrammeId(''); setSubset(''); }),
+      programmeOptions.length > 1 && choiceOption('calls_programme', t`Programme`, programmeId, [
+        { key: '', label: t`All programmes` }, ...programmeOptions.map((p) => ({ key: p.programmeId, label: p.name })),
+      ], (p) => { setProgrammeId(p); setSubset(''); }),
+      subsets.length > 1 && choiceOption('calls_subset', subsetLabels.one, subset, [
+        { key: '', label: subsetLabels.all }, ...subsets.map((s) => ({ key: s, label: s })),
+      ], setSubset),
+      toggleOption('calls_include_closed', t`Include closed calls`, includePast, setIncludePast),
+      view === 'calls' && toggleOption('calls_matched_only', t`Calls with researchers only`, onlyMatched, setOnlyMatched),
+    ] : []),
+  ]));
+
   const onFeedback = async (pairId: string, verdict: FeedbackVerdict, origin?: AuditOrigin) => {
     setBusy(true);
     try {
@@ -308,7 +329,7 @@ export const CallsTab: React.FC<{
       )}
 
       <div className="flex flex-wrap items-center gap-3">
-        <ViewSwitch view={view} onChange={setView} withCandidates={canUseEstablishmentTools()} withProject={hasCapability('HAS_CALLS_CHAT')} />
+        <ViewSwitch view={view} onChange={setView} views={views} />
         {(view === 'calls' || view === 'researchers') && (<>
         <label className="relative">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />

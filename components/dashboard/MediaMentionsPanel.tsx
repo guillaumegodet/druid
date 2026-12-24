@@ -22,6 +22,7 @@ import { usePageSection } from '../../hooks/usePageAgent';
 import { originHeaders, type AuditOrigin } from '../../lib/auditOrigin';
 import { hasCapability } from '../../lib/auth';
 import { buildMentionReviewSection, type MentionDecision } from './dashboardWriteSections';
+import { choiceOption, useDashboardControls } from './dashboardControls';
 
 // Contract of /api/mentions (server.cjs → druid-etl-api → media_watch).
 // Phase 1: read only (auto + validated); the validation queue will come in
@@ -376,6 +377,12 @@ export const MediaMentionsPanel: React.FC<{ slug: string }> = ({ slug }) => {
     ];
     return tabs;
   }, [pendingCount, t]);
+  useDashboardControls(() => [
+    !!apiAvailable && choiceOption('media_view', t`Media presence`, view, [{ key: 'liste', label: t`Mentions` }, { key: 'valider', label: t`To review` }], setView),
+    !loading && view === 'liste' && choiceOption('media_days', t`Period`, days, PERIODS.map((d) => ({ key: d, label: t`${d} days` })), setDays),
+    !loading && view === 'liste' && choiceOption('media_type', t`Media type`, typeFilter,
+      [{ key: '', label: t`All` }, ...typeOptions.map((o) => ({ key: o, label: o }))], setTypeFilter),
+  ]);
 
   useEffect(() => {
     // The same fetch already runs in ReviewQueue (onCountChange) when the queue is mounted — no need
