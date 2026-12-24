@@ -594,7 +594,7 @@ function versionActions(v: ReportVersions): PageAction[] {
     }),
   ];
   if (v.confirmRestore) {
-    const confirm = v.confirmRestore;
+    const openConfirmation = v.confirmRestore;
     actions.push(pageAction({
       name: 'prepare_restore_version',
       label: t`Prepare the restoration of a version`,
@@ -603,7 +603,7 @@ function versionActions(v: ReportVersions): PageAction[] {
       params: versionParam,
       run: async ({ version }) => {
         const g = await found(version, (x) => x.definitionSnapshot != null, 'the content of this version was not kept');
-        confirm(version);
+        openConfirmation(version);
         return { output: { confirming: version, date: when(g) } };
       },
     }));
