@@ -89,13 +89,16 @@ export function buildManualCallsSection(deps: ManualCallsSectionDeps): PageSecti
   };
   const row = (c: ManualCallView) => ({ id: c.callId, title: c.title.slice(0, 150), programme: c.programmeName, deadline: c.deadlines[0] ?? null, status: c.reviewStatus });
   const labels: Record<ReviewStatus, string> = { to_validate: t`to validate`, validated: t`validated`, rejected: t`rejected` };
-  const param = z.string().min(2).max(400).describe('Title or id of the call');
+  const param = z.string().min(2).max(400).describe('Title or id of the call, whatever the filter on display');
   return {
     id: 'manual_calls',
     getContext: () => ({
       filter: deps.filter,
       counts: Object.fromEntries(STATUSES.map((s) => [s, deps.calls.filter((c) => c.reviewStatus === s).length])),
       first_calls: deps.calls.filter((c) => deps.filter === 'all' || c.reviewStatus === deps.filter).slice(0, 8).map(row),
+      // Hidden by the filter, but the actions find them too.
+      other_calls: deps.calls.filter((c) => deps.filter !== 'all' && c.reviewStatus !== deps.filter).slice(0, 8)
+        .map((c) => ({ title: c.title.slice(0, 100), status: c.reviewStatus })),
     }),
     actions: [
       pageAction({

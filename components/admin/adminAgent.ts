@@ -142,7 +142,7 @@ export function buildInstitutionsSection(deps: InstitutionsSectionDeps): PageSec
       pageAction({
         name: 'fill_institution',
         label: t`Fill in an institution`,
-        description: 'Fills in the form of an employing institution: a new one, or an existing one named in `edit`. Never invent an ' +
+        description: 'Fills in the form of an employing institution: a new one, or an existing one named in `edit` (« the UAI code of X is… » edits X). Never invent an ' +
           'identifier: fill only what the user gave. Then save_institution saves it. If a value is invalid, nothing is filled.',
         kind: 'prefill',
         params: z.object({
@@ -151,11 +151,13 @@ export function buildInstitutionsSection(deps: InstitutionsSectionDeps): PageSec
           long_form: text, uai: text.describe('7 digits and a letter'), ror: text, idref: text.describe('IdRef PPN'),
         }),
         run: ({ edit, name, long_form, uai, ror, idref }) => {
+          // The name of an existing institution, given without `edit`, means that one: it never starts a duplicate.
+          const known = !edit && name ? deps.items.find((e) => institutionNameKey(e.name) === institutionNameKey(name)) : undefined;
           const target = edit
             ? deps.items.find((e) => e.name === resolveOne(deps.items.map((x) => x.name), edit, 'institution'))!
-            : edited;
+            : known ?? edited;
           const start = target && target.id !== deps.editing ? institutionDraft(target) : deps.draft;
-          const given = Object.fromEntries(Object.entries({ name, label: long_form, uai, ror, idref }).filter(([, v]) => v !== undefined));
+          const given = Object.fromEntries(Object.entries({ name: known ? undefined : name, label: long_form, uai, ror, idref }).filter(([, v]) => v !== undefined));
           const asked = { ...start, ...given } as InstitutionDraft;
           const next: InstitutionDraft = asked.name.trim() ? normalizeInstitutionInput(asked) : asked;
           const before = { id: deps.editing, draft: deps.draft };

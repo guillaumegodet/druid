@@ -89,6 +89,7 @@ describe('publication list', () => {
     const record = await run(d, 'filter_publications', { journal: 'nature com', country: 'allemagne', lab: 'ls2n', sdg: 13, top_cited: 'top10' });
     expect(d.setListFilters).toHaveBeenLastCalledWith({ sdg: 13, top10: true, country: 'DE', sousStructure: 'LS2N', journal: 'Nature Communications' });
     expect(record.output).toMatchObject({ publications: 42 });
+    expect((await run(d, 'filter_publications', { country: 'Germany' })).output).toMatchObject({ filters: { country: 'DE' } });
     expect((await run(d, 'filter_publications', { journal: 'physical review' })).error).toMatch(/several journal values/);
     expect((await run(d, 'filter_publications', { team: 'inconnue' })).error).toMatch(/known: DUKe, TALN/);
     expect((await run(deps({ filterOptions: () => null }), 'filter_publications', {})).error).toMatch(/still loading/);

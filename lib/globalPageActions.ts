@@ -127,7 +127,7 @@ export function buildGlobalActions(deps: GlobalActionDeps): PageAction[] {
       navigates: true,
       label: t`Open a structure's record`,
       description: 'Opens the record of a structure (lab, team, pole) found by acronym or name. When several match, ' +
-        'nothing is opened and the matches are returned.',
+        'nothing is opened and the matches are returned. Not for the people of a lab: filter the list instead.',
       kind: 'read',
       params: z.object({ structure: z.string().min(2).describe('Acronym or name') }),
       run: ({ structure }) => {

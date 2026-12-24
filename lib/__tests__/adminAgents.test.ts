@@ -78,6 +78,17 @@ describe('institutions', () => {
   });
 });
 
+describe('institution named without `edit`', () => {
+  it('edits the existing one instead of starting a duplicate', async () => {
+    const page = institutionsDeps();
+    const actions = () => buildInstitutionsSection(page.deps()).actions;
+    expect((await call(actions(), 'fill_institution', { name: 'cnrs', uai: '0753639Y' })).output).toMatchObject({ form: 'editing CNRS' });
+    expect(page.state).toMatchObject({ editing: 2, draft: { name: 'CNRS', uai: '0753639Y', ror: '02feahw73' } });
+    await call(actions(), 'fill_institution', { name: 'NANTES U', uai: '0442953W' });
+    expect(page.state).toMatchObject({ editing: 1, draft: { name: 'NANTES U' } });
+  });
+});
+
 describe('order of the sources', () => {
   it('shows the order and its effect without the examples, and keeps the sources left out', async () => {
     const page = sourceOrderDeps();
@@ -192,7 +203,8 @@ describe('calls for proposals', () => {
 
   it('reviews a call; a matched call is not deleted', async () => {
     const page = manualCallsDeps();
-    const { actions } = buildManualCallsSection(page.deps());
+    const { actions, getContext } = buildManualCallsSection(page.deps());
+    expect(getContext!()).toMatchObject({ other_calls: [{ title: 'Trajectoire nationale 2027' }, { title: 'Bourses de mobilité', status: 'rejected' }] });
     await call(actions, 'review_manual_call', { call: 'étoiles montantes', decision: 'validated' });
     expect((await call(actions, 'prepare_delete_manual_call', { call: 'm-2' })).error).toMatch(/only rejected/);
     await call(actions, 'prepare_delete_manual_call', { call: 'Bourses de mobilité' });
