@@ -9,6 +9,9 @@ import {
   isHarvestable,
   toMemberPayload,
 } from './groupDashboardApi';
+import { hasCapability } from '../../lib/auth';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildGroupDashboardSection } from './groupsAgent';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { apiErrorText, translateApiError } from '../../lib/apiErrors';
 import { askConfirm } from '../../lib/confirm';
@@ -89,27 +92,32 @@ export const GroupDashboardSection: React.FC<{
     }
   }, [info, startPolling]);
 
-  const generate = async () => {
+  /** Starts the build; resolves to why it did not start, if so. */
+  const generate = async (from = yearFrom, to = yearTo): Promise<string | null> => {
     setError(null);
     if (harvestable.length === 0) {
-      setError(t`No harvestable member: enter ORCIDs or identify the OpenAlex authors.`);
-      return;
+      const message = t`No harvestable member: enter ORCIDs or identify the OpenAlex authors.`;
+      setError(message);
+      return message;
     }
     setGenerating(true);
     setStatus({ state: 'running', log: [] });
     try {
       const r = await GroupDashboardApi.generate(
-        slug, groupName, members.map(toMemberPayload), yearFrom, yearTo,
+        slug, groupName, members.map(toMemberPayload), from, to,
       );
       if (r.warning) {
         setError(r.warning);
         setGenerating(false);
-        return;
+        return r.warning;
       }
       startPolling();
+      return null;
     } catch (e) {
-      setError(e instanceof Error ? apiErrorText(e) : t`Error at launch`);
+      const message = e instanceof Error ? apiErrorText(e) : t`Error at launch`;
+      setError(message);
       setGenerating(false);
+      return message;
     }
   };
 
@@ -127,6 +135,25 @@ export const GroupDashboardSection: React.FC<{
 
   const lastLog = status?.log?.length ? status.log[status.log.length - 1] : null;
   const running = generating || status?.state === 'running';
+
+  usePageSection(hasCapability('HAS_PAGE_CHAT') ? buildGroupDashboardSection({
+    group: groupName,
+    members,
+    hasDashboard: !!info?.hasDashboard,
+    running,
+    lastBuild: info?.endedAt ?? null,
+    message: error ?? (status?.state === 'error' ? status.error ?? null : lastLog),
+    years: { from: yearFrom, to: yearTo },
+    maxYear: currentYear + 1,
+    build: async (from, to) => {
+      setYearFrom(from);
+      setYearTo(to);
+      const failure = await generate(from, to);
+      if (failure) throw new Error(failure);
+    },
+    openDashboard: () => onOpenDashboard(slug),
+    confirmDelete: () => { void remove(); },
+  }) : null);
 
   return (
     <div className="mt-6 pt-4 border-t border-border">

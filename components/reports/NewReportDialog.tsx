@@ -12,7 +12,6 @@ import type { ReportPeriod } from '../dashboard/report/definition';
 import type { ReportsBackend } from '../dashboard/report/reportsApi';
 import {
   DEFAULT_PERIOD,
-  instantiateReportTemplate,
   datasetPublishers,
   REPORT_TEMPLATES,
   templateById,
@@ -27,6 +26,7 @@ import { countryOptions } from '../dashboard/countryAggregates';
 import { affiliatedPartners } from '../dashboard/report/rorAffiliates';
 import { FUNDER_CATEGORIES, FUNDER_CATEGORY_LABELS } from '../dashboard/fundersAggregates';
 import { loadDashboardDataset } from '../dashboard/useDashboardData';
+import { ALL_YEARS, definitionFromTemplate, reportLang } from './newReport';
 import { PerimetreSelect, PeriodInput, selectCls, StructureSelect, useStructureSlugs } from './ReportControls';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 import { Button } from '../ui/button';
@@ -35,7 +35,6 @@ import { NativeSelect } from '../ui/native-select';
 import { Tooltip } from '../ui/tooltip';
 import { SectionLabel } from '../ui/section-label';
 
-const ALL_YEARS = { start: -Infinity, end: Infinity };
 
 interface NewReportInitial {
   templateId?: string;
@@ -145,16 +144,11 @@ export const NewReportDialog: React.FC<{
       const input = {
         name, slug, period, perimetre, country: country || undefined, partners,
         funderCategory: funderCat || undefined, publisher: publisher || undefined,
-        lang: i18n.locale === 'en' ? 'en' as const : 'fr' as const,
+        lang: reportLang(),
       };
-      let definition;
-      if (instanceTemplate) {
-        const source = await backend.get(instanceTemplate.id);
-        if (!source.definition) throw new Error(source.definitionError ?? '');
-        definition = instantiateReportTemplate(source.definition, instanceTemplate.id, input);
-      } else {
-        definition = template.build(input, { dataset: dataset ?? null, hiddenTabs: tabsHidden[slug] ?? [] });
-      }
+      const definition = await definitionFromTemplate(
+        backend, instanceTemplate ? templateId : template.id, input, { dataset: dataset ?? null, hiddenTabs: tabsHidden[slug] ?? [] },
+      );
       const r = await backend.create(definition);
       onCreated(r.id);
     } catch (e) {

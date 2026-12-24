@@ -2,7 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { Loader2, Search, X, BookOpen } from 'lucide-react';
 import { Researcher } from '../../types';
 import { GristService } from '../../lib/gristService';
+import type { AuditOrigin } from '../../lib/auditOrigin';
+import { hasCapability } from '../../lib/auth';
+import { usePageSection } from '../../hooks/usePageAgent';
 import { AuthorCandidate, GroupDashboardApi } from './groupDashboardApi';
+import { buildAuthorSearchSection } from './groupsAgent';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
@@ -31,14 +35,18 @@ export const AuthorResolveModal: React.FC<{
   const [savingId, setSavingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const search = async (name: string) => {
+  const search = async (name: string, origin?: AuditOrigin): Promise<AuthorCandidate[]> => {
     setLoading(true);
     setError(null);
     try {
-      setCandidates(await GroupDashboardApi.searchAuthors(name, labo || undefined));
+      const found = await GroupDashboardApi.searchAuthors(name, labo || undefined);
+      setCandidates(found);
+      return found;
     } catch (e) {
       setError(e instanceof Error ? apiErrorText(e) : t`Search error`);
       setCandidates(null);
+      if (origin) throw e;
+      return [];
     } finally {
       setLoading(false);
     }
@@ -50,15 +58,16 @@ export const AuthorResolveModal: React.FC<{
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const choose = async (candidate: AuthorCandidate) => {
+  const choose = async (candidate: AuthorCandidate, origin?: AuditOrigin) => {
     if (!researcher.gristRowId) {
       setError(t`Record without a row id — cannot save.`);
+      if (origin) throw new Error('record without a row id: cannot save');
       return;
     }
     setSavingId(candidate.id);
     setError(null);
     try {
-      await GristService.updateResearcherOpenalexId(researcher.gristRowId, candidate.id);
+      await GristService.updateResearcherOpenalexId(researcher.gristRowId, candidate.id, origin);
       onResolved({
         ...researcher,
         identifiers: { ...researcher.identifiers, openalexId: candidate.id },
@@ -66,10 +75,19 @@ export const AuthorResolveModal: React.FC<{
       onClose();
     } catch (e) {
       setError(e instanceof Error ? apiErrorText(e) : t`Save error`);
+      if (origin) throw e;
     } finally {
       setSavingId(null);
     }
   };
+
+  usePageSection(hasCapability('HAS_PAGE_CHAT') ? buildAuthorSearchSection({
+    person: researcher,
+    candidates,
+    loading,
+    search: (name) => { setQuery(name); return search(name, 'assistant'); },
+    choose: (candidate) => choose(candidate, 'assistant'),
+  }) : null);
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }} dismissible={false}>

@@ -354,7 +354,7 @@ export function countActiveFilters(f: PubFilters): number {
 }
 
 /** Distinct values available for each select of the filter panel. */
-interface FilterOptions {
+export interface FilterOptions {
   years: number[];
   pubTypes: string[];
   oaStatuses: string[];
