@@ -12,6 +12,8 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+## [3.14.0] — 2026-12-24
+
 ### Ajouté
 - **L'assistant remplit toute la fiche d'un chercheur** : état civil, emploi (grade, type, ETP), HDR, appartenances
   (ajout, retrait, principale), photo et liens, en plus des identifiants. Il enregistre la fiche après accord, la carte
