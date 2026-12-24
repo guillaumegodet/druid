@@ -29,6 +29,7 @@ import { fmtNumber } from '../../lib/format';
 import { Pager, paginate } from './Pager';
 import { Button } from '../ui/button';
 import { Card } from '../ui/card';
+import { tableControl, useDashboardControls } from './dashboardControls';
 
 const PAGE_SIZE = 25;
 
@@ -259,6 +260,10 @@ export const FundersTab: React.FC<{ dataset: DashboardDataset; range: YearRange 
     );
     saveCsv(`financements_${dataset.slug}_${range.start}-${range.end}.csv`, [header.split(','), ...lines]);
   };
+
+  useDashboardControls(() => [
+    agg.fundedPubs > 0 && tableControl('funded_projects', tr`Most frequent projects and grants`, projects.length, downloadProjectsCsv),
+  ]);
 
   if (agg.fundedPubs === 0) {
     return (

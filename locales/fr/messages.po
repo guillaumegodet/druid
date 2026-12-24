@@ -21032,3 +21032,140 @@ msgstr "{saved} appartenance(s) complétée(s)."
 #: components/researchers/AbesExportModal.tsx:153
 msgid "Records marked, but the ABES tasks could not be closed: {tasksError}"
 msgstr "Fiches marquées, mais les tâches ABES n'ont pas pu être fermées : {tasksError}"
+
+#: components/dashboard/ApcTab.tsx:576
+msgid "Publication charges view"
+msgstr "Vue des frais de publication"
+
+#: components/dashboard/BenchmarkTab.tsx:1168
+msgid "Publications counted"
+msgstr "Publications comptées"
+
+#: components/dashboard/BenchmarkTab.tsx:1171
+msgid "Major field"
+msgstr "Grand domaine"
+
+#: components/dashboard/BenchmarkTab.tsx:1174
+msgid "Weighting of the score"
+msgstr "Pondération du score"
+
+#: components/dashboard/BenchmarkTab.tsx:1177
+msgid "Reference of the score"
+msgstr "Référence du score"
+
+#: components/dashboard/BenchmarkTab.tsx:1178
+msgid "Peer group"
+msgstr "Groupe de pairs"
+
+#: components/dashboard/CallsTab.tsx:253
+msgid "Calls view"
+msgstr "Vue des appels"
+
+#: components/dashboard/CharteTab.tsx:334
+msgid "Search in the signatures"
+msgstr "Rechercher dans les signatures"
+
+#: components/dashboard/CollaborationsTab.tsx:359
+msgid "Collaborations view"
+msgstr "Vue des collaborations"
+
+#: components/dashboard/CountrySection.tsx:98
+#: components/dashboard/NetworkTab.tsx:125
+#: components/dashboard/PairSuggestionsSection.tsx:255
+#: components/dashboard/PairsSection.tsx:244
+#: components/dashboard/PartnerBreakdownSection.tsx:81
+msgid "Exclude large collaborations"
+msgstr "Exclure les grandes collaborations"
+
+#: components/dashboard/InternationalTab.tsx:164
+msgid "International view"
+msgstr "Vue de l'international"
+
+#: components/dashboard/JournalsTab.tsx:165
+msgid "Search a journal, publisher or ISSN"
+msgstr "Rechercher une revue, un éditeur ou un ISSN"
+
+#: components/dashboard/MarketShareSection.tsx:174
+msgid "Selection of the market share"
+msgstr "Sélection de la part de marché"
+
+#: components/dashboard/NetworkTab.tsx:119
+msgid "Minimum publications"
+msgstr "Publications minimum"
+
+#: components/dashboard/NetworkTab.tsx:121
+msgid "Labs added to the network"
+msgstr "Labos ajoutés au réseau"
+
+#: components/dashboard/NewsTab.tsx:418
+#: components/dashboard/PairsSection.tsx:239
+msgid "Sort"
+msgstr "Tri"
+
+#: components/dashboard/NewsTab.tsx:425
+msgid "Open access only"
+msgstr "Accès ouvert seulement"
+
+#: components/dashboard/PairSuggestionsSection.tsx:256
+msgid "Show the suggestions set aside"
+msgstr "Afficher les suggestions écartées"
+
+#: components/dashboard/PairsSection.tsx:242
+msgid "Distant disciplinary profiles only"
+msgstr "Profils disciplinaires éloignés seulement"
+
+#: components/dashboard/SdgTab.tsx:328
+msgid "Goals by team or lab"
+msgstr "Objectifs par équipe ou labo"
+
+#: components/dashboard/StaffSection.tsx:80
+msgid "Staff period: first year"
+msgstr "Période des effectifs : première année"
+
+#: components/dashboard/StaffSection.tsx:81
+msgid "Staff period: last year"
+msgstr "Période des effectifs : dernière année"
+
+#: components/dashboard/TeamsTab.tsx:299
+msgid "Disciplinary profile: view"
+msgstr "Profil disciplinaire : vue"
+
+#: components/dashboard/TeamsTab.tsx:300
+msgid "Disciplinary profile: topics"
+msgstr "Profil disciplinaire : thématiques"
+
+#: components/dashboard/TeamsTab.tsx:301
+msgid "Disciplinary profile: level"
+msgstr "Profil disciplinaire : niveau"
+
+#: components/dashboard/dashboardAgent.ts:318
+msgid "Change an option of the tab"
+msgstr "Changer une option de l'onglet"
+
+#. placeholder {0}: option.label
+#. placeholder {1}: shown || '—'
+#: components/dashboard/dashboardAgent.ts:338
+msgid "{0}: {1}"
+msgstr "{0} : {1}"
+
+#: components/dashboard/dashboardAgent.ts:346
+msgid "Download a chart or a table"
+msgstr "Télécharger un graphique ou un tableau"
+
+#: components/dashboard/dashboardAgent.ts:366
+msgid "Copy the link"
+msgstr "Copier le lien"
+
+#. placeholder {0}: to.name
+#: components/dashboard/dashboardAgent.ts:420
+msgid "New report: {0}"
+msgstr "Nouveau rapport : {0}"
+
+#. placeholder {0}: to.name
+#: components/dashboard/dashboardAgent.ts:420
+msgid "Report: {0}"
+msgstr "Rapport : {0}"
+
+#: components/dashboard/dashboardAgent.ts:431
+msgid "Prepare a PDF report"
+msgstr "Préparer un rapport PDF"

@@ -19,6 +19,7 @@ import {
 import { pairsKpiItems } from './pairsKpis';
 import { EXCEL_FR } from '../../lib/csv';
 import { saveCsv } from '../../lib/download';
+import { choiceOption, tableControl, toggleOption, useDashboardControls } from './dashboardControls';
 import { KpiGrid } from './KpiCards';
 import { PairMatrixChart } from './charts/PairMatrixChart';
 import { helpUrl } from '../../lib/helpLinks';
@@ -57,6 +58,20 @@ export const PairBaseFilters: React.FC<{
     }));
     return out;
   }, [poles]);
+  useDashboardControls(() => [
+    choiceOption<PairRelation>('pairs_relation', t`Which pairs`, relation, [
+      { key: 'lab', label: t`Researchers of different labs` },
+      ...(poleCouples.length > 0 ? [{ key: 'pole' as const, label: t`Researchers of different poles` }] : []),
+      ...poleCouples.map((c) => ({ key: c.value, label: c.label })),
+    ], onRelation),
+    showScope && choiceOption('pairs_scope', t`Scope`, scope, [
+      { key: 'all', label: t`At least one researcher of the structure` }, { key: 'structure', label: t`Both researchers in the structure` },
+    ], onScope),
+    choiceOption('pairs_membership', t`Lab membership of the researchers`, membership, [
+      { key: 'all', label: t`Every lab attribution` }, { key: 'associates', label: t`Labs of the directory (members and associates)` },
+      { key: 'members', label: t`Labs of the directory (members only)` },
+    ], onMembership),
+  ]);
   return (
     <>
       <select className={PAIR_SELECT} value={relation} onChange={(e) => onRelation(e.target.value as PairRelation)} title={t`Which pairs`}>
@@ -218,6 +233,17 @@ export const PairsSection: React.FC<{ slug: string; range: YearRange }> = ({ slu
     else if (sort === 'last') list.sort((x, y) => y.last - x.last || y.shared - x.shared);
     return list;
   }, [tableData, sort]);
+
+  useDashboardControls(() => (data === 'none' ? [] : [
+    choiceOption('pairs_minimum', t`Minimum joint publications`, minShared, [1, 2, 3, 5, 10].map((n) => ({ key: n, label: String(n) })), setMinShared),
+    choiceOption('pairs_sort', t`Sort`, sort, [
+      { key: 'shared', label: t`Joint pubs` }, { key: 'last', label: t`Trend` }, { key: 'distance', label: t`Distance` },
+    ], setSort),
+    toggleOption('pairs_distant_only', t`Distant disciplinary profiles only`, distantOnly, setDistantOnly),
+    toggleOption('pairs_include_phd', t`Include PhD students`, includePhd, setIncludePhd),
+    toggleOption('pairs_exclude_large', t`Exclude large collaborations`, excludeLarge, setExcludeLarge),
+    !!loaded && tableControl('researcher_pairs', t`Researcher pairs`, rows.length, downloadCsv),
+  ]));
 
   if (data === 'none') return <NotInNetwork />;
 

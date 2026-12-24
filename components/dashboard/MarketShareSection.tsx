@@ -20,6 +20,7 @@ import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { Card } from '../ui/card';
 import { NativeSelect } from '../ui/native-select';
+import { choiceOption, multiOption, useDashboardControls } from './dashboardControls';
 
 const DIMENSIONS: { key: MarketDimension; label: MessageDescriptor }[] = [
   { key: 'country', label: msg`Country` },
@@ -166,6 +167,13 @@ export const MarketShareSection: React.FC<{
   }, [selection, index]);
 
   const share = useMemo(() => computeMarketShare(index, effective), [index, effective]);
+
+  useDashboardControls(() => [
+    index.ranking.length > 0 && choiceOption('market_dimension', t`Market share and evolution`, dim,
+      dims.map((d) => ({ key: d.key, label: t(d.label) })), (d) => { setDim(d); setSelection([]); }),
+    index.ranking.length > 0 && multiOption('market_selection', t`Selection of the market share`, effective,
+      index.ranking.map((v) => ({ key: v, label: v })), setSelection),
+  ]);
 
   const dimBtn = (active: boolean) =>
     `pill px-3 py-1 text-xs transition-colors cursor-pointer ${

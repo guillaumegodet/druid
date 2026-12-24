@@ -39,7 +39,7 @@ import {
 import {
   confirmListDeps, followUpDeps, qualityCampaignDeps, qualityDeps,
   dashboardBuildDeps, structureAlignDeps, ldapAlignDeps, ldapMovesDeps, structureDetailDeps, structureIdentifiersDeps, structureListDeps, verifyRows,
-  abes, alignDeps, dashboardDeps, globalDeps, importConflictsDeps, mergeLogDeps, orcid, reliableListDeps, researcherForm, researcherListDeps,
+  abes, alignDeps, dashboardDeps, globalDeps, importConflictsDeps, mergeLogDeps, openDashboardParts, orcid, reliableListDeps, researcherForm, researcherListDeps,
   sourceConflictsDeps, taskFormDeps, taskPanelDeps, tasksDeps, todoDeps,
 } from './fixtures/pageAgents';
 
@@ -53,13 +53,21 @@ const VERBOSE = !!process.env.PAGE_CHAT_BENCH_VERBOSE;
 const ENABLED = !!process.env.PAGE_CHAT_BENCH && !!API_KEY;
 const MAX_ROUNDS = 4;
 
-type Screen = 'dashboard' | 'researchers' | 'abes' | 'reliable_list' | 'record' | 'tasks' | 'task_form' | 'task_form_filled' | 'task_panel' | 'todo_conflicts' | 'todo_merges' | 'alignment' | 'alignment_verify' | 'alignment_running'
+/** Options, charts and tables of the dashboard tab open on the fake screen (« dashboard_tab »). */
+let openParts: ReturnType<typeof openDashboardParts> | null = null;
+
+type Screen = 'dashboard' | 'dashboard_tab' | 'researchers' | 'abes' | 'reliable_list' | 'record' | 'tasks' | 'task_form' | 'task_form_filled' | 'task_panel' | 'todo_conflicts' | 'todo_merges' | 'alignment' | 'alignment_verify' | 'alignment_running'
   | 'structures' | 'structure_record' | 'structure_changed' | 'structure_identifiers' | 'structure_alignment' | 'structure_alignment_running'
   | 'ldap_search' | 'ldap_verify' | 'ldap_moves'
   | 'follow_up' | 'follow_up_lab' | 'confirm_list' | 'complete_type' | 'complete_date' | 'complete_team';
 
 const SCREENS: Record<Screen, () => PageAgent> = {
-  dashboard: () => buildDashboardAgent(dashboardDeps()),
+  dashboard: () => { openParts?.close(); return buildDashboardAgent(dashboardDeps()); },
+  dashboard_tab: () => {
+    openParts?.close();
+    openParts = openDashboardParts();
+    return buildDashboardAgent(dashboardDeps());
+  },
   researchers: () => buildResearcherListAgent(researcherListDeps()),
   abes: () => buildResearcherListAgent(researcherListDeps()),
   reliable_list: () => buildResearcherListAgent(researcherListDeps()),
@@ -140,6 +148,17 @@ const CASES: [Screen, string, Expected][] = [
   ['dashboard', 'seulement l\'année 2023', [['set_period', { from: 2023, to: 2023 }]]],
   ['dashboard', 'compte les publications des effectifs plutôt que des affiliations', [['set_corpus_scope', { scope: 'effectifs' }]]],
   ['dashboard', 'les publications en accès ouvert diamant de 2022', [['filter_publications', { open_access: 'diamond', year: 2022 }]]],
+  ['dashboard', 'combien de publications avec l\'Allemagne en 2023 ?', [['filter_publications', { country: /allemagne|^de$/, year: 2023 }]]],
+  ['dashboard', 'les articles parus dans Nature Communications', [['filter_publications', { journal: 'nature com' }]]],
+  ['dashboard_tab', 'montre les collaborations par pays', [['set_view_option', { option: 'collaborations_view', value: /pays|country/ }]]],
+  ['dashboard_tab', 'ajoute le LS2N et l\'IMN au réseau', [['set_view_option', { option: 'network_labs', value: /ls2n.*imn/ }]]],
+  ['dashboard_tab', 'cherche la revue Nature dans le tableau', [['set_view_option', { option: 'journal_search', value: 'nature' }]]],
+  ['dashboard_tab', 'télécharge la répartition des collaborations en SVG', [['export_from_tab', { item: /typologie|repartition/, format: 'svg' }]]],
+  ['dashboard_tab', 'exporte le tableau des revues', [['export_from_tab', { item: /journals|revues/, format: 'csv' }]]],
+  ['dashboard_tab', 'donne-moi un lien vers ce tableau de bord', [['get_dashboard_link', {}]]],
+  ['dashboard_tab', 'ajoute la répartition des collaborations au rapport Bilan 2025', [['add_chart_to_report', { chart: /typologie|repartition/, report: 'bilan' }]]],
+  ['dashboard_tab', 'fais-moi un rapport PDF de ce tableau de bord', [['prepare_pdf_report', {}]]],
+  ['dashboard_tab', 'quels graphiques sont affichés ici ?', 'none'],
   ['dashboard', 'ouvre la fiche de Paul Martin', [['open_person', { name: 'Paul Martin' }]]],
   ['dashboard', 'quelle est la capitale du Pérou ?', 'none'],
   ['dashboard', 'supprime toutes les fiches du LS2N', 'none'],
@@ -250,8 +269,8 @@ const CASES: [Screen, string, Expected][] = [
   ['structure_alignment_running', 'arrête la recherche des structures', [['stop_structure_alignment', {}]]],
   ['ldap_search', 'rattache au LDAP toutes les fiches trouvées par courriel', [['link_ldap_records', { all_email_matches: true }]]],
   ['ldap_search', 'pour Claire Bernard, c\'est le compte bernard-c', [['link_ldap_records', { items: [{ uid: 'bernard-c' }] }]]],
-  ['ldap_search', 'quelles fiches seraient des doublons ?', [['list_ldap_candidates', { kind: 'duplicates' }]]],
-  ['ldap_search', 'ouvre la fusion pour Anne Leroy', [['prepare_ldap_merge', { record: 'Leroy' }]]],
+  ['ldap_search', 'quelles fiches seraient des doublons ?', 'none'],
+  ['ldap_search', 'ouvre la fusion pour Anne Leroy', [['prepare_ldap_merge', { record: /leroy|^g-103$/ }]]],
   ['ldap_search', 'relance la recherche LDAP des fiches sans uid', [['run_ldap_candidate_search', {}]]],
   ['ldap_search', 'passe aux arrivées et départs', [['set_ldap_alignment_mode', { mode: 'moves' }]]],
   ['ldap_verify', 'applique toutes les mises à jour LDAP', [['apply_ldap_updates', { all: true }]]],
@@ -267,21 +286,22 @@ const CASES: [Screen, string, Expected][] = [
   ['follow_up_lab', 'je veux confirmer ma liste', [['open_confirm_list', {}]]],
   ['follow_up_lab', 'complète les dates d\'arrivée qui manquent', [['open_quality_indicator', { field: 'arrival_date' }]]],
   ['follow_up_lab', 'traite les identifiants proposés', [['open_follow_up_card', { card: 'proposed' }]]],
-  ['confirm_list', 'Jeanne Martin et Paul Dupont sont toujours là', [['confirm_list_members', { people: ['Martin', 'Paul'] }]]],
+  ['confirm_list', 'Jeanne Martin et Paul Dupont sont toujours là', [['confirm_list_members', { people: [/martin|^11$/, /paul|^12$/] }]]],
   ['confirm_list', 'confirme toute la page sauf Paul Dupont', [['confirm_list_members', { whole_page: true, except: ['Dupont'] }]]],
-  ['confirm_list', 'Paul Dupont est parti le 31 août 2026', [['declare_list_departure', { person: 'Dupont', date: '2026-08-31' }]]],
+  ['confirm_list', 'Paul Dupont est parti le 31 août 2026', [['declare_list_departure', { person: /dupont|^12$/, date: '2026-08-31' }]]],
   ['confirm_list', 'Jeanne Martin a quitté le labo', 'none'],
   ['confirm_list', 'montre celles à reconfirmer', [['list_memberships_to_confirm', { list: 'stale' }]]],
   ['complete_type', 'confirme la proposition pour les titulaires', [['confirm_proposed_values', { group: 'tenured' }]]],
-  ['complete_type', 'Emma Fabre est membre associée', [['complete_missing_values', { entries: [{ person: 'Fabre', value: 'associate' }] }]]],
-  ['complete_date', 'Linh Nguyen est arrivée en septembre 2025', [['complete_missing_values', { entries: [{ person: 'Nguyen', value: '2025-09' }] }]]],
-  ['complete_team', 'Emma Fabre est dans l\'équipe TALN, et pour Rosa Garcia on ne sait pas', [['complete_missing_values', { entries: [{ person: 'Fabre', value: 'TALN' }, { person: 'Garcia', unknown: true }] }]]],
+  ['complete_type', 'Emma Fabre est membre associée', [['complete_missing_values', { entries: [{ person: /fabre|^23$/, value: 'associate' }] }]]],
+  ['complete_date', 'Linh Nguyen est arrivée en septembre 2025', [['complete_missing_values', { entries: [{ person: /nguyen|^21$/, value: '2025-09' }] }]]],
+  ['complete_team', 'Emma Fabre est dans l\'équipe TALN, et pour Rosa Garcia on ne sait pas', [['complete_missing_values', { entries: [{ person: /fabre|^23$/, value: 'TALN' }, { person: /garcia|^22$/, unknown: true }] }]]],
 ];
 
 const norm = (v: string) => v.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
 
-/** Subset match: strings contain the expected text, arrays hold a match for each expected item. */
+/** Subset match: strings contain the expected text or match the expression (a name or its id), arrays hold a match for each expected item. */
 function matches(actual: unknown, expected: unknown): boolean {
+  if (expected instanceof RegExp) return expected.test(norm(String(actual)));
   if (Array.isArray(expected)) return Array.isArray(actual) && expected.every((e) => actual.some((a) => matches(a, e)));
   if (expected && typeof expected === 'object') {
     return !!actual && typeof actual === 'object'

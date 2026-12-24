@@ -344,10 +344,11 @@ export function buildConfirmListSection(deps: ConfirmListSectionDeps): PageSecti
       pageAction({
         name: 'declare_list_departure',
         label: t`Declare a departure`,
-        description: 'Declares that a person of the list left the lab: ends the membership on the date given by the user. ' +
-          'Without a date in the message, ask for it: never guess it.',
+        description: 'Declares that a person of the list left the lab: ends the membership on the date the user wrote. ' +
+          'When the message gives no date (« X a quitté le labo »), do not call this: ask when the person left. Never deduce the ' +
+          'date from the list or from today.',
         kind: 'write',
-        params: z.object({ person: z.string().max(120).describe('Name or id'), date: z.string().max(10).describe('YYYY, YYYY-MM or YYYY-MM-DD') }),
+        params: z.object({ person: z.string().max(120).describe('Name or id'), date: z.string().max(10).describe('Date written by the user: YYYY, YYYY-MM or YYYY-MM-DD') }),
         check: ({ date }) => { free(); endOf(date); },
         preview: async ({ person, date }) => {
           const x = rowOf(await loaded(), person, ABSENT);

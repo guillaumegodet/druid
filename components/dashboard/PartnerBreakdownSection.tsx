@@ -14,6 +14,7 @@ import { doiUrl } from '../../lib/doi';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
 import { fmtNumber } from '../../lib/format';
 import { Card } from '../ui/card';
+import { choiceOption, toggleOption, useDashboardControls } from './dashboardControls';
 
 /** « grande collaboration » threshold (ALICE/CMS hyper-authorship…) — cf. plan §4, to be tuned with use. */
 const HYPER_AUTHORED_THRESHOLD = 50;
@@ -74,6 +75,11 @@ export const PartnerBreakdownSection: React.FC<{
     [entries, currentKey],
   );
   const keyByName = useMemo(() => new Map(entries.map((e) => [e.name, e.key])), [entries]);
+
+  useDashboardControls(() => [
+    entries.length > 0 && choiceOption('partner_university', t`By university`, currentKey ?? '', entries.map((e) => ({ key: e.key, label: e.name })), setCurrentKey),
+    hasAuthorCount && (entries.length > 0 || excludeHyper) && toggleOption('partners_exclude_large', t`Exclude large collaborations`, excludeHyper, setExcludeHyper),
+  ]);
 
   // Falls back to `null` only if the emptiness is not caused by excludeHyper: otherwise the
   // « Exclure les grandes collaborations » checkbox (just below) vanished with everything else,
