@@ -36,6 +36,9 @@ import { Card } from '../ui/card';
 import { Input } from '../ui/input';
 import { NativeSelect } from '../ui/native-select';
 import { Textarea } from '../ui/textarea';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { hasCapability } from '../../lib/auth';
+import { buildNewsletterEntrySection } from './dashboardWriteSections';
 import { choiceOption, tableControl, textOption, toggleOption, useDashboardControls } from './dashboardControls';
 
 // « Publications » / « Médias » toggle of the « Veille » tab (live OpenAlex monitoring
@@ -477,6 +480,9 @@ export const NewsTab: React.FC<{ dataset: DashboardDataset; slug: string }> = ({
   useEffect(() => {
     if (postItem) postRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, [postItem]);
+
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && !showNewsletter && mode === 'pubs' && !staticFeed && !loading
+    ? buildNewsletterEntrySection(() => setShowNewsletter(true)) : null);
 
   if (showNewsletter) {
     return (

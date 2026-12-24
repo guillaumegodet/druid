@@ -20049,6 +20049,296 @@ msgstr "Prefill the employment"
 msgid "employment prefilled — not saved"
 msgstr "employment prefilled — not saved"
 
+#: components/groups/groupsAgent.ts:81
+msgid "Which groups have no member?"
+msgstr "Which groups have no member?"
+
+#: components/groups/groupsAgent.ts:81
+msgid "Create a group with the people I name"
+msgstr "Create a group with the people I name"
+
+#: components/groups/groupsAgent.ts:85
+msgid "Search for a group"
+msgstr "Search for a group"
+
+#: components/groups/groupsAgent.ts:93
+msgid "groups filtered"
+msgstr "groups filtered"
+
+#: components/groups/groupsAgent.ts:98
+msgid "Open a group"
+msgstr "Open a group"
+
+#: components/groups/groupsAgent.ts:114
+msgid "group {name} opened"
+msgstr "group {name} opened"
+
+#: components/groups/groupsAgent.ts:121
+msgid "Create a group"
+msgstr "Create a group"
+
+#: components/groups/groupsAgent.ts:128
+msgid "New group « {name} », kept once it has a member"
+msgstr "New group « {name} », kept once it has a member"
+
+#: components/groups/groupsAgent.ts:141
+msgid "Add members to a group"
+msgstr "Add members to a group"
+
+#. placeholder {0}: already.length
+#: components/groups/groupsAgent.ts:151
+msgid "already in it: {0}"
+msgstr "already in it: {0}"
+
+#: components/groups/groupsAgent.ts:163
+msgid "Remove members from a group"
+msgstr "Remove members from a group"
+
+#: components/groups/groupsAgent.ts:172
+msgid "Group « {name} »: no member left, it will disappear"
+msgstr "Group « {name} »: no member left, it will disappear"
+
+#: components/groups/groupsAgent.ts:183
+msgid "Identify an OpenAlex author"
+msgstr "Identify an OpenAlex author"
+
+#: components/groups/groupsAgent.ts:198
+msgid "Prepare the deletion of a group"
+msgstr "Prepare the deletion of a group"
+
+#: components/groups/groupsAgent.ts:239
+msgid "Build the dashboard of the group"
+msgstr "Build the dashboard of the group"
+
+#: components/groups/groupsAgent.ts:256
+msgid "Members harvested: {harvestable}, publications {from}–{to}"
+msgstr "Members harvested: {harvestable}, publications {from}–{to}"
+
+#: components/groups/groupsAgent.ts:257
+msgid "Left out, without ORCID or OpenAlex profile: {left}"
+msgstr "Left out, without ORCID or OpenAlex profile: {left}"
+
+#: components/groups/groupsAgent.ts:271
+msgid "Open the dashboard of the group"
+msgstr "Open the dashboard of the group"
+
+#. placeholder {0}: deps.group
+#: components/groups/groupsAgent.ts:275
+msgid "dashboard of {0}"
+msgstr "dashboard of {0}"
+
+#: components/groups/groupsAgent.ts:278
+msgid "Prepare the deletion of the dashboard"
+msgstr "Prepare the deletion of the dashboard"
+
+#: components/groups/groupsAgent.ts:328
+msgid "Search the OpenAlex profiles"
+msgstr "Search the OpenAlex profiles"
+
+#: components/groups/groupsAgent.ts:336
+msgid "Associate the OpenAlex profile"
+msgstr "Associate the OpenAlex profile"
+
+#: components/reports/ReportEditor.tsx:282
+msgid "The report was changed since: undo this change by hand."
+msgstr "The report was changed since: undo this change by hand."
+
+#. placeholder {0}: p.lastYears
+#: components/reports/reportsAgent.ts:30
+msgid "last {0} years"
+msgstr "last {0} years"
+
+#: components/reports/reportsAgent.ts:30
+msgid "(current year included)"
+msgstr "(current year included)"
+
+#: components/reports/reportsAgent.ts:88
+msgid "List the reports"
+msgstr "List the reports"
+
+#: components/reports/reportsAgent.ts:95
+msgid "reports listed"
+msgstr "reports listed"
+
+#: components/reports/reportsAgent.ts:103
+msgid "Open a report"
+msgstr "Open a report"
+
+#. placeholder {0}: found.name
+#: components/reports/reportsAgent.ts:110
+msgid "report {0} opened"
+msgstr "report {0} opened"
+
+#: components/reports/reportsAgent.ts:116
+msgid "Create a report"
+msgstr "Create a report"
+
+#. placeholder {0}: def.blocks.length
+#: components/reports/reportsAgent.ts:125
+msgid "blocks: {0}"
+msgstr "blocks: {0}"
+
+#: components/reports/reportsAgent.ts:137
+#: components/reports/reportsAgent.ts:676
+msgid "Duplicate a report"
+msgstr "Duplicate a report"
+
+#: components/reports/reportsAgent.ts:151
+msgid "Prepare the deletion of a report"
+msgstr "Prepare the deletion of a report"
+
+#: components/reports/reportsAgent.ts:173
+msgid "Create a report on my lab over the last five years"
+msgstr "Create a report on my lab over the last five years"
+
+#: components/reports/reportsAgent.ts:173
+msgid "Open my latest report"
+msgstr "Open my latest report"
+
+#: components/reports/reportsAgent.ts:353
+msgid "Content"
+msgstr "Content"
+
+#: components/reports/reportsAgent.ts:354
+msgid "Note"
+msgstr "Note"
+
+#: components/reports/reportsAgent.ts:356
+msgid "Settings"
+msgstr "Settings"
+
+#: components/reports/reportsAgent.ts:357
+msgid "In the PDF"
+msgstr "In the PDF"
+
+#: components/reports/reportsAgent.ts:357
+#: components/reports/reportsAgent.ts:527
+#: components/reports/reportsAgent.ts:621
+#: components/reports/reportsAgent.ts:621
+msgid "No"
+msgstr "No"
+
+#: components/reports/reportsAgent.ts:357
+#: components/reports/reportsAgent.ts:527
+#: components/reports/reportsAgent.ts:621
+#: components/reports/reportsAgent.ts:621
+msgid "Yes"
+msgstr "Yes"
+
+#: components/reports/reportsAgent.ts:363
+msgid "List what a report can show"
+msgstr "List what a report can show"
+
+#: components/reports/reportsAgent.ts:377
+msgid "Change the scope of the report"
+msgstr "Change the scope of the report"
+
+#: components/reports/reportsAgent.ts:387
+msgid "scope of the report changed"
+msgstr "scope of the report changed"
+
+#: components/reports/reportsAgent.ts:391
+msgid "Add blocks to the report"
+msgstr "Add blocks to the report"
+
+#: components/reports/reportsAgent.ts:409
+msgid "blocks added"
+msgstr "blocks added"
+
+#: components/reports/reportsAgent.ts:414
+msgid "Change a block of the report"
+msgstr "Change a block of the report"
+
+#: components/reports/reportsAgent.ts:429
+msgid "block changed"
+msgstr "block changed"
+
+#: components/reports/reportsAgent.ts:434
+msgid "Move blocks of the report"
+msgstr "Move blocks of the report"
+
+#: components/reports/reportsAgent.ts:445
+msgid "To the end"
+msgstr "To the end"
+
+#: components/reports/reportsAgent.ts:445
+msgid "To the start"
+msgstr "To the start"
+
+#. placeholder {0}: clip(deps.blockLabel(blockNamed(after)), 80)
+#: components/reports/reportsAgent.ts:445
+msgid "After « {0} »"
+msgstr "After « {0} »"
+
+#: components/reports/reportsAgent.ts:454
+msgid "blocks moved"
+msgstr "blocks moved"
+
+#: components/reports/reportsAgent.ts:459
+msgid "Remove blocks from the report"
+msgstr "Remove blocks from the report"
+
+#: components/reports/reportsAgent.ts:467
+msgid "blocks removed"
+msgstr "blocks removed"
+
+#: components/reports/reportsAgent.ts:481
+msgid "Write an AI text of the report"
+msgstr "Write an AI text of the report"
+
+#: components/reports/reportsAgent.ts:489
+msgid "The current text will be replaced"
+msgstr "The current text will be replaced"
+
+#: components/reports/reportsAgent.ts:531
+msgid "Template of the instance"
+msgstr "Template of the instance"
+
+#: components/reports/reportsAgent.ts:569
+msgid "List the versions of the report"
+msgstr "List the versions of the report"
+
+#: components/reports/reportsAgent.ts:585
+msgid "Download the PDF of a version"
+msgstr "Download the PDF of a version"
+
+#: components/reports/reportsAgent.ts:600
+msgid "Prepare the restoration of a version"
+msgstr "Prepare the restoration of a version"
+
+#: components/reports/reportsAgent.ts:615
+msgid "Share the PDF of a version"
+msgstr "Share the PDF of a version"
+
+#. placeholder {0}: when(g)
+#: components/reports/reportsAgent.ts:621
+msgid "PDF of {0} shared with the readers"
+msgstr "PDF of {0} shared with the readers"
+
+#: components/reports/reportsAgent.ts:646
+msgid "Read the blocks of the report"
+msgstr "Read the blocks of the report"
+
+#: components/reports/reportsAgent.ts:659
+msgid "Generate the PDF of the report"
+msgstr "Generate the PDF of the report"
+
+#: components/reports/reportsAgent.ts:686
+msgid "Back to my reports"
+msgstr "Back to my reports"
+
+#: components/reports/reportsAgent.ts:712
+msgid "Add a section on open access with its charts"
+msgstr "Add a section on open access with its charts"
+
+#: components/reports/reportsAgent.ts:712
+msgid "Limit the report to the last three years"
+msgstr "Limit the report to the last three years"
+
+#: components/reports/reportsAgent.ts:713
+msgid "Summarise what this report contains"
+msgstr "Summarise what this report contains"
+
 #: components/researchers/researcherDetailAgent.ts:174
 msgid "Prefill a membership"
 msgstr "Prefill a membership"
@@ -21529,3 +21819,131 @@ msgstr "Report: {0}"
 #: components/dashboard/dashboardAgent.ts:431
 msgid "Prepare a PDF report"
 msgstr "Prepare a PDF report"
+
+#: components/dashboard/dashboardWriteSections.ts:69
+msgid "List the matched calls"
+msgstr "List the matched calls"
+
+#: components/dashboard/dashboardWriteSections.ts:85
+msgid "Give an opinion on a call"
+msgstr "Give an opinion on a call"
+
+#. placeholder {0}: callOpinionLabel(opinion)
+#. placeholder {0}: pairOpinionLabel(opinion)
+#: components/dashboard/dashboardWriteSections.ts:105
+#: components/dashboard/dashboardWriteSections.ts:181
+msgid "Opinion recorded: {0}"
+msgstr "Opinion recorded: {0}"
+
+#: components/dashboard/dashboardWriteSections.ts:140
+msgid "List the suggested pairs"
+msgstr "List the suggested pairs"
+
+#: components/dashboard/dashboardWriteSections.ts:159
+msgid "Give an opinion on a pair"
+msgstr "Give an opinion on a pair"
+
+#: components/dashboard/dashboardWriteSections.ts:181
+msgid "Opinion withdrawn"
+msgstr "Opinion withdrawn"
+
+#: components/dashboard/dashboardWriteSections.ts:225
+msgid "Approve"
+msgstr "Approve"
+
+#: components/dashboard/dashboardWriteSections.ts:225
+msgid "Back to the queue"
+msgstr "Back to the queue"
+
+#: components/dashboard/dashboardWriteSections.ts:232
+msgid "List the mentions to review"
+msgstr "List the mentions to review"
+
+#: components/dashboard/dashboardWriteSections.ts:247
+msgid "Review mentions"
+msgstr "Review mentions"
+
+#: components/dashboard/dashboardWriteSections.ts:266
+msgid "{saved} mention(s) reviewed"
+msgstr "{saved} mention(s) reviewed"
+
+#: components/dashboard/dashboardWriteSections.ts:332
+msgid "List the classified publications"
+msgstr "List the classified publications"
+
+#: components/dashboard/dashboardWriteSections.ts:363
+msgid "Review the axis of publications"
+msgstr "Review the axis of publications"
+
+#: components/dashboard/dashboardWriteSections.ts:374
+msgid "decision withdrawn"
+msgstr "decision withdrawn"
+
+#: components/dashboard/dashboardWriteSections.ts:380
+msgid "{saved} classification(s) reviewed"
+msgstr "{saved} classification(s) reviewed"
+
+#: components/dashboard/dashboardWriteSections.ts:409
+msgid "Choose the peer universities"
+msgstr "Choose the peer universities"
+
+#. placeholder {0}: unique.length
+#: components/dashboard/dashboardWriteSections.ts:427
+msgid "peer universities: {0}"
+msgstr "peer universities: {0}"
+
+#: components/dashboard/dashboardWriteSections.ts:432
+msgid "Save the peer group"
+msgstr "Save the peer group"
+
+#: components/dashboard/dashboardWriteSections.ts:443
+msgid "Peer group « {name} » saved"
+msgstr "Peer group « {name} » saved"
+
+#: components/dashboard/dashboardWriteSections.ts:472
+msgid "Open the newsletter"
+msgstr "Open the newsletter"
+
+#: components/dashboard/dashboardWriteSections.ts:478
+msgid "Newsletter opened"
+msgstr "Newsletter opened"
+
+#: components/dashboard/dashboardWriteSections.ts:493
+msgid "List the briefs"
+msgstr "List the briefs"
+
+#: components/dashboard/dashboardWriteSections.ts:509
+msgid "Generate the briefs"
+msgstr "Generate the briefs"
+
+#: components/dashboard/dashboardWriteSections.ts:515
+msgid "One call to the language model per publication without a brief; a few seconds each."
+msgstr "One call to the language model per publication without a brief; a few seconds each."
+
+#: components/dashboard/dashboardWriteSections.ts:516
+msgid "The briefs already there are kept."
+msgstr "The briefs already there are kept."
+
+#: components/dashboard/dashboardWriteSections.ts:520
+msgid "{created} brief(s) generated"
+msgstr "{created} brief(s) generated"
+
+#: components/dashboard/dashboardWriteSections.ts:525
+msgid "Edit a brief"
+msgstr "Edit a brief"
+
+#: components/dashboard/dashboardWriteSections.ts:537
+msgid "Headline"
+msgstr "Headline"
+
+#: components/dashboard/dashboardWriteSections.ts:544
+msgid "Brief edited"
+msgstr "Brief edited"
+
+#: components/dashboard/dashboardWriteSections.ts:549
+msgid "Review briefs"
+msgstr "Review briefs"
+
+#: components/dashboard/dashboardWriteSections.ts:567
+msgid "{saved} brief(s) reviewed"
+msgstr "{saved} brief(s) reviewed"

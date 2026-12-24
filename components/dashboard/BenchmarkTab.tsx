@@ -48,6 +48,9 @@ import { fmtDate, fmtNumber } from '../../lib/format';
 import { Card } from '../ui/card';
 import { Input } from '../ui/input';
 import { NativeSelect } from '../ui/native-select';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { hasCapability } from '../../lib/auth';
+import { buildPeerUniversitiesSection } from './dashboardWriteSections';
 
 
 /** Short HTML ordinal for ECharts tooltips (« 42<sup>e</sup> » / « 42<sup>nd</sup> »). */
@@ -1160,6 +1163,12 @@ export const BenchmarkTab: React.FC<{ dataset: DashboardDataset; range: YearRang
     [peerTopicData, dataset.publications, range, ownRor],
   );
 
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && dataset.benchmark && leiden ? buildPeerUniversitiesSection({
+    peers: leiden.peers.filter((p) => p.ror && p.ror !== ownRor).map((p) => ({ ror: p.ror!, name: p.university ?? p.ror! })),
+    selected: selectedPeerRors, setSelected: setSelectedPeerRors,
+    groups: [...predefinedPeerGroups.map((g) => ({ name: g.label, rors: g.rors })), ...savedPeerGroups],
+    saved: savedPeerGroups, save: saveCurrentPeerGroup,
+  }) : null);
   useDashboardControls(() => {
     if (!dataset.benchmark || !leiden) return [];
     const preset = Object.entries(LEIDEN_WEIGHT_PRESETS)

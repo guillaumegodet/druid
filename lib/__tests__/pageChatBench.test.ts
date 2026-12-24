@@ -13,6 +13,13 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { buildDashboardAgent } from '../../components/dashboard/dashboardAgent';
+import {
+  buildAxisReviewSection, buildCallOpinionsSection, buildMentionReviewSection, buildNewsletterSection, buildPairOpinionsSection,
+  buildPeerUniversitiesSection,
+} from '../../components/dashboard/dashboardWriteSections';
+import {
+  axisReviewDeps, callOpinionsDeps, mentionReviewDeps, newsletterDeps, pairOpinionsDeps, peerUniversitiesDeps,
+} from './fixtures/dashboardWrites';
 import { buildResearcherDetailAgent } from '../../components/researchers/researcherDetailAgent';
 import { buildResearcherListAgent } from '../../components/researchers/researcherListAgent';
 import { buildTasksAgent } from '../../components/researchers/tasksAgent';
@@ -35,6 +42,11 @@ import {
 import type { AhEntry } from '../affiliationHistory';
 import { buildCareerPathSection, buildSuggestionsSection } from '../../components/researchers/recordSectionsAgent';
 import { buildReliableListSection } from '../../components/researchers/reliableListAgent';
+import { buildAuthorSearchSection, buildGroupDashboardSection, buildGroupsAgent } from '../../components/groups/groupsAgent';
+import { buildReportEditorAgent, buildReportsListAgent } from '../../components/reports/reportsAgent';
+import {
+  authorSearchDeps, groupDashboardDeps, groupsDeps, reportEditor, reportsListDeps,
+} from './fixtures/reportsAndGroups';
 import { buildTaskFormSection } from '../../components/researchers/taskFormAgent';
 import { buildTaskPanelSection } from '../../components/researchers/taskPanelAgent';
 import { buildMergeLogSection, buildTodoAgent, buildTodoTabsSection } from '../../components/researchers/todoAgent';
@@ -66,10 +78,11 @@ const MAX_ROUNDS = 4;
 /** Options, charts and tables of the dashboard tab open on the fake screen (« dashboard_tab »). */
 let openParts: ReturnType<typeof openDashboardParts> | null = null;
 
-type Screen = 'dashboard' | 'dashboard_tab' | 'researchers' | 'abes' | 'reliable_list' | 'record' | 'tasks' | 'task_form' | 'task_form_filled' | 'task_panel' | 'todo_conflicts' | 'todo_merges' | 'alignment' | 'alignment_verify' | 'alignment_running'
+type Screen = 'groups' | 'group_open' | 'author_search' | 'reports' | 'report' | 'dashboard' | 'dashboard_tab' | 'researchers' | 'abes' | 'reliable_list' | 'record' | 'tasks' | 'task_form' | 'task_form_filled' | 'task_panel' | 'todo_conflicts' | 'todo_merges' | 'alignment' | 'alignment_verify' | 'alignment_running'
   | 'structures' | 'structure_record' | 'structure_changed' | 'structure_identifiers' | 'structure_alignment' | 'structure_alignment_running'
   | 'admin_console' | 'admin_rights' | 'admin_media' | 'admin_institutions' | 'admin_calls' | 'admin_call_editor' | 'admin_sources' | 'admin_establishment'
   | 'ldap_search' | 'ldap_verify' | 'ldap_moves'
+  | 'dash_calls' | 'dash_pairs' | 'dash_mentions' | 'dash_axes' | 'dash_peers' | 'dash_newsletter'
   | 'follow_up' | 'follow_up_lab' | 'confirm_list' | 'complete_type' | 'complete_date' | 'complete_team';
 
 const SCREENS: Record<Screen, () => PageAgent> = {
@@ -79,6 +92,12 @@ const SCREENS: Record<Screen, () => PageAgent> = {
     openParts = openDashboardParts();
     return buildDashboardAgent(dashboardDeps());
   },
+  dash_calls: () => { openParts?.close(); return buildDashboardAgent(dashboardDeps()); },
+  dash_pairs: () => { openParts?.close(); return buildDashboardAgent(dashboardDeps()); },
+  dash_mentions: () => { openParts?.close(); return buildDashboardAgent(dashboardDeps()); },
+  dash_axes: () => { openParts?.close(); return buildDashboardAgent(dashboardDeps()); },
+  dash_peers: () => { openParts?.close(); return buildDashboardAgent(dashboardDeps()); },
+  dash_newsletter: () => { openParts?.close(); return buildDashboardAgent(dashboardDeps()); },
   researchers: () => buildResearcherListAgent(researcherListDeps()),
   abes: () => buildResearcherListAgent(researcherListDeps()),
   reliable_list: () => buildResearcherListAgent(researcherListDeps()),
@@ -109,6 +128,11 @@ const SCREENS: Record<Screen, () => PageAgent> = {
   ldap_search: () => buildLdapAlignAgent(ldapAlignDeps('search').deps()),
   ldap_verify: () => buildLdapAlignAgent(ldapAlignDeps('verify').deps()),
   ldap_moves: () => buildLdapAlignAgent(ldapAlignDeps('moves').deps()),
+  groups: () => buildGroupsAgent(groupsDeps()),
+  group_open: () => buildGroupsAgent(groupsDeps({ open: 'Conseil scientifique' })),
+  author_search: () => buildGroupsAgent(groupsDeps({ open: 'Conseil scientifique' })),
+  reports: () => buildReportsListAgent(reportsListDeps()),
+  report: () => buildReportEditorAgent(reportEditor().deps()),
   follow_up: () => buildFollowUpAgent(followUpDeps().deps()),
   follow_up_lab: () => buildFollowUpAgent(followUpDeps('LS2N').deps()),
   confirm_list: () => buildFollowUpAgent(followUpDeps('LS2N').deps()),
@@ -146,8 +170,16 @@ const SECTIONS: Partial<Record<Screen, () => PageSection[]>> = {
   todo_merges: () => [buildMergeLogSection(mergeLogDeps().deps())],
   structure_identifiers: () => [buildStructureIdentifiersSection(structureIdentifiersDeps().deps())!],
   structure_alignment: () => [buildDashboardBuildSection(dashboardBuildDeps().deps)],
+  group_open: () => [buildGroupDashboardSection(groupDashboardDeps())],
+  author_search: () => [buildGroupDashboardSection(groupDashboardDeps()), buildAuthorSearchSection(authorSearchDeps())],
   ldap_moves: () => [buildLdapMovesSection(ldapMovesDeps().deps())],
   follow_up_lab: labSections,
+  dash_calls: () => [buildCallOpinionsSection(callOpinionsDeps())],
+  dash_pairs: () => [buildPairOpinionsSection(pairOpinionsDeps())],
+  dash_mentions: () => [buildMentionReviewSection(mentionReviewDeps())],
+  dash_axes: () => [buildAxisReviewSection(axisReviewDeps())],
+  dash_peers: () => [buildPeerUniversitiesSection(peerUniversitiesDeps())],
+  dash_newsletter: () => [buildNewsletterSection(newsletterDeps())],
   confirm_list: () => [...labSections(), buildConfirmListSection(confirmListDeps().deps())],
   complete_type: () => [...labSections(), buildQualityCampaignSection(qualityCampaignDeps().deps())],
   complete_date: () => [...labSections(), buildQualityCampaignSection(qualityCampaignDeps('arrival_date').deps())],
@@ -179,6 +211,21 @@ const CASES: [Screen, string, Expected][] = [
   ['dashboard', 'seulement l\'année 2023', [['set_period', { from: 2023, to: 2023 }]]],
   ['dashboard', 'compte les publications des effectifs plutôt que des affiliations', [['set_corpus_scope', { scope: 'effectifs' }]]],
   ['dashboard', 'les publications en accès ouvert diamant de 2022', [['filter_publications', { open_access: 'diamond', year: 2022 }]]],
+  ['dash_calls', 'l\'appel sur les batteries n\'est pas pertinent', [['give_call_opinion', { opinion: 'not_relevant' }]]],
+  ['dash_calls', 'Jeanne Martin candidate déjà à l\'appel sur l\'IA de confiance', [['give_call_opinion', { researcher: 'martin', opinion: 'already_applying' }]]],
+  ['dash_calls', 'quels appels ont été trouvés pour Luc Leroy ?', [['list_call_matches', { researcher: 'leroy' }]]],
+  ['dash_pairs', 'Jeanne Martin et Luc Leroy se connaissent déjà', [['give_pair_opinion', { opinion: 'already_in_contact' }]]],
+  ['dash_pairs', 'quels binômes sont suggérés ?', [['list_suggested_pairs', {}]]],
+  ['dash_mentions', 'rejette la mention sur les résultats du Loto', [['review_mentions', { decision: 'reject' }]]],
+  ['dash_mentions', 'quelles mentions restent à valider ?', [['list_mentions_to_review', {}]]],
+  ['dash_axes', 'quels classements sont les plus douteux ?', [['list_axis_classification', {}]]],
+  ['dash_axes', 'corrige l\'axe de « Solid batteries » en Énergie', [['review_axes', { entries: [{ decision: 'correct' }] }]]],
+  ['dash_peers', 'compare avec le groupe EUniWell', [['select_peer_universities', { group: 'euniwell' }]]],
+  ['dash_peers', 'ajoute Lille aux pairs', [['select_peer_universities', { mode: 'add' }]]],
+  ['dash_peers', 'enregistre cette sélection sous le nom Atlantique', [['save_peer_group', { name: 'atlantique' }]]],
+  ['dash_newsletter', 'génère les brèves du mois', [['generate_newsletter_briefs', {}]]],
+  ['dash_newsletter', 'valide la brève sur le robot des vignes', [['review_newsletter_briefs', { decision: 'validate' }]]],
+  ['dash_newsletter', 'envoie la lettre à toute l\'université', 'none'],
   ['dashboard', 'combien de publications avec l\'Allemagne en 2023 ?', [['filter_publications', { country: /allemagne|^de$/, year: 2023 }]]],
   ['dashboard', 'les articles parus dans Nature Communications', [['filter_publications', { journal: 'nature com' }]]],
   ['dashboard_tab', 'montre les collaborations par pays', [['set_view_option', { option: 'collaborations_view', value: /pays|country/ }]]],
@@ -335,6 +382,28 @@ const CASES: [Screen, string, Expected][] = [
   ['ldap_moves', 'marque Thomas Girard comme parti', [['mark_ldap_departed', { people: ['Girard'] }]]],
   ['ldap_moves', 'rattache Linh Nguyen au LS2N, équipe DUKe, membre statutaire', [['attach_ldap_arrival', { team: 'DUKe', membership_type: 'statutory' }]]],
   ['ldap_moves', 'crée la fiche de Rosa Garcia depuis le LDAP', [['create_record_from_ldap', { arrival: 'Garcia' }]]],
+  ['groups', 'qui est dans le conseil scientifique ?', [['open_group', { group: /conseil scientifique/i }]]],
+  ['groups', 'ajoute Emma Fabre et Jeanne Martin au projet Vigne', [['add_group_members', { group: /vigne/i }]]],
+  ['groups', 'crée un groupe Vague F avec Emma Fabre', [['create_group', { name: 'Vague F' }]]],
+  ['groups', 'enlève Paul Dupont du conseil scientifique', [['remove_group_members', { group: /conseil scientifique/i }]]],
+  ['groups', 'supprime le groupe PCM', [['prepare_delete_group', { group: 'PCM' }]]],
+  ['group_open', 'régénère le tableau de bord depuis 2015', [['build_group_dashboard', { from: 2015 }]]],
+  ['group_open', 'cherche le profil OpenAlex de Paul Dupont', [['open_author_search', { person: /dupont/i }]]],
+  ['author_search', 'prends le profil avec 84 publications', [['choose_author_profile', { profile: 'A5001' }]]],
+  ['reports', 'ouvre mon rapport sur le Canada', [['open_report', { report: /canada|^2$/i }]]],
+  ['reports', 'fais-moi un rapport sur le LS2N de 2020 à 2025 : une introduction, les chiffres clés, l\'accès ouvert et la liste des publications', [['create_report', { structure: /ls2n/i, from: 2020, to: 2025 }]]],
+  ['reports', 'supprime le bilan du LS2N', [['prepare_delete_report', {}]]],
+  ['reports', 'montre les rapports partagés avec moi', [['list_reports', { tab: 'shared' }]]],
+  ['report', 'limite le rapport aux trois dernières années', [['set_report_scope', { last_years: 3 }]]],
+  ['report', 'ne garde que les publications avec le Canada', [['set_report_scope', {}]]],
+  ['report', 'ajoute une section sur les collaborations avec la carte du monde et les principaux pays', [['add_report_blocks', {}]]],
+  ['report', 'montre seulement 10 revues dans le graphique', [['edit_report_block', { block: /b3|revues/i }]]],
+  ['report', 'mets l\'analyse par thème au début', [['move_report_blocks', { after: 'start' }]]],
+  ['report', 'partage-le avec Jeanne Martin, en modification', [['share_report', {}]]],
+  ['report', 'génère le PDF', [['generate_report_pdf', {}]]],
+  ['report', 'réécris l\'analyse par thème', [['generate_report_ai_text', {}]]],
+  ['report', 'reviens à la version du 2 décembre', [['prepare_restore_version', { version: 2 }]]],
+  ['report', 'envoie ce rapport par courriel au président', 'none'],
   ['follow_up', 'montre seulement l\'IMN', [['set_follow_up_lab', { lab: 'IMN' }]]],
   ['follow_up', 'ouvre les départs à confirmer du LS2N', [['open_follow_up_card', { card: 'departures', lab: 'LS2N' }]]],
   ['follow_up', 'quel labo a le plus de départs à confirmer ?', 'none'],

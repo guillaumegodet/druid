@@ -9,7 +9,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { getUserInfo, isSuperAdmin } from '../../lib/auth';
 import { copyToClipboard } from '../../lib/clipboard';
-import { CHART_META } from '../dashboard/chartMeta';
+import { isNominative, saveSharing } from './reportSharing';
 import type { ReportDefinition } from '../dashboard/report/definition';
 import type { ReportsBackend, ShareRole, StoredReport } from '../dashboard/report/reportsApi';
 import { selectCls } from './ReportControls';
@@ -48,10 +48,7 @@ export const ShareDialog: React.FC<{
 
   const me = getUserInfo().preferred_username.toLowerCase();
   const labelOf = useMemo(() => new Map(candidates.map((c) => [c.id.toLowerCase(), c.label])), [candidates]);
-  const nominative = useMemo(
-    () => definition.blocks.some((b) => b.kind === 'chart' && CHART_META[b.chartId]?.nominative),
-    [definition],
-  );
+  const nominative = useMemo(() => isNominative(definition), [definition]);
   const link = `${window.location.origin}/?page=REPORTS&id=${report.id}`;
 
   const add = () => {
@@ -65,12 +62,7 @@ export const ShareDialog: React.FC<{
     setSaving(true);
     setError(null);
     try {
-      await backend.setShares(report.id, shares);
-      const update: { visibility: 'private' | 'instance'; publishedTemplate?: boolean } = {
-        visibility: instanceWide ? 'instance' : 'private',
-      };
-      if (isSuperAdmin()) update.publishedTemplate = template;
-      onSaved(await backend.update(report.id, update));
+      onSaved(await saveSharing(backend, report.id, { shares, everyone: instanceWide, template }));
       onClose();
     } catch (e) {
       setError(apiErrorText(e));

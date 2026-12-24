@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { DirectoryApi } from '../../lib/directoryApi';
 import { apiErrorText } from '../../lib/apiErrors';
+import type { AuditOrigin } from '../../lib/auditOrigin';
 import { workKeyOf, type AxisReview, type AxisReviewDecision } from '../../lib/publications/axisReviews';
 import { indexReviews, reviewOf as reviewOfIndex, type ReviewablePublication, type ReviewIndex } from '../../lib/publications/axisReviewStats';
 
@@ -41,14 +42,14 @@ export function useAxisReviews(slug: string, enabled: boolean) {
   const reviewOf = useCallback((p: ReviewablePublication): AxisReview | undefined => reviewOfIndex(state.index, p), [state.index]);
 
   /** Saves the decision of the current user on a publication; the automatic axis and its confidence are recorded with it. */
-  const save = useCallback(async (p: ReviewablePublication, draft: ReviewDraft, autoAxis: string): Promise<string | null> => {
+  const save = useCallback(async (p: ReviewablePublication, draft: ReviewDraft, autoAxis: string, origin?: AuditOrigin): Promise<string | null> => {
     const workKey = workKeyOf(p);
     if (!workKey) return 'no key';
     try {
       const saved = await DirectoryApi.saveAxisReview(slug, {
         workKey, doi: p.doi ?? '', title: p.title ?? '', decision: draft.decision, axes: draft.axes ?? [],
         autoAxis, autoConfidence: p.axeConfidence ?? null, note: draft.note ?? '',
-      });
+      }, origin);
       setState((s) => ({ ...s, index: new Map(s.index).set(workKey, saved) }));
       return null;
     } catch (e) {
@@ -56,11 +57,11 @@ export function useAxisReviews(slug: string, enabled: boolean) {
     }
   }, [slug]);
 
-  const remove = useCallback(async (p: ReviewablePublication): Promise<string | null> => {
+  const remove = useCallback(async (p: ReviewablePublication, origin?: AuditOrigin): Promise<string | null> => {
     const workKey = workKeyOf(p);
     if (!workKey) return 'no key';
     try {
-      await DirectoryApi.deleteAxisReview(slug, workKey);
+      await DirectoryApi.deleteAxisReview(slug, workKey, origin);
       setState((s) => { const index = new Map(s.index); index.delete(workKey); return { ...s, index }; });
       return null;
     } catch (e) {

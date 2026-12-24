@@ -20,6 +20,9 @@ import { Button } from '../ui/button';
 import { Card } from '../ui/card';
 import { Input } from '../ui/input';
 import { NativeSelect } from '../ui/native-select';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { hasCapability } from '../../lib/auth';
+import { buildAxisReviewSection } from './dashboardWriteSections';
 
 const PAGE_SIZE = 25;
 type StatusFilter = 'all' | 'todo' | 'reviewed' | 'sample' | AxisReviewDecision;
@@ -130,6 +133,14 @@ export const AxisReviewTable: React.FC<{
     setStatus('sample');
     setPage(0);
   };
+
+  const saved = (error: string | null) => { if (error) throw new Error(error); };
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && canWrite ? buildAxisReviewSection({
+    publications: inRange, axes, unclassified: AXE_OTHER, busy: busyKey !== null, reviewOf: reviews.reviewOf,
+    save: async (pub, review) => saved(review
+      ? await reviews.save(pub, review, autoAxisOf(pub, AXE_OTHER), 'assistant')
+      : await reviews.remove(pub, 'assistant')),
+  }) : null);
 
   const decisionLabel: Record<AxisReviewDecision, string> = {
     confirmed: t`Confirmed`, corrected: t`Corrected`, rejected: t`Outside the axes`, unsure: t`Unsure`,

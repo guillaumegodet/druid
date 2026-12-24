@@ -120,8 +120,8 @@ export const DirectoryApi = {
   /** « Sans obligation de recherche » ticked (true) or unticked (false) by hand on several records → persons updated. */
   setNoResearchDuty: (recordIds: number[], value: boolean, origin?: AuditOrigin) =>
     send<{ updated: number }>('PATCH', 'people/no-research-duty', { recordIds, value }, origin),
-  setOpenalexId: (recordId: number, openalexId: string): Promise<unknown> =>
-    send('PATCH', `people/${recordId}/openalex-id`, { openalexId }),
+  setOpenalexId: (recordId: number, openalexId: string, origin?: AuditOrigin): Promise<unknown> =>
+    send('PATCH', `people/${recordId}/openalex-id`, { openalexId }, origin),
   confirmMemberships: async (entries: MembershipListEntry[], origin?: AuditOrigin): Promise<number> =>
     (await send<{ updated: number }>('POST', 'people/confirmations', { entries }, origin)).updated,
   markAbesSent: async (entries: { recordId: number; hash: string }[], date: string, origin?: AuditOrigin): Promise<number> =>
@@ -172,13 +172,13 @@ export const DirectoryApi = {
     source: UnifiedAlignSource; row: { id: string; uid: string; displayName: string; labo?: string };
     candidate: AlignCandidate | IdrefCandidate; candidateCount: number; decision: ReviewDecision; note: string;
   }, origin?: AuditOrigin) => send<{ rejected: number; tableCreated: boolean }>('POST', 'alignments/reject', rejection, origin),
-  updateNewsletterItem: (id: number, fields: Partial<Record<NewsletterEditableField, string>>) =>
-    send<{ ok: true }>('PATCH', `newsletter/${id}`, { fields }),
+  updateNewsletterItem: (id: number, fields: Partial<Record<NewsletterEditableField, string>>, origin?: AuditOrigin) =>
+    send<{ ok: true }>('PATCH', `newsletter/${id}`, { fields }, origin),
   /** Records the review of the current user on a publication (one per publication and structure). */
-  saveAxisReview: async (slug: string, input: AxisReviewInput): Promise<AxisReview> =>
-    (await send<{ item: AxisReview }>('PUT', `axis-reviews/${encodeURIComponent(slug)}`, input)).item,
-  deleteAxisReview: (slug: string, workKey: string) =>
-    send<{ ok: true }>('DELETE', `axis-reviews/${encodeURIComponent(slug)}?workKey=${encodeURIComponent(workKey)}`),
+  saveAxisReview: async (slug: string, input: AxisReviewInput, origin?: AuditOrigin): Promise<AxisReview> =>
+    (await send<{ item: AxisReview }>('PUT', `axis-reviews/${encodeURIComponent(slug)}`, input, origin)).item,
+  deleteAxisReview: (slug: string, workKey: string, origin?: AuditOrigin) =>
+    send<{ ok: true }>('DELETE', `axis-reviews/${encodeURIComponent(slug)}?workKey=${encodeURIComponent(workKey)}`, undefined, origin),
   createStructure: async (structure: Structure, origin?: AuditOrigin): Promise<string> => (await send<{ id: string }>('POST', 'structures', structure, origin)).id,
   updateStructure: (recordId: number, structure: Structure, origin?: AuditOrigin): Promise<unknown> => send('PUT', `structures/${recordId}`, structure, origin),
   // Employing institutions (Administration › Institutions): institution right.

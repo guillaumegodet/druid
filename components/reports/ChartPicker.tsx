@@ -7,10 +7,10 @@ import { Search, X } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
-import { hasCapability } from '../../lib/auth';
-import { CHART_META, missingFeatures, type DatasetFeature } from '../dashboard/chartMeta';
+import { missingFeatures, type DatasetFeature } from '../dashboard/chartMeta';
 import { REPORT_SECTIONS } from '../dashboard/report/reportCatalog';
-import { hasReportChart, reportChartLabel } from '../dashboard/report/reportCharts';
+import { reportChartLabel } from '../dashboard/report/reportCharts';
+import { reportChartIds } from './reportChoices';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
@@ -41,12 +41,9 @@ export const ChartPicker: React.FC<{
 
   const groups = useMemo(() => {
     const q = query.trim().toLowerCase();
-    // The researcher pairs come from the university network route (HAS_NETWORK_API).
-    const remoteOk = hasCapability('HAS_NETWORK_API');
     return REPORT_SECTIONS.map((s) => ({
       title: t(s.title),
-      charts: Object.keys(CHART_META)
-        .filter((id) => CHART_META[id].tab === s.tab && hasReportChart(id) && (remoteOk || !CHART_META[id].remote))
+      charts: reportChartIds(s.tab)
         .map((id) => ({ id, label: t(reportChartLabel(id)!), missing: features ? missingFeatures(id, features) : [] }))
         .filter((c) => !q || c.label.toLowerCase().includes(q) || c.id.includes(q)),
     })).filter((g) => g.charts.length > 0);

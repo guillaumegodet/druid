@@ -4,6 +4,7 @@
 import { YearRange } from './overviewAggregates';
 import { LARGE_COLLAB_MAX_AUTHORS } from './interLabNetwork';
 import { enumParam, intParam, type ChartParams } from './chartMeta';
+import { originHeaders, type AuditOrigin } from '../../lib/auditOrigin';
 
 /** How a lab of the author is known (network.json v3): directory member, associate, or publications only. */
 export type PairMembership = 'stat' | 'assoc' | 'pubs';
@@ -230,10 +231,10 @@ export async function fetchSuggestions(slug: string, p: SuggestionsParams, signa
 }
 
 /** Records the viewer's opinion on a suggested connection (null withdraws it); the pair is given by its author ids. */
-export async function sendPairFeedback(slug: string, a: number, b: number, verdict: PairVerdict | null): Promise<void> {
+export async function sendPairFeedback(slug: string, a: number, b: number, verdict: PairVerdict | null, origin?: AuditOrigin): Promise<void> {
   const res = await fetch(`/api/network/${encodeURIComponent(slug)}/suggestions/feedback`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...originHeaders(origin) },
     body: JSON.stringify({ a, b, verdict }),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);

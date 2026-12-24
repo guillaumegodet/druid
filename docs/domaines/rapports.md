@@ -17,7 +17,8 @@ et par la fonction Cloudflare ; le rendu (aperçu et PDF) se fait entièrement d
 |---|---|
 | `components/reports/ReportsPage.tsx`, `ReportEditor.tsx`, `ReportPreview.tsx` | liste des rapports, éditeur, aperçu (`?page=REPORTS&id=<n>`) |
 | `components/reports/AddToReportDialog.tsx`, `components/dashboard/report/addToReport.ts` | **Ajouter à un rapport** depuis une carte du tableau de bord |
-| `components/reports/NewReportDialog.tsx`, `components/dashboard/report/templates.ts` | création, à vide ou depuis un modèle |
+| `components/reports/NewReportDialog.tsx`, `newReport.ts`, `components/dashboard/report/templates.ts` | création, à vide ou depuis un modèle |
+| `components/reports/reportsAgent.ts`, `reportComposer.ts`, `reportChoices.ts` | actions de l'assistant ([assistant](assistant.md)), rapport décrit en phrases, contenus possibles d'un bloc |
 | `components/dashboard/report/definition.ts` | schéma zod d'une définition : seul point de validation |
 | `components/dashboard/report/resolveReport.ts`, `restrictDataset.ts`, `useReportDatasets.ts` | résolution des blocs contre les jeux de données |
 | `components/dashboard/report/reportCatalog.ts`, `chartDocs.ts` | graphiques proposés par onglet ; notice de lecture de chaque graphique |

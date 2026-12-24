@@ -147,8 +147,8 @@ export const GristService = {
    * Persists the confirmed OpenAlex author ID (name resolution of members
    * without ORCID, group dashboards). Single-column PATCH by gristRowId.
    */
-  updateResearcherOpenalexId: async (gristRowId: number, openalexId: string): Promise<void> => {
-    await DirectoryApi.setOpenalexId(gristRowId, openalexId);
+  updateResearcherOpenalexId: async (gristRowId: number, openalexId: string, origin?: AuditOrigin): Promise<void> => {
+    await DirectoryApi.setOpenalexId(gristRowId, openalexId, origin);
   },
 
   /** Writes what a reliable list or the record states about memberships (confirmation, membership end). */

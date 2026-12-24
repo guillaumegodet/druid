@@ -4,6 +4,10 @@ import { useCompactHeader } from '../hooks/useCompactHeader';
 import { Search, Layers, ChevronDown, ChevronRight, XCircle, Trash2, Plus, UserPlus, X, Loader2, Fingerprint } from 'lucide-react';
 import { Group, Researcher, ViewState } from '../types';
 import { GristService } from '../lib/gristService';
+import type { AuditOrigin } from '../lib/auditOrigin';
+import { hasCapability } from '../lib/auth';
+import { usePageAgent } from '../hooks/usePageAgent';
+import { buildGroupsAgent } from './groups/groupsAgent';
 import { GroupDashboardSection } from './groups/GroupDashboardSection';
 import { AuthorResolveModal } from './groups/AuthorResolveModal';
 import { Trans, Plural, useLingui } from '@lingui/react/macro';
@@ -74,9 +78,9 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
   /**
    * Persists the modified memberships to Grist (grouped PATCH on the single
    * `groupes` column), with optimistic state update and rollback
-   * on failure.
+   * on failure. A caller that names an origin (the assistant) gets the failure instead of the notice.
    */
-  const persistGroups = async (updates: Array<{ id: string; groups: string[] }>) => {
+  const persistGroups = async (updates: Array<{ id: string; groups: string[] }>, origin?: AuditOrigin) => {
     const prev = researchers;
     const byId = new Map(updates.map(u => [u.id, u.groups]));
     setResearchers(rs => rs.map(r => (byId.has(r.id) ? { ...r, groups: byId.get(r.id)! } : r)));
@@ -86,9 +90,14 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
         updates
           .map(u => ({ gristRowId: prev.find(r => r.id === u.id)?.gristRowId ?? NaN, groups: u.groups }))
           .filter(u => u.gristRowId && !Number.isNaN(u.gristRowId)),
+        origin,
       );
+      // A group carried by a member is no longer a local draft.
+      const saved = new Set(updates.flatMap(u => u.groups));
+      setDraftGroups(ds => ds.filter(g => !saved.has(g)));
     } catch (e) {
       setResearchers(prev);
+      if (origin) throw e;
       void showNotice({ title: t`Error saving groups.`, description: e instanceof Error ? apiErrorText(e) : undefined });
     } finally {
       setSaving(false);
@@ -105,8 +114,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
   };
 
   /** Deletes a group and removes it from every researcher profile (Grist included) */
-  const handleDeleteGroup = async (groupName: string, e: React.MouseEvent) => {
-    e.stopPropagation();
+  const handleDeleteGroup = async (groupName: string) => {
     if (!(await askConfirm({ title: t`Delete the group “${groupName}”?`, confirmLabel: t`Delete`, destructive: true }))) return;
     const affected = researchers
       .filter(r => r.groups.includes(groupName))
@@ -125,8 +133,6 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
   const handleAddMember = (researcher: Researcher, groupName: string) => {
     if (!researcher.groups.includes(groupName)) {
       void persistGroups([{ id: researcher.id, groups: [...researcher.groups, groupName] }]);
-      // The group is now carried by a member: the local draft is no longer needed.
-      setDraftGroups(prev => prev.filter(g => g !== groupName));
     }
     setAddingMemberToGroup(null); setMemberSearchTerm('');
   };
@@ -141,6 +147,21 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
       .filter(r => r.displayName.toLowerCase().includes(memberSearchTerm.toLowerCase()))
       .slice(0, 5);
   };
+
+  // The groups as seen by the assistant (« This page » mode).
+  usePageAgent(hasCapability('HAS_PAGE_CHAT') ? buildGroupsAgent({
+    groups: groups.map(g => g.name),
+    drafts: draftGroups,
+    researchers,
+    search: searchTerm,
+    setSearch: setSearchTerm,
+    open: expandedGroup,
+    setOpen: setExpandedGroup,
+    addDraft: (name) => setDraftGroups(prev => [...prev, name]),
+    saveGroups: (updates) => persistGroups(updates, 'assistant'),
+    confirmDelete: (name) => { void handleDeleteGroup(name); },
+    identify: setResolveTarget,
+  }) : null);
 
   const { compact, onScrollCapture } = useCompactHeader();
   return (
@@ -266,7 +287,7 @@ export const GroupList: React.FC<GroupListProps> = ({ researchers, setResearcher
                           </span>
                         </td>
                         <td className="px-6 py-4 text-right">
-                          <Tooltip label={t`Delete`}><button onClick={e => handleDeleteGroup(group.name, e)} aria-label={t`Delete`} className="text-muted-faint hover:text-destructive transition-colors">
+                          <Tooltip label={t`Delete`}><button onClick={e => { e.stopPropagation(); void handleDeleteGroup(group.name); }} aria-label={t`Delete`} className="text-muted-faint hover:text-destructive transition-colors">
                             <Trash2 className="w-4 h-4" />
                           </button></Tooltip>
                         </td>

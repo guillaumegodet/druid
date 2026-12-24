@@ -47,6 +47,10 @@ données à exécuter au déploiement).
   un départ avec sa date ; il ouvre « Compléter » et, après accord, confirme les propositions de Druid par groupe ou
   enregistre les valeurs données (type, date d'arrivée, équipe, « Inconnu »). La carte nomme les personnes, 50 au plus,
   et ces écritures portent l'origine « assistant » dans le journal.
+- **L'assistant écrit depuis le tableau de bord**, chaque fois après accord : avis sur un appel à projets ou un binôme
+  suggéré (aussi sur la fiche d'un chercheur), mentions dans les médias validées ou rejetées, axe stratégique de
+  publications confirmé ou corrigé, groupe d'universités paires enregistré, brèves de la lettre d'information générées,
+  modifiées et validées. Il ne donne pas d'avis à la place de la personne et n'envoie aucun courriel.
 - **L'assistant règle tout le tableau de bord** : il ouvre les sous-onglets et change les options de l'onglet affiché
   (tri, cases à cocher, recherche, seuils, labos ajoutés au réseau). Il filtre la liste des publications par revue, pays,
   labo, équipe, domaine ou ODD, dans son onglet ou par-dessus un graphique, et donne leur nombre. Il télécharge un
@@ -80,6 +84,12 @@ données à exécuter au déploiement).
   voix Piper « siwis » remplace la voix du système. Le serveur donne les phonèmes du texte (espeak-ng, ajouté à
   l'image) ; le son est calculé dans le navigateur, avec le modèle servi par Druid (63 Mo, téléchargé une fois, avec
   sa progression). Sans ce modèle, ou s'il ne se charge pas, la lecture reprend la voix installée sur l'ordinateur.
+- **L'assistant compose les rapports** : dans « Mes rapports », il crée un rapport à partir d'un modèle ou d'un contenu
+  décrit en phrases, ouvre, duplique et partage. Dans un rapport ouvert, il change la période, la structure ou les
+  filtres, ajoute, modifie, déplace ou retire des blocs, fait rédiger un texte IA et génère le PDF. Chaque changement
+  attend l'accord et peut être annulé ; suppression et restauration d'une version se confirment à l'écran.
+- **L'assistant gère les groupes** : création, ajout et retrait de membres nommés, profil OpenAlex d'un membre sans
+  ORCID, génération du tableau de bord du groupe, chaque fois après accord.
 
 ### Modifié
 - **La voix de l'assistant prononce les termes du métier** : ORCID (« orkide »), HAL, IdHAL, IdHAL_i, IdRef,
