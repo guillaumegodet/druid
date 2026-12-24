@@ -18,6 +18,8 @@ import { Spinner } from '../ui/spinner';
 import { askConfirm, askText } from '../../lib/confirm';
 import { Tooltip } from '../ui/tooltip';
 import { Input } from '../ui/input';
+import { usePageAgent } from '../../hooks/usePageAgent';
+import { buildStructureAlignAgent, type StructureAlignFilters } from './structureAlignAgent';
 
 /**
  * « Structures » tab of the alignment page (docs/domaines/saas.md): one row per lab (the only
@@ -216,9 +218,11 @@ const CellDrawer: React.FC<DrawerProps> = ({ type, row, cell, selected, onToggle
 interface StructureAlignPanelProps {
   writable: boolean;
   onToast: (text: string) => void;
+  /** Back to the « People » tab (the assistant's open_people_alignment). */
+  onOpenPeople: () => void;
 }
 
-export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writable, onToast }) => {
+export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writable, onToast, onOpenPeople }) => {
   const { t } = useLingui();
   const [overview, setOverview] = useState<StructureAlignOverview | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -258,13 +262,17 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
     fetch('/api/structures-align/progress').then((r) => (r.ok ? r.json() : null)).then((p: RunProgress | null) => { if (p?.running) { setProgress(p); track(); } }).catch(() => {});
   }, [canRun]);
 
-  const run = async (params: Record<string, string>) => {
+  /** Starts a run; throws the refusal of the server (the buttons show it as a toast, the assistant gets it back). */
+  const launch = async (params: Record<string, string>) => {
     const q = new URLSearchParams(params);
     const r = await fetch(`/api/structures-align/trigger?${q}`);
     if (r.status === 409) { track(); return; }
-    if (!r.ok) { const d = await r.json().catch(() => ({})); onToast(apiErrorText(new Error(d.error || `HTTP ${r.status}`)) || `HTTP ${r.status}`); return; }
+    if (!r.ok) { const d = await r.json().catch(() => ({})); throw new Error(apiErrorText(new Error(d.error || `HTTP ${r.status}`)) || `HTTP ${r.status}`); }
     setProgress({ running: true, total: 0, done: 0 });
     track();
+  };
+  const run = async (params: Record<string, string>) => {
+    try { await launch(params); } catch (e) { onToast(e instanceof Error ? e.message : String(e)); }
   };
   const stop = async () => { await fetch('/api/structures-align/stop', { method: 'POST' }).catch(() => {}); };
 
@@ -336,6 +344,34 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
 
   const types = overview?.types || [];
   const running = !!progress?.running;
+
+  /** A write of the assistant: same route, origin « assistant », the error thrown back to it, the list reloaded. */
+  const write = async <T,>(fn: () => Promise<T>): Promise<T> => {
+    setBusy(true);
+    try { const out = await fn(); await load(); return out; } catch (e) { throw new Error(apiErrorText(e) || String(e)); } finally { setBusy(false); }
+  };
+  const filters: StructureAlignFilters = { query, kind, type: typeFilter };
+  const liveRef = useRef({ filters, rows });
+  liveRef.current = { filters, rows };
+  usePageAgent(hasCapability('HAS_PAGE_CHAT') && overview ? buildStructureAlignAgent({
+    types,
+    rows,
+    allRows: overview.rows,
+    filters,
+    applyFilters: (f) => { setQuery(f.query); setKind(f.kind); setTypeFilter(f.type); },
+    live: () => liveRef.current,
+    openCell: setOpenKey,
+    openKey,
+    accept: writable ? (items) => write(async () => (await DirectoryApi.acceptStructureCandidates(items, 'assistant')).accepted) : undefined,
+    reject: writable ? (row, type, candidateId, note) => write(async () => { await DirectoryApi.rejectStructureCandidate({ structureId: row.structureId, type, candidateId, note }, 'assistant'); }) : undefined,
+    add: writable ? (row, type, value) => write(async () => { await DirectoryApi.addStructureIdentifier(row.structureId, type, value, undefined, 'assistant'); }) : undefined,
+    setPrimary: writable ? (row, type, value) => write(async () => { await DirectoryApi.setPrimaryStructureIdentifier(row.structureId, type, value, 'assistant'); }) : undefined,
+    prepareRemove: writable ? (row, type, value) => { void remove(row, type, value); } : undefined,
+    run: canRun ? ({ mode, only }) => launch(only ? { mode, only: String(only), force: '1' } : mode === 'verify' ? { mode, force: '1' } : { mode }) : undefined,
+    stop: canRun ? stop : undefined,
+    progress,
+    openPeople: onOpenPeople,
+  }) : null);
   const generatedAt = overview && overview.generatedAt > '1971' ? fmtDateTime(overview.generatedAt) : '';
 
   return (

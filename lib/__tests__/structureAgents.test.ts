@@ -3,7 +3,8 @@ import { buildStructureListAgent } from '../../components/structures/structureLi
 import { buildStructureDetailAgent, buildStructureIdentifiersSection, structureChanges } from '../../components/structures/structureDetailAgent';
 import { runToolCall, type PageAction } from '../pageAgent';
 import { StructureLevel, StructureMission, StructureStatus } from '../../types';
-import { structureDetailDeps, structureIdentifiersDeps, structureListDeps, structureRecords } from './fixtures/pageAgents';
+import { buildDashboardBuildSection, buildStructureAlignAgent } from '../../components/structures/structureAlignAgent';
+import { dashboardBuildDeps, structureAlignDeps, structureDetailDeps, structureIdentifiersDeps, structureListDeps, structureRecords } from './fixtures/pageAgents';
 
 const call = (actions: PageAction[], name: string, args: unknown, approve = true) =>
   runToolCall({ id: 'c', name, arguments: JSON.stringify(args) }, { actions, approve: async () => approve });
@@ -128,5 +129,122 @@ describe('structure identifiers section', () => {
     await call(section.actions, 'prepare_remove_structure_identifier', { type: 'ror', value: 'https://ror.org/04abcde12' });
     expect(ids.calls).toEqual([['primary', 'hal_struct', '491189'], ['remove', 'ror', '04abcde12']]);
     expect(buildStructureIdentifiersSection(structureIdentifiersDeps({ types: [] }).deps())).toBeNull();
+  });
+});
+
+describe('structure alignment agent', () => {
+  it('lists the labs with something to do and filters them, replacing every filter', async () => {
+    const tab = structureAlignDeps();
+    const agent = buildStructureAlignAgent(tab.deps());
+    expect(agent.actions.map((a) => a.name)).toEqual([
+      'filter_structure_alignment', 'explain_structure', 'open_people_alignment', 'accept_structure_candidates', 'refuse_structure_candidate',
+      'add_structure_identifier', 'make_identifier_primary', 'prepare_remove_structure_identifier', 'run_structure_alignment', 'search_one_structure',
+    ]);
+    expect(agent.getContext()).toMatchObject({
+      results: 2, counts: { strong: 2, ambiguous: 1, arbitrate: 1, conflict: 1 },
+      first_rows: [
+        { structure: 'LS2N', todo: { ror: { status: 'strong', candidates: 1 }, hal_collection: { status: 'arbitrate', candidates: 1 }, openalex: { status: 'strong', candidates: 2 } } },
+        { structure: 'IMN', todo: { rnsr: { status: 'conflict', candidates: 1 }, ror: { status: 'ambiguous', candidates: 2 } } },
+      ],
+    });
+    const record = await call(agent.actions, 'filter_structure_alignment', { kind: 'conflict' });
+    expect(record.output).toMatchObject({ results: 1, first_rows: [{ structure: 'IMN' }] });
+    expect(tab.state.filters).toEqual({ query: '', kind: 'conflict', type: '' });
+  });
+
+  it('explains a cell with its evidence, showing a lab hidden by the filters first', async () => {
+    const tab = structureAlignDeps();
+    const agent = buildStructureAlignAgent(tab.deps());
+    const imn = await call(agent.actions, 'explain_structure', { structure: 'imn' });
+    expect(imn.output).toMatchObject({
+      structure: 'IMN', type: 'rnsr', status: 'conflict', one_value_only: true,
+      confirmed: [{ value: '199812345X', primary: true, check: 'problem' }],
+      candidates: [{ id: '200012345Y', strength: 'conflict', unit: 'UMR 6502', contradicts: '199812345X', supervising_bodies: ['Nantes Université', 'CNRS'] }],
+      other_types: ['ror'],
+    });
+    expect(tab.state.openKey).toBe('2::rnsr');
+    await call(agent.actions, 'explain_structure', { structure: 'CREN', type: 'openalex' });
+    expect(tab.state.filters.query).toBe('CREN');
+    expect(tab.state.openKey).toBe('3::openalex');
+    expect((await call(agent.actions, 'explain_structure', { structure: 'LPPL' })).error).toMatch(/no lab/);
+  });
+
+  it('accepts candidates after approval, one per single-value type, and says what a conflict replaces', async () => {
+    const tab = structureAlignDeps();
+    const agent = buildStructureAlignAgent(tab.deps());
+    const accept = agent.actions.find((a) => a.name === 'accept_structure_candidates')!;
+    const preview = await accept.preview!({ items: [
+      { structure: 'LS2N', type: 'ror', candidate_id: '04abcde12' }, { structure: 'IMN', type: 'rnsr', candidate_id: '200012345Y' },
+    ] });
+    expect(preview.items).toEqual(['LS2N — ROR 04abcde12 (Laboratoire des Sciences du Numérique de Nantes)', 'IMN — RNSR 200012345Y (Institut des Matériaux de Nantes Jean Rouxel)']);
+    expect(preview.note).toMatch(/IMN \(199812345X\)/);
+    expect((await call(agent.actions, 'accept_structure_candidates', { items: [
+      { structure: 'IMN', type: 'ror', candidate_id: '05abcde34' }, { structure: 'IMN', type: 'ror', candidate_id: '06abcde56' },
+    ] })).error).toMatch(/one value/);
+    expect((await call(agent.actions, 'accept_structure_candidates', { items: [{ structure: 'LS2N', type: 'ror', candidate_id: '09zzzzz99' }] })).error).toMatch(/candidates: 04abcde12/);
+    expect((await call(agent.actions, 'accept_structure_candidates', { items: [{ structure: 'LS2N', type: 'ror', candidate_id: '04abcde12' }] }, false)).status).toBe('denied');
+    const record = await call(agent.actions, 'accept_structure_candidates', { items: [
+      { structure: 'LS2N', type: 'openalex', candidate_id: 'I4210117005' }, { structure: 'LS2N', type: 'openalex', candidate_id: 'I4210088776' },
+    ] });
+    expect(record.output).toEqual({ accepted: 2 });
+    expect(tab.calls).toEqual([['accept', [{ structureId: 1, type: 'openalex', candidateId: 'I4210117005' }, { structureId: 1, type: 'openalex', candidateId: 'I4210088776' }]]]);
+  });
+
+  it('refuses with the note, adds, makes primary and prepares a removal', async () => {
+    const tab = structureAlignDeps();
+    const agent = buildStructureAlignAgent(tab.deps());
+    await call(agent.actions, 'refuse_structure_candidate', { structure: 'LS2N', type: 'hal_collection', candidate_id: 'ls2n-imt', note: 'collection d\'une tutelle' });
+    expect((await call(agent.actions, 'add_structure_identifier', { structure: 'IMN', type: 'hal_collection', value: 'IMN2' })).error).toMatch(/one value/);
+    expect((await call(agent.actions, 'add_structure_identifier', { structure: 'LS2N', type: 'wikidata', value: 'not an id' })).error).toMatch(/not a valid/);
+    await call(agent.actions, 'add_structure_identifier', { structure: 'LS2N', type: 'wikidata', value: 'https://www.wikidata.org/wiki/Q42' });
+    expect((await call(agent.actions, 'make_identifier_primary', { structure: 'IMN', type: 'openalex', value: 'I4210092408' })).error).toMatch(/already/);
+    await call(agent.actions, 'make_identifier_primary', { structure: 'IMN', type: 'openalex', value: 'I4210092409' });
+    await call(agent.actions, 'prepare_remove_structure_identifier', { structure: 'IMN', type: 'rnsr', value: '199812345X' });
+    expect(tab.calls).toEqual([
+      ['reject', 'LS2N', 'hal_collection', 'LS2N-IMT', 'collection d\'une tutelle'],
+      ['add', 'LS2N', 'wikidata', 'Q42'],
+      ['primary', 'IMN', 'openalex', 'I4210092409'],
+      ['remove', 'IMN', 'rnsr', '199812345X'],
+    ]);
+  });
+
+  it('runs the registries after approval, one lab again, and stops a running search', async () => {
+    const tab = structureAlignDeps();
+    const agent = buildStructureAlignAgent(tab.deps());
+    expect((await call(agent.actions, 'run_structure_alignment', { mode: 'verify' }, false)).status).toBe('denied');
+    await call(agent.actions, 'run_structure_alignment', { mode: 'verify' });
+    await call(agent.actions, 'search_one_structure', { structure: 'CREN' });
+    expect(tab.calls).toEqual([['run', { mode: 'verify' }], ['run', { mode: 'search', only: 3 }]]);
+
+    const running = structureAlignDeps({ running: true });
+    const busy = buildStructureAlignAgent(running.deps());
+    expect(busy.getContext()).toMatchObject({ searching: '4/30' });
+    expect((await call(busy.actions, 'run_structure_alignment', { mode: 'search' })).error).toMatch(/running/);
+    await call(busy.actions, 'stop_structure_alignment', {});
+    await call(busy.actions, 'open_people_alignment', {});
+    expect(running.calls).toEqual([['stop'], ['people']]);
+  });
+
+  it('only reads and explains without the right to write', () => {
+    const agent = buildStructureAlignAgent(structureAlignDeps({}, {
+      accept: undefined, reject: undefined, add: undefined, setPrimary: undefined, prepareRemove: undefined, run: undefined, stop: undefined,
+    }).deps());
+    expect(agent.actions.map((a) => a.name)).toEqual(['filter_structure_alignment', 'explain_structure', 'open_people_alignment']);
+  });
+});
+
+describe('dashboard build section', () => {
+  it('builds after approval when a lab is ready, and stops a running build', async () => {
+    const bar = dashboardBuildDeps();
+    const section = buildDashboardBuildSection(bar.deps);
+    expect(section.getContext!()).toEqual({ labs_ready: 2, labs: 3, last_build: 'never' });
+    expect((await call(section.actions, 'build_dashboards', {}, false)).status).toBe('denied');
+    await call(section.actions, 'build_dashboards', {});
+    expect((await call(buildDashboardBuildSection(dashboardBuildDeps({ ready: 0 }).deps).actions, 'build_dashboards', {})).error).toMatch(/no lab is ready/);
+    const running = dashboardBuildDeps({ status: 'running' });
+    const live = buildDashboardBuildSection(running.deps);
+    expect(live.actions.map((a) => a.name)).toEqual(['stop_dashboard_build']);
+    await call(live.actions, 'stop_dashboard_build', {});
+    expect([...bar.calls, ...running.calls]).toEqual(['start', 'stop']);
   });
 });

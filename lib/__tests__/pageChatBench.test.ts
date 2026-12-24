@@ -31,8 +31,9 @@ import { buildMergeLogSection, buildTodoAgent, buildTodoTabsSection } from '../.
 import { buildImportConflictsSection, buildSourceConflictsSection } from '../../components/researchers/conflictsAgent';
 import { buildStructureListAgent } from '../../components/structures/structureListAgent';
 import { buildStructureDetailAgent, buildStructureIdentifiersSection } from '../../components/structures/structureDetailAgent';
+import { buildDashboardBuildSection, buildStructureAlignAgent } from '../../components/structures/structureAlignAgent';
 import {
-  structureDetailDeps, structureIdentifiersDeps, structureListDeps, verifyRows,
+  dashboardBuildDeps, structureAlignDeps, structureDetailDeps, structureIdentifiersDeps, structureListDeps, verifyRows,
   abes, alignDeps, dashboardDeps, globalDeps, importConflictsDeps, mergeLogDeps, orcid, reliableListDeps, researcherForm, researcherListDeps,
   sourceConflictsDeps, taskFormDeps, taskPanelDeps, tasksDeps, todoDeps,
 } from './fixtures/pageAgents';
@@ -48,7 +49,7 @@ const ENABLED = !!process.env.PAGE_CHAT_BENCH && !!API_KEY;
 const MAX_ROUNDS = 4;
 
 type Screen = 'dashboard' | 'researchers' | 'abes' | 'reliable_list' | 'record' | 'tasks' | 'task_form' | 'task_form_filled' | 'task_panel' | 'todo_conflicts' | 'todo_merges' | 'alignment' | 'alignment_verify' | 'alignment_running'
-  | 'structures' | 'structure_record' | 'structure_changed' | 'structure_identifiers';
+  | 'structures' | 'structure_record' | 'structure_changed' | 'structure_identifiers' | 'structure_alignment' | 'structure_alignment_running';
 
 const SCREENS: Record<Screen, () => PageAgent> = {
   dashboard: () => buildDashboardAgent(dashboardDeps()),
@@ -69,6 +70,8 @@ const SCREENS: Record<Screen, () => PageAgent> = {
   structure_record: () => buildStructureDetailAgent(structureDetailDeps().deps()),
   structure_changed: () => buildStructureDetailAgent(structureDetailDeps({ changed: true }).deps()),
   structure_identifiers: () => buildStructureDetailAgent(structureDetailDeps({ tab: 'identifiers' }).deps()),
+  structure_alignment: () => buildStructureAlignAgent(structureAlignDeps().deps()),
+  structure_alignment_running: () => buildStructureAlignAgent(structureAlignDeps({ running: true }).deps()),
 };
 
 /** Sections mounted on a screen: the windows open over the list, the career path and the suggestions of the record. */
@@ -81,6 +84,7 @@ const SECTIONS: Partial<Record<Screen, () => PageSection[]>> = {
   todo_conflicts: () => [buildImportConflictsSection(importConflictsDeps().deps()), buildSourceConflictsSection(sourceConflictsDeps().deps())],
   todo_merges: () => [buildMergeLogSection(mergeLogDeps().deps())],
   structure_identifiers: () => [buildStructureIdentifiersSection(structureIdentifiersDeps().deps())!],
+  structure_alignment: () => [buildDashboardBuildSection(dashboardBuildDeps().deps)],
   record: () => [
     buildCareerPathSection({
       state: 'ready', employment: { start: '2015-09', end: '' }, refresh: async () => {},
@@ -187,7 +191,7 @@ const CASES: [Screen, string, Expected][] = [
   ['alignment', 'va sur l\'onglet des structures', [['open_structures_alignment', {}]]],
   ['alignment_verify', 'c\'est bien la même personne pour Jeanne Martin', [['arbitrate_name_mismatch', { decision: 'same_person' }]]],
   ['alignment_verify', 'ce n\'est pas elle, détache l\'IdRef de Jeanne Martin', [['arbitrate_name_mismatch', { decision: 'detach' }]]],
-  ['alignment_verify', 'mets à jour l\'IdRef remplacé de Paul Dupont', [['update_replaced_idref', { record: 'Dupont' }]]],
+  ['alignment_verify', 'mets à jour l\'IdRef remplacé de Paul Dupont', [['update_replaced_idref', {}]]],
   ['alignment_running', 'arrête la recherche ORCID', [['stop_alignment_search', { source: 'orcid' }]]],
   ['structures', 'les labos en cours de fermeture', [['filter_structures', { level: 'lab', status: 'closing' }]]],
   ['structures', 'les structures sous tutelle du CNRS', [['filter_structures', { supervisor: 'CNRS' }]]],
@@ -205,6 +209,17 @@ const CASES: [Screen, string, Expected][] = [
   ['structure_identifiers', 'ajoute le Wikidata Q42', [['add_structure_identifier', { type: 'wikidata', value: 'Q42' }]]],
   ['structure_identifiers', 'retire le ROR, il est faux', [['prepare_remove_structure_identifier', { type: 'ror' }]]],
   ['structure_identifiers', 'mets 491189 comme identifiant HAL principal', [['make_identifier_primary', { type: 'hal_struct', value: '491189' }]]],
+  ['structure_alignment', 'les labos avec un conflit', [['filter_structure_alignment', { kind: 'conflict' }]]],
+  ['structure_alignment', 'pourquoi ce ROR est proposé pour le LS2N ?', [['explain_structure', { structure: 'LS2N', type: 'ror' }]]],
+  ['structure_alignment', 'accepte le ROR 04abcde12 du LS2N', [['accept_structure_candidates', {}]]],
+  ['structure_alignment', 'refuse la collection HAL LS2N-IMT du LS2N, c\'est celle d\'une tutelle', [['refuse_structure_candidate', { structure: 'LS2N', type: 'hal_collection', candidate_id: 'LS2N-IMT' }]]],
+  ['structure_alignment', 'ajoute le Wikidata Q42 au CREN', [['add_structure_identifier', { structure: 'CREN', type: 'wikidata', value: 'Q42' }]]],
+  ['structure_alignment', 'vérifie les identifiants existants', [['run_structure_alignment', { mode: 'verify' }]]],
+  ['structure_alignment', 'relance la recherche pour le CREN', [['search_one_structure', { structure: 'CREN' }]]],
+  ['structure_alignment', 'lance la construction des tableaux de bord', [['build_dashboards', {}]]],
+  ['structure_alignment', 'retourne aux personnes', [['open_people_alignment', {}]]],
+  ['structure_alignment', 'supprime le labo IMN', 'none'],
+  ['structure_alignment_running', 'arrête la recherche des structures', [['stop_structure_alignment', {}]]],
 ];
 
 const norm = (v: string) => v.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();

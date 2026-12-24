@@ -16,6 +16,8 @@ import type { TaskPanelSectionDeps } from '../../../components/researchers/taskP
 import type { StructureFilters, StructureListAgentDeps, StructureView } from '../../../components/structures/structureListAgent';
 import type { StructureDetailAgentDeps, StructureIdentifiersSectionDeps, StructureTab } from '../../../components/structures/structureDetailAgent';
 import type { StructureIdentifier } from '../../structures/identifiers';
+import type { DashboardBuildSectionDeps, StructureAlignAgentDeps, StructureAlignFilters } from '../../../components/structures/structureAlignAgent';
+import { isActionable, type StructureAlignCell, type StructureAlignRow, type StructureCandidateView } from '../../structures/alignView';
 import type { MergeLogEntry } from '../../gristService';
 import type { ConflictDecision, ConflictFamily, ImportConflict } from '../../importConflicts';
 import type { FieldConflict, FieldImport, IdentifierConflict } from '../../fieldConflicts';
@@ -579,5 +581,80 @@ export function structureIdentifiersDeps(patch: Partial<StructureIdentifiersSect
     prepareRemove: (type, value) => { calls.push(['remove', type, value]); },
     ...patch,
   });
+  return { calls, deps };
+}
+
+const alignedId = (type: StructureIdentifier['type'], value: string, extra: Partial<StructureIdentifier> = {}) =>
+  ({ type, value, url: '', status: 'confirmed', isPrimary: true, source: 'alignment', note: null, decidedBy: null, checkedAt: null, checkResult: null, ...extra }) as StructureIdentifier;
+const structureCandidate = (candidateId: string, strength: StructureCandidateView['strength'], label: string, extra: Partial<StructureCandidateView['evidence']> = {}): StructureCandidateView => ({
+  candidateId, strength, score: strength === 'strong' ? 0.92 : strength === 'conflict' ? 0.8 : 0.55, mode: 'search', seenAt: '2026-12-20',
+  evidence: { label, acronym: null, city: 'Nantes', kind: null, unitLabel: null, tutelles: ['Nantes Université', 'CNRS'], worksCount: 1200, closed: false, url: '', paths: [], nameScore: 0.9, reasons: ['acronym', 'city'], ...extra },
+});
+const alignCell = (status: StructureAlignCell['status'], existing: StructureIdentifier[] = [], candidates: StructureCandidateView[] = []): StructureAlignCell =>
+  ({ status, existing, candidates, searchedAt: '2026-12-20' });
+
+/** The « Structures » tab of the alignment: LS2N (a strong ROR, two strong OpenAlex institutions, a HAL collection to
+ *  review), IMN (its RNSR contradicted, two ROR records), CREN (nothing to do: hidden without a search). */
+const structureAlignRows: StructureAlignRow[] = [
+  { id: 'S-1', structureId: 1, acronym: 'LS2N', name: 'Laboratoire des Sciences du Numérique de Nantes', level: 'lab', parentAcronym: null, cluster: 'Sciences', cells: {
+    rnsr: alignCell('present', [alignedId('rnsr', '201722446A')]),
+    ror: alignCell('strong', [], [structureCandidate('04abcde12', 'strong', 'Laboratoire des Sciences du Numérique de Nantes', { acronym: 'LS2N', unitLabel: 'UMR 6004' })]),
+    hal_collection: alignCell('arbitrate', [], [structureCandidate('LS2N-IMT', 'medium', 'LS2N – IMT Atlantique', { reasons: ['acronym', 'team_collection'] })]),
+    openalex: alignCell('strong', [], [structureCandidate('I4210117005', 'strong', 'Laboratoire des Sciences du Numérique de Nantes'), structureCandidate('I4210088776', 'strong', 'LS2N (Centrale Nantes)')]),
+    wikidata: alignCell('none'),
+  } },
+  { id: 'S-2', structureId: 2, acronym: 'IMN', name: 'Institut des Matériaux de Nantes Jean Rouxel', level: 'lab', parentAcronym: null, cluster: 'Sciences', cells: {
+    rnsr: alignCell('conflict', [alignedId('rnsr', '199812345X', { checkResult: { ok: false, closed: true } })], [structureCandidate('200012345Y', 'conflict', 'Institut des Matériaux de Nantes Jean Rouxel', { conflictWith: '199812345X', unitLabel: 'UMR 6502' })]),
+    ror: alignCell('ambiguous', [], [structureCandidate('05abcde34', 'strong', 'Institut des Matériaux Jean Rouxel'), structureCandidate('06abcde56', 'strong', 'Institut des Matériaux de Nantes')]),
+    hal_collection: alignCell('present', [alignedId('hal_collection', 'IMN')]),
+    openalex: alignCell('present', [alignedId('openalex', 'I4210092408'), alignedId('openalex', 'I4210092409', { isPrimary: false })]),
+    wikidata: alignCell('absent'),
+  } },
+  { id: 'S-3', structureId: 3, acronym: 'CREN', name: 'Centre de Recherche en Éducation de Nantes', level: 'lab', parentAcronym: null, cluster: 'SHS', cells: {
+    rnsr: alignCell('present', [alignedId('rnsr', '200815500K')]),
+    ror: alignCell('absent'),
+    hal_collection: alignCell('present', [alignedId('hal_collection', 'CREN')]),
+    openalex: alignCell('absent'),
+    wikidata: alignCell('absent'),
+  } },
+];
+
+const shownStructureRows = (f: StructureAlignFilters) => structureAlignRows.filter((r) => {
+  const q = f.query.trim().toLowerCase();
+  if (q) return `${r.acronym} ${r.name}`.toLowerCase().includes(q);
+  return (f.type ? [f.type] : Object.keys(r.cells) as StructureIdentifier['type'][]).some((ty) => (f.kind ? r.cells[ty]?.status === f.kind : isActionable(r.cells[ty])));
+});
+
+/** The tab with every right; `running` while a search runs. */
+export function structureAlignDeps(opts: { running?: boolean } = {}, patch: Partial<StructureAlignAgentDeps> = {}) {
+  const calls: unknown[][] = [];
+  const state = { filters: { query: '', kind: '', type: '' } as StructureAlignFilters, openKey: null as string | null };
+  const deps = (): StructureAlignAgentDeps => ({
+    types: ['rnsr', 'ror', 'hal_collection', 'openalex', 'wikidata'],
+    rows: shownStructureRows(state.filters),
+    allRows: structureAlignRows,
+    filters: state.filters,
+    applyFilters: (f) => { state.filters = f; },
+    live: () => ({ filters: state.filters, rows: shownStructureRows(state.filters) }),
+    openCell: (key) => { state.openKey = key; },
+    openKey: state.openKey,
+    accept: async (items) => { calls.push(['accept', items]); return items.length; },
+    reject: async (row, type, candidateId, note) => { calls.push(['reject', row.acronym, type, candidateId, note]); },
+    add: async (row, type, value) => { calls.push(['add', row.acronym, type, value]); },
+    setPrimary: async (row, type, value) => { calls.push(['primary', row.acronym, type, value]); },
+    prepareRemove: (row, type, value) => { calls.push(['remove', row.acronym, type, value]); },
+    run: async (params) => { calls.push(['run', params]); },
+    stop: () => { calls.push(['stop']); },
+    progress: opts.running ? { running: true, done: 4, total: 30 } : null,
+    openPeople: () => { calls.push(['people']); },
+    ...patch,
+  });
+  return { calls, state, deps };
+}
+
+/** The dashboard build bar of a tenant: 2 labs of 3 ready, never built. */
+export function dashboardBuildDeps(patch: Partial<DashboardBuildSectionDeps> = {}) {
+  const calls: string[] = [];
+  const deps: DashboardBuildSectionDeps = { ready: 2, total: 3, status: null, start: async () => { calls.push('start'); }, stop: async () => { calls.push('stop'); }, ...patch };
   return { calls, deps };
 }

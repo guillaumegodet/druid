@@ -20808,3 +20808,48 @@ msgstr "Mettre à jour un IdRef remplacé"
 
 msgid "mode changed"
 msgstr "mode changé"
+
+msgid "Explain a structure"
+msgstr "Expliquer une structure"
+
+msgid "{0}: {1} opened"
+msgstr "{0} : {1} ouvert"
+
+msgid "Open the alignment of the people"
+msgstr "Ouvrir l'alignement des personnes"
+
+msgid "Becomes primary in place of the value it contradicts (kept as secondary): {0}"
+msgstr "Devient principal à la place de la valeur qu'il contredit (gardée en secondaire) : {0}"
+
+msgid "Refuse a candidate"
+msgstr "Refuser un candidat"
+
+msgid "Search the registries"
+msgstr "Interroger les référentiels"
+
+msgid "Every lab without an identifier of some type; a few minutes."
+msgstr "Chaque labo à qui manque un type d'identifiant ; quelques minutes."
+
+msgid "Every confirmed identifier is read again; a few minutes."
+msgstr "Chaque identifiant confirmé est relu ; quelques minutes."
+
+msgid "Search one structure again"
+msgstr "Relancer la recherche d'une structure"
+
+msgid "One structure: a few requests per registry."
+msgstr "Une structure : quelques requêtes par référentiel."
+
+msgid "Stop the search"
+msgstr "Arrêter la recherche"
+
+msgid "Alignment of the structures"
+msgstr "Alignement des structures"
+
+msgid "Which labs have a strong ROR candidate?"
+msgstr "Quels labos ont un candidat ROR fort ?"
+
+msgid "{0} lab(s) of {1}; several minutes per lab."
+msgstr "{0} labo(s) sur {1} ; plusieurs minutes par labo."
+
+msgid "Stop the build"
+msgstr "Arrêter la construction"

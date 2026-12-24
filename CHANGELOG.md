@@ -42,6 +42,12 @@ données à exécuter au déploiement).
   groupe filtrés après accord, la carte donnant les fiches et les requêtes de chaque source (Scopus plafonné comme
   dans la fenêtre, refusé au-delà du budget Elsevier), recherche une seule fiche ou arrête une source. La mise à jour
   d'un IdRef remplacé porte désormais l'origine « assistant » dans le journal quand c'est lui qui l'écrit.
+- **L'assistant aligne les identifiants des structures** : sur l'onglet Structures de l'alignement, il filtre les labos,
+  explique les candidats d'un labo avec leurs indices (numéro d'unité, ville, tutelles, publications) et, après accord,
+  accepte des candidats (la carte signale la valeur qu'un conflit remplace), en refuse un avec la raison donnée dans le
+  message, ajoute un identifiant ou en rend un principal ; il prépare un retrait. Il lance la recherche ou la
+  vérification des référentiels, relance un labo, arrête la recherche et, sur une instance hébergée, construit les
+  tableaux de bord des labos prêts. Les acceptations et les refus portent l'origine « assistant » dans le journal.
 - **L'assistant agit sur les structures** : dans la liste, il filtre (niveau, statut, tutelle, pôle), trie, change de
   page ou de vue, exporte en CSV ou XLSX, ouvre une nouvelle structure et, après accord, lit les structures du LDAP
   jusqu'à la revue, que la personne applique. Dans la fiche, il change d'onglet, remplit les champs enregistrés et les
