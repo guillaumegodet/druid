@@ -12,6 +12,11 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Ajouté
+- **Le sommaire d'un rapport suit l'aperçu, et inversement.** Un clic sur un bloc de la colonne de gauche fait défiler
+  l'aperçu jusqu'à lui ; quand on parcourt l'aperçu, le bloc en cours de lecture est repéré dans la colonne, qui défile
+  avec lui.
+
 ## [3.14.1] — 2026-12-24
 
 ### Corrigé

@@ -2,7 +2,7 @@
 // with the registry components — the same data, periods and parameters as the PDF (remote
 // payloads included, reportCharts.tsx).
 
-import React, { useMemo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { AlertTriangle, EyeOff, RefreshCw, Sparkles } from 'lucide-react';
 import { AI_TASK_LABELS, aiFrameLabel } from '../dashboard/report/reportAi';
 import { Trans, useLingui } from '@lingui/react/macro';
@@ -183,11 +183,12 @@ const BlockBody: React.FC<{ rb: ResolvedBlock }> = ({ rb }) => {
   );
 };
 
-export const ReportPreview: React.FC<{
+/** Memoized: the editor renders again each time the block being read changes. */
+export const ReportPreview = memo<{
   resolved: ResolvedReport;
   selectedId: string | null;
   onSelect: (id: string) => void;
-}> = ({ resolved, selectedId, onSelect }) => {
+}>(function ReportPreview({ resolved, selectedId, onSelect }) {
   if (resolved.blocks.length === 0) {
     return (
       <Card className="p-8 text-center text-sm text-foreground-secondary">
@@ -200,6 +201,7 @@ export const ReportPreview: React.FC<{
       {resolved.blocks.map((rb) => (
         <div
           key={rb.block.id}
+          data-block-id={rb.block.id}
           onClickCapture={() => onSelect(rb.block.id)}
           className={`relative rounded-2xl transition-shadow ${selectedId === rb.block.id ? 'ring-2 ring-accent ring-offset-2 ring-offset-transparent' : ''} ${rb.block.hidden ? 'opacity-45' : ''}`}
         >
@@ -213,4 +215,4 @@ export const ReportPreview: React.FC<{
       ))}
     </div>
   );
-};
+});
