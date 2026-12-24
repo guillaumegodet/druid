@@ -40,6 +40,19 @@ export const columnTotal = (lab: FollowUpLabSummary, column: FollowUpColumn): nu
 export const audiencesOf = (labs: FollowUpLabSummary[]): Exclude<FollowUpAudience, 'central'>[] =>
   (['management', 'identifiers'] as const).filter((a) => labs.some((l) => l.roles.includes(a)));
 
+/** Cards of the page for the labs given, by block: the families of each role held, counted over the labs where it is
+ * held. The arrivals need LDAP, the alignment families its count. */
+export const cardsOf = (summary: Pick<FollowUpSummary, 'arrivalsAt' | 'alignmentAt'>, labs: FollowUpLabSummary[]) =>
+  audiencesOf(labs).map((audience) => {
+    const held = labs.filter((l) => l.roles.includes(audience));
+    return {
+      audience,
+      cards: FAMILIES_BY_AUDIENCE[audience]
+        .filter((f) => (f === 'arrivals' ? summary.arrivalsAt !== null : ['proposed', 'review'].includes(f) ? summary.alignmentAt !== null : true))
+        .map((family) => ({ family, count: familyTotal(held, family) })),
+    };
+  });
+
 /** Columns of the table worth showing: those of the roles held. */
 export const columnsOf = (labs: FollowUpLabSummary[]): FollowUpColumn[] => {
   const audiences = audiencesOf(labs);

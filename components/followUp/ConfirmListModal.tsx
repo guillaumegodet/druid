@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, LogOut, ShieldCheck, X } from 'lucide-react';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import type { UnconfirmedItem } from '../../lib/followUpQuality';
@@ -12,6 +12,10 @@ import { Button } from '../ui/button';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 import { Tooltip } from '../ui/tooltip';
 import { Input } from '../ui/input';
+import { hasCapability } from '../../lib/auth';
+import type { AuditOrigin } from '../../lib/auditOrigin';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildConfirmListSection, type ConfirmListView } from './followUpAgent';
 
 interface Props {
   lab: string;
@@ -21,7 +25,6 @@ interface Props {
 }
 
 const PAGE_SIZE = 25;
-type View = 'never' | 'stale';
 
 /**
  * « Confirm my list » (lot 8 of « Mon suivi »): the current memberships of one lab that no reliable list confirmed, or
@@ -33,7 +36,7 @@ type View = 'never' | 'stale';
 export const ConfirmListModal: React.FC<Props> = ({ lab, onClose, onWritten }) => {
   const { t, i18n } = useLingui();
   const [items, setItems] = useState<UnconfirmedItem[] | null>(null);
-  const [view, setView] = useState<View>('never');
+  const [view, setView] = useState<ConfirmListView>('never');
   const [page, setPage] = useState(0);
   const [picked, setPicked] = useState<Set<number>>(new Set());
   const [departing, setDeparting] = useState<number | null>(null);
@@ -78,34 +81,51 @@ export const ConfirmListModal: React.FC<Props> = ({ lab, onClose, onWritten }) =
     setPicked((p) => new Set([...p].filter((id) => !gone.has(id))));
   };
 
-  const run = async (write: () => Promise<string>) => {
+  /** With an origin (the assistant), the error is thrown again for the chat. */
+  const run = async (write: () => Promise<string>, origin?: AuditOrigin) => {
     setBusy(true); setError(''); setNotice('');
     try {
       setNotice(await write());
       onWritten();
     } catch (e) {
       setError(apiErrorText(e));
+      if (origin) throw new Error(apiErrorText(e));
     } finally {
       setBusy(false);
     }
   };
 
-  const confirmPicked = () => run(async () => {
-    const ids = rows.map((x) => x.membershipId).filter((id) => picked.has(id));
-    const confirmation = { date: todayIso(), source: t`Confirmed by the lab (Druid)` };
-    const updated = await DirectoryApi.confirmMemberships(ids.map((recordId) => ({ recordId, confirmation })));
-    drop(ids);
-    return t`${fmtNumber(updated)} confirmed.`;
-  });
+  const confirmIds = async (ids: number[], origin?: AuditOrigin): Promise<number> => {
+    let updated = 0;
+    await run(async () => {
+      const confirmation = { date: todayIso(), source: t`Confirmed by the lab (Druid)` };
+      updated = await DirectoryApi.confirmMemberships(ids.map((recordId) => ({ recordId, confirmation })), origin);
+      drop(ids);
+      return t`${fmtNumber(updated)} confirmed.`;
+    }, origin);
+    return updated;
+  };
+  const confirmPicked = () => confirmIds(rows.map((x) => x.membershipId).filter((id) => picked.has(id)));
 
   const end = normalizeFuzzyDate(endDate.trim());
-  const declareDeparture = (x: UnconfirmedItem) => run(async () => {
-    if (!end) throw new Error(t`Enter the departure date: YYYY, YYYY-MM or YYYY-MM-DD.`);
-    await DirectoryApi.confirmMemberships([{ recordId: x.membershipId, endDate: end }]);
+  const declareDeparture = (x: UnconfirmedItem, date = end, origin?: AuditOrigin) => run(async () => {
+    if (!date) throw new Error(t`Enter the departure date: YYYY, YYYY-MM or YYYY-MM-DD.`);
+    await DirectoryApi.confirmMemberships([{ recordId: x.membershipId, endDate: date }], origin);
     drop([x.membershipId]);
     setDeparting(null); setEndDate('');
     return t`Departure of ${x.name} recorded.`;
-  });
+  }, origin);
+
+  const live = { items, error };
+  const liveRef = useRef(live);
+  liveRef.current = live;
+  usePageSection(hasCapability('HAS_PAGE_CHAT') ? buildConfirmListSection({
+    lab, items, view, page, pageSize: PAGE_SIZE, busy,
+    show: (v, p) => { setView(v); setPage(p); },
+    confirm: (list) => confirmIds(list.map((x) => x.membershipId), 'assistant'),
+    depart: (x, date) => declareDeparture(x, date, 'assistant'),
+    live: () => liveRef.current,
+  }) : null);
 
   const tab = (on: boolean) => `inline-flex items-center gap-2 h-9 px-3.5 rounded-full font-disp text-[13px] font-semibold transition-colors ${on
     ? 'bg-accent border border-accent-strong text-ink' : 'bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/15 text-muted-foreground hover:bg-white dark:hover:bg-white/15'}`;
@@ -128,7 +148,7 @@ export const ConfirmListModal: React.FC<Props> = ({ lab, onClose, onWritten }) =
           <button onClick={onClose} disabled={busy} className="p-2 rounded-full hover:bg-ink/5 dark:hover:bg-white/10 text-muted-foreground" aria-label={t`Close`}><X className="w-5 h-5" /></button>
         </header>
 
-        <div className="flex-1 min-h-0 overflow-auto px-6 py-4 flex flex-col gap-4">
+        <div className="flex-1 min-h-0 overflow-auto px-6 py-4 flex flex-col gap-4" data-agent-target="confirm-list">
           {error && <p className="text-[12px] text-destructive">{error}</p>}
           {notice && <p className="text-[12px] text-success">{notice}</p>}
           {items === null && !error && <p className="text-sm text-muted-foreground">{t`Loading…`}</p>}

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, CircleCheck, Compass, RefreshCw, ShieldCheck } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { MessageDescriptor } from '@lingui/core';
@@ -18,12 +18,15 @@ import { ConfirmListModal } from './ConfirmListModal';
 import { DirectoryApi } from '../../lib/directoryApi';
 import { fmtDate, fmtDateTime, fmtNumber, ratioPct, SHORT_DATE_TIME } from '../../lib/format';
 import {
-  FAMILIES_BY_AUDIENCE, FOLLOW_UP_LAB_URL_KEY, audiencesOf, columnTotal, columnsOf, familyTotal, labTotal, labsByTotal, membershipsOf,
+  FOLLOW_UP_LAB_URL_KEY, audiencesOf, cardsOf, columnTotal, columnsOf, labTotal, labsByTotal, membershipsOf,
   readUrlKey, settledTotal, writeUrlKey, type FollowUpColumn,
 } from '../../lib/followUpView';
 import { Button } from '../ui/button';
 import { Card } from '../ui/card';
 import { cn } from '../../lib/utils';
+import { hasCapability } from '../../lib/auth';
+import { usePageAgent, usePageSection } from '../../hooks/usePageAgent';
+import { buildFollowUpAgent, buildMembershipsSection, buildQualitySection, type QualityRow } from './followUpAgent';
 
 interface Props {
   state: FollowUpState;
@@ -88,6 +91,15 @@ export const FollowUpPage: React.FC<Props> = ({ state, institutionWide, openerOf
   const alignedAt = summary?.alignmentAt ? fmtDateTime(summary.alignmentAt, SHORT_DATE_TIME) : '';
   const arrivalsSince = summary?.arrivalsSince ? fmtDate(summary.arrivalsSince) : '';
   const labCount = labs.length;
+  const live = { lab };
+  const liveRef = useRef(live);
+  liveRef.current = live;
+  usePageAgent(hasCapability('HAS_PAGE_CHAT') && summary && labs.length ? buildFollowUpAgent({
+    labs, lab, setLab, openerOf, reload,
+    cardsOf: (l) => cardsOf(summary, l ? labs.filter((x) => x.lab === l) : labs).flatMap((b) => b.cards),
+    settled: settledTotal(selected),
+    live: () => liveRef.current,
+  }) : null);
 
   return (
     <div className="flex flex-col h-full" onScrollCapture={onScrollCapture}>
@@ -119,7 +131,7 @@ export const FollowUpPage: React.FC<Props> = ({ state, institutionWide, openerOf
         {labs.length > 1 && <LabPicker labs={labs} lab={lab} onChange={setLab} institutionWide={institutionWide} />}
       </header>
 
-      <div className="flex-1 overflow-auto px-4 md:px-7 pb-8 flex flex-col gap-6" data-page-scroll>
+      <div className="flex-1 overflow-auto px-4 md:px-7 pb-8 flex flex-col gap-6" data-page-scroll data-agent-target="follow-up">
         {error && <Card className="p-4 text-sm text-destructive">{error}</Card>}
         {!summary && loading && <Card className="p-6 text-sm text-muted-foreground"><Trans>Counting what waits for your labs…</Trans></Card>}
         {summary && labs.length === 0 && (
@@ -136,23 +148,18 @@ export const FollowUpPage: React.FC<Props> = ({ state, institutionWide, openerOf
         {summary && audiences.includes('identifiers') && summary.alignmentAt === null && (
           <Card className="p-4 text-sm text-muted-foreground"><Trans>The alignment cases could not be counted: the identifier cards are not shown.</Trans></Card>
         )}
-        {summary && audiences.map((audience) => {
-          const families = FAMILIES_BY_AUDIENCE[audience].filter((f) => f !== 'arrivals' || summary.arrivalsAt !== null)
-            .filter((f) => !['proposed', 'review'].includes(f) || summary.alignmentAt !== null);
-          const held = selected.filter((l) => l.roles.includes(audience));
-          return (
-            <section key={audience} className="flex flex-col gap-3">
-              <h2 className="text-[12px] font-bold uppercase tracking-[.09em] text-muted-foreground">
-                {audience === 'management' ? <Trans>Who is in the lab</Trans> : <Trans>The researchers' identifiers</Trans>}
-              </h2>
-              <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-                {families.map((family) => (
-                  <ActionCard key={family} family={family} count={familyTotal(held, family)} onStart={openerOf(family)} lab={lab} />
-                ))}
-              </div>
-            </section>
-          );
-        })}
+        {summary && cardsOf(summary, selected).map(({ audience, cards }) => (
+          <section key={audience} className="flex flex-col gap-3">
+            <h2 className="text-[12px] font-bold uppercase tracking-[.09em] text-muted-foreground">
+              {audience === 'management' ? <Trans>Who is in the lab</Trans> : <Trans>The researchers' identifiers</Trans>}
+            </h2>
+            <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+              {cards.map(({ family, count }) => (
+                <ActionCard key={family} family={family} count={count} onStart={openerOf(family)} lab={lab} />
+              ))}
+            </div>
+          </section>
+        ))}
         {summary && audiences.includes('management') && (
           <MembershipsGauge labs={selected.filter((l) => l.roles.includes('management'))}
             confirmLab={onDirectoryChanged && qualityLab?.roles.includes('management') ? qualityLab.lab : null}
@@ -225,8 +232,10 @@ const MembershipsGauge: React.FC<{ labs: FollowUpLabSummary[]; confirmLab: strin
   const m = membershipsOf(labs);
   const [open, setOpen] = useState(false);
   useEffect(() => { setOpen(false); }, [confirmLab]);
-  if (!m.current) return null;
   const toConfirm = m.notConfirmed + m.toReconfirm;
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && confirmLab && toConfirm > 0
+    ? buildMembershipsSection({ lab: confirmLab, counts: m, open: () => setOpen(true) }) : null);
+  if (!m.current) return null;
   const confirmed = m.current - m.notConfirmed;
   const [current, notConfirmed, recent, toReconfirm] = [m.current, m.notConfirmed, m.recentNotConfirmed, m.toReconfirm].map((n) => fmtNumber(n));
   return (
@@ -279,6 +288,16 @@ const QualityBlock: React.FC<{ lab: FollowUpLabSummary; structures: Structure[];
   const teams = useMemo(() => teamsOfLab(structures, lab.lab), [structures, lab.lab]);
   const labName = lab.lab;
   const indicators = (['management', 'identifiers'] as const).filter((a) => lab.roles.includes(a)).flatMap((a) => INDICATORS_BY_AUDIENCE[a]);
+  const completable = canComplete ? COMPLETABLE_INDICATORS.filter((f) => f !== 'team' || teams.length > 0) : [];
+  const rows: QualityRow[] | null = quality && indicators.flatMap((key) => {
+    const ind = quality.indicators[key];
+    return ind ? [{ indicator: key, filled: ind.filled, total: ind.total, missing: missingOf(ind), proposed: proposedTotal(ind.proposals) }] : [];
+  });
+  const live = { rows, error };
+  const liveRef = useRef(live);
+  liveRef.current = live;
+  usePageSection(hasCapability('HAS_PAGE_CHAT')
+    ? buildQualitySection({ lab: lab.lab, rows, completable, open: setCompleting, live: () => liveRef.current }) : null);
   return (
     <Card className="p-4 flex flex-col gap-3">
       <div>
@@ -291,16 +310,16 @@ const QualityBlock: React.FC<{ lab: FollowUpLabSummary; structures: Structure[];
         <div className="flex flex-col gap-2.5">
           {indicators.map((key) => {
             const ind = quality.indicators[key];
-            const field = COMPLETABLE_INDICATORS.find((f) => f === key);
+            const field = completable.find((f) => f === key);
             return ind ? (
               <IndicatorRow key={key} label={i18n._(INDICATOR_LABELS[key])} ind={ind}
-                onComplete={canComplete && field && (field !== 'team' || teams.length > 0) ? () => setCompleting(field) : undefined} />
+                onComplete={field ? () => setCompleting(field) : undefined} />
             ) : null;
           })}
         </div>
       )}
       {completing && quality?.indicators[completing] && (
-        <QualityCampaign lab={lab.lab} field={completing} indicator={quality.indicators[completing]!} teams={teams}
+        <QualityCampaign key={completing} lab={lab.lab} field={completing} indicator={quality.indicators[completing]!} teams={teams}
           onClose={() => setCompleting(null)}
           onWritten={() => { setVersion((v) => v + 1); onDirectoryChanged?.(); }} />
       )}
@@ -308,9 +327,12 @@ const QualityBlock: React.FC<{ lab: FollowUpLabSummary; structures: Structure[];
   );
 };
 
+/** Values still asked for: neither filled nor answered « unknown ». */
+const missingOf = (ind: IndicatorSummary) => Math.max(0, ind.total - ind.filled - ind.unknown);
+
 const IndicatorRow: React.FC<{ label: string; ind: IndicatorSummary; onComplete?: () => void }> = ({ label, ind, onComplete }) => {
   const pct = ratioPct(ind.filled, ind.total);
-  const missing = Math.max(0, ind.total - ind.filled - ind.unknown);
+  const missing = missingOf(ind);
   const proposed = proposedTotal(ind.proposals);
   const ok = ind.threshold !== null && !ind.belowThreshold;
   const [missingText, proposedText] = [fmtNumber(missing), fmtNumber(proposed)];

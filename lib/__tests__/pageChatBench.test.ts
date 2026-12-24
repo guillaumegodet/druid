@@ -34,6 +34,10 @@ import { buildStructureDetailAgent, buildStructureIdentifiersSection } from '../
 import { buildDashboardBuildSection, buildStructureAlignAgent } from '../../components/structures/structureAlignAgent';
 import { buildLdapAlignAgent, buildLdapMovesSection } from '../../components/researchers/ldapAlignAgent';
 import {
+  buildConfirmListSection, buildFollowUpAgent, buildMembershipsSection, buildQualityCampaignSection, buildQualitySection,
+} from '../../components/followUp/followUpAgent';
+import {
+  confirmListDeps, followUpDeps, qualityCampaignDeps, qualityDeps,
   dashboardBuildDeps, structureAlignDeps, ldapAlignDeps, ldapMovesDeps, structureDetailDeps, structureIdentifiersDeps, structureListDeps, verifyRows,
   abes, alignDeps, dashboardDeps, globalDeps, importConflictsDeps, mergeLogDeps, orcid, reliableListDeps, researcherForm, researcherListDeps,
   sourceConflictsDeps, taskFormDeps, taskPanelDeps, tasksDeps, todoDeps,
@@ -51,7 +55,8 @@ const MAX_ROUNDS = 4;
 
 type Screen = 'dashboard' | 'researchers' | 'abes' | 'reliable_list' | 'record' | 'tasks' | 'task_form' | 'task_form_filled' | 'task_panel' | 'todo_conflicts' | 'todo_merges' | 'alignment' | 'alignment_verify' | 'alignment_running'
   | 'structures' | 'structure_record' | 'structure_changed' | 'structure_identifiers' | 'structure_alignment' | 'structure_alignment_running'
-  | 'ldap_search' | 'ldap_verify' | 'ldap_moves';
+  | 'ldap_search' | 'ldap_verify' | 'ldap_moves'
+  | 'follow_up' | 'follow_up_lab' | 'confirm_list' | 'complete_type' | 'complete_date' | 'complete_team';
 
 const SCREENS: Record<Screen, () => PageAgent> = {
   dashboard: () => buildDashboardAgent(dashboardDeps()),
@@ -77,7 +82,19 @@ const SCREENS: Record<Screen, () => PageAgent> = {
   ldap_search: () => buildLdapAlignAgent(ldapAlignDeps('search').deps()),
   ldap_verify: () => buildLdapAlignAgent(ldapAlignDeps('verify').deps()),
   ldap_moves: () => buildLdapAlignAgent(ldapAlignDeps('moves').deps()),
+  follow_up: () => buildFollowUpAgent(followUpDeps().deps()),
+  follow_up_lab: () => buildFollowUpAgent(followUpDeps('LS2N').deps()),
+  confirm_list: () => buildFollowUpAgent(followUpDeps('LS2N').deps()),
+  complete_type: () => buildFollowUpAgent(followUpDeps('LS2N').deps()),
+  complete_date: () => buildFollowUpAgent(followUpDeps('LS2N').deps()),
+  complete_team: () => buildFollowUpAgent(followUpDeps('LS2N').deps()),
 };
+
+/** The sections of « My follow-up » on one lab, under its windows. */
+const labSections = () => [
+  buildMembershipsSection({ lab: 'LS2N', counts: { current: 60, notConfirmed: 12, toReconfirm: 2 }, open: () => {} }),
+  buildQualitySection(qualityDeps().deps),
+];
 
 /** Sections mounted on a screen: the windows open over the list, the career path and the suggestions of the record. */
 const SECTIONS: Partial<Record<Screen, () => PageSection[]>> = {
@@ -91,6 +108,11 @@ const SECTIONS: Partial<Record<Screen, () => PageSection[]>> = {
   structure_identifiers: () => [buildStructureIdentifiersSection(structureIdentifiersDeps().deps())!],
   structure_alignment: () => [buildDashboardBuildSection(dashboardBuildDeps().deps)],
   ldap_moves: () => [buildLdapMovesSection(ldapMovesDeps().deps())],
+  follow_up_lab: labSections,
+  confirm_list: () => [...labSections(), buildConfirmListSection(confirmListDeps().deps())],
+  complete_type: () => [...labSections(), buildQualityCampaignSection(qualityCampaignDeps().deps())],
+  complete_date: () => [...labSections(), buildQualityCampaignSection(qualityCampaignDeps('arrival_date').deps())],
+  complete_team: () => [...labSections(), buildQualityCampaignSection(qualityCampaignDeps('team').deps())],
   record: () => [
     buildCareerPathSection({
       state: 'ready', employment: { start: '2015-09', end: '' }, refresh: async () => {},
@@ -239,6 +261,21 @@ const CASES: [Screen, string, Expected][] = [
   ['ldap_moves', 'marque Thomas Girard comme parti', [['mark_ldap_departed', { people: ['Girard'] }]]],
   ['ldap_moves', 'rattache Linh Nguyen au LS2N, équipe DUKe, membre statutaire', [['attach_ldap_arrival', { team: 'DUKe', membership_type: 'statutory' }]]],
   ['ldap_moves', 'crée la fiche de Rosa Garcia depuis le LDAP', [['create_record_from_ldap', { arrival: 'Garcia' }]]],
+  ['follow_up', 'montre seulement l\'IMN', [['set_follow_up_lab', { lab: 'IMN' }]]],
+  ['follow_up', 'ouvre les départs à confirmer du LS2N', [['open_follow_up_card', { card: 'departures', lab: 'LS2N' }]]],
+  ['follow_up', 'quel labo a le plus de départs à confirmer ?', 'none'],
+  ['follow_up_lab', 'je veux confirmer ma liste', [['open_confirm_list', {}]]],
+  ['follow_up_lab', 'complète les dates d\'arrivée qui manquent', [['open_quality_indicator', { field: 'arrival_date' }]]],
+  ['follow_up_lab', 'traite les identifiants proposés', [['open_follow_up_card', { card: 'proposed' }]]],
+  ['confirm_list', 'Jeanne Martin et Paul Dupont sont toujours là', [['confirm_list_members', { people: ['Martin', 'Paul'] }]]],
+  ['confirm_list', 'confirme toute la page sauf Paul Dupont', [['confirm_list_members', { whole_page: true, except: ['Dupont'] }]]],
+  ['confirm_list', 'Paul Dupont est parti le 31 août 2026', [['declare_list_departure', { person: 'Dupont', date: '2026-08-31' }]]],
+  ['confirm_list', 'Jeanne Martin a quitté le labo', 'none'],
+  ['confirm_list', 'montre celles à reconfirmer', [['list_memberships_to_confirm', { list: 'stale' }]]],
+  ['complete_type', 'confirme la proposition pour les titulaires', [['confirm_proposed_values', { group: 'tenured' }]]],
+  ['complete_type', 'Emma Fabre est membre associée', [['complete_missing_values', { entries: [{ person: 'Fabre', value: 'associate' }] }]]],
+  ['complete_date', 'Linh Nguyen est arrivée en septembre 2025', [['complete_missing_values', { entries: [{ person: 'Nguyen', value: '2025-09' }] }]]],
+  ['complete_team', 'Emma Fabre est dans l\'équipe TALN, et pour Rosa Garcia on ne sait pas', [['complete_missing_values', { entries: [{ person: 'Fabre', value: 'TALN' }, { person: 'Garcia', unknown: true }] }]]],
 ];
 
 const norm = (v: string) => v.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();

@@ -42,6 +42,11 @@ données à exécuter au déploiement).
   groupe filtrés après accord, la carte donnant les fiches et les requêtes de chaque source (Scopus plafonné comme
   dans la fenêtre, refusé au-delà du budget Elsevier), recherche une seule fiche ou arrête une source. La mise à jour
   d'un IdRef remplacé porte désormais l'origine « assistant » dans le journal quand c'est lui qui l'écrit.
+- **L'assistant agit sur « Mon suivi »** : il choisit un labo, dit ce qui attend et ouvre l'écran d'une carte. Pour un
+  labo, il ouvre « Confirmer ma liste » et, après accord, confirme les personnes nommées ou la page affichée et déclare
+  un départ avec sa date ; il ouvre « Compléter » et, après accord, confirme les propositions de Druid par groupe ou
+  enregistre les valeurs données (type, date d'arrivée, équipe, « Inconnu »). La carte nomme les personnes, 50 au plus,
+  et ces écritures portent l'origine « assistant » dans le journal.
 - **L'assistant agit sur l'alignement LDAP** : il change d'onglet, liste les fiches sans uid et leurs candidats et,
   après accord, rattache celles trouvées par courriel ou celles qu'on lui nomme avec leur compte (un doublon du même
   labo ouvre la fusion) ; il liste et applique les champs à reporter depuis le LDAP (un numéro d'agent différent n'est
