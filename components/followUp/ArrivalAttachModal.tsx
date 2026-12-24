@@ -3,13 +3,10 @@ import { UserCheck, X } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { Structure } from '../../types';
 import type { LdapArrival } from '../../lib/ldapMoves';
-import { blankResearcher, fetchLdapPerson, prefillFromLdap } from '../../lib/ldapPerson';
 import { completionOf, membershipTypeOfCategory, teamsOfLab, type ArrivalDraft } from '../../lib/followUpActions';
 import type { UnknownField } from '../../lib/followUpQuality';
-import { DirectoryApi } from '../../lib/directoryApi';
-import { GristService } from '../../lib/gristService';
+import { attachLdapArrival } from '../../lib/attachArrival';
 import { apiErrorText } from '../../lib/apiErrors';
-import { todayIso } from '../../lib/dates';
 import { Button } from '../ui/button';
 import { ArrivalFields } from './ArrivalFields';
 import { Dialog, DialogContent, DialogTitle } from '../ui/dialog';
@@ -53,18 +50,7 @@ export const ArrivalAttachModal: React.FC<Props> = ({ arrival, labs, structures,
     setBusy(true);
     setError('');
     try {
-      const person = await fetchLdapPerson(arrival.uid);
-      const employers = await GristService.fetchInstitutions().then((xs) => xs.map((x) => x.name)).catch(() => [] as string[]);
-      const { researcher } = prefillFromLdap(blankResearcher(arrival.uid), person, structures, employers);
-      const { recordId } = await DirectoryApi.createPerson({
-        ...researcher,
-        affiliations: [{
-          structureName: lab, team: completion.team || '', startDate: completion.arrivalDate || '',
-          membershipType: completion.membershipType, isPrimary: true,
-        }],
-      });
-      await GristService.confirmMemberships([{ recordId, confirmation: { date: todayIso(), source: t`Arrival attached by the lab (Druid)` } }]);
-      if (completion.unknown?.length) await DirectoryApi.completeMembership({ membershipId: recordId, unknown: completion.unknown });
+      await attachLdapArrival(arrival, lab, completion, structures);
       onAttached();
       onClose();
     } catch (e) {

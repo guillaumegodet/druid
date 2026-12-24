@@ -20853,3 +20853,72 @@ msgstr "{0} lab(s) of {1}; several minutes per lab."
 
 msgid "Stop the build"
 msgstr "Stop the build"
+
+msgid "Switch the LDAP tab"
+msgstr "Switch the LDAP tab"
+
+msgid "LDAP tab: {mode}"
+msgstr "LDAP tab: {mode}"
+
+msgid "List the LDAP candidates"
+msgstr "List the LDAP candidates"
+
+msgid "Link records to LDAP"
+msgstr "Link records to LDAP"
+
+msgid "{byName} matched by name or chosen among homonyms: less sure than the email."
+msgstr "{byName} matched by name or chosen among homonyms: less sure than the email."
+
+msgid "{updated} record(s) linked to LDAP."
+msgstr "{updated} record(s) linked to LDAP."
+
+msgid "Merge with the row carrying the uid"
+msgstr "Merge with the row carrying the uid"
+
+msgid "Search LDAP for the records without uid"
+msgstr "Search LDAP for the records without uid"
+
+msgid "Every record without uid; a few minutes."
+msgstr "Every record without uid; a few minutes."
+
+msgid "List the LDAP updates"
+msgstr "List the LDAP updates"
+
+msgid "Apply the LDAP updates"
+msgstr "Apply the LDAP updates"
+
+msgid "Another staff number than LDAP, check it is the same person: {0}"
+msgstr "Another staff number than LDAP, check it is the same person: {0}"
+
+msgid "{updated} record(s) updated from LDAP."
+msgstr "{updated} record(s) updated from LDAP."
+
+msgid "About 93,000 LDAP accounts read in the background; several minutes."
+msgstr "About 93,000 LDAP accounts read in the background; several minutes."
+
+msgid "Link the records matched by email"
+msgstr "Link the records matched by email"
+
+msgid "Who has a grade to update?"
+msgstr "Who has a grade to update?"
+
+msgid "Filter the arrivals and departures"
+msgstr "Filter the arrivals and departures"
+
+msgid "Arrivals and departures since {0}"
+msgstr "Arrivals and departures since {0}"
+
+msgid "left on {0}"
+msgstr "left on {0}"
+
+msgid "{done} record(s) marked as left."
+msgstr "{done} record(s) marked as left."
+
+msgid "Attach an arrival"
+msgstr "Attach an arrival"
+
+msgid "{0} attached to {lab}."
+msgstr "{0} attached to {lab}."
+
+msgid "Create the record from LDAP"
+msgstr "Create the record from LDAP"

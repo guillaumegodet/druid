@@ -32,8 +32,9 @@ import { buildImportConflictsSection, buildSourceConflictsSection } from '../../
 import { buildStructureListAgent } from '../../components/structures/structureListAgent';
 import { buildStructureDetailAgent, buildStructureIdentifiersSection } from '../../components/structures/structureDetailAgent';
 import { buildDashboardBuildSection, buildStructureAlignAgent } from '../../components/structures/structureAlignAgent';
+import { buildLdapAlignAgent, buildLdapMovesSection } from '../../components/researchers/ldapAlignAgent';
 import {
-  dashboardBuildDeps, structureAlignDeps, structureDetailDeps, structureIdentifiersDeps, structureListDeps, verifyRows,
+  dashboardBuildDeps, structureAlignDeps, ldapAlignDeps, ldapMovesDeps, structureDetailDeps, structureIdentifiersDeps, structureListDeps, verifyRows,
   abes, alignDeps, dashboardDeps, globalDeps, importConflictsDeps, mergeLogDeps, orcid, reliableListDeps, researcherForm, researcherListDeps,
   sourceConflictsDeps, taskFormDeps, taskPanelDeps, tasksDeps, todoDeps,
 } from './fixtures/pageAgents';
@@ -49,7 +50,8 @@ const ENABLED = !!process.env.PAGE_CHAT_BENCH && !!API_KEY;
 const MAX_ROUNDS = 4;
 
 type Screen = 'dashboard' | 'researchers' | 'abes' | 'reliable_list' | 'record' | 'tasks' | 'task_form' | 'task_form_filled' | 'task_panel' | 'todo_conflicts' | 'todo_merges' | 'alignment' | 'alignment_verify' | 'alignment_running'
-  | 'structures' | 'structure_record' | 'structure_changed' | 'structure_identifiers' | 'structure_alignment' | 'structure_alignment_running';
+  | 'structures' | 'structure_record' | 'structure_changed' | 'structure_identifiers' | 'structure_alignment' | 'structure_alignment_running'
+  | 'ldap_search' | 'ldap_verify' | 'ldap_moves';
 
 const SCREENS: Record<Screen, () => PageAgent> = {
   dashboard: () => buildDashboardAgent(dashboardDeps()),
@@ -72,6 +74,9 @@ const SCREENS: Record<Screen, () => PageAgent> = {
   structure_identifiers: () => buildStructureDetailAgent(structureDetailDeps({ tab: 'identifiers' }).deps()),
   structure_alignment: () => buildStructureAlignAgent(structureAlignDeps().deps()),
   structure_alignment_running: () => buildStructureAlignAgent(structureAlignDeps({ running: true }).deps()),
+  ldap_search: () => buildLdapAlignAgent(ldapAlignDeps('search').deps()),
+  ldap_verify: () => buildLdapAlignAgent(ldapAlignDeps('verify').deps()),
+  ldap_moves: () => buildLdapAlignAgent(ldapAlignDeps('moves').deps()),
 };
 
 /** Sections mounted on a screen: the windows open over the list, the career path and the suggestions of the record. */
@@ -85,6 +90,7 @@ const SECTIONS: Partial<Record<Screen, () => PageSection[]>> = {
   todo_merges: () => [buildMergeLogSection(mergeLogDeps().deps())],
   structure_identifiers: () => [buildStructureIdentifiersSection(structureIdentifiersDeps().deps())!],
   structure_alignment: () => [buildDashboardBuildSection(dashboardBuildDeps().deps)],
+  ldap_moves: () => [buildLdapMovesSection(ldapMovesDeps().deps())],
   record: () => [
     buildCareerPathSection({
       state: 'ready', employment: { start: '2015-09', end: '' }, refresh: async () => {},
@@ -220,6 +226,19 @@ const CASES: [Screen, string, Expected][] = [
   ['structure_alignment', 'retourne aux personnes', [['open_people_alignment', {}]]],
   ['structure_alignment', 'supprime le labo IMN', 'none'],
   ['structure_alignment_running', 'arrête la recherche des structures', [['stop_structure_alignment', {}]]],
+  ['ldap_search', 'rattache au LDAP toutes les fiches trouvées par courriel', [['link_ldap_records', { all_email_matches: true }]]],
+  ['ldap_search', 'pour Claire Bernard, c\'est le compte bernard-c', [['link_ldap_records', { items: [{ uid: 'bernard-c' }] }]]],
+  ['ldap_search', 'quelles fiches seraient des doublons ?', [['list_ldap_candidates', { kind: 'duplicates' }]]],
+  ['ldap_search', 'ouvre la fusion pour Anne Leroy', [['prepare_ldap_merge', { record: 'Leroy' }]]],
+  ['ldap_search', 'relance la recherche LDAP des fiches sans uid', [['run_ldap_candidate_search', {}]]],
+  ['ldap_search', 'passe aux arrivées et départs', [['set_ldap_alignment_mode', { mode: 'moves' }]]],
+  ['ldap_verify', 'applique toutes les mises à jour LDAP', [['apply_ldap_updates', { all: true }]]],
+  ['ldap_verify', 'relance la synchronisation LDAP', [['run_ldap_sync', {}]]],
+  ['ldap_verify', 'combien de fiches orphelines ?', 'none'],
+  ['ldap_moves', 'montre les départs depuis le 1er octobre 2026', [['filter_ldap_moves', { since: '2026-10-01', view: 'departures' }]]],
+  ['ldap_moves', 'marque Thomas Girard comme parti', [['mark_ldap_departed', { people: ['Girard'] }]]],
+  ['ldap_moves', 'rattache Linh Nguyen au LS2N, équipe DUKe, membre statutaire', [['attach_ldap_arrival', { team: 'DUKe', membership_type: 'statutory' }]]],
+  ['ldap_moves', 'crée la fiche de Rosa Garcia depuis le LDAP', [['create_record_from_ldap', { arrival: 'Garcia' }]]],
 ];
 
 const norm = (v: string) => v.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();

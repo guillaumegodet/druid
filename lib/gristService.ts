@@ -300,7 +300,7 @@ export const GristService = {
     DirectoryApi.deletePerson(recordId, args),
 
   /** Applies the checked LDAP updates: the server recomputes the cells from its own diff (the ids only are sent). */
-  applyLdapUpdates: (_diff: LdapDiff, selectedIds: string[]): Promise<{ updated: number }> => DirectoryApi.applyLdapUpdates(selectedIds),
+  applyLdapUpdates: (_diff: LdapDiff, selectedIds: string[], origin?: AuditOrigin): Promise<{ updated: number }> => DirectoryApi.applyLdapUpdates(selectedIds, origin),
 
   /**
    * « Mark as left » of the LDAP « Arrivals and departures » tab: on every Annuaire row of the uid,
@@ -309,8 +309,8 @@ export const GristService = {
    * (isDepartureCertain). LDAP traceability as in applyLdapUpdates. `accountLabel` describes the
    * account state for the dated comment line.
    */
-  markLdapDeparted: (uid: string, date: string, accountLabel: string): Promise<{ updated: number }> =>
-    DirectoryApi.markLdapDeparted(uid, date, accountLabel),
+  markLdapDeparted: (uid: string, date: string, accountLabel: string, origin?: AuditOrigin): Promise<{ updated: number }> =>
+    DirectoryApi.markLdapDeparted(uid, date, accountLabel, origin),
 
   /**
    * READ ONLY: reads the LDAP candidates cache (ldap_candidates_cache.json,
@@ -326,8 +326,8 @@ export const GristService = {
    * ALREADY resolved (accepted proposal or arbitrated homonym).
    */
   /** Attaches the resolved entries: the server takes their LDAP identity from its candidates cache. */
-  applyLdapCandidates: (entries: LdapResolved[]): Promise<{ updated: number; skippedDuplicates: { gristRowId: number; uid: string; existingRowId: number }[] }> =>
-    DirectoryApi.applyLdapCandidates(entries.map((e) => ({ gristRowId: e.gristRowId, uid: e.ldap.uid }))),
+  applyLdapCandidates: (entries: LdapResolved[], origin?: AuditOrigin): Promise<{ updated: number; skippedDuplicates: { gristRowId: number; uid: string; existingRowId: number }[] }> =>
+    DirectoryApi.applyLdapCandidates(entries.map((e) => ({ gristRowId: e.gristRowId, uid: e.ldap.uid })), origin),
 
 
 

@@ -99,8 +99,8 @@ const STATUS = { to_do: 'a_faire', in_progress: 'en_cours', waiting: 'en_attente
 type StatusKey = keyof typeof STATUS;
 const statusKeyOf = (s: TaskStatus): string => (Object.keys(STATUS) as StatusKey[]).find((k) => STATUS[k] === s) ?? s;
 
-const MEMBERSHIP: Record<string, MembershipType> = { statutory: 'stat_mmb', associate: 'assoc_mmb', secondary: 'second_mmb', visiting: 'visit_mmb' };
-const ARRIVAL_FIELDS = ['membership_type', 'arrival_date', 'team'] as const;
+export const MEMBERSHIP: Record<string, MembershipType> = { statutory: 'stat_mmb', associate: 'assoc_mmb', secondary: 'second_mmb', visiting: 'visit_mmb' };
+export const ARRIVAL_FIELDS = ['membership_type', 'arrival_date', 'team'] as const;
 const CANALS = Object.keys(CANAL_LABELS) as [TaskCanal, ...TaskCanal[]];
 
 const clip = (text: string) => (text.length > MAX_TEXT ? `${text.slice(0, MAX_TEXT)}…` : text);

@@ -54,7 +54,8 @@ import type { AlignLaunchChoice } from './components/researchers/AlignLaunchModa
 import { getUserInfo } from './lib/auth';
 import { UnifiedAlignPage, type UnifiedSelection } from './components/researchers/UnifiedAlignPage';
 import type { LdapCandProgress } from './components/researchers/LdapCandidatesPage';
-import { LdapAlignPage, LdapAlignMode } from './components/researchers/LdapAlignPage';
+import { LdapAlignPage } from './components/researchers/LdapAlignPage';
+import type { LdapAlignMode } from './components/researchers/ldapAlignAgent';
 import type { LdapDeparture } from './lib/ldapMoves';
 import type { LdapRunProgress } from './components/researchers/LdapVerifyPanel';
 import { LdapCandidatesDiff, LdapResolved } from './lib/gristService';
@@ -168,9 +169,9 @@ function App() {
   useEffect(() => {
     if (currentView !== ViewState.RESEARCHER_DETAIL && currentView !== ViewState.LDAP_ALIGN) setDetailReturnView(ViewState.RESEARCHERS_LIST);
   }, [currentView]);
-  const handleMarkDeparted = async (d: LdapDeparture, accountLabel: string) => {
+  const handleMarkDeparted = async (d: LdapDeparture, accountLabel: string, origin?: AuditOrigin) => {
     if (!d.researcher.uid) return;
-    await GristService.markLdapDeparted(d.researcher.uid, d.since, accountLabel);
+    await GristService.markLdapDeparted(d.researcher.uid, d.since, accountLabel, origin);
     if (departuresRefreshTimer.current) clearTimeout(departuresRefreshTimer.current);
     departuresRefreshTimer.current = setTimeout(() => { refreshData(); }, 5000);
   };
@@ -494,11 +495,12 @@ function App() {
     }
   };
 
-  /** Applies the affiliation of resolved entries (writes uid_dyna + extra fields). */
-  const handleApplyLdapCandidates = async (entries: LdapResolved[]) => {
+  /** Applies the affiliation of resolved entries (writes uid_dyna + extra fields). With an origin (the assistant), the
+   * error is thrown again for the chat and the numbers are returned. */
+  const handleApplyLdapCandidates = async (entries: LdapResolved[], origin?: AuditOrigin): Promise<{ updated: number; skipped: number }> => {
     try {
       setLdapCandApplying(true);
-      const { updated, skippedDuplicates } = await GristService.applyLdapCandidates(entries);
+      const { updated, skippedDuplicates } = await GristService.applyLdapCandidates(entries, origin);
       setError('');
       await refreshData();
       const diff = await GristService.computeLdapCandidatesDiff();
@@ -506,7 +508,8 @@ function App() {
       const skippedMsg = skippedDuplicates.length
         ? t`\n${skippedDuplicates.length} skipped: uid already carried by another row of the same lab (${skippedDuplicates.map((s) => `${s.uid} → G-${s.existingRowId}`).join(', ')}) — use “Merge”.`
         : '';
-      void showNotice({ title: t`LDAP attachment: ${updated} record(s) attached (uid_dyna written to the directory).${skippedMsg}` });
+      if (!origin) void showNotice({ title: t`LDAP attachment: ${updated} record(s) attached (uid_dyna written to the directory).${skippedMsg}` });
+      return { updated, skipped: skippedDuplicates.length };
     } catch (err: any) {
       setError(apiErrorText(err) || t`Error attaching LDAP records`);
       // Batched writes: a partial failure has already written the previous batches to Grist (code
@@ -517,6 +520,8 @@ function App() {
         try { setLdapCandDiff(await GristService.computeLdapCandidatesDiff()); } catch { /* stale diff, will retry on next load */ }
         void showNotice({ title: t`LDAP attachment interrupted after ${err.updated} record(s) written — ${apiErrorText(err)}` });
       }
+      if (origin) throw new Error(apiErrorText(err));
+      return { updated: 0, skipped: 0 };
     } finally {
       setLdapCandApplying(false);
     }
@@ -610,15 +615,16 @@ function App() {
     }
   };
 
-  const handleApplyLdap = async (ids: string[]) => {
-    if (!ldapDiff) return;
+  const handleApplyLdap = async (ids: string[], origin?: AuditOrigin): Promise<number> => {
+    if (!ldapDiff) return 0;
     try {
       setLdapApplying(true);
-      const { updated } = await GristService.applyLdapUpdates(ldapDiff, ids);
+      const { updated } = await GristService.applyLdapUpdates(ldapDiff, ids, origin);
       setError('');
       await refreshData();
       await loadLdapDiff();
-      void showNotice({ title: t`LDAP update applied: ${updated} record(s) written to the directory.` });
+      if (!origin) void showNotice({ title: t`LDAP update applied: ${updated} record(s) written to the directory.` });
+      return updated;
     } catch (err: any) {
       setError(apiErrorText(err) || t`Error writing the LDAP updates`);
       // Batched writes: a partial failure has already written the previous batches to Grist (code
@@ -629,6 +635,8 @@ function App() {
         try { setLdapDiff(await GristService.computeLdapDiff()); } catch { /* stale diff, will retry on next load */ }
         void showNotice({ title: t`LDAP write interrupted after ${err.updated} record(s) written — ${apiErrorText(err)}` });
       }
+      if (origin) throw new Error(apiErrorText(err));
+      return 0;
     } finally {
       setLdapApplying(false);
     }
@@ -1012,13 +1020,16 @@ function App() {
             candProgress={ldapCandProgress}
             candApplying={ldapCandApplying}
             onRerunCandidates={rerunLdapCandidates}
-            onApplyCandidates={handleApplyLdapCandidates}
+            onApplyCandidates={(entries) => { void handleApplyLdapCandidates(entries); }}
             onMerge={(rowIds) => setMergeRowIds(rowIds)}
             ldapDiff={ldapDiff}
             ldapProgress={ldapProgress}
             ldapApplying={ldapApplying}
             onRerunLdap={rerunLdapVerify}
-            onApplyLdap={handleApplyLdap}
+            onApplyLdap={(ids) => { void handleApplyLdap(ids); }}
+            onAssistantLink={writable ? (entries) => handleApplyLdapCandidates(entries, 'assistant') : undefined}
+            onAssistantUpdate={writable ? (ids) => handleApplyLdap(ids, 'assistant') : undefined}
+            canSync={hasCapability('HAS_SERVER_JOBS')}
             researchers={researchers}
             structures={structures}
             onCreateFromLdap={writable ? (uid) => handleNewResearcher(uid) : undefined}
