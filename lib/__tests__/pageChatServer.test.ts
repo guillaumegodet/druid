@@ -69,6 +69,10 @@ describe('buildPageSystemPrompt', () => {
     expect(prompt).toMatch(/does not save it/);
     expect(prompt).toMatch(/refused_by_user/);
   });
+  it('names the data assistant only where the instance has it', () => {
+    expect(buildPageSystemPrompt({}, 'fr')).not.toMatch(/CRISalid data/);
+    expect(buildPageSystemPrompt({}, 'fr', { dataTab: true })).toMatch(/"CRISalid data" tab/);
+  });
 });
 
 describe('createRateLimiter', () => {

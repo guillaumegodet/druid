@@ -1727,7 +1727,7 @@ app.post('/api/page-chat', async (req, res) => {
         model: PAGE_CHAT_MODEL,
         stream: true,
         temperature: 0,
-        messages: [{ role: 'system', content: pageChat.buildPageSystemPrompt(context, lang) }, ...messages],
+        messages: [{ role: 'system', content: pageChat.buildPageSystemPrompt(context, lang, { dataTab: CAPABILITIES.HAS_PIPELINES_CHAT }) }, ...messages],
         ...(tools.length ? { tools, tool_choice: 'auto' } : {}),
       }),
       signal: controller.signal,

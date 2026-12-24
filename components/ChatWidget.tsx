@@ -308,7 +308,7 @@ const ChatPanel: React.FC = () => {
   const lastIdx = messages.length - 1;
 
   return (
-    <div className={`fixed bottom-5 right-5 z-40 w-[380px] max-w-[calc(100vw-2.5rem)] h-[600px] max-h-[calc(100vh-7rem)] flex flex-col rounded-3xl overflow-hidden bg-[#fbf8ef]/95 dark:bg-[#26241e]/95 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft-lg text-foreground ${
+    <div data-side-panel className={`fixed bottom-5 right-5 z-40 w-[380px] max-w-[calc(100vw-2.5rem)] h-[600px] max-h-[calc(100vh-7rem)] flex flex-col rounded-3xl overflow-hidden bg-[#fbf8ef]/95 dark:bg-[#26241e]/95 backdrop-blur-xl border border-white/80 dark:border-white/15 shadow-soft-lg text-foreground ${
       docked ? 'xl:inset-y-0 xl:right-0 xl:w-[400px] xl:h-auto xl:max-h-none xl:rounded-none xl:border-y-0 xl:border-r-0' : ''
     }`}>
       {/* Header */}

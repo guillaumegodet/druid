@@ -156,7 +156,7 @@ export const StructureList: React.FC<StructureListProps> = ({ structures, onSele
     exportList: (format) => (format === 'csv' ? ExportService.exportToCSV(exportRows(), 'structures_druid') : ExportService.exportToExcel(exportRows(), 'structures_druid')),
     create: onCreate,
     ldapImport: onLdapImport,
-  }) : null);
+  }) : null, { loading });
 
   const handleSort = (key: SortKey) => {
     let direction: 'asc' | 'desc' = 'asc';

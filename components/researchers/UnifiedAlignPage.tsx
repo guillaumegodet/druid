@@ -679,7 +679,7 @@ export const UnifiedAlignPage: React.FC<UnifiedAlignPageProps> = ({ diff, mode, 
       restricted,
     } : undefined,
     unsaved: hasUnsaved,
-  }) : null);
+  }) : null, { loading: !diff && !structuresTab });
 
   // Runs and their estimate are server.cjs routes: without server jobs (Cloudflare instances) the
   // page only reviews the already computed candidates — a click would reach the SPA fallback.

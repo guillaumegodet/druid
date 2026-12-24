@@ -112,6 +112,8 @@ export interface PageSection {
 /** A change made on the screen by the assistant, shown on the banner with « Undo » when possible. */
 export interface PageChange {
   id: number;
+  /** Call of the assistant that made it. */
+  callId: string;
   text: string;
   undo?: () => void;
 }
@@ -125,13 +127,15 @@ export interface PageAgentState {
   globalActions: PageAction[];
   /** Last change made by the assistant, until undone or dismissed. */
   change: PageChange | null;
+  /** Screens on display that will connect once their data is there (usePageAgent, `loading`). */
+  loadingScreens: number;
   /** The chat panel is docked on the right (« This page » mode open): the layout makes room for it. */
   docked: boolean;
 }
 
 // ── Store (read by useSyncExternalStore in hooks/usePageAgent.ts) ────────────
 
-let state: PageAgentState = { agent: null, sections: [], globalActions: [], change: null, docked: false };
+let state: PageAgentState = { agent: null, sections: [], globalActions: [], change: null, loadingScreens: 0, docked: false };
 const listeners = new Set<() => void>();
 let changeCount = 0;
 
@@ -172,20 +176,30 @@ export function registerPageAgent(agent: PageAgent): () => void {
   return () => { if (state.agent === agent) setState({ agent: null }); };
 }
 
+/** Declares a screen on display whose data is still loading; returns the function that ends it. */
+export function registerLoadingScreen(): () => void {
+  setState({ loadingScreens: state.loadingScreens + 1 });
+  return () => setState({ loadingScreens: state.loadingScreens - 1 });
+}
+
 /**
  * Resolves once a screen other than `previous` is connected, after an action that navigates: at once if it is
  * already there, `settleMs` after the page is left without a screen connected (screen without actions of its own,
- * or still loading), at the latest after `timeoutMs` (same screen shown with other data).
+ * or still loading), at the latest after `timeoutMs` (same screen shown with other data). A screen that says it is
+ * loading is waited for longer, `loadingTimeoutMs` at most.
  */
 export function waitForScreenChange(
   previous: PageAgent | null,
-  { timeoutMs = 2000, settleMs = 1000, signal }: { timeoutMs?: number; settleMs?: number; signal?: AbortSignal } = {},
+  { timeoutMs = 2000, settleMs = 1000, loadingTimeoutMs = 10_000, signal }:
+    { timeoutMs?: number; settleMs?: number; loadingTimeoutMs?: number; signal?: AbortSignal } = {},
 ): Promise<void> {
   if (state.agent && state.agent !== previous) return Promise.resolve();
   return new Promise((resolve) => {
     let settle: ReturnType<typeof setTimeout> | undefined;
+    let overdue = false;
     const finish = () => {
       clearTimeout(timer);
+      clearTimeout(deadline);
       clearTimeout(settle);
       unsubscribe();
       signal?.removeEventListener('abort', finish);
@@ -193,10 +207,15 @@ export function waitForScreenChange(
     };
     const check = () => {
       if (state.agent && state.agent !== previous) finish();
+      else if (state.loadingScreens > 0) {
+        clearTimeout(settle);
+        settle = undefined;
+      } else if (overdue) finish();
       else if (!state.agent && settle === undefined) settle = setTimeout(finish, settleMs);
     };
     const unsubscribe = subscribePageAgent(check);
-    const timer = setTimeout(finish, timeoutMs);
+    const timer = setTimeout(() => { overdue = true; check(); }, timeoutMs);
+    const deadline = setTimeout(finish, loadingTimeoutMs);
     signal?.addEventListener('abort', finish);
     check();
   });
@@ -220,10 +239,15 @@ export function setChatDocked(docked: boolean) {
   if (state.docked !== docked) setState({ docked });
 }
 
-function reportChange(text: string, undo?: () => void) {
+function reportChange(callId: string, text: string, undo?: () => void) {
   changeCount += 1;
-  setState({ change: { id: changeCount, text, undo } });
+  setState({ change: { id: changeCount, callId, text, undo } });
 }
+
+/** Calls whose change the user undid from the banner. */
+const undoneCalls = new Set<string>();
+/** The user undid what this call did: neither the chat nor the model may take it as still in place. */
+export const isUndone = (record: ActionRecord): boolean => !!record.undone || undoneCalls.has(record.id);
 
 export function dismissChange() {
   if (state.change) setState({ change: null });
@@ -231,9 +255,10 @@ export function dismissChange() {
 
 /** Runs the undo of the last change, then removes the banner. */
 export function undoChange() {
-  const undo = state.change?.undo;
+  const { change } = state;
+  if (change?.undo) undoneCalls.add(change.callId);
   setState({ change: null });
-  undo?.();
+  change?.undo?.();
 }
 
 /** Most actions in one request: the route refuses more (scripts/lib/page_chat.cjs), the model errs more beyond. */
@@ -362,6 +387,10 @@ export interface ActionRecord {
   status: ActionStatus;
   output?: unknown;
   error?: string;
+  /** The screen refused the call before anything was tried (`check`, `preview`, arguments): `error` is for the model. */
+  refused?: boolean;
+  /** Undone by the user since (kept with the conversation; see isUndone). */
+  undone?: boolean;
   /** What a `write` or a `job` would do, shown on the card before the approval. */
   preview?: ActionPreview;
 }
@@ -372,13 +401,14 @@ export function toolResultContent(record: ActionRecord): string {
     case 'done': return JSON.stringify({
       ok: true,
       ...(record.output === undefined ? {} : { result: record.output }),
+      ...(isUndone(record) ? { undone_by_user: true, note: 'the user undid this afterwards: the screen is back as it was before' } : {}),
       ...(record.kind === 'prepare' ? { note: 'prepared_not_done: the dialog is open; nothing happens until the user confirms in it' } : {}),
     });
     case 'denied': return JSON.stringify({ ok: false, error: 'refused_by_user' });
     case 'skipped': return JSON.stringify({
       ok: false,
       error: 'not_run_screen_changed',
-      hint: 'An earlier call opened another screen. Use the actions of the new screen, listed with this request.',
+      hint: 'An earlier call changed the screen. Use the actions offered now, listed with this request.',
     });
     case 'running':
     case 'interrupted':
@@ -441,7 +471,7 @@ export async function runToolCall(call: ToolCall, options: RunToolCallOptions): 
     try {
       action.check(checked.data);
     } catch (err) {
-      update({ error: (err as Error)?.message || String(err) });
+      update({ refused: true, error: (err as Error)?.message || String(err) });
       return { ...record };
     }
   }
@@ -456,7 +486,7 @@ export async function runToolCall(call: ToolCall, options: RunToolCallOptions): 
         }
         record.preview = preview;
       } catch (err) {
-        update({ error: (err as Error)?.message || String(err) });
+        update({ refused: true, error: (err as Error)?.message || String(err) });
         return { ...record };
       }
     }
@@ -470,7 +500,7 @@ export async function runToolCall(call: ToolCall, options: RunToolCallOptions): 
 
   try {
     const result = (await action.run(checked.data)) || {};
-    if (result.change) reportChange(result.change, result.undo);
+    if (result.change) reportChange(call.id, result.change, result.undo);
     update({ status: 'done', output: result.output, error: undefined });
   } catch (err) {
     update({ status: 'error', error: (err as Error)?.message || String(err) });

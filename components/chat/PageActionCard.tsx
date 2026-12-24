@@ -1,7 +1,7 @@
 import React from 'react';
-import { Check, CircleAlert, Database, Download, Eye, LoaderCircle, MousePointerClick, PenLine, Timer, X } from 'lucide-react';
+import { Check, CircleAlert, Database, Download, Eye, LoaderCircle, MousePointerClick, PenLine, Timer, Undo2, X } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import type { ActionPreview, ActionRecord } from '../../lib/pageAgent';
+import { isUndone, type ActionPreview, type ActionRecord } from '../../lib/pageAgent';
 import { paramLines } from '../../lib/pageActionParams';
 import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
@@ -61,7 +61,11 @@ export const PageActionCard: React.FC<PageActionCardProps> = ({ record, onAnswer
       ? t`The assistant gave invalid parameters for this action.`
       : record.error?.startsWith('too_many_items')
         ? t`Too many items for one approval (50 at most): ask for a narrower selection.`
-        : record.error;
+        // Refused by the screen, or a display action that failed: the message is written for the model, whose answer
+        // explains it. A write that failed after the approval keeps the message of the server.
+        : record.refused || !['write', 'job'].includes(record.kind)
+          ? t`The screen could not do this: the assistant explains why below.`
+          : record.error;
   const kindLabel = {
     read: t`display`,
     prefill: t`fills in the form`,
@@ -70,6 +74,7 @@ export const PageActionCard: React.FC<PageActionCardProps> = ({ record, onAnswer
     write: t`writes to the database`,
     job: t`starts a long job`,
   }[record.kind];
+  const undone = record.status === 'done' && isUndone(record);
   const prepared = record.status === 'done' && record.kind === 'prepare';
 
   return (
@@ -84,8 +89,9 @@ export const PageActionCard: React.FC<PageActionCardProps> = ({ record, onAnswer
         </span>
         <span className="sr-only">{kindLabel}</span>
         {record.status === 'running' && <LoaderCircle size={13} className="animate-spin text-muted-foreground" aria-label={t`Running`} />}
-        {record.status === 'done' && !prepared && <Badge variant="success" size="sm"><Check /><Trans>Done</Trans></Badge>}
-        {prepared && <Badge variant="warning" size="sm"><Trans>To confirm on the screen</Trans></Badge>}
+        {undone && <Badge variant="neutral" size="sm"><Undo2 /><Trans>Undone</Trans></Badge>}
+        {record.status === 'done' && !prepared && !undone && <Badge variant="success" size="sm"><Check /><Trans>Done</Trans></Badge>}
+        {prepared && !undone && <Badge variant="warning" size="sm"><Trans>To confirm on the screen</Trans></Badge>}
         {record.status === 'awaiting' && <Badge variant="warning" size="sm"><Trans>Awaiting your approval</Trans></Badge>}
         {record.status === 'denied' && <Badge variant="neutral" size="sm"><Trans>Not applied</Trans></Badge>}
         {record.status === 'interrupted' && <Badge variant="neutral" size="sm"><Trans>Interrupted, not applied</Trans></Badge>}

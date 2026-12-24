@@ -262,7 +262,7 @@ export const ResearcherList: React.FC<ResearcherListProps> = ({
     imports: canSynchronize ? { reliable_list: onImportReliableList, file: onImportFile, site: onImportSite } : {},
     newResearcher: canCreate ? onNewResearcher : undefined,
     live,
-  }) : null);
+  }) : null, { loading });
 
   const { compact, onScrollCapture } = useCompactHeader();
   return (

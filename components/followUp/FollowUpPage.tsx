@@ -99,7 +99,7 @@ export const FollowUpPage: React.FC<Props> = ({ state, institutionWide, openerOf
     cardsOf: (l) => cardsOf(summary, l ? labs.filter((x) => x.lab === l) : labs).flatMap((b) => b.cards),
     settled: settledTotal(selected),
     live: () => liveRef.current,
-  }) : null);
+  }) : null, { loading });
 
   return (
     <div className="flex flex-col h-full" onScrollCapture={onScrollCapture}>

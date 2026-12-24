@@ -134,7 +134,7 @@ describe('open report', () => {
     const agent = buildReportEditorAgent(reportEditor({}, definition({
       blocks: Array.from({ length: 150 }, (_, i) => ({ id: `bmjkq3x9a${i}zzz`, kind: 'section' as const, title: 'x'.repeat(300) })),
     })).deps());
-    const context = currentContext({ agent, sections: [], globalActions: [], change: null, docked: true });
+    const context = currentContext({ agent, sections: [], globalActions: [], change: null, loadingScreens: 0, docked: true });
     expect(JSON.stringify(context).length).toBeLessThan(7 * 1024);
     for (const tool of toolDefinitions(agent.actions)) expect(JSON.stringify(tool.function.parameters).length, tool.function.name).toBeLessThan(4096);
   });

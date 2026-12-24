@@ -371,7 +371,7 @@ export const StructureAlignPanel: React.FC<StructureAlignPanelProps> = ({ writab
     stop: canRun ? stop : undefined,
     progress,
     openPeople: onOpenPeople,
-  }) : null);
+  }) : null, { loading: !overview && !error });
   const generatedAt = overview && overview.generatedAt > '1971' ? fmtDateTime(overview.generatedAt) : '';
 
   return (

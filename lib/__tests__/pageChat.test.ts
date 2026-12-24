@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { pageAction, registerGlobalActions, registerPageAgent, type ActionRecord, type PageAgent } from '../pageAgent';
+import { pageAction, registerGlobalActions, registerLoadingScreen, registerPageAgent, type ActionRecord, type PageAgent } from '../pageAgent';
 import {
   applyStreamPayload, closeInterruptedApprovals, MAX_ROUNDS, newStreamState, PageChatError, runPageTurn,
   streamToolCalls, toModelMessages, type PageChatMessage,
@@ -206,6 +206,26 @@ describe('runPageTurn', () => {
     expect(bodies[1].context).toMatchObject({ screen: 'dashboard' });
     const skipped = bodies[1].messages.filter((m) => m.role === 'tool')[1];
     expect(JSON.parse(skipped.content!)).toMatchObject({ ok: false, error: 'not_run_screen_changed' });
+  });
+
+  it('waits for a screen still loading before asking the model, and holds back a call of a tab not open yet', async () => {
+    const log: string[] = [];
+    const loaded = registerLoadingScreen();
+    setTimeout(() => { loaded(); cleanup.push(registerPageAgent(screen('alignment', log))); }, 40);
+    const bodies: { context: unknown }[] = [];
+    const answers = [
+      sse([...toolCall(0, 'a', 'set_tab', '{"tab":"identifiers"}'), ...toolCall(1, 'b', 'add_identifier', '{"value":"x"}')]),
+      sse([text('Done.')]),
+    ];
+    const turn = await runPageTurn({
+      history: [{ role: 'user', content: 'add an identifier' }],
+      lang: 'en',
+      approve: async () => false,
+      onMessages: () => undefined,
+      fetchImpl: async (_url, init) => { bodies.push(JSON.parse(String(init?.body))); return answers.shift()!; },
+    });
+    expect(bodies[0].context).toMatchObject({ screen: 'alignment' });
+    expect(turn[0]).toMatchObject({ actions: [{ name: 'set_tab', status: 'done' }, { name: 'add_identifier', status: 'skipped' }] });
   });
 
   it(`stops after ${MAX_ROUNDS} rounds of actions`, async () => {
