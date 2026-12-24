@@ -142,12 +142,12 @@ export const DirectoryApi = {
   ldapDiff: (): Promise<LdapDiff> => fetchJson('ldap/diff'),
   ldapCandidates: (): Promise<LdapCandidatesDiff> => fetchJson('ldap/candidates'),
   ldapStructures: (): Promise<StructuresLdapDiff> => fetchJson('ldap/structures'),
-  applyLdapUpdates: (ids: string[]) => send<{ updated: number }>('POST', 'ldap/updates', { ids }),
-  markLdapDeparted: (uid: string, date: string, accountLabel: string) =>
-    send<{ updated: number }>('POST', 'ldap/departures', { uid, date, accountLabel }),
-  applyLdapCandidates: (entries: { gristRowId: number; uid: string }[]) =>
+  applyLdapUpdates: (ids: string[], origin?: AuditOrigin) => send<{ updated: number }>('POST', 'ldap/updates', { ids }, origin),
+  markLdapDeparted: (uid: string, date: string, accountLabel: string, origin?: AuditOrigin) =>
+    send<{ updated: number }>('POST', 'ldap/departures', { uid, date, accountLabel }, origin),
+  applyLdapCandidates: (entries: { gristRowId: number; uid: string }[], origin?: AuditOrigin) =>
     send<{ updated: number; skippedDuplicates: { gristRowId: number; uid: string; existingRowId: number }[]; unknown: number }>(
-      'POST', 'ldap/candidates', { entries }),
+      'POST', 'ldap/candidates', { entries }, origin),
   applyStructuresLdap: (updateIds: string[], createKeys: string[]) =>
     send<{ updated: number; created: number }>('POST', 'ldap/structures', { updateIds, createKeys }),
   // Structure identifiers and their alignment (docs/domaines/saas.md).

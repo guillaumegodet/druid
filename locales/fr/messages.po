@@ -20853,3 +20853,72 @@ msgstr "{0} labo(s) sur {1} ; plusieurs minutes par labo."
 
 msgid "Stop the build"
 msgstr "Arrêter la construction"
+
+msgid "Switch the LDAP tab"
+msgstr "Changer d'onglet LDAP"
+
+msgid "LDAP tab: {mode}"
+msgstr "Onglet LDAP : {mode}"
+
+msgid "List the LDAP candidates"
+msgstr "Lister les candidats LDAP"
+
+msgid "Link records to LDAP"
+msgstr "Rattacher des fiches au LDAP"
+
+msgid "{byName} matched by name or chosen among homonyms: less sure than the email."
+msgstr "{byName} trouvée(s) par le nom ou choisie(s) parmi des homonymes : moins sûr que le courriel."
+
+msgid "{updated} record(s) linked to LDAP."
+msgstr "{updated} fiche(s) rattachée(s) au LDAP."
+
+msgid "Merge with the row carrying the uid"
+msgstr "Fusionner avec la ligne qui porte l'uid"
+
+msgid "Search LDAP for the records without uid"
+msgstr "Chercher dans le LDAP les fiches sans uid"
+
+msgid "Every record without uid; a few minutes."
+msgstr "Toutes les fiches sans uid ; quelques minutes."
+
+msgid "List the LDAP updates"
+msgstr "Lister les mises à jour LDAP"
+
+msgid "Apply the LDAP updates"
+msgstr "Appliquer les mises à jour LDAP"
+
+msgid "Another staff number than LDAP, check it is the same person: {0}"
+msgstr "Numéro d'agent différent du LDAP, vérifier qu'il s'agit de la même personne : {0}"
+
+msgid "{updated} record(s) updated from LDAP."
+msgstr "{updated} fiche(s) mise(s) à jour depuis le LDAP."
+
+msgid "About 93,000 LDAP accounts read in the background; several minutes."
+msgstr "Environ 93 000 comptes LDAP lus en arrière-plan ; plusieurs minutes."
+
+msgid "Link the records matched by email"
+msgstr "Rattache les fiches trouvées par courriel"
+
+msgid "Who has a grade to update?"
+msgstr "Qui a un grade à mettre à jour ?"
+
+msgid "Filter the arrivals and departures"
+msgstr "Filtrer les arrivées et départs"
+
+msgid "Arrivals and departures since {0}"
+msgstr "Arrivées et départs depuis le {0}"
+
+msgid "left on {0}"
+msgstr "parti le {0}"
+
+msgid "{done} record(s) marked as left."
+msgstr "{done} fiche(s) marquée(s) comme partie(s)."
+
+msgid "Attach an arrival"
+msgstr "Rattacher une arrivée"
+
+msgid "{0} attached to {lab}."
+msgstr "{0} rattaché(e) ({lab})."
+
+msgid "Create the record from LDAP"
+msgstr "Créer la fiche depuis le LDAP"

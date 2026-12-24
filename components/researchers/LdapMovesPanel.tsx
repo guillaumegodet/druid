@@ -17,6 +17,12 @@ import { canSeeStructure } from '../../lib/auth';
 import { ArrivalAttachModal } from '../followUp/ArrivalAttachModal';
 import { Spinner } from '../ui/spinner';
 import { Input } from '../ui/input';
+import { hasCapability } from '../../lib/auth';
+import { usePageSection } from '../../hooks/usePageAgent';
+import type { AuditOrigin } from '../../lib/auditOrigin';
+import { attachLdapArrival } from '../../lib/attachArrival';
+import { teamsOfLab } from '../../lib/followUpActions';
+import { buildLdapMovesSection, type LdapMovesFilters } from './ldapAlignAgent';
 
 /**
  * « Arrivals and departures » tab of the LDAP alignment page: staff accounts created since a date
@@ -37,7 +43,7 @@ interface Props {
   onAttached?: () => void;
   onOpenResearcher: (researcher: Researcher) => void;
   /** Writes the departure on the uid's rows (absent = read-only right). */
-  onMarkDeparted?: (departure: LdapDeparture, accountLabel: string) => Promise<void>;
+  onMarkDeparted?: (departure: LdapDeparture, accountLabel: string, origin?: AuditOrigin) => Promise<void>;
   /** One lab only (a card of « Mon suivi »): the arrivals assigned to it, the departures of its records. */
   lab?: string | null;
 }
@@ -109,17 +115,35 @@ export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCre
   const shownArrivals = arrivals.filter((a) => !hidden.has(a.categorie || '') && (!labOnly || a.labs.length));
   const toggleCat = (c: string) => setHiddenCats(hidden.has(c) ? hiddenCats.filter((x) => x !== c) : [...hiddenCats, c]);
 
-  const markDeparted = async (d: LdapDeparture) => {
+  /** With an origin (the assistant), the error is thrown again for the chat. */
+  const markDeparted = async (d: LdapDeparture, origin?: AuditOrigin) => {
     if (!onMarkDeparted) return;
     const key = d.researcher.id;
     setBusy((b) => ({ ...b, [key]: 'saving' }));
     try {
-      await onMarkDeparted(d, t(ACCOUNT_LABEL(d.person.account)));
+      await onMarkDeparted(d, t(ACCOUNT_LABEL(d.person.account)), origin);
       setBusy((b) => ({ ...b, [key]: 'done' }));
     } catch (e) {
       setBusy((b) => ({ ...b, [key]: e instanceof Error ? e.message : String(e) }));
+      if (origin) throw e;
     }
   };
+
+  const filters: LdapMovesFilters = { since, view, hidden: hiddenCats, labOnly };
+  const live = { filters, loadedSince: moves?.since ?? '', error, arrivals: shownArrivals, departures };
+  const liveRef = useRef(live);
+  liveRef.current = live;
+  usePageSection(hasCapability('HAS_PAGE_CHAT') ? buildLdapMovesSection({
+    filters,
+    applyFilters: (f) => { setSince(f.since); setView(f.view); setHiddenCats(f.hidden); setLabOnly(f.labOnly); },
+    categories: categories.map(([c]) => c),
+    loading, arrivals: shownArrivals, departures,
+    live: () => liveRef.current,
+    markDeparted: onMarkDeparted ? (d) => markDeparted(d, 'assistant') : undefined,
+    attachLabsOf, teamsOf: (l) => teamsOfLab(structures, l),
+    attach: onAttached ? async (a, l, completion) => { await attachLdapArrival(a, l, completion, structures, 'assistant'); onAttached(); } : undefined,
+    create: onCreate,
+  }) : null);
 
   const tabBtn = (v: MovesView, icon: React.ReactNode, label: React.ReactNode) => (
     <button onClick={() => setView(v)}
@@ -130,7 +154,7 @@ export const LdapMovesPanel: React.FC<Props> = ({ researchers, structures, onCre
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex-1 overflow-auto px-4 md:px-7 py-4 space-y-4" data-page-scroll>
+      <div className="flex-1 overflow-auto px-4 md:px-7 py-4 space-y-4" data-page-scroll data-agent-target="ldap-moves">
         <div className="flex flex-wrap items-end gap-3">
           <label className="flex flex-col gap-1">
             <span className="text-[11px] font-bold uppercase tracking-[.06em] text-muted-foreground"><Trans>Since</Trans></span>

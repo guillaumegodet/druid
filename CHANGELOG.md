@@ -42,6 +42,13 @@ données à exécuter au déploiement).
   groupe filtrés après accord, la carte donnant les fiches et les requêtes de chaque source (Scopus plafonné comme
   dans la fenêtre, refusé au-delà du budget Elsevier), recherche une seule fiche ou arrête une source. La mise à jour
   d'un IdRef remplacé porte désormais l'origine « assistant » dans le journal quand c'est lui qui l'écrit.
+- **L'assistant agit sur l'alignement LDAP** : il change d'onglet, liste les fiches sans uid et leurs candidats et,
+  après accord, rattache celles trouvées par courriel ou celles qu'on lui nomme avec leur compte (un doublon du même
+  labo ouvre la fusion) ; il liste et applique les champs à reporter depuis le LDAP (un numéro d'agent différent n'est
+  appliqué que nommé ; date de naissance et numéro d'agent ne lui sont pas transmis) et relance la recherche ou la
+  synchronisation. Sur « Arrivées et départs », il change la date, la liste et les catégories, marque des départs,
+  rattache une arrivée à un labo et ouvre la création d'une fiche depuis le LDAP. Ces écritures portent l'origine
+  « assistant » dans le journal.
 - **L'assistant aligne les identifiants des structures** : sur l'onglet Structures de l'alignement, il filtre les labos,
   explique les candidats d'un labo avec leurs indices (numéro d'unité, ville, tutelles, publications) et, après accord,
   accepte des candidats (la carte signale la valeur qu'un conflit remplace), en refuse un avec la raison donnée dans le

@@ -14,6 +14,9 @@ import { HelpButton } from '../HelpButton';
 import { VIEW_HELP } from '../../lib/helpLinks';
 import { ViewState, Researcher, Structure } from '../../types';
 import { Spinner } from '../ui/spinner';
+import { hasCapability } from '../../lib/auth';
+import { usePageAgent } from '../../hooks/usePageAgent';
+import { buildLdapAlignAgent, type LdapAlignMode } from './ldapAlignAgent';
 
 /**
  * Two-tab LDAP alignment (docs/domaines/ldap.md), same template as
@@ -28,7 +31,6 @@ import { Spinner } from '../ui/spinner';
  * /api/sync-ldap-trigger), each with its own progress.
  */
 
-export type LdapAlignMode = 'search' | 'verify' | 'moves';
 const MODE_LABEL: Record<LdapAlignMode, MessageDescriptor> = { search: msg`Find missing`, verify: msg`Check existing ones`, moves: msg`Arrivals and departures` };
 
 interface Props {
@@ -45,6 +47,11 @@ interface Props {
   ldapApplying: boolean;
   onRerunLdap: () => void;
   onApplyLdap: (ids: string[]) => void;
+  /** Writes of the assistant (audited as its own; they throw on failure): the uids of records, the LDAP values. */
+  onAssistantLink?: (entries: LdapResolved[]) => Promise<{ updated: number; skipped: number }>;
+  onAssistantUpdate?: (ids: string[]) => Promise<number>;
+  /** The LDAP sync can be run (server jobs). */
+  canSync?: boolean;
   researchers: Researcher[];
   structures: Structure[];
   onCreateFromLdap?: (uid: string) => void;
@@ -56,9 +63,16 @@ interface Props {
   movesLab?: string | null;
 }
 
-export const LdapAlignPage: React.FC<Props> = ({ mode, onModeChange, candDiff, candProgress, candApplying, onRerunCandidates, onApplyCandidates, onMerge, ldapDiff, ldapProgress, ldapApplying, onRerunLdap, onApplyLdap, researchers, structures, onCreateFromLdap, onAttachedFromLdap, onOpenResearcher, onMarkDeparted, movesLab = null }) => {
+export const LdapAlignPage: React.FC<Props> = ({ mode, onModeChange, candDiff, candProgress, candApplying, onRerunCandidates, onApplyCandidates, onMerge, ldapDiff, ldapProgress, ldapApplying, onRerunLdap, onApplyLdap, onAssistantLink, onAssistantUpdate, canSync = false, researchers, structures, onCreateFromLdap, onAttachedFromLdap, onOpenResearcher, onMarkDeparted, movesLab = null }) => {
   const { t } = useLingui();
   const running = mode === 'search' ? !!candProgress?.running : mode === 'verify' ? !!ldapProgress?.running : false;
+  usePageAgent(hasCapability('HAS_PAGE_CHAT') ? buildLdapAlignAgent({
+    mode, setMode: running ? undefined : onModeChange,
+    candidates: candDiff, candidatesRunning: !!candProgress?.running || candApplying,
+    updates: ldapDiff, syncRunning: !!ldapProgress?.running || ldapApplying,
+    link: onAssistantLink, merge: onMerge, update: onAssistantUpdate,
+    runCandidates: onRerunCandidates, runSync: canSync ? onRerunLdap : undefined,
+  }) : null);
   const ldapWithoutRecord = ldapDiff?.ldapWithoutRecord ?? [];
 
   const ldapWithoutRecordSection = (
@@ -121,7 +135,7 @@ export const LdapAlignPage: React.FC<Props> = ({ mode, onModeChange, candDiff, c
       </header>
 
       {mode === 'search' ? (
-        <div className="flex-1 min-h-0">
+        <div className="flex-1 min-h-0" data-agent-target="ldap-align">
           <LdapCandidatesPage embedded diff={candDiff} progress={candProgress} applying={candApplying} onRerun={onRerunCandidates} onApply={onApplyCandidates} onMerge={onMerge} footer={ldapWithoutRecordSection} />
         </div>
       ) : mode === 'moves' ? (
@@ -129,7 +143,7 @@ export const LdapAlignPage: React.FC<Props> = ({ mode, onModeChange, candDiff, c
           <LdapMovesPanel researchers={researchers} structures={structures} onCreate={onCreateFromLdap} onAttached={onAttachedFromLdap} onOpenResearcher={onOpenResearcher} onMarkDeparted={onMarkDeparted} lab={movesLab} />
         </div>
       ) : (
-        <div className="flex-1 min-h-0">
+        <div className="flex-1 min-h-0" data-agent-target="ldap-align">
           <LdapVerifyPanel diff={ldapDiff} progress={ldapProgress} applying={ldapApplying} onApply={onApplyLdap} />
         </div>
       )}

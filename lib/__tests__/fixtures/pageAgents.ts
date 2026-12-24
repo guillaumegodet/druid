@@ -17,6 +17,10 @@ import type { StructureFilters, StructureListAgentDeps, StructureView } from '..
 import type { StructureDetailAgentDeps, StructureIdentifiersSectionDeps, StructureTab } from '../../../components/structures/structureDetailAgent';
 import type { StructureIdentifier } from '../../structures/identifiers';
 import type { DashboardBuildSectionDeps, StructureAlignAgentDeps, StructureAlignFilters } from '../../../components/structures/structureAlignAgent';
+import type { LdapAlignAgentDeps, LdapAlignMode, LdapMovesFilters, LdapMovesSectionDeps } from '../../../components/researchers/ldapAlignAgent';
+import type { LdapCandidatesDiff, LdapDiff } from '../../directory/ldap';
+import type { LdapArrival, LdapDeparture } from '../../ldapMoves';
+import { HR_ID_COLUMN } from '../../hrId';
 import { isActionable, type StructureAlignCell, type StructureAlignRow, type StructureCandidateView } from '../../structures/alignView';
 import type { MergeLogEntry } from '../../gristService';
 import type { ConflictDecision, ConflictFamily, ImportConflict } from '../../importConflicts';
@@ -657,4 +661,103 @@ export function dashboardBuildDeps(patch: Partial<DashboardBuildSectionDeps> = {
   const calls: string[] = [];
   const deps: DashboardBuildSectionDeps = { ready: 2, total: 3, status: null, start: async () => { calls.push('start'); }, stop: async () => { calls.push('stop'); }, ...patch };
   return { calls, deps };
+}
+
+const ldapCandidates: LdapCandidatesDiff = {
+  generatedAt: '2026-12-20T03:00:00Z',
+  proposals: [
+    { gristRowId: 101, nom: 'Martin', prenom: 'Jeanne', email: 'jeanne.martin@example.org', labo: 'LS2N', matchedBy: 'email',
+      ldap: { uid: 'martin-j', displayName: 'Jeanne Martin', etat: 'N', categorie: 'TITULAIRE', empCorps: '300', birthDate: '1980-01-01' } },
+    { gristRowId: 102, nom: 'Durand', prenom: 'Paul', email: '', labo: 'LS2N', matchedBy: 'name',
+      ldap: { uid: 'durand-p', displayName: 'Paul Durand', etat: 'N', categorie: 'CONTRACTUEL' } },
+    { gristRowId: 103, nom: 'Leroy', prenom: 'Anne', email: 'anne.leroy@example.org', labo: 'IMN', matchedBy: 'email',
+      ldap: { uid: 'leroy-a', displayName: 'Anne Leroy', etat: 'N', categorie: 'TITULAIRE' }, duplicateOf: { gristRowId: 203, name: 'LEROY Anne', labo: 'IMN' } },
+    { gristRowId: 104, nom: 'Petit', prenom: 'Luc', email: 'luc.petit@example.org', labo: 'CREN', matchedBy: 'email',
+      ldap: { uid: 'petit-l', displayName: 'Luc Petit', etat: 'N', categorie: 'TITULAIRE' }, duplicateOf: { gristRowId: 204, name: 'PETIT Luc', labo: 'LS2N' } },
+    { gristRowId: 106, nom: 'Simon', prenom: 'Hugo', email: 'hugo.simon@example.org', labo: 'IMN', matchedBy: 'email',
+      ldap: { uid: 'simon-h', displayName: 'Hugo Simon', etat: 'N', categorie: 'DOCTORANT' } },
+  ],
+  ambiguous: [
+    { gristRowId: 105, nom: 'Bernard', prenom: 'Claire', email: '', labo: 'LS2N', candidates: [
+      { uid: 'bernard-c', displayName: 'Claire Bernard', etat: 'N', categorie: 'TITULAIRE', empCorps: '300' },
+      { uid: 'bernard-c2', displayName: 'Claire Bernard', etat: 'D', categorie: 'DOCTORANT' },
+    ] },
+  ],
+  alreadyLinked: 0,
+  uidTaken: {},
+};
+
+const ldapUpdates = {
+  generatedAt: '2026-12-20T03:00:00Z',
+  stats: { ldapTotal: 93000, gristTotal: 3000, aMettreAJour: 3, doublonsUid: 0, orphelins: 1, ldapWithoutRecord: 2 },
+  aMettreAJour: [
+    { id: 'G-201', uid: 'moreau-s', displayName: 'MOREAU Sophie', changes: [
+      { field: 'Corps_grade', label: 'Grade', before: 'MCF', after: 'PR' },
+      { field: 'DATE_DE_NAISSANCE_JJ_MM_AAAA', label: 'Date naissance', before: '', after: '12/03/1975' },
+    ] },
+    { id: 'G-202', uid: 'girard-t', displayName: 'GIRARD Thomas', changes: [{ field: 'statut_dyna', label: 'Statut (dynaEtat)', before: 'NORMAL', after: 'DEPART' }] },
+    { id: 'G-203', uid: 'roux-m', displayName: 'ROUX Marc', changes: [{ field: HR_ID_COLUMN, label: 'N° agent', before: '12345', after: '67890' }], hrIdConflict: true },
+  ],
+  doublonsUid: [],
+  orphelins: [{ id: 'G-210', uid: 'faure-x', displayName: 'FAURE Xavier' }],
+  ldapWithoutRecord: ['nguyen-l', 'garcia-r'],
+} as unknown as LdapDiff;
+
+/** The LDAP alignment page with every right, on a tab. */
+export function ldapAlignDeps(mode: LdapAlignMode = 'search', patch: Partial<LdapAlignAgentDeps> = {}) {
+  const calls: unknown[][] = [];
+  const state = { mode };
+  const deps = (): LdapAlignAgentDeps => ({
+    mode: state.mode,
+    setMode: (m) => { state.mode = m; },
+    candidates: ldapCandidates,
+    candidatesRunning: false,
+    updates: ldapUpdates,
+    syncRunning: false,
+    link: async (entries) => { calls.push(['link', entries.map((e) => [e.gristRowId, e.ldap.uid])]); return { updated: entries.length, skipped: 0 }; },
+    merge: (rowIds) => { calls.push(['merge', rowIds]); },
+    update: async (ids) => { calls.push(['update', ids]); return ids.length; },
+    runCandidates: () => { calls.push(['candidates']); },
+    runSync: () => { calls.push(['sync']); },
+    ...patch,
+  });
+  return { calls, state, deps };
+}
+
+const ldapArrival = (uid: string, lastName: string, firstName: string, categorie: string, labs: string[], createdAt: string, upcoming = false): LdapArrival => ({
+  uid, lastName, firstName, email: `${uid}@example.org`, etat: upcoming ? 'A' : 'N', categorie, empCorps: '', dateFin: '', affectationCodes: [],
+  affectationPrincipale: '', affectationPrincipaleLabel: labs[0] ?? '', createdAt, account: null, labs, upcoming,
+});
+const ldapArrivals: LdapArrival[] = [
+  ldapArrival('nguyen-l', 'Nguyen', 'Linh', 'CONTRACTUEL', ['LS2N'], '2026-12-01'),
+  ldapArrival('fabre-e', 'Fabre', 'Emma', 'TITULAIRE', ['IMN'], '2026-11-20', true),
+  ldapArrival('garcia-r', 'Garcia', 'Rosa', 'BIATSS', [], '2026-12-03'),
+];
+const ldapDepartures: LdapDeparture[] = [{
+  person: { ...ldapArrival('girard-t', 'Girard', 'Thomas', 'TITULAIRE', [], '2010-09-01'), account: { state: 'S', subState: '', start: '2026-11-30', end: '' } },
+  researcher: { ...person('Thomas', 'Girard', 'LS2N'), uid: 'girard-t' } as Researcher,
+  since: '2026-11-30',
+}];
+
+/** The « Arrivals and departures » tab, every right; the LDAP search answers at once. */
+export function ldapMovesDeps(patch: Partial<LdapMovesSectionDeps> = {}) {
+  const calls: unknown[][] = [];
+  const state = { filters: { since: '2026-11-01', view: 'arrivals', hidden: [], labOnly: false } as LdapMovesFilters };
+  const shown = () => ldapArrivals.filter((a) => !state.filters.hidden.includes(a.categorie) && (!state.filters.labOnly || a.labs.length));
+  const deps = (): LdapMovesSectionDeps => ({
+    filters: state.filters,
+    applyFilters: (f) => { state.filters = f; },
+    categories: [...new Set(ldapArrivals.map((a) => a.categorie))],
+    loading: false,
+    arrivals: shown(),
+    departures: ldapDepartures,
+    live: () => ({ filters: state.filters, loadedSince: state.filters.since, error: '', arrivals: shown(), departures: ldapDepartures }),
+    markDeparted: async (d) => { calls.push(['departed', d.person.uid]); },
+    attachLabsOf: (a) => a.labs,
+    teamsOf: (lab) => (lab === 'LS2N' ? ['DUKe', 'TALN'] : []),
+    attach: async (a, lab, completion) => { calls.push(['attach', a.uid, lab, completion]); },
+    create: (uid) => { calls.push(['create', uid]); },
+    ...patch,
+  });
+  return { calls, state, deps };
 }
