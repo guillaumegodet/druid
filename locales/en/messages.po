@@ -17638,6 +17638,366 @@ msgstr "Cannot read the identifier actions received from SoVisu+"
 msgid "Keycloak admin API unreachable"
 msgstr "Keycloak admin API unreachable"
 
+#: components/admin/adminAgent.ts:39
+#: components/rights/rightsAgent.ts:27
+msgid "Change tab"
+msgstr "Change tab"
+
+#. placeholder {0}: sovisu.records
+#: components/admin/adminAgent.ts:62
+msgid "Directory records read: {0}"
+msgstr "Directory records read: {0}"
+
+#: components/admin/adminAgent.ts:63
+msgid "structures.csv and people.csv are replaced; the directory does not change"
+msgstr "structures.csv and people.csv are replaced; the directory does not change"
+
+#: components/admin/adminAgent.ts:76
+msgid "Generate the data of a lab"
+msgstr "Generate the data of a lab"
+
+#: components/admin/adminAgent.ts:139
+msgid "institutions filtered"
+msgstr "institutions filtered"
+
+#: components/admin/adminAgent.ts:144
+msgid "Fill in an institution"
+msgstr "Fill in an institution"
+
+#: components/admin/adminAgent.ts:165
+msgid "institution filled in — not saved"
+msgstr "institution filled in — not saved"
+
+#: components/admin/adminAgent.ts:172
+msgid "Save the institution"
+msgstr "Save the institution"
+
+#. placeholder {0}: deps.recordsOf(edited.name)
+#: components/admin/adminAgent.ts:182
+msgid "Directory records concerned: {0}"
+msgstr "Directory records concerned: {0}"
+
+#: components/admin/adminAgent.ts:182
+msgid "New employing institution"
+msgstr "New employing institution"
+
+#: components/admin/adminAgent.ts:221
+msgid "Prepare an order of sources"
+msgstr "Prepare an order of sources"
+
+#. placeholder {0}: f.label
+#: components/admin/adminAgent.ts:241
+msgid "order of « {0} » prepared — not saved"
+msgstr "order of « {0} » prepared — not saved"
+
+#: components/admin/adminAgent.ts:248
+msgid "Apply a starting profile"
+msgstr "Apply a starting profile"
+
+#: components/admin/adminAgent.ts:256
+msgid "starting profile applied — not saved"
+msgstr "starting profile applied — not saved"
+
+#: components/admin/adminAgent.ts:261
+msgid "Export the order of the sources"
+msgstr "Export the order of the sources"
+
+#: components/admin/callsAdminAgent.ts:44
+msgid "Activate or deactivate a programme"
+msgstr "Activate or deactivate a programme"
+
+#: components/admin/callsAdminAgent.ts:53
+msgid "Its calls will be collected each night and shown"
+msgstr "Its calls will be collected each night and shown"
+
+#. placeholder {0}: p.calls
+#: components/admin/callsAdminAgent.ts:53
+msgid "Its calls will be hidden, without being deleted: {0}"
+msgstr "Its calls will be hidden, without being deleted: {0}"
+
+#: components/admin/callsAdminAgent.ts:103
+msgid "Filter the calls added by hand"
+msgstr "Filter the calls added by hand"
+
+#: components/admin/callsAdminAgent.ts:111
+msgid "calls filtered"
+msgstr "calls filtered"
+
+#: components/admin/callsAdminAgent.ts:116
+msgid "Open the form of a call"
+msgstr "Open the form of a call"
+
+#: components/admin/callsAdminAgent.ts:123
+msgid "form of the call opened — not saved"
+msgstr "form of the call opened — not saved"
+
+#: components/admin/callsAdminAgent.ts:128
+msgid "Validate or reject a call"
+msgstr "Validate or reject a call"
+
+#: components/admin/callsAdminAgent.ts:145
+msgid "Prepare the deletion of a call"
+msgstr "Prepare the deletion of a call"
+
+#: components/admin/callsAdminAgent.ts:160
+msgid "Open the import of a catalogue"
+msgstr "Open the import of a catalogue"
+
+#: components/admin/callsAdminAgent.ts:164
+msgid "import of a catalogue opened"
+msgstr "import of a catalogue opened"
+
+#: components/admin/callsAdminAgent.ts:265
+msgid "Fill in the call"
+msgstr "Fill in the call"
+
+#: components/admin/callsAdminAgent.ts:270
+msgid "call filled in — not saved"
+msgstr "call filled in — not saved"
+
+#: components/admin/callsAdminAgent.ts:275
+msgid "Save the call"
+msgstr "Save the call"
+
+#: components/admin/callsAdminAgent.ts:287
+msgid "Saved and validated: visible in the « Calls for proposals » tab"
+msgstr "Saved and validated: visible in the « Calls for proposals » tab"
+
+#: components/admin/callsAdminAgent.ts:287
+msgid "Saved, to be validated"
+msgstr "Saved, to be validated"
+
+#. placeholder {0}: deps.duplicates.join(', ')
+#: components/admin/callsAdminAgent.ts:288
+msgid "Already known at this address: {0}"
+msgstr "Already known at this address: {0}"
+
+#: components/admin/callsAdminAgent.ts:295
+msgid "Close the form of the call"
+msgstr "Close the form of the call"
+
+#: components/admin/callsAdminAgent.ts:310
+msgid "Read the page of a call"
+msgstr "Read the page of a call"
+
+#: components/admin/callsAdminAgent.ts:317
+msgid "One request to the language model"
+msgstr "One request to the language model"
+
+#. placeholder {0}: address(url)
+#: components/admin/callsAdminAgent.ts:318
+msgid "Page read by the server: {0}"
+msgstr "Page read by the server: {0}"
+
+#. placeholder {0}: roleText(role, scopeOf(role, labs))
+#: components/admin/establishmentAgent.ts:87
+msgid "Role: {0} — an e-mail is sent"
+msgstr "Role: {0} — an e-mail is sent"
+
+#: components/admin/establishmentAgent.ts:92
+msgid "Change the role of a member"
+msgstr "Change the role of a member"
+
+#: components/admin/establishmentAgent.ts:110
+msgid "Send an invitation again"
+msgstr "Send an invitation again"
+
+#: components/admin/establishmentAgent.ts:120
+msgid "Answer an access request"
+msgstr "Answer an access request"
+
+#: components/admin/establishmentAgent.ts:144
+msgid "Prepare the removal of a member"
+msgstr "Prepare the removal of a member"
+
+#: components/admin/establishmentAgent.ts:203
+msgid "Fill in the language model"
+msgstr "Fill in the language model"
+
+#: components/admin/establishmentAgent.ts:213
+msgid "language model filled in — not saved"
+msgstr "language model filled in — not saved"
+
+#: components/admin/establishmentAgent.ts:218
+msgid "Test the keys again"
+msgstr "Test the keys again"
+
+#: components/admin/establishmentAgent.ts:223
+msgid "One request to the service"
+msgstr "One request to the service"
+
+#: components/admin/establishmentAgent.ts:228
+msgid "Prepare the removal of keys"
+msgstr "Prepare the removal of keys"
+
+#: components/admin/establishmentAgent.ts:267
+msgid "One archive: database, dashboards and accounts"
+msgstr "One archive: database, dashboards and accounts"
+
+#: components/admin/establishmentAgent.ts:267
+msgid "Kept for 7 days"
+msgstr "Kept for 7 days"
+
+#: components/admin/establishmentAgent.ts:272
+msgid "Prepare the cancellation of the deletion"
+msgstr "Prepare the cancellation of the deletion"
+
+#: components/admin/establishmentAgent.ts:279
+msgid "Prepare the deletion of this Druid"
+msgstr "Prepare the deletion of this Druid"
+
+#: components/dashboard/mediaSourcesAgent.ts:74
+msgid "List the media sources"
+msgstr "List the media sources"
+
+#: components/dashboard/mediaSourcesAgent.ts:86
+msgid "Fill in an RSS feed"
+msgstr "Fill in an RSS feed"
+
+#: components/dashboard/mediaSourcesAgent.ts:98
+msgid "RSS feed filled in — not added"
+msgstr "RSS feed filled in — not added"
+
+#: components/dashboard/mediaSourcesAgent.ts:112
+msgid "Fill in a mention"
+msgstr "Fill in a mention"
+
+#: components/dashboard/mediaSourcesAgent.ts:126
+msgid "mention filled in — not published"
+msgstr "mention filled in — not published"
+
+#: components/dashboard/mediaSourcesAgent.ts:130
+msgid "Publish the mention"
+msgstr "Publish the mention"
+
+#: components/dashboard/mediaSourcesAgent.ts:141
+msgid "Excerpt"
+msgstr "Excerpt"
+
+#: components/dashboard/mediaSourcesAgent.ts:148
+msgid "Prepare the deletion of a feed"
+msgstr "Prepare the deletion of a feed"
+
+#: components/etl/etlConsoleAgent.ts:58
+msgid "OpenAlex identifiers"
+msgstr "OpenAlex identifiers"
+
+#: components/etl/etlConsoleAgent.ts:59
+msgid "Contact email"
+msgstr "Contact email"
+
+#: components/etl/etlConsoleAgent.ts:59
+msgid "BSO affiliation markers"
+msgstr "BSO affiliation markers"
+
+#: components/etl/etlConsoleAgent.ts:60
+msgid "BSO dump URL"
+msgstr "BSO dump URL"
+
+#: components/etl/etlConsoleAgent.ts:60
+msgid "HAL from year"
+msgstr "HAL from year"
+
+#: components/etl/etlConsoleAgent.ts:61
+msgid "Sub-structures"
+msgstr "Sub-structures"
+
+#: components/etl/etlConsoleAgent.ts:61
+msgid "Hidden tabs"
+msgstr "Hidden tabs"
+
+#: components/etl/etlConsoleAgent.ts:61
+msgid "Corpus restricted to the staff"
+msgstr "Corpus restricted to the staff"
+
+#: components/etl/etlConsoleAgent.ts:62
+msgid "Staff with no research duty left out"
+msgstr "Staff with no research duty left out"
+
+#: components/etl/etlConsoleAgent.ts:63
+msgid "Signature charter template"
+msgstr "Signature charter template"
+
+#: components/etl/etlConsoleAgent.ts:119
+msgid "Choose a structure"
+msgstr "Choose a structure"
+
+#: components/etl/etlConsoleAgent.ts:132
+msgid "configuration of {name} opened"
+msgstr "configuration of {name} opened"
+
+#: components/etl/etlConsoleAgent.ts:132
+msgid "new structure opened — not saved"
+msgstr "new structure opened — not saved"
+
+#: components/etl/etlConsoleAgent.ts:139
+msgid "Fill in the configuration"
+msgstr "Fill in the configuration"
+
+#: components/etl/etlConsoleAgent.ts:145
+msgid "configuration filled in — not saved"
+msgstr "configuration filled in — not saved"
+
+#: components/etl/etlConsoleAgent.ts:160
+msgid "Generate the data of the structure"
+msgstr "Generate the data of the structure"
+
+#. placeholder {0}: deps.form.acronym
+#. placeholder {1}: deps.form.year_from
+#. placeholder {2}: deps.form.year_to
+#: components/etl/etlConsoleAgent.ts:172
+msgid "{0}: publications {1}–{2}, several minutes"
+msgstr "{0}: publications {1}–{2}, several minutes"
+
+#: components/etl/etlConsoleAgent.ts:173
+msgid "The current dashboard is replaced at the end"
+msgstr "The current dashboard is replaced at the end"
+
+#: components/etl/etlConsoleAgent.ts:194
+msgid "dashboard of the structure opened"
+msgstr "dashboard of the structure opened"
+
+#. placeholder {0}: deps.lab
+#. placeholder {1}: deps.count
+#: components/etl/etlConsoleAgent.ts:240
+msgid "Staff list of {0}: {1} members today"
+msgstr "Staff list of {0}: {1} members today"
+
+#: components/etl/etlConsoleAgent.ts:240
+msgid "The list is replaced; the directory does not change"
+msgstr "The list is replaced; the directory does not change"
+
+#. placeholder {0}: roleLabel(f.role)
+#: components/rights/FollowUpAdmin.tsx:119
+msgid "Withdraw {who} as correspondent of {lab} ({0})?"
+msgstr "Withdraw {who} as correspondent of {lab} ({0})?"
+
+#: components/rights/rightsAgent.ts:104
+msgid "Show the correspondents"
+msgstr "Show the correspondents"
+
+#: components/rights/rightsAgent.ts:111
+msgid "view of the correspondents changed"
+msgstr "view of the correspondents changed"
+
+#: components/rights/rightsAgent.ts:116
+msgid "List the correspondents"
+msgstr "List the correspondents"
+
+#: components/rights/rightsAgent.ts:128
+msgid "Name a correspondent"
+msgstr "Name a correspondent"
+
+#. placeholder {0}: target.lab
+#. placeholder {1}: roleLabel(role)
+#: components/rights/rightsAgent.ts:137
+msgid "Correspondent of {0}: {1}"
+msgstr "Correspondent of {0}: {1}"
+
+#: components/rights/rightsAgent.ts:148
+msgid "Prepare the withdrawal of a correspondent"
+msgstr "Prepare the withdrawal of a correspondent"
+
 #: lib/apiErrors.ts:238
 msgid "ETL API (druid-etl-api) unreachable"
 msgstr "ETL API (druid-etl-api) unreachable"

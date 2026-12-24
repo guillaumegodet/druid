@@ -1,7 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { adminTabsFor, type AdminTab } from '../../lib/auth';
+import { adminTabsFor, hasCapability, type AdminTab } from '../../lib/auth';
+import { getPageAgentState } from '../../lib/pageAgent';
+import { waitUntil } from '../../lib/pageKits/wait';
+import { usePageAgent } from '../../hooks/usePageAgent';
+import { buildAdminAgent } from './adminAgent';
 import { ViewState, type Researcher } from '../../types';
 import { EtlConsolePage } from '../etl/EtlConsolePage';
 import { RightsPage } from '../rights/RightsPage';
@@ -22,6 +26,12 @@ import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
 /** Last generation of a cdb file (GET /api/sovisu-export-status); null = file absent. */
 type CdbFileStatus = { updatedAt: string; count: number } | null;
 type SovisuExportStatus = { structures: CdbFileStatus; people: CdbFileStatus };
+
+/** Actions of the assistant each tab adds once its data is read (PageSection.id). */
+const TAB_SECTION: Record<AdminTab, string> = {
+  establishment: 'establishment', console: 'etl_console', rights: 'rights', media: 'media_sources',
+  institutions: 'institutions', calls: 'manual_calls', sources: 'source_order',
+};
 
 const formatStatusDate = (iso: string) =>
   new Date(iso).toLocaleString(numberLocale(), { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -47,11 +57,13 @@ export const AdminPage: React.FC<{
    *  Absent on an instance without the HAS_SOVISU_EXPORT capability. */
   onSyncToSovisu?: () => void;
   syncingSovisu?: boolean;
+  /** The same export for the assistant: resolves to the counts, throws on failure. */
+  exportToSovisu?: () => Promise<{ structures: number; people: number; skipped: number }>;
   /** Opens a directory record by uid (follow-up of the removals sent to the CRISalid graph). */
   onOpenResearcherUid?: (uid: string) => void;
   /** Loaded directory (Institutions tab: records per employing institution). */
   researchers?: Researcher[];
-}> = ({ initialTab, struct, onOpenDashboard, onSyncToSovisu, syncingSovisu = false, onOpenResearcherUid, researchers }) => {
+}> = ({ initialTab, struct, onOpenDashboard, onSyncToSovisu, syncingSovisu = false, exportToSovisu, onOpenResearcherUid, researchers }) => {
   const { t } = useLingui();
   const tabs = useMemo(adminTabsFor, []);
   const [tab, setTab] = useState<AdminTab>(initialTab && tabs.includes(initialTab) ? initialTab : tabs[0] ?? 'console');
@@ -82,15 +94,27 @@ export const AdminPage: React.FC<{
     window.history.replaceState(null, '', `${window.location.pathname}?${p.toString()}`);
   }, [tab]);
 
-  const labels: Record<AdminTab, React.ReactNode> = {
-    establishment: <Trans>My institution</Trans>,
-    console: <Trans>ETL console</Trans>,
-    rights: <Trans>Access rights</Trans>,
-    media: <Trans>Media sources</Trans>,
-    institutions: <Trans>Institutions</Trans>,
-    calls: <Trans>Calls for proposals</Trans>,
-    sources: <Trans>Record sources</Trans>,
+  const labels: Record<AdminTab, string> = {
+    establishment: t`My institution`,
+    console: t`ETL console`,
+    rights: t`Access rights`,
+    media: t`Media sources`,
+    institutions: t`Institutions`,
+    calls: t`Calls for proposals`,
+    sources: t`Record sources`,
   };
+  // Assistant: the tabs and the export; each tab adds the actions of its own.
+  usePageAgent(hasCapability('HAS_PAGE_CHAT') && tabs.length ? buildAdminAgent({
+    tab, setTab,
+    tabs: tabs.map((key) => ({ key, label: labels[key] })),
+    ready: (key) => waitUntil(() => getPageAgentState().sections.some((s) => s.id === TAB_SECTION[key]), 5000),
+    sovisu: exportToSovisu && {
+      running: syncingSovisu,
+      last: exportStatus && { structures: exportStatus.structures?.updatedAt ?? null, people: exportStatus.people?.updatedAt ?? null },
+      records: researchers?.length ?? 0,
+      run: exportToSovisu,
+    },
+  }) : null);
   const tabBtn = (active: boolean) =>
     `pill px-4 py-1.5 text-[13px] transition-colors cursor-pointer ${
       active
@@ -154,7 +178,7 @@ export const AdminPage: React.FC<{
       {tab === 'console' && (
         <EtlConsolePage struct={struct ?? null} onOpenDashboard={onOpenDashboard} />
       )}
-      {tab === 'rights' && <RightsPage />}
+      {tab === 'rights' && <RightsPage researchers={researchers} />}
       {tab === 'media' && (
         <div className="max-w-5xl">
           <MediaSourcesAdmin />

@@ -4,9 +4,13 @@ import {
 } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import {
-  ConsoleMeta, EtlConsoleApi, EtlStatus, GristTeam, SousStructure, StructureConfig,
-  StructureConfigPayload, StructureDetail, StructureSummary,
+  ConsoleMeta, EtlConsoleApi, EtlStatus, GristTeam, SousStructure, StructureDetail, StructureSummary,
 } from './etlConsoleApi';
+import { directoryLab, EMPTY_FORM, formOfConfig, payloadOf, type EtlForm } from './etlForm';
+import { buildEtlConsoleSection } from './etlConsoleAgent';
+import { hasCapability } from '../../lib/auth';
+import { waitUntil } from '../../lib/pageKits/wait';
+import { usePageSection } from '../../hooks/usePageAgent';
 import { EffectifsPanel } from './EtlMaintenancePanels';
 import { apiErrorText, translateApiError } from '../../lib/apiErrors';
 import { fmtDateTime } from '../../lib/format';
@@ -18,84 +22,6 @@ import { SectionLabel } from '../ui/section-label';
 
 const POLL_MS = 3000;
 const LOG_LINES = 25;
-const currentYear = new Date().getFullYear();
-
-/** Form state: lists as multi-line text (one value per line). */
-interface FormState {
-  name: string;
-  acronym: string;
-  openalex_id: string;
-  year_from: number;
-  year_to: number;
-  etpr: number;
-  mailto: string;
-  team_label: string;
-  bso_markers: string;
-  bso_url: string;
-  hal_collection: string;
-  hal_year_from: number;
-  crisalid_structure_uid: string;
-  sous_structures: SousStructure[];
-  druid_tabs_hidden: string[];
-  filter_to_effectifs: boolean;
-  exclude_no_research_duty: boolean;
-  directory_labo_acronyme: string;
-  charte_modele: string;
-}
-
-const EMPTY_FORM: FormState = {
-  name: '', acronym: '', openalex_id: '', year_from: 2020, year_to: currentYear, etpr: 0,
-  mailto: '', team_label: 'équipe', bso_markers: '', bso_url: '', hal_collection: '',
-  hal_year_from: 0, crisalid_structure_uid: '', sous_structures: [], druid_tabs_hidden: [],
-  filter_to_effectifs: false, exclude_no_research_duty: false, directory_labo_acronyme: '', charte_modele: '',
-};
-
-/** Acronym of the structure in the directory; `grist` is the former name, read for one version (D6). */
-const directoryLab = (c: StructureConfig): string => c.directory?.labo_acronyme || c.grist?.labo_acronyme || '';
-
-const fromConfig = (c: StructureConfig): FormState => ({
-  name: c.name || '',
-  acronym: c.acronym || '',
-  openalex_id: c.openalex_id || '',
-  year_from: Number(c.year_from) || 2020,
-  year_to: Number(c.year_to) || currentYear,
-  etpr: Number(c.etpr) || 0,
-  mailto: c.mailto || '',
-  team_label: c.team_label || 'équipe',
-  bso_markers: (c.bso_markers || []).join('\n'),
-  bso_url: c.bso_url || '',
-  hal_collection: c.hal_collection || '',
-  hal_year_from: Number(c.hal_year_from) || 0,
-  crisalid_structure_uid: c.crisalid_structure_uid || '',
-  sous_structures: (c.sous_structures || []).map((s) => ({ id: s.id || '', acronym: s.acronym || '', name: s.name || '' })),
-  druid_tabs_hidden: c.druid_tabs_hidden || [],
-  filter_to_effectifs: Boolean(c.filter_to_effectifs),
-  exclude_no_research_duty: Boolean(c.exclude_no_research_duty),
-  directory_labo_acronyme: directoryLab(c),
-  charte_modele: c.charte?.modele || '',
-});
-
-const toPayload = (f: FormState): StructureConfigPayload => ({
-  name: f.name,
-  acronym: f.acronym,
-  openalex_id: f.openalex_id,
-  year_from: f.year_from,
-  year_to: f.year_to,
-  etpr: f.etpr,
-  mailto: f.mailto,
-  team_label: f.team_label,
-  bso_markers: f.bso_markers,
-  bso_url: f.bso_url,
-  hal_collection: f.hal_collection,
-  hal_year_from: f.hal_year_from,
-  crisalid_structure_uid: f.crisalid_structure_uid,
-  sous_structures: f.sous_structures,
-  druid_tabs_hidden: f.druid_tabs_hidden,
-  filter_to_effectifs: f.filter_to_effectifs,
-  exclude_no_research_duty: f.exclude_no_research_duty,
-  directory: { labo_acronyme: f.directory_labo_acronyme },
-  charte: { modele: f.charte_modele },
-});
 
 const labelCls = 'flex flex-col gap-1 text-xs font-semibold text-foreground-secondary';
 const inputCls = cn(fieldClass, 'py-1.5 text-sm');
@@ -128,7 +54,7 @@ export const EtlConsolePage: React.FC<{
   // null = « nouvelle structure »; undefined = not chosen yet
   const [selected, setSelected] = useState<string | null | undefined>(undefined);
   const [detail, setDetail] = useState<StructureDetail | null>(null);
-  const [form, setForm] = useState<FormState>(EMPTY_FORM);
+  const [form, setForm] = useState<EtlForm>(EMPTY_FORM);
   const [dirty, setDirty] = useState(false);
   const [teams, setTeams] = useState<GristTeam[] | null>(null);
   const [status, setStatus] = useState<EtlStatus | null>(null);
@@ -223,7 +149,7 @@ export const EtlConsolePage: React.FC<{
     loadDetail(selected)
       .then((d) => {
         if (cancelled) return;
-        setForm(fromConfig(d.config));
+        setForm(formOfConfig(d.config));
         if (d.running) startPolling(selected);
       })
       .catch((e) => !cancelled && setError(e instanceof Error ? apiErrorText(e) : t`Structure could not be read`))
@@ -241,20 +167,21 @@ export const EtlConsolePage: React.FC<{
     if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
   }, [status?.log?.length]);
 
-  const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
+  const update = <K extends keyof EtlForm>(key: K, value: EtlForm[K]) => {
     setForm((f) => ({ ...f, [key]: value }));
     setDirty(true);
   };
 
-  const save = async (): Promise<string | null> => {
+  /** Saves the form and returns the slug; throws on failure. */
+  const persist = async (): Promise<string> => {
     setError(null);
     setNotice(null);
     setSaving(true);
     try {
-      const payload = toPayload(form);
+      const payload = payloadOf(form);
       const d = isNew ? await EtlConsoleApi.create(payload) : await EtlConsoleApi.saveConfig(selected as string, payload);
       setDetail(d);
-      setForm(fromConfig(d.config));
+      setForm(formOfConfig(d.config));
       setDirty(false);
       await refreshList();
       onStructureSaved?.(d.slug);
@@ -263,21 +190,20 @@ export const EtlConsolePage: React.FC<{
         ? t`Structure “${d.config.acronym}” created (data/${d.slug}/config.yaml). Run the regeneration to produce its data.`
         : t`Configuration saved. Hidden tabs and identity are picked up by the dashboard without regeneration.`);
       return d.slug;
-    } catch (e) {
-      setError(e instanceof Error ? apiErrorText(e) : t`Save error`);
-      return null;
     } finally {
       setSaving(false);
     }
   };
+  const save = async () => {
+    try { await persist(); } catch (e) { setError(e instanceof Error ? apiErrorText(e) : t`Save error`); }
+  };
 
-  const saveAndGenerate = async () => {
-    const slug = await save();
-    if (!slug) return;
+  /** Starts the generation of a saved structure and follows it; throws when it does not start. */
+  const launch = async (slug: string, withBso: boolean) => {
     setLaunching(true);
     setError(null);
     try {
-      await EtlConsoleApi.launch(slug, redownloadBso);
+      await EtlConsoleApi.launch(slug, withBso);
       setRedownloadBso(false);
       setStatus({ state: 'running', running: true, log: [], startedAt: new Date().toISOString() });
       setNotice(null);
@@ -285,8 +211,13 @@ export const EtlConsolePage: React.FC<{
       void refreshList();
     } catch (e) {
       setLaunching(false);
-      setError(e instanceof Error ? apiErrorText(e) : t`Error at launch`);
+      throw e;
     }
+  };
+  const saveAndGenerate = async () => {
+    let slug: string;
+    try { slug = await persist(); } catch (e) { setError(e instanceof Error ? apiErrorText(e) : t`Save error`); return; }
+    try { await launch(slug, redownloadBso); } catch (e) { setError(e instanceof Error ? apiErrorText(e) : t`Error at launch`); }
   };
 
   const setSousStructure = (i: number, key: keyof SousStructure, value: string) => {
@@ -305,6 +236,25 @@ export const EtlConsolePage: React.FC<{
   const logTail = useMemo(() => (status?.log || []).slice(-LOG_LINES), [status?.log]);
   const teamLabelOptions = meta?.teamLabels || ['équipe', 'axe', 'thème'];
   const files = detail?.files;
+
+  // Assistant: the structure is chosen once its configuration is read.
+  const live = useRef({ slug: detail?.slug ?? null, selected, loading });
+  live.current = { slug: detail?.slug ?? null, selected, loading };
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && meta && selected !== undefined ? buildEtlConsoleSection({
+    structures, selected, form, dirty, busy, running, otherJob, meta,
+    saved: detail && !isNew ? formOfConfig(detail.config) : EMPTY_FORM,
+    state: status?.state ?? null,
+    warnings: status?.warnings?.length ?? 0,
+    dashboardAt: files?.dashboard.exists ? files.dashboard.updatedAt : null,
+    select: async (slug) => {
+      setSelected(slug);
+      await waitUntil(() => live.current.selected === slug && live.current.slug === slug && !live.current.loading, 8000);
+    },
+    apply: (patch) => { setForm((f) => ({ ...f, ...patch })); setDirty(true); },
+    save: persist,
+    generate: async (withBso) => launch(await persist(), withBso),
+    openDashboard: selected && files?.dashboard.exists && onOpenDashboard ? () => onOpenDashboard(selected) : undefined,
+  }) : null);
 
   return (
     <div className="flex flex-col gap-4">
@@ -521,7 +471,7 @@ export const EtlConsolePage: React.FC<{
 
       {/* Actions */}
       <div className="flex flex-wrap items-center gap-3">
-        <Button size="lg" onClick={() => void save()} disabled={busy || (!dirty && !isNew)}>
+        <Button size="lg" data-agent-target="etl-save" onClick={() => void save()} disabled={busy || (!dirty && !isNew)}>
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           {isNew ? t`Create the structure` : t`Save the configuration`}
         </Button>

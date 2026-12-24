@@ -3,7 +3,6 @@
  * @description Actions of the assistant available on every screen (lib/pageAgent.ts): open a section, open the
  * record of a researcher or a structure found by name, give the help page of a section. They only navigate, with
  * the same functions as the menu: the rights are those of the menu (a section the user cannot see is not offered).
- * Administration is never offered.
  */
 import { z } from 'zod';
 import { t } from '@lingui/core/macro';

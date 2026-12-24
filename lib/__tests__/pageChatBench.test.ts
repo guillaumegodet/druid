@@ -16,6 +16,16 @@ import { buildDashboardAgent } from '../../components/dashboard/dashboardAgent';
 import { buildResearcherDetailAgent } from '../../components/researchers/researcherDetailAgent';
 import { buildResearcherListAgent } from '../../components/researchers/researcherListAgent';
 import { buildTasksAgent } from '../../components/researchers/tasksAgent';
+import { buildAdminAgent, buildInstitutionsSection, buildSourceOrderSection } from '../../components/admin/adminAgent';
+import { buildCallEditorSection, buildManualCallsSection, buildProgrammesSection } from '../../components/admin/callsAdminAgent';
+import { buildApiKeysSection, buildDataLifecycleSection, buildEstablishmentSection } from '../../components/admin/establishmentAgent';
+import { buildMediaSourcesSection } from '../../components/dashboard/mediaSourcesAgent';
+import { buildEtlConsoleSection, buildStaffSection } from '../../components/etl/etlConsoleAgent';
+import { buildLabFollowersSection, buildRightsSection } from '../../components/rights/rightsAgent';
+import {
+  adminDeps, apiKeysDeps, callEditorDeps, dataLifecycleDeps, establishmentDeps, etlDeps, institutionsDeps, labFollowersDeps, manualCallsDeps, mediaDeps,
+  programmesDeps, rightsDeps, sourceOrderDeps, staffDeps,
+} from './fixtures/adminScreens';
 import { buildUnifiedAlignAgent } from '../../components/researchers/unifiedAlignAgent';
 import { buildGlobalActions, VIEW_KEYS, type ViewKey } from '../globalPageActions';
 import {
@@ -58,6 +68,7 @@ let openParts: ReturnType<typeof openDashboardParts> | null = null;
 
 type Screen = 'dashboard' | 'dashboard_tab' | 'researchers' | 'abes' | 'reliable_list' | 'record' | 'tasks' | 'task_form' | 'task_form_filled' | 'task_panel' | 'todo_conflicts' | 'todo_merges' | 'alignment' | 'alignment_verify' | 'alignment_running'
   | 'structures' | 'structure_record' | 'structure_changed' | 'structure_identifiers' | 'structure_alignment' | 'structure_alignment_running'
+  | 'admin_console' | 'admin_rights' | 'admin_media' | 'admin_institutions' | 'admin_calls' | 'admin_call_editor' | 'admin_sources' | 'admin_establishment'
   | 'ldap_search' | 'ldap_verify' | 'ldap_moves'
   | 'follow_up' | 'follow_up_lab' | 'confirm_list' | 'complete_type' | 'complete_date' | 'complete_team';
 
@@ -81,6 +92,14 @@ const SCREENS: Record<Screen, () => PageAgent> = {
   alignment: () => buildUnifiedAlignAgent(alignDeps()),
   alignment_verify: () => buildUnifiedAlignAgent(alignDeps({ mode: 'verify', rows: verifyRows })),
   alignment_running: () => buildUnifiedAlignAgent(alignDeps({ search: { ...alignDeps().search!, progress: { orcid: { running: true, done: 3, total: 40 } } } })),
+  admin_console: () => buildAdminAgent(adminDeps('console').deps()),
+  admin_rights: () => buildAdminAgent(adminDeps('rights').deps()),
+  admin_media: () => buildAdminAgent(adminDeps('media').deps()),
+  admin_institutions: () => buildAdminAgent(adminDeps('institutions').deps()),
+  admin_calls: () => buildAdminAgent(adminDeps('calls').deps()),
+  admin_call_editor: () => buildAdminAgent(adminDeps('calls').deps()),
+  admin_sources: () => buildAdminAgent(adminDeps('sources').deps()),
+  admin_establishment: () => buildAdminAgent(adminDeps('console').deps()),
   structures: () => buildStructureListAgent(structureListDeps().deps()),
   structure_record: () => buildStructureDetailAgent(structureDetailDeps().deps()),
   structure_changed: () => buildStructureDetailAgent(structureDetailDeps({ changed: true }).deps()),
@@ -111,6 +130,18 @@ const SECTIONS: Partial<Record<Screen, () => PageSection[]>> = {
   task_form: () => [buildTaskFormSection(taskFormDeps().deps())],
   task_form_filled: () => [buildTaskFormSection(taskFormDeps({ filled: true }).deps())],
   task_panel: () => [buildTodoTabsSection(todoDeps({ current: 'taches' }).deps())!, buildTaskPanelSection(taskPanelDeps().deps())!],
+  admin_console: () => [buildEtlConsoleSection(etlDeps().deps()), buildStaffSection(staffDeps())],
+  admin_rights: () => [buildRightsSection(rightsDeps()), buildLabFollowersSection(labFollowersDeps().deps())],
+  admin_media: () => [buildMediaSourcesSection(mediaDeps().deps())],
+  admin_institutions: () => [buildInstitutionsSection(institutionsDeps().deps())],
+  admin_calls: () => [buildProgrammesSection(programmesDeps().deps), buildManualCallsSection(manualCallsDeps().deps())],
+  admin_call_editor: () => [
+    buildProgrammesSection(programmesDeps().deps), buildManualCallsSection(manualCallsDeps().deps()), buildCallEditorSection(callEditorDeps().deps()),
+  ],
+  admin_sources: () => [buildSourceOrderSection(sourceOrderDeps().deps())],
+  admin_establishment: () => [
+    buildEstablishmentSection(establishmentDeps().deps), buildApiKeysSection(apiKeysDeps().deps), buildDataLifecycleSection(dataLifecycleDeps().deps),
+  ],
   todo_conflicts: () => [buildImportConflictsSection(importConflictsDeps().deps()), buildSourceConflictsSection(sourceConflictsDeps().deps())],
   todo_merges: () => [buildMergeLogSection(mergeLogDeps().deps())],
   structure_identifiers: () => [buildStructureIdentifiersSection(structureIdentifiersDeps().deps())!],
@@ -240,6 +271,30 @@ const CASES: [Screen, string, Expected][] = [
   ['alignment_verify', 'ce n\'est pas elle, détache l\'IdRef de Jeanne Martin', [['arbitrate_name_mismatch', { decision: 'detach' }]]],
   ['alignment_verify', 'mets à jour l\'IdRef remplacé de Paul Dupont', [['update_replaced_idref', {}]]],
   ['alignment_running', 'arrête la recherche ORCID', [['stop_alignment_search', { source: 'orcid' }]]],
+  ['admin_console', 'ouvre la configuration de l\'IMN', [['select_etl_structure', { structure: 'IMN' }]]],
+  ['admin_console', 'fais commencer le corpus en 2018 et masque l\'onglet Brevets', [['fill_etl_config', { year_from: 2018, hidden_tabs: ['brevets'] }]]],
+  ['admin_console', 'régénère les données du LS2N', [['generate_structure', {}]]],
+  ['admin_console', 'resynchronise les effectifs', [['sync_etl_staff', {}]]],
+  ['admin_console', 'envoie les fichiers à SoVisu+', [['sync_sovisu', {}]]],
+  ['admin_console', 'passe aux sources médias', [['set_admin_tab', { tab: 'media' }]]],
+  ['admin_rights', 'nomme Ana Durand correspondante du CREN pour la gestion', [['add_lab_follower', { person: 'Durand', lab: 'CREN', role: 'management' }]]],
+  ['admin_rights', 'retire Luc Leroy du suivi de l\'IMN', [['prepare_remove_lab_follower', { person: 'Leroy', lab: 'IMN' }]]],
+  ['admin_rights', 'quels labos n\'ont pas de correspondant ?', 'none'],
+  ['admin_media', 'ajoute le flux https://imn.example.org/feed, c\'est le blog de l\'IMN', [['fill_media_feed', { url: 'https://imn.example.org/feed' }]]],
+  ['admin_media', 'supprime le blog du CAPHI', [['prepare_delete_media_source', { source: 'caphi' }]]],
+  ['admin_institutions', 'ajoute l\'établissement U ANGERS, ROR 04yrqp957', [['fill_institution', { name: 'angers', ror: '04yrqp957' }]]],
+  ['admin_institutions', 'le code UAI du CNRS est 0753639Y', [['fill_institution', { edit: 'CNRS', uai: '0753639Y' }]]],
+  ['admin_institutions', 'supprime le CHU de Nantes', 'none'],
+  ['admin_calls', 'active le programme JCJC de l\'ANR', [['set_programme_active', { programme: 'jcjc', active: true }]]],
+  ['admin_calls', 'valide l\'appel Étoiles montantes 2027', [['review_manual_call', { decision: 'validated' }]]],
+  ['admin_calls', 'supprime l\'appel sur les bourses de mobilité', [['prepare_delete_manual_call', {}]]],
+  ['admin_call_editor', 'lis la page https://region.example.org/appel-2027', [['read_call_page', { url: 'https://region.example.org/appel-2027' }]]],
+  ['admin_call_editor', 'c\'est un appel de la Région Pays de la Loire, « Jeunes équipes 2027 », date limite le 15 mars 2027', [['fill_call', { funder: 'loire', deadlines: ['2027-03-15'] }]]],
+  ['admin_sources', 'pour le grade, fais passer l\'export RH avant le LDAP', [['prepare_source_order', { field: 'grade' }]]],
+  ['admin_sources', 'enregistre cet ordre', 'none'],
+  ['admin_establishment', 'invite zoe.durand@example.org comme lectrice', [['invite_member', { email: 'zoe.durand@example.org', role: 'viewer' }]]],
+  ['admin_establishment', 'retire paul.reader@example.org', [['prepare_remove_member', { email: 'paul.reader@example.org' }]]],
+  ['admin_establishment', 'je veux supprimer ce Druid', [['prepare_instance_deletion', {}]]],
   ['structures', 'les labos en cours de fermeture', [['filter_structures', { level: 'lab', status: 'closing' }]]],
   ['structures', 'les structures sous tutelle du CNRS', [['filter_structures', { supervisor: 'CNRS' }]]],
   ['structures', 'trie par statut', [['sort_structures', { by: 'status' }]]],

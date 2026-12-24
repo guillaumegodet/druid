@@ -5,7 +5,11 @@ import { i18n } from '@lingui/core';
 import { apiErrorText, translateApiError } from '../../lib/apiErrors';
 import { numberLocale } from '../../lib/i18n';
 import { FUNDER_CATEGORIES, type FunderCategory } from '../../lib/calls/programmes';
-import { categoryOf, slugOf, type ExtractedCall, type FunderView, type ManualCallInput, type ManualCallView, type ManualProgrammeView, type ReviewStatus } from '../../lib/calls/manual';
+import { categoryOf, type FunderView, type ManualCallView, type ManualProgrammeView, type ReviewStatus } from '../../lib/calls/manual';
+import { emptyCallForm, formOfCall, formOfExtraction, inputOfForm, type CallForm } from './callForm';
+import { buildCallEditorSection, buildManualCallsSection } from './callsAdminAgent';
+import { hasCapability } from '../../lib/auth';
+import { usePageSection } from '../../hooks/usePageAgent';
 import type { CatalogueReport } from '../../lib/calls/manualStore';
 import { isResearchConnectText, parseResearchConnect, researchConnectRow, RESEARCHCONNECT_HEADERS } from '../../lib/calls/researchConnect';
 import { rtfToText } from '../../lib/calls/rtfText';
@@ -21,65 +25,7 @@ const inputCls = cn(fieldClass, 'py-1.5 text-sm font-normal w-full');
 const labelCls = 'flex flex-col gap-1 text-xs font-semibold text-foreground-secondary';
 const primaryBtn = buttonVariants({ variant: 'primary', size: 'sm' });
 const secondaryBtn = 'pill px-3 py-1.5 text-[12px] inline-flex items-center gap-1.5 bg-white/60 dark:bg-white/10 text-foreground hover:bg-white dark:hover:bg-white/15 disabled:opacity-50';
-const sameName = (a: string, b: string) => slugOf(a, 200) === slugOf(b, 200);
 const categoryLabel = (c: string) => (FUNDER_CATEGORY_LABELS[c] ? i18n._(FUNDER_CATEGORY_LABELS[c]) : c);
-
-/** The form of a call: a programme of a funder, each existing or new. */
-interface FormState {
-  callId?: string;
-  funderId: string; // '' = new funder
-  funderName: string;
-  funderCategory: FunderCategory;
-  programmeId: string; // '' = new programme
-  programmeName: string;
-  title: string;
-  url: string;
-  lang: 'fr' | 'en';
-  openingDate: string;
-  deadlines: string[];
-  budget: string;
-  summary: string;
-  objectives: string;
-  scope: string;
-  eligibility: string;
-  /** Classification kept as it is when the call is edited (source of a catalogue). */
-  taxonomy: Record<string, string>;
-}
-
-const emptyForm = (): FormState => ({
-  funderId: '', funderName: '', funderCategory: 'Autre', programmeId: '', programmeName: '', title: '', url: '', lang: 'fr',
-  openingDate: '', deadlines: [''], budget: '', summary: '', objectives: '', scope: '', eligibility: '', taxonomy: {},
-});
-
-/** Form prefilled from the fields the model proposed: funder and programme matched by name to the known ones. */
-const formOfExtraction = (x: Partial<ExtractedCall>, url: string, funders: FunderView[], programmes: ManualProgrammeView[]): FormState => {
-  const funder = x.funder ? funders.find((f) => sameName(f.name, x.funder!)) : undefined;
-  const programmeName = x.programme || x.funder || '';
-  const programme = funder ? programmes.find((p) => p.funderId === funder.funderId && sameName(p.name, programmeName)) : undefined;
-  return {
-    ...emptyForm(),
-    funderId: funder?.funderId ?? '', funderName: funder ? '' : x.funder ?? '', funderCategory: categoryOf(x.funder ?? ''),
-    programmeId: programme?.programmeId ?? '', programmeName: programme ? '' : programmeName,
-    title: x.title ?? '', url, lang: x.lang === 'en' ? 'en' : 'fr', openingDate: x.openingDate ?? '',
-    deadlines: x.deadlines?.length ? [...x.deadlines] : [''], budget: x.budget ?? '', summary: x.summary ?? '',
-    objectives: x.objectives ?? '', scope: x.scope ?? '', eligibility: x.eligibility ?? '',
-  };
-};
-
-const formOfCall = (c: ManualCallView): FormState => ({
-  callId: c.callId, funderId: c.funderId, funderName: '', funderCategory: 'Autre', programmeId: c.programmeId, programmeName: '',
-  title: c.title, url: c.url, lang: c.lang, openingDate: c.openingDate ?? '', deadlines: c.deadlines.length ? [...c.deadlines] : [''],
-  budget: c.budget, summary: c.summary, objectives: c.objectives, scope: c.scope, eligibility: c.eligibility, taxonomy: c.taxonomy,
-});
-
-const inputOfForm = (f: FormState): ManualCallInput => ({
-  title: f.title,
-  programme: f.programmeId
-    ? { programmeId: f.programmeId }
-    : { name: f.programmeName, funder: f.funderId ? { funderId: f.funderId } : { name: f.funderName, category: f.funderCategory } },
-  url: f.url, lang: f.lang, openingDate: f.openingDate || null, deadlines: f.deadlines.filter(Boolean),
-  budget: f.budget, summary: f.summary, objectives: f.objectives, scope: f.scope, eligibility: f.eligibility, taxonomy: f.taxonomy,
-});
 
 /** JSON of a response, or an Error carrying the translated message (and the body, for the 409 of a duplicate). */
 const readJson = async (res: Response) => {
@@ -105,7 +51,7 @@ const Duplicates: React.FC<{ items: Duplicate[] }> = ({ items }) => (
 
 /** Editor of a call: read a URL or a PDF (new call), then review the fields and save. */
 const CallEditor: React.FC<{
-  initial: FormState | null;
+  initial: CallForm | null;
   funders: FunderView[];
   programmes: ManualProgrammeView[];
   canExtract: boolean;
@@ -114,18 +60,19 @@ const CallEditor: React.FC<{
 }> = ({ initial, funders, programmes, canExtract, onClose, onSaved }) => {
   const { t } = useLingui();
   // Without the language model, the form opens empty at once.
-  const [form, setForm] = useState<FormState | null>(initial ?? (canExtract ? null : emptyForm()));
+  const [form, setForm] = useState<CallForm | null>(initial ?? (canExtract ? null : emptyCallForm()));
   const [url, setUrl] = useState('');
   const [reading, setReading] = useState(false);
   const [readNote, setReadNote] = useState<string | null>(null);
   const [duplicates, setDuplicates] = useState<Duplicate[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
-  const set = (patch: Partial<FormState>) => setForm((f) => (f ? { ...f, ...patch } : f));
+  const set = (patch: Partial<CallForm>) => setForm((f) => (f ? { ...f, ...patch } : f));
 
   const [pasting, setPasting] = useState(false);
   const [pasted, setPasted] = useState('');
-  const read = async (body: { url: string } | { text: string } | File) => {
+  /** Reads a page, a text or a file and fills in the form; throws on failure. */
+  const readCall = async (body: { url: string } | { text: string } | File): Promise<CallForm> => {
     setReading(true);
     setError(null);
     setReadNote(null);
@@ -136,20 +83,24 @@ const CallEditor: React.FC<{
         : await fetch('/api/calls/admin/manual/read', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const data = await readJson(res);
       const chars = Number(data.document?.chars ?? 0).toLocaleString(numberLocale());
-      setForm(formOfExtraction(data.draft ?? {}, data.document?.url ?? '', funders, programmes));
+      const proposed = formOfExtraction(data.draft ?? {}, data.document?.url ?? '', funders, programmes);
+      setForm(proposed);
       setPasting(false);
       setDuplicates(Array.isArray(data.duplicates) ? data.duplicates : []);
       setReadNote(data.extracted
         ? t`Fields proposed by the language model from the text (${chars} characters): check each of them against the call before saving.`
         : t`The language model gave no answer: fill in the fields from the call.`);
-    } catch (e) {
-      setError(apiErrorText(e));
+      return proposed;
     } finally {
       setReading(false);
     }
   };
+  const read = async (body: { url: string } | { text: string } | File) => {
+    try { await readCall(body); } catch (e) { setError(apiErrorText(e)); }
+  };
 
-  const save = async (validate: boolean, force = false) => {
+  /** Saves the form; throws on failure (a call already known at this address is then shown). */
+  const saveCall = async (validate: boolean, force: boolean) => {
     if (!form) return;
     setSaving(true);
     setError(null);
@@ -162,14 +113,25 @@ const CallEditor: React.FC<{
     } catch (e) {
       const dup = (e as { status?: number; body?: { duplicates?: Duplicate[] } }).body?.duplicates;
       if ((e as { status?: number }).status === 409 && dup) setDuplicates(dup);
-      setError(apiErrorText(e));
+      throw e;
     } finally {
       setSaving(false);
     }
   };
+  const save = async (validate: boolean, force = false) => {
+    try { await saveCall(validate, force); } catch (e) { setError(apiErrorText(e)); }
+  };
 
   const funderProgrammes = form ? programmes.filter((p) => p.funderId === form.funderId) : [];
   const forceable = duplicates.length > 0 && !form?.callId;
+  usePageSection(hasCapability('HAS_PAGE_CHAT') ? buildCallEditorSection({
+    form, setForm, funders, programmes, initial: initial ?? emptyCallForm(),
+    duplicates: duplicates.map((d) => d.title),
+    busy: reading || saving,
+    read: canExtract ? (address) => readCall({ url: address }) : undefined,
+    save: (validate) => saveCall(validate, forceable),
+    close: onClose,
+  }) : null);
 
   return (
     <Card className="p-4 flex flex-col gap-3">
@@ -207,7 +169,7 @@ const CallEditor: React.FC<{
                   onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) read(f); }} />
               </label>
               <button type="button" className={secondaryBtn} onClick={() => setPasting(!pasting)}><ClipboardPaste className="w-3.5 h-3.5" /> <Trans>Paste the text</Trans></button>
-              {!form && <button type="button" className={secondaryBtn} onClick={() => setForm(emptyForm())}><Pencil className="w-3.5 h-3.5" /> <Trans>Fill in by hand</Trans></button>}
+              {!form && <button type="button" className={secondaryBtn} onClick={() => setForm(emptyCallForm())}><Pencil className="w-3.5 h-3.5" /> <Trans>Fill in by hand</Trans></button>}
             </div>
           )}
           {canExtract && pasting && (
@@ -322,7 +284,7 @@ const CallEditor: React.FC<{
               <Trans>Eligibility</Trans>
               <textarea className={`${inputCls} min-h-[4rem]`} value={f.eligibility} maxLength={5000} onChange={(e) => set({ eligibility: e.target.value })} />
             </label>
-            <div className="flex flex-wrap items-center gap-2">
+            <div data-agent-target="call-save" className="flex flex-wrap items-center gap-2">
               <button type="button" className={primaryBtn} disabled={saving} onClick={() => save(true, forceable)}>
                 {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                 {forceable ? <Trans>Save and validate anyway</Trans> : <Trans>Save and validate</Trans>}
@@ -494,7 +456,7 @@ export const ManualCallsAdmin: React.FC = () => {
   const [funders, setFunders] = useState<FunderView[]>([]);
   const [canExtract, setCanExtract] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [editor, setEditor] = useState<{ form: FormState | null; key: number } | null>(null);
+  const [editor, setEditor] = useState<{ form: CallForm | null; key: number } | null>(null);
   const [catalogue, setCatalogue] = useState(false);
   const [filter, setFilter] = useState<ReviewStatus | 'all'>('to_validate');
   const [busy, setBusy] = useState<string | null>(null);
@@ -522,7 +484,8 @@ export const ManualCallsAdmin: React.FC = () => {
   useEffect(() => { if (items && filter === 'to_validate' && counts.to_validate === 0 && items.length) setFilter('validated'); }, [items, counts, filter]);
   const shown = (items ?? []).filter((c) => filter === 'all' || c.reviewStatus === filter);
 
-  const review = async (c: ManualCallView, status: ReviewStatus) => {
+  /** Validates or rejects a call; throws on failure. */
+  const setReview = async (c: ManualCallView, status: ReviewStatus) => {
     setBusy(c.callId);
     setError(null);
     try {
@@ -530,11 +493,12 @@ export const ManualCallsAdmin: React.FC = () => {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status }),
       }));
       load();
-    } catch (e) {
-      setError(apiErrorText(e));
     } finally {
       setBusy(null);
     }
+  };
+  const review = async (c: ManualCallView, status: ReviewStatus) => {
+    try { await setReview(c, status); } catch (e) { setError(apiErrorText(e)); }
   };
   const remove = async (c: ManualCallView) => {
     setBusy(c.callId);
@@ -549,6 +513,14 @@ export const ManualCallsAdmin: React.FC = () => {
       setBusy(null);
     }
   };
+
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && items ? buildManualCallsSection({
+    calls: items, filter, setFilter,
+    openEditor: (c) => { setCatalogue(false); setEditor({ form: c && formOfCall(c), key: Date.now() }); },
+    review: setReview,
+    confirmDelete: setConfirmDelete,
+    openCatalogue: () => { setEditor(null); setCatalogue(true); },
+  }) : null);
 
   const statusLabel: Record<ReviewStatus, string> = { to_validate: t`to validate`, validated: t`validated`, rejected: t`rejected` };
   const statusStyle: Record<ReviewStatus, string> = {
@@ -616,7 +588,7 @@ export const ManualCallsAdmin: React.FC = () => {
               </thead>
               <tbody>
                 {shown.map((c) => (
-                  <tr key={c.callId} className="border-t border-white/80 dark:border-white/10 align-top">
+                  <tr key={c.callId} data-agent-target={`manual-call-${c.callId}`} className="border-t border-white/80 dark:border-white/10 align-top">
                     <td className="px-4 py-2">
                       <div className="font-semibold text-foreground">{c.title}</div>
                       <div className="text-[11px] text-foreground-secondary inline-flex flex-wrap items-center gap-2">

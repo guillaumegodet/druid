@@ -5,6 +5,9 @@ import { apiErrorText } from '../../lib/apiErrors';
 import { numberLocale } from '../../lib/i18n';
 import { SHORT_DATE_TIME, fmtDate, fmtDateTime } from '../../lib/format';
 import { askConfirm } from '../../lib/confirm';
+import { hasCapability } from '../../lib/auth';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildDataLifecycleSection } from './establishmentAgent';
 import { Card } from '../ui/card';
 import { fieldClass } from '../ui/fieldStyles';
 import { cn } from '../../lib/utils';
@@ -49,6 +52,7 @@ export const DataLifecycle: React.FC<{ slug: string; deletion: DeletionView | nu
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState('');
+  const [deletionOpen, setDeletionOpen] = useState(false);
   const timer = useRef<number | null>(null);
 
   const date = (iso: string | null) => fmtDate(iso, { day: 'numeric', month: 'long', year: 'numeric' });
@@ -70,6 +74,19 @@ export const DataLifecycle: React.FC<{ slug: string; deletion: DeletionView | nu
   };
   // The status of the tenant changes for the whole app (read-only or back): reloaded.
   const reloadApp = () => window.location.reload();
+
+  const cancelDeletion = async () => {
+    if (await askConfirm({ title: t`Cancel the deletion? The Druid becomes writable again.`, confirmLabel: t`Cancel the deletion`, cancelLabel: t`Keep` })) run(() => call('DELETE', '/deletion'), reloadApp);
+  };
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && exports ? buildDataLifecycleSection({
+    exports, deletionOn: deletion ? date(deletion.deleteAfter) : null,
+    startExport: async () => {
+      setBusy(true); setError(null);
+      try { await call('POST', '/exports'); await load(); } finally { setBusy(false); }
+    },
+    openDeletion: () => { setConfirm(''); setDeletionOpen(true); },
+    confirmCancelDeletion: () => void cancelDeletion(),
+  }) : null);
 
   const live = exports?.some((e) => e.status === 'queued' || e.status === 'running');
   const statusText = (e: ExportView) => {
@@ -126,13 +143,14 @@ export const DataLifecycle: React.FC<{ slug: string; deletion: DeletionView | nu
               <span><Trans>Deletion planned on {date(deletion.deleteAfter)} (asked by {deletion.requestedBy ?? '—'} on {date(deletion.requestedAt)}). Until then the Druid is read-only; export its data now if you need them.</Trans></span>
             </p>
             <div>
-              <button type="button" className={btnLight} disabled={busy} onClick={async () => { if (await askConfirm({ title: t`Cancel the deletion? The Druid becomes writable again.`, confirmLabel: t`Cancel the deletion`, cancelLabel: t`Keep` })) run(() => call('DELETE', '/deletion'), reloadApp); }}>
+              <button type="button" className={btnLight} disabled={busy} onClick={() => void cancelDeletion()}>
                 <RotateCcw className="w-3.5 h-3.5" /> <Trans>Cancel the deletion</Trans>
               </button>
             </div>
           </>
         ) : (
-          <details className="text-[12px] text-foreground-secondary">
+          <details data-agent-target="instance-deletion" className="text-[12px] text-foreground-secondary" open={deletionOpen}
+            onToggle={(e) => setDeletionOpen(e.currentTarget.open)}>
             <summary className="cursor-pointer font-semibold"><Trans>Ask for the deletion of this Druid and of all its data</Trans></summary>
             <div className="flex flex-col gap-2 pt-2">
               <p className="text-[11.5px]">

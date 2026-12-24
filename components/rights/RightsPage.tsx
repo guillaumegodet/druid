@@ -20,13 +20,14 @@ import { msg } from '@lingui/core/macro';
 import type { MessageDescriptor } from '@lingui/core';
 import { apiErrorText } from '../../lib/apiErrors';
 import { hasCapability } from '../../lib/auth';
+import type { Researcher } from '../../types';
+import { usePageSection } from '../../hooks/usePageAgent';
 import { FollowUpAdmin } from './FollowUpAdmin';
+import { buildRightsSection, type RightsTab } from './rightsAgent';
 import { Tabs, TabsList, TabsTrigger } from '../ui/tabs';
 import { Card } from '../ui/card';
 import { buttonVariants } from '../ui/button';
 import { cn } from '../../lib/utils';
-
-type RightsTab = 'users' | 'groups' | 'roles' | 'followUp';
 
 interface RightsUser {
   id: string;
@@ -255,7 +256,10 @@ const RolesTab: React.FC = () => {
   );
 };
 
-export const RightsPage: React.FC = () => {
+export const RightsPage: React.FC<{
+  /** Loaded directory: finds the login of a correspondent by name (assistant). */
+  researchers?: Researcher[];
+}> = ({ researchers = [] }) => {
   const { t } = useLingui();
   // Keycloak groups (read-only, HAS_KEYCLOAK_ADMIN) and the follow-up portfolio of « Mon suivi » (HAS_FOLLOW_UP).
   const keycloak = hasCapability('HAS_KEYCLOAK_ADMIN');
@@ -275,6 +279,9 @@ export const RightsPage: React.FC = () => {
     ],
     [t, keycloak, followUp],
   );
+  usePageSection(hasCapability('HAS_PAGE_CHAT') ? buildRightsSection({
+    tab, tabs: subTabs, setTab, users: users.data?.users.length ?? null,
+  }) : null);
 
   return (
     <div className="flex flex-col gap-4">
@@ -299,7 +306,7 @@ export const RightsPage: React.FC = () => {
       </Tabs>
 
       {tab === 'followUp' ? (
-        <FollowUpAdmin />
+        <FollowUpAdmin researchers={researchers} />
       ) : tab === 'roles' ? (
         <RolesTab />
       ) : (

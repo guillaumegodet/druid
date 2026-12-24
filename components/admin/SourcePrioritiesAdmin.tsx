@@ -4,6 +4,9 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { DirectoryApi } from '../../lib/directoryApi';
 import { MERGED_FIELD_LABELS, sourceName } from '../../lib/fieldConflicts';
 import type { SourceOrderEffectView, SourceOrders } from '../../lib/directory/ports';
+import { hasCapability } from '../../lib/auth';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildSourceOrderSection } from './adminAgent';
 import { Tooltip } from '../ui/tooltip';
 import { Button } from '../ui/button';
 
@@ -80,6 +83,22 @@ export const SourcePrioritiesAdmin: React.FC = () => {
     URL.revokeObjectURL(url);
   };
 
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && data ? buildSourceOrderSection({
+    fields: data.fields.map((f) => ({
+      code: f.field, label: fieldName(f.field), draft: drafts[f.field] ?? [], saved: f.sources.map((s) => s.source), unranked: f.unranked,
+    })),
+    sourceName: nameOfSource,
+    prepare: async (field, order) => {
+      setDraft(field, order);
+      const effect = await DirectoryApi.previewSourceOrder(field, order);
+      setEffects((e) => ({ ...e, [field]: effect }));
+      return effect;
+    },
+    show: setDraft,
+    applyProfile: (profile) => applyProfile(data.profiles[profile]),
+    exportJson,
+  }) : null);
+
   if (!data) {
     return error ? <p className="text-[13px] font-semibold text-destructive">{error}</p>
       : <p className="text-[13px] text-muted-foreground"><RefreshCw className="inline w-4 h-4 animate-spin" /> <Trans>Loading…</Trans></p>;
@@ -108,7 +127,7 @@ export const SourcePrioritiesAdmin: React.FC = () => {
           const total = effect?.persons ?? 0;
           const m = done?.changed ?? 0;
           return (
-            <div key={f.field} className="rounded-2xl border border-border bg-white/40 dark:bg-white/[.04] px-4 py-3 text-[13px]">
+            <div key={f.field} data-agent-target={`source-order-${f.field}`} className="rounded-2xl border border-border bg-white/40 dark:bg-white/[.04] px-4 py-3 text-[13px]">
               <div className="font-semibold text-foreground mb-2">{fieldName(f.field)}</div>
               <ol className="space-y-1">
                 {order.map((s, i) => (

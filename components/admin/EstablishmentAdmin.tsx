@@ -6,6 +6,9 @@ import { DataLifecycle, type DeletionView } from './DataLifecycle';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
 import { apiErrorText } from '../../lib/apiErrors';
 import { fmtDate } from '../../lib/format';
+import { hasCapability } from '../../lib/auth';
+import { usePageSection } from '../../hooks/usePageAgent';
+import { buildEstablishmentSection, type MemberRole as Role } from './establishmentAgent';
 import { askConfirm, askText } from '../../lib/confirm';
 import { Tooltip } from '../ui/tooltip';
 import { Card } from '../ui/card';
@@ -21,7 +24,6 @@ import { buttonVariants } from '../ui/button';
  * The owners write, the admins read. API: functions/api/tenant, rules in lib/saas/members.ts.
  */
 
-type Role = 'owner' | 'admin' | 'viewer' | 'lab';
 interface MemberView { id: string; email: string; role: Role; labScope: string[]; invitedBy: string | null; createdAt: string; lastLoginAt: string | null; pending: boolean }
 interface AccessRequestView { id: string; email: string; note: string | null; createdAt: string }
 interface PlanView { code: string; label: string; seats: number | null; historyYears: number | null; refresh: string }
@@ -85,6 +87,33 @@ export const EstablishmentAdmin: React.FC = () => {
   const invited = (who: string) => (r: { sent?: boolean; loginUrl?: string }) =>
     r.sent ? t`Invitation sent to ${who}.` : t`${who} is a member; no e-mail could be sent — send them this link: ${r.loginUrl ?? ''}`;
 
+  const removeMember = async (m: MemberView) => {
+    if (await askConfirm({ title: t`Remove ${m.email} from this Druid? Their sessions are closed at once.`, confirmLabel: t`Remove`, destructive: true })) act(() => send('DELETE', `/members/${m.id}`));
+  };
+  const owner = data?.me.role === 'owner' && data.status === 'active';
+  /** A write of the assistant: the list is read again, a failure goes back to it. */
+  const write = async (method: string, path: string, body?: unknown, invitee?: string): Promise<{ sent: boolean }> => {
+    setBusy(true); setNotice(null); setError(null);
+    try {
+      const r = await send(method, path, body);
+      if (invitee) setNotice(invited(invitee)(r));
+      await load();
+      return { sent: !!r.sent };
+    } finally { setBusy(false); }
+  };
+  const emailOf = (list: { id: string; email: string }[] | undefined, id: string) => list?.find((x) => x.id === id)?.email;
+  usePageSection(hasCapability('HAS_PAGE_CHAT') && data ? buildEstablishmentSection({
+    owner, me: data.me.email, plan: data.plan?.label ?? null, status: data.status, seats: data.seats,
+    members: data.members, requests: data.accessRequests, mailDomains: data.mailDomains, roleLabel,
+    invite: (who, nextRole, labScope) => write('POST', '/members', { email: who, role: nextRole, labScope }, who),
+    setRole: async (id, nextRole, labScope) => { await write('PATCH', `/members/${id}`, { role: nextRole, labScope }); },
+    resend: (id) => write('POST', `/members/${id}/resend`, undefined, emailOf(data.members, id)),
+    acceptRequest: (id) => write('POST', `/access-requests/${id}/accept`, { role: 'viewer' }, emailOf(data.accessRequests, id)),
+    dismissRequest: async (id) => { await write('POST', `/access-requests/${id}/dismiss`); },
+    setMailDomains: async (mailDomains) => { await write('PUT', '/mail-domains', { mailDomains }); },
+    confirmRemove: (id) => { const m = data.members.find((x) => x.id === id); if (m) void removeMember(m); },
+  }) : null);
+
   if (!data) {
     return (
       <div className="flex items-center gap-2 text-[13px] text-foreground-secondary py-10 justify-center">
@@ -92,7 +121,6 @@ export const EstablishmentAdmin: React.FC = () => {
       </div>
     );
   }
-  const owner = data.me.role === 'owner' && data.status === 'active';
   const full = data.seats.allowed !== null && data.seats.used >= data.seats.allowed;
   const otherOwners = data.members.filter((m) => m.role === 'owner').length;
 
@@ -215,7 +243,7 @@ export const EstablishmentAdmin: React.FC = () => {
                       )}
                       {owner && !lastOwner && m.email !== data.me.email && (
                         <Tooltip label={t`Remove ${m.email}`}><button type="button" className={`${btnLight} ml-1`} disabled={busy} aria-label={t`Remove ${m.email}`}
-                          onClick={async () => { if (await askConfirm({ title: t`Remove ${m.email} from this Druid? Their sessions are closed at once.`, confirmLabel: t`Remove`, destructive: true })) act(() => send('DELETE', `/members/${m.id}`)); }}>
+                          onClick={() => void removeMember(m)}>
                           <Trash2 className="w-3.5 h-3.5" />
                         </button></Tooltip>
                       )}
