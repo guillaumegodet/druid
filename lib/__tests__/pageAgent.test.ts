@@ -3,7 +3,7 @@ import { z } from 'zod';
 import {
   MAX_ACTIONS, currentActions, currentContext, dismissChange, getPageAgentState, hiddenActionNames, liveAction,
   pageAction, registerGlobalActions, registerPageAgent, registerPageSection, runToolCall, toolDefinitions,
-  toolResultContent, undoChange, waitForScreenChange,
+  isUndone, registerLoadingScreen, toolResultContent, undoChange, waitForScreenChange,
   type PageAction, type PageActionKind, type PageAgent,
 } from '../pageAgent';
 
@@ -84,14 +84,17 @@ describe('pageAgent', () => {
     const log: string[] = [];
     const agent = dashboardAgent(log);
     cleanup.push(registerPageAgent(agent));
-    const record = await runToolCall(call('set_tab', { tab: 'impact' }), { approve: never });
+    const record = await runToolCall({ ...call('set_tab', { tab: 'impact' }), id: 'undone-1' }, { approve: never });
+    expect(toolResultContent(record)).toBe('{"ok":true,"result":{"tab":"impact"}}');
     expect(record).toMatchObject({ status: 'done', label: 'Open a tab', args: { tab: 'impact' }, output: { tab: 'impact' } });
     expect(agent.getContext()).toEqual({ tab: 'impact' });
     expect(getPageAgentState().change?.text).toBe('impact tab opened');
     undoChange();
     expect(log).toEqual(['tab=impact', 'undo=production']);
     expect(getPageAgentState().change).toBeNull();
-    expect(toolResultContent(record)).toBe('{"ok":true,"result":{"tab":"impact"}}');
+    // The model must not take the change as still in place.
+    expect(isUndone(record)).toBe(true);
+    expect(JSON.parse(toolResultContent(record))).toMatchObject({ ok: true, undone_by_user: true });
   });
 
   it('refuses an unknown action, invalid JSON and arguments outside the schema, without running anything', async () => {
@@ -166,6 +169,23 @@ describe('waitForScreenChange', () => {
     const started = Date.now();
     await waitForScreenChange(null, { timeoutMs: 5000, settleMs: 20 });
     expect(Date.now() - started).toBeLessThan(1000);
+  });
+
+  it('waits longer for a screen that says it is loading, then for its actions', async () => {
+    const loaded = registerLoadingScreen();
+    let connected = false;
+    const agent = dashboardAgent();
+    let disconnect = () => {};
+    setTimeout(() => { loaded(); disconnect = registerPageAgent(agent); connected = true; }, 60);
+    await waitForScreenChange(null, { timeoutMs: 10, settleMs: 5 });
+    expect(connected).toBe(true);
+    expect(getPageAgentState().loadingScreens).toBe(0);
+    disconnect();
+    const stuck = registerLoadingScreen();
+    const started = Date.now();
+    await waitForScreenChange(null, { timeoutMs: 10, settleMs: 5, loadingTimeoutMs: 40 });
+    expect(Date.now() - started).toBeLessThan(1000);
+    stuck();
   });
 
   it('gives up after the timeout when the same screen stays connected', async () => {

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Send, Square, Volume2, VolumeX } from 'lucide-react';
 import { Trans, useLingui } from '@lingui/react/macro';
-import type { ActionRecord } from '../../lib/pageAgent';
+import { isUndone, type ActionRecord } from '../../lib/pageAgent';
 import { closeInterruptedApprovals, PageChatError, runPageTurn, type PageChatMessage } from '../../lib/pageChat';
 import { usePageAgentState } from '../../hooks/usePageAgent';
 import { useSpeechInput } from '../../hooks/useSpeechInput';
@@ -39,7 +39,7 @@ interface PageChatProps {
  */
 export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
   const { t, i18n } = useLingui();
-  const { agent } = usePageAgentState();
+  const { agent, change } = usePageAgentState();
   const [messages, setMessages] = useState<PageChatMessage[]>(loadMessages);
   const [input, setInput] = useState('');
   // A dictated phrase is sent as soon as it is over, as if Enter was pressed.
@@ -64,9 +64,10 @@ export const PageChat: React.FC<PageChatProps> = ({ resetKey }) => {
 
   useEffect(() => {
     try {
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-40)));
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-40).map((m) => (m.role === 'assistant' && m.actions
+        ? { ...m, actions: m.actions.map((a) => (isUndone(a) ? { ...a, undone: true } : a)) } : m))));
     } catch { /* quota full: the conversation stays in memory */ }
-  }, [messages]);
+  }, [messages, change]);
 
   useEffect(() => {
     if (stickToBottom.current) scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });

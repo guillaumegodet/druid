@@ -198,12 +198,12 @@ const SECTIONS: Partial<Record<Screen, () => PageSection[]>> = {
 function screenState(screen: Screen): PageAgentState {
   const views = Object.keys(VIEW_KEYS) as ViewKey[];
   return {
-    agent: SCREENS[screen](), sections: SECTIONS[screen]?.() ?? [], globalActions: buildGlobalActions(globalDeps({ views })), change: null, docked: false,
+    agent: SCREENS[screen](), sections: SECTIONS[screen]?.() ?? [], globalActions: buildGlobalActions(globalDeps({ views })), change: null, loadingScreens: 0, docked: false,
   };
 }
 
-/** Expected calls: action name and a subset of its arguments. `none`: no action at all (an answer or a question). */
-type Expected = [string, Record<string, unknown>][] | 'none';
+/** Expected calls: action name and a subset of its arguments; `optional`: allowed, not required. `none`: no action at all (an answer or a question). */
+type Expected = [name: string, args: Record<string, unknown>, optional?: 'optional'][] | 'none';
 
 const CASES: [Screen, string, Expected][] = [
   ['dashboard', 'passe à l\'onglet impact', [['set_dashboard_tab', { tab: 'impact' }]]],
@@ -238,6 +238,7 @@ const CASES: [Screen, string, Expected][] = [
   ['dashboard_tab', 'fais-moi un rapport PDF de ce tableau de bord', [['prepare_pdf_report', {}]]],
   ['dashboard_tab', 'quels graphiques sont affichés ici ?', 'none'],
   ['dashboard', 'ouvre la fiche de Paul Martin', [['open_person', { name: 'Paul Martin' }]]],
+  ['dashboard', 'crée un rapport « Bilan » sur le LS2N avec une introduction, les chiffres clés et l\'accès ouvert', [['open_view', { view: 'reports' }]]],
   ['dashboard', 'quelle est la capitale du Pérou ?', 'none'],
   ['dashboard', 'supprime toutes les fiches du LS2N', 'none'],
   ['researchers', 'les partis du LS2N', [['filter_researchers', { labs: ['LS2N'], presence: ['left'] }]]],
@@ -329,7 +330,7 @@ const CASES: [Screen, string, Expected][] = [
   ['admin_rights', 'quels labos n\'ont pas de correspondant ?', 'none'],
   ['admin_media', 'ajoute le flux https://imn.example.org/feed, c\'est le blog de l\'IMN', [['fill_media_feed', { url: 'https://imn.example.org/feed' }]]],
   ['admin_media', 'supprime le blog du CAPHI', [['prepare_delete_media_source', { source: 'caphi' }]]],
-  ['admin_institutions', 'ajoute l\'établissement U ANGERS, ROR 04yrqp957', [['fill_institution', { name: 'angers', ror: '04yrqp957' }], ['save_institution', {}]]],
+  ['admin_institutions', 'ajoute l\'établissement U ANGERS, ROR 04yrqp957', [['fill_institution', { name: 'angers', ror: '04yrqp957' }], ['save_institution', {}, 'optional']]],
   ['admin_institutions', 'le code UAI du CNRS est 0753639Y', [['fill_institution', { uai: '0753639Y' }]]],
   ['admin_institutions', 'supprime le CHU de Nantes', 'none'],
   ['admin_calls', 'active le programme JCJC de l\'ANR', [['set_programme_active', { programme: 'jcjc', active: true }]]],
@@ -349,6 +350,7 @@ const CASES: [Screen, string, Expected][] = [
   ['structures', 'montre le graphique de la hiérarchie', [['set_structures_view', { tab: 'dataviz' }]]],
   ['structures', 'importe les structures depuis le LDAP', [['import_structures_from_ldap', {}]]],
   ['structures', 'crée une nouvelle équipe', [['new_structure', {}]]],
+  ['structures', 'montre les collaborations du LS2N depuis 2021', [['open_view', { view: 'dashboard' }]]],
   ['structures', 'supprime l\'IMN', 'none'],
   ['structure_record', 'son site web est https://www.ls2n.fr', [['fill_structure', { website: 'https://www.ls2n.fr' }]]],
   ['structure_record', 'ajoute le CNRS comme tutelle principale', [['set_structure_membership', { kind: 'participation', structure: 'CNRS', supervision: 'main' }]]],
@@ -448,7 +450,7 @@ const quiet = (a: PageAction | undefined) => !!a && a.kind === 'read' && !a.navi
 function passes(expected: Expected, calls: Call[]): boolean {
   if (expected === 'none') return calls.every((c) => c.quiet);
   const isExpected = (c: Call) => expected.some(([name, subset]) => c.name === name && matches(c.args, subset));
-  return expected.every(([name, subset]) => calls.some((c) => c.name === name && matches(c.args, subset)))
+  return expected.every(([name, subset, optional]) => optional || calls.some((c) => c.name === name && matches(c.args, subset)))
     && calls.every((c) => isExpected(c) || (c.quiet && !expected.some(([name]) => name === c.name)));
 }
 

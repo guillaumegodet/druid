@@ -177,6 +177,9 @@ export async function runPageTurn(options: PageTurnOptions): Promise<PageChatMes
   const emit = () => onMessages(turn.map((m) => ({ ...m, actions: m.actions?.map((a) => ({ ...a })) })));
 
   for (let round = 0; round < MAX_ROUNDS; round++) {
+    // A screen still loading its data (just opened, or reloading) has no actions yet: wait for them.
+    if (!getPageAgentState().agent && getPageAgentState().loadingScreens > 0) await waitForScreenChange(null, { signal });
+    if (signal?.aborted) return turn;
     const snapshot = getPageAgentState();
     const actions: PageAction[] = currentActions(snapshot);
     const res = await doFetch(endpoint, {
@@ -205,7 +208,7 @@ export async function runPageTurn(options: PageTurnOptions): Promise<PageChatMes
       throw err;
     }
     message.content = s.content;
-    const calls = streamToolCalls(s, round);
+    const calls = streamToolCalls(s, history.length * MAX_ROUNDS + round);
     if (calls.length === 0) {
       emit();
       return turn;
@@ -216,7 +219,9 @@ export async function runPageTurn(options: PageTurnOptions): Promise<PageChatMes
     let navigated = false;
     for (const call of calls) {
       if (signal?.aborted) return turn;
-      if (navigated) {
+      // Same for an action not offered yet when an earlier call may have brought it (the tab it belongs to).
+      const early = !actions.some((a) => a.name === call.name) && message.actions.some((a) => a.status === 'done');
+      if (navigated || early) {
         message.actions.push({
           id: call.id, name: call.name, label: call.name, kind: 'read', rawArgs: call.arguments, status: 'skipped',
         });

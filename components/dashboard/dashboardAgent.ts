@@ -415,9 +415,10 @@ export function buildDashboardAgent(deps: DashboardAgentDeps): PageAgent {
     actions.push(pageAction({
       name: 'add_chart_to_report',
       label: t`Add to a report`,
-      description: 'Adds one of the "charts" of the open tab to a report of the user (report, by name) or to a new one ' +
+      description: 'Adds ONE of the "charts" of the open tab to a report of the user (report, by name) or to a new one ' +
         '(new_report, its name). A report on the same structure keeps its own period and filters; otherwise the chart keeps the ' +
-        'view of the dashboard.',
+        'view of the dashboard. Not to compose a report from several parts (« a report with an introduction, the key figures ' +
+        'and… »): for that call open_view reports, then create_report on that screen.',
       kind: 'write',
       params: z.object({
         chart: z.string().min(1).max(200), report: z.string().max(200).optional(), new_report: z.string().trim().min(1).max(200).optional(),

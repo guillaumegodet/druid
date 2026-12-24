@@ -19878,6 +19878,14 @@ msgstr "Non appliquée"
 msgid "Interrupted, not applied"
 msgstr "Interrompue, non appliquée"
 
+#: components/chat/PageActionCard.tsx
+msgid "Undone"
+msgstr "Annulée"
+
+#: components/chat/PageActionCard.tsx
+msgid "The screen could not do this: the assistant explains why below."
+msgstr "L’écran n’a pas pu le faire : l’assistant explique pourquoi ci-dessous."
+
 #: components/chat/PageActionCard.tsx:49
 msgid "Failed"
 msgstr "Échec"

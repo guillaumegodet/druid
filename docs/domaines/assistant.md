@@ -80,6 +80,11 @@ actions globales. Les actions laissées de côté sont nommées dans le résumé
 doit d'abord ouvrir leur onglet. Les résumés des parties s'ajoutent sous `sections`, les moins urgents retirés au-delà
 de 7 Kio.
 
+Sur grand écran (1 280 px et plus), une fenêtre du design system (`components/ui/dialog.tsx`) ouverte à côté de
+l'assistant n'est pas modale : elle couvre l'écran mais pas le panneau, où l'on peut écrire et donner son accord. Un
+clic dans le panneau ne la ferme pas, et le curseur y reste si c'est l'assistant qui l'a ouverte. En dessous de cette
+largeur, elle couvre aussi le panneau. Une confirmation (`alert-dialog.tsx`) reste toujours modale.
+
 ## Brancher un écran
 
 1. Écrire `<écran>Agent.ts` à côté de l'écran : une fonction `build…Agent(deps)` qui reçoit l'état et les fonctions
@@ -89,7 +94,9 @@ de 7 Kio.
    contrôle que le formulaire ou les imports, tout ou rien, champs verrouillés refusés, valeur d'un champ `personal`
    jamais renvoyée au modèle), `sortAction` et `tabAction`, `afterFilters` pour renvoyer le nombre de lignes une fois
    la liste filtrée.
-3. Appeler `usePageAgent(build…Agent(…))` dans l'écran, ou `usePageSection` dans un onglet ou une fenêtre.
+3. Appeler `usePageAgent(build…Agent(…))` dans l'écran, ou `usePageSection` dans un onglet ou une fenêtre. Un écran
+   qui charge ses données passe `null` avec `{ loading: true }` : l'assistant l'attend (10 s au plus) au lieu de
+   répondre qu'il n'a pas d'action.
 4. Tester les actions sans React (`lib/__tests__/<écran>Agent.test.ts`) : paramètres refusés, effet, annulation,
    contenu du résumé.
 

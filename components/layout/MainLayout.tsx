@@ -2,7 +2,8 @@ import React from 'react';
 import { getEnvironment, hasCapability, isProductionEnvironment } from '../../lib/auth';
 import { EnvironmentBanner } from './EnvironmentBanner';
 import { ReadOnlyBanner } from './ReadOnlyBanner';
-import { usePageAgentState } from '../../hooks/usePageAgent';
+import { useAssistantBeside, usePageAgentState } from '../../hooks/usePageAgent';
+import { SidePanelContext } from '../ui/dialog';
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -26,7 +27,9 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
 }) => {
   // The assistant docked on the right (« This page » mode) takes room instead of hiding the screen.
   const { docked } = usePageAgentState();
+  const beside = useAssistantBeside();
   return (
+    <SidePanelContext value={beside}>
     <div className={`flex flex-col h-screen w-full text-foreground font-sans overflow-hidden transition-colors duration-200 ${docked ? 'xl:pr-[400px]' : ''}`}>
       {/* Decorative yellow halo */}
       <div
@@ -50,5 +53,6 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
         {children}
       </main>
     </div>
+    </SidePanelContext>
   );
 };

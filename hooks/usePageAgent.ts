@@ -1,12 +1,27 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import {
-  getPageAgentState, liveAction, registerGlobalActions, registerPageAgent, registerPageSection, subscribePageAgent,
+  getPageAgentState, liveAction, registerGlobalActions, registerLoadingScreen, registerPageAgent, registerPageSection, subscribePageAgent,
   type PageAction, type PageAgent, type PageAgentState, type PageSection,
 } from '../lib/pageAgent';
 
 /** State of the bridge between the screen and the assistant (lib/pageAgent.ts), re-rendered when it changes. */
 export function usePageAgentState(): PageAgentState {
   return useSyncExternalStore(subscribePageAgent, getPageAgentState, getPageAgentState);
+}
+
+/** Width from which the docked assistant stands beside the screen (`xl:` of the layout) instead of over it. */
+const BESIDE_QUERY = '(min-width: 1280px)';
+const subscribeBeside = (listener: () => void) => {
+  const query = window.matchMedia(BESIDE_QUERY);
+  query.addEventListener('change', listener);
+  const unsubscribe = subscribePageAgent(listener);
+  return () => { query.removeEventListener('change', listener); unsubscribe(); };
+};
+const isBeside = () => getPageAgentState().docked && window.matchMedia(BESIDE_QUERY).matches;
+
+/** The assistant is open beside the screen: a window of the screen must leave it room and stay out of its way. */
+export function useAssistantBeside(): boolean {
+  return useSyncExternalStore(subscribeBeside, isBeside, () => false);
 }
 
 const actionKey = (actions: PageAction[]) => actions.map((a) => a.name).join(',');
@@ -17,10 +32,11 @@ const actionKey = (actions: PageAction[]) => actions.map((a) => a.name).join(','
  * The screen may pass a new object at each render: the registered agent reads the latest one through a ref,
  * so that getContext() and the actions always see the current state of the screen, without disconnecting
  * and reconnecting at each render. The agent is registered again only when its id or the list of action
- * names changes. Pass null to stay disconnected (no right to act, screen still loading).
+ * names changes. Pass null to stay disconnected (no right to act, screen still loading); with `loading`, the
+ * assistant waits for the screen instead of answering as if it had no actions.
  * @public for the screens connected to the assistant
  */
-export function usePageAgent(agent: PageAgent | null): void {
+export function usePageAgent(agent: PageAgent | null, { loading = false }: { loading?: boolean } = {}): void {
   const latest = useRef(agent);
   latest.current = agent;
   const key = agent ? `${agent.id}:${actionKey(agent.actions)}` : null;
@@ -36,6 +52,9 @@ export function usePageAgent(agent: PageAgent | null): void {
       actions: current.actions.map((a) => liveAction(a, () => latest.current?.actions)),
     });
   }, [key]);
+
+  const waiting = loading && !key;
+  useEffect(() => (waiting ? registerLoadingScreen() : undefined), [waiting]);
 }
 
 /**

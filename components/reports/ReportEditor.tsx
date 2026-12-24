@@ -319,7 +319,7 @@ export const ReportEditor: React.FC<{
     } : null,
     duplicate: copyReport,
     back: () => void back(),
-  }) : null);
+  }) : null, { loading: !stored && !loadError });
 
   // ── Render ──
   if (loadError) {

@@ -12,6 +12,20 @@ données à exécuter au déploiement).
 
 ## [Non publié]
 
+### Corrigé
+- **L'assistant reste utilisable quand une fenêtre est ouverte.** Sur grand écran, une fenêtre (« Confirmer ma liste »,
+  « Compléter », export ABES, « Nouvelle tâche »…) ne couvre plus le panneau de l'assistant : on peut lui écrire, et
+  donner son accord, sans la fermer.
+- **L'assistant tient compte d'une annulation.** Après **Annuler** sur le bandeau, l'action est marquée « Annulée » dans
+  la conversation et l'assistant la refait si on la redemande.
+- **L'assistant attend qu'un écran ait fini de charger** avant d'agir, au lieu de répondre que l'action n'est pas
+  disponible.
+- **« Montre les collaborations du LS2N » ouvre le tableau de bord** ; l'assistant ne cite plus l'onglet « Données
+  CRISalid » sur une instance qui ne l'a pas.
+- **Un rapport complet demandé depuis le tableau de bord** est composé dans « Mes rapports », au lieu d'ajouter les
+  graphiques un par un.
+- **Les cartes de l'assistant n'affichent plus de message technique en anglais** quand l'écran refuse une action.
+
 ## [3.14.0] — 2026-12-24
 
 ### Ajouté

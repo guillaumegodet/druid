@@ -1,3 +1,4 @@
+import { createContext, useContext, useState } from 'react';
 import type * as React from 'react';
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { cn } from '../../lib/utils';
@@ -14,11 +15,36 @@ import { cn } from '../../lib/utils';
  *
  * `dismissible={false}` keeps it open on a click outside (a form with unsaved input); Escape still goes
  * through onOpenChange, where the caller may ignore it while saving.
+ *
+ * Under <SidePanelContext value> (a 400 px panel docked on the right of the screen, marked `data-side-panel`), the
+ * window covers the screen but not the panel, which stays usable: a click in it does not close the window.
  */
 type DialogProps = DialogPrimitive.Root.Props & { dismissible?: boolean };
 
-function Dialog({ dismissible = true, ...props }: DialogProps) {
-  return <DialogPrimitive.Root data-slot="dialog" disablePointerDismissal={!dismissible} {...props} />;
+/** A panel is docked beside the screen (the assistant, components/layout/MainLayout.tsx). */
+const SidePanelContext = createContext(false);
+
+const inSidePanel = (target: EventTarget | null | undefined): boolean =>
+  target instanceof Element && !!target.closest('[data-side-panel]');
+
+function Dialog({ dismissible = true, onOpenChange, ...props }: DialogProps) {
+  const beside = useContext(SidePanelContext);
+  return (
+    <DialogPrimitive.Root
+      data-slot="dialog"
+      modal={!beside}
+      disablePointerDismissal={!dismissible}
+      onOpenChange={(open, details) => {
+        // Not modal, it would also close when the focus leaves it; only a click on the screen behind closes it.
+        if (!open && (details.reason === 'focus-out' || (details.reason === 'outside-press' && inSidePanel(details.event.target)))) {
+          details.cancel();
+          return;
+        }
+        onOpenChange?.(open, details);
+      }}
+      {...props}
+    />
+  );
 }
 
 type DialogContentProps = Omit<DialogPrimitive.Popup.Props, 'className'> & {
@@ -27,13 +53,18 @@ type DialogContentProps = Omit<DialogPrimitive.Popup.Props, 'className'> & {
   variant?: 'panel' | 'bare';
 };
 
-function DialogContent({ className, variant = 'panel', children, ...props }: DialogContentProps) {
+function DialogContent({ className, variant = 'panel', children, initialFocus, ...props }: DialogContentProps) {
+  const beside = useContext(SidePanelContext);
+  // Opened from the panel: the person goes on writing in it, the focus stays there.
+  const [fromPanel] = useState(() => beside && inSidePanel(document.activeElement));
+  const room = beside && 'right-[400px]';
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Backdrop data-slot="dialog-backdrop" className="fixed inset-0 z-[60] bg-black/40 backdrop-blur-xs" />
-      <DialogPrimitive.Viewport className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+      <DialogPrimitive.Backdrop data-slot="dialog-backdrop" className={cn('fixed inset-0 z-[60] bg-black/40 backdrop-blur-xs', room)} />
+      <DialogPrimitive.Viewport className={cn('fixed inset-0 z-[60] flex items-center justify-center p-4', room)}>
         <DialogPrimitive.Popup
           data-slot="dialog-content"
+          initialFocus={fromPanel ? false : initialFocus}
           className={cn(
             'w-full outline-hidden',
             variant === 'panel' &&
@@ -62,4 +93,4 @@ function DialogTitle({ className, ...props }: DialogTitleProps) {
   );
 }
 
-export { Dialog, DialogContent, DialogTitle };
+export { Dialog, DialogContent, DialogTitle, SidePanelContext };

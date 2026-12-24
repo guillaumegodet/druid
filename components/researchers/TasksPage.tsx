@@ -300,7 +300,7 @@ export const TasksPage: React.FC<Props> = ({ state, researchers, me, onNewTask, 
     mergeSeries: canMergeSeries ? { count: mergeSeries.length, open: () => onMergeSeries!(mergeSeries) } : undefined,
     newTask: light ? undefined : onNewTask,
     live: () => liveRef.current,
-  }) : null);
+  }) : null, { loading });
 
   const selectCls = 'h-9 py-1 text-[13px] w-auto';
   const statusViewLabel = (v: TaskStatusView): string => (v === 'todo' ? i18n._(STATUS_LABELS.a_faire)
